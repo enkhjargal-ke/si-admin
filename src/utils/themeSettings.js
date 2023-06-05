@@ -1,0 +1,124 @@
+import { createGlobalStyle } from 'styled-components';
+
+export const getThemeSettings = (darkMode) => {
+    const config = {
+        color: darkMode ? 'white' : 'black',
+        color2: darkMode ? '#bebebe' : 'rgba(0,0,0,0.7)',
+        bg: darkMode ? '#111111' : 'white',
+        bg2: darkMode ? '#2A2A2A' : '#f6f6f6',
+        bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
+        mainColor: darkMode ? '#0A9D5B' : '#0A9D5B',
+        sectionBorderColor: darkMode
+            ? 'rgba(255,255,255,0.1)'
+            : 'rgba(0,0,0,0.15)',
+    };
+    return {
+        ...config,
+        fs2: '14px',
+        fs3: '16px',
+        fs4: '18px', 
+    };
+};
+
+export const getToastSettings = () => {
+    const settings = {
+        position: 'top-right',
+        toastOptions: {
+            success: {
+                iconTheme: {
+                    primary: '#0A9D5B'
+                }
+            }
+        }
+    }
+    return settings
+}
+
+export const GlobalStyles = createGlobalStyle`
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+    html {
+        font-size: 12px;
+        font-family: 'Manrope', sans-serif;
+    }
+    body {
+        overflow-y:hidden;
+        background:#F9FBFD;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    ul,
+    figure,
+    blockquote,
+    dl,
+    dd {
+    padding: 0;
+    margin: 0;
+    }
+    /* Chrome, Safari, Edge, Opera */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+    button {
+        background-color: transparent;
+        font-family: inherit;
+        cursor: pointer;
+        color: inherit;
+        border:none;
+        position:relative;
+        overflow:hidden;
+        border-radius:8px;
+    }
+    img{
+        max-width:100%;
+        display:block;
+    }
+    input,
+    button,
+    textarea,
+    select {
+        font: inherit;
+    }
+    span.ripple{
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple 600ms linear;
+        background-color: rgba(255, 255, 255, 0.7);
+    }
+    [data-scrollable]{
+        &::-webkit-scrollbar {
+            width: 2px;
+            background:transparent;
+        }
+           
+        &::-webkit-scrollbar-track {
+        }
+           
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(0,0,0,0.6);
+            outline: 1px solid slategrey;
+        }
+    }
+    @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+    }
+`;
