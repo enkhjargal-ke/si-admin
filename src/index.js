@@ -1,18 +1,19 @@
+import React from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ReactDOM from 'react-dom/client';
 import PrivateRoute from 'components/PrivateRoute';
-import AppWrapper from 'containers/AppWrapper';
+import AppWrapper from 'pages/general/components/Wrapper';
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'hooks/useAuth';
-import HomePage from 'pages/HomePage';
-import LandingPage from 'pages/LandingPage';
-import ProfilePage from 'pages/ProfilePage';
-import SigninPage from 'pages/SigninPage';
-import WebSpaces from 'pages/_WebSpaces';
-import WebSpace from 'pages/_WebSpaces/WebSpace';
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Dashboard from 'pages/storefront/Dashboard';
+import LandingPage from 'pages/general/LandingPage';
+import ProfilePage from 'pages/general/ProfilePage';
+import SigninPage from 'pages/_auth/signPage/index';
+import Wrapper from 'pages/storefront/components/Wrapper';
+import Pages from "pages/storefront/pages/Index"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
+
 root.render(
     <ProvideAuth>
         <BrowserRouter>
@@ -20,12 +21,12 @@ root.render(
                 <Routes>
                     <Route path="/" element={<PrivateRoute />}>
                         <Route path="/" element={<AppWrapper />}>
-                            <Route path="" index element={<LandingPage />} />
                             <Route path="/profile" element={<ProfilePage />} />
-                            <Route path="/webspaces" element={<WebSpaces />} />
-                            <Route path="/webspaces/:id" element={<WebSpace />}>
-                                <Route path="" element={<HomePage />} />
-                            </Route>
+                            <Route path="" index element={<LandingPage />} />
+                        </Route>
+                        <Route path="/webspaces/:storeid" element={<Wrapper />}>
+                            <Route path="" element={<Dashboard />} />
+                            <Route path="pages" element={<Pages />} />
                         </Route>
                     </Route>
                     <Route path="/signin" element={<SigninPage />} />

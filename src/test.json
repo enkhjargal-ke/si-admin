@@ -1,0 +1,47 @@
+{
+    "baseSettings": {
+        "resource": [
+            {
+                "type": "js",
+                "url": ""
+            },
+            {
+                "type": "css",
+                "url": ""
+            }
+        ]
+    },
+    "userDefined": {
+        "color": [
+            {
+                "key": "key",
+                "value": "value"
+            },
+            {
+                "key": "key",
+                "value": "value"
+            },
+            {
+                "key": "key",
+                "value": "value"
+            }
+        ],
+        "font": [
+            {
+                "key": "key",
+                "value": "value",
+                "resource": "url"
+            },
+            {
+                "key": "key",
+                "value": "value",
+                "resource": "url"
+            },
+            {
+                "key": "key",
+                "value": "value",
+                "resource": "url"
+            }
+        ]
+    }
+}

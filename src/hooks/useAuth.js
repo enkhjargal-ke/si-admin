@@ -99,7 +99,8 @@ export const ProvideAuth = ({ children }) => {
             signIn,
             signOut,
             signUp,
-            completeNewPassword
+            completeNewPassword,
+            user
         }}>
         {children}
     </authContext.Provider>;

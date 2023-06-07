@@ -1,11 +1,11 @@
 import React from 'react';
 
-const LandingPage = () => {
+const Dashboard = () => {
     return (
         <div>
-            LandingPage
+            Dashbourd
         </div>
     );
 };
 
-export default LandingPage;
+export default Dashboard;
