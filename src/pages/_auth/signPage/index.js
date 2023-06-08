@@ -60,11 +60,11 @@ export default SigninPage;
 
 const Container = styled.div`
     height:100vh;
-    background-image: url(/img/left_menu_background.png);
-    background-color:#051e34;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% 100%;
+    // background-image: url(/img/left_menu_background.png);
+    // background-color:#051e34;
+    // background-repeat: no-repeat;
+    // background-position: center;
+    // background-size: 100% 100%;
     display:flex;
     flex-direction:column;
     align-items:center;

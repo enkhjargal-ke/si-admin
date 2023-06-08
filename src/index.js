@@ -5,12 +5,14 @@ import PrivateRoute from 'components/PrivateRoute';
 import AppWrapper from 'pages/general/components/Wrapper';
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'hooks/useAuth';
+import Loading from 'miscs/Loading';
 import Dashboard from 'pages/storefront/Dashboard';
 import LandingPage from 'pages/general/LandingPage';
 import ProfilePage from 'pages/general/ProfilePage';
 import SigninPage from 'pages/_auth/signPage/index';
 import Wrapper from 'pages/storefront/components/Wrapper';
-import Pages from "pages/storefront/pages/Index"
+import Pages from "pages/storefront/pages/Index";
+import Websettings from "pages/storefront/websettings/Index";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
@@ -18,15 +20,17 @@ root.render(
     <ProvideAuth>
         <BrowserRouter>
             <ThemeProvider>
+                <Loading />
                 <Routes>
                     <Route path="/" element={<PrivateRoute />}>
                         <Route path="/" element={<AppWrapper />}>
-                            <Route path="/profile" element={<ProfilePage />} />
                             <Route path="" index element={<LandingPage />} />
+                            <Route path="/profile" element={<ProfilePage />} />
                         </Route>
                         <Route path="/webspaces/:storeid" element={<Wrapper />}>
                             <Route path="" element={<Dashboard />} />
                             <Route path="pages" element={<Pages />} />
+                            <Route path="websettings" element={<Websettings />} />
                         </Route>
                     </Route>
                     <Route path="/signin" element={<SigninPage />} />

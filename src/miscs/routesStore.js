@@ -1,6 +1,6 @@
 // import { AiOutlineHome } from "react-icons/ai"
 import { BsBox } from "react-icons/bs"
-import { AiOutlineUser } from "react-icons/ai"
+import { AiOutlineUser,AiOutlineSetting } from "react-icons/ai"
 import { MdOutlineDiscount } from "react-icons/md"
 import { RxDashboard } from "react-icons/rx"
 import { RiFileListLine } from "react-icons/ri"
@@ -15,5 +15,5 @@ export default [
     { name: 'Хэрэглэгч', path: '#', icon: AiOutlineUser },
     { name: 'Тайлан', path: '#', icon: TbReportAnalytics },
     // { name: 'Гарын авлага', path: '', icon: AiOutlineUser },
-    // { name: 'Тохиргоо', path: '', icon: AiOutlineUser },
+    { name: 'Тохиргоо', path: 'websettings', icon: AiOutlineSetting },
 ]

@@ -19,13 +19,13 @@ const Signin = ({ auth, setIsFirstLogin }) => {
         if (success) {
             if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
                 setIsFirstLogin(true)
-                messageAlert({message: "'Change your password to continue'", type: 'success'})
+                messageAlert("Change your password to continue", success)
             } else {
-                messageAlert({message: "Successfully signed in", type: 'success'})
+                messageAlert("Successfully signed in", 'success')
                 navigate("/")
             }
         } else {
-            messageAlert({message: message, type: 'error'})
+            messageAlert(message, 'error')
         }
     }
 

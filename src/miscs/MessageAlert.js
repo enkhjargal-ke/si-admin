@@ -5,15 +5,15 @@ import { notification } from 'antd';
 // notification.info(config)
 // notification.warning(config)
 
-const messageAlert = ({ message, type }) => {
+const messageAlert = (message, type) => {
     if(type){
         notification[type]({
             message: message,
-            duration: 3,
+            duration: 10,
             // description: 'This is contnet',
-            onClick: () => {
-              console.log('Notification Clicked!');
-            },
+            // onClick: () => {
+            //   console.log('Notification Clicked!');
+            // },
         });
     }else{
         notification.info({ 

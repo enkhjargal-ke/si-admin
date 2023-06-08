@@ -1,85 +1,53 @@
 import React, { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Modal, Input } from 'antd';
 import styled from 'styled-components';
 import axios from "config/axiosbase"
-import { Modal, Input } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { Button, HeadTitle, InputStyle } from 'miscs/elements/Styles';
 import { VscAdd } from "react-icons/vsc"
 import { useAuth } from 'hooks/useAuth'
+import WebHandle from './webHandle';
 
 
-const listData = [
-    { name:'Дэлгүүр нэг', id:"one", },
-    { name:'Shop 2', id:"two", },
-    { name:'Дэлгүүр 3', id: "three", },
-]
+// const listData = [
+//     { name:'Дэлгүүр нэг', id:"one", },
+//     { name:'Shop 2', id:"two", },
+//     { name:'Дэлгүүр 3', id: "three", },
+// ]
 
 const LandingPage = () => {
-    const { user } = useAuth()
-    const { register, handleSubmit, watch, formState:{ errors }, setValue } = useForm({
-        defaultValues: { name:"", description: "" }
-    })
     const [ modalOpen, setModalOpen ] = useState(false);
-    const createWeb = watch();
+    const { user } = useAuth();
+    const [ data, setData ] = useState([])
+  
 
     useEffect(()=>{
         fetchData()
     },[])
 
     const fetchData = async () => { 
-        let res = await axios.get('web', { headers: { authorization:`Bearer ${user.signInUserSession.accessToken.jwtToken}` } })
-        console.log(res)
-    }
-
-    console.log(user)
-
-    const submitHandle = (data) => {
-        console.log(data, "data")
+        try{
+            let res = await axios.get('web', { headers: { authorization:`Bearer ${user.signInUserSession.accessToken.jwtToken}` } })
+            setData(res?.data?.data)
+            console.log(res)
+        }catch(err){
+            console.log(err)
+        }
     }
 
     return (
         <Container>
-            <Modal
-                title="Шинэ сайт нээх"
-                open={modalOpen}
-                footer={null}
-                onCancel={() => setModalOpen(false)}            
-            >
-                <form onSubmit={handleSubmit(submitHandle)} >
-                    <InputStyle >
-                        <div className='label'>Сайтын нэр</div>
-                        <Input
-                            {...register("name", { required: true })}
-                            value={createWeb?.name}
-                            className={errors.name ? `err_style` : ``}
-                            onChange={el => setValue(el.target.name, el.target.value)}
-                            placeholder="Нэр оруулах..." 
-                        />
-                    </InputStyle>
-                    <InputStyle >
-                        <div className='label'>Сайтын тайлбар</div>
-                        <Input
-                            {...register("description", { required: true })}
-                            value={createWeb?.description}
-                            className={errors.description ? `err_style` : ``}
-                            onChange={el => setValue(el.target.name, el.target.value)}
-                            placeholder="Тайлбар оруулах..." 
-                        />
-                    </InputStyle>
-                    <div className='buttons_par'>
-                        <Button width={140}>Хадаглах</Button>
-                    </div>
-                </form>
-            </Modal>
+          
             <HeadTitle >
                 <div className='text'>Бүтээгдэхүүн</div>
                 <Button onClick={() => setModalOpen(true)} width={80}>Нэмэх</Button>
             </HeadTitle>
             <div className='store_list_parent'>
-                {listData.map((El, ind) => <StoreCard data={El} key={ind} />)}
+                {data.map((El, ind) => <StoreCard data={El} key={ind} />)}
                 <StoreCard setModalOpen={setModalOpen} add />
             </div>
+            <WebHandle setData={setData} modalOpen={modalOpen} setModalOpen={setModalOpen} user={user} />
+            
         </Container>
     );
 };
@@ -97,17 +65,17 @@ const Container = styled.div`
 const StoreCard = ({ data, add, setModalOpen }) =>{
     const navigate = useNavigate()
 
-    const asLinkTag = () =>{
-        navigate(`webspaces/${data.id}`)
+    const asLinkTag = (id) =>{
+        navigate(`webspaces/${id}`)
     }
  
     return(
         <StoreCardStyle add={add}>
             {add 
-            ? <div onClick={_=>setModalOpen(true)}  className='add_card'> <VscAdd /><span className='text'>Шинээр үүсгэх</span></div>
-            : <div onClick={asLinkTag} className='card_parent'>
+            ? <div onClick={()=>setModalOpen(true)}  className='add_card'> <VscAdd /><span className='text'>Шинээр үүсгэх</span></div>
+            : <div onClick={()=>asLinkTag(data?.id)} className='card_parent'>
                 <div className='img_par'>
-                    <img className='store_logo' src={add ? `/img/logo.webp` : `/img/test/${data.id}.jpg`} alt='logo' />
+                    <img className='store_logo' src={`/img/test/one.jpg`} alt='logo' />
                 </div>
                 <div className='text_par'>
                     <div className='title_item'>{data?.name}</div>

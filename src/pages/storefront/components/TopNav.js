@@ -1,19 +1,19 @@
 import React from 'react'
 import styled from 'styled-components'
-import { useParams } from 'react-router-dom'
+// import { useParams } from 'react-router-dom'
 import { BiSearch } from "react-icons/bi"
 import { NameLetter } from "components/LeftMenu"
 import { useAuth } from 'hooks/useAuth'
 import { IoNotificationsOutline } from "react-icons/io5"
 
 const TopNav = () => {
-  let { storeid } = useParams();
-  const {user} = useAuth();
+//   let { storeid } = useParams();
+  const { user } = useAuth();
 
   return (
     <Container>
       <div className='logo_par'>
-        <img src={`/img/test/${storeid}.jpg`} alt='logo' />
+        <img src={`/img/test/one.jpg`} alt='logo' />
       </div>
       <div className='right_sector'>
         <div className='search_inp'>
@@ -41,9 +41,10 @@ const Container = styled.div`
     gap:15px;
     height:47px;
     background-color:#fff;
+    border-radius:5px;
     .logo_par{
         width:${props=>props.theme.leftMenuWidth}px;
-        padding:10px;
+        // padding:10px;
         img{
             width:100%;
             height:auto;

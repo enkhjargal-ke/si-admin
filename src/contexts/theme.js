@@ -5,15 +5,26 @@ import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSet
 import { Toaster } from 'react-hot-toast';
 import { notification } from 'antd';
 
-export const getCustomThemeContext = React.createContext();
+const getCustomThemeContext = React.createContext();
 
 export const CustomThemeContextProvider = (props) => {
     const [darkMode, setDarkMode] = React.useState(false);
+    const [loading, setLoading] = React.useState(false);
+
     const toastSettings = getToastSettings()
     const [, contextHolder] = notification.useNotification()
+
+    const mainLoadH = (cond, infinite) => {
+        setLoading(cond);
+        if (infinite === true || cond === false) return
+        setTimeout(() => {
+            setLoading(false)
+        }, 5000)
+    }
+
     return (
         <getCustomThemeContext.Provider
-            value={{ darkMode, setDarkMode, theme: getThemeSettings(darkMode) }}
+            value={{ darkMode, setDarkMode, theme: getThemeSettings(darkMode), loading:loading, useLoading:mainLoadH }}
         >
             <ThemeProvider theme={getThemeSettings(darkMode)}>
                 {contextHolder}
@@ -24,6 +35,8 @@ export const CustomThemeContextProvider = (props) => {
         </getCustomThemeContext.Provider>
     );
 };
+
+export default getCustomThemeContext
 
 CustomThemeContextProvider.propTypes = {
     children: PropTypes.any,

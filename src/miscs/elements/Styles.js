@@ -7,7 +7,7 @@ export const Button = styled.button`
     padding: 11px 20px;
     font-weight:500;
     cursor:pointer;
-    background-color:${props=>props.theme.mainColor};
+    background-color:${ props=> props.delete? `#f64d0a`:props.theme.mainColor};
     position:relative;
     transition:all 0.2s ease;
     color:white;
@@ -86,6 +86,7 @@ export const AppWrapperStyle = styled.div`
         height:100%;
         max-height:100%;
         .main_sector{
+            border-radius:5px;
             background-color:white;
             padding:${props=>props.theme.mainPadding}px;
             width:calc(100% - ${props=>props.theme.leftMenuWidth}px);
@@ -108,14 +109,21 @@ export const InputStyle = styled.div`
       margin-right:4px;
       color:${props=>props.theme.textColor};
   }
+  .err_message{
+    font-size:13px;
+    color:#dc3c1e;
+    text-align:right;
+    padding-top:5px;
+    height:12px;
+  }
   .err_style{
-      border:1px solid #dc3c1e !important;
-      color:#dc3c1e;
-      &:hover ~ .err_message{
-          display:block !important;
-      }
-      svg{
-          color:#dc3c1e;
-      }
+    border:1px solid #dc3c1e !important;
+    color:#dc3c1e;
+    &:hover ~ .err_message{
+        display:block !important;
+    }
+    svg{
+        color:#dc3c1e;
+    }
   }
 `
