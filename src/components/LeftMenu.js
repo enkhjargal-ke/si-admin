@@ -43,10 +43,11 @@ const MenuItems = ({ Data, useLink, linkCond='' }) =>{
 }
 
 const Container = styled.nav`
-  border-radius:5px;
+  border-radius:8px;
   width:${props=>props.theme.leftMenuWidth}px;
   background-color:white;
   padding:20px ${props=>props.theme.mainPadding}px;
+  border: 1px solid ${props => props.theme.sectionBorderColor};
   .menu_parent{
     padding-top:${props=>props.store?`0`:`33`}px;
     a{
