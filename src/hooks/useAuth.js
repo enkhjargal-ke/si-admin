@@ -92,6 +92,7 @@ export const ProvideAuth = ({ children }) => {
             };
         }
     }
+    
     return <authContext.Provider
         value={{
             isLoading,
@@ -100,7 +101,8 @@ export const ProvideAuth = ({ children }) => {
             signOut,
             signUp,
             completeNewPassword,
-            user
+            user,
+            
         }}>
         {children}
     </authContext.Provider>;

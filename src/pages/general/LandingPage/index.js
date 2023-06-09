@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { Modal, Input } from 'antd';
+import React, {useState } from 'react';
+import { getRequest } from 'miscs/request';
+import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
-import axios from "config/axiosbase"
 import { useNavigate } from 'react-router-dom';
-import { Button, HeadTitle, InputStyle } from 'miscs/elements/Styles';
+import { Button, HeadTitle } from 'miscs/elements/Styles';
 import { VscAdd } from "react-icons/vsc"
 import { useAuth } from 'hooks/useAuth'
 import WebHandle from './webHandle';
-
 
 // const listData = [
 //     { name:'Дэлгүүр нэг', id:"one", },
@@ -16,37 +15,21 @@ import WebHandle from './webHandle';
 // ]
 
 const LandingPage = () => {
-    const [ modalOpen, setModalOpen ] = useState(false);
     const { user } = useAuth();
-    const [ data, setData ] = useState([])
-  
-
-    useEffect(()=>{
-        fetchData()
-    },[])
-
-    const fetchData = async () => { 
-        try{
-            let res = await axios.get('web', { headers: { authorization:`Bearer ${user.signInUserSession.accessToken.jwtToken}` } })
-            setData(res?.data?.data)
-            console.log(res)
-        }catch(err){
-            console.log(err)
-        }
-    }
+    const { isLoading, data } = useQuery({ queryKey:['web'], queryFn: ()=> getRequest('web', user.signInUserSession.accessToken.jwtToken) })
+    const [ modalOpen, setModalOpen ] = useState(false);
 
     return (
         <Container>
-          
             <HeadTitle >
                 <div className='text'>Бүтээгдэхүүн</div>
                 <Button onClick={() => setModalOpen(true)} width={80}>Нэмэх</Button>
             </HeadTitle>
             <div className='store_list_parent'>
-                {data.map((El, ind) => <StoreCard data={El} key={ind} />)}
+                {data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
                 <StoreCard setModalOpen={setModalOpen} add />
             </div>
-            <WebHandle setData={setData} modalOpen={modalOpen} setModalOpen={setModalOpen} user={user} />
+            <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} user={user} />
             
         </Container>
     );

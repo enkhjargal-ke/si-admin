@@ -8,9 +8,7 @@ import { Button, InputStyle } from 'miscs/elements/Styles';
 import styled from 'styled-components';
 import messageAlert from "miscs/MessageAlert";
 
-
-
-const WebHandle = ({ modalOpen, setModalOpen, user, setData }) => {
+const WebHandle = ({ modalOpen, setModalOpen, user }) => {
     const { useLoading } = useContext(Context)
     // const [loader, showLoader, hideLoader] = useLoader();
     const { register, handleSubmit, watch, formState:{ errors }, clearErrors, setValue } = useForm({
@@ -29,7 +27,7 @@ const WebHandle = ({ modalOpen, setModalOpen, user, setData }) => {
         try{
             let res = await axios.post('web', {...data, domain: `${data.key.replace(/\s/g, '')}.siro.mn`} , { headers: { authorization:`Bearer ${user.signInUserSession.accessToken.jwtToken}` } })
             setModalOpen(false);
-            setData(prev=> [ ...prev, res?.data?.data ])
+            // setData(prev=> [ ...prev, res?.data?.data ])
             messageAlert("Амжилттай хадаглагдлаа", "success");
         }catch(err){
             console.log(err)
