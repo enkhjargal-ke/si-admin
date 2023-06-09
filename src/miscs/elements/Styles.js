@@ -70,7 +70,7 @@ export const HeadTitle = styled.div`
 export const AppWrapperStyle = styled.div`
   display:flex;
   justify-content:center;
-  background-color:#eeedff;
+  background-color:#F9FBFD;
   .container_main{
       width:100%;
       max-width:1400px;
@@ -86,8 +86,9 @@ export const AppWrapperStyle = styled.div`
         height:100%;
         max-height:100%;
         .main_sector{
-            border-radius:5px;
+            border-radius:8px;
             background-color:white;
+            border: 1px solid ${props => props.theme.sectionBorderColor};
             padding:${props=>props.theme.mainPadding}px;
             width:calc(100% - ${props=>props.theme.leftMenuWidth}px);
             overflow-y:scroll;

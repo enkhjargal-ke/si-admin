@@ -41,7 +41,8 @@ const Container = styled.div`
     gap:15px;
     height:47px;
     background-color:#fff;
-    border-radius:5px;
+    border-radius:8px;
+    border: 1px solid ${props => props.theme.sectionBorderColor};
     .logo_par{
         width:${props=>props.theme.leftMenuWidth}px;
         // padding:10px;

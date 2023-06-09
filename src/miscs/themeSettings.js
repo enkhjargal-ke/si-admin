@@ -12,15 +12,21 @@ export const getThemeSettings = (darkMode) => {
         leftMenuWidth: 280,
         LayoutGap:13,
         mainPadding:25,
+        green: "#45C025",
+        lightGreen: "#DFFAD6",
+        yellow: "#FFCB00",
+        red: "#D7415D",
         sectionBorderColor: darkMode
             ? 'rgba(255,255,255,0.1)'
-            : 'rgba(0,0,0,0.15)',
+            : 'rgba(5, 5, 5, 0.06)',
     };
     return {
         ...config,
         fs2: '14px',
         fs3: '16px',
-        fs4: '18px', 
+        fs4: '18px',
+        fs5: '20px',
+        xl: '30px',  
     };
 };
 
