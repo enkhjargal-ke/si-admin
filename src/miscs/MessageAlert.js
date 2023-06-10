@@ -1,24 +1,11 @@
-import { notification } from 'antd';
-
-// notification.success(config)
-// notification.error(config)
-// notification.info(config)
-// notification.warning(config)
-
+// import { notification } from 'antd';
+import { toast } from 'react-hot-toast';
 
 const messageAlert = (message, type) => {
-const config = { message: message, duration: 3,}
-
     if(type){
-        notification[type]({
-            ...config
-            // description: 'This is contnet',
-            // onClick: () => {
-            //   console.log('Notification Clicked!');
-            // },
-        });
+        toast[type](message);
     }else{
-        notification.info(config);
+        toast.success(message);
     }
   
   

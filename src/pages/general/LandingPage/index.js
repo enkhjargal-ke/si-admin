@@ -1,11 +1,12 @@
-import React, {useState } from 'react';
-import { getRequest } from 'miscs/request';
-import { useQuery } from '@tanstack/react-query';
+import React, { useState } from 'react';
+// import { getRequest } from 'miscs/request';
+import { queryClient } from "index"
+import request from 'miscs/request';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { Button, HeadTitle } from 'miscs/elements/Styles';
 import { VscAdd } from "react-icons/vsc"
-import { useAuth } from 'hooks/useAuth'
 import WebHandle from './webHandle';
 
 // const listData = [
@@ -15,8 +16,7 @@ import WebHandle from './webHandle';
 // ]
 
 const LandingPage = () => {
-    const { user } = useAuth();
-    const { isLoading, data } = useQuery({ queryKey:['web'], queryFn: ()=> getRequest('web', user.signInUserSession.accessToken.jwtToken) })
+    const { isLoading, data = [] } = useQuery({ queryKey:['web'], queryFn: ()=> request({ url:"web" }) })
     const [ modalOpen, setModalOpen ] = useState(false);
 
     return (
@@ -26,10 +26,10 @@ const LandingPage = () => {
                 <Button onClick={() => setModalOpen(true)} width={80}>Нэмэх</Button>
             </HeadTitle>
             <div className='store_list_parent'>
-                {data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
+                {isLoading ? <span>loading...</span>: Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
                 <StoreCard setModalOpen={setModalOpen} add />
             </div>
-            <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} user={user} />
+            <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
             
         </Container>
     );
@@ -46,17 +46,27 @@ const Container = styled.div`
 `
 
 const StoreCard = ({ data, add, setModalOpen }) =>{
+    const { mutate } = useMutation({ mutationFn: (id) => request({ url:`web/${id}`, method:"delete" }) })
     const navigate = useNavigate()
 
     const asLinkTag = (id) =>{
         navigate(`webspaces/${id}`)
     }
+
+    const DeleteAction = () =>{
+        mutate(data.id, { onSuccess: () =>{
+            queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
+        } })
+    }
  
     return(
         <StoreCardStyle add={add}>
+            {/* <h2 onClick={DeleteAction} className=''>delete</h2> */}
+
             {add 
             ? <div onClick={()=>setModalOpen(true)}  className='add_card'> <VscAdd /><span className='text'>Шинээр үүсгэх</span></div>
             : <div onClick={()=>asLinkTag(data?.id)} className='card_parent'>
+
                 <div className='img_par'>
                     <img className='store_logo' src={`/img/test/one.jpg`} alt='logo' />
                 </div>

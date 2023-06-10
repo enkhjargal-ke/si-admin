@@ -11,12 +11,18 @@ const MenuGenerator = (title, subKey, ChildComp, childProps ) => {
     return getItem(title, `key${subKey}`,  [ getItem(<ChildComp {...childProps} />, subKey ) ], <BsArrowsAngleExpand />, )
 }
 const Data = [
-    { type:"12123123", url: "/agsfgasfg" },
-    { type:"bla2", url: "/agsfgasfg" },
-    { type:"124142", url: "/agsfgasfg" },
+  { type:"12123123", url: "/agsfgasfg" },
+  { type:"bla2", url: "/agsfgasfg" },
+  { type:"124142", url: "/agsfgasfg" },
+  { type:"124142", url: "/agsfgasfg" },
+  { type:"124142", url: "/agsfgasfg" },
+  { type:"124142", url: "/agsfgasfg" },
+  { type:"124142", url: "/agsfgasfg" },
+  { type:"124142", url: "/agsfgasfg" },
+  { type:"124142", url: "/agsfgasfg" },
 ] 
 
-const DropDown = ({data, title, childComp}) => {
+const DropDown = ({ title, childComp }) => {
   const [openKeys, setOpenKeys] = useState(['']);
   const onOpenChange = (keys) => {
     const latestOpenKey = keys.find((key) => openKeys.indexOf(key) === -1);
@@ -34,7 +40,7 @@ const DropDown = ({data, title, childComp}) => {
               onOpenChange={onOpenChange}
               selectable={false}
               style={{width: `100%`, borderRight:`none` }}
-              items={Data.map((item, ind) => MenuGenerator(item.type, ind, childComp ))}
+              items={Data.map((item, ind) => MenuGenerator(item.type, ind, childComp, { text:"jello" }  ))}
             />
             <div className='add_btn'><IoAdd />Нэмэх</div>
           </div>

@@ -73,15 +73,22 @@ const Container = styled.nav`
     }
     &:hover{
       background-color:${props=>props.theme.mainColor};
+      svg{
+        color:#FFF;
+      }
+      .text{
+        color:#FFF;
+      }
     }
   }
   .active_item{
+    
     background-color:${props=>props.theme.mainColor};
     svg{
-      color: #000;
+      color:#FFF;
     }
     .text{
-      color: #000;
+      color:#FFF;
     }
   }
   li{

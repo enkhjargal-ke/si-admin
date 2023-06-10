@@ -1,11 +1,16 @@
 import React from "react"
-import { Input } from 'antd';
+import { Input, Select } from 'antd';
 import { InputStyle, Button } from "miscs/elements/Styles"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
 
 
-const Resource = () => {
+const cityData = {
+    Zhejiang: ['Hangzhou', 'Ningbo', 'Wenzhou'],
+    Jiangsu: ['Nanjing', 'Suzhou', 'Zhenjiang'],
+};
+
+const Resource = ({ text }) => {
     const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch } = useForm({
         defaultValues: { type: '', url: '' }
     })
@@ -15,6 +20,8 @@ const Resource = () => {
     const submitHandle = (data) => {
         console.log(data)
     }
+
+    console.log(text)
 
     return (
         <SettingComp >

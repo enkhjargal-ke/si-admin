@@ -1,4 +1,5 @@
 import React from 'react';
+import { ConfigProvider, theme } from 'antd';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -21,9 +22,9 @@ window.urls = {...configJson}
 export const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 5000,
+        // staleTime: 5000,
         // cacheTime: 5000,
-        // refetchOnWindowFocus: true,
+        refetchOnWindowFocus: false,
       },
     },
 })
@@ -33,26 +34,36 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
-            <BrowserRouter>
-                <ThemeProvider>
-                    <Loading />
-                    <Routes>
-                        <Route path="/" element={<PrivateRoute />}>
-                            <Route path="/" element={<AppWrapper />}>
-                                <Route path="" index element={<LandingPage />} />
-                                <Route path="/profile" element={<ProfilePage />} />
+            <ConfigProvider 
+                theme={{
+                    colorPrimary: '#4945ff',
+                    token: {
+                        colorPrimary: '#4945ff',
+                        // algorithm: theme.darkAlgorithm,
+                    },
+                }}
+              >
+                <BrowserRouter>
+                    <ThemeProvider>
+                        <Loading />
+                        <Routes>
+                            <Route path="/" element={<PrivateRoute />}>
+                                <Route path="/" element={<AppWrapper />}>
+                                    <Route path="" index element={<LandingPage />} />
+                                    <Route path="/profile" element={<ProfilePage />} />
+                                </Route>
+                                <Route path="/webspaces/:storeid" element={<Wrapper />}>
+                                    <Route path="" element={<Dashboard />} />
+                                    <Route path="pages" element={<Pages />} />
+                                    <Route path="websettings" element={<Websettings />} />
+                                </Route>
                             </Route>
-                            <Route path="/webspaces/:storeid" element={<Wrapper />}>
-                                <Route path="" element={<Dashboard />} />
-                                <Route path="pages" element={<Pages />} />
-                                <Route path="websettings" element={<Websettings />} />
-                            </Route>
-                        </Route>
-                        <Route path="/signin" element={<SigninPage />} />
-                        {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
-                    </Routes>
-                </ThemeProvider>
-            </BrowserRouter>
+                            <Route path="/signin" element={<SigninPage />} />
+                            {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
+                        </Routes>
+                    </ThemeProvider>
+                </BrowserRouter>
+            </ConfigProvider>
         </ProvideAuth>
         <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
