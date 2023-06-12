@@ -19,6 +19,7 @@ import Wrapper from 'pages/storefront/components/Wrapper';
 import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
 import configJson from './config.json'
+import Report from 'pages/storefront/Report';
 window.urls = {...configJson}
 
 export const queryClient = new QueryClient({
@@ -66,13 +67,18 @@ root.render(
                                     <Route path="websettings" element={<Websettings />} />
                                 </Route>
                             </Route>
-                            <Route path="/signin" element={<Signin />} />
-                            <Route path="/Signup" element={<Signup />} />
-                            {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
-                        </Routes>
-                    </ThemeProvider>
-                </BrowserRouter>
-            </ConfigProvider>
+                            <Route path="/webspaces/:storeid" element={<Wrapper />}>
+                                <Route path="" element={<Dashboard />} />
+                                <Route path="pages" element={<Pages />} />
+                                <Route path="report" element={<Report />} />
+                                <Route path="websettings" element={<Websettings />} />
+                            </Route>
+                        </Route>
+                        <Route path="/signin" element={<SigninPage />} />
+                        {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
+                    </Routes>
+                </ThemeProvider>
+            </BrowserRouter>
         </ProvideAuth>
         <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
