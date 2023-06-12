@@ -15,7 +15,7 @@ const initial = {
 }
 
 const WebHandle = ({ modalOpen, setModalOpen }) => {
-    const { mutate } = useMutation({ mutationFn: (body) => request({ url:"web", method:"post", body: body }) })
+    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url:"web", method:"post", body: body }) })
     const { useLoading } = useContext(Context)
     const { register, handleSubmit, watch, formState:{ errors }, clearErrors, setValue, reset } = useForm({
         defaultValues: initial
@@ -35,7 +35,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
         mutate({...data, domain: `${data.key}.siro.mn`},
             {
                 onSuccess: (data) => {
-                    messageAlert("Амжилттай хадаглагдлаа");
+                    messageAlert("Амжилттай хадгалагдлаа");
                     reset(initial)
                     // setModalOpen(false);
                     // queryClient.setQueryData(['web', data.id], data)

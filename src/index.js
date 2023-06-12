@@ -1,5 +1,6 @@
 import React from 'react';
 import { ConfigProvider, theme } from 'antd';
+import mnMN from 'antd/lib/locale/mn_MN';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -28,6 +29,7 @@ export const queryClient = new QueryClient({
       },
     },
 })
+// const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
@@ -35,11 +37,16 @@ root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
             <ConfigProvider 
+                locale={mnMN}
+                // direction="rtl"
                 theme={{
-                    colorPrimary: '#4945ff',
+                    // algorithm: [darkAlgorithm, compactAlgorithm],
+                    // colorPrimary: '#4945ff',
                     token: {
                         colorPrimary: '#4945ff',
-                        // algorithm: theme.darkAlgorithm,
+                        // lineHeight:1.5714285714285714,
+                        // lineHeight:2.5,
+                        // motion:false
                     },
                 }}
               >
@@ -67,5 +74,4 @@ root.render(
         </ProvideAuth>
         <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
-    
 );
