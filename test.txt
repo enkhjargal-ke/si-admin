@@ -1,0 +1,12 @@
+// "baseSettings": {
+//     "resource": [
+//         {
+//             "type": "js",
+//             "url": ""
+//         },
+//         {
+//             "type": "css",
+//             "url": ""
+//         }
+//     ]
+// },

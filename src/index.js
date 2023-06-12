@@ -1,4 +1,6 @@
 import React from 'react';
+import { ConfigProvider, theme } from 'antd';
+import mnMN from 'antd/lib/locale/mn_MN';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -11,7 +13,8 @@ import Loading from 'miscs/Loading';
 import Dashboard from 'pages/storefront/Dashboard';
 import LandingPage from 'pages/general/LandingPage';
 import ProfilePage from 'pages/general/ProfilePage';
-import SigninPage from 'pages/_auth/signPage/index';
+import Signin from 'pages/_auth/Signin';
+import Signup from "pages/_auth/Signup";
 import Wrapper from 'pages/storefront/components/Wrapper';
 import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
@@ -22,26 +25,47 @@ window.urls = {...configJson}
 export const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 5000,
+        // staleTime: 5000,
         // cacheTime: 5000,
-        // refetchOnWindowFocus: true,
+        refetchOnWindowFocus: false,
       },
     },
 })
+// const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
-            <BrowserRouter>
-                <ThemeProvider>
-                    <Loading />
-                    <Routes>
-                        <Route path="/" element={<PrivateRoute />}>
-                            <Route path="/" element={<AppWrapper />}>
-                                <Route path="" index element={<LandingPage />} />
-                                <Route path="/profile" element={<ProfilePage />} />
+            <ConfigProvider 
+                locale={mnMN}
+                // direction="rtl"
+                theme={{
+                    // algorithm: [darkAlgorithm, compactAlgorithm],
+                    // colorPrimary: '#4945ff',
+                    token: {
+                        colorPrimary: '#4945ff',
+                        // lineHeight:1.5714285714285714,
+                        // lineHeight:2.5,
+                        // motion:false
+                    },
+                }}
+              >
+                <BrowserRouter>
+                    <ThemeProvider>
+                        <Loading />
+                        <Routes>
+                            <Route path="/" element={<PrivateRoute />}>
+                                <Route path="/" element={<AppWrapper />}>
+                                    <Route path="" index element={<LandingPage />} />
+                                    <Route path="/profile" element={<ProfilePage />} />
+                                </Route>
+                                <Route path="/webspaces/:storeid" element={<Wrapper />}>
+                                    <Route path="" element={<Dashboard />} />
+                                    <Route path="pages" element={<Pages />} />
+                                    <Route path="websettings" element={<Websettings />} />
+                                </Route>
                             </Route>
                             <Route path="/webspaces/:storeid" element={<Wrapper />}>
                                 <Route path="" element={<Dashboard />} />
@@ -58,5 +82,4 @@ root.render(
         </ProvideAuth>
         <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
-    
 );

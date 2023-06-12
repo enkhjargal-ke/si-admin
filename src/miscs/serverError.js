@@ -1,15 +1,15 @@
-import { notification } from 'antd';
+import { toast } from 'react-hot-toast';
+
 
 const ServerError = ( err ) =>{
-    const config = { message: "'Хүсэлт амжилтгүй'", duration: 3,}
     if(err?.response){
         if(err?.response.status === 406){
-            notification.warning(err.response?.data?.message, 3)
+            toast.error(err.response?.data?.message)
         }else{
-            notification.warning(config)
+            toast.error("Хүсэлт амжилтгүй")
         }
     }else{
-        notification.warning(config)
+        toast.error("Хүсэлт амжилтгүй")
     }
 }
 

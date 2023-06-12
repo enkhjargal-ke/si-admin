@@ -1,17 +1,59 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { HeadTitle } from 'miscs/elements/Styles'
+import { useParams } from 'react-router-dom'
+import request from 'miscs/request'
+import Modal from "components/library/Modal"
+import { useQuery } from '@tanstack/react-query'
 import styled from 'styled-components'
 import Resource from "./Resource"
-import DropDown from 'miscs/DropDown';
+// import ConfigColors from './ConfigColors'
+import Table from "components/Table"
+import SelectColor from './SelectColor'
+import { MailOutlined } from '@ant-design/icons';
+import Menu from "components/library/Menu"
 
+const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const Index = () => {
+  const [modalOpen, setModalOpen] = useState(initalModal);
+  const { storeid } = useParams()
+  const { isLoading, data = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }) })
+  const [current, setCurrent] = useState('resource');
+
+  // console.log(data)
+  // font deer link oruulah
+  // "sans Sefif geh met ug oruulah"
+
+  const onClick = (e) => {
+    console.log('click ', e);
+    setCurrent(e.key);
+  };
+
+  const handle = (isOpen, type, data) => {
+    setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
+  }
+
+  // console.log(object)
+
   return (
     <Container>
       <HeadTitle><div className='text'>Үндсэн тохиргоо</div></HeadTitle>
-      <DropDown title="Вэбийн нэмэлт сан" childComp={Resource} />
-      <DropDown title="Үндсэн өнгөнүүд" childComp={Resource} />
-      <DropDown title="Үсэгний фонт " childComp={Resource} />
+      <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} />
+      <Table isLoading={isLoading} handle={handle}
+        childData={{ parentData: data }}
+        data={isLoading ? [] : data?.renderData ? [...(data?.renderData[current]??[]).map((prev, key) => ({...prev, id:key}) )] : null }
+        TableData={Items[current]?.table}
+        title="Вэбийн нэмэлт сан"
+      />
+      <Modal
+        title="Шинэ сайт нээх"
+        open={modalOpen.isOpen}
+        footer={null}
+        onCancel={() => setModalOpen({ isOpen: false })}
+      >
+        {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}
+        {/* {<Items[current] selected={modalOpen} parentData={data} handle={handle} />} */}
+      </Modal>
     </Container>
   )
 }
@@ -22,7 +64,7 @@ const Container = styled.div`
   .setting_parent{
     .resource_parent{
       .title{
-        color:${props=>props.theme.textColor};
+        color:${props => props.theme.textColor};
         font-size:15px;
         font-weight:500;
         padding-bottom:15px;
@@ -55,7 +97,7 @@ const Container = styled.div`
           line-height: 40px;
           font-size:16px;
           font-weight:600;
-          color:${props=>props.theme.mainColor};
+          color:${props => props.theme.mainColor};
           // color:#007eff;
           &:hover{
             background-color:rgba(0,0,0,0.037);
@@ -68,3 +110,60 @@ const Container = styled.div`
     }
   }
 `
+
+const Items = {
+  resource: {
+    actionComp: (props) => <Resource {...props} />,
+    table: {
+      columns: [
+        {
+          title: 'Төрөл',
+          dataIndex: 'type',
+          key: 'type',
+        },
+        {
+          title: 'Холбоос (url)',
+          dataIndex: 'url',
+          key: 'url',
+        },
+      ]
+    }
+  },
+  color: {
+    actionComp: (props) => <SelectColor {...props} />,
+    table: {
+      columns: [
+        {
+          title: 'Нэрлэх',
+          dataIndex: 'key',
+          key: 'key',
+        },
+        {
+          title: 'Өнгөний утга',
+          dataIndex: 'value',
+          key: 'value',
+        },
+      ]
+    }
+  }
+}
+
+// Үсэгний фонт
+
+const items = [
+  {
+    label: 'Вэбийн нэмэлт сан',
+    key: 'resource',
+    icon: <MailOutlined />,
+  },
+  {
+    label: 'Үндсэн өнгөнүүд',
+    key: 'color',
+    icon: <MailOutlined />,
+  },
+  {
+    label: 'Үсэгний фонт',
+    key: 'font',
+    icon: <MailOutlined />,
+  },
+]

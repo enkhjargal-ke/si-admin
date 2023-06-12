@@ -1,5 +1,6 @@
 {
-    "baseSettings": {
+ 
+    "settings": {
         "resource": [
             {
                 "type": "js",
@@ -9,9 +10,7 @@
                 "type": "css",
                 "url": ""
             }
-        ]
-    },
-    "userDefined": {
+        ],
         "color": [
             {
                 "key": "key",
@@ -45,3 +44,4 @@
         ]
     }
 }
+

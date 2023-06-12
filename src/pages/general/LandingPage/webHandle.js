@@ -2,17 +2,23 @@ import React,{ useContext } from "react";
 import Context from "contexts/theme";
 import { useForm } from 'react-hook-form';
 import { Modal, Input } from 'antd';
-import axios from "config/axiosbase"
+import request from "miscs/request";
+import { queryClient } from "index"
 // import useLoader from 'miscs/Loading';
 import { Button, InputStyle } from 'miscs/elements/Styles';
 import styled from 'styled-components';
 import messageAlert from "miscs/MessageAlert";
+import { useMutation } from "@tanstack/react-query";
 
-const WebHandle = ({ modalOpen, setModalOpen, user }) => {
+const initial = {
+    name:"", key:"", description: ""
+}
+
+const WebHandle = ({ modalOpen, setModalOpen }) => {
+    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url:"web", method:"post", body: body }) })
     const { useLoading } = useContext(Context)
-    // const [loader, showLoader, hideLoader] = useLoader();
-    const { register, handleSubmit, watch, formState:{ errors }, clearErrors, setValue } = useForm({
-        defaultValues: { name:"", key:"", description: "" }
+    const { register, handleSubmit, watch, formState:{ errors }, clearErrors, setValue, reset } = useForm({
+        defaultValues: initial
     })
     
     const createWeb = watch();
@@ -22,20 +28,25 @@ const WebHandle = ({ modalOpen, setModalOpen, user }) => {
         setValue(name, value)
     }
 
-    const submitHandle = async (data) => {
-        useLoading(true)
-        try{
-            let res = await axios.post('web', {...data, domain: `${data.key.replace(/\s/g, '')}.siro.mn`} , { headers: { authorization:`Bearer ${user.signInUserSession.accessToken.jwtToken}` } })
-            setModalOpen(false);
-            // setData(prev=> [ ...prev, res?.data?.data ])
-            messageAlert("Амжилттай хадаглагдлаа", "success");
-        }catch(err){
-            console.log(err)
-        }finally{
-            useLoading(false)
-        }
+    // useLoading(isLoading)
+    
+    const submitHandle = (data) => {
+        // useLoading(true)
+        mutate({...data, domain: `${data.key}.siro.mn`},
+            {
+                onSuccess: (data) => {
+                    messageAlert("Амжилттай хадгалагдлаа");
+                    reset(initial)
+                    // setModalOpen(false);
+                    // queryClient.setQueryData(['web', data.id], data)
+                    // queryClient.invalidateQuery(["web"], { exact: true })
+                    // queryClient.setQueryData(['web'] , old => [ ...old, data ])
+                },
+                onSettled: () => useLoading(false)
+            }
+        )
+      
     }
-
   return (
     <Modal
         title="Шинэ сайт нээх"
@@ -63,7 +74,7 @@ const WebHandle = ({ modalOpen, setModalOpen, user }) => {
                     {...register("key", { required: "Түлхүүр нэрээ оруулна уу" })}
                     value={createWeb?.key}
                     className={errors.key ? `err_style` : ``}
-                    onChange={el => changeHandle(el.target.name, el.target.value)}
+                    onChange={el => changeHandle(el.target.name, el.target.value?.replace(/\s/g, ''))}
                     placeholder="Түлхүүр нэр..." 
                 />
                 <div className='err_message'>{errors.key?.message}</div>
