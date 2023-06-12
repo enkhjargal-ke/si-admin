@@ -19,16 +19,15 @@ import Wrapper from 'pages/storefront/components/Wrapper';
 import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
 import configJson from './config.json'
-import Report from 'pages/storefront/Report';
-window.urls = { ...configJson }
+window.urls = {...configJson}
 
 export const queryClient = new QueryClient({
     defaultOptions: {
-        queries: {
-            // staleTime: 5000,
-            // cacheTime: 5000,
-            refetchOnWindowFocus: false,
-        },
+      queries: {
+        // staleTime: 5000,
+        // cacheTime: 5000,
+        refetchOnWindowFocus: false,
+      },
     },
 })
 // const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
@@ -38,7 +37,7 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
-            <ConfigProvider
+            <ConfigProvider 
                 locale={mnMN}
                 // direction="rtl"
                 theme={{
@@ -51,7 +50,7 @@ root.render(
                         // motion:false
                     },
                 }}
-            >
+              >
                 <BrowserRouter>
                     <ThemeProvider>
                         <Loading />
@@ -67,13 +66,8 @@ root.render(
                                     <Route path="websettings" element={<Websettings />} />
                                 </Route>
                             </Route>
-                            <Route path="/webspaces/:storeid" element={<Wrapper />}>
-                                <Route path="" element={<Dashboard />} />
-                                <Route path="pages" element={<Pages />} />
-                                <Route path="report" element={<Report />} />
-                                <Route path="websettings" element={<Websettings />} />
-                            </Route>
                             <Route path="/signin" element={<Signin />} />
+                            <Route path="/Signup" element={<Signup />} />
                             {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
                         </Routes>
                     </ThemeProvider>
