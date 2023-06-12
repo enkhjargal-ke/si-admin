@@ -14,7 +14,7 @@ const Signin = ({ auth, setIsFirstLogin }) => {
 
     const userInfo = watch();
 
-    const userHandle = async (data) =>{
+    const userHandle = async (data) => {
         const { success, user, message } = await auth.signIn(data.email, data.password);
         if (success) {
             if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
