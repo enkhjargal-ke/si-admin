@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { Radio, Space } from 'antd';
+import RadioComponent from "components/library/Radio";
 
 const RadioInput = ({ label, options }) => {
     const [value, setValue] = React.useState(0);
@@ -16,7 +17,7 @@ const RadioInput = ({ label, options }) => {
             <Radio.Group onChange={onChange} value={value}>
                 <Space direction="vertical">
                     {options.map((op, i) => (
-                        <Radio value={i} key={i}>{op}</Radio>
+                        <RadioComponent value={i} key={i}>{op}</RadioComponent>
                     ))}
                 </Space>
             </Radio.Group>

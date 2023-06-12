@@ -12,3 +12,9 @@ export const PasswordInput = React.forwardRef(function Search(props, ref) {
   return <Input.Password {...props} ref={ref} />
 });
 
+const { TextArea } = Input;
+
+export const TextAreaInputComponent = React.forwardRef(function Search(props, ref) {
+  return <TextArea {...props} ref={ref} />
+});
+

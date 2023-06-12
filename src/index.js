@@ -19,6 +19,7 @@ import Wrapper from 'pages/storefront/components/Wrapper';
 import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
 import configJson from './config.json'
+import Report from 'pages/storefront/Report';
 window.urls = {...configJson}
 
 export const queryClient = new QueryClient({
@@ -64,6 +65,7 @@ root.render(
                                     <Route path="" element={<Dashboard />} />
                                     <Route path="pages" element={<Pages />} />
                                     <Route path="websettings" element={<Websettings />} />
+                                    <Route path="report" element={<Report />} />
                                 </Route>
                             </Route>
                             <Route path="/signin" element={<Signin />} />
