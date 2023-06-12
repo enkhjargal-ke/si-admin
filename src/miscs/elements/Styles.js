@@ -100,7 +100,7 @@ export const AppWrapperStyle = styled.div`
 `
 
 export const InputStyle = styled.div`
-  margin-bottom:25px;
+  margin-bottom:${props=>props.marginnon==="true"?`5px`:`25px`};
   .label{
       color:${props=>props.theme.textColor};
       font-weight:500;

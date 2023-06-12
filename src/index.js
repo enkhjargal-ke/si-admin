@@ -13,7 +13,8 @@ import Loading from 'miscs/Loading';
 import Dashboard from 'pages/storefront/Dashboard';
 import LandingPage from 'pages/general/LandingPage';
 import ProfilePage from 'pages/general/ProfilePage';
-import SigninPage from 'pages/_auth/signPage/index';
+import Signin from 'pages/_auth/Signin';
+import Signup from "pages/_auth/Signup";
 import Wrapper from 'pages/storefront/components/Wrapper';
 import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
@@ -65,7 +66,8 @@ root.render(
                                     <Route path="websettings" element={<Websettings />} />
                                 </Route>
                             </Route>
-                            <Route path="/signin" element={<SigninPage />} />
+                            <Route path="/signin" element={<Signin />} />
+                            <Route path="/Signup" element={<Signup />} />
                             {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
                         </Routes>
                     </ThemeProvider>
