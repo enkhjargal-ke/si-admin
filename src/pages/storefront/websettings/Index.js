@@ -11,6 +11,7 @@ import Table from "components/Table"
 import SelectColor from './SelectColor'
 import { MailOutlined } from '@ant-design/icons';
 import Menu from "components/library/Menu"
+import SelectFont from './SelectFont'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
@@ -142,6 +143,28 @@ const Items = {
           title: 'Өнгөний утга',
           dataIndex: 'value',
           key: 'value',
+        },
+      ]
+    }
+  },
+  font: {
+    actionComp: (props) => <SelectFont {...props} />,
+    table: {
+      columns: [
+        {
+          title: 'Нэрлэх',
+          dataIndex: 'key',
+          key: 'key',
+        },
+        {
+          title: 'Фонтны утга',
+          dataIndex: 'value',
+          key: 'value',
+        },
+        {
+          title: 'Холбоос (url)',
+          dataIndex: 'url',
+          key: 'url',
         },
       ]
     }

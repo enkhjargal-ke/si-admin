@@ -9,7 +9,6 @@ import messageAlert from "miscs/MessageAlert";
 import { ColorPicker } from 'antd';
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
-import Select from "components/library/Select"
 // import { Input } from "antd"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
@@ -27,27 +26,28 @@ const SelectColor = ({ parentData, handle, selected }) => {
 
     const info = watch()
 
-    // React.useEffect(()=>{
-    //     reset(selected.data)
-    // },[selected])
+    React.useEffect(() => {
+        reset(selected.data)
+    }, [selected])
 
     const submitHandle = (data) => {
         let bodyData;
-        const resource = parentData.renderData?.resource??[]
-        if(selected.type === "delete"){
-            bodyData = {...parentData, renderData: { ...parentData.renderData, resource: resource.filter(item => item.url !== selected.data?.url) }}
-        }else if(selected.type === "edit"){
+        const color = parentData.renderData?.color ?? []
+        if (selected.type === "delete") {
+            bodyData = { ...parentData, renderData: { ...parentData.renderData, color: color.filter(item => item.key !== selected.data?.key) } }
+        } else if (selected.type === "edit") {
             bodyData = {
-                ...parentData, renderData: 
-                { ...parentData.renderData, 
-                    resource: [...resource.filter(item => item.url !== selected.data?.url), data ]
+                ...parentData, renderData:
+                {
+                    ...parentData.renderData,
+                    color: [...color.filter(item => item.key !== selected.data?.key), data]
                 }
             }
-        }else{
-            bodyData = {...parentData, renderData: { ...parentData.renderData, resource: [ ...resource, data] }}
+        } else {
+            bodyData = { ...parentData, renderData: { ...parentData.renderData, color: [...color, data] } }
         }
 
-        mutate( bodyData,
+        mutate(bodyData,
             {
                 onSuccess: (data) => {
                     handle(false)
@@ -56,10 +56,11 @@ const SelectColor = ({ parentData, handle, selected }) => {
                     queryClient.setQueryData(['web', data.id], data)
                 }
             })
-            
+
     }
 
     const handleChange = (name, value) => {
+        console.log(name)
         clearErrors(name)
         setValue(name, value)
     }
@@ -69,37 +70,39 @@ const SelectColor = ({ parentData, handle, selected }) => {
             <form onSubmit={handleSubmit(submitHandle)} >
                 <div className='handle_body'>
                     <InputStyle className='inputs_parent'>
-                        <div className='label'>Холбоос `Link`</div>
+                        <div className='label'>Өнгөний нэр</div>
                         <Input
                             {...register("key", { required: true })}
                             value={info?.key}
                             status={errors.key ? `error` : ``}
                             onChange={el => handleChange(el.target.name, el.target.value)}
-                            placeholder="https://example.com"
+                            placeholder="Жишээ нь: Хар"
                         />
                         <div className='err_message'>{errors.key?.message}</div>
                     </InputStyle>
-
                     <InputStyle className='inputs_parent'>
-                        <div className='label'>Холбоос `Link`</div>
+                        <div className='label'>Өнгөний код</div>
                         <div>
-                            <ColorPicker />
+                            <ColorPicker
+                                value={info?.value}
+                                onChange={(_, value) => handleChange("value", value)}
+                            />
                             <Input
                                 {...register("value", { required: true })}
                                 value={info?.value}
                                 status={errors.value ? `error` : ``}
                                 onChange={el => handleChange(el.target.name, el.target.value)}
-                                placeholder="https://example.com"
+                                placeholder="Жишээ нь: #000"
                             />
                         </div>
                         <div className='err_message'>{errors.value?.message}</div>
                     </InputStyle>
 
-                    
+
                 </div>
                 <div className='button_par'>
                     <Button loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>
-                        {selected.type==="delete"?"Устгах":"Хадгалах"}
+                        {selected.type === "delete" ? "Устгах" : "Хадгалах"}
                     </Button>
                 </div>
             </form>

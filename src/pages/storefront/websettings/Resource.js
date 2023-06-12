@@ -31,27 +31,28 @@ const Resource = ({ parentData, handle, selected }) => {
 
     const info = watch()
 
-    React.useEffect(()=>{
+    React.useEffect(() => {
         reset(selected.data)
-    },[selected])
+    }, [selected])
 
     const submitHandle = (data) => {
         let bodyData;
-        const resource = parentData.renderData?.resource??[]
-        if(selected.type === "delete"){
-            bodyData = {...parentData, renderData: { ...parentData.renderData, resource: resource.filter(item => item.url !== selected.data?.url) }}
-        }else if(selected.type === "edit"){
+        const resource = parentData.renderData?.resource ?? []
+        if (selected.type === "delete") {
+            bodyData = { ...parentData, renderData: { ...parentData.renderData, resource: resource.filter(item => item.url !== selected.data?.url) } }
+        } else if (selected.type === "edit") {
             bodyData = {
-                ...parentData, renderData: 
-                { ...parentData.renderData, 
-                    resource: [...resource.filter(item => item.url !== selected.data?.url), data ]
+                ...parentData, renderData:
+                {
+                    ...parentData.renderData,
+                    resource: [...resource.filter(item => item.url !== selected.data?.url), data]
                 }
             }
-        }else{
-            bodyData = {...parentData, renderData: { ...parentData.renderData, resource: [ ...resource, data] }}
+        } else {
+            bodyData = { ...parentData, renderData: { ...parentData.renderData, resource: [...resource, data] } }
         }
 
-        mutate( bodyData,
+        mutate(bodyData,
             {
                 onSuccess: (data) => {
                     handle(false)
@@ -60,7 +61,7 @@ const Resource = ({ parentData, handle, selected }) => {
                     queryClient.setQueryData(['web', data.id], data)
                 }
             })
-            
+
     }
 
     const handleChange = (name, value) => {
@@ -99,7 +100,7 @@ const Resource = ({ parentData, handle, selected }) => {
                 </div>
                 <div className='button_par'>
                     <Button loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>
-                        {selected.type==="delete"?"Устгах":"Хадгалах"}
+                        {selected.type === "delete" ? "Устгах" : "Хадгалах"}
                     </Button>
                 </div>
             </form>

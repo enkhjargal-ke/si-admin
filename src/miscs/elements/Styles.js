@@ -101,6 +101,13 @@ export const AppWrapperStyle = styled.div`
 
 export const InputStyle = styled.div`
   margin-bottom:25px;
+  .ant-color-picker-trigger{
+    width: 100%;
+    .ant-color-picker-color-block{
+      width: 100%;
+      height: 100%;
+    }
+  }
   .label{
       color:${props=>props.theme.textColor};
       font-weight:500;
