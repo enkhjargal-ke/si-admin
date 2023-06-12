@@ -17,7 +17,6 @@ const NumberInput = ({ label, size, placeholder }) => {
 export default NumberInput
 
 const Container = styled.div`
-margin-bottom:25px;
 width: 100%;
   .label{
       color:${props => props.theme.textColor};

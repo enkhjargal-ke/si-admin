@@ -1,24 +1,20 @@
-import { Select } from "antd";
+import SelectComponent from "components/library/Select";
 import React from "react";
 import styled from "styled-components";
 
-const SelectInput = ({ label, width, size }) => {
+const SelectInput = ({ label, width, size, options }) => {
     const onChange = (value) => {
         console.log(`selected ${value}`);
     };
     return (
         <Container>
             {label && <div className="label">{label}</div>}
-            <Select
+            <SelectComponent
                 size={size}
-                defaultValue="lucy"
+                defaultValue={options[0]}
                 style={{ width: width }}
                 allowClear
-                options={[
-                    { value: 'jack', label: 'Jack' },
-                    { value: 'lucy', label: 'Lucy' },
-                    { value: 'Yiminghe', label: 'yiminghe' }
-                ]}
+                options={options}
                 onChange={onChange}
             />
         </Container>
@@ -28,7 +24,6 @@ const SelectInput = ({ label, width, size }) => {
 export default SelectInput
 
 const Container = styled.div`
-margin-bottom:25px;
 width: 100%;
   .label{
       color:${props => props.theme.textColor};
