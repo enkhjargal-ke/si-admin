@@ -13,7 +13,7 @@ export default [
     { name: 'Урамшуулал', path: '#', icon: MdOutlineDiscount },
     { name: 'Хүргэлт', path: '#', icon: TbTruckDelivery },
     { name: 'Хэрэглэгч', path: '#', icon: AiOutlineUser },
-    { name: 'Тайлан', path: '#', icon: TbReportAnalytics },
+    { name: 'Тайлан', path: 'report', icon: TbReportAnalytics },
     // { name: 'Гарын авлага', path: '', icon: AiOutlineUser },
     { name: 'Тохиргоо', path: 'websettings', icon: AiOutlineSetting },
 ]

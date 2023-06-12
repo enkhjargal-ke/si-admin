@@ -7,3 +7,8 @@ const InputComponent = (props) => {
 }
 
 export default InputComponent
+
+
+export const PasswordInput = (props) => {
+  return <Input.Password {...props} />
+}
