@@ -20,7 +20,9 @@ const Signin = () => {
     const userInfo = watch();
 
     const userHandle = async (data) =>{
-        const { success, user, message } = await auth.signIn(data.email, data.password);
+        const { success, user, message, type } = await auth.signIn(data.email, data.password);
+        console.log(type, " heeey")
+       
         if (success) {
             if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
                 // setIsFirstLogin(true)
@@ -30,7 +32,12 @@ const Signin = () => {
                 navigate("/")
             }
         } else {
-            messageAlert(message, 'error')
+            if(type === "UserNotConfirmedException"){
+                messageAlert(message, 'error')
+                //modal open
+            }else{
+                messageAlert(message, 'error')
+            }
         }
     }
 

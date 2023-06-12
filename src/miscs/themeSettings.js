@@ -34,6 +34,7 @@ export const getToastSettings = () => {
     const settings = {
         position: 'top-right',
         toastOptions: {
+            duration: 5000,
             success: {
                 iconTheme: {
                     primary: '#0A9D5B'

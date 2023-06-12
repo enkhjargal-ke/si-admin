@@ -1,5 +1,6 @@
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
+import axios from 'axios';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 Amplify.configure({ Auth: AwsConfigAuth });
@@ -33,10 +34,17 @@ export const ProvideAuth = ({ children }) => {
             setIsAuthenticated(true);
             return { success: true, user: user };
         } catch (error) {
-            return {
-                success: false,
-                message: error.message,
-            };
+            const confirm = JSON.parse(JSON.stringify(error))?.code
+
+            console.log(error)
+            if(confirm === "UserNotConfirmedException"){
+                return { success: false, message: "Баталгаажуулалт хийгдээгүй хэрэглэгч байна", type:confirm}
+            }else if (confirm === "NotAuthorizedException"){
+                return {success: false, message: "Нэвтрэх нэр эсвэл нууц үг буруу байна", };
+            }else{
+                return {success: false, message: error.message};
+            }
+            
         }
     };
 
@@ -53,19 +61,31 @@ export const ProvideAuth = ({ children }) => {
         }
     };
 
-    const signUp = async (username, password) => {
-        // try {
-        //     const { user } = await Auth.signUp({
-        //         username,
-        //         password,
-        //         // autoSignIn: {
-        //         //     // optional - enables auto sign in after user is confirmed
-        //         //     enabled: true,
-        //         // },
-        //     });
-        // } catch (error) {
-        //     console.log('error signing up:', error);
-        // }
+    const signUp = async (data) => {
+        try {
+            // const res = await axios.post(window.urls.auth + 'auth/signup', data)
+            // if(res.data.success){
+            //     // const user = await signIn(data.phoneNumber, data.password);
+            //     setUser(user)
+            //     setIsAuthenticated(true);
+            //     return { success: true, user: user, message: res.data.message };
+            // }else{
+            //     return {
+            //         success: false,
+            //         message: "Алдаа гарлаа",
+            //     };
+            // }
+            // const res = await axios.post(window.urls.auth + 'auth/start_confirmation', data)
+            // const res = await axios.post(window.urls.auth + 'auth/signup', data)
+
+            
+            
+        } catch (error) {
+            return {
+                success: false,
+                message: error.message,
+            };
+        }
     };
 
     const completeNewPassword = async (username, oldPassword, newPassword) => {

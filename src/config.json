@@ -1,3 +1,4 @@
 {
-    "web": "https://config-service.siro.mn/"
+    "web": "https://config-service.siro.mn/",
+    "auth": "https://admin-auth-service.siro.mn/"
 }

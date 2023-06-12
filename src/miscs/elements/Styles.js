@@ -100,6 +100,7 @@ export const AppWrapperStyle = styled.div`
 `
 
 export const InputStyle = styled.div`
+width:100%;
   margin-bottom:25px;
   .label{
       color:${props=>props.theme.textColor};

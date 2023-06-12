@@ -1,14 +1,14 @@
 import React from "react"
 import { Input } from "antd";
 
+const InputComponent = React.forwardRef(function Search(props, ref) {
+  return <Input {...props} ref={ref}/>
+});
 
-const InputComponent = (props) => {
-  return <Input {...props} />
-}
-
-export default InputComponent
+export default InputComponent;
 
 
-export const PasswordInput = (props) => {
-  return <Input.Password {...props} />
-}
+export const PasswordInput = React.forwardRef(function Search(props, ref) {
+  return <Input.Password {...props} ref={ref} />
+});
+

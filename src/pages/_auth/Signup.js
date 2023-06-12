@@ -1,14 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Container, Addition } from './Style'
 import { useAuth } from 'hooks/useAuth';
 import { useForm } from 'react-hook-form'
 import Button from 'components/library/Button';
 import Input, { PasswordInput } from 'components/library/Input';
-// import { Input } from 'antd'
+import Modal from "components/library/Modal"
 import { InputStyle } from 'miscs/elements/Styles'
 import messageAlert from "miscs/MessageAlert"
 import { useNavigate } from 'react-router-dom';
 import styled from "styled-components"
+import axios from 'axios';
 
 // const initial = { email: '', password: '' }
 
@@ -16,6 +17,8 @@ const initial = { firstName: '', lastName:'', email:'', phoneNumber: '', passwor
 
 const Signup = () => {
     const auth = useAuth();
+    const [ userData, setUser ] = useState({})
+    const [ openModal, setOpenModal ] = useState(false)
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, setError } = useForm({
         defaultValues: initial
@@ -24,7 +27,6 @@ const Signup = () => {
     const userInfo = watch();
 
     const userHandle = async (data) => {
-        console.log(data, "data ->")
         if(userInfo.passwordrepeat !== userInfo.password){
             setError("passwordrepeat", { type: 'manual', message: "Нууц үг адил биш байна" })
         }else if (userInfo.phoneNumber.length !== 8){
@@ -32,30 +34,57 @@ const Signup = () => {
         }else if (userInfo.password.length < 8){
             setError("passwordrepeat", { type: 'manual', message: "8-аас дээш урттай байх ёстой" })
         }else{
-            // const { success, user, message } = await auth.signIn(data.email, data.password);
-            const {success, message} = await auth.signUp(data);
+            try{
+                const res = await axios.post(window.urls.auth + 'auth/signup', data)
+                if(res.data.success){
+                    const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', {phoneNumber: res.data.data.user.phoneNumber})
+                    if(confirm.data.success){
+                        messageAlert(res.data.message)
+                        messageAlert(confirm.data.message)
+                        setOpenModal(true)
+                        setUser({ ...res.data.data?.user, password: userInfo.password})
+                    }
+                }else{
+                    messageAlert(res.data.message, 'error')
+                }
+            }catch(err){
+                messageAlert(err.message, 'error')
+            }
+        }
+    }
+
+    const confirmHandle = async () => {
+        try{
+            await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userData.phoneNumber, code: "000000" })
+            const { success, message } = await auth.signIn(userData.phoneNumber, userData.password);
             if (success) {
+                messageAlert("Амжилттай нэвтэрлээ")
                 navigate("/")
-                messageAlert("Амжилттай бүртгэгдлээ")
             } else {
                 messageAlert(message, 'error')
             }
+        }catch(err){
+            messageAlert(err.message)
         }
-
         
     }
-
-    console.log(userInfo)
 
     const handleChange = (name, value) => {
         clearErrors(name)
         setValue(name, value)
     }
 
-    console.log(errors.passwordrepeat)
-
     return (
         <Container>
+            <Modal
+                title="Баталгаажуулах код оруулах"
+                open={openModal}
+                footer={null}
+                onCancel={() => setOpenModal(false)}
+            >
+                <div onClick={confirmHandle}>batalgaajlaaa</div>
+            </Modal>
+
             <SignupStyle className='middle_body'>
                 <div className='input_body'>
                     <div className="title"><div className="text">Бүртгүүлэх</div></div>
