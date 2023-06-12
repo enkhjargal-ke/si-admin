@@ -4,7 +4,6 @@ import { useAuth } from 'hooks/useAuth';
 import { useForm } from 'react-hook-form'
 import Button from 'components/library/Button';
 import Input, { PasswordInput } from 'components/library/Input';
-import Modal from "components/library/Modal"
 import { InputStyle } from 'miscs/elements/Styles'
 import messageAlert from "miscs/MessageAlert"
 import { useNavigate } from 'react-router-dom';

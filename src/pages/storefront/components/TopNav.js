@@ -14,7 +14,8 @@ const TopNav = () => {
     return (
         <Container>
             <div className='logo_par'>
-                <img src={`/img/test/one.jpg`} alt='logo' />
+                {/* <img src={`/img/test/one.jpg`} alt='logo' /> */}
+                <img src={`https://tse1.mm.bing.net/th?id=OIP.jsNn-cz17xZ4GW8u0MKEwwHaBj&pid=Api&P=0&h=180`} alt='logo' />
             </div>
             <div className='right_sector'>
                 <div className='search_inp'>
@@ -47,10 +48,12 @@ const Container = styled.div`
     border-radius:8px;
     border: 1px solid ${props => props.theme.sectionBorderColor};
     .logo_par{
+        display:flex;
+        align-items:center;
+        justify-content:center;
         width:${props => props.theme.leftMenuWidth}px;
-        // padding:10px;
         img{
-            width:100%;
+            width:70%;
             height:auto;
             max-height:100%;
             object-fit:cover;

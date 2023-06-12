@@ -10,12 +10,10 @@ import { useForm } from 'react-hook-form';
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 const ProfilePage = () => {
-
     const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch } = useForm({
         defaultValues: initial
     })
     const userInfo = watch();
-    console.log(userInfo, "whatt");
 
     const handleChange = (name, value) => {
         console.log(name)

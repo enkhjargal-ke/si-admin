@@ -12,8 +12,11 @@ export default [
     { name: 'Бүтээгдэхүүн', path: '#', icon: BsBox },
     { name: 'Урамшуулал', path: '#', icon: MdOutlineDiscount },
     { name: 'Хүргэлт', path: '#', icon: TbTruckDelivery },
-    { name: 'Хэрэглэгч', path: '#', icon: AiOutlineUser },
+    { name: 'Хэрэглэгч', path: 'users', icon: AiOutlineUser },
     { name: 'Тайлан', path: 'report', icon: TbReportAnalytics },
     // { name: 'Гарын авлага', path: '', icon: AiOutlineUser },
+    { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn/', icon: AiOutlineSetting },
     { name: 'Тохиргоо', path: 'websettings', icon: AiOutlineSetting },
 ]
+
+//https://builder.siro.mn

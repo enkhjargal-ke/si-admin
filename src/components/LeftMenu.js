@@ -12,6 +12,8 @@ const LeftMenu = ({ menuData, store }) => {
 
   const useLink = (item) => {
     if (item._back) return navigate("/")
+    if (item.push)
+      return window.open(item.path, '_blank');
     if (store)
       return navigate(`/webspaces/${storeid}${item.path ? `/` : ``}${item.path}`)
 
