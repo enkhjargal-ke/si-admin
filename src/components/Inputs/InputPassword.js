@@ -14,10 +14,10 @@ const InputPassword = ({ label, placeholder }) => {
 export default InputPassword
 
 const Container = styled.div`
-width: 100%;
-.label{
-    color:${props => props.theme.textColor};
-    font-weight:500;
-    margin-bottom:8px;
-}
+    width: 100%;
+    .label{
+        color:${props => props.theme.textColor};
+        font-weight:500;
+        margin-bottom:8px;
+    }
 `

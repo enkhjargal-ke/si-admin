@@ -5,6 +5,6 @@ import { TbBusinessplan } from "react-icons/tb"
 
 export default [
     { name: 'Бүтээгдэхүүн', path: '', icon: BsBox },
-    { name: 'Plan', path: '#', icon: TbBusinessplan },
+    { name: 'Plan', path: 'plan', icon: TbBusinessplan },
     { name: 'Хэрэглэгч', path: 'profile', icon: AiOutlineUser },
 ]

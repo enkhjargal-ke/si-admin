@@ -1,31 +1,31 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
 import { Link } from 'react-router-dom';
+import axios from "axios"
 import { Container, Addition } from './Style'
 import { useForm } from 'react-hook-form'
 import Input, { PasswordInput } from 'components/library/Input'
 import { InputStyle } from 'miscs/elements/Styles'
 import Button from 'components/library/Button';
 import messageAlert from "miscs/MessageAlert"
+import Confirm from './Confirm';
 import { useNavigate } from 'react-router-dom';
 
 const Signin = () => {
+    const [ openModal, setOpenModal ] = useState(false)
     const auth = useAuth();
     const navigate = useNavigate();
     const { register, handleSubmit, formState:{ errors }, clearErrors, setValue, watch  } = useForm({
-            defaultValues: { email:'', password:'' }
+            defaultValues: { username:'', password:'' }
     })
 
     const userInfo = watch();
 
     const userHandle = async (data) =>{
-        const { success, user, message, type } = await auth.signIn(data.email, data.password);
-        console.log(type, " heeey")
-       
+        const { success, user, message, type } = await auth.signIn(data.username, data.password);
         if (success) {
             if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
-                // setIsFirstLogin(true)
                 messageAlert("Change your password to continue", success)
             } else {
                 messageAlert("Successfully signed in", 'success')
@@ -34,7 +34,7 @@ const Signin = () => {
         } else {
             if(type === "UserNotConfirmedException"){
                 messageAlert(message, 'error')
-                //modal open
+                setOpenModal(true)
             }else{
                 messageAlert(message, 'error')
             }
@@ -42,9 +42,32 @@ const Signin = () => {
     }
 
     
+    const confirmHandle = async () => {
+        try{
+            const res = await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo.username, code: "000000" })
+            if(res.data.success){
+                try{
+                    const { success, message } = await auth.signIn(userInfo.username, userInfo.password);
+                    if (success) {
+                        messageAlert("Амжилттай нэвтэрлээ")
+                        navigate("/")
+                    } else {
+                        messageAlert(message, 'error')
+                    }
+                }catch(err){
+                    messageAlert(err.message, 'error')
+                }
+            }else{
+                messageAlert(res.data.message, 'error')
+            }
+        }catch(err){
+            messageAlert(err.message, 'error')
+        }
+    }
 
     return (
         <Container >
+            <Confirm question={true} openModal={openModal} confirmHandle={confirmHandle} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
             <div className='middle_body'>
                 <div className='input_body'>
                     <div className="title"><div className="text">Нэвтрэх</div></div>
@@ -52,12 +75,12 @@ const Signin = () => {
                         <InputStyle>
                             <div className="label">Нэвтрэх нэр</div>
                             <Input
-                                {...register("email", { required: true })}
-                                value={userInfo?.email}
-                                className={errors.email ? `err_style` : ``}
+                                {...register("username", { required: true })}
+                                value={userInfo?.username}
+                                status={errors.username ? `error`: ``}
                                 onChange={el => setValue(el.target.name, el.target.value)}
                                 size="middle"
-                                placeholder="Email" 
+                                placeholder="Утасны дугаар" 
                             />
                         </InputStyle>
                         <InputStyle marginnon="true">
@@ -65,7 +88,7 @@ const Signin = () => {
                             <PasswordInput
                                 {...register("password", { required: true })}
                                 onChange={el => setValue(el.target.name, el.target.value)}
-                                className={errors.password ? `err_style` : ``}
+                                status={errors.password ? `error`: ``}
                                 size="middle"
                                 placeholder="password" 
                             />

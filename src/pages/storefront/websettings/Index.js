@@ -40,11 +40,11 @@ const Index = () => {
     <Container>
       <HeadTitle><div className='text'>Үндсэн тохиргоо</div></HeadTitle>
       <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} />
-      <Table isLoading={isLoading} handle={handle}
-        childData={{ parentData: data }}
-        data={isLoading ? [] : data?.renderData ? [...(data?.renderData[current]??[]).map((prev, key) => ({...prev, id:key}) )] : null }
+      <Table
+        isLoading={isLoading}
+        handle={handle}
+        data={isLoading ? [] : data?.renderData ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))] : null}
         TableData={Items[current]?.table}
-        title="Вэбийн нэмэлт сан"
       />
       <Modal
         title="Шинэ сайт нээх"
@@ -53,7 +53,6 @@ const Index = () => {
         onCancel={() => setModalOpen({ isOpen: false })}
       >
         {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}
-        {/* {<Items[current] selected={modalOpen} parentData={data} handle={handle} />} */}
       </Modal>
     </Container>
   )

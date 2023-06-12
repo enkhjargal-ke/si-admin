@@ -6,10 +6,8 @@ import { MdDelete, MdEdit } from "react-icons/md"
 import styled from "styled-components";
 
 const ConfigColors = ({ data, TableData = {}, handle, isLoading}) => {
-    console.log(data)
     return (
         <div>
-            
             <Table title={() => <ActionStyle><Button onClick={() => handle(true, 'add')} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle>} 
                 bordered 
                 loading={isLoading}

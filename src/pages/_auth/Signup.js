@@ -8,10 +8,9 @@ import Modal from "components/library/Modal"
 import { InputStyle } from 'miscs/elements/Styles'
 import messageAlert from "miscs/MessageAlert"
 import { useNavigate } from 'react-router-dom';
+import Confirm from './Confirm';
 import styled from "styled-components"
 import axios from 'axios';
-
-// const initial = { email: '', password: '' }
 
 const initial = { firstName: '', lastName:'', email:'', phoneNumber: '', password:"", passwordrepeat: ""  }
 
@@ -36,7 +35,7 @@ const Signup = () => {
         }else{
             try{
                 const res = await axios.post(window.urls.auth + 'auth/signup', data)
-                if(res.data.success){
+                if(res.data.success === true){
                     const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', {phoneNumber: res.data.data.user.phoneNumber})
                     if(confirm.data.success){
                         messageAlert(res.data.message)
@@ -45,28 +44,39 @@ const Signup = () => {
                         setUser({ ...res.data.data?.user, password: userInfo.password})
                     }
                 }else{
-                    messageAlert(res.data.message, 'error')
+                    if(res.data.errors && (res.data.errors??[]).length > 0){
+                        res.data.errors.forEach(item => setError(item.field, { type: 'manual', message: item.message}))
+                    }else{
+                        messageAlert(res.data.message, 'error')
+                    }
                 }
             }catch(err){
                 messageAlert(err.message, 'error')
             }
         }
     }
-
+    // ene function iig 1 bolgoh
     const confirmHandle = async () => {
         try{
-            await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userData.phoneNumber, code: "000000" })
-            const { success, message } = await auth.signIn(userData.phoneNumber, userData.password);
-            if (success) {
-                messageAlert("Амжилттай нэвтэрлээ")
-                navigate("/")
-            } else {
-                messageAlert(message, 'error')
+            const res = await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userData.phoneNumber, code: "000000" })
+            if(res.data.success){
+                try{
+                    const { success, message } = await auth.signIn(userData.phoneNumber, userData.password);
+                    if (success) {
+                        messageAlert("Амжилттай нэвтэрлээ")
+                        navigate("/")
+                    } else {
+                        messageAlert(message, 'error')
+                    }
+                }catch(err){
+                    messageAlert(err.message, 'error')
+                }
+            }else{
+                messageAlert(res.data.message, 'error')
             }
         }catch(err){
-            messageAlert(err.message)
+            messageAlert(err.message, 'error')
         }
-        
     }
 
     const handleChange = (name, value) => {
@@ -76,14 +86,7 @@ const Signup = () => {
 
     return (
         <Container>
-            <Modal
-                title="Баталгаажуулах код оруулах"
-                open={openModal}
-                footer={null}
-                onCancel={() => setOpenModal(false)}
-            >
-                <div onClick={confirmHandle}>batalgaajlaaa</div>
-            </Modal>
+            <Confirm setOpenModal={setOpenModal} openModal={openModal} confirmHandle={confirmHandle} question={false} />
 
             <SignupStyle className='middle_body'>
                 <div className='input_body'>
@@ -124,6 +127,7 @@ const Signup = () => {
                                     placeholder="И-мэйл хаяг..."
                                     type="email"
                                 />
+                                <div className='err_message'>{errors.email?.message}</div>
                             </InputStyle>
                             <InputStyle >
                                 <div className="label">Утасны дугаар</div>

@@ -17,14 +17,14 @@ export const ProvideAuth = ({ children }) => {
 
     useEffect(() => {
         Auth.currentAuthenticatedUser()
-            .then((res) => {
-                setUser(res)
-                setIsAuthenticated(true);
-            }).catch(() => {
-                console.log("")
-            }).finally(() => {
-                setIsLoading(false)
-            })
+        .then((res) => {
+            setUser(res)
+            setIsAuthenticated(true);
+        }).catch(() => {
+            console.log("")
+        }).finally(() => {
+            setIsLoading(false)
+        })
     }, []);
 
     const signIn = async (username, password) => {
@@ -35,8 +35,7 @@ export const ProvideAuth = ({ children }) => {
             return { success: true, user: user };
         } catch (error) {
             const confirm = JSON.parse(JSON.stringify(error))?.code
-
-            console.log(error)
+            
             if(confirm === "UserNotConfirmedException"){
                 return { success: false, message: "Баталгаажуулалт хийгдээгүй хэрэглэгч байна", type:confirm}
             }else if (confirm === "NotAuthorizedException"){
@@ -61,7 +60,7 @@ export const ProvideAuth = ({ children }) => {
         }
     };
 
-    const signUp = async (data) => {
+    const signUp = async () => {
         try {
             // const res = await axios.post(window.urls.auth + 'auth/signup', data)
             // if(res.data.success){
