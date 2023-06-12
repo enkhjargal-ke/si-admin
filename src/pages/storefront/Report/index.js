@@ -20,7 +20,10 @@ const Report = () => {
                 <TextInput label="Text" size="middle" placeholder="placeholder" />
                 <TextAreaInput label="Textarea" placeholder="placeholder" size="middle" />
                 <NumberInput label="Тоо хэмжээ" size="middle" placeholder="9911****" />
-                <SelectInput label="Select" size="middle" />
+                <SelectInput label="Select" size="middle" options={[
+                    { value: 'Dark mode', label: 'Dark mode' },
+                    { value: 'Light mode', label: 'Light mode' }
+                ]} />
                 <RadioInput label="Radio" options={options} />
                 <CheckboxInput label="Checkbox" options={options} />
                 <UploadImage label="Зураг" />

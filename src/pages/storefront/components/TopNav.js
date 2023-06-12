@@ -23,12 +23,12 @@ const TopNav = () => {
                 </div>
                 <div className='profile_sector'>
                     <div className='noficiation'><IoNotificationsOutline /></div>
-                    <Link to="/profile">
+                    {/* <Link to="/profile">
                         <div className='profile'>
                             <NameLetter data={user} sm />
                             <div className='name'>{user?.username}</div>
                         </div>
-                    </Link>
+                    </Link> */}
                 </div>
             </div>
 
