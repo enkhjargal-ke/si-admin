@@ -42,7 +42,7 @@ const Signin = () => {
                 <div className='input_body'>
                     <div className="title"><div className="text">Нэвтрэх</div></div>
                     <form onSubmit={handleSubmit(userHandle)}>
-                        <InputStyle >
+                        <InputStyle>
                             <div className="label">Нэвтрэх нэр</div>
                             <Input
                                 {...register("email", { required: true })}

@@ -21,7 +21,7 @@ const LandingPage = () => {
 
     return (
         <Container>
-            <HeadTitle >
+            <HeadTitle>
                 <div className='text'>Бүтээгдэхүүн</div>
                 <Button onClick={() => setModalOpen(true)} width={80}>Нэмэх</Button>
             </HeadTitle>

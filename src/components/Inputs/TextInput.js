@@ -1,12 +1,12 @@
 import styled from 'styled-components'
 import React from "react";
-import { Input } from 'antd';
+import InputComponent from 'components/library/Input';
 
 const TextInput = ({ label, size, placeholder }) => {
     return (
         <Container>
             {label && <div className="label">{label}</div>}
-            <Input size={size} placeholder={placeholder} />
+            <InputComponent size={size} placeholder={placeholder} />
         </Container>
     )
 }
@@ -14,7 +14,6 @@ const TextInput = ({ label, size, placeholder }) => {
 export default TextInput
 
 const Container = styled.div`
-margin-bottom:25px;
 width: 100%;
   .label{
       color:${props => props.theme.textColor};

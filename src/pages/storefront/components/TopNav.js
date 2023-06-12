@@ -5,32 +5,35 @@ import { BiSearch } from "react-icons/bi"
 import { NameLetter } from "components/LeftMenu"
 import { useAuth } from 'hooks/useAuth'
 import { IoNotificationsOutline } from "react-icons/io5"
+import { Link } from 'react-router-dom'
 
 const TopNav = () => {
-//   let { storeid } = useParams();
-  const { user } = useAuth();
+    //   let { storeid } = useParams();
+    const { user } = useAuth();
 
-  return (
-    <Container>
-      <div className='logo_par'>
-        <img src={`/img/test/one.jpg`} alt='logo' />
-      </div>
-      <div className='right_sector'>
-        <div className='search_inp'>
-            <BiSearch />
-            <input className='search_imp' placeholder='Хайх...' />
-        </div>
-        <div className='profile_sector'>
-            <div className='noficiation'><IoNotificationsOutline /></div>
-            <div className='profile'>
-                <NameLetter data={user} sm />
-                <div className='name'>{user?.username}</div>
+    return (
+        <Container>
+            <div className='logo_par'>
+                <img src={`/img/test/one.jpg`} alt='logo' />
             </div>
-        </div>
-      </div>
-      
-    </Container>
-  )
+            <div className='right_sector'>
+                <div className='search_inp'>
+                    <BiSearch />
+                    <input className='search_imp' placeholder='Хайх...' />
+                </div>
+                <div className='profile_sector'>
+                    <div className='noficiation'><IoNotificationsOutline /></div>
+                    <Link to="/profile">
+                        <div className='profile'>
+                            <NameLetter data={user} sm />
+                            <div className='name'>{user?.username}</div>
+                        </div>
+                    </Link>
+                </div>
+            </div>
+
+        </Container>
+    )
 }
 
 export default TopNav
@@ -44,7 +47,7 @@ const Container = styled.div`
     border-radius:8px;
     border: 1px solid ${props => props.theme.sectionBorderColor};
     .logo_par{
-        width:${props=>props.theme.leftMenuWidth}px;
+        width:${props => props.theme.leftMenuWidth}px;
         // padding:10px;
         img{
             width:100%;
@@ -55,28 +58,31 @@ const Container = styled.div`
         }
     }
     .right_sector{
-        width:calc(100% - ${props=>props.theme.leftMenuWidth}px - ${props=>props.theme.LayoutGap}px);
+        width:calc(100% - ${props => props.theme.leftMenuWidth}px - ${props => props.theme.LayoutGap}px);
         display:flex;
-        padding:5px ${props=>props.theme.mainPadding}px;
+        padding:5px ${props => props.theme.mainPadding}px;
         align-items:center;
         justify-content:space-between;
         .profile_sector{
             display:flex;
             align-items:center;
             gap:20px;
-            .profile{
-                display:flex;
-                align-items:center;
-                gap:10px;
-                .name{
-                    color:${props=>props.theme.textColor};
+            a{
+                text-decoration: none;
+                .profile{
+                    display:flex;
+                    align-items:center;
+                    gap:10px;
+                    .name{
+                        color:${props => props.theme.textColor};
+                    }
                 }
             }
             .noficiation{
                 svg{
                     cursor:pointer;
                     font-size:22px;
-                    color:${props=>props.theme.textColor};
+                    color:${props => props.theme.textColor};
                 }
             }
         }
@@ -86,7 +92,7 @@ const Container = styled.div`
             gap:5px;
             svg{
                 font-size:22px;
-                color:${props=>props.theme.mainColor};
+                color:${props => props.theme.mainColor};
             }
             .search_imp{
                 height:100%;
