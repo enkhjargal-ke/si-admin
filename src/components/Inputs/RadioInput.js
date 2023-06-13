@@ -28,7 +28,6 @@ const RadioInput = ({ label, options }) => {
 export default RadioInput
 
 const Container = styled.div`
-margin-bottom:25px;
 width: 100%;
   .label{
       color:${props => props.theme.textColor};

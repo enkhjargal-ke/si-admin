@@ -120,14 +120,13 @@ const SelectFont = ({ parentData, handle, selected }) => {
 export default SelectFont
 
 const SettingComp = styled.div`
-    padding:35px 0px;
+    padding-top: 30px;
     user-select:none;
     .handle_body{
       display:flex;
       flex-wrap: wrap;
-      gap:20px;
       .inputs_parent{
-        width: calc((100% - 30px) / 2);
+        width: 100%;
       }
     }
     .button_par{

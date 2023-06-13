@@ -11,6 +11,7 @@ export const Button = styled.button`
     position:relative;
     transition:all 0.2s ease;
     color:white;
+    border-radius: 8px;
     svg{
         font-size:20px;
     }
@@ -21,7 +22,7 @@ export const Button = styled.button`
       content: "";
       display: block;
       position: absolute;
-      border-radius: 5px;
+      border-radius: 8px;
       left: 0;
       top:0;
       width: 100%;
@@ -33,7 +34,7 @@ export const Button = styled.button`
   &:active:after {
       box-shadow: 0 0 0 0 ${props => props.theme.mainColor};
       position: absolute;
-      border-radius: 5px;
+      border-radius: 8px;
       left: 0;
       top:0;
       opacity: 0.5;

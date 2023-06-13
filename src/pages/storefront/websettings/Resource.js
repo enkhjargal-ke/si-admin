@@ -111,7 +111,7 @@ const Resource = ({ parentData, handle, selected }) => {
 export default Resource
 
 const SettingComp = styled.div`
-    padding:35px 0px;
+    padding-top: 30px;
     user-select:none;
     .handle_body{
       display:flex;

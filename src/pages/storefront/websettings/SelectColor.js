@@ -82,7 +82,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
                     </InputStyle>
                     <InputStyle className='inputs_parent'>
                         <div className='label'>Өнгөний код</div>
-                        <div>
+                        <div className="picker">
                             <ColorPicker
                                 value={info?.value}
                                 onChange={(_, value) => handleChange("value", value)}
@@ -113,13 +113,16 @@ const SelectColor = ({ parentData, handle, selected }) => {
 export default SelectColor
 
 const SettingComp = styled.div`
-    padding:35px 0px;
+    padding-top: 30px;
     user-select:none;
     .handle_body{
       display:flex;
       gap:30px;
       .inputs_parent{
         width:50%;
+        .picker{
+            display: flex;
+        }
       }
     }
     .button_par{
