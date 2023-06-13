@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
-import { Toaster, resolveValue } from 'react-hot-toast';
+import { Toaster } from 'react-hot-toast';
 
 const getCustomThemeContext = React.createContext();
 

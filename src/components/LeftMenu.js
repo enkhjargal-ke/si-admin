@@ -1,5 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
+import { Navigate } from 'react-router-dom'
 import { MdOutlineKeyboardBackspace, MdLogout } from "react-icons/md"
 import { useLocation, useParams, useNavigate, Link } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
@@ -7,8 +8,8 @@ import { Popover } from 'antd'
 
 const LeftMenu = ({ menuData, store }) => {
   let navigate = useNavigate()
-  let { storeid } = useParams();
   const { user } = useAuth()
+  let { storeid } = useParams();
 
   const useLink = (item) => {
     if (item._back) return navigate("/")
@@ -43,14 +44,30 @@ const LeftMenu = ({ menuData, store }) => {
 export default LeftMenu
 
 const Content = () => {
+  let navigate = useNavigate()
+  const { signOut } = useAuth()
+
+  const linkHandle = async ({out}) =>{
+    console.log(out)
+    if(!out){
+      navigate('profile')
+    }else{
+      const { success } = await signOut()
+      if(success){
+        navigate('/')
+      }
+    }
+  }
+  
   return (
     <PopoverStyle>
-      <Link to="/profile">
+      <div onClick={linkHandle}>
         <div className='list'><p>Profile</p></div>
-      </Link>
-      <Link to="/signin">
+      </div>
+
+      <div onClick={()=>linkHandle({out:true})}>
         <div className='list'><p>Log out</p><MdLogout /></div>
-      </Link>
+      </div>
     </PopoverStyle>
   )
 }
@@ -139,7 +156,11 @@ const PopoverStyle = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 0;
+  padding: 5px 5px;
+  cursor:pointer;
+  &:hover{
+    background-color:rgba(0,0,0,0.1);
+  }
   p{
     width: 140px;
     font-size:14px;

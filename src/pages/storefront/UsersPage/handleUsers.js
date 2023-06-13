@@ -2,8 +2,6 @@ import styled from 'styled-components'
 import React from 'react'
 import { useForm } from "react-hook-form"
 import axios from 'axios';
-// import request from 'miscs/request';
-// import { useQuery, useMutation } from '@tanstack/react-query';
 import Button from 'components/library/Button';
 import messageAlert from "miscs/MessageAlert"
 import Input, { PasswordInput } from 'components/library/Input';
@@ -19,10 +17,20 @@ import { InputStyle } from 'miscs/elements/Styles'
 //   "roleIds": ["52ee65f3-6100-487a-b81e-5263d27fa36e"]
 // }
 
-const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [] }
+const options = [];
+
+for (let i = 10; i < 36; i++) {
+  const value = i.toString(36) + i;
+  options.push({
+    label: `Эзэмшигч: ${value}`,
+    value,
+  });
+}
+
+const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: ['a10', 'c12', 'h17', 'j19', 'k20'] }
 
 const HandleUsers = () => {
-  // const { isLoading, data = [] } = useQuery({ queryKey:['web'], queryFn: ()=> request({ url:"web" }) })
+  
   const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, setError } = useForm({
     defaultValues: initial
   })
@@ -58,7 +66,6 @@ const HandleUsers = () => {
     clearErrors(name)
     setValue(name, value)
   }
-
 
   return (
     <Container>
@@ -115,14 +122,16 @@ const HandleUsers = () => {
         </div>
         <div className='rows'>
           <InputStyle>
-            <div className="label">Хэрэглэгчийн төрөл</div>
+            <div className="label">Хэрэглэгчийн эрх</div>
             <Select
               {...register("roleIds", { required: "Төрлөө сонгоно уу" })}
               value={userInfo.roleIds}
+              mode="multiple"
               style={{ width: `100%` }}
-              options={[]}
-              placeholder="roleIds"
-              onChange={(value) => handleChange("roleIds", [value])}
+              options={options}
+              placeholder="Хэрэглэгчийн эрх"
+              onChange={(value) => handleChange("roleIds", value)}
+              maxTagCount="responsive"
               status={errors.roleIds ? `error` : ``}
             />
           </InputStyle>
@@ -137,7 +146,7 @@ const HandleUsers = () => {
           </InputStyle>
         </div>
         <div className='button_par'>
-          <Button htmlType="submit" type="primary" >Бүртгүүлэх</Button>
+          <Button size="large" htmlType="submit" type="primary" >Бүртгүүлэх</Button>
         </div>
       </form>
     </Container>

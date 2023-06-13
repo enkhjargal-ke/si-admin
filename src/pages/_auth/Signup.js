@@ -15,6 +15,7 @@ const initial = { firstName: '', lastName:'', email:'', phoneNumber: '', passwor
 
 const Signup = () => {
     const auth = useAuth();
+    const [ loading, setLoading ] = useState(false);
     const [ userData, setUser ] = useState({})
     const [ openModal, setOpenModal ] = useState(false)
     const navigate = useNavigate();
@@ -32,6 +33,7 @@ const Signup = () => {
         }else if (userInfo.password.length < 8){
             setError("passwordrepeat", { type: 'manual', message: "8-аас дээш урттай байх ёстой" })
         }else{
+            setLoading(true)
             try{
                 const res = await axios.post(window.urls.auth + 'auth/signup', data)
                 if(res.data.success === true){
@@ -51,9 +53,12 @@ const Signup = () => {
                 }
             }catch(err){
                 messageAlert(err.message, 'error')
+            }finally{
+                setLoading(false)
             }
         }
     }
+
     // ene function iig 1 bolgoh
     const confirmHandle = async () => {
         try{
@@ -85,7 +90,7 @@ const Signup = () => {
 
     return (
         <Container>
-            <Confirm setOpenModal={setOpenModal} openModal={openModal} confirmHandle={confirmHandle} question={false} />
+            <Confirm phoneNum={userInfo.phoneNumber} setOpenModal={setOpenModal} openModal={openModal} confirmHandle={confirmHandle} question={false} />
 
             <SignupStyle className='middle_body'>
                 <div className='input_body'>
@@ -163,7 +168,7 @@ const Signup = () => {
                             </InputStyle>
                         </div>
                         
-                        <Button htmlType="submit" type="primary" style={{ width:`100%` }} >Бүртгүүлэх</Button>
+                        <Button size="large" loading={loading} htmlType="submit" type="primary" style={{ width:`100%` }} >Бүртгүүлэх</Button>
                     </form>
 
                     <Addition>
@@ -178,7 +183,7 @@ const Signup = () => {
 export default Signup
 
 const SignupStyle = styled.div`
-    width:500px !important;
+    width:600px !important;
     .input_body{
         .rows{
             display:flex;

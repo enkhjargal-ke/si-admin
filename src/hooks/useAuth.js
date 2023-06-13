@@ -1,6 +1,5 @@
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
-import axios from 'axios';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 Amplify.configure({ Auth: AwsConfigAuth });
@@ -60,33 +59,6 @@ export const ProvideAuth = ({ children }) => {
         }
     };
 
-    const signUp = async () => {
-        try {
-            // const res = await axios.post(window.urls.auth + 'auth/signup', data)
-            // if(res.data.success){
-            //     // const user = await signIn(data.phoneNumber, data.password);
-            //     setUser(user)
-            //     setIsAuthenticated(true);
-            //     return { success: true, user: user, message: res.data.message };
-            // }else{
-            //     return {
-            //         success: false,
-            //         message: "Алдаа гарлаа",
-            //     };
-            // }
-            // const res = await axios.post(window.urls.auth + 'auth/start_confirmation', data)
-            // const res = await axios.post(window.urls.auth + 'auth/signup', data)
-
-            
-            
-        } catch (error) {
-            return {
-                success: false,
-                message: error.message,
-            };
-        }
-    };
-
     const completeNewPassword = async (username, oldPassword, newPassword) => {
         try {
             const user = await Auth.signIn(username, oldPassword);
@@ -118,7 +90,6 @@ export const ProvideAuth = ({ children }) => {
             isAuthenticated,
             signIn,
             signOut,
-            signUp,
             completeNewPassword,
             user,
             

@@ -10,7 +10,7 @@ export const Container = styled.div`
     align-items:center;
     justify-content:space-between;
     .middle_body{
-        width:310px;
+        width:350px;
         height:100%;
         display:flex;
         align-items:center;

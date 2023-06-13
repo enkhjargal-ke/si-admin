@@ -13,24 +13,28 @@ import Confirm from './Confirm';
 import { useNavigate } from 'react-router-dom';
 
 const Signin = () => {
-    const [ openModal, setOpenModal ] = useState(false)
+    const [ openModal, setOpenModal ] = useState(false);
+    const [ loading, setLoading ] = useState(false) 
     const auth = useAuth();
     const navigate = useNavigate();
     const { register, handleSubmit, formState:{ errors }, clearErrors, setValue, watch  } = useForm({
-            defaultValues: { username:'', password:'' }
+        defaultValues: { username:'', password:'' }
     })
 
     const userInfo = watch();
 
     const userHandle = async (data) =>{
-        const { success, user, message, type } = await auth.signIn(data.username, data.password);
+        setLoading(true)
+        const { success, message, type } = await auth.signIn(data.username, data.password);
         if (success) {
-            if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
-                messageAlert("Change your password to continue", success)
-            } else {
-                messageAlert("Successfully signed in", 'success')
-                navigate("/")
-            }
+            messageAlert("Амжилттай нэвтэрлээ")
+            navigate("/")
+            // if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
+            //     messageAlert("Change your password to continue", success)
+            // } else {
+            //     messageAlert("Successfully signed in", 'success')
+            //     navigate("/")
+            // }
         } else {
             if(type === "UserNotConfirmedException"){
                 messageAlert(message, 'error')
@@ -39,8 +43,8 @@ const Signin = () => {
                 messageAlert(message, 'error')
             }
         }
+        setLoading(false)
     }
-
     
     const confirmHandle = async () => {
         try{
@@ -94,7 +98,7 @@ const Signin = () => {
                             />
                         </InputStyle>
                         <Text><Link to="/">Нууц үг мартсан</Link></Text>
-                        <Button htmlType="submit" style={{ width:`100%` }} type="primary">Нэвтрэх</Button>
+                        <Button size="large" loading={loading} htmlType="submit" style={{ width:`100%` }} type="primary">Нэвтрэх</Button>
                     </form>
                     <Addition className='addition'>
                         <Button onClick={() => navigate("/signup")} style={{ width:`100%` }} >Бүртгүүлэх</Button>

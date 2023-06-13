@@ -13,6 +13,7 @@ export default [
     { name: 'Урамшуулал', path: '#', icon: MdOutlineDiscount },
     { name: 'Хүргэлт', path: '#', icon: TbTruckDelivery },
     { name: 'Хэрэглэгч', path: 'users', icon: AiOutlineUser },
+    { name: 'Хэрэглэгчийн эрх', path: 'roles', icon: AiOutlineUser },
     { name: 'Тайлан', path: 'report', icon: TbReportAnalytics },
     // { name: 'Гарын авлага', path: '', icon: AiOutlineUser },
     { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn/', icon: AiOutlineSetting },

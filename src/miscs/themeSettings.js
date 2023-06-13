@@ -55,6 +55,19 @@ export const GlobalStyles = createGlobalStyle`
         font-size: 12px;
         font-family: 'Manrope', sans-serif;
     }
+    .ant-input{
+        padding: 8px 15px;
+    }
+    .ant-input-affix-wrapper{
+        padding: 8px 15px;
+    }
+    .ant-select{
+        .ant-select-selector{
+            height: 40px !important;
+            padding: 5px 15px !important;
+        }
+    }
+    
     body {
         overflow-y:hidden;
         background:#F9FBFD;
@@ -99,6 +112,7 @@ export const GlobalStyles = createGlobalStyle`
         max-width:100%;
         display:block;
     }
+   
     input,
     button,
     textarea,

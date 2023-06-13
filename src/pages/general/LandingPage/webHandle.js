@@ -1,7 +1,8 @@
 import React,{ useContext } from "react";
 import Context from "contexts/theme";
 import { useForm } from 'react-hook-form';
-import { Modal, Input } from 'antd';
+import Modal from "components/library/Modal"
+import Input from "components/library/Input";
 import request from "miscs/request";
 import { queryClient } from "index"
 // import useLoader from 'miscs/Loading';

@@ -20,6 +20,7 @@ import Signup from "pages/_auth/Signup";
 import Wrapper from 'pages/storefront/components/Wrapper';
 import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
+import RolesPage from 'pages/storefront/RolesPage/index';
 import configJson from './config.json'
 import Report from 'pages/storefront/Report';
 window.urls = {...configJson}
@@ -58,7 +59,7 @@ root.render(
                     <ThemeProvider>
                         <Loading />
                         <Routes>
-                            <Route path="/" element={<PrivateRoute />}>
+                            <Route path="/" element={<PrivateRoute toSign={true} />}>
                                 <Route path="/" element={<AppWrapper />}>
                                     <Route path="" index element={<LandingPage />} />
                                     <Route path="/plan" element={<Plan />} />
@@ -70,11 +71,16 @@ root.render(
                                     <Route path="pages" element={<Pages />} />
                                     <Route path="websettings" element={<Websettings />} />
                                     <Route path="report" element={<Report />} />
+                                    <Route path="roles" element={<RolesPage />} />
                                 </Route>
                             </Route>
-                            <Route path="/signin" element={<Signin />} />
-                            <Route path="/Signup" element={<Signup />} />
+
+                            <Route path="/" element={<PrivateRoute />}>
+                                <Route path="/signin" element={<Signin />} />
+                                <Route path="/Signup" element={<Signup />} />
                             {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
+                            </Route>
+                            
                         </Routes>
                     </ThemeProvider>
                 </BrowserRouter>
