@@ -1,7 +1,9 @@
 import styled from 'styled-components'
 import React from 'react'
 import { useForm } from "react-hook-form"
-import axios from 'axios';
+import { useMutation } from "@tanstack/react-query"
+import request from "miscs/request"
+import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import messageAlert from "miscs/MessageAlert"
 import Input, { PasswordInput } from 'components/library/Input';
@@ -27,39 +29,39 @@ for (let i = 10; i < 36; i++) {
   });
 }
 
-const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: ['a10', 'c12', 'h17', 'j19', 'k20'] }
+const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
 
-const HandleUsers = () => {
-  
-  const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, setError } = useForm({
+const HandleUsers = ({ handle, type }) => {
+  // const { storeid } = useParams()
+  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl:window.urls.auth, url: `user`, method: "post", body: body }) })
+  const { register, handleSubmit, setError, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
     defaultValues: initial
   })
 
   const userInfo = watch();
 
-  const userHandle = async (data) => {
-    if (userInfo.phoneNumber.length !== 8) {
-      setError("phoneNumber", { type: 'manual', message: "Утасны дугаар буруу байна" })
-    } else if (userInfo.password.length < 3) {
-      setError("passwordrepeat", { type: 'manual', message: "3-аас дээш урттай байх ёстой" })
-    } else {
-      try {
-        const res = await axios.post(window.urls.auth + 'user', data)
-        if (res.data.success === true) {
-          messageAlert(res.data.message)
-          console.log(res, " ress ---->")
+  const submitHandle = async (data) => {
+    console.log(data)
 
-        } else {
-          if (res.data.errors && (res.data.errors ?? []).length > 0) {
-            res.data.errors.forEach(item => setError(item.field, { type: 'manual', message: item.message }))
-          } else {
-            messageAlert(res.data.message, 'error')
-          }
-        }
-      } catch (err) {
-        messageAlert(err.message, 'error')
-      }
+    if (userInfo.phoneNumber.length !== 8){
+      setError("phoneNumber", { type: 'manual', message: "Утасны дугаар буруу байна" })
+    }else if (userInfo.password.length < 4){
+      setError("password", { type: 'manual', message: "4-аас дээш урттай байх ёстой" })
+    }else{
+      console.log(data)
+      mutate(data,
+        {
+            onSuccess: (data) => {
+                // handle({ isOpen:false })
+                messageAlert("Амжилттай хадгалагдлаа");
+                console.log(data)
+                // reset(initial)
+                // queryClient.setQueryData(['web', data.id], data)
+            },
+            onError: (err) => SetErrorToInput(err, setError)
+        })
     }
+    
   }
 
   const handleChange = (name, value) => {
@@ -69,18 +71,18 @@ const HandleUsers = () => {
 
   return (
     <Container>
-      <form onSubmit={handleSubmit(userHandle)}>
+      <form onSubmit={handleSubmit(submitHandle)}>
         <div className='rows'>
           <InputStyle >
-            <div className="label">Нэр</div>
-            <Input
-              {...register("firstName", { required: true })}
-              value={userInfo?.firstName}
-              status={errors.firstName ? `error` : ``}
-              onChange={el => handleChange(el.target.name, el.target.value)}
-              placeholder="Нэр..."
-            />
-          </InputStyle>
+              <div className="label">Нэр</div>
+              <Input
+                {...register("firstName", { required: true })}
+                value={userInfo?.firstName}
+                status={errors.firstName ? `error` : ``}
+                onChange={el => handleChange(el.target.name, el.target.value)}
+                placeholder="Нэр..."
+              />
+            </InputStyle>
           <InputStyle >
             <div className="label">Овог</div>
             <Input
@@ -110,7 +112,7 @@ const HandleUsers = () => {
           <InputStyle >
             <div className="label">Утасны дугаар</div>
             <Input
-              {...register("phoneNumber", { required: true })}
+              {...register("phoneNumber", { required: "Утасны дугаар аа оруулна уу"})}
               type="number"
               value={userInfo?.phoneNumber}
               status={errors.phoneNumber ? `error` : ``}
@@ -124,7 +126,7 @@ const HandleUsers = () => {
           <InputStyle>
             <div className="label">Хэрэглэгчийн эрх</div>
             <Select
-              {...register("roleIds", { required: "Төрлөө сонгоно уу" })}
+              {...register("roleIds", { required: false })}
               value={userInfo.roleIds}
               mode="multiple"
               style={{ width: `100%` }}
@@ -146,7 +148,7 @@ const HandleUsers = () => {
           </InputStyle>
         </div>
         <div className='button_par'>
-          <Button size="large" htmlType="submit" type="primary" >Бүртгүүлэх</Button>
+          <Button loading={isLoading} size="large" htmlType="submit" type="primary" >Бүртгүүлэх</Button>
         </div>
       </form>
     </Container>

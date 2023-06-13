@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
 import { useParams } from "react-router-dom"
-// import request from 'miscs/request';
-// import { useQuery } from '@tanstack/react-query';
+import request from 'miscs/request';
+import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components'
 import { HeadTitle } from 'miscs/elements/Styles'
 import TableComponent from 'components/Table'
@@ -12,20 +12,20 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const Users = () => {
     const { storeid } = useParams()
-    // const { isLoading, data = [] } = useQuery({ queryKey:['role'], queryFn: ()=> request({ mainUrl:window.urls.auth, base:"role/",  url:`byWeb/${storeid}` }) })
+    const { isLoading, data = [] } = useQuery({ queryKey:['users'], queryFn: ()=> request({ mainUrl:window.urls.auth, url:`user`, headerBody: { "web-id": storeid } }) })
     const [modalOpen, setModalOpen] = useState(initalModal);
     
     const handle = () =>{
         setModalOpen({ isOpen:true, type: 'add' })
     }
 
-    // console.log(data)
-
     return (
         <Container>
             <HeadTitle><div className='text'>Хэрэглэгчид</div></HeadTitle>
-            <TableComponent isLoading={false} handle={handle}
-                data={[]}
+            <TableComponent 
+                isLoading={isLoading} 
+                handle={handle}
+                data={data}
                 TableData={Items}
             />
             <Modal
@@ -34,7 +34,7 @@ const Users = () => {
                 footer={null}
                 onCancel={() => setModalOpen({ isOpen: false })}
             >
-                <HandleUsers />
+                <HandleUsers modalOpen={modalOpen} handle={handle} />
             </Modal>
         </Container>
     )
