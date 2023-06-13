@@ -9,7 +9,7 @@ export default InputComponent;
 
 
 export const PasswordInput = React.forwardRef(function Search(props, ref) {
-  return <Input.Password {...props} ref={ref} />
+  return <Input.Password  {...props} ref={ref} />
 });
 
 const { TextArea } = Input;

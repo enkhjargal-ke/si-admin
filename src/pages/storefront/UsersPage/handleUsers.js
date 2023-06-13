@@ -2,6 +2,7 @@ import styled from 'styled-components'
 import React from 'react'
 import { useForm } from "react-hook-form"
 import { useMutation } from "@tanstack/react-query"
+import { queryClient } from "index"
 import request from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
@@ -29,7 +30,7 @@ for (let i = 10; i < 36; i++) {
   });
 }
 
-const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
+const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: ["a35d7f67-cbd7-4a20-8cd0-d7018f25513a"], }
 
 const HandleUsers = ({ handle, type }) => {
   // const { storeid } = useParams()
@@ -48,15 +49,15 @@ const HandleUsers = ({ handle, type }) => {
     }else if (userInfo.password.length < 4){
       setError("password", { type: 'manual', message: "4-аас дээш урттай байх ёстой" })
     }else{
-      console.log(data)
       mutate(data,
         {
             onSuccess: (data) => {
-                // handle({ isOpen:false })
-                messageAlert("Амжилттай хадгалагдлаа");
                 console.log(data)
-                // reset(initial)
-                // queryClient.setQueryData(['web', data.id], data)
+                // queryClient.setQueryData(['user', data.id], data)
+                queryClient.setQueryData(['user'] , old => [ ...old, data.user ])
+                handle(false)
+                messageAlert("Амжилттай хадгалагдлаа");
+                reset(initial)
             },
             onError: (err) => SetErrorToInput(err, setError)
         })
@@ -145,6 +146,7 @@ const HandleUsers = ({ handle, type }) => {
               status={errors.password ? `error` : ``}
               placeholder="password"
             />
+            <div className='err_message'>{errors.password?.message}</div>
           </InputStyle>
         </div>
         <div className='button_par'>

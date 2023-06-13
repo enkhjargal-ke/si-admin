@@ -7,8 +7,6 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
     const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
     const token = { headers: { authorization:`Bearer ${session.accessToken.jwtToken}`, ...headerBody } }
 
-    console.log(mainUrl)
-
     const fetch = async (resolve, reject) =>{
         try{
             const res = await Axios[method](`${mainUrl||window.urls.web}${base}${url}`, body||token, body?token:null)

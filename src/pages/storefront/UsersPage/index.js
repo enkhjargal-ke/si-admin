@@ -12,18 +12,18 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const Users = () => {
     const { storeid } = useParams()
-    const { isLoading, data = [] } = useQuery({ queryKey:['users'], queryFn: ()=> request({ mainUrl:window.urls.auth, url:`user`, headerBody: { "web-id": storeid } }) })
+    const { isLoading, data = [] } = useQuery({ queryKey:['user'], queryFn: ()=> request({ mainUrl:window.urls.auth, url:`user`, headerBody: { "web-id": storeid } }) })
     const [modalOpen, setModalOpen] = useState(initalModal);
     
-    const handle = () =>{
-        setModalOpen({ isOpen:true, type: 'add' })
+    const handle = (isOpen, type, data) =>{
+        setModalOpen({ isOpen:isOpen, type: type??'add', data:data??{} })
     }
 
     return (
         <Container>
             <HeadTitle><div className='text'>Хэрэглэгчид</div></HeadTitle>
             <TableComponent 
-                isLoading={isLoading} 
+                isLoading={isLoading}
                 handle={handle}
                 data={data}
                 TableData={Items}
@@ -34,7 +34,7 @@ const Users = () => {
                 footer={null}
                 onCancel={() => setModalOpen({ isOpen: false })}
             >
-                <HandleUsers modalOpen={modalOpen} handle={handle} />
+                <HandleUsers selected={modalOpen} modalOpen={modalOpen} handle={handle} />
             </Modal>
         </Container>
     )
@@ -53,11 +53,6 @@ const Items = {
             dataIndex: 'firstName',
             key: 'firstName',
         },
-        // {
-        //     title: 'Овог',
-        //     dataIndex: 'url',
-        //     key: 'url',
-        // },
         {
             title: 'И-мэйл хаяг',
             dataIndex: 'email',
