@@ -16,10 +16,10 @@ const RolesPage = () => {
     const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
     
     const handle = () =>{
-        setModalOpen({ isOpen:true, type: 'add' })
+        setModalOpen({ isOpen:true, type: 'add'})
     }
 
-    console.log(data)
+    // console.log(data)
 
     return (
         <Container>
