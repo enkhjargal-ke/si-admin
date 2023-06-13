@@ -2,14 +2,11 @@ import NumberComponent from "components/library/Number";
 import React from "react";
 import styled from "styled-components";
 
-const NumberInput = ({ label, size, placeholder }) => {
-  const onChange = (value) => {
-    console.log('changed', value);
-  };
+const NumberInput = (props) => {
   return (
     <Container>
-      {label && <div className="label">{label}</div>}
-      <NumberComponent size={size} min={1} onChange={onChange} placeholder={placeholder} />
+      {props.label && <div className="label">{props.label}</div>}
+      <NumberComponent min={1} {...props} />
     </Container>
   )
 }

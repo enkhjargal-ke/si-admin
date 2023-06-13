@@ -1,6 +1,9 @@
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { queryClient } from "index"
+import { useQuery } from '@tanstack/react-query';
+import request from 'miscs/request';
 
 Amplify.configure({ Auth: AwsConfigAuth });
 const authContext = createContext({});
@@ -11,30 +14,30 @@ export const useAuth = () => {
 
 export const ProvideAuth = ({ children }) => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [user, setUser] = React.useState(null)
-    const [isLoading, setIsLoading] = useState(true)
+    const { data = {}, isSuccess } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
+    const [ user, setUser ] = React.useState(null)
+    const [ isLoading, setIsLoading ] = useState(true)
 
     useEffect(() => {
         Auth.currentAuthenticatedUser()
-        .then((res) => {
-            setUser(res)
+        .then(() => {
             setIsAuthenticated(true);
+            setUser(data)
         }).catch(() => {
             console.log("")
         }).finally(() => {
             setIsLoading(false)
         })
-    }, []);
+    }, [isSuccess]);
 
     const signIn = async (username, password) => {
         try {
             const user = await Auth.signIn(username, password);
-            setUser(user)
             setIsAuthenticated(true);
+            await queryClient.refetchQueries({ queryKey: ['userme'] })
             return { success: true, user: user };
         } catch (error) {
             const confirm = JSON.parse(JSON.stringify(error))?.code
-            
             if(confirm === "UserNotConfirmedException"){
                 return { success: false, message: "Баталгаажуулалт хийгдээгүй хэрэглэгч байна", type:confirm}
             }else if (confirm === "NotAuthorizedException"){
@@ -42,7 +45,6 @@ export const ProvideAuth = ({ children }) => {
             }else{
                 return {success: false, message: error.message};
             }
-            
         }
     };
 
@@ -83,7 +85,7 @@ export const ProvideAuth = ({ children }) => {
             };
         }
     }
-    
+
     return <authContext.Provider
         value={{
             isLoading,

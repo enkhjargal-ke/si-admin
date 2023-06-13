@@ -8,7 +8,7 @@ import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import messageAlert from "miscs/MessageAlert"
 import Input, { PasswordInput } from 'components/library/Input';
-import Select, { Option } from "components/library/Select"
+import Select, { OptionComponent } from "components/library/Select"
 import { InputStyle } from 'miscs/elements/Styles'
 
 // {
@@ -141,7 +141,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             >
               {data.map((el,ind)=>{
                 return(
-                  <Option key={ind} name={el.name} value={el.id} >{el.name}</Option>
+                  <OptionComponent key={ind} name={el.name} value={el.id} >{el.name}</OptionComponent>
                 )
               })}
             </Select>

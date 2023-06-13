@@ -2,11 +2,11 @@ import styled from 'styled-components'
 import React from "react";
 import InputComponent from 'components/library/Input';
 
-const TextInput = ({ label, size, placeholder }) => {
+const TextInput = (props) => {
     return (
         <Container>
-            {label && <div className="label">{label}</div>}
-            <InputComponent size={size} placeholder={placeholder} />
+            {props.label && <div className="label">{props.label}</div>}
+            <InputComponent {...props} />
         </Container>
     )
 }

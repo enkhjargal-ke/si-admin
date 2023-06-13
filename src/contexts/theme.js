@@ -29,7 +29,6 @@ export const CustomThemeContextProvider = (props) => {
                 {props.children}
                 <Toaster {...toastSettings} />
                 {/* <Toaster {...toastSettings} /> */}
-                   
             </ThemeProvider>
         </getCustomThemeContext.Provider>
     );

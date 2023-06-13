@@ -1,12 +1,14 @@
 import React from 'react'
 import { Select } from "antd"
 
-const SelectComponent = (props) => {
-  return <Select {...props} />
-}
+const SelectComponent = React.forwardRef(function Search(props, ref) {
+  return  <Select {...props} ref={ref}/>
+});
 
-export default SelectComponent
+export default SelectComponent;
 
-export const Option = (props) => {
-  return <Select.Option {...props} />
-}
+
+export const OptionComponent = React.forwardRef(function Search(props, ref) {
+  return  <Select.Option {...props} ref={ref} />
+});
+

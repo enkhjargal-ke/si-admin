@@ -14,7 +14,7 @@ const LeftMenu = ({ menuData, store }) => {
   const useLink = (item) => {
     if (item._back) return navigate("/")
     if (item.push)
-      return window.open(`${item.path }/${storeid}`, '_blank');
+      return window.open(`${item.path }/${storeid}?slug=/`, '_blank');
     if (store)
       return navigate(`/webspaces/${storeid}${item.path ? `/` : ``}${item.path}`)
 
@@ -33,7 +33,7 @@ const LeftMenu = ({ menuData, store }) => {
         <Popover content={Content} trigger="click">
           <div className='profile'>
             <NameLetter data={user} sm />
-            <div className='name'>{user?.username}</div>
+            <div className='name'>{user?.firstName}</div>
           </div>
         </Popover>
       </div>
@@ -48,7 +48,6 @@ const Content = () => {
   const { signOut } = useAuth()
 
   const linkHandle = async ({out}) =>{
-    console.log(out)
     if(!out){
       navigate('profile')
     }else{
@@ -175,7 +174,7 @@ const PopoverStyle = styled.div`
 export const NameLetter = ({ data, sm }) => {
   return (
     <NameLetterStyle sm={sm} className='profile'>
-      <div className='letter'>{data.username?.slice(0, 1).toUpperCase()}</div>
+      <div className='letter'>{data?.firstName?.slice(0, 1).toUpperCase()}</div>
     </NameLetterStyle>
   )
 }

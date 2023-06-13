@@ -1,33 +1,69 @@
 import NumberInput from 'components/Inputs/NumberInput';
 import TextInput from 'components/Inputs/TextInput';
 import { Button } from 'miscs/elements/Styles';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { useAuth } from 'hooks/useAuth';
 import SelectInput from 'components/Inputs/SelectInput';
 import InputPassword from 'components/Inputs/InputPassword';
 import { useForm } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
+const changed = (defaults) => {
+    if(JSON.stringify({...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)){
+        return false
+    }else{
+        return true
+    }
+}
+
 const ProfilePage = () => {
-    const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch } = useForm({
+    const [ changes, setChanges ] = useState(false)
+    const { user } = useAuth();
+    const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
     })
+
     const userInfo = watch();
-    console.log(userInfo, "whatt");
+
+    useEffect(()=>{
+        reset({...user,__default: structuredClone(user)})
+    },[user])
 
     const handleChange = (name, value) => {
-        console.log(name)
         clearErrors(name)
         setValue(name, value)
     }
 
+    React.useMemo(() => {
+        const chan = changed(userInfo)
+        if( chan=== true ){
+            console.log("changed---!")
+            // window.prompt("dddddddd oorchlolt ustana")
+            // setChanges(true)
+        }else{
+            console.log("none changed---!")
+        }
+        // setChanges()
+        // console.log("changed", change )
+    }, [userInfo])
+
+    // console.log(defaultData, "default")
+    // console.log(userInfo)
+    // console.log(userInfo.__default)
+    // console.log(userInfo, "heey -->")
+    // console.log(List, "list")
+    // let copy = structuredClone(user)
+    // console.log(copy === user, "copy")
+    // console.log(JSON.stringify(user) === JSON.stringify(copy), "====" )
+
     return (
         <Container>
-            <form>
+            <form onSubmit={handleSubmit()}>
                 <div className='top-title'>
                     <div className='text'>Гангаа Насанжаргал</div>
-                    <Button width={100} htmlType="submit" type="primary">Хадгалах</Button>
+                    <Button disabled={changes} width={100} htmlType="submit" type="primary">Хадгалах</Button>
                 </div>
                 <div className='profile-wrap'>
                     <div className='wrap'>
@@ -65,12 +101,12 @@ const ProfilePage = () => {
                             </div>
                             <div className='inpt'>
                                 <NumberInput
-                                    label="Утасны дугаар"
-                                    placeholder="(Жнь: 9911****)"
                                     {...register("phoneNumber", { required: true })}
                                     value={userInfo?.phoneNumber}
+                                    label="Утасны дугаар"
+                                    placeholder="(Жнь: 9911****)"
                                     status={errors.phoneNumber ? `error` : ``}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
+                                    onChange={el => handleChange("phoneNumber", el+"" )}
                                 />
                             </div>
                         </div>

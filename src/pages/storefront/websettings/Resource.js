@@ -23,7 +23,7 @@ const initial = { type: '', url: '' }
 
 const Resource = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
-    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "patch", body: body }) })
+    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
     const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
