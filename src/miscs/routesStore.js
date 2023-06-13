@@ -16,7 +16,7 @@ export default [
     { name: 'Хэрэглэгчийн эрх', path: 'roles', icon: AiOutlineUser },
     { name: 'Тайлан', path: 'report', icon: TbReportAnalytics },
     // { name: 'Гарын авлага', path: '', icon: AiOutlineUser },
-    { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn/', icon: AiOutlineSetting },
+    { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: AiOutlineSetting },
     { name: 'Тохиргоо', path: 'websettings', icon: AiOutlineSetting },
 ]
 

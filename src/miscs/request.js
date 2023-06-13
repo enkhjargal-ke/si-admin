@@ -1,11 +1,11 @@
 import { Auth } from 'aws-amplify';
-import ServerError from "./serverError"
+import messageAlert from './MessageAlert';
 import Axios from "axios"
 
 
-export default async ({ mainUrl, method = 'get', base = '', url, body }) => {
+export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={} }) => {
     const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-    const token = { headers: { authorization:`Bearer ${session.accessToken.jwtToken}` } }
+    const token = { headers: { authorization:`Bearer ${session.accessToken.jwtToken}`, ...headerBody } }
 
     console.log(mainUrl)
 
@@ -15,11 +15,11 @@ export default async ({ mainUrl, method = 'get', base = '', url, body }) => {
             if(res.data.success){
                 return resolve?resolve(res.data.data):res.data.data
             }else{
-                ServerError()
+                messageAlert(res.data.message, 'error')
                 return reject?reject(res.data):res.data
             }
         }catch(e){
-            ServerError(e)
+            messageAlert(e.message, 'error')
             return reject?reject(e.message):e.message
         }
     }

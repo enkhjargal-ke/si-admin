@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Container, Addition } from './Style'
 import { useAuth } from 'hooks/useAuth';
 import { useForm } from 'react-hook-form'
+import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import Input, { PasswordInput } from 'components/library/Input';
 import { InputStyle } from 'miscs/elements/Styles'
@@ -45,11 +46,13 @@ const Signup = () => {
                         setUser({ ...res.data.data?.user, password: userInfo.password})
                     }
                 }else{
-                    if(res.data.errors && (res.data.errors??[]).length > 0){
-                        res.data.errors.forEach(item => setError(item.field, { type: 'manual', message: item.message}))
-                    }else{
-                        messageAlert(res.data.message, 'error')
-                    }
+                    SetErrorToInput(res.data, setError, true)
+
+                    // if(res.data.errors && (res.data.errors??[]).length > 0){
+                    //     res.data.errors.forEach((item, index) => setError(item.field, { type: 'manual', message: item.message}, { shouldFocus: index === 0 } ))
+                    // }else{
+                    //     messageAlert(res.data.message, 'error')
+                    // }
                 }
             }catch(err){
                 messageAlert(err.message, 'error')

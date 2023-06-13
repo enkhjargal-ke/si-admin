@@ -9,12 +9,12 @@ import { Popover } from 'antd'
 const LeftMenu = ({ menuData, store }) => {
   let navigate = useNavigate()
   const { user } = useAuth()
-  let { storeid } = useParams();
+  const { storeid } = useParams();
 
   const useLink = (item) => {
     if (item._back) return navigate("/")
     if (item.push)
-      return window.open(item.path, '_blank');
+      return window.open(`${item.path }/${storeid}`, '_blank');
     if (store)
       return navigate(`/webspaces/${storeid}${item.path ? `/` : ``}${item.path}`)
 
