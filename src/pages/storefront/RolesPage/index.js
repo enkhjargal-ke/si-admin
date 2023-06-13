@@ -1,8 +1,5 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
-// import { useParams } from "react-router-dom"
-// import request from 'miscs/request';
-// import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components'
 import { HeadTitle } from 'miscs/elements/Styles'
 import TableComponent from 'components/Table'

@@ -56,7 +56,7 @@ const Resource = ({ parentData, handle, selected }) => {
             {
                 onSuccess: (data) => {
                     handle(false)
-                    messageAlert("Амжилттай хадгалагдлаа");
+                    messageAlert("Амжилттай хадгалагдлаа")
                     reset(initial)
                     queryClient.setQueryData(['web', data.id], data)
                 }
