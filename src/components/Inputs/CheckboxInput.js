@@ -17,7 +17,6 @@ const CheckboxInput = ({options, label}) => {
 export default CheckboxInput
 
 const Container = styled.div`
-margin-bottom:25px;
 width: 100%;
   .label{
       color:${props => props.theme.textColor};

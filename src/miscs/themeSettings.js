@@ -7,7 +7,7 @@ export const getThemeSettings = (darkMode) => {
         bg: darkMode ? '#111111' : 'white',
         bg2: darkMode ? '#2A2A2A' : '#f6f6f6',
         bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
-        mainColor: darkMode ? '#4945ff' : '#4945ff',
+        mainColor: darkMode ? '#1245ed' : '#1245ed',
         textColor:"#476282",
         leftMenuWidth: 280,
         LayoutGap:13,
@@ -26,7 +26,7 @@ export const getThemeSettings = (darkMode) => {
         fs3: '16px',
         fs4: '18px',
         fs5: '20px',
-        xl: '30px',  
+        xl: '30px', 
     };
 };
 
