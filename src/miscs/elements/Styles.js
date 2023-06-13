@@ -1,11 +1,11 @@
 import styled from 'styled-components'
 
 export const Button = styled.button`
-    // margin-top:40px;
     letter-spacing:0.15px;
     width: ${props=>props.full ?`100%`: props.width? `${props.width}px` : `100px`};
     padding: 11px 20px;
     font-weight:500;
+    max-height:100%;
     cursor:pointer;
     background-color:${ props=> props.delete? `#f64d0a`:props.theme.mainColor};
     position:relative;
@@ -30,7 +30,7 @@ export const Button = styled.button`
       opacity: 0;
       transition: all 0.4s;
       box-shadow: 0 0 4px 10px ${props => props.theme.mainColor};
-  }
+    }
   &:active:after {
       box-shadow: 0 0 0 0 ${props => props.theme.mainColor};
       position: absolute;

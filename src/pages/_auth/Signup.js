@@ -38,13 +38,9 @@ const Signup = () => {
             try{
                 const res = await axios.post(window.urls.auth + 'auth/signup', data)
                 if(res.data.success === true){
-                    const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', {phoneNumber: res.data.data.user.phoneNumber})
-                    if(confirm.data.success){
-                        messageAlert(res.data.message)
-                        messageAlert(confirm.data.message)
-                        setOpenModal(true)
-                        setUser({ ...res.data.data?.user, password: userInfo.password})
-                    }
+                    messageAlert(res.data.message)
+                    setOpenModal(true)
+                    setUser({ ...res.data.data?.user, password: userInfo.password})
                 }else{
                     SetErrorToInput(res.data, setError, true)
 
@@ -65,21 +61,27 @@ const Signup = () => {
     // ene function iig 1 bolgoh
     const confirmHandle = async () => {
         try{
-            const res = await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userData.phoneNumber, code: "000000" })
-            if(res.data.success){
-                try{
-                    const { success, message } = await auth.signIn(userData.phoneNumber, userData.password);
-                    if (success) {
-                        messageAlert("Амжилттай нэвтэрлээ")
-                        navigate("/")
-                    } else {
-                        messageAlert(message, 'error')
+            const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', {phoneNumber: userData.phoneNumber})
+            if(confirm.data.success){
+                messageAlert(confirm.data.message)
+                const res = await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userData.phoneNumber, code: "000000" })
+                if(res.data.success){
+                    try{
+                        const { success, message } = await auth.signIn(userData.phoneNumber, userData.password);
+                        if (success) {
+                            messageAlert("Амжилттай нэвтэрлээ")
+                            navigate("/")
+                        } else {
+                            messageAlert(message, 'error')
+                        }
+                    }catch(err){
+                        messageAlert(err.message, 'error')
                     }
-                }catch(err){
-                    messageAlert(err.message, 'error')
+                }else{
+                    messageAlert(res.data.message, 'error')
                 }
             }else{
-                messageAlert(res.data.message, 'error')
+                messageAlert(confirm.data.message)
             }
         }catch(err){
             messageAlert(err.message, 'error')

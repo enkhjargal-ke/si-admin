@@ -6,3 +6,7 @@ const SelectComponent = (props) => {
 }
 
 export default SelectComponent
+
+export const Option = (props) => {
+  return <Select.Option {...props} />
+}

@@ -32,9 +32,7 @@ const HandleRole = () => {
   const userInfo = watch();
 
   const userHandle = async (data) => {
-    console.log(data, "testttttt")
-    let bodyData;
-    bodyData = { ...userInfo, webKey: storeid }
+    let bodyData = { ...userInfo, webKey: storeid }
     mutate(bodyData,
       {
         onSuccess: (data) => {

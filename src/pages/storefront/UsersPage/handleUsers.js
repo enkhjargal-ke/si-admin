@@ -1,14 +1,14 @@
 import styled from 'styled-components'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from "react-hook-form"
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { queryClient } from "index"
 import request from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import messageAlert from "miscs/MessageAlert"
 import Input, { PasswordInput } from 'components/library/Input';
-import Select from "components/library/Select"
+import Select, { Option } from "components/library/Select"
 import { InputStyle } from 'miscs/elements/Styles'
 
 // {
@@ -20,30 +20,34 @@ import { InputStyle } from 'miscs/elements/Styles'
 //   "roleIds": ["52ee65f3-6100-487a-b81e-5263d27fa36e"]
 // }
 
-const options = [];
+// const options = [
+//   value
+// ];
 
-for (let i = 10; i < 36; i++) {
-  const value = i.toString(36) + i;
-  options.push({
-    label: `Эзэмшигч: ${value}`,
-    value,
-  });
-}
+// for (let i = 10; i < 36; i++) {
+//   const value = i.toString(36) + i;
+//   options.push({
+//     label: `Эзэмшигч: ${value}`,
+//     value,
+//   });
+// }
 
-const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: ["a35d7f67-cbd7-4a20-8cd0-d7018f25513a"], }
+const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
 
-const HandleUsers = ({ handle, type }) => {
-  // const { storeid } = useParams()
+const HandleUsers = ({ handle, storeid, selected }) => {
+  const { isLoading:roleLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
   const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl:window.urls.auth, url: `user`, method: "post", body: body }) })
   const { register, handleSubmit, setError, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
     defaultValues: initial
   })
 
+  // useEffect(() =>{
+  //   reset(selected.data)
+  // },[selected.isOpen])
+
   const userInfo = watch();
 
   const submitHandle = async (data) => {
-    console.log(data)
-
     if (userInfo.phoneNumber.length !== 8){
       setError("phoneNumber", { type: 'manual', message: "Утасны дугаар буруу байна" })
     }else if (userInfo.password.length < 4){
@@ -51,15 +55,13 @@ const HandleUsers = ({ handle, type }) => {
     }else{
       mutate(data,
         {
-            onSuccess: (data) => {
-                console.log(data)
-                // queryClient.setQueryData(['user', data.id], data)
-                queryClient.setQueryData(['user'] , old => [ ...old, data.user ])
-                handle(false)
-                messageAlert("Амжилттай хадгалагдлаа");
-                reset(initial)
-            },
-            onError: (err) => SetErrorToInput(err, setError)
+          onSuccess: (data) => {
+              queryClient.setQueryData(['user'] , old => [ ...old, data.user ])
+              handle(false)
+              messageAlert("Амжилттай хадгалагдлаа");
+              reset(initial)
+          },
+          onError: (err) => SetErrorToInput(err, setError)
         })
     }
     
@@ -127,16 +129,23 @@ const HandleUsers = ({ handle, type }) => {
           <InputStyle>
             <div className="label">Хэрэглэгчийн эрх</div>
             <Select
-              {...register("roleIds", { required: false })}
+              {...register("roleIds", { required: "Хэрэглэгчийн эрх сонгонуу" })}
               value={userInfo.roleIds}
               mode="multiple"
+              loading={roleLoading}
               style={{ width: `100%` }}
-              options={options}
               placeholder="Хэрэглэгчийн эрх"
               onChange={(value) => handleChange("roleIds", value)}
               maxTagCount="responsive"
               status={errors.roleIds ? `error` : ``}
-            />
+            >
+              {data.map((el,ind)=>{
+                return(
+                  <Option key={ind} name={el.name} value={el.id} >{el.name}</Option>
+                )
+              })}
+            </Select>
+            <div className='err_message'>{errors.roleIds?.message}</div>
           </InputStyle>
           <InputStyle>
             <div className="label">Нууц үг</div>

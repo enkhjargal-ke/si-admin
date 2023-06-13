@@ -32,16 +32,16 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
     // useLoading(isLoading)
     
     const submitHandle = (data) => {
-        // useLoading(true)
+        useLoading(true)
         mutate({...data, domain: `${data.key}.siro.mn`},
             {
                 onSuccess: (data) => {
                     messageAlert("Амжилттай хадгалагдлаа");
                     reset(initial)
-                    // setModalOpen(false);
+                    queryClient.setQueryData(['web'] , old => [ ...old, data ])
+                    setModalOpen(false)
                     // queryClient.setQueryData(['web', data.id], data)
                     // queryClient.invalidateQuery(["web"], { exact: true })
-                    // queryClient.setQueryData(['web'] , old => [ ...old, data ])
                 },
                 onSettled: () => useLoading(false)
             }

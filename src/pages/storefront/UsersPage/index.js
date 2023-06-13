@@ -13,16 +13,16 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 const Users = () => {
     const { storeid } = useParams()
     const { isLoading, data = [] } = useQuery({ queryKey:['user'], queryFn: ()=> request({ mainUrl:window.urls.auth, url:`user`, headerBody: { "web-id": storeid } }) })
-    const [modalOpen, setModalOpen] = useState(initalModal);
+    const [ selectData , setSelectData] = useState(initalModal);
     
     const handle = (isOpen, type, data) =>{
-        setModalOpen({ isOpen:isOpen, type: type??'add', data:data??{} })
+        setSelectData({ isOpen:isOpen, type: type??'add', data:data??{} })
     }
 
     return (
         <Container>
             <HeadTitle><div className='text'>Хэрэглэгчид</div></HeadTitle>
-            <TableComponent 
+            <TableComponent
                 isLoading={isLoading}
                 handle={handle}
                 data={data}
@@ -30,11 +30,11 @@ const Users = () => {
             />
             <Modal
                 title="Шинэ хэрэглэгч үүсгэх"
-                open={modalOpen.isOpen}
+                open={selectData.isOpen}
                 footer={null}
-                onCancel={() => setModalOpen({ isOpen: false })}
+                onCancel={() => setSelectData({ isOpen: false })}
             >
-                <HandleUsers selected={modalOpen} modalOpen={modalOpen} handle={handle} />
+                <HandleUsers storeid={storeid} selected={selectData} handle={handle} />
             </Modal>
         </Container>
     )

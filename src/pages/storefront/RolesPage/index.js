@@ -11,28 +11,29 @@ import RolesHandle from './handleRole'
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const RolesPage = () => {
-    const [modalOpen, setModalOpen] = useState(initalModal);
+    const [ selectData, setSelectData ] = useState(initalModal);
     const { storeid } = useParams()
     const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
     
     const handle = () =>{
-        setModalOpen({ isOpen:true, type: 'add'})
+        setSelectData({ isOpen:true, type: 'add'})
     }
 
     // console.log(data)
-
     return (
         <Container>
-            <HeadTitle><div className='text'>Хэрэглэгчид</div></HeadTitle>
-            <TableComponent isLoading={false} handle={handle}
+            <HeadTitle><div className='text'>Хэрэглэгчийн эрх удирдах</div></HeadTitle>
+            <TableComponent 
+                isLoading={isLoading} 
+                handle={handle}
                 data={data}
                 TableData={Items}
             />
             <Modal
-                title="Шинэ хэрэглэгч үүсгэх"
-                open={modalOpen.isOpen}
+                title="Хэрэглэгч эрх"
+                open={selectData.isOpen}
                 footer={null}
-                onCancel={() => setModalOpen({ isOpen: false })}
+                onCancel={() => setSelectData({ isOpen: false })}
             >
                 <RolesHandle />
             </Modal>

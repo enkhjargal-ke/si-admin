@@ -14,6 +14,7 @@ const ProfilePage = () => {
         defaultValues: initial
     })
     const userInfo = watch();
+    console.log(userInfo, "whatt");
 
     const handleChange = (name, value) => {
         console.log(name)
