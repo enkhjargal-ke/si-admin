@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
-// import { useParams } from "react-router-dom"
-// import request from 'miscs/request';
-// import { useQuery } from '@tanstack/react-query';
+import { useParams } from "react-router-dom"
 import styled from 'styled-components'
 import { HeadTitle } from 'miscs/elements/Styles'
+import request from 'miscs/request'
+import { useQuery } from '@tanstack/react-query'
 import TableComponent from 'components/Table'
 import RolesHandle from './handleRole'
 
@@ -12,18 +12,20 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const RolesPage = () => {
     const [modalOpen, setModalOpen] = useState(initalModal);
+    const { storeid } = useParams()
+    const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
     
     const handle = () =>{
         setModalOpen({ isOpen:true, type: 'add' })
     }
 
-    // console.log(data)
+    console.log(data)
 
     return (
         <Container>
             <HeadTitle><div className='text'>Хэрэглэгчид</div></HeadTitle>
             <TableComponent isLoading={false} handle={handle}
-                data={[]}
+                data={data}
                 TableData={Items}
             />
             <Modal
