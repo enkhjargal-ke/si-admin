@@ -1,9 +1,9 @@
 import React from "react";
-import styled from "styled-components";
 import { Radio, Space } from 'antd';
 import RadioComponent from "components/library/Radio";
+import { InputStyle } from "miscs/elements/Styles";
 
-const RadioInput = ({ label, options }) => {
+const RadioInput = React.forwardRef(function Search(props, ref) {
     const [value, setValue] = React.useState(0);
 
     const onChange = (e) => {
@@ -12,26 +12,18 @@ const RadioInput = ({ label, options }) => {
     };
 
     return (
-        <Container>
-            {label && <div className="label">{label}</div>}
+        <InputStyle>
+            {props.label && <div className="label">{props.label}</div>}
             <Radio.Group onChange={onChange} value={value}>
                 <Space direction="vertical">
-                    {options.map((op, i) => (
-                        <RadioComponent value={i} key={i}>{op}</RadioComponent>
+                    {props.options.map((op, i) => (
+                        <RadioComponent value={i} key={i} ref={ref}>{op}</RadioComponent>
                     ))}
                 </Space>
             </Radio.Group>
-        </Container>
+            <div className={`error_message ${props.error?.message?`err_active`:``}`}>{props.error?.message}</div>
+        </InputStyle>
     )
-}
+})
 
 export default RadioInput
-
-const Container = styled.div`
-width: 100%;
-  .label{
-      color:${props => props.theme.textColor};
-      font-weight:500;
-      margin-bottom:8px;
-  }
-`

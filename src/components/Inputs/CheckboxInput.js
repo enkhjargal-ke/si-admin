@@ -1,26 +1,18 @@
 import { Checkbox } from "antd";
+import { InputStyle } from "miscs/elements/Styles";
 import React from "react";
-import styled from "styled-components";
 
-const CheckboxInput = ({options, label}) => {
+const CheckboxInput = React.forwardRef(function Search(props, ref) {
     const onChange = (checkedValues) => {
         console.log('checked = ', checkedValues);
       };
     return (
-        <Container>
-            {label && <div className="label">{label}</div>}
-            <Checkbox.Group options={options} defaultValue={['Apple']} onChange={onChange} />
-        </Container>
+        <InputStyle>
+            {props.label && <div className="label">{props.label}</div>}
+            <Checkbox.Group options={props.options} defaultValue={['Apple']} onChange={onChange} ref={ref}  />
+            <div className={`error_message ${props.error?.message?`err_active`:``}`}>{props.error?.message}</div>
+        </InputStyle>
     )
-}
+})
 
 export default CheckboxInput
-
-const Container = styled.div`
-width: 100%;
-  .label{
-      color:${props => props.theme.textColor};
-      font-weight:500;
-      margin-bottom:8px;
-  }
-`

@@ -108,6 +108,15 @@ width:100%;
       font-weight:500;
       margin-bottom:8px;
   }
+  .ant-select{
+    width: 100%;
+  }
+  .ant-input-number{
+    width: 100%;
+    .ant-input-number-handler-wrap{
+      display: none;
+    }
+  }
   svg{
       margin-right:4px;
       color:${props=>props.theme.textColor};

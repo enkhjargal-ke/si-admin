@@ -1,36 +1,26 @@
 import SelectComponent from "components/library/Select";
+import { InputStyle } from "miscs/elements/Styles";
 import React from "react";
-import styled from "styled-components";
 
-const SelectInput = ({ label, width, size, options }) => {
+const SelectInput = React.forwardRef(function Search(props, ref){
     const onChange = (value) => {
         console.log(`selected ${value}`);
     };
     return (
-        <Container>
-            {label && <div className="label">{label}</div>}
+        <InputStyle>
+            {props.label && <div className="label">{props.label}</div>}
             <SelectComponent
-                size={size}
-                defaultValue={options[0]}
-                style={{ width: width }}
+                size={props.size}
+                defaultValue={props.options[0]}
+                style={{ width: props.width }}
                 allowClear
-                options={options}
+                options={props.options}
                 onChange={onChange}
+                ref={ref} 
             />
-        </Container>
+            <div className={`error_message ${props.error?.message?`err_active`:``}`}>{props.error?.message}</div>
+        </InputStyle>
     )
-}
+})
 
 export default SelectInput
-
-const Container = styled.div`
-width: 100%;
-  .label{
-      color:${props => props.theme.textColor};
-      font-weight:500;
-      margin-bottom:8px;
-  }
-  .ant-select{
-    width: 100%;
-  }
-`
