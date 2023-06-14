@@ -2,6 +2,7 @@ import CheckboxInput from "components/Inputs/CheckboxInput";
 import NumberInput from "components/Inputs/NumberInput";
 import RadioInput from "components/Inputs/RadioInput";
 import SelectInput from "components/Inputs/SelectInput";
+import SwitchInput from "components/Inputs/SwitchInput";
 import TextAreaInput from "components/Inputs/TextAreaInput";
 import React from "react";
 import styled from "styled-components";
@@ -23,6 +24,7 @@ const Report = () => {
                 ]} />
                 <RadioInput label="Radio" options={options} />
                 <CheckboxInput label="Checkbox" options={options} />
+                <SwitchInput />
             </div>
         </Container>
     )

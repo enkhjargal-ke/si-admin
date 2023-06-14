@@ -1,4 +1,4 @@
-import { Checkbox } from "antd";
+import CheckboxComponent from "components/library/Checkbox";
 import { InputStyle } from "miscs/elements/Styles";
 import React from "react";
 
@@ -9,7 +9,7 @@ const CheckboxInput = React.forwardRef(function Search(props, ref) {
     return (
         <InputStyle>
             {props.label && <div className="label">{props.label}</div>}
-            <Checkbox.Group options={props.options} defaultValue={['Apple']} onChange={onChange} ref={ref}  />
+            <CheckboxComponent options={props.options} defaultValue={['Apple']} onChange={onChange} ref={ref}  />
             <div className={`error_message ${props.error?.message?`err_active`:``}`}>{props.error?.message}</div>
         </InputStyle>
     )
