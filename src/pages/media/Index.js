@@ -85,6 +85,7 @@ export default MediaHome
 const Container = styled.div`
     color:${props=>props.textColor};
     .images_parent{
+        padding:0px 56px;
         .sm_title{
             padding-bottom:12px;
             font-weight:600;
@@ -162,10 +163,10 @@ const Container = styled.div`
     .header{
         display:flex;
         justify-content:space-between;
-        padding-bottom:50px;
+        padding:40px 56px;
         .title{
-            font-weight: 600;
-            font-size: 2rem;
+            font-weight: bold;
+            font-size: 36px;
             line-height: 1.25;
         }
         .buttons{

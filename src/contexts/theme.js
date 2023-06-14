@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
 import { Toaster } from 'react-hot-toast';
+import styled from 'styled-components';
 
 const getCustomThemeContext = React.createContext();
 
@@ -26,7 +27,7 @@ export const CustomThemeContextProvider = (props) => {
         >
             <ThemeProvider theme={getThemeSettings(darkMode)}>
                 <GlobalStyles />
-                {props.children}
+                <Body>{props.children}</Body>
                 <Toaster {...toastSettings} />
                 {/* <Toaster {...toastSettings} /> */}
             </ThemeProvider>
@@ -35,6 +36,11 @@ export const CustomThemeContextProvider = (props) => {
 };
 
 export default getCustomThemeContext
+
+const Body = styled.div`
+    color:${props=>props.theme.textColor2};
+    background-color:#f6f6f9;
+`
 
 CustomThemeContextProvider.propTypes = {
     children: PropTypes.any,

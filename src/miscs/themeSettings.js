@@ -9,9 +9,10 @@ export const getThemeSettings = (darkMode) => {
         bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
         mainColor: darkMode ? '#1245ed' : '#1245ed',
         textColor:"#476282",
+        textColor2:"#32324d",
         leftMenuWidth: 280,
         LayoutGap:13,
-        mainPadding:25,
+        mainPadding:56,
         green: "#45C025",
         lightGreen: "#DFFAD6",
         yellow: "#FFCB00",
@@ -73,7 +74,6 @@ export const GlobalStyles = createGlobalStyle`
     
     body {
         overflow-y:hidden;
-        background:#F9FBFD;
     }
     h1,
     h2,

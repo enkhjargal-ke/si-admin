@@ -1,8 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
-import { Navigate } from 'react-router-dom'
 import { MdOutlineKeyboardBackspace, MdLogout } from "react-icons/md"
-import { useLocation, useParams, useNavigate, Link } from 'react-router-dom'
+import { useLocation, useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { Popover } from 'antd'
 
@@ -74,7 +73,7 @@ const Content = () => {
 const MenuItems = ({ Data, useLink, linkCond = '' }) => {
   let location = useLocation();
   return (
-    <li onClick={_ => useLink(Data)} className={`menu_item ${`${linkCond}${Data?.path}` === location.pathname ? `active_item` : ``}`}>
+    <li onClick={()=> useLink(Data)} className={`menu_item ${`${linkCond}${Data?.path}` === location.pathname ? `active_item` : ``}`}>
       <Data.icon />
       <span className='text'>{Data.name}</span>
     </li>
@@ -90,7 +89,7 @@ const Container = styled.nav`
   flex-direction: column;
   justify-content: space-between;
   .menu{
-    padding:20px ${props => props.theme.mainPadding}px;
+    padding:20px 20px;
     .menu_parent{
       padding-top:${props => props.store ? `0` : `33`}px;
       a{
@@ -98,7 +97,7 @@ const Container = styled.nav`
       }
     }
     .menu_item{
-      border-radius:50px;
+      border-radius:6px;
       display:flex;
       align-items:center;
       gap:10px;
@@ -115,22 +114,24 @@ const Container = styled.nav`
         color: ${props => props.theme.textColor};
       }
       &:hover{
-        background-color:${props => props.theme.mainColor};
+        background-color:#f0f0ff;
         svg{
-          color:#FFF;
+          color:${props => props.theme.mainColor};
         }
         .text{
-          color:#FFF;
+          // font-weight:600;
+          color:${props => props.theme.mainColor};
         }
       }
     }
     .active_item{
-      background-color:${props => props.theme.mainColor};
+      background-color:#f0f0ff;
       svg{
-        color:#FFF;
+        color:${props => props.theme.mainColor};
       }
       .text{
-        color:#FFF;
+        font-weight:600;
+        color:${props => props.theme.mainColor};
       }
     }
     li{
