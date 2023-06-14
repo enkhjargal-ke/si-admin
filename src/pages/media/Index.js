@@ -1,14 +1,80 @@
 import styled from 'styled-components'
+import Svg from './svg'
 import React from 'react'
+
+const mainColor = "#4945ff"
+const textColor = "#32324d"
 
 const MediaHome = () => {
   return (
-    <Container>
+    <Container mainColor={mainColor} textColor={textColor}>
       <div className='header'>
         <h1 className='title'>Media Library</h1>
         <div className='buttons'>
-            <button>add new folder</button>
+            <button className='button transparent'> <Svg name="add" color={mainColor} />Шинэ Folder нээх</button>
+            <button className='button'><Svg name="add" color="#FFF" />Файл нэмэх</button>
         </div>
+      </div>
+      <div className='images_parent'>
+            <div className='sm_title'>Зурагнууд {`(1)`}</div>
+            <div className='cards_body'>
+
+                <div className='img_cards'>
+                    <article className='ghost'>
+                        <div className='image_sector'>
+                            <div className='box'>
+                                <img src="/img/test/one.jpg" alt='img' />
+                            </div>
+                        </div>
+                        <div className='info_sector'>
+                            <div className='info'>
+                                <div className='name'>one.jpg</div>
+                                <div className='file_size'>JPG - 600✕527</div>
+                            </div>
+                            <div className='tag_info'>
+                                IMAGE
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div className='img_cards'>
+                    <article className='ghost'>
+                        <div className='image_sector'>
+                            <div className='box'>
+                                <img src="/img/test/one.jpg" alt='img' />
+                            </div>
+                        </div>
+                        <div className='info_sector'>
+                            <div className='info'>
+                                <div className='name'>one.jpg</div>
+                                <div className='file_size'>JPG - 600✕527</div>
+                            </div>
+                            <div className='tag_info'>
+                                IMAGE
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div className='img_cards'>
+                    <article className='ghost'>
+                        <div className='image_sector'>
+                            <div className='box'>
+                                <img src="/img/test/one.jpg" alt='img' />
+                            </div>
+                        </div>
+                        <div className='info_sector'>
+                            <div className='info'>
+                                <div className='name'>one.jpg</div>
+                                <div className='file_size'>JPG - 600✕527</div>
+                            </div>
+                            <div className='tag_info'>
+                                IMAGE
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+            </div>
       </div>
     </Container>
   )
@@ -17,17 +83,118 @@ const MediaHome = () => {
 export default MediaHome
 
 const Container = styled.div`
+    color:${props=>props.textColor};
+    .images_parent{
+        .sm_title{
+            padding-bottom:12px;
+            font-weight:600;
+            font-size:15px;
+        }
+        .cards_body{
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+            .img_cards{
+                cursor:pointer;
+                grid-column: span 3 / auto;
+                max-width: 100%;
+                .ghost{
+                    background: rgb(255, 255, 255);
+                    border-radius: 4px;
+                    border-style: solid;
+                    border-width: 1px;
+                    border-color: rgb(234, 234, 239);
+                    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+                    height: 100%;
+                    .image_sector{
+                        position:relative;
+                        -webkit-box-align: center;
+                        align-items: center;
+                        display: flex;
+                        flex-direction: row;
+                        -webkit-box-pack: center;
+                        justify-content: center;
+                        .box{
+                            display: flex;
+                            -webkit-box-pack: center;
+                            justify-content: center;
+                            height: 10.25rem;
+                            width: 100%;
+                            background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
+                            border-top-left-radius: 4px;
+                            border-top-right-radius: 4px;
+                            img{
+                                argin: 0px;
+                                padding: 0px;
+                                max-height: 100%;
+                                max-width: 100%;
+                                object-fit: contain;
+                            }
+                        }
+                    }
+                    .info_sector{
+                        padding: 9px 12px;
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        .info{
+                            .name{
+                                font-weight:500;
+                                padding-bottom:5px;
+                            }
+                            .file_size{
+                                color:#666687;
+                            }
+                        }
+                        .tag_info{
+                            font-weight:600;
+                            background-color:#eaeaef;
+                            padding:5px 9px;
+                            border-radius:4px;
+                            color:#666687;
+                            font-size:12px;
+                        }
+                    }
+                }
+            }
+        }
+    }
     .header{
         display:flex;
-        
+        justify-content:space-between;
+        padding-bottom:50px;
         .title{
             font-weight: 600;
             font-size: 2rem;
             line-height: 1.25;
-            color: rgb(255, 255, 255);
         }
         .buttons{
-
+            display:flex;
+            gap:15px;
+            .button{
+                display:flex;
+                align-items:center;
+                gap: 8px;
+                border-radius:4px;
+                padding: 8px 16px;
+                border:1px solid ${props=>props.mainColor};
+                background-color:${props=>props.mainColor};
+                color:#fff;
+                font-weight:600;
+                &:hover{
+                    opacity:0.85;
+                }
+            }
+            .transparent{
+                background-color: transparent;
+                border-color: ${props=>props.mainColor};
+                color:${props=>props.mainColor};
+                &:hover{
+                    background-color: rgba(0,0,0,0.057);
+                }
+            }
+            
+            
         }
     }
     

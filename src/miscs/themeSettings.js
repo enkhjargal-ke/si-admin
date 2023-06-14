@@ -102,13 +102,12 @@ export const GlobalStyles = createGlobalStyle`
         -moz-appearance: textfield;
     }
     button {
-        background-color: transparent;
+        // background-color: transparent;
         font-family: inherit;
         cursor: pointer;
         color: inherit;
         border:none;
         position:relative;
-        overflow:hidden;
         border-radius:8px;
     }
     img{
