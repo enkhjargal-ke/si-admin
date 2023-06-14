@@ -1,50 +1,15 @@
 import NumberComponent from "components/library/Number";
 import React from "react";
-import styled from "styled-components";
+import { InputStyle } from 'miscs/elements/Styles';
 
-const NumberInput = (props) => {
+const NumberInput = React.forwardRef(function Search(props, ref) {
   return (
-    <Container>
+    <InputStyle>
       {props.label && <div className="label">{props.label}</div>}
-      <NumberComponent min={1} {...props} />
-    </Container>
+      <NumberComponent status={props.error?`error`:``} min={1} {...props} ref={ref} />
+      <div className={`error_message ${props.error?.message?`err_active`:``}`}>{props.error?.message}</div>
+    </InputStyle>
   )
-}
+});
 
 export default NumberInput
-
-const Container = styled.div`
-width: 100%;
-  .label{
-      color:${props => props.theme.textColor};
-      font-weight:500;
-      margin-bottom:8px;
-  }
-  svg{
-      margin-right:4px;
-      color:${props => props.theme.textColor};
-  }
-  .err_message{
-    font-size:13px;
-    color:#dc3c1e;
-    text-align:right;
-    padding-top:5px;
-    height:12px;
-  }
-  .err_style{
-    border:1px solid #dc3c1e !important;
-    color:#dc3c1e;
-    &:hover ~ .err_message{
-        display:block !important;
-    }
-    svg{
-        color:#dc3c1e;
-    }
-  }
-  .ant-input-number{
-    width: 100%;
-    .ant-input-number-handler-wrap{
-        display: none;
-    }
-  }
-`

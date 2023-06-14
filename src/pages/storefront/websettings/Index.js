@@ -34,8 +34,6 @@ const Index = () => {
     setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
   }
 
-  // console.log(object)
-
   return (
     <Container>
       <HeadTitle><div className='text'>Үндсэн тохиргоо</div></HeadTitle>

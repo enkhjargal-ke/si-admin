@@ -13,6 +13,7 @@ import Loading from 'miscs/Loading';
 import Dashboard from 'pages/storefront/Dashboard';
 import LandingPage from 'pages/general/LandingPage';
 import ProfilePage from 'pages/general/ProfilePage';
+import Media from "pages/media/Index"
 import Users from 'pages/storefront/UsersPage/index';
 import Plan from "pages/general/PlanPage/index"
 import Signin from 'pages/_auth/Signin';
@@ -67,6 +68,7 @@ root.render(
                                 </Route>
                                 <Route path="/webspaces/:storeid" element={<Wrapper />}>
                                     <Route path="" element={<Dashboard />} />
+                                    <Route path="media" element={<Media />} />
                                     <Route path="users" element={<Users />} />
                                     <Route path="pages" element={<Pages />} />
                                     <Route path="websettings" element={<Websettings />} />

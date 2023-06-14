@@ -49,7 +49,7 @@ const Content = () => {
 
   const linkHandle = async ({out}) =>{
     if(!out){
-      navigate('profile')
+      navigate('/profile')
     }else{
       const { success } = await signOut()
       if(success){

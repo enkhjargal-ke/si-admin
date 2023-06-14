@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom"
 import styled from 'styled-components'
 import { HeadTitle } from 'miscs/elements/Styles'
 import request from 'miscs/request'
+import { Tag } from "antd"
 import { useQuery } from '@tanstack/react-query'
 import TableComponent from 'components/Table'
 import RolesHandle from './handleRole'
@@ -15,11 +16,10 @@ const RolesPage = () => {
     const { storeid } = useParams()
     const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
     
-    const handle = () =>{
-        setSelectData({ isOpen:true, type: 'add'})
+    const handle = (isOpen, type, data) =>{
+        setSelectData({ isOpen:isOpen, type: type??'add', data:data??{} })
     }
 
-    // console.log(data)
     return (
         <Container>
             <HeadTitle><div className='text'>Хэрэглэгчийн эрх удирдах</div></HeadTitle>
@@ -35,7 +35,7 @@ const RolesPage = () => {
                 footer={null}
                 onCancel={() => setSelectData({ isOpen: false })}
             >
-                <RolesHandle />
+                <RolesHandle handle={handle} selected={selectData} storeid={storeid} />
             </Modal>
         </Container>
     )
@@ -61,10 +61,11 @@ const Items = {
         },
         {
           title: 'Хэрэглэгчид',
-          dataIndex: 'permission_ids',
-          key: 'permission_ids',
+          dataIndex: 'permissions',
+          key: 'permissions',
+          render: (data) => <Tag type="circle" color='green'>{data?.length}</Tag>
         },
     ]
 }
 
-    
+// permissions

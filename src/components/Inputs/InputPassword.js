@@ -1,23 +1,15 @@
 import { PasswordInput } from "components/library/Input";
 import React from "react";
-import styled from "styled-components";
+import { InputStyle } from 'miscs/elements/Styles';
 
-const InputPassword = ({ label, placeholder }) => {
+const InputPassword = React.forwardRef(function Search(props, ref) {
     return (
-        <Container>
-            {label && <div className="label">{label}</div>}
-            <PasswordInput placeholder={placeholder} />
-        </Container>
+        <InputStyle>
+            {props.label && <div className="label">{props.label}</div>}
+            <PasswordInput status={props.error?`error`:``} {...props} ref={ref} />
+            <div className={`error_message ${props.error?.message?`err_active`:``}`}>{props.error?.message}</div>
+        </InputStyle>
     )
-}
+});
 
 export default InputPassword
-
-const Container = styled.div`
-    width: 100%;
-    .label{
-        color:${props => props.theme.textColor};
-        font-weight:500;
-        margin-bottom:8px;
-    }
-`

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
 import { useParams } from "react-router-dom"
+import { Tag } from "antd"
 import request from 'miscs/request';
 import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components'
@@ -65,8 +66,20 @@ const Items = {
         },
         {
             title: 'Хэрэглэгчийн төрөл',
-            dataIndex: 'role',
-            key: 'role',
+            dataIndex: 'roles',
+            key: 'roles',
+            render: (roles) => (
+                <span>
+                  {roles.map((item, ind) => {
+                    let color = item.name !== "web-owner" ? 'geekblue' : 'green';
+                    return (
+                      <Tag color={color} key={ind}>
+                        {item.name.toUpperCase()}
+                      </Tag>
+                    );
+                  })}
+                </span>
+              ),
         },
     ]
 }

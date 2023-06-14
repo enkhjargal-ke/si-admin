@@ -11,6 +11,21 @@ import Input, { PasswordInput } from 'components/library/Input';
 import Select, { OptionComponent } from "components/library/Select"
 import { InputStyle } from 'miscs/elements/Styles'
 
+const type = {
+  add: {
+    button_text: "Нэмэх",
+    method:"post",
+  },
+  edit: {
+    button_text: "Хадгалах",
+    method:"put",
+  },
+  delete:{
+    button_text: "Устгах",
+    method:"delete",
+  }
+}
+
 // {
 //   "phoneNumber": "99285233",
 //   "email": "lkhagvadorj0510@gmail.com",
@@ -36,14 +51,14 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', passw
 
 const HandleUsers = ({ handle, storeid, selected }) => {
   const { isLoading:roleLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
-  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl:window.urls.auth, url: `user`, method: "post", body: body }) })
+  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl:window.urls.auth, url: `user`, method: type[selected.type]?.method, body: body }) })
   const { register, handleSubmit, setError, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
     defaultValues: initial
   })
 
-  // useEffect(() =>{
-  //   reset(selected.data)
-  // },[selected.isOpen])
+  useEffect(() =>{
+    reset({...selected.data, roleIds: selected.data?.roles?.map(el => el.id) })
+  },[selected])
 
   const userInfo = watch();
 
@@ -159,7 +174,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
           </InputStyle>
         </div>
         <div className='button_par'>
-          <Button loading={isLoading} size="large" htmlType="submit" type="primary" >Бүртгүүлэх</Button>
+          <Button loading={isLoading} size="large" htmlType="submit" type="primary" >{type[selected.type]?.button_text??`Хадгалах`}</Button>
         </div>
       </form>
     </Container>

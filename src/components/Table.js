@@ -8,7 +8,7 @@ import styled from "styled-components";
 const ConfigColors = ({ data, TableData = {}, handle, isLoading}) => {
     return (
         <div>
-            <Table title={() => <ActionStyle><Button onClick={() => handle(true, 'add')} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle>} 
+            <Table title={() => <ActionStyle><Button onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle>} 
                 bordered 
                 loading={isLoading}
                 rowKey={(record) => record.id}

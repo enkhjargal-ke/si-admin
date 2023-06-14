@@ -4,8 +4,8 @@ import { useAuth } from 'hooks/useAuth';
 import { useForm } from 'react-hook-form'
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
-import Input, { PasswordInput } from 'components/library/Input';
-import { InputStyle } from 'miscs/elements/Styles'
+import InputPassword from "components/Inputs/InputPassword"
+import TextInput from "components/Inputs/TextInput"
 import messageAlert from "miscs/MessageAlert"
 import { useNavigate } from 'react-router-dom';
 import Confirm from './Confirm';
@@ -43,12 +43,6 @@ const Signup = () => {
                     setUser({ ...res.data.data?.user, password: userInfo.password})
                 }else{
                     SetErrorToInput(res.data, setError, true)
-
-                    // if(res.data.errors && (res.data.errors??[]).length > 0){
-                    //     res.data.errors.forEach((item, index) => setError(item.field, { type: 'manual', message: item.message}, { shouldFocus: index === 0 } ))
-                    // }else{
-                    //     messageAlert(res.data.message, 'error')
-                    // }
                 }
             }catch(err){
                 messageAlert(err.message, 'error')
@@ -96,81 +90,65 @@ const Signup = () => {
     return (
         <Container>
             <Confirm phoneNum={userInfo.phoneNumber} setOpenModal={setOpenModal} openModal={openModal} confirmHandle={confirmHandle} question={false} />
-
             <SignupStyle className='middle_body'>
                 <div className='input_body'>
                     <div className="title"><div className="text">Бүртгүүлэх</div></div>
                     <form onSubmit={handleSubmit(userHandle)}>
                         <div className='rows'>
-                            <InputStyle >
-                                <div className="label">Нэр</div>
-                                <Input
-                                    {...register("firstName", { required: true })}
-                                    value={userInfo?.firstName}
-                                    status={errors.firstName ? `error` : ``}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
-                                    placeholder="Нэр..."
-                                />
-                            </InputStyle>
-                            <InputStyle >
-                                <div className="label">Овог</div>
-                                <Input
-                                    {...register("lastName", { required: true })}
-                                    value={userInfo?.lastName}
-                                    status={errors.lastName ? `error` : ``}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
-                                    placeholder="Овог..."
-                                />
-                            </InputStyle>
+                            <TextInput
+                                {...register("firstName", { required: true })}
+                                label="Нэр"
+                                value={userInfo?.firstName}
+                                error={errors.firstName}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                placeholder="Нэр..."
+                            />
+                            <TextInput
+                                {...register("lastName", { required: true })}
+                                label="Овог"
+                                value={userInfo?.lastName}
+                                error={errors.lastName}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                placeholder="Овог..."
+                            />
                         </div>
+                        <div className='rows'>
+                            <TextInput
+                                {...register("email", { required: true })}
+                                label="И-мэйл хаяг"
+                                value={userInfo?.email}
+                                style={{ width:`100%` }}
+                                error={errors.email}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                placeholder="И-мэйл хаяг..."
+                                type="email"
+                            />
+                            <TextInput
+                                {...register("phoneNumber", { required: true })}
+                                label="Утасны дугаар"
+                                type="number"
+                                value={userInfo?.phoneNumber}
+                                error={errors.phoneNumber}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                placeholder="Утасны дугаар..."
+                            />
 
-                        <div className='rows'>
-                            <InputStyle >
-                                <div className="label">И-мэйл хаяг</div>
-                                <Input
-                                    {...register("email", { required: true })}
-                                    value={userInfo?.email}
-                                    style={{ width:`100%` }}
-                                    status={errors.email ? `error` : ``}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
-                                    placeholder="И-мэйл хаяг..."
-                                    type="email"
-                                />
-                                <div className='err_message'>{errors.email?.message}</div>
-                            </InputStyle>
-                            <InputStyle >
-                                <div className="label">Утасны дугаар</div>
-                                <Input
-                                    {...register("phoneNumber", { required: true })}
-                                    type="number"
-                                    value={userInfo?.phoneNumber}
-                                    status={errors.phoneNumber ? `error` : ``}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
-                                    placeholder="Утасны дугаар..."
-                                />
-                                <div className='err_message'>{errors.phoneNumber?.message}</div>
-                            </InputStyle>
                         </div>
                         <div className='rows'>
-                            <InputStyle>
-                                <div className="label">Нууц үг</div>
-                                <PasswordInput
-                                    {...register("password", { required: true })}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
-                                    status={errors.password ? `error` : ``}
-                                    placeholder="password"
-                                />
-                            </InputStyle>
-                            <InputStyle>
-                                <div className="label">Нууц үг давтах</div>
-                                <PasswordInput
-                                    {...register("passwordrepeat", { required: true })}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
-                                    status={errors.passwordrepeat ? `error` : ``}
-                                    placeholder="passwordrepeat"
-                                />
-                                <div className='err_message'>{errors.passwordrepeat?.message}</div>
-                            </InputStyle>
+                            <InputPassword 
+                                {...register("password", { required: true })}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                label="Нууц үг"
+                                error={errors.password}
+                                placeholder="password"
+                            />
+                            <InputPassword 
+                                {...register("passwordrepeat", { required: true })}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                label="Нууц үг давтах"
+                                error={errors.passwordrepeat }
+                                placeholder="passwordrepeat"
+                            />
                         </div>
                         
                         <Button size="large" loading={loading} htmlType="submit" type="primary" style={{ width:`100%` }} >Бүртгүүлэх</Button>

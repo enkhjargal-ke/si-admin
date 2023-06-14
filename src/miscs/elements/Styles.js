@@ -102,7 +102,7 @@ export const AppWrapperStyle = styled.div`
 
 export const InputStyle = styled.div`
 width:100%;
-  margin-bottom:25px;
+  margin-bottom:20px;
   .label{
       color:${props=>props.theme.textColor};
       font-weight:500;
@@ -118,6 +118,16 @@ width:100%;
     text-align:right;
     padding-top:5px;
     height:12px;
+  }
+  .error_message{
+    font-size:13px;
+    color:#dc3c1e;
+    text-align:right;
+    padding-top:5px;
+    height:12px;
+  }
+  .err_active{
+    display:block !important;
   }
   .err_style{
     border:1px solid #dc3c1e !important;

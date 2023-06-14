@@ -1,6 +1,7 @@
 import NumberInput from 'components/Inputs/NumberInput';
 import TextInput from 'components/Inputs/TextInput';
-import { Button } from 'miscs/elements/Styles';
+import Button from 'components/library/Button';
+import { HeadTitle } from 'miscs/elements/Styles';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
@@ -12,14 +13,13 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 const changed = (defaults) => {
     if(JSON.stringify({...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)){
-        return false
-    }else{
         return true
+    }else{
+        return false
     }
 }
 
 const ProfilePage = () => {
-    const [ changes, setChanges ] = useState(false)
     const { user } = useAuth();
     const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
@@ -36,35 +36,23 @@ const ProfilePage = () => {
         setValue(name, value)
     }
 
-    React.useMemo(() => {
-        const chan = changed(userInfo)
-        if( chan=== true ){
-            console.log("changed---!")
-            // window.prompt("dddddddd oorchlolt ustana")
-            // setChanges(true)
-        }else{
-            console.log("none changed---!")
-        }
-        // setChanges()
-        // console.log("changed", change )
-    }, [userInfo])
-
-    // console.log(defaultData, "default")
-    // console.log(userInfo)
-    // console.log(userInfo.__default)
-    // console.log(userInfo, "heey -->")
-    // console.log(List, "list")
-    // let copy = structuredClone(user)
-    // console.log(copy === user, "copy")
-    // console.log(JSON.stringify(user) === JSON.stringify(copy), "====" )
+    // React.useMemo(() => {
+    //     const chan = changed(userInfo)
+    //     if( chan=== true ){
+    //         console.log("changed---!")
+    //         // window.prompt("dddddddd oorchlolt ustana")
+    //         // setChanges(true)
+    //     }else{
+    //         console.log("none changed---!")
+    //     }
+    //     // setChanges()
+    //     // console.log("changed", change )
+    // }, [userInfo])
 
     return (
         <Container>
             <form onSubmit={handleSubmit()}>
-                <div className='top-title'>
-                    <div className='text'>Гангаа Насанжаргал</div>
-                    <Button disabled={changes} width={100} htmlType="submit" type="primary">Хадгалах</Button>
-                </div>
+                <HeadTitle><div className='text'>{user.firstName}</div><Button htmlType="submit" disabled={changed(userInfo)} type="primary">Хадгалах</Button></HeadTitle>
                 <div className='profile-wrap'>
                     <div className='wrap'>
                         <h3>Профайл</h3>
@@ -73,9 +61,9 @@ const ProfilePage = () => {
                                 <TextInput
                                     label="Нэр"
                                     placeholder="Жнь: Батаа"
-                                    {...register("firstName", { required: true })}
+                                    {...register("firstName", { required: "Нэрээ оруулна уу" })}
                                     value={userInfo?.firstName}
-                                    status={errors.firstName ? `error` : ``}
+                                    error={errors.firstName}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>
@@ -85,7 +73,7 @@ const ProfilePage = () => {
                                     placeholder="Жнь: Батаа"
                                     {...register("lastName", { required: true })}
                                     value={userInfo?.lastName}
-                                    status={errors.lastName ? `error` : ``}
+                                    error={errors.lastName}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>
@@ -95,7 +83,7 @@ const ProfilePage = () => {
                                     placeholder="Жнь: example@example.com"
                                     {...register("email", { required: true })}
                                     value={userInfo?.email}
-                                    status={errors.email ? `error` : ``}
+                                    error={errors.email}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>

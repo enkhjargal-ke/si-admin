@@ -67,6 +67,9 @@ export const GlobalStyles = createGlobalStyle`
             padding: 5px 15px !important;
         }
     }
+    .ant-input-number-input-wrap{
+        padding: 3.5px 11px;
+    }
     
     body {
         overflow-y:hidden;
