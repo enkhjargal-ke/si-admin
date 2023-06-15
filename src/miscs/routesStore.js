@@ -1,5 +1,5 @@
 // import { AiOutlineHome } from "react-icons/ai"
-import { BsImages } from "react-icons/bs"
+import { BsImages, BsCollection } from "react-icons/bs"
 import { AiOutlineUser,AiOutlineSetting } from "react-icons/ai"
 import { MdOutlineDiscount } from "react-icons/md"
 import { RxDashboard } from "react-icons/rx"
@@ -16,6 +16,7 @@ export default [
     { name: 'Хэрэглэгч', path: 'users', icon: AiOutlineUser },
     { name: 'Хэрэглэгчийн эрх', path: 'roles', icon: AiOutlineUser },
     { name: 'Тайлан', path: 'report', icon: TbReportAnalytics },
+    { name: 'Collection Type', path: 'collectiontype', icon: BsCollection },
     // { name: 'Гарын авлага', path: '', icon: AiOutlineUser },
     { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: AiOutlineSetting },
     { name: 'Тохиргоо', path: 'websettings', icon: AiOutlineSetting },

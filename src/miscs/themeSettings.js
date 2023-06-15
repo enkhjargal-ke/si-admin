@@ -8,6 +8,7 @@ export const getThemeSettings = (darkMode) => {
         bg2: darkMode ? '#2A2A2A' : '#f6f6f6',
         bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
         mainColor: darkMode ? '#1245ed' : '#1245ed',
+        lightMainColor: darkMode ? '#1245ed10' : '#1245ed10',
         textColor:"#476282",
         leftMenuWidth: 280,
         LayoutGap:13,
@@ -18,7 +19,7 @@ export const getThemeSettings = (darkMode) => {
         red: "#D7415D",
         sectionBorderColor: darkMode
             ? 'rgba(255,255,255,0.1)'
-            : 'rgba(5, 5, 5, 0.06)',
+            : '#dcdce4',
     };
     return {
         ...config,
