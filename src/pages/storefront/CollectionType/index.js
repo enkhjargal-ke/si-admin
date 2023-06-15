@@ -22,7 +22,7 @@ const CollectionType = () => {
             <Button onClick={showModal} width="100%">
                 add new field
             </Button>
-            <Modal title="Select a field for your component" width={800} open={modalOpen} onOk={handleOk} onCancel={handleCancel}>
+            <Modal title="Select a field for your component" width={800} open={modalOpen} onOk={handleOk} onCancel={handleCancel} footer={null}>
                 <SelectComponent />
             </Modal>
         </Container>

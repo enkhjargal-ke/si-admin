@@ -1,48 +1,42 @@
 import React, { useState } from 'react'
-import { Table } from 'antd';
 import styled from 'styled-components';
+import { HeadTitle } from 'miscs/elements/Styles';
+import { useParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import request from 'miscs/request';
+import TableComponent from 'components/library/Table';
+import ModalComp from 'components/library/Modal';
+import PagesList from './PagesList';
 
-const columns = [
-  {
-    title: 'Name',
-    dataIndex: 'name',
-  },
-  {
-    title: 'Age',
-    dataIndex: 'age',
-  },
-  {
-    title: 'Address',
-    dataIndex: 'address',
-  },
-];
-
-const data = [];
-for (let i = 0; i < 46; i++) {
-  data.push({
-    key: i,
-    name: `Edward King ${i}`,
-    age: 32,
-    address: `London, Park Lane no. ${i}`,
-  });
-}
+const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const Index = () => {
-  const [selectedRowKeys, setSelectedRowKeys] = useState([]);
+  const [selectData, setSelectData] = useState(initalModal);
+  const { storeid } = useParams()
+  const { isLoading, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: `page`, headerBody: { "web-id": storeid } }) })
 
-  const onSelectChange = (newSelectedRowKeys) => {
-    console.log('selectedRowKeys changed: ', newSelectedRowKeys);
-    setSelectedRowKeys(newSelectedRowKeys);
-  };
+  const handle = (isOpen, type, data) => {
+    setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
+  }
 
-  const rowSelection = {
-    selectedRowKeys,
-    onChange: onSelectChange,
-  };
+  console.log(data, "what");
   return (
     <Container>
-      pages
-      <Table rowSelection={rowSelection} columns={columns} dataSource={data} /> 
+      <HeadTitle><div className='text'>Хуудас удирдах</div></HeadTitle>
+      <TableComponent
+        isLoading={isLoading}
+        data={data}
+        TableData={Items}
+        handle={handle}
+      />
+      <ModalComp
+        title="Шинэ хуудас үүсгэх"
+        open={selectData.isOpen}
+        footer={null}
+        onCancel={() => setSelectData({ isOpen: false })}
+      >
+        <PagesList handle={handle} selected={selectData} storeid={storeid} />
+      </ModalComp>
     </Container>
   )
 }
@@ -52,3 +46,18 @@ export default Index
 const Container = styled.div`
   
 `
+
+const Items = {
+  columns: [
+    {
+      title: 'Хуудасны нэр',
+      dataIndex: 'name',
+      key: 'name',
+    },
+    {
+      title: 'Холбоос (slug)',
+      dataIndex: 'slug',
+      key: 'slug',
+    },
+  ]
+}

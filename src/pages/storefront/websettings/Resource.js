@@ -70,7 +70,7 @@ const Resource = ({ parentData, handle, selected }) => {
     }
 
     return (
-        <SettingComp >
+        <SettingComp>
             <form onSubmit={handleSubmit(submitHandle)} >
                 <div className='handle_body'>
                     <InputStyle className='inputs_parent'>

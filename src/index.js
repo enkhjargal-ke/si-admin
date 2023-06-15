@@ -25,15 +25,15 @@ import RolesPage from 'pages/storefront/RolesPage/index';
 import configJson from './config.json'
 import Report from 'pages/storefront/Report';
 import CollectionType from 'pages/storefront/CollectionType';
-window.urls = {...configJson}
+window.urls = { ...configJson }
 
 export const queryClient = new QueryClient({
     defaultOptions: {
-      queries: {
-        // staleTime: 5000,
-        // cacheTime: 5000,
-        refetchOnWindowFocus: false,
-      },
+        queries: {
+            // staleTime: 5000,
+            // cacheTime: 5000,
+            refetchOnWindowFocus: false,
+        },
     },
 })
 // const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
@@ -43,7 +43,7 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
-            <ConfigProvider 
+            <ConfigProvider
                 locale={mnMN}
                 // direction="rtl"
                 theme={{
@@ -56,7 +56,7 @@ root.render(
                         // motion:false
                     },
                 }}
-              >
+            >
                 <BrowserRouter>
                     <ThemeProvider>
                         <Loading />
@@ -82,9 +82,9 @@ root.render(
                             <Route path="/" element={<PrivateRoute />}>
                                 <Route path="/signin" element={<Signin />} />
                                 <Route path="/Signup" element={<Signup />} />
-                            {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
+                                {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
                             </Route>
-                            
+
                         </Routes>
                     </ThemeProvider>
                 </BrowserRouter>

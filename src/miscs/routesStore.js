@@ -8,7 +8,7 @@ import { TbTruckDelivery,TbReportAnalytics } from "react-icons/tb"
 
 export default [
     { name: 'Хянах самбар', path: '', icon: RxDashboard },
-    // { name: 'Хуудас удирдах', path: 'pages', icon: RiFileListLine },
+    { name: 'Хуудас удирдах', path: 'pages', icon: RiFileListLine },
     // { name: 'Бүтээгдэхүүн', path: '#', icon: BsBox },
     // { name: 'Хүргэлт', path: '#', icon: TbTruckDelivery },
     // { name: 'Урамшуулал', path: '#', icon: MdOutlineDiscount },
