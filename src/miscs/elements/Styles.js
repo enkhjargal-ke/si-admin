@@ -90,7 +90,7 @@ export const AppWrapperStyle = styled.div`
         .main_sector{
             // border-radius:8px;
             // background-color:white;
-            border: 1px solid ${props => props.theme.sectionBorderColor};
+            // border: 1px solid ${props => props.theme.sectionBorderColor};
             padding:0px ${props=>props.theme.mainPadding}px;
             width:calc(100% - ${props=>props.theme.leftMenuWidth}px);
             // overflow-y:scroll;
@@ -101,11 +101,15 @@ export const AppWrapperStyle = styled.div`
   }
 `
 
-// box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-// background: rgb(255, 255, 255);
-// border-radius: 4px;
-// overflow: hidden;
-// border: 1px solid rgb(234, 234, 239);
+
+export const WrapperBox = styled.div`
+  box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+  background: rgb(255, 255, 255);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgb(234, 234, 239);
+  padding:10px 24px;
+`
 
 export const InputStyle = styled.div`
 width:100%;

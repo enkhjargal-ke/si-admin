@@ -5,7 +5,7 @@ import { useLocation, useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { Popover } from 'antd'
 
-const LeftMenu = ({ menuData, store }) => {
+const LeftMenu = ({ menuData, store, second, }) => {
   let navigate = useNavigate()
   const { user } = useAuth()
   const { storeid } = useParams();
@@ -21,7 +21,7 @@ const LeftMenu = ({ menuData, store }) => {
   }
 
   return (
-    <Container store>
+    <Container store={store} second={second}>
       <div className='menu'>
         {store ? <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} /> : <NameLetter data={user} />}
         <ul className='menu_parent'>
@@ -81,10 +81,9 @@ const MenuItems = ({ Data, useLink, linkCond = '' }) => {
 }
 
 const Container = styled.nav`
-  border-radius:8px;
   width:${props => props.theme.leftMenuWidth}px;
-  background-color:white;
-  border: 1px solid ${props => props.theme.sectionBorderColor};
+  background-color: ${props=>props.second?`transparent`:`#fff`};
+  border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;
   justify-content: space-between;

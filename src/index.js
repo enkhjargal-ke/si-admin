@@ -10,20 +10,15 @@ import AppWrapper from 'pages/general/components/Wrapper';
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'hooks/useAuth';
 import Loading from 'miscs/Loading';
-import Dashboard from 'pages/storefront/Dashboard';
 import LandingPage from 'pages/general/LandingPage';
 import ProfilePage from 'pages/general/ProfilePage';
-import Media from "pages/media/Index"
-import Users from 'pages/storefront/UsersPage/index';
 import Plan from "pages/general/PlanPage/index"
 import Signin from 'pages/_auth/Signin';
 import Signup from "pages/_auth/Signup";
 import Wrapper from 'pages/storefront/components/Wrapper';
-import Pages from "pages/storefront/pages/Index";
-import Websettings from "pages/storefront/websettings/Index";
-import RolesPage from 'pages/storefront/RolesPage/index';
+import RoutesStore from 'miscs/routesStore';
 import configJson from './config.json'
-import Report from 'pages/storefront/Report';
+// import Report from 'pages/storefront/Report';
 import CollectionType from 'pages/storefront/CollectionType';
 window.urls = { ...configJson }
 
@@ -68,14 +63,20 @@ root.render(
                                     <Route path="/profile" element={<ProfilePage />} />
                                 </Route>
                                 <Route path="/webspaces/:storeid" element={<Wrapper />}>
-                                    <Route path="" element={<Dashboard />} />
+                                    {RoutesStore.map((El,ind)=>{
+                                        return(
+                                            <Route path={El.path} key={ind} element={<El.Component />} />
+                                        )
+                                    })}
+                                     {/* <Route path="" element={<Dashboard />} />
                                     <Route path="media" element={<Media />} />
                                     <Route path="users" element={<Users />} />
                                     <Route path="pages" element={<Pages />} />
                                     <Route path="websettings" element={<Websettings />} />
                                     <Route path="report" element={<Report />} />
+                                    <Route path="roles" element={<RolesPage />} /> */}
                                     <Route path="collectiontype" element={<CollectionType />} />
-                                    <Route path="roles" element={<RolesPage />} />
+
                                 </Route>
                             </Route>
 

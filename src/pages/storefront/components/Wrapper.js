@@ -5,7 +5,6 @@ import { AppWrapperStyle } from 'miscs/elements/Styles'
 // import TopNav from './TopNav';
 import routesStore from 'miscs/routesStore'
 
-
 const Wrapper = () => {
     return ( 
         <AppWrapperStyle>
@@ -13,6 +12,7 @@ const Wrapper = () => {
                 {/* <TopNav /> */}
                 <div className='main_parent'>
                     <LeftMenu menuData={routesStore} store />
+                    <LeftMenu menuData={routesStore} store second="true" />
                     <div className='main_sector'>
                         <Outlet/>
                     </div>
