@@ -15,7 +15,6 @@ import Dashboard from 'pages/storefront/Dashboard';
 
 
 export default [
-<<<<<<< HEAD
     { name: 'Хянах самбар', path: '', icon: RxDashboard },
     { name: 'Хуудас удирдах', path: 'pages', icon: RiFileListLine },
     // { name: 'Бүтээгдэхүүн', path: '#', icon: BsBox },
@@ -29,19 +28,6 @@ export default [
     // { name: 'Гарын авлага', path: '', icon: AiOutlineUser },
     { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: AiOutlineSetting },
     { name: 'Тохиргоо', path: 'websettings', icon: AiOutlineSetting },
-=======
-    { name: 'Хянах самбар', path: '', icon: RxDashboard, Component:Dashboard },
-    { name: 'Хуудас удирдах', path: 'pages', icon: RiFileListLine, Component:Pages },
-    { name: 'Media Library', path: 'media', icon: BsImages, Component:Media  },
-    { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: RiDragDropLine},
-    { 
-        name: 'Тохиргоо', path: 'websettings', icon: AiOutlineSetting, Component:Websettings,
-        subMenu: [ 
-            { name: 'Хэрэглэгчийн эрх', path: 'roles', icon: AiOutlineUser, Component:RolesPage, },
-            { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users,},
-        ]
-    },
->>>>>>> db7b135 (some commit)
 ]
 
 //https://builder.siro.mn
