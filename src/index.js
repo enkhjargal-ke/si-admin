@@ -24,6 +24,7 @@ import Websettings from "pages/storefront/websettings/Index";
 import RolesPage from 'pages/storefront/RolesPage/index';
 import configJson from './config.json'
 import Report from 'pages/storefront/Report';
+import CollectionType from 'pages/storefront/CollectionType';
 window.urls = {...configJson}
 
 export const queryClient = new QueryClient({
@@ -73,6 +74,7 @@ root.render(
                                     <Route path="pages" element={<Pages />} />
                                     <Route path="websettings" element={<Websettings />} />
                                     <Route path="report" element={<Report />} />
+                                    <Route path="collectiontype" element={<CollectionType />} />
                                     <Route path="roles" element={<RolesPage />} />
                                 </Route>
                             </Route>
