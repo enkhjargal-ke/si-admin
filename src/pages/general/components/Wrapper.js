@@ -4,7 +4,7 @@ import LeftMenu from 'components/LeftMenu';
 import { AppWrapperStyle } from 'miscs/elements/Styles'
 import routesGeneral from 'miscs/routesGeneral'
 
-const AppWrapper = ({ menuData }) => {
+const AppWrapper = () => {
     return ( 
         <AppWrapperStyle>
             <div className="container_main">

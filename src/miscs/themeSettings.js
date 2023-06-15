@@ -10,9 +10,10 @@ export const getThemeSettings = (darkMode) => {
         mainColor: darkMode ? '#1245ed' : '#1245ed',
         lightMainColor: darkMode ? '#1245ed10' : '#1245ed10',
         textColor:"#476282",
+        textColor2:"#32324d",
         leftMenuWidth: 280,
         LayoutGap:13,
-        mainPadding:25,
+        mainPadding:56,
         green: "#45C025",
         lightGreen: "#DFFAD6",
         yellow: "#FFCB00",
@@ -74,7 +75,6 @@ export const GlobalStyles = createGlobalStyle`
     
     body {
         overflow-y:hidden;
-        background:#F9FBFD;
     }
     h1,
     h2,
@@ -103,13 +103,12 @@ export const GlobalStyles = createGlobalStyle`
         -moz-appearance: textfield;
     }
     button {
-        background-color: transparent;
+        // background-color: transparent;
         font-family: inherit;
         cursor: pointer;
         color: inherit;
         border:none;
         position:relative;
-        overflow:hidden;
         border-radius:8px;
     }
     img{
