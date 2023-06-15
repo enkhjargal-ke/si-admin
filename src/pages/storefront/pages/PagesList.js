@@ -26,10 +26,11 @@ const type = {
     }
 }
 
-const initial = { name: '', slug: '', webKey: "" }
+const initial = { name: '', slug: '', webId: "" }
 
 const PagesList = ({ handle, storeid, selected }) => {
-    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: type[selected.type]?.method, body: body }) })
+    console.log(selected, "ainn");
+    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `page/${selected.data.id??``}`, method: type[selected.type]?.method, body: body }) })
 
     const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
         defaultValues: initial
@@ -42,18 +43,16 @@ const PagesList = ({ handle, storeid, selected }) => {
     }, [selected])
 
     const submitHandle = (data) => {
-        let bodyData = { ...data, webKey: storeid }
+        let bodyData = { ...data, webId: storeid }
         mutate(bodyData,
             {
                 onSuccess: (resdata) => {
-                    // messageAlert("Амжилттай хадгалагдлаа")
-                    // queryClient.setQueryData(['role', data.webKey], data)
                     if (selected.type === 'add') {
-                        queryClient.setQueryData(['role'], old => [...old, resdata])
+                        queryClient.setQueryData(['page'], old => [...old, resdata])
                     } else if (selected.type === 'edit') {
-                        queryClient.setQueryData(['role'], old => [...old.filter(item => item.id !== resdata.id), resdata])
+                        queryClient.setQueryData(['page'], old => [...old.filter(item => item.id !== resdata.id), resdata])
                     } else if (selected.type === "delete") {
-                        queryClient.setQueryData(['role'], old => [...old.filter(item => item.id !== data.id)])
+                        queryClient.setQueryData(['page'], old => [...old.filter(item => item.id !== data.id)])
                     }
 
                     handle(false)
@@ -80,7 +79,7 @@ const PagesList = ({ handle, storeid, selected }) => {
                             value={info?.name}
                             status={errors.name ? `error` : ``}
                             onChange={el => handleChange(el.target.name, el.target.value)}
-                            placeholder="Жишээ нь: Нүүр хуудас"
+                            placeholder="Хуудасны нэр"
                         />
                         <div className='err_message'>{errors.name?.message}</div>
                     </InputStyle>
@@ -91,7 +90,7 @@ const PagesList = ({ handle, storeid, selected }) => {
                             value={info?.slug}
                             status={errors.slug ? `error` : ``}
                             onChange={el => handleChange(el.target.name, el.target.value)}
-                            placeholder="Жишээ нь: Нүүр хуудас"
+                            placeholder="Холбоос (url)"
                         />
                         <div className='err_message'>{errors.slug?.message}</div>
                     </InputStyle>

@@ -4,7 +4,7 @@ import { HeadTitle } from 'miscs/elements/Styles';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
-import TableComponent from 'components/library/Table';
+import TableComponent from 'components/Table'
 import ModalComp from 'components/library/Modal';
 import PagesList from './PagesList';
 
@@ -13,13 +13,12 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 const Index = () => {
   const [selectData, setSelectData] = useState(initalModal);
   const { storeid } = useParams()
-  const { isLoading, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: `page`, headerBody: { "web-id": storeid } }) })
+  const { isLoading, data = [] } = useQuery({ queryKey: ['page'], queryFn: () => request({ url: `page`, headerBody: { "web-id": storeid } }) })
 
   const handle = (isOpen, type, data) => {
     setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
   }
 
-  console.log(data, "what");
   return (
     <Container>
       <HeadTitle><div className='text'>Хуудас удирдах</div></HeadTitle>
