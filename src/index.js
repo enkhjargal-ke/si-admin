@@ -20,6 +20,7 @@ import RoutesStore from 'miscs/routesStore';
 import configJson from './config.json'
 // import Report from 'pages/storefront/Report';
 import CollectionType from 'pages/storefront/CollectionType';
+
 window.urls = { ...configJson }
 
 export const queryClient = new QueryClient({
