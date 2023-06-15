@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import { HeadTitle } from 'miscs/elements/Styles';
 import { Select } from 'antd';
 import StatisticCard from '../components/StatisticCard';
 import UserCard from '../components/UserCard';
@@ -32,30 +33,30 @@ const Dashboard = () => {
     return (
         <Container>
             <div className='order-wrap'>
-                <div className='top'>
-                    <h3>Хянах самбар</h3>
+                <HeadTitle>
+                    <div className='text'>Хянах самбар</div>
                     <Select
-                        defaultValue="day"
-                        style={{
-                            width: 120
-                        }}
-                        onChange={handleChange}
-                        options={[
-                            {
-                                value: 'daiy',
-                                label: 'Өдрөөр',
-                            },
-                            {
-                                value: 'month',
-                                label: 'Сараар',
-                            },
-                            {
-                                value: 'year',
-                                label: 'Жилээр',
-                            }
-                        ]}
-                    />
-                </div>
+                    defaultValue="day"
+                    style={{
+                        width: 120
+                    }}
+                    onChange={handleChange}
+                    options={[
+                        {
+                            value: 'daiy',
+                            label: 'Өдрөөр',
+                        },
+                        {
+                            value: 'month',
+                            label: 'Сараар',
+                        },
+                        {
+                            value: 'year',
+                            label: 'Жилээр',
+                        }
+                    ]}
+                />
+                </HeadTitle>
                 <div className='bottom'>
                     <StatisticCard card={data.order} />
                 </div>

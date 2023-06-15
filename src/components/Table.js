@@ -1,19 +1,21 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { WrapperBox } from "miscs/elements/Styles"
 import Table from "components/library/Table"
 import Button from 'components/library/Button';
 import { PlusOutlined } from "@ant-design/icons"
 import { MdDelete, MdEdit } from "react-icons/md"
 import styled from "styled-components";
 
-const ConfigColors = ({ data, TableData = {}, handle, isLoading}) => {
+const ConfigColors = ({ data, TableData = {}, handle, isLoading }) => {
     return (
-        <div>
-            <Table title={() => <ActionStyle><Button onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle>} 
-                bordered 
+        <WrapperBox>
+            <Table 
+                // title={() => <ActionStyle><Button onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle>} 
+                // bordered 
                 loading={isLoading}
                 rowKey={(record) => record.id}
                 size='medium'
-                columns={[...TableData.columns , {
+                columns={[ ...TableData.columns , {
                     title: '',
                     key: 'action',
                     render: (data) => (
@@ -26,7 +28,7 @@ const ConfigColors = ({ data, TableData = {}, handle, isLoading}) => {
                 }]}
                 dataSource={data}
             />
-        </div>
+        </WrapperBox>
     )
 }
 
