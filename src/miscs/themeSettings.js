@@ -2,13 +2,13 @@ import { createGlobalStyle } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
     const config = {
-        color: darkMode ? 'white' : 'black',
+        color: darkMode ? '#FAFAFA' : '#1F1F1F',
         color2: darkMode ? '#bebebe' : 'rgba(0,0,0,0.7)',
-        bg: darkMode ? '#111111' : 'white',
+        bg: darkMode ? '#1F1F1F' : 'white',
         bg2: darkMode ? '#2A2A2A' : '#f6f6f6',
         bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
-        mainColor: darkMode ? '#1245ed' : '#1245ed',
-        lightMainColor: darkMode ? '#1245ed10' : '#1245ed10',
+        mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
+        lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         textColor:"#476282",
         textColor2:"#32324d",
         leftMenuWidth: 260,
@@ -18,6 +18,8 @@ export const getThemeSettings = (darkMode) => {
         lightGreen: "#DFFAD6",
         yellow: "#FFCB00",
         red: "#D7415D",
+        borderRadius: "16px",
+        inputBackground: "#E9ECEFA6",
         sectionBorderColor: darkMode
             ? 'rgba(255,255,255,0.1)'
             : '#dcdce4',

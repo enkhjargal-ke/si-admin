@@ -71,7 +71,7 @@ const Signin = () => {
                 messageAlert(confirm.data.message)
             }
 
-            
+
         } catch (err) {
             messageAlert(err.message, 'error')
         }
@@ -82,10 +82,11 @@ const Signin = () => {
             <Confirm question={true} openModal={openModal} confirmHandle={confirmHandle} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
             <div className='middle_body'>
                 <div className='input_body'>
+                    <div className='logo'><img src='/img/siro.svg' alt="logo" /></div>
                     <div className="title"><div className="text">Нэвтрэх</div></div>
                     <form onSubmit={handleSubmit(userHandle)}>
                         <InputStyle>
-                            <div className="label">Нэвтрэх нэр</div>
+                            {/* <div className="label">Нэвтрэх нэр</div> */}
                             <Input
                                 {...register("username", { required: true })}
                                 value={userInfo?.username}
@@ -96,16 +97,16 @@ const Signin = () => {
                             />
                         </InputStyle>
                         <InputStyle marginnon="true">
-                            <div className="label">Нууц үг</div>
+                            {/* <div className="label">Нууц үг</div> */}
                             <PasswordInput
                                 {...register("password", { required: true })}
                                 onChange={el => setValue(el.target.name, el.target.value)}
                                 status={errors.password ? `error` : ``}
                                 size="middle"
-                                placeholder="password"
+                                placeholder="Нууц үг"
                             />
                         </InputStyle>
-                        <Text><Link to="/">Нууц үг мартсан</Link></Text>
+                        <Text><Link to="/">Нууц үг мартсан ?</Link></Text>
                         <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">Нэвтрэх</Button>
                     </form>
                     <Addition className='addition'>
@@ -122,7 +123,13 @@ export default Signin
 
 
 const Text = styled.div`
-    margin-bottom:27px;
     display:flex;
     justify-content:flex-end;
+    margin-bottom: 20px;
+    a{
+        text-decoration: none;
+        color: ${props => props.theme.color};
+        font-weight: 500;
+        font-size: ${props => props.theme.fs2}
+    }
 `

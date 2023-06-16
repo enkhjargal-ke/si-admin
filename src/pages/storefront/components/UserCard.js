@@ -49,6 +49,7 @@ width: 100%;
         width: 100%;
         gap: ${props => props.theme.LayoutGap}px;
         cursor: pointer;
+        background: ${props => props.theme.bg};
         p{
             font-weight: 400;
             text-transform: uppercase;

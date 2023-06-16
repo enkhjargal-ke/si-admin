@@ -12,7 +12,6 @@ const Wrapper = () => {
                 {/* <TopNav /> */}
                 <div className='main_parent'>
                     <LeftMenu menuData={routesStore} store />
-                    <LeftMenu menuData={routesStore} store second="true" />
                     <div className='main_sector'>
                         <Outlet/>
                     </div>

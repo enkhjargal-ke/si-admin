@@ -39,7 +39,7 @@ export default getCustomThemeContext
 
 const Body = styled.div`
     color:${props=>props.theme.textColor2};
-    background-color:#f6f6f9;
+    background-color: #f1f3f5;
 `
 
 CustomThemeContextProvider.propTypes = {
