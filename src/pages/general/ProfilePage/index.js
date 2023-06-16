@@ -39,11 +39,11 @@ const ProfilePage = () => {
     // React.useMemo(() => {
     //     const chan = changed(userInfo)
     //     if( chan=== true ){
-    //         console.log("changed---!")
+    //         console.log("changed!")
     //         // window.prompt("dddddddd oorchlolt ustana")
     //         // setChanges(true)
     //     }else{
-    //         console.log("none changed---!")
+    //         console.log("none changed!")
     //     }
     //     // setChanges()
     //     // console.log("changed", change )

@@ -1,12 +1,12 @@
 import React from 'react';
-import { ConfigProvider, theme } from 'antd';
+import { ConfigProvider } from 'antd';
 import mnMN from 'antd/lib/locale/mn_MN';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import ReactDOM from 'react-dom/client';
 import PrivateRoute from 'components/PrivateRoute';
-import AppWrapper from 'pages/general/components/Wrapper';
+// import AppWrapper from 'pages/general/components/Wrapper'; delete hii
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'hooks/useAuth';
 import Loading from 'miscs/Loading';
@@ -15,8 +15,10 @@ import ProfilePage from 'pages/general/ProfilePage';
 import Plan from "pages/general/PlanPage/index"
 import Signin from 'pages/_auth/Signin';
 import Signup from "pages/_auth/Signup";
-import Wrapper from 'pages/storefront/components/Wrapper';
+import Wrapper from 'components/Wrapper';
 import RoutesStore from 'miscs/routesStore';
+import routesGeneral from 'miscs/routesGeneral';
+import ChildWrap from 'pages/storefront/components/ChildWrap';
 import configJson from './config.json'
 // import Report from 'pages/storefront/Report';
 import CollectionType from 'pages/storefront/CollectionType';
@@ -46,7 +48,7 @@ root.render(
                     // algorithm: [darkAlgorithm, compactAlgorithm],
                     // colorPrimary: '#4945ff',
                     token: {
-                        colorPrimary: '#4945ff',
+                        colorPrimary: '#4db9aa',
                         // lineHeight:1.5714285714285714,
                         // lineHeight:2.5,
                         // motion:false
@@ -58,27 +60,26 @@ root.render(
                         <Loading />
                         <Routes>
                             <Route path="/" element={<PrivateRoute toSign={true} />}>
-                                <Route path="/" element={<AppWrapper />}>
-                                    <Route path="" index element={<LandingPage />} />
+                                <Route path="/" element={<Wrapper data={routesGeneral} />}>
+                                    <Route path="/"  element={<LandingPage />} />
                                     <Route path="/plan" element={<Plan />} />
                                     <Route path="/profile" element={<ProfilePage />} />
                                 </Route>
-                                <Route path="/webspaces/:storeid" element={<Wrapper />}>
+                                <Route path="/webspaces/:storeid" element={<Wrapper store={true} data={RoutesStore} child={true}/>}>
                                     {RoutesStore.map((El,ind)=>{
                                         return(
-                                            <Route path={El.path} key={ind} element={<El.Component />} />
+                                            El.subMenu
+                                            ?<Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
+                                                {El.subMenu?.map((Item,ind)=> <Route path={Item.path} key={ind} element={<Item.Component />} /> )}
+                                            </Route>
+                                            :<Route key={ind} path="" element={<ChildWrap />}>
+                                                <Route path={El.path} key={ind} element={<El.Component />} />
+                                            </Route> 
                                         )
                                     })}
-                                     {/* <Route path="" element={<Dashboard />} />
-                                    <Route path="media" element={<Media />} />
-                                    <Route path="users" element={<Users />} />
-                                    <Route path="pages" element={<Pages />} />
-                                    <Route path="websettings" element={<Websettings />} />
-                                    <Route path="report" element={<Report />} />
-                                    <Route path="roles" element={<RolesPage />} /> */}
                                     <Route path="collectiontype" element={<CollectionType />} />
-
                                 </Route>
+                                    
                             </Route>
 
                             <Route path="/" element={<PrivateRoute />}>
