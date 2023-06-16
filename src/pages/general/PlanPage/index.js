@@ -7,7 +7,9 @@ const Plan = () => {
   const data = [
     {
       planName: "Basic",
-      price: "10.1сая",
+      name: 'Энгийн',
+      price: "500.000₮",
+      deadline: '1 сарын эрх',
       features: [
         "Web builder",
         "SEO"
@@ -15,7 +17,9 @@ const Plan = () => {
     },
     {
       planName: "Standart",
-      price: "20.1сая",
+      name: 'Стандарт',
+      price: "700.000₮",
+      deadline: '1 сарын эрх',
       features: [
         "Web builder",
         "SEO",
@@ -27,7 +31,9 @@ const Plan = () => {
     },
     {
       planName: "Premium",
-      price: "30.1сая",
+      name: 'Премиум',
+      price: "1.000.000₮",
+      deadline: '1 сарын эрх',
       features: [
         "Web builder",
         "SEO",
@@ -65,6 +71,7 @@ const Container = styled.div`
   gap: 30px;
   display: flex;
   justify-content: space-between;
+  margin-bottom: 30px;
   .plan{
     width: 100%;
   }

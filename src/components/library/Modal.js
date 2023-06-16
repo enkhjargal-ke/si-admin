@@ -1,6 +1,18 @@
 import React from 'react'
-import { Modal } from 'antd'
+import { Modal, ConfigProvider } from 'antd'
 
-const ModalComp = (props) => <Modal {...props} >{props.children}</Modal>
+const ModalComp = (props) => {
+    return (
+        <ConfigProvider
+          theme={{
+            token: {
+              colorPrimary: "rgb(77, 185, 170)"
+            },
+          }}
+        >
+          <Modal {...props} >{props.children}</Modal>
+        </ConfigProvider>
+      )
+}
 
 export default ModalComp

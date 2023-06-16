@@ -1,8 +1,18 @@
 import React from 'react'
-import { Radio} from "antd"
+import { Radio, ConfigProvider } from "antd"
 
 const RadioComponent = (props) => {
-  return <Radio {...props} />
+  return (
+    <ConfigProvider
+      theme={{
+        token: {
+          colorPrimary: "rgb(77, 185, 170)"
+        },
+      }}
+    >
+      <Radio {...props} />
+    </ConfigProvider>
+  )
 }
 
 export default RadioComponent
