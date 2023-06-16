@@ -22,7 +22,7 @@ export default [
     { 
         name: 'Тохиргоо', path: 'settings', icon: AiOutlineSetting,
         subMenu: [ 
-            { name: 'Вэбийн үндсэн тохиргоо', path: 'websetting', icon: AiOutlineUser, Component:Websettings, },
+            { name: 'Вэбийн үндсэн тохиргоо', path: '', icon: AiOutlineUser, Component:Websettings, },
             { name: 'Хэрэглэгчийн эрх', path: 'roles', icon: AiOutlineUser, Component:RolesPage, },
             { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users,},
         ]
