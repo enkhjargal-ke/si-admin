@@ -2,15 +2,15 @@ import { createGlobalStyle } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
     const config = {
-        color: darkMode ? '#FAFAFA' : '#1F1F1F',
-        color2: darkMode ? '#bebebe' : 'rgba(0,0,0,0.7)',
+        color: darkMode ? '#fff' : '#1F1F1F',
+        color2: darkMode ? '#1F1F1F' : '#ffff',
         bg: darkMode ? '#1F1F1F' : 'white',
         bg2: darkMode ? '#2A2A2A' : '#f6f6f6',
         bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
         
         mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
         lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-        textColor:"#476282",
+        textColor:"#4A5360",
         textColor2:"#32324d",
         leftMenuWidth: 240,
         LayoutGap:13,
@@ -21,16 +21,19 @@ export const getThemeSettings = (darkMode) => {
         red: "#D7415D",
         borderRadius: "16px",
         inputBackground: "#E9ECEFA6",
+        boxBackground: darkMode ? "#fff" : "#fff",
         sectionBorderColor: darkMode
             ? 'rgba(255,255,255,0.1)'
             : '#dcdce4',
     };
     return {
         ...config,
+        fs: '12px',
         fs2: '14px',
         fs3: '16px',
         fs4: '18px',
         fs5: '20px',
+        fs6: '24px',
         xl: '30px', 
     };
 };
@@ -57,23 +60,20 @@ export const GlobalStyles = createGlobalStyle`
         box-sizing: border-box;
     }
     html {
-        font-size: 12px;
+        font-size: ${props => props.theme.fs};
         font-family: 'Manrope', sans-serif;
     }
-    .ant-input{
-        padding: 8px 15px;
+    .ant-input, .ant-input-number{
+        padding: 10px 20px;
     }
     .ant-input-affix-wrapper{
-        padding: 8px 15px;
+        padding: 10px 20px;
     }
     .ant-select{
         .ant-select-selector{
             height: 40px !important;
             padding: 5px 15px !important;
         }
-    }
-    .ant-input-number-input-wrap{
-        padding: 3.5px 11px;
     }
     
     body {
@@ -124,6 +124,7 @@ export const GlobalStyles = createGlobalStyle`
     textarea,
     select {
         font: inherit;
+        padding: 10px 20px;
     }
     span.ripple{
         position: absolute;

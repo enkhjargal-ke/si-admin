@@ -6,20 +6,24 @@ const PlanComponent = ({ data }) => {
     return (
         <Container>
             <div className='top'>
-                <h5>{data.planName}</h5>
-                <div className='price'>
-                    <span>₮</span><h1>{data.price}</h1>
+                <div className='caption'>
+                    <h5>{data.planName}</h5>
+                    <p>{data.name}</p>
+                </div>
+                <div className='features'>
+                    <ul>
+                        {data.features.map((instance, i) => (
+                            <li key={i}><MdCheckCircle /><span>{instance}</span></li>
+                        ))}
+                    </ul>
                 </div>
             </div>
             <div className='bottom'>
-                <ul>
-                    {data.features.map((features, i) => (
-                        <li key={i}><MdCheckCircle />{features}</li>
-                    ))}
-                </ul>
-                <div className='button'>
-                    <Button width="100%">Get Started</Button>
+                <div className='caption'>
+                    <h5>{data.price}</h5>
+                    <span>{data.deadline}</span>
                 </div>
+                <Button secondary full>Худалдаж авах</Button>
             </div>
         </Container>
     )
@@ -29,62 +33,61 @@ export default PlanComponent
 
 const Container = styled.div`
 width: 100%;
-border: 1px solid ${props => props.theme.mainColor};
+border: 1px solid ${props => props.theme.sectionBorderColor};
 border-radius: 16px;
 height: 100%;
 cursor: pointer;
+background: ${props => props.theme.boxBackground};
+padding: 50px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
 .top{
-    padding: 30px 30px 20px 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: ${props => props.theme.LayoutGap}px;
-    border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
-    h5{
-        font-size: ${props => props.theme.fs2};
-        text-transform: uppercase;
-        font-weight: 700;
-    }
-    .price{
-        display: flex;
-        align-items: flex-start;
-        gap: 2px;
-        span{
-            font-size: ${props => props.theme.fs4};
-        }
-        h1{
+    .caption{
+        flex-direction: column;
+        margin-bottom: 20px;
+        h5{
+            font-size: ${props => props.theme.fs6};
             font-weight: 700;
-            font-size: ${props => props.theme.xl};
-            color: ${props => props.theme.mainColor};
+            margin-bottom: 5px;
+        }
+    }
+    .features{
+        margin-bottom: 40px;
+        ul{
+            list-style: none;
+            li{
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                svg{
+                    width: 24px;
+                    height: 24px;
+                    color: ${props => props.theme.mainColor};
+                }
+                span{
+                    width: calc(100% - 34px);
+                    font-size: ${props => props.theme.fs2};
+                    line-height: 1.5;
+                }
+            }
         }
     }
 }
 .bottom{
-    padding: 20px 30px 30px 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    justify-content: space-between;
-    height: calc(100% - 115px);
-    ul{
-        list-style: none;
-        li{
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: ${props => props.theme.LayoutGap}px;
-            line-height: 140%;
-            svg{
-                width: 18px;
-                height: 18px;
-                color: ${props => props.theme.green};
-            }
+    .caption{
+        flex-direction: column;
+        margin-bottom: 20px;
+        h5{
+            font-size: ${props => props.theme.fs6};
+            font-weight: 700;
+            margin-bottom: 5px;
         }
-    }
-    .button{
-        width: 100%;
-        display: flex;
-        justify-content: center;
+        span{
+            text-transform: uppercase;
+        }
     }
 }
 `

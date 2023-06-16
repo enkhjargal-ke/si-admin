@@ -1,8 +1,18 @@
 import React from 'react'
-import { Checkbox } from 'antd'
+import { Checkbox, ConfigProvider } from 'antd'
 
 const CheckboxComponent = (props) => {
-  return <Checkbox.Group {...props} >{props.children}</Checkbox.Group>
+  return (
+    <ConfigProvider
+      theme={{
+        token: {
+          colorPrimary: "rgb(77, 185, 170)"
+        },
+      }}
+    >
+      <Checkbox.Group {...props} >{props.children}</Checkbox.Group>
+    </ConfigProvider>
+  )
 }
 
 export default CheckboxComponent

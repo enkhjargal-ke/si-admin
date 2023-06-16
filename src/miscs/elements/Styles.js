@@ -3,20 +3,23 @@ import styled from 'styled-components'
 export const Button = styled.button`
     letter-spacing:0.15px;
     width: ${props => props.full ? `100%` : props.width ? `${props.width}px` : `100px`};
-    padding: 11px 20px;
-    font-weight:500;
+    padding: 15px 20px;
+    font-weight:700;
     max-height:100%;
     cursor:pointer;
-    background-color:${props => props.delete ? `#f64d0a` : props.theme.mainColor};
     position:relative;
     transition:all 0.2s ease;
-    color:white;
-    border-radius: 8px;
+    color: ${props => props.secondary ? props.theme.mainColor : props.theme.color2};
+    border-radius: ${props => props.theme.borderRadius};
+    border: 1px solid ${props => props.theme.mainColor};
+    background: ${props => props.secondary ? props.theme.boxBackground : props.theme.mainColor};
+    font-size: ${props => props.theme.fs3};
     svg{
         font-size:20px;
     }
     &:hover{
       opacity:0.8;
+      background-color: ${props => props.secondary ? props.theme.lightMainColor : props.theme.mainColor};
     }
     &:after {
       content: "";
@@ -49,9 +52,8 @@ export const HeadTitle = styled.div`
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:40px 0px;
+  padding:30px 0px;
   .text{
-    padding-bottom: 17px;
     position: relative;
     font-size: 2rem;
     font-size:32px;
@@ -115,7 +117,6 @@ export const InputStyle = styled.div`
       margin-bottom:8px;
   }
   input, .ant-input-affix-wrapper, .ant-input-number{
-    padding: 10px 20px;
     border: none;
     border-radius: ${props => props.theme.borderRadius};
     background: ${props => props.theme.inputBackground};

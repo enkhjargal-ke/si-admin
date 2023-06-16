@@ -28,7 +28,7 @@ const LeftMenu = ({ menuData, store }) => {
           <NameLetter data={user} sm />
           <div className='name-wrap'>
             <div className='name'>{user?.firstName}</div>
-            {/* <div className='role'>{user?.roles[0].name}</div> */}
+            <div className='role'>Web Owner</div>
           </div>
 
         </div>
@@ -66,11 +66,10 @@ const Content = () => {
   return (
     <PopoverStyle>
       <div onClick={linkHandle}>
-        <div className='list'><p>Profile</p></div>
+        <div className='list'><p>Профайл</p></div>
       </div>
-
       <div onClick={() => linkHandle({ out: true })}>
-        <div className='list'><p>Log out</p><MdLogout /></div>
+        <div className='list'><p>Гарах</p><MdLogout /></div>
       </div>
     </PopoverStyle>
   )
@@ -183,14 +182,18 @@ const PopoverStyle = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 5px;
+  padding: 10px;
   cursor:pointer;
   &:hover{
-    background-color:rgba(0,0,0,0.1);
+      background-color: ${props => props.theme.lightMainColor};
+      border-radius: ${props => props.theme.borderRadius};
+      p{
+        color: ${props => props.theme.mainColor};
+      }
   }
   p{
-    width: 140px;
-    font-size:14px;
+    width: 160px;
+    font-size: ${props => props.theme.fs2};
     color: ${props => props.theme.textColor};
   }
   svg{
