@@ -7,7 +7,6 @@ import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
 import SelectInput from 'components/Inputs/SelectInput';
 import InputPassword from 'components/Inputs/InputPassword';
-import ControllerComp from "components/Inputs/Control"
 import { useForm, Controller } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
@@ -21,13 +20,13 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 // }
 
 
-  
+
 
 let renderCount = 0
 
 const ProfilePage = () => {
     const { user } = useAuth();
-    const { register, handleSubmit, control, formState: { errors, dirtyFields, touchedFields, isDirty }, clearErrors, setValue, watch, reset } = useForm({
+    const { register, handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -47,7 +46,7 @@ const ProfilePage = () => {
 
     renderCount++
 
-    console.log(dirtyFields, "dirtyFields")
+    // console.log(dirtyFields, "dirtyFields")
     // console.log(touchedFields, "touchedFields")
     console.log(isDirty, "isDirty")
 
@@ -72,8 +71,8 @@ const ProfilePage = () => {
                                     control={control}
                                     rules={{ required: "Нэрээ оруулна уу" }}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
-                                    render={({field}) => <TextInput
-                                        {...field} 
+                                    render={({ field }) => <TextInput
+                                        {...field}
                                         value={userInfo?.firstName}
                                         label="Нэр"
                                         error={errors.firstName}
@@ -83,13 +82,18 @@ const ProfilePage = () => {
 
                             </div>
                             <div className='inpt'>
-                                <TextInput
-                                    label="Овог"
-                                    placeholder="Жнь: Батаа"
-                                    {...register("lastName", { required: true })}
-                                    value={userInfo?.lastName}
-                                    error={errors.lastName}
+                                <Controller
+                                    name="lastName"
+                                    control={control}
+                                    rules={{ required: "Овог оо оруулна уу" }}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
+                                    render={({ field }) => <TextInput
+                                        {...field}
+                                        value={userInfo?.lastName}
+                                        label="Овог"
+                                        error={errors.lastName}
+                                        placeholder="Жнь: Батаа"
+                                    />}
                                 />
                             </div>
                             <div className='inpt'>
