@@ -1,7 +1,7 @@
 import styled from "styled-components"
 
 export const Addition = styled.div`
-    margin-top:30px;
+    margin-top: 15px;
 `
 export const Container = styled.div`
     height:100vh;
@@ -10,11 +10,11 @@ export const Container = styled.div`
     align-items:center;
     justify-content:space-between;
     .middle_body{
-        width:350px;
+        width:440px;
         height:100%;
         display:flex;
         align-items:center;
-        padding-bottom:20rem;
+        padding-bottom:5rem;
         @media (max-width:400px){
            width:100%;
            padding:0px 15px;
@@ -23,29 +23,46 @@ export const Container = styled.div`
         .input_body{
             background-color:#fff;
             width:100%;
-            border:1px solid rgba(0,0,0,0.1);
-            padding:35px 35px;
-            border-radius:5px;
-            box-shadow:1px 1px 16px -11px;
+            padding:40px;
+            border-radius: ${props => props.theme.borderRadius};
+            box-shadow: 0px 20px 60px rgba(23, 24, 33, 0.04);
+            .logo{
+                height: 24px;
+                width: fit-content;
+                img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                }
+            }
             .title{
                 display: flex;
-                margin-bottom: 25px;
-                box-shadow: rgb(0 0 0 / 10%) 0px -1px 0px inset;
+                padding: 30px 0;
                 .text{
-                    font-weight: 600;
-                    font-size: 15px;
-                    padding-bottom: 10px;
-                    position: relative;
-                    &:after {
-                        content: "";
-                        bottom: 0px;
-                        left: 0px;
-                        height: 2px;
-                        width: 100%;
-                        position: absolute;
-                        background-color: ${props=>props.theme.mainColor};
-                    }
+                    font-weight: 700;
+                    font-size: 28px;
+                    color: ${props => props.theme.color};
                 }
+            }
+            form{
+                button{
+                    padding: 10px 0;
+                    height: auto;
+                    text-transform: uppercase;
+                    font-size: ${props => props.theme.fs2};
+                    background: ${props => props.theme.mainColor};
+                    color: #fff;
+                    border-radius: ${props => props.theme.borderRadius}
+                }
+            }
+            button{
+                padding: 10px 0;
+                height: auto;
+                text-transform: uppercase;
+                font-size: ${props => props.theme.fs2};
+                color: ${props => props.theme.mainColor};
+                border-radius: ${props => props.theme.borderRadius};
+                border: 1px solid ${props => props.theme.mainColor};
             }
         }
     }

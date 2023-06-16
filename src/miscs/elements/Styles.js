@@ -2,12 +2,12 @@ import styled from 'styled-components'
 
 export const Button = styled.button`
     letter-spacing:0.15px;
-    width: ${props=>props.full ?`100%`: props.width? `${props.width}px` : `100px`};
+    width: ${props => props.full ? `100%` : props.width ? `${props.width}px` : `100px`};
     padding: 11px 20px;
     font-weight:500;
     max-height:100%;
     cursor:pointer;
-    background-color:${ props=> props.delete? `#f64d0a`:props.theme.mainColor};
+    background-color:${props => props.delete ? `#f64d0a` : props.theme.mainColor};
     position:relative;
     transition:all 0.2s ease;
     color:white;
@@ -56,7 +56,7 @@ export const HeadTitle = styled.div`
     font-size: 2rem;
     font-size:32px;
     line-height: 1.25;
-    color: ${props=>props.theme.textColor2};
+    color: ${props => props.theme.textColor2};
     font-weight: 900;
     // &:after {
     //     content: "";
@@ -65,7 +65,7 @@ export const HeadTitle = styled.div`
     //     height: 2px;
     //     width: 100%;
     //     position: absolute;
-    //     background-color: ${props=>props.theme.mainColor};
+    //     background-color: ${props => props.theme.mainColor};
     // }
   }
 `
@@ -91,10 +91,13 @@ export const AppWrapperStyle = styled.div`
             // border-radius:8px;
             // background-color:white;
             // border: 1px solid ${props => props.theme.sectionBorderColor};
-            padding:0px ${props=>props.theme.mainPadding}px;
-            width:calc(100% - ${props=>props.theme.leftMenuWidth}px);
-            // overflow-y:scroll;
+            padding:0px ${props => props.theme.mainPadding}px;
+            width:calc(100% - ${props => props.theme.leftMenuWidth}px);
+            overflow-y:scroll;
             max-height:100%;
+            ::-webkit-scrollbar {
+                display: none;
+            }
         }
       }
       
@@ -112,25 +115,41 @@ export const WrapperBox = styled.div`
 `
 
 export const InputStyle = styled.div`
-width:100%;
-  margin-bottom:20px;
+  width:100%;
+  margin-bottom:15px;
   .label{
-      color:${props=>props.theme.textColor};
+      color:${props => props.theme.textColor};
       font-weight:500;
       margin-bottom:8px;
+  }
+  input, .ant-input-affix-wrapper, .ant-input-number{
+    padding: 10px 20px;
+    border: none;
+    border-radius: ${props => props.theme.borderRadius};
+    background: ${props => props.theme.inputBackground};
+    input{
+      background: none;
+    }
   }
   .ant-select{
     width: 100%;
   }
   .ant-input-number{
     width: 100%;
+    .ant-input-number-input-wrap{
+      padding: 0;
+      input{
+        padding: 0;
+        height: auto;
+      }
+    }
     .ant-input-number-handler-wrap{
       display: none;
     }
   }
   svg{
       margin-right:4px;
-      color:${props=>props.theme.textColor};
+      color:${props => props.theme.textColor};
   }
   .err_message{
     font-size:13px;

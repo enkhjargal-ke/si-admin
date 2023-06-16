@@ -63,6 +63,7 @@ const Container = styled.div`
         padding: 25px 15px 25px 30px;
         width: calc((100% - 39px) / 4);
         gap: ${props => props.theme.LayoutGap}px;
+        background: ${props => props.theme.bg};
         cursor: pointer;
         .left{
             display: flex;

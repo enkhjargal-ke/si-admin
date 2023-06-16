@@ -4,6 +4,7 @@ import { MdOutlineKeyboardBackspace, MdLogout } from "react-icons/md"
 import { useLocation, useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { Popover } from 'antd'
+import { FiSettings } from "react-icons/fi"
 
 const LeftMenu = ({ menuData, store, second, }) => {
   let navigate = useNavigate()
@@ -13,28 +14,32 @@ const LeftMenu = ({ menuData, store, second, }) => {
   const useLink = (item) => {
     if (item._back) return navigate("/")
     if (item.push)
-      return window.open(`${item.path }/${storeid}?slug=/`, '_blank');
+      return window.open(`${item.path}/${storeid}?slug=/`, '_blank');
     if (store)
       return navigate(`/webspaces/${storeid}${item.path ? `/` : ``}${item.path}`)
-
     navigate(`${item.path}`)
   }
 
   return (
     <Container store={store} second={second}>
+      <div className='profile_sector'>
+        <div className='profile'>
+          <NameLetter data={user} sm />
+          <div className='name-wrap'>
+            <div className='name'>{user?.firstName}</div>
+            <div className='role'>{user?.roles[0].name}</div>
+          </div>
+
+        </div>
+        <Popover placement="bottomRight" content={Content} trigger="click">
+          <FiSettings />
+        </Popover>
+      </div>
       <div className='menu'>
-        {store ? <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} /> : <NameLetter data={user} />}
+        {store && <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} />}
         <ul className='menu_parent'>
           {menuData.map((El, ind) => <MenuItems useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
         </ul>
-      </div>
-      <div className='profile_sector'>
-        <Popover content={Content} trigger="click">
-          <div className='profile'>
-            <NameLetter data={user} sm />
-            <div className='name'>{user?.firstName}</div>
-          </div>
-        </Popover>
       </div>
     </Container>
   )
@@ -46,24 +51,24 @@ const Content = () => {
   let navigate = useNavigate()
   const { signOut } = useAuth()
 
-  const linkHandle = async ({out}) =>{
-    if(!out){
+  const linkHandle = async ({ out }) => {
+    if (!out) {
       navigate('/profile')
-    }else{
+    } else {
       const { success } = await signOut()
-      if(success){
+      if (success) {
         navigate('/')
       }
     }
   }
-  
+
   return (
     <PopoverStyle>
       <div onClick={linkHandle}>
         <div className='list'><p>Profile</p></div>
       </div>
 
-      <div onClick={()=>linkHandle({out:true})}>
+      <div onClick={() => linkHandle({ out: true })}>
         <div className='list'><p>Log out</p><MdLogout /></div>
       </div>
     </PopoverStyle>
@@ -73,7 +78,7 @@ const Content = () => {
 const MenuItems = ({ Data, useLink, linkCond = '' }) => {
   let location = useLocation();
   return (
-    <li onClick={()=> useLink(Data)} className={`menu_item ${`${linkCond}${Data?.path}` === location.pathname ? `active_item` : ``}`}>
+    <li onClick={() => useLink(Data)} className={`menu_item ${`${linkCond}${Data?.path}` === location.pathname ? `active_item` : ``}`}>
       <Data.icon />
       <span className='text'>{Data.name}</span>
     </li>
@@ -82,15 +87,15 @@ const MenuItems = ({ Data, useLink, linkCond = '' }) => {
 
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
-  background-color: ${props=>props.second?`transparent`:`#fff`};
+  background-color: ${props => props.second ? `transparent` : `#fff`};
   border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   .menu{
     padding:20px 20px;
+    height: 100%;
     .menu_parent{
-      padding-top:${props => props.store ? `0` : `33`}px;
       a{
         text-decoration:none;
       }
@@ -113,7 +118,8 @@ const Container = styled.nav`
         color: ${props => props.theme.textColor};
       }
       &:hover{
-        background-color:#f0f0ff;
+        background-color: ${props => props.theme.lightMainColor};
+        border-radius: ${props => props.theme.borderRadius};
         svg{
           color:${props => props.theme.mainColor};
         }
@@ -124,7 +130,8 @@ const Container = styled.nav`
       }
     }
     .active_item{
-      background-color:#f0f0ff;
+      background-color: ${props => props.theme.lightMainColor};
+      border-radius: ${props => props.theme.borderRadius};
       svg{
         color:${props => props.theme.mainColor};
       }
@@ -138,13 +145,30 @@ const Container = styled.nav`
     }
   }
   .profile_sector{
-    cursor: pointer;
-    padding: 15px;
-    border-top: 1px solid ${props => props.theme.sectionBorderColor};
+    padding: 30px 15px;
+    border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     .profile{
       display: flex;
       align-items: center;
       gap: 10px;
+      .name-wrap{
+        .name{
+          font-size: ${props => props.theme.fs2};
+          font-weight: 600;
+          margin-bottom: 5px;
+        }
+        .role{
+          font-size: 12px;
+        }
+      }
+    }
+    svg{
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
     }
   }
 `
@@ -186,13 +210,13 @@ const NameLetterStyle = styled.div`
   padding-bottom:${props => props.sm ? `0px` : `15px`};
   .letter{
     background-color:${props => props.theme.mainColor};;
-    width:${props => props.sm ? `30px` : `65px`};
-    height:${props => props.sm ? `30px` : `65px`};
+    width:44px;
+    height:44px;
     font-size:${props => props.sm ? `14px` : `30px`};
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:50%;
+    border-radius: ${props => props.theme.borderRadius};
     color:white;
     font-weight:500;
   }

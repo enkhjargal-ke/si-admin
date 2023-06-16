@@ -58,6 +58,7 @@ height: 100%;
 .chart-wrap{
     border: 1px solid ${props => props.theme.sectionBorderColor};
     border-radius: 15px;
+    background: ${props => props.theme.bg};
     padding: 25px 30px;
     height: 100%;
     display: flex;

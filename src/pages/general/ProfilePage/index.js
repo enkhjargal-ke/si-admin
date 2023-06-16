@@ -106,10 +106,10 @@ const ProfilePage = () => {
                                 <InputPassword label="Хуучин нууц үг" placeholder="Хуучин нууц үг" />
                             </div>
                             <div className='inpt'>
-                                <InputPassword label="Шинэ нууц үг" placeholder="ШИнэ нууц үг" />
+                                <InputPassword label="Шинэ нууц үг" placeholder="Шинэ нууц үг" />
                             </div>
                             <div className='inpt'>
-                                <InputPassword label="Шинэ нууц үг давтах" placeholder="ШИнэ нууц үг" />
+                                <InputPassword label="Шинэ нууц үг давтах" placeholder="Шинэ нууц үг" />
                             </div>
                         </form>
                     </div>
@@ -143,13 +143,15 @@ const Container = styled.div`
     display: flex;
     flex-direction: column;
     gap: 30px;
+    padding-bottom: 30px;
     .wrap{
         border: 1px solid rgba(5, 5, 5, 0.06);
         border-radius: 15px;
-        padding: 30px;
+        padding: 30px 30px 15px 30px;
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 30px;
+        background: ${props => props.theme.bg};
         h3{
             text-transform: uppercase;
             font-size: ${props => props.theme.fs2};
