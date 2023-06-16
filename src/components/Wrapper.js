@@ -2,18 +2,18 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import LeftMenu from 'components/LeftMenu';
 import { AppWrapperStyle } from 'miscs/elements/Styles'
-// import TopNav from './TopNav';
-import routesStore from 'miscs/routesStore'
 
-const Wrapper = () => {
+const Wrapper = ({ child, data, store }) => {
+ 
     return ( 
-        <AppWrapperStyle>
+        <AppWrapperStyle child={child}>
             <div className="container_main">
                 {/* <TopNav /> */}
                 <div className='main_parent'>
-                    <LeftMenu menuData={routesStore} store />
-                    <div className='main_sector'>
+                    <LeftMenu child={child} menuData={data} store={store} />
+                    <div className="main_sector">
                         <Outlet/>
+                        {/* <Navigate to="/signin" /> */}
                     </div>
                 </div>
             </div>
@@ -22,5 +22,7 @@ const Wrapper = () => {
 };
 
 export default Wrapper;
+
+
 
 

@@ -6,7 +6,7 @@ import { useAuth } from 'hooks/useAuth'
 import { Popover } from 'antd'
 import { FiSettings } from "react-icons/fi"
 
-const LeftMenu = ({ menuData, store, second, }) => {
+const LeftMenu = ({ menuData, store }) => {
   let navigate = useNavigate()
   const { user } = useAuth()
   const { storeid } = useParams();
@@ -16,12 +16,13 @@ const LeftMenu = ({ menuData, store, second, }) => {
     if (item.push)
       return window.open(`${item.path}/${storeid}?slug=/`, '_blank');
     if (store)
-      return navigate(`/webspaces/${storeid}${item.path ? `/` : ``}${item.path}`)
+      return navigate(`/webspaces/${storeid}${item.path ? `/${item.path}` : ``}`)
+
     navigate(`${item.path}`)
   }
 
   return (
-    <Container store={store} second={second}>
+    <Container store={store} >
       <div className='profile_sector'>
         <div className='profile'>
           <NameLetter data={user} sm />
@@ -38,7 +39,7 @@ const LeftMenu = ({ menuData, store, second, }) => {
       <div className='menu'>
         {store && <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} />}
         <ul className='menu_parent'>
-          {menuData.map((El, ind) => <MenuItems useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
+          {menuData.map((El, ind) => <MenuItems  useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
         </ul>
       </div>
     </Container>
@@ -76,8 +77,11 @@ const Content = () => {
 
 const MenuItems = ({ Data, useLink, linkCond = '' }) => {
   let location = useLocation();
+
   return (
-    <li onClick={() => useLink(Data)} className={`menu_item ${`${linkCond}${Data?.path}` === location.pathname ? `active_item` : ``}`}>
+    <li onClick={()=> useLink(Data)} 
+     className={`menu_item ${Data?.path === "" ? `${linkCond}${Data?.path}` === location.pathname ? "active_item" : `` : location.pathname.includes(`${linkCond}${Data?.path}`) ? `active_item`:``}`}
+    >
       <Data.icon />
       <span className='text'>{Data.name}</span>
     </li>
@@ -86,7 +90,7 @@ const MenuItems = ({ Data, useLink, linkCond = '' }) => {
 
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
-  background-color: ${props => props.second ? `transparent` : `#fff`};
+  background-color: #FFF;
   border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;
@@ -144,7 +148,7 @@ const Container = styled.nav`
     }
   }
   .profile_sector{
-    padding: 30px 15px;
+    padding: 19px 15px;
     border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
     display: flex;
     align-items: center;

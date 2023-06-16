@@ -79,8 +79,6 @@ export const AppWrapperStyle = styled.div`
   justify-content:center;
   .container_main{
       width:100%;
-      // max-width:1400px;
-      // padding:15px;
       max-height:100%;
       height:100vh;
       display:flex;
@@ -90,23 +88,17 @@ export const AppWrapperStyle = styled.div`
         height:100%;
         max-height:100%;
         .main_sector{
-            // border-radius:8px;
-            // background-color:white;
-            // border: 1px solid ${props => props.theme.sectionBorderColor};
-            padding:0px ${props => props.theme.mainPadding}px;
+            padding:0px ${props=>props.child?`0`:props.theme.mainPadding}px;
             width:calc(100% - ${props => props.theme.leftMenuWidth}px);
-            overflow-y:scroll;
+            // overflow-y:scroll;
             max-height:100%;
             ::-webkit-scrollbar {
                 display: none;
             }
         }
       }
-      
   }
 `
-
-
 export const WrapperBox = styled.div`
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
   background: rgb(255, 255, 255);
