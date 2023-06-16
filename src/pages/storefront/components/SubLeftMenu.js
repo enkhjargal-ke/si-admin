@@ -3,26 +3,22 @@ import styled from 'styled-components'
 import { BsDot } from "react-icons/bs"
 import { useLocation, useParams, useNavigate } from 'react-router-dom'
 
-const SubLeftMenu = ({ menuData, store, parentPath }) => {
+const SubLeftMenu = ({ data }) => {
   let navigate = useNavigate()
   const { storeid } = useParams();
 
   const useLink = (item) => {
     if (item._back) return navigate("/")
-    if (item.push)
-      return window.open(`${item.path}/${storeid}?slug=/`, '_blank');
-    if (store)
-      return navigate(`/webspaces/${storeid}${parentPath ? `/${parentPath}`: ``}${item.path ? `/${item.path}` : ``}`)
-
-    navigate(`${item.path}`)
+    if (item.push) return window.open(`${item.path}/${storeid}?slug=/`, '_blank');
+    navigate(`/webspaces/${storeid}${data.path ? `/${data.path}`: ``}${item.path ? `/${item.path}` : ``}`)
   }
 
   return (
     <Container >
-      <div className='header'><h2></h2>Settings</div>
+      <div className='header'>{data.name}</div>
       <div className='menu'>
         <ul className='menu_parent'>
-          {menuData.map((El, ind) => <MenuItems  parentPath={parentPath} useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
+          {data.subMenu?.map((El, ind) => <MenuItems parentPath={data.path} useLink={useLink} Data={El} key={ind} linkCond={`/webspaces/${storeid}${El.path !== "" ? `/` : ``}`} />)}
         </ul>
       </div>
     </Container>
@@ -35,23 +31,25 @@ const MenuItems = ({ Data, useLink, linkCond = '', parentPath }) => {
   let location = useLocation();
  
   const active = () =>{
-    if(parentPath){
-      if(`${linkCond}${parentPath ? `${parentPath}/`: ``}${Data?.path}` === location.pathname){
+    if(Data.path === ""){
+      if(`${linkCond}${parentPath ? `/${parentPath}`: ``}` === location.pathname){
         return "active_item"
       }else{
         return ""
       }
     }else{
-      if(`${linkCond}${Data?.path}` === location.pathname ) return "active_item"
-      return ""
-
+      if(`${linkCond}${parentPath ? `${parentPath}/`: ``}${Data?.path}` === location.pathname){
+        return "active_item"
+      }else{
+        return ""
+      }
     }
+   
   } 
 
   return (
     <li onClick={()=> useLink(Data)} className={`menu_item ${active()}`}>
-      <BsDot />
-      <span className='text'>{Data.name}</span>
+      <BsDot /> <span className='text'>{Data.name}</span>
     </li>
   )
 }
@@ -64,9 +62,13 @@ const Container = styled.nav`
   flex-direction: column;
   justify-content: space-between;
   .header{
-    padding: 28px 24px 28.5px 24px;
-    font-size:22px;
+    padding: 28px 24px 37.5px 24px;
+    font-size:16px;
+    font-weight:700;
     border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
+    text-overflow: ellipsis; 
+    white-space: nowrap;
+    overflow: hidden;
   }
   .menu{
     padding:20px 0px;
@@ -79,7 +81,7 @@ const Container = styled.nav`
     .menu_item{
       display:flex;
       align-items:center;
-      padding:6px 24px;
+      padding:6px 15px 6px 10px;
       cursor:pointer;
       gap:3px;
       margin:18px 0px;

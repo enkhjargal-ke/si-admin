@@ -3,7 +3,6 @@ import { InputStyle } from 'miscs/elements/Styles';
 import InputComponent from 'components/library/Input';
 
 const TextInput = React.forwardRef(function Search(props, ref) {
-    console.log(props.onChange)
     return (
         <InputStyle>
             {props.label && <div className="label">{props.label}</div>}

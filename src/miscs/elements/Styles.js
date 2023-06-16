@@ -99,6 +99,12 @@ export const AppWrapperStyle = styled.div`
       }
   }
 `
+
+export const ContentParent = styled.div`
+  max-height:100%;
+  overflow-y:scroll;
+`
+
 export const WrapperBox = styled.div`
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
   background: rgb(255, 255, 255);

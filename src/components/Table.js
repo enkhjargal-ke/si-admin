@@ -6,11 +6,11 @@ import { PlusOutlined } from "@ant-design/icons"
 import { MdDelete, MdEdit } from "react-icons/md"
 import styled from "styled-components";
 
-const ConfigColors = ({ data, TableData = {}, handle, isLoading }) => {
+const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
     return (
         <WrapperBox>
             <Table 
-                // title={() => <ActionStyle><Button onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle>} 
+                title={btn? () => <ActionStyle><Button onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle> : () => null} 
                 // bordered 
                 loading={isLoading}
                 rowKey={(record) => record.id}
@@ -32,7 +32,7 @@ const ConfigColors = ({ data, TableData = {}, handle, isLoading }) => {
     )
 }
 
-export default ConfigColors
+export default TableComponent
 
 const Container = styled.div`
     display:flex;

@@ -9,7 +9,7 @@ const ChildWrap = ({ data, child, sub }) => {
         <>
         {sub?
             <Container >
-                {child ? <SubLeftMenu withChild="true" menuData={data?data.subMenu:[]} parentPath={data?.path??""} store />: <div />}
+                {child ? <SubLeftMenu withChild="true" data={data} />: <div />}
                 <div className='child_sector'>
                     <Outlet/>
                 </div>

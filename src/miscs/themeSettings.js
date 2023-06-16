@@ -12,7 +12,7 @@ export const getThemeSettings = (darkMode) => {
         lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         textColor:"#4A5360",
         textColor2:"#32324d",
-        leftMenuWidth: 240,
+        leftMenuWidth: 230,
         LayoutGap:13,
         mainPadding:56,
         green: "#45C025",

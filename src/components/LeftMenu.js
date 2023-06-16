@@ -1,15 +1,31 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import styled from 'styled-components'
 import { MdOutlineKeyboardBackspace, MdLogout } from "react-icons/md"
 import { useLocation, useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
-import { Popover } from 'antd'
+import { Button, Popover, Tour } from 'antd'
 import { FiSettings } from "react-icons/fi"
 
 const LeftMenu = ({ menuData, store }) => {
+  const ref1 = useRef(null);
+  const ref2 = useRef(null);
   let navigate = useNavigate()
   const { user } = useAuth()
   const { storeid } = useParams();
+  const [open, setOpen] = useState(false);
+
+  const steps = [
+    {
+      title: 'Profile',
+      description: 'Өөрийн үндсэн мэдээллийг харах',
+      target: () => ref1.current,
+    },
+    {
+      title: 'Menu',
+      description: 'Үндсэн меню хэсэг',
+      target: () => ref2.current,
+    },
+  ];
 
   const useLink = (item) => {
     if (item._back) return navigate("/")
@@ -23,7 +39,8 @@ const LeftMenu = ({ menuData, store }) => {
 
   return (
     <Container store={store} >
-      <div className='profile_sector'>
+      
+      <div className='profile_sector' ref={ref1}>
         <div className='profile'>
           <NameLetter data={user} sm />
           <div className='name-wrap'>
@@ -36,9 +53,22 @@ const LeftMenu = ({ menuData, store }) => {
           <FiSettings />
         </Popover>
       </div>
+      <Button style={{border:`none`}} onClick={() => setOpen(true)}>
+        Заавар авах
+      </Button>
+      <Tour
+        open={open}
+        onClose={() => setOpen(false)}
+        steps={steps}
+        indicatorsRender={(current, total) => (
+          <span>
+            {current + 1} / {total}
+          </span>
+        )}
+      />
       <div className='menu'>
         {store && <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} />}
-        <ul className='menu_parent'>
+        <ul className='menu_parent' ref={ref2}>
           {menuData.map((El, ind) => <MenuItems  useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
         </ul>
       </div>

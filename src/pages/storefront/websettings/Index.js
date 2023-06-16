@@ -43,6 +43,7 @@ const Index = () => {
         handle={handle}
         data={isLoading ? [] : data?.renderData ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))] : null}
         TableData={Items[current]?.table}
+        btn={true}
       />
       <Modal
         title="Шинэ сайт нээх"
