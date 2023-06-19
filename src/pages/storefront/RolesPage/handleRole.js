@@ -73,20 +73,22 @@ const HandleRole = ({ handle, storeid, selected }) => {
       <form onSubmit={handleSubmit(userHandle)}>
         <div className='rows'>
           <TextInput
+            name="name"
             label="Хэрэглэгчийн эрхийн нэр"
             control={control}
-            {...register("name", { required: true })}
+            rules={{ required: true }}
             value={userInfo?.name}
-            status={errors.name ? `error` : ``}
+            error={errors.name}
             onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Хэрэглэгчийн эрхийн нэр"
           />
           <TextAreaInput
+            name="description"
             label="Хэрэглэгчийн эрхийн тухай"
             control={control}
-            {...register("description", { required: true })}
+            rules={{ required: true }}
             value={userInfo?.description}
-            status={errors.description ? `error` : ``}
+            error={errors.description}
             onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Хэрэглэгчийн эрхийн тухай"
           />

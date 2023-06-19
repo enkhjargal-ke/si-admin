@@ -10,6 +10,7 @@ import { InputStyle } from "miscs/elements/Styles";
 import Input from "components/library/Input"
 import Button from "components/library/Button"
 import { PlusOutlined } from "@ant-design/icons"
+import TextInput from "components/Inputs/TextInput";
 
 const type = {
     add: {
@@ -32,7 +33,7 @@ const PagesList = ({ handle, storeid, selected }) => {
     console.log(selected, "ainn");
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `page/${selected.data.id??``}`, method: type[selected.type]?.method, body: body }) })
 
-    const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
+    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
         defaultValues: initial
     })
 
@@ -77,26 +78,28 @@ const PagesList = ({ handle, storeid, selected }) => {
             <form onSubmit={handleSubmit(submitHandle)} >
                 <div className='handle_body'>
                     <InputStyle className='inputs_parent'>
-                        <div className='label'>Хуудасны нэр</div>
-                        <Input
-                            {...register("name", { required: true })}
+                        <TextInput
+                            label="Хуудасны нэр"
+                            name="name"
+                            control={control}
+                            rules={{ required: true }}
                             value={info?.name}
-                            status={errors.name ? `error` : ``}
+                            error={errors.name}
                             onChange={el => handleChange(el.target.name, el.target.value)}
                             placeholder="Хуудасны нэр"
                         />
-                        <div className='err_message'>{errors.name?.message}</div>
                     </InputStyle>
                     <InputStyle className='inputs_parent'>
-                        <div className='label'>Холбоос (url)</div>
-                        <Input
-                            {...register("slug", { required: true })}
+                        <TextInput
+                            label="Хуудасны нэр"
+                            name="slug"
+                            control={control}
+                            rules={{ required: true }}
                             value={info?.slug}
-                            status={errors.slug ? `error` : ``}
+                            error={errors.slug}
                             onChange={el => handleChange(el.target.name, el.target.value)}
-                            placeholder="Холбоос (url)"
+                            placeholder="Хуудасны нэр"
                         />
-                        <div className='err_message'>{errors.slug?.message}</div>
                     </InputStyle>
                 </div>
                 <div className='button_par'>

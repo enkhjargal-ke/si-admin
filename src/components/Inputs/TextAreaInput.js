@@ -10,7 +10,7 @@ const TextAreaInput = React.forwardRef(function Search(props, ref) {
             <Controller
                 {...props}
                 render={({ field }) => <TextAreaInputComponent
-                    {...field} ref={ref}
+                    {...field} status={props.error?`error`:``} ref={ref}
                 />}
             />
             <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>

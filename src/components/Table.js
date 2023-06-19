@@ -20,7 +20,6 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                     key: 'action',
                     render: (data) => (
                         <Container>
-                            <Button shape="circle" style={{border:`none`}} icon={<MdEdit />} />  
                             <div onClick={()=>handle(true, 'edit', data)} className='action'><MdEdit /></div>
                             <div onClick={()=>handle(true, 'delete', data)} className='action'><MdDelete /></div>
                         </Container>
