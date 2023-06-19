@@ -9,7 +9,7 @@ import styled from "styled-components";
 const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
     return (
         <WrapperBox>
-            <Table 
+            {/* <Table 
                 title={btn? () => <ActionStyle><Button onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle> : () => null} 
                 // bordered 
                 loading={isLoading}
@@ -20,14 +20,14 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                     key: 'action',
                     render: (data) => (
                         <Container>
-                            {/* <Button shape="circle" style={{border:`none`}} icon={<MdEdit />} />   */}
+                            <Button shape="circle" style={{border:`none`}} icon={<MdEdit />} />  
                             <div onClick={()=>handle(true, 'edit', data)} className='action'><MdEdit /></div>
                             <div onClick={()=>handle(true, 'delete', data)} className='action'><MdDelete /></div>
                         </Container>
                     ),
                 }]}
                 dataSource={data}
-            />
+            /> */}
         </WrapperBox>
     )
 }

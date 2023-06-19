@@ -54,7 +54,7 @@ const ProfilePage = () => {
         <Container>
             <h1>count :{renderCount}</h1>
             <form onSubmit={handleSubmit(submitHandle)}>
-                <HeadTitle><div className='text'>{user.firstName}</div>
+                <HeadTitle><div className='text'>{user?.firstName}</div>
                     <Button
                         htmlType="submit"
                         // disabled={changed(userInfo)}
