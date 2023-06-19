@@ -45,19 +45,6 @@ const ProfilePage = () => {
         return
     }, [user])
 
-    useEffect(() => {
-        if (navType === "POP" && location.key !== "default") {
-            console.log("changed !!!!")
-            window.alert("heey")
-        //   else {
-        //     console.log("changed !!!!")
-        //   }
-        }
-    }, [location]);
-
-    
-
-
     
    
     // useEffect(() => {
@@ -99,11 +86,8 @@ const ProfilePage = () => {
         console.log(data, "datas")
     }
 
-    // renderCount++
-    // console.log(dirtyFields, "dirtyFields")
-    // console.log(touchedFields, "touchedFields")
+  
     console.log(isDirty, "isDirty")
-
     console.log(userInfo);
 
 
@@ -124,13 +108,13 @@ const ProfilePage = () => {
                         <div className='inpt-wrap'>
                             <div className='inpt'>
                                 <TextInput
+                                    name="firstName"
+                                    control={control}
+                                    rules={{ required: "Нэрээ оруулна уу" }}
                                     value={userInfo?.firstName}
                                     label="Нэр"
                                     error={errors.firstName}
                                     placeholder="Жнь: Батаа"
-                                    control={control}
-                                    rules={{ required: "Нэрээ оруулна уу" }}
-                                    {...register("firstName", { required: true })}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>
@@ -139,21 +123,20 @@ const ProfilePage = () => {
                                     name="lastName"
                                     control={control}
                                     rules={{ required: "Овог оо оруулна уу" }}
-
                                     value={userInfo?.lastName}
                                     label="Овог"
                                     error={errors.lastName}
                                     placeholder="Жнь: Батаа"
-                                    {...register("lastName", { required: true })}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>
                             <div className='inpt'>
                                 <TextInput
+                                    name="email"
+                                    rules={{ required: true }}
                                     control={control}
                                     label="И-Мэйл"
                                     placeholder="Жнь: example@example.com"
-                                    {...register("email", { required: true })}
                                     value={userInfo?.email}
                                     error={errors.email}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
@@ -161,8 +144,9 @@ const ProfilePage = () => {
                             </div>
                             <div className='inpt'>
                                 <NumberInput
+                                    name="phoneNumber"
+                                    rules={{ required: true }}
                                     control={control}
-                                    {...register("phoneNumber", { required: true })}
                                     value={userInfo?.phoneNumber}
                                     label="Утасны дугаар"
                                     placeholder="(Жнь: 9911****)"

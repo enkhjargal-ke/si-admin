@@ -17,7 +17,7 @@ const Signin = () => {
     const [loading, setLoading] = useState(false)
     const auth = useAuth();
     const navigate = useNavigate();
-    const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch } = useForm({
+    const { register, handleSubmit, formState: { errors }, reset, setValue, watch } = useForm({
         defaultValues: { username: '', password: '' }
     })
 
@@ -40,9 +40,12 @@ const Signin = () => {
                 messageAlert(message, 'error')
                 setOpenModal(true)
             } else {
+                reset({ username: userInfo.username, password:'' })
                 messageAlert(message, 'error')
             }
+            
         }
+        
         setLoading(false)
     }
 
@@ -101,6 +104,7 @@ const Signin = () => {
                             <PasswordInput
                                 {...register("password", { required: true })}
                                 onChange={el => setValue(el.target.name, el.target.value)}
+                                value={userInfo?.password}
                                 status={errors.password ? `error` : ``}
                                 size="middle"
                                 placeholder="Нууц үг"
@@ -110,7 +114,7 @@ const Signin = () => {
                         <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">Нэвтрэх</Button>
                     </form>
                     <Addition className='addition'>
-                        <Button onClick={() => navigate("/signup")} style={{ width: `100%` }} >Бүртгүүлэх</Button>
+                        <Button type="primary" onClick={() => navigate("/signup")} style={{ width: `100%` }} >Бүртгүүлэх</Button>
                     </Addition>
                 </div>
             </div>
