@@ -94,14 +94,14 @@ const PagesList = ({ handle, storeid, selected }) => {
                     </InputStyle>
                     <InputStyle className='inputs_parent'>
                         <TextInput
-                            label="Хуудасны нэр"
+                            label="Холбоос (URL)"
                             name="slug"
                             control={control}
                             rules={{ required: true }}
                             value={info?.slug}
                             error={errors.slug}
                             onChange={el => handleChange(el.target.name, el.target.value)}
-                            placeholder="Хуудасны нэр"
+                            placeholder="Жнь: /pages"
                         />
                     </InputStyle>
                 </div>

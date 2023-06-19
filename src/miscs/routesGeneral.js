@@ -1,10 +1,10 @@
-// import { AiOutlineHome } from "react-icons/ai"
+import { BiWorld } from "react-icons/bi"
 import { BsBox } from "react-icons/bs"
 // import { AiOutlineUser } from "react-icons/ai"
-import { TbBusinessplan } from "react-icons/tb"
+import { IoIosPricetags } from "react-icons/io"
 
 export default [
-    { name: 'Бүтээгдэхүүн', path: '', icon: BsBox },
-    { name: 'Plan', path: 'plan', icon: TbBusinessplan },
+    { name: 'Сайтууд', path: '', icon: BiWorld },
+    { name: 'Plan', path: 'plan', icon: IoIosPricetags },
     // { name: 'Хэрэглэгч', path: 'profile', icon: AiOutlineUser },
 ]

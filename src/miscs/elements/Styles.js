@@ -117,6 +117,26 @@ export const AppWrapperStyle = styled.div`
         }
       }
   }
+  .mode{
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    box-shadow: 0px 5px 20px 0px rgba(0, 0, 0, 0.08);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: ${props => props.theme.bg};
+    svg{
+      width: 24px;
+      height: 24px;
+      color: ${props => props.theme.mainColor};
+      stroke-width: 0.3;
+    }
+  }
 `
 
 export const ContentParent = styled.div`
@@ -127,10 +147,10 @@ export const ContentParent = styled.div`
 export const WrapperBox = styled.div`
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
   background: rgb(255, 255, 255);
-  border-radius: 4px;
+  border-radius: ${props => props.theme.borderRadius};
   overflow: hidden;
   border: 1px solid rgb(234, 234, 239);
-  padding:10px 24px;
+  padding:0 30px;
 `
 
 export const InputStyle = styled.div`
@@ -142,7 +162,6 @@ export const InputStyle = styled.div`
       margin-bottom:8px;
   }
   input, .ant-input-affix-wrapper, .ant-input-number{
-    border: none;
     border-radius: ${props => props.theme.borderRadius};
     background: ${props => props.theme.inputBackground};
     input{

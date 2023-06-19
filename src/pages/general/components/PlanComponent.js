@@ -1,6 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
-import { MdCheckCircle } from 'react-icons/md';
+import { IoIosCheckmarkCircle } from 'react-icons/io';
 import { Button } from 'miscs/elements/Styles';
 const PlanComponent = ({ data }) => {
     return (
@@ -13,7 +13,7 @@ const PlanComponent = ({ data }) => {
                 <div className='features'>
                     <ul>
                         {data.features.map((instance, i) => (
-                            <li key={i}><MdCheckCircle /><span>{instance}</span></li>
+                            <li key={i}><IoIosCheckmarkCircle /><span>{instance}</span></li>
                         ))}
                     </ul>
                 </div>

@@ -5,6 +5,8 @@ import { useLocation, useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { Button, Popover, Tour } from 'antd'
 import { FiSettings } from "react-icons/fi"
+import { HiOutlineInformationCircle } from "react-icons/hi"
+import SelectInput from 'components/Inputs/SelectInput'
 
 const LeftMenu = ({ menuData, store }) => {
   const ref1 = useRef(null);
@@ -39,38 +41,39 @@ const LeftMenu = ({ menuData, store }) => {
 
   return (
     <Container store={store} >
-      
-      <div className='profile_sector' ref={ref1}>
-        <div className='profile'>
-          <NameLetter data={user} sm />
-          <div className='name-wrap'>
-            <div className='name'>{user?.firstName}</div>
-            <div className='role'>Web Owner</div>
-          </div>
+      <div className='top'>
+        <div className='profile_sector' ref={ref1}>
+          <div className='profile'>
+            <NameLetter data={user} sm />
+            <div className='name-wrap'>
+              <div className='name'>{user?.firstName}</div>
+              <div className='role'>Web Owner</div>
+            </div>
 
+          </div>
+          <Popover placement="bottomRight" content={Content} trigger="click">
+            <FiSettings />
+          </Popover>
         </div>
-        <Popover placement="bottomRight" content={Content} trigger="click">
-          <FiSettings />
-        </Popover>
+        <Tour
+          open={open}
+          onClose={() => setOpen(false)}
+          steps={steps}
+          indicatorsRender={(current, total) => (
+            <span>
+              {current + 1} / {total}
+            </span>
+          )}
+        />
+        <div className='menu'>
+          {store && <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} />}
+          <ul className='menu_parent' ref={ref2}>
+            {menuData.map((El, ind) => <MenuItems useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
+          </ul>
+        </div>
       </div>
-      <Button style={{border:`none`}} onClick={() => setOpen(true)}>
-        Заавар авах
-      </Button>
-      <Tour
-        open={open}
-        onClose={() => setOpen(false)}
-        steps={steps}
-        indicatorsRender={(current, total) => (
-          <span>
-            {current + 1} / {total}
-          </span>
-        )}
-      />
-      <div className='menu'>
-        {store && <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} />}
-        <ul className='menu_parent' ref={ref2}>
-          {menuData.map((El, ind) => <MenuItems  useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
-        </ul>
+      <div className='bottom'>
+        <div className='help' onClick={() => setOpen(true)}><HiOutlineInformationCircle />Хэрэглэх заавар</div>
       </div>
     </Container>
   )
@@ -109,8 +112,8 @@ const MenuItems = ({ Data, useLink, linkCond = '' }) => {
   let location = useLocation();
 
   return (
-    <li onClick={()=> useLink(Data)} 
-     className={`menu_item ${Data?.path === "" ? `${linkCond}${Data?.path}` === location.pathname ? "active_item" : `` : location.pathname.includes(`${linkCond}${Data?.path}`) ? `active_item`:``}`}
+    <li onClick={() => useLink(Data)}
+      className={`menu_item ${Data?.path === "" ? `${linkCond}${Data?.path}` === location.pathname ? "active_item" : `` : location.pathname.includes(`${linkCond}${Data?.path}`) ? `active_item` : ``}`}
     >
       <Data.icon />
       <span className='text'>{Data.name}</span>
@@ -125,83 +128,105 @@ const Container = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  .menu{
-    padding:20px 20px;
-    height: 100%;
-    .menu_parent{
-      a{
-        text-decoration:none;
+  .top{
+    .menu{
+      padding:20px 20px;
+      height: 100%;
+      .menu_parent{
+        a{
+          text-decoration:none;
+        }
       }
-    }
-    .menu_item{
-      border-radius:6px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding:10px 15px;
-      cursor:pointer;
-      margin:12px 0px;
-      svg{
-        font-size:18px;
-        color: ${props => props.theme.textColor};
+      .menu_item{
+        border-radius:6px;
+        display:flex;
+        align-items:center;
+        gap:10px;
+        padding:10px 15px;
+        cursor:pointer;
+        margin:12px 0px;
+        svg{
+          font-size:18px;
+          color: ${props => props.theme.textColor};
+        }
+        .text{
+          // font-weight:500;
+          font-size:14px;
+          color: ${props => props.theme.textColor};
+        }
+        &:hover{
+          background-color: ${props => props.theme.lightMainColor};
+          border-radius: ${props => props.theme.borderRadius};
+          svg{
+            color:${props => props.theme.mainColor};
+          }
+          .text{
+            // font-weight:600;
+            color:${props => props.theme.mainColor};
+          }
+        }
       }
-      .text{
-        // font-weight:500;
-        font-size:14px;
-        color: ${props => props.theme.textColor};
-      }
-      &:hover{
+      .active_item{
         background-color: ${props => props.theme.lightMainColor};
         border-radius: ${props => props.theme.borderRadius};
         svg{
           color:${props => props.theme.mainColor};
         }
         .text{
-          // font-weight:600;
+          font-weight:600;
           color:${props => props.theme.mainColor};
         }
       }
+      li{
+        list-style:none;
+      }
     }
-    .active_item{
-      background-color: ${props => props.theme.lightMainColor};
-      border-radius: ${props => props.theme.borderRadius};
+    .profile_sector{
+      padding: 19px 15px;
+      border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .profile{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        .name-wrap{
+          .name{
+            font-size: ${props => props.theme.fs2};
+            font-weight: 600;
+            margin-bottom: 5px;
+          }
+          .role{
+            font-size: 12px;
+          }
+        }
+      }
       svg{
-        color:${props => props.theme.mainColor};
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
       }
-      .text{
-        font-weight:600;
-        color:${props => props.theme.mainColor};
-      }
-    }
-    li{
-      list-style:none;
     }
   }
-  .profile_sector{
-    padding: 19px 15px;
-    border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    .profile{
+  .bottom{
+    width: 100%;
+    padding: 32px 16px;
+    .help{
+      background: ${props => props.theme.lightMainColor};
+      border-radius: ${props => props.theme.borderRadius};
+      padding: 10px 15px;
+      font-weight: 600;
+      color: ${props => props.theme.mainColor};
+      font-size: ${props => props.theme.fs2};
       display: flex;
       align-items: center;
       gap: 10px;
-      .name-wrap{
-        .name{
-          font-size: ${props => props.theme.fs2};
-          font-weight: 600;
-          margin-bottom: 5px;
-        }
-        .role{
-          font-size: 12px;
-        }
-      }
-    }
-    svg{
-      width: 22px;
-      height: 22px;
       cursor: pointer;
+      svg{
+        width: 21px;
+        height: 21px;
+      }
     }
   }
 `
