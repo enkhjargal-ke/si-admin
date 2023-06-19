@@ -40,20 +40,7 @@ const ProfilePage = () => {
 
     const userInfo = watch();
 
-    useEffect(() => {
-        if (user) reset(user)
-        return
-    }, [user])
-
-    useEffect(() => {
-        if (navType === "POP" && location.key !== "default") {
-            console.log("changed !!!!")
-            window.alert("heey")
-        //   else {
-        //     console.log("changed !!!!")
-        //   }
-        }
-    }, [location]);
+   
 
     
 

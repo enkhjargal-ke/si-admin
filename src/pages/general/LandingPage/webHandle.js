@@ -54,10 +54,9 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
         open={modalOpen}
         footer={null}
         onCancel={() => setModalOpen(false)}            
-    >   
-        
+    >
         <FormContainer onSubmit={handleSubmit(submitHandle)} >
-            <InputStyle >
+            <InputStyle>
                 <div className='label'>Сайтын нэр</div>
                 <Input
                     {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
@@ -68,8 +67,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 />
                 <div className='err_message'>{errors.name?.message}</div>
             </InputStyle>
-
-            <InputStyle >
+            <InputStyle>
                 <div className='label'>Түлхүүр нэр оруулах</div>
                 <Input
                     {...register("key", { required: "Түлхүүр нэрээ оруулна уу" })}
@@ -80,8 +78,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 />
                 <div className='err_message'>{errors.key?.message}</div>
             </InputStyle>
-
-            <InputStyle >
+            <InputStyle>
                 <div className='label'>Сайтын тайлбар</div>
                 <Input
                     {...register("description")}
@@ -92,7 +89,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 />
             </InputStyle>
             <div className='buttons_par'>
-                <ButtonComponent size='large' style={{minWidth:`150px`}}>Хадгалах</ButtonComponent>
+                <Button width="100%">Хадгалах</Button>
             </div>
         </FormContainer>
     </Modal>
@@ -103,7 +100,7 @@ export default WebHandle
 
 
 const FormContainer = styled.form`
-    padding:38px 20px;
+    padding-top: 20px;
     .buttons_par{
         padding-top:15px;
         display:flex;
