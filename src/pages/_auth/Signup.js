@@ -20,7 +20,7 @@ const Signup = () => {
     const [userData, setUser] = useState({})
     const [openModal, setOpenModal] = useState(false)
     const navigate = useNavigate();
-    const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, setError } = useForm({
+    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError } = useForm({
         defaultValues: initial
     })
 
@@ -98,6 +98,7 @@ const Signup = () => {
                     <form onSubmit={handleSubmit(userHandle)}>
                         <div className='rows'>
                             <TextInput
+                                control={control}
                                 {...register("firstName", { required: true })}
                                 value={userInfo?.firstName}
                                 error={errors.firstName}
@@ -105,6 +106,7 @@ const Signup = () => {
                                 placeholder="Нэр"
                             />
                             <TextInput
+                                control={control}
                                 {...register("lastName", { required: true })}
                                 value={userInfo?.lastName}
                                 error={errors.lastName}
@@ -114,6 +116,7 @@ const Signup = () => {
                         </div>
                         <div className='rows'>
                             <TextInput
+                                control={control}
                                 {...register("email", { required: true })}
                                 value={userInfo?.email}
                                 style={{ width: `100%` }}
@@ -123,6 +126,7 @@ const Signup = () => {
                                 type="email"
                             />
                             <TextInput
+                                control={control}
                                 {...register("phoneNumber", { required: true })}
                                 type="number"
                                 value={userInfo?.phoneNumber}

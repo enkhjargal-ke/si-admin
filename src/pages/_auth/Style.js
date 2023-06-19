@@ -60,7 +60,6 @@ export const Container = styled.div`
                 height: auto;
                 text-transform: uppercase;
                 font-size: ${props => props.theme.fs2};
-                color: ${props => props.theme.mainColor};
                 border-radius: ${props => props.theme.borderRadius};
                 border: 1px solid ${props => props.theme.mainColor};
             }

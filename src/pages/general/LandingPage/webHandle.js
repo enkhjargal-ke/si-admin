@@ -57,7 +57,6 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
     >
         <FormContainer onSubmit={handleSubmit(submitHandle)} >
             <InputStyle>
-                <div className='label'>Сайтын нэр</div>
                 <Input
                     {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
                     value={createWeb?.name}
@@ -68,7 +67,6 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 <div className='err_message'>{errors.name?.message}</div>
             </InputStyle>
             <InputStyle>
-                <div className='label'>Түлхүүр нэр оруулах</div>
                 <Input
                     {...register("key", { required: "Түлхүүр нэрээ оруулна уу" })}
                     value={createWeb?.key}
@@ -79,7 +77,6 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 <div className='err_message'>{errors.key?.message}</div>
             </InputStyle>
             <InputStyle>
-                <div className='label'>Сайтын тайлбар</div>
                 <Input
                     {...register("description")}
                     value={createWeb?.description}
