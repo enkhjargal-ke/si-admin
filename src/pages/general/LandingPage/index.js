@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 // import { getRequest } from 'miscs/request';
-import { queryClient } from "index"
+// import { queryClient } from "index"
 import request from 'miscs/request';
 import Header from 'components/layouts/Header';
 import { useQuery, useMutation } from '@tanstack/react-query';

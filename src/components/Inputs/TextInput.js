@@ -27,7 +27,7 @@ const TextInput = (props) =>{
             <Controller
                 // ref={ref}
                 {...props}
-                render={({ field }) => <InputComponent placeholder={props.placeholder??""} {...field} />}
+                render={({ field }) => <InputComponent status={props.error?`error`:``} placeholder={props.placeholder??""} {...field} />}
             />
             <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
         </InputStyle>

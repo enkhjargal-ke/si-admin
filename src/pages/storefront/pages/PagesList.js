@@ -42,7 +42,7 @@ const PagesList = ({ handle, storeid, selected }) => {
     React.useEffect(() => {
         reset(selected.data)
     }, [selected])
-
+    // await queryClient.refetchQueries([queryKey])
     const submitHandle = (data) => {
         let bodyData = { ...data, webId: storeid }
         mutate(bodyData,
@@ -51,8 +51,11 @@ const PagesList = ({ handle, storeid, selected }) => {
                     if (selected.type === 'add') {
                         queryClient.setQueryData(['page'], old =>{
                             console.log(old)
-                            if(Array.isArray(old)) return [...old, resdata]
-                            else [resdata]
+                            if(Array.isArray(old)){
+                                return [...old, resdata]
+                            }else{
+                                return [resdata]
+                            }
                         })
                     } else if (selected.type === 'edit') {
                         queryClient.setQueryData(['page'], old => [...old.filter(item => item.id !== resdata.id), resdata])
