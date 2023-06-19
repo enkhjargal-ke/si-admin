@@ -9,7 +9,6 @@ export const getThemeSettings = (darkMode) => {
         bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
         mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
         lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-
         textColor:"#4A5360",
         textColor2:"#32324d",
         leftMenuWidth: 230,
@@ -76,7 +75,6 @@ export const GlobalStyles = createGlobalStyle`
             padding: 5px 15px !important;
         }
     }
-    
     body {
         overflow-y:hidden;
         ::-webkit-scrollbar {

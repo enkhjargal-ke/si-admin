@@ -8,6 +8,7 @@ import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { VscAdd } from "react-icons/vsc"
 import WebHandle from './webHandle';
+import { FiMoreHorizontal } from 'react-icons/fi'
 
 // const listData = [
 //     { name:'Дэлгүүр нэг', id:"one", },
@@ -16,18 +17,17 @@ import WebHandle from './webHandle';
 // ]
 
 const LandingPage = () => {
-    const { isLoading, data = [] } = useQuery({ queryKey:['web'], queryFn: ()=> request({ url:"web" }) })
-    const [ modalOpen, setModalOpen ] = useState(false);
+    const { isLoading, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: "web" }) })
+    const [modalOpen, setModalOpen] = useState(false);
 
     return (
         <Container>
             <Header onClick={() => setModalOpen(true)} title="Бүтээгдэхүүн" />
             <div className='store_list_parent'>
-                {isLoading ? <span>loading...</span>: Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
                 <StoreCard setModalOpen={setModalOpen} add />
+                {isLoading ? <span>loading...</span> : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
             </div>
             <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
-            
         </Container>
     );
 };
@@ -38,15 +38,15 @@ const Container = styled.div`
     .store_list_parent{
         display:flex;
         flex-wrap:wrap;
-        gap:17px;
+        gap:30px;
     }
 `
 
-const StoreCard = ({ data, add, setModalOpen }) =>{
-    const { mutate } = useMutation({ mutationFn: (id) => request({ url:`web/${id}`, method:"delete" }) })
+const StoreCard = ({ data, add, setModalOpen }) => {
+    const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
     const navigate = useNavigate()
 
-    const asLinkTag = (id) =>{
+    const asLinkTag = (id) => {
         navigate(`webspaces/${id}`)
     }
 
@@ -55,22 +55,35 @@ const StoreCard = ({ data, add, setModalOpen }) =>{
     //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
     //     } })
     // }
- 
-    return(
+    console.log(data, "dataaa");
+    return (
         <StoreCardStyle add={add}>
             {/* <h2 onClick={DeleteAction} className=''>delete</h2> */}
 
-            {add 
-            ? <div onClick={()=>setModalOpen(true)}  className='add_card'> <VscAdd /><span className='text'>Шинээр үүсгэх</span></div>
-            : <div onClick={()=>asLinkTag(data?.id)} className='card_parent'>
-
-                <div className='img_par'>
-                    <img className='store_logo' src={`/img/test/one.jpg`} alt='logo' />
+            {add
+                ? <div onClick={() => setModalOpen(true)} className='add_card'> <VscAdd /><span className='text'>Шинээр үүсгэх</span></div>
+                : <div onClick={() => asLinkTag(data?.id)} className='card_parent'>
+                    <h5>{data?.name}</h5>
+                    <div className='img_par'>
+                        <img className='store_logo' src={`/img/siro.svg`} alt='logo' />
+                    </div>
+                    <div className='bottom'>
+                        <p>Шинэчлэсэн: 5 өдрийн өмнө</p>
+                        <div className='wrap'>
+                            <div className='users'>
+                                <NameLetterStyle className='profile'>
+                                    <div className='letter'>A</div>
+                                </NameLetterStyle>
+                                <NameLetterStyle className='profile'>
+                                    <div className='letter'>Б</div>
+                                </NameLetterStyle>
+                            </div>
+                            <div className='more'>
+                                <FiMoreHorizontal />
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div className='text_par'>
-                    <div className='title_item'>{data?.name}</div>
-                </div>
-              </div>
             }
         </StoreCardStyle>
     )
@@ -79,45 +92,66 @@ const StoreCard = ({ data, add, setModalOpen }) =>{
 const StoreCardStyle = styled.div`
     cursor:pointer;
     position:relative;
-    width:240px;
-    height: 120px;
-    border-radius: ${props => props.add ?`0px`:`12px`} ;
+    width: calc((100% - 90px) / 4);
+    height: 270px;
+    border-radius: ${props => props.theme.borderRadius};
     overflow:hidden;
     .card_parent{
         width:100%;
         height:100%;
+        box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.03);
+        background: ${props => props.theme.boxBackground};
+        padding: 30px;
+        display: flex;
+        flex-direction:column;
+        justify-content: space-between;
+        h5{
+            font-size: ${props => props.theme.fs2};
+            font-weight: 600;
+        }
         .img_par{
-            position:relative;
-            height:100%;
-            .store_logo{
-                transition: all 0.3s ease 0s;
-                margin: 0px auto;
-                position: absolute;
-                left: -9999px;
-                right: -9999px;
-                width: 100%;
+            height: 40px;
+            img{
                 height: 100%;
-                object-fit: cover;
-                min-width:100%;
+                width: auto;
             }
         }
-        .text_par{
-            padding: 25px 20px 20px 20px;
-            width: 100%;
-            background-image: linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.7) 100%);
-            position: absolute;
-            left: 0px;
-            bottom: 0px;
-            .title_item{
-                font-size:15px;
-                font-weight:500;
-                color:white;
+        .bottom{
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            p{
+                font-size: ${props => props.theme.fs2};
+                font-weight: 400;
+            }
+            .wrap{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                .users{
+                    display: flex;
+                    gap: 10px;
+                }
+                .more{
+                    border-radius: ${props => props.theme.halfBorderRadius};
+                    border: 1px solid ${props => props.theme.mainColor};
+                    width: 32px;
+                    height: 32px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    svg{
+                        color: ${props => props.theme.mainColor};
+                        width: 18px;
+                        height: 18px;
+                    }
+                }
             }
         }
     }
     .add_card{
-        border-radius: 12px;
-        border:1px dashed rgba(0,0,0,0.2);
+        border-radius: ${props => props.theme.borderRadius};
+        border:1px dashed ${props => props.theme.mainColor};
         background-color:#fafafa;
         width:100%;
         height:100%;
@@ -126,21 +160,32 @@ const StoreCardStyle = styled.div`
         flex-direction:column;
         align-items:center;
         justify-content:center;
-        color:${props=>props.theme.textColor};
+        color:${props => props.theme.textColor};
         svg{
-            font-size:27px;
+            font-size:24px;
+            color: ${props => props.theme.mainColor};
         }
         .text{
             font-size:14px;
+            color: ${props => props.theme.mainColor};
         }
         
     }
-    &:hover{
-        .img_par{
-            .store_logo{
-                min-width:105%;
-            }
-        }
-    }
-    
+`
+const NameLetterStyle = styled.div`
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  .letter{
+    background-color:${props => props.theme.mainColor};;
+    width:32px;
+    height:32px;
+    font-size: ${props => props.theme.fs2};
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: ${props => props.theme.halfBorderRadius};
+    color:white;
+    font-weight:500;
+  }
 `

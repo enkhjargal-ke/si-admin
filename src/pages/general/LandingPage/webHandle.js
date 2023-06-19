@@ -6,9 +6,8 @@ import Input from "components/library/Input";
 import request from "miscs/request";
 import { queryClient } from "index"
 // import useLoader from 'miscs/Loading';
-import { InputStyle } from 'miscs/elements/Styles';
+import { Button, InputStyle } from 'miscs/elements/Styles';
 import ButtonComponent from "components/library/Button";
-import TextInput from "components/Inputs/TextInput";
 import styled from 'styled-components';
 import messageAlert from "miscs/MessageAlert";
 import { useMutation } from "@tanstack/react-query";
@@ -20,7 +19,7 @@ const initial = {
 const WebHandle = ({ modalOpen, setModalOpen }) => {
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url:"web", method:"post", body: body }) })
     const { useLoading } = useLoad()
-    const { register, handleSubmit, watch, control, formState:{ errors }, clearErrors, setValue, reset } = useForm({
+    const { register, handleSubmit, watch, formState:{ errors }, clearErrors, setValue, reset } = useForm({
         defaultValues: initial
     })
     
@@ -33,7 +32,6 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
 
     
     const submitHandle = (data) => {
-        console.log("data")
         useLoading(true)
         mutate({...data, domain: `${data.key}.siro.mn`},
             {
@@ -56,32 +54,9 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
         open={modalOpen}
         footer={null}
         onCancel={() => setModalOpen(false)}            
-    >   
-        
+    >
         <FormContainer onSubmit={handleSubmit(submitHandle)} >
-            <TextInput
-                name="name"
-                label="Сайтын нэр"
-                control={control}
-                rules={{ required: "Сайтын нэрийг оруулна уу" }}
-                // {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
-                value={createWeb?.name}
-                error={errors.name}
-                onChange={el => changeHandle(el.target.name, el.target.value)}
-                placeholder="Нэр оруулах..." 
-            />
-
-            {/* name="lastName"
-            control={control}
-            rules={{ required: "Овог оо оруулна уу" }}
-            value={userInfo?.lastName}
-            label="Овог"
-            error={errors.lastName}
-            placeholder="Жнь: Батаа"
-            onChange={el => handleChange(el.target.name, el.target.value)} */}
-
-            {/* <InputStyle >
-                <div className='label'>Сайтын нэр</div>
+            <InputStyle>
                 <Input
                     {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
                     value={createWeb?.name}
@@ -90,10 +65,8 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                     placeholder="Нэр оруулах..." 
                 />
                 <div className='err_message'>{errors.name?.message}</div>
-            </InputStyle> */}
-
-            {/* <InputStyle >
-                <div className='label'>Түлхүүр нэр оруулах</div>
+            </InputStyle>
+            <InputStyle>
                 <Input
                     {...register("key", { required: "Түлхүүр нэрээ оруулна уу" })}
                     value={createWeb?.key}
@@ -102,22 +75,8 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                     placeholder="Түлхүүр нэр..." 
                 />
                 <div className='err_message'>{errors.key?.message}</div>
-            </InputStyle> */}
-
-            <TextInput
-                name="key"
-                label="Түлхүүр нэр оруулах"
-                control={control}
-                rules={{ required: "Сайтын нэрийг оруулна уу" }}
-                // {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
-                value={createWeb?.key}
-                error={errors.key}
-                onChange={el => changeHandle(el.target.key, el.target.value)}
-                placeholder="Нэр оруулах..." 
-            />
-
-            <InputStyle >
-                <div className='label'>Сайтын тайлбар</div>
+            </InputStyle>
+            <InputStyle>
                 <Input
                     {...register("description")}
                     value={createWeb?.description}
@@ -127,7 +86,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 />
             </InputStyle>
             <div className='buttons_par'>
-                <ButtonComponent htmlType="submit" size='large' style={{minWidth:`150px`}}>Хадгалах</ButtonComponent>
+                <Button width="100%">Хадгалах</Button>
             </div>
         </FormContainer>
     </Modal>
@@ -138,7 +97,7 @@ export default WebHandle
 
 
 const FormContainer = styled.form`
-    padding:38px 20px;
+    padding-top: 20px;
     .buttons_par{
         padding-top:15px;
         display:flex;

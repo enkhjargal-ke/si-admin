@@ -3,7 +3,7 @@ import styled from 'styled-components'
 export const Button = styled.button`
     letter-spacing:0.15px;
     width: ${props => props.full ? `100%` : props.width ? `${props.width}px` : `100px`};
-    padding: 15px 20px;
+    padding: 10px 20px;
     font-weight:700;
     max-height:100%;
     cursor:pointer;
