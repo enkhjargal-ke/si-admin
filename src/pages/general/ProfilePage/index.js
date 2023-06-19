@@ -1,6 +1,7 @@
 import NumberInput from 'components/Inputs/NumberInput';
 import TextInput from 'components/Inputs/TextInput';
 import Button from 'components/library/Button';
+// import { useBeforeUnload } from 'react-router-dom';
 import { HeadTitle, ContentParent } from 'miscs/elements/Styles';
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
@@ -8,6 +9,13 @@ import { useAuth } from 'hooks/useAuth';
 import SelectInput from 'components/Inputs/SelectInput';
 import InputPassword from 'components/Inputs/InputPassword';
 import { useForm, Controller } from 'react-hook-form';
+
+import {
+    Location,
+    NavigationType,
+    useLocation,
+    useNavigationType,
+} from "react-router-dom";
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
@@ -22,9 +30,11 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 
 
-let renderCount = 0
+// let renderCount = 0
 
 const ProfilePage = () => {
+    const location = useLocation()
+    const navType = useNavigationType();
     const { user } = useAuth();
     const { register, handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
@@ -33,31 +43,80 @@ const ProfilePage = () => {
     const userInfo = watch();
 
     useEffect(() => {
-        reset({ ...user, __default: structuredClone(user) })
+        if (user) reset(user)
+        return
     }, [user])
+
+    useEffect(() => {
+        if (navType === "POP" && location.key !== "default") {
+            console.log("changed !!!!")
+            window.alert("heey")
+            //   else {
+            //     console.log("changed !!!!")
+            //   }
+        }
+    }, [location]);
+
+
+
+
+
+
+    // useEffect(() => {
+    //     const onBeforeUnload = (ev) => {
+
+    //       //#############     
+    //       console.log("SOME CODE HERE");
+    //       //#############
+
+    //       if(isDirty){
+    //         ev.returnValue = "Anything you wanna put here!";
+    //       }
+
+    //       return "Anything here as well, doesn't matter!";
+    //     };
+
+    //     const handlePageExit  = () =>{
+    //         Alert("heey")
+    //     }
+
+    //     window.addEventListener("beforeunload", onBeforeUnload);
+    //     window.removeEventListener("onbeforeunload", handlePageExit)
+    //     return () => {
+    //       window.removeEventListener("beforeunload", onBeforeUnload);
+    //       window.removeEventListener("onbeforeunload", handlePageExit);
+    //     };
+    //   }, [isDirty]);
 
     const handleChange = (name, value) => {
         clearErrors(name)
-        setValue(name, value)
+        console.log(value, "----");
+        if (name === "phoneNumber") {
+            setValue(name, value.toString())
+        } else {
+            setValue(name, value)
+        }
     }
     const submitHandle = (data) => {
         console.log(data, "datas")
     }
 
-    renderCount++
-
+    // renderCount++
     // console.log(dirtyFields, "dirtyFields")
     // console.log(touchedFields, "touchedFields")
     console.log(isDirty, "isDirty")
 
+    console.log(userInfo);
+
+
     return (
         <Container>
-            <h1>count :{renderCount}</h1>
+            <h1>count </h1>
             <form onSubmit={handleSubmit(submitHandle)}>
                 <HeadTitle><div className='text'>{user?.firstName}</div>
                     <Button
                         htmlType="submit"
-                        // disabled={changed(userInfo)}
+                        disabled={!isDirty}
                         type="primary">Хадгалах
                     </Button>
                 </HeadTitle>
@@ -66,38 +125,34 @@ const ProfilePage = () => {
                         <h3>Профайл</h3>
                         <div className='inpt-wrap'>
                             <div className='inpt'>
-                                <Controller
-                                    name="firstName"
+                                <TextInput
+                                    value={userInfo?.firstName}
+                                    label="Нэр"
+                                    error={errors.firstName}
+                                    placeholder="Жнь: Батаа"
                                     control={control}
                                     rules={{ required: "Нэрээ оруулна уу" }}
+                                    {...register("firstName", { required: true })}
                                     onChange={el => handleChange(el.target.name, el.target.value)}
-                                    render={({ field }) => <TextInput
-                                        {...field}
-                                        value={userInfo?.firstName}
-                                        label="Нэр"
-                                        error={errors.firstName}
-                                        placeholder="Жнь: Батаа"
-                                    />}
-                                />
-
-                            </div>
-                            <div className='inpt'>
-                                <Controller
-                                    name="lastName"
-                                    control={control}
-                                    rules={{ required: "Овог оо оруулна уу" }}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
-                                    render={({ field }) => <TextInput
-                                        {...field}
-                                        value={userInfo?.lastName}
-                                        label="Овог"
-                                        error={errors.lastName}
-                                        placeholder="Жнь: Батаа"
-                                    />}
                                 />
                             </div>
                             <div className='inpt'>
                                 <TextInput
+                                    name="lastName"
+                                    control={control}
+                                    rules={{ required: "Овог оо оруулна уу" }}
+
+                                    value={userInfo?.lastName}
+                                    label="Овог"
+                                    error={errors.lastName}
+                                    placeholder="Жнь: Батаа"
+                                    {...register("lastName", { required: true })}
+                                    onChange={el => handleChange(el.target.name, el.target.value)}
+                                />
+                            </div>
+                            <div className='inpt'>
+                                <TextInput
+                                    control={control}
                                     label="И-Мэйл"
                                     placeholder="Жнь: example@example.com"
                                     {...register("email", { required: true })}
@@ -108,12 +163,13 @@ const ProfilePage = () => {
                             </div>
                             <div className='inpt'>
                                 <NumberInput
+                                    control={control}
                                     {...register("phoneNumber", { required: true })}
                                     value={userInfo?.phoneNumber}
                                     label="Утасны дугаар"
                                     placeholder="(Жнь: 9911****)"
                                     status={errors.phoneNumber ? `error` : ``}
-                                    onChange={el => handleChange("phoneNumber", el + "")}
+                                    onChange={el => handleChange("phoneNumber", el?.toString())}
                                 />
                             </div>
                         </div>
@@ -134,10 +190,12 @@ const ProfilePage = () => {
                     </div>
                     <div className='wrap'>
                         <h3>Mode</h3>
-                        <SelectInput options={[
-                            { value: 'Dark mode', label: 'Dark mode' },
-                            { value: 'Light mode', label: 'Light mode' }
-                        ]} />
+                        <SelectInput
+                            options={[
+                                { value: 'Dark mode', label: 'Dark mode' },
+                                { value: 'Light mode', label: 'Light mode' }
+                            ]}
+                        />
                     </div>
                 </div>
             </form>

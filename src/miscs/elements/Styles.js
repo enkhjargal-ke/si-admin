@@ -92,6 +92,7 @@ export const AppWrapperStyle = styled.div`
             width:calc(100% - ${props => props.theme.leftMenuWidth}px);
             // overflow-y:scroll;
             max-height:100%;
+            overflow-y: scroll;
             ::-webkit-scrollbar {
                 display: none;
             }

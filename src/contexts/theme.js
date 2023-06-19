@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
@@ -6,6 +6,10 @@ import { Toaster } from 'react-hot-toast';
 import styled from 'styled-components';
 
 const getCustomThemeContext = React.createContext();
+
+export const useLoad = () => {
+    return useContext(getCustomThemeContext);
+};
 
 export const CustomThemeContextProvider = (props) => {
     const [darkMode, setDarkMode] = React.useState(false);

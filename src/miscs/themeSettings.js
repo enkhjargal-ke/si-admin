@@ -7,9 +7,9 @@ export const getThemeSettings = (darkMode) => {
         bg: darkMode ? '#1F1F1F' : 'white',
         bg2: darkMode ? '#2A2A2A' : '#f6f6f6',
         bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
-        
         mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
         lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
+
         textColor:"#4A5360",
         textColor2:"#32324d",
         leftMenuWidth: 230,
@@ -20,6 +20,7 @@ export const getThemeSettings = (darkMode) => {
         yellow: "#FFCB00",
         red: "#D7415D",
         borderRadius: "16px",
+        halfBorderRadius: '8px',
         inputBackground: "#E9ECEFA6",
         boxBackground: darkMode ? "#fff" : "#fff",
         sectionBorderColor: darkMode
@@ -34,7 +35,7 @@ export const getThemeSettings = (darkMode) => {
         fs4: '18px',
         fs5: '20px',
         fs6: '24px',
-        xl: '30px', 
+        xl: '30px',
     };
 };
 
@@ -78,6 +79,9 @@ export const GlobalStyles = createGlobalStyle`
     
     body {
         overflow-y:hidden;
+        ::-webkit-scrollbar {
+            display: none;
+        }
     }
     h1,
     h2,

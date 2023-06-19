@@ -1,17 +1,9 @@
 import React from 'react'
-import { Button, ConfigProvider } from 'antd'
+import { Button } from 'antd'
 
 const ButtonComponent = (props) => {
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: "rgb(77, 185, 170)"
-        },
-      }}
-    >
-      <Button {...props} >{props.children}</Button>
-    </ConfigProvider>
+    <Button type='primary' {...props} >{props.children}</Button>
   )
 }
 

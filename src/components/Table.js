@@ -9,7 +9,7 @@ import styled from "styled-components";
 const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
     return (
         <WrapperBox>
-            {/* <Table 
+            <Table 
                 title={btn? () => <ActionStyle><Button onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</Button></ActionStyle> : () => null} 
                 // bordered 
                 loading={isLoading}
@@ -26,8 +26,8 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                         </Container>
                     ),
                 }]}
-                dataSource={data}
-            /> */}
+                dataSource={Array.isArray(data) ? data : []}
+            />
         </WrapperBox>
     )
 }

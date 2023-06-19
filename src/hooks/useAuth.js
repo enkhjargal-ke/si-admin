@@ -12,9 +12,13 @@ export const useAuth = () => {
     return useContext(authContext);
 };
 
+export const useLoad = () => {
+    return useContext(authContext);
+};
+
 export const ProvideAuth = ({ children }) => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const { data = {}, isSuccess } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
+    const { data, isSuccess } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
     const [ user, setUser ] = React.useState(null)
     const [ isLoading, setIsLoading ] = useState(true)
 

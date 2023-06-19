@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import LeftMenu from 'components/LeftMenu';
+import LeftMenu from 'components/layouts/LeftMenu';
 import { AppWrapperStyle } from 'miscs/elements/Styles'
 
 const Wrapper = ({ child, data, store }) => {
