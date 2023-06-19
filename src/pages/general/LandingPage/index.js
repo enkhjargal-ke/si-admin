@@ -5,9 +5,10 @@ import request from 'miscs/request';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import { Button, HeadTitle } from 'miscs/elements/Styles';
+import { HeadTitle } from 'miscs/elements/Styles';
 import { VscAdd } from "react-icons/vsc"
 import WebHandle from './webHandle';
+import Button from 'components/library/Button';
 
 // const listData = [
 //     { name:'Дэлгүүр нэг', id:"one", },
@@ -23,7 +24,7 @@ const LandingPage = () => {
         <Container>
             <HeadTitle>
                 <div className='text'>Бүтээгдэхүүн</div>
-                <Button onClick={() => setModalOpen(true)} width={80}>Нэмэх</Button>
+                <Button onClick={() => setModalOpen(true)} >Нэмэх</Button>
             </HeadTitle>
             <div className='store_list_parent'>
                 {isLoading ? <span>loading...</span>: Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
@@ -53,11 +54,11 @@ const StoreCard = ({ data, add, setModalOpen }) =>{
         navigate(`webspaces/${id}`)
     }
 
-    const DeleteAction = () =>{
-        mutate(data.id, { onSuccess: () =>{
-            queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
-        } })
-    }
+    // const DeleteAction = () =>{
+    //     mutate(data.id, { onSuccess: () =>{
+    //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
+    //     } })
+    // }
  
     return(
         <StoreCardStyle add={add}>

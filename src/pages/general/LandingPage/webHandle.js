@@ -1,5 +1,5 @@
-import React,{ useContext } from "react";
-import Context from "contexts/theme";
+import React from "react";
+import { useLoad } from "contexts/theme";
 import { useForm } from 'react-hook-form';
 import Modal from "components/library/Modal"
 import Input from "components/library/Input";
@@ -7,6 +7,7 @@ import request from "miscs/request";
 import { queryClient } from "index"
 // import useLoader from 'miscs/Loading';
 import { Button, InputStyle } from 'miscs/elements/Styles';
+import ButtonComponent from "components/library/Button";
 import styled from 'styled-components';
 import messageAlert from "miscs/MessageAlert";
 import { useMutation } from "@tanstack/react-query";
@@ -17,7 +18,7 @@ const initial = {
 
 const WebHandle = ({ modalOpen, setModalOpen }) => {
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url:"web", method:"post", body: body }) })
-    const { useLoading } = useContext(Context)
+    const { useLoading } = useLoad()
     const { register, handleSubmit, watch, formState:{ errors }, clearErrors, setValue, reset } = useForm({
         defaultValues: initial
     })
@@ -29,7 +30,6 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
         setValue(name, value)
     }
 
-    // useLoading(isLoading)
     
     const submitHandle = (data) => {
         useLoading(true)
@@ -38,8 +38,8 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 onSuccess: (data) => {
                     messageAlert("Амжилттай хадгалагдлаа");
                     reset(initial)
-                    queryClient.setQueryData(['web'] , old => [ ...old, data ])
                     setModalOpen(false)
+                    queryClient.setQueryData(['web'] , old => [ ...old, data ])
                     // queryClient.setQueryData(['web', data.id], data)
                     // queryClient.invalidateQuery(["web"], { exact: true })
                 },
@@ -92,7 +92,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 />
             </InputStyle>
             <div className='buttons_par'>
-                <Button width={140}>Хадаглах</Button>
+                <ButtonComponent size='large' style={{minWidth:`150px`}}>Хадаглах</ButtonComponent>
             </div>
         </FormContainer>
     </Modal>

@@ -5,7 +5,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import ReactDOM from 'react-dom/client';
-import PrivateRoute from 'components/PrivateRoute';
+import PrivateRoute from 'components/layouts/PrivateRoute';
 // import AppWrapper from 'pages/general/components/Wrapper'; delete hii
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'hooks/useAuth';
@@ -15,7 +15,7 @@ import ProfilePage from 'pages/general/ProfilePage';
 import Plan from "pages/general/PlanPage/index"
 import Signin from 'pages/_auth/Signin';
 import Signup from "pages/_auth/Signup";
-import Wrapper from 'components/Wrapper';
+import Wrapper from 'components/layouts/Wrapper';
 import RoutesStore from 'miscs/routesStore';
 import routesGeneral from 'miscs/routesGeneral';
 import ChildWrap from 'pages/storefront/components/ChildWrap';

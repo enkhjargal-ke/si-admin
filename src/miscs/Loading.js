@@ -1,11 +1,10 @@
-import React,{ useContext } from "react";
-import Context from "contexts/theme";
+import React from "react";
+import { useLoad } from "contexts/theme";
 import { Spin } from "antd"
 import styled from "styled-components"
 
-
 const Loading =_=> {
-    const { loading } = useContext(Context)
+    const { loading } = useLoad()
     if (!loading) return
     return (
         <MainLoadStyle className="loading">

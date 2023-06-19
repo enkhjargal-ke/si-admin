@@ -1,6 +1,7 @@
 import NumberInput from 'components/Inputs/NumberInput';
 import TextInput from 'components/Inputs/TextInput';
 import Button from 'components/library/Button';
+// import { useBeforeUnload } from 'react-router-dom';
 import { HeadTitle, ContentParent } from 'miscs/elements/Styles';
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
@@ -8,6 +9,13 @@ import { useAuth } from 'hooks/useAuth';
 import SelectInput from 'components/Inputs/SelectInput';
 import InputPassword from 'components/Inputs/InputPassword';
 import { useForm, Controller } from 'react-hook-form';
+
+import {
+  Location,
+  NavigationType,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
@@ -22,9 +30,11 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 
 
-let renderCount = 0
+// let renderCount = 0
 
 const ProfilePage = () => {
+    const location = useLocation()
+    const navType = useNavigationType();
     const { user } = useAuth();
     const { register, handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
@@ -33,8 +43,50 @@ const ProfilePage = () => {
     const userInfo = watch();
 
     useEffect(() => {
-        reset({ ...user, __default: structuredClone(user) })
+        if (user) reset(user)
+        return
     }, [user])
+
+    useEffect(() => {
+        if (navType === "POP" && location.key !== "default") {
+            console.log("changed !!!!")
+            window.alert("heey")
+        //   else {
+        //     console.log("changed !!!!")
+        //   }
+        }
+    }, [location]);
+
+    
+
+
+    
+   
+    // useEffect(() => {
+    //     const onBeforeUnload = (ev) => {
+          
+    //       //#############     
+    //       console.log("SOME CODE HERE");
+    //       //#############
+
+    //       if(isDirty){
+    //         ev.returnValue = "Anything you wanna put here!";
+    //       }
+    
+    //       return "Anything here as well, doesn't matter!";
+    //     };
+
+    //     const handlePageExit  = () =>{
+    //         Alert("heey")
+    //     }
+    
+    //     window.addEventListener("beforeunload", onBeforeUnload);
+    //     window.removeEventListener("onbeforeunload", handlePageExit)
+    //     return () => {
+    //       window.removeEventListener("beforeunload", onBeforeUnload);
+    //       window.removeEventListener("onbeforeunload", handlePageExit);
+    //     };
+    //   }, [isDirty]);
 
     const handleChange = (name, value) => {
         clearErrors(name)
@@ -44,20 +96,20 @@ const ProfilePage = () => {
         console.log(data, "datas")
     }
 
-    renderCount++
-
+    // renderCount++
     // console.log(dirtyFields, "dirtyFields")
     // console.log(touchedFields, "touchedFields")
     console.log(isDirty, "isDirty")
 
+
     return (
         <Container>
-            <h1>count :{renderCount}</h1>
+            <h1>count </h1>
             <form onSubmit={handleSubmit(submitHandle)}>
-                <HeadTitle><div className='text'>{user.firstName}</div>
+                <HeadTitle><div className='text'>{user?.firstName}</div>
                     <Button
                         htmlType="submit"
-                        // disabled={changed(userInfo)}
+                        disabled={!isDirty}
                         type="primary">Хадгалах
                     </Button>
                 </HeadTitle>

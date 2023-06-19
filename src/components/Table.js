@@ -26,7 +26,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                         </Container>
                     ),
                 }]}
-                dataSource={data}
+                dataSource={Array.isArray(data) ? data : []}
             />
         </WrapperBox>
     )
