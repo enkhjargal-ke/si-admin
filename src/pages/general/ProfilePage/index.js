@@ -10,13 +10,6 @@ import SelectInput from 'components/Inputs/SelectInput';
 import InputPassword from 'components/Inputs/InputPassword';
 import { useForm, Controller } from 'react-hook-form';
 
-import {
-  Location,
-  NavigationType,
-  useLocation,
-  useNavigationType,
-} from "react-router-dom";
-
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 // const changed = (defaults) => {
@@ -33,8 +26,6 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 // let renderCount = 0
 
 const ProfilePage = () => {
-    const location = useLocation()
-    const navType = useNavigationType();
     const { user } = useAuth();
     const { register, handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
@@ -47,21 +38,6 @@ const ProfilePage = () => {
         return
     }, [user])
 
-    useEffect(() => {
-        if (navType === "POP" && location.key !== "default") {
-            console.log("changed !!!!")
-            window.alert("heey")
-        //   else {
-        //     console.log("changed !!!!")
-        //   }
-        }
-    }, [location]);
-
-    
-
-
-    
-   
     // useEffect(() => {
     //     const onBeforeUnload = (ev) => {
           

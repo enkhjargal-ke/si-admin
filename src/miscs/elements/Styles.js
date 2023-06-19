@@ -53,6 +53,21 @@ export const HeadTitle = styled.div`
   justify-content:space-between;
   align-items:center;
   padding:30px 0px;
+  .ant-btn{
+    display:flex;
+    align-items:center;
+    .ant-btn-icon{
+      font-size:22px;
+      color:#fff;
+    }
+  }
+  
+  .btn_text{
+    display:flex;
+    svg{
+      font-size:20px;
+    }
+  }
   .text{
     position: relative;
     font-size: 2rem;

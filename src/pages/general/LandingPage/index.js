@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 // import { getRequest } from 'miscs/request';
 import { queryClient } from "index"
 import request from 'miscs/request';
+import Header from 'components/layouts/Header';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
@@ -22,10 +23,11 @@ const LandingPage = () => {
 
     return (
         <Container>
-            <HeadTitle>
+            <Header onClick={() => setModalOpen(true)} title="Бүтээгдэхүүн" />
+            {/* <HeadTitle>
                 <div className='text'>Бүтээгдэхүүн</div>
                 <Button onClick={() => setModalOpen(true)} >Нэмэх</Button>
-            </HeadTitle>
+            </HeadTitle> */}
             <div className='store_list_parent'>
                 {isLoading ? <span>loading...</span>: Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
                 <StoreCard setModalOpen={setModalOpen} add />
