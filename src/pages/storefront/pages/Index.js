@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import styled from 'styled-components';
-import { HeadTitle } from 'miscs/elements/Styles';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
+import Header from 'components/layouts/Header';
 import TableComponent from 'components/Table'
 import ModalComp from 'components/library/Modal';
 import PagesList from './PagesList';
@@ -21,7 +21,7 @@ const Index = () => {
 
   return (
     <Container>
-      <HeadTitle><div className='text'>Хуудас удирдах</div></HeadTitle>
+      <Header onClick={() => handle(true, 'add', {})} title="Хуудас удирдах" />
       <TableComponent
         isLoading={isLoading}
         data={data}

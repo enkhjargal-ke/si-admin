@@ -56,14 +56,17 @@ export const HeadTitle = styled.div`
   .ant-btn{
     display:flex;
     align-items:center;
+    font-weight:500;
     .ant-btn-icon{
-      font-size:22px;
+      font-size:20px;
       color:#fff;
     }
   }
   
   .btn_text{
     display:flex;
+    font-weight:700;
+    font-weight: 700;
     svg{
       font-size:20px;
     }

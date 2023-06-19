@@ -7,7 +7,7 @@ const Header = ({ title, onClick }) => {
   return (
     <HeadTitle>
         <div className='text'>{title}</div>
-        <Button size="large" type="primary" icon={<RiAddLine />} onClick={onClick}> Нэмэх</Button>
+        <Button type="primary" icon={<RiAddLine />} onClick={onClick}> Нэмэх</Button>
     </HeadTitle>
   )
 }

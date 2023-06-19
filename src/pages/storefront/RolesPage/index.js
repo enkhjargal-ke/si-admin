@@ -2,13 +2,11 @@ import React, { useState } from 'react'
 import Modal from "components/library/Modal"
 import { useParams } from "react-router-dom"
 import styled from 'styled-components'
-import { HeadTitle } from 'miscs/elements/Styles'
+import Header from 'components/layouts/Header'
 import request from 'miscs/request'
 import { Tag } from "antd"
 import { useQuery } from '@tanstack/react-query'
 import TableComponent from 'components/Table'
-import ButtonComponent from 'components/library/Button';
-import { PlusOutlined } from "@ant-design/icons"
 import RolesHandle from './handleRole'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
@@ -24,10 +22,7 @@ const RolesPage = () => {
 
     return (
         <Container>
-            <HeadTitle>
-                <div className='text'>Хэрэглэгчийн эрх удирдах</div>
-                <ButtonComponent onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />}>Нэмэх</ButtonComponent>
-            </HeadTitle>
+            <Header onClick={() => handle(true, 'add', {})} title="Хэрэглэгчийн эрх удирдах" />
             <TableComponent 
                 isLoading={isLoading} 
                 handle={handle}
