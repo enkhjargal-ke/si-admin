@@ -52,7 +52,6 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 onSettled: () => useLoading(false)
             }
         )
-      
     }
   return (
     <Modal

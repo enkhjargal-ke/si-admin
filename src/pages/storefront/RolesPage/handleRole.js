@@ -1,11 +1,13 @@
 import styled from 'styled-components'
 import React, { useEffect } from 'react'
 import { useForm } from "react-hook-form"
+import GroupRoles from './GroupRoles';
 import Button from 'components/library/Button';
 import SetErrorToInput from 'miscs/setErroToInput';
 import messageAlert from "miscs/MessageAlert"
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
+import DropDown from 'components/DropDown';
 import { queryClient } from "index"
 import TextAreaInput from 'components/Inputs/TextAreaInput';
 import TextInput from 'components/Inputs/TextInput';
@@ -28,7 +30,9 @@ const type = {
 const initial = { name: '', description: '', webKey: "", permission_ids: [] }
 
 const HandleRole = ({ handle, storeid, selected }) => {
-  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, url: `role/${selected.data.id ?? ``}`, method: type[selected.type]?.method, body: body }) })
+  const { isLoading: Loading, data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission`}) })
+  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, url: `permission`, body: body }) })
+  
   const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
     defaultValues: initial
   })
@@ -36,6 +40,7 @@ const HandleRole = ({ handle, storeid, selected }) => {
   useEffect(() => {
     reset(selected.data)
   }, [selected])
+
 
 
   const userInfo = watch();
@@ -93,6 +98,8 @@ const HandleRole = ({ handle, storeid, selected }) => {
             placeholder="Хэрэглэгчийн эрхийн тухай"
           />
         </div>
+        {/* <DropDown childComp={GroupRoles} /> */}
+        <GroupRoles data={data} />
         <div className='button_par'>
           <Button loading={isLoading} size="large" htmlType="submit" type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>

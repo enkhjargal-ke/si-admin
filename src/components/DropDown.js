@@ -6,7 +6,7 @@ import { IoAdd } from 'react-icons/io5';
 
 const MenuGenerator = (title, subKey, ChildComp, childProps ) => {
     function getItem(label, key, children, icon ) {
-      return { key, icon, children, label };
+      return { key, children, label, icon};
     }
     return getItem(title, `key${subKey}`,  [ getItem(<ChildComp {...childProps} />, subKey ) ], <BsArrowsAngleExpand />, )
 }
@@ -36,7 +36,7 @@ const DropDown = ({ title, childComp }) => {
               style={{width: `100%`, borderRight:`none` }}
               items={Data.map((item, ind) => MenuGenerator(item.type, ind, childComp, { text:"jello" } ))}
             />
-            <div className='add_btn'><IoAdd />Нэмэх</div>
+            {/* <div className='add_btn'><IoAdd />Нэмэх</div> */}
           </div>
         </div>
       </Container>
