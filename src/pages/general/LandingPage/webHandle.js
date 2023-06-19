@@ -55,7 +55,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
     }
   return (
     <Modal
-        title="Шинэ сайт нээх"
+        title="Шинэ сайт үүсгэх"
         open={modalOpen}
         footer={null}
         onCancel={() => setModalOpen(false)}            
@@ -64,40 +64,37 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
         <FormContainer onSubmit={handleSubmit(submitHandle)} >
             <TextInput
                 name="name"
-                label="Сайтын нэр"
                 control={control}
                 rules={{ required: "Сайтын нэрийг оруулна уу" }}
                 // {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
                 value={createWeb?.name}
                 error={errors.name}
                 onChange={el => changeHandle(el.target.name, el.target.value)}
-                placeholder="Нэр оруулах..." 
+                placeholder="Сайтын нэр оруулах" 
             />
 
             <TextInput
                 name="key"
-                label="Түлхүүр нэр оруулах"
                 control={control}
                 rules={{ required: "Сайтын нэрийг оруулна уу" }}
                 // {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
                 value={createWeb?.key}
                 error={errors.key}
                 onChange={el => changeHandle(el.target.key, el.target.value)}
-                placeholder="Нэр оруулах..." 
+                placeholder="Домайн нэр оруулах. Жнь: " 
             />
 
             <InputStyle >
-                <div className='label'>Сайтын тайлбар</div>
                 <Input
                     {...register("description")}
                     value={createWeb?.description}
                     className={errors.description ? `err_style` : ``}
                     onChange={el => changeHandle(el.target.name, el.target.value)}
-                    placeholder="Тайлбар оруулах..." 
+                    placeholder="Тайлбар" 
                 />
             </InputStyle>
             <div className='buttons_par'>
-                <ButtonComponent htmlType="submit" size='large' style={{minWidth:`150px`}}>Хадгалах</ButtonComponent>
+                <ButtonComponent htmlType="submit" size='large' style={{minWidth:`150px`}}>Сайт үүсгэх</ButtonComponent>
             </div>
         </FormContainer>
     </Modal>
@@ -108,7 +105,7 @@ export default WebHandle
 
 
 const FormContainer = styled.form`
-    padding:38px 20px;
+    padding-top: 30px;
     .buttons_par{
         padding-top:15px;
         display:flex;

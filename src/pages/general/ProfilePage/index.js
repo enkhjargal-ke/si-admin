@@ -175,7 +175,7 @@ const ProfilePage = () => {
                         </div>
                     </div>
                     <div className='wrap'>
-                        <h3>Mode</h3>
+                        <h3>Системийн өнгө</h3>
                         <SelectInput
                             options={[
                                 { value: 'Dark mode', label: 'Dark mode' },

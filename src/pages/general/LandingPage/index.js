@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 // import { getRequest } from 'miscs/request';
-// import { queryClient } from "index"
+import { queryClient } from "index"
 import request from 'miscs/request';
 import Header from 'components/layouts/Header';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -22,7 +22,7 @@ const LandingPage = () => {
 
     return (
         <Container>
-            <Header onClick={() => setModalOpen(true)} title="Бүтээгдэхүүн" />
+            <Header onClick={() => setModalOpen(true)} title="Сайтууд" />
             <div className='store_list_parent'>
                 <StoreCard setModalOpen={setModalOpen} add />
                 {isLoading ? <span>loading...</span> : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
@@ -50,11 +50,11 @@ const StoreCard = ({ data, add, setModalOpen }) => {
         navigate(`webspaces/${id}`)
     }
 
-    // const DeleteAction = () =>{
-    //     mutate(data.id, { onSuccess: () =>{
-    //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
-    //     } })
-    // }
+    const DeleteAction = () =>{
+        mutate(data.id, { onSuccess: () =>{
+            queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
+        } })
+    }
     console.log(data, "dataaa");
     return (
         <StoreCardStyle add={add}>
@@ -68,7 +68,7 @@ const StoreCard = ({ data, add, setModalOpen }) => {
                         <img className='store_logo' src={`/img/siro.svg`} alt='logo' />
                     </div>
                     <div className='bottom'>
-                        <p>Шинэчлэсэн: 5 өдрийн өмнө</p>
+                        <p>Шинэчилсэн: 5 өдрийн өмнө</p>
                         <div className='wrap'>
                             <div className='users'>
                                 <NameLetterStyle className='profile'>
@@ -151,7 +151,7 @@ const StoreCardStyle = styled.div`
     }
     .add_card{
         border-radius: ${props => props.theme.borderRadius};
-        border:1px dashed ${props => props.theme.mainColor};
+        border:1px solid ${props => props.theme.mainColor};
         background-color:#fafafa;
         width:100%;
         height:100%;
