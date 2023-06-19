@@ -33,8 +33,6 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 // let renderCount = 0
 
 const ProfilePage = () => {
-    const location = useLocation()
-    const navType = useNavigationType();
     const { user } = useAuth();
     const { register, handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
@@ -51,17 +49,17 @@ const ProfilePage = () => {
         if (navType === "POP" && location.key !== "default") {
             console.log("changed !!!!")
             window.alert("heey")
-            //   else {
-            //     console.log("changed !!!!")
-            //   }
+        //   else {
+        //     console.log("changed !!!!")
+        //   }
         }
     }, [location]);
 
+    
 
 
-
-
-
+    
+   
     // useEffect(() => {
     //     const onBeforeUnload = (ev) => {
 

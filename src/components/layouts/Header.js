@@ -1,10 +1,14 @@
 import React from 'react'
+import { HeadTitle } from 'miscs/elements/Styles';
+import { RiAddLine } from "react-icons/ri"
+import Button from 'components/library/Button';
 
-const Header = () => {
+const Header = ({ title, onClick }) => {
   return (
-    <div>
-      
-    </div>
+    <HeadTitle>
+        <div className='text'>{title}</div>
+        <Button type="primary" icon={<RiAddLine />} onClick={onClick}> Нэмэх</Button>
+    </HeadTitle>
   )
 }
 

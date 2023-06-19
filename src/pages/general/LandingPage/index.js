@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 // import { getRequest } from 'miscs/request';
 import { queryClient } from "index"
 import request from 'miscs/request';
+import Header from 'components/layouts/Header';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import { HeadTitle } from 'miscs/elements/Styles';
 import { VscAdd } from "react-icons/vsc"
 import WebHandle from './webHandle';
-import Button from 'components/library/Button';
 
 // const listData = [
 //     { name:'Дэлгүүр нэг', id:"one", },
@@ -22,10 +21,7 @@ const LandingPage = () => {
 
     return (
         <Container>
-            <HeadTitle>
-                <div className='text'>Бүтээгдэхүүн</div>
-                <Button onClick={() => setModalOpen(true)} >Нэмэх</Button>
-            </HeadTitle>
+            <Header onClick={() => setModalOpen(true)} title="Бүтээгдэхүүн" />
             <div className='store_list_parent'>
                 {isLoading ? <span>loading...</span>: Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
                 <StoreCard setModalOpen={setModalOpen} add />

@@ -48,7 +48,11 @@ const PagesList = ({ handle, storeid, selected }) => {
             {
                 onSuccess: (resdata) => {
                     if (selected.type === 'add') {
-                        queryClient.setQueryData(['page'], old => [...old, resdata])
+                        queryClient.setQueryData(['page'], old =>{
+                            console.log(old)
+                            if(Array.isArray(old)) return [...old, resdata]
+                            else [resdata]
+                        })
                     } else if (selected.type === 'edit') {
                         queryClient.setQueryData(['page'], old => [...old.filter(item => item.id !== resdata.id), resdata])
                     } else if (selected.type === "delete") {

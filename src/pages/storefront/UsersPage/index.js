@@ -1,15 +1,13 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
 import { useParams } from "react-router-dom"
+import Header from 'components/layouts/Header'
 import { Tag } from "antd"
 import request from 'miscs/request';
 import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components'
-import { HeadTitle } from 'miscs/elements/Styles'
 import TableComponent from 'components/Table'
 import HandleUsers from './handleUsers'
-import ButtonComponent from 'components/library/Button';
-import { PlusOutlined } from "@ant-design/icons"
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
@@ -24,10 +22,7 @@ const Users = () => {
 
     return (
         <Container>
-            <HeadTitle>
-                <div className='text'>Хэрэглэгчид</div>
-                <ButtonComponent onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />}>Нэмэх</ButtonComponent>
-            </HeadTitle>
+            <Header title="Хэрэглэгчид" onClick={() => handle(true, 'add', {})} />
             <TableComponent
                 isLoading={isLoading}
                 handle={handle}

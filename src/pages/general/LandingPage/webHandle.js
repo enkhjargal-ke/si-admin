@@ -92,7 +92,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
                 />
             </InputStyle>
             <div className='buttons_par'>
-                <ButtonComponent size='large' style={{minWidth:`150px`}}>Хадаглах</ButtonComponent>
+                <ButtonComponent size='large' style={{minWidth:`150px`}}>Хадгалах</ButtonComponent>
             </div>
         </FormContainer>
     </Modal>
