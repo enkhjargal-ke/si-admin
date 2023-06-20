@@ -22,6 +22,7 @@ import ChildWrap from 'pages/storefront/components/ChildWrap';
 import configJson from './config.json'
 // import Report from 'pages/storefront/Report';
 import CollectionType from 'pages/storefront/CollectionType';
+import NotFound from '404';
 
 window.urls = { ...configJson }
 
@@ -83,13 +84,12 @@ root.render(
                                 </Route>
                                     
                             </Route>
-
                             <Route path="/" element={<PrivateRoute />}>
                                 <Route path="/signin" element={<Signin />} />
                                 <Route path="/Signup" element={<Signup />} />
                                 {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
                             </Route>
-
+                            <Route path='*' element={<NotFound />}/>
                         </Routes>
                     </ThemeProvider>
                 </BrowserRouter>
