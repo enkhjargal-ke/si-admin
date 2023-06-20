@@ -13,11 +13,11 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const Users = () => {
     const { storeid } = useParams()
-    const { isLoading, data = [] } = useQuery({ queryKey:['user'], queryFn: ()=> request({ mainUrl:window.urls.auth, url:`user`, headerBody: { "web-id": storeid } }) })
-    const [ selectData , setSelectData] = useState(initalModal);
-    
-    const handle = (isOpen, type, data) =>{
-        setSelectData({ isOpen:isOpen, type: type??'add', data:data??{} })
+    const { isLoading, data = [] } = useQuery({ queryKey: ['user'], queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { "web-id": storeid } }) })
+    const [selectData, setSelectData] = useState(initalModal);
+
+    const handle = (isOpen, type, data) => {
+        setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
     }
 
     return (
@@ -70,18 +70,17 @@ const Items = {
             key: 'roles',
             render: (roles) => (
                 <span>
-                  {roles.map((item, ind) => {
-                    let color = item.name !== "web-owner" ? 'geekblue' : 'green';
-                    return (
-                      <Tag color={color} key={ind}>
-                        {item.name.toUpperCase()}
-                      </Tag>
-                    );
-                  })}
+                    {roles.map((item, ind) => {
+                        let color = item.name !== "web-owner" ? 'geekblue' : 'green';
+                        return (
+                            <Tag color={color} key={ind}>
+                                {item.name.toUpperCase()}
+                            </Tag>
+                        );
+                    })}
                 </span>
-              ),
+            ),
         },
     ]
 }
 
-    

@@ -48,7 +48,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
       mutate(data,
         {
           onSuccess: (resdata) => {
-            afterSuccess({ id: 'user', resdata:resdata, type:selected.type, dataid:data?.id  })
+            afterSuccess({ id: 'user', resdata:resdata.user, type:selected.type, dataid:selected?.id  })
             handle(false)
             reset(initial)
           },

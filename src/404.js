@@ -1,8 +1,16 @@
+import React, { useEffect } from "react";
 import styled from "styled-components";
-import React from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from 'react-router-dom'
+
 
 const NotFound = () => {
+    const navigate = useNavigate()
+
+    useEffect(() =>{
+      setTimeout(()=> navigate(-1), 2000)
+    },[])
+
     return (
         <Container>
             <div className="wrap">

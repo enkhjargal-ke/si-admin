@@ -5,6 +5,7 @@ import Input from "components/Inputs/TextInput"
 import SelectInput from "components/Inputs/SelectInput"
 import request from "miscs/request"
 import { queryClient } from "index"
+import DeleteContent from "components/DeleteContent"
 import messageAlert from "miscs/MessageAlert";
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
@@ -23,7 +24,7 @@ const Resource = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -65,6 +66,10 @@ const Resource = ({ parentData, handle, selected }) => {
     const handleChange = (name, value) => {
         clearErrors(name)
         setValue(name, value)
+    }
+    
+    if(selected.type === "delete"){
+        return <DeleteContent modal={handle} handle={submitHandle} />
     }
 
     return (

@@ -1,24 +1,17 @@
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 import { BsDot } from "react-icons/bs"
-import { useLocation, useParams, useNavigate } from 'react-router-dom'
+import { useParams, NavLink } from 'react-router-dom'
 
 const SubLeftMenu = ({ data }) => {
-  let navigate = useNavigate()
   const { storeid } = useParams();
-
-  const useLink = (item) => {
-    if (item._back) return navigate("/")
-    if (item.push) return window.open(`${item.path}/${storeid}?slug=/`, '_blank');
-    navigate(`/webspaces/${storeid}${data.path ? `/${data.path}`: ``}${item.path ? `/${item.path}` : ``}`)
-  }
 
   return (
     <Container >
       <div className='header'>{data.name}</div>
       <div className='menu'>
         <ul className='menu_parent'>
-          {data.subMenu?.map((El, ind) => <MenuItems parentPath={data.path} useLink={useLink} Data={El} key={ind} linkCond={`/webspaces/${storeid}${El.path !== "" ? `/` : ``}`} />)}
+          {data.subMenu?.map((El, ind) => <MenuItems parentPath={data.path} storeid={storeid} Data={El} key={ind} />)}
         </ul>
       </div>
     </Container>
@@ -27,30 +20,15 @@ const SubLeftMenu = ({ data }) => {
 
 export default SubLeftMenu
 
-const MenuItems = ({ Data, useLink, linkCond = '', parentPath }) => {
-  let location = useLocation();
- 
-  const active = () =>{
-    if(Data.path === ""){
-      if(`${linkCond}${parentPath ? `/${parentPath}`: ``}` === location.pathname){
-        return "active_item"
-      }else{
-        return ""
-      }
-    }else{
-      if(`${linkCond}${parentPath ? `${parentPath}/`: ``}${Data?.path}` === location.pathname){
-        return "active_item"
-      }else{
-        return ""
-      }
-    }
-   
-  } 
+const MenuItems = ({ Data, parentPath, storeid }) => {
 
-  return (
-    <li onClick={()=> useLink(Data)} className={`menu_item ${active()}`}>
-      <BsDot /> <span className='text'>{Data.name}</span>
-    </li>
+  return(
+    <NavLink
+      to={`/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`}
+      className={({ isActive }) =>`menu_item ${isActive ? "active_item" : ""}` } end={ Data.path === ""? true: false}
+    >
+      <BsDot /><span className='text'>{Data.name}</span>
+    </NavLink>
   )
 }
 
@@ -89,7 +67,7 @@ const Container = styled.nav`
     .menu_item{
       display:flex;
       align-items:center;
-      padding:6px 15px 6px 10px;
+      padding:6px 15px 6px 20px;
       cursor:pointer;
       gap:3px;
       margin:18px 0px;

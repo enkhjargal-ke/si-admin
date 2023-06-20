@@ -1,6 +1,7 @@
 import React from "react"
 import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
+import DeleteContent from "components/DeleteContent"
 import Input from "components/Inputs/TextInput"
 import request from "miscs/request"
 import { queryClient } from "index"
@@ -60,6 +61,10 @@ const SelectFont = ({ parentData, handle, selected }) => {
         console.log(name)
         clearErrors(name)
         setValue(name, value)
+    }
+
+    if(selected.type === "delete"){
+        return <DeleteContent modal={handle} handle={submitHandle} />
     }
 
     return (

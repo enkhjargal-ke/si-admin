@@ -23,7 +23,7 @@ const RolesPage = () => {
     return (
         <Container>
             <Header onClick={() => handle(true, 'add', {})} title="Хэрэглэгчийн эрх удирдах" />
-            <TableComponent 
+            <TableComponent
                 isLoading={isLoading} 
                 handle={handle}
                 data={data}
@@ -53,12 +53,14 @@ const Items = {
           title: 'Хэрэглэгчийн эрх',
           dataIndex: 'name',
           key: 'name',
+          
         },
         {
           title: 'Тайлбар',
           dataIndex: 'description',
           key: 'description',
         },
+        
         {
           title: 'Хэрэглэгчид',
           dataIndex: 'permissions',

@@ -3,6 +3,7 @@ import React, { useEffect } from 'react'
 import { useForm } from "react-hook-form"
 import GroupRoles from './GroupRoles';
 import Button from 'components/library/Button';
+import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'miscs/setErroToInput';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { afterSuccess } from 'miscs/request';
@@ -47,7 +48,7 @@ const HandleRole = ({ handle, storeid, selected }) => {
     mutate(bodyData,
       {
         onSuccess: (resdata) => {
-          afterSuccess({ id: 'role', resdata:resdata, type:selected.type, dataid:data?.id  })
+          afterSuccess({ id: 'role', resdata:resdata, type:selected.type, dataid:selected.data.id  })
           handle(false)
           reset(initial)
         },
@@ -58,6 +59,10 @@ const HandleRole = ({ handle, storeid, selected }) => {
   const handleChange = (name, value) => {
     clearErrors(name)
     setValue(name, value)
+  }
+
+  if(selected.type === "delete"){
+    return <DeleteContent modal={handle} handle={userHandle} />
   }
 
   return (

@@ -12,7 +12,7 @@ export const useLoad = () => {
 };
 
 export const CustomThemeContextProvider = (props) => {
-    const [darkMode, setDarkMode] = React.useState(true);
+    const [darkMode, setDarkMode] = React.useState(false);
     const [loading, setLoading] = React.useState(false);
 
     const toastSettings = getToastSettings()

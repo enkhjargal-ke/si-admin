@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import request, { afterSuccess } from "miscs/request";
 import React from "react";
+import DeleteContent from "components/DeleteContent";
 import { useForm } from "react-hook-form";
 import SetErrorToInput from 'miscs/setErroToInput';
 import styled from "styled-components";
@@ -43,7 +44,7 @@ const PagesList = ({ handle, storeid, selected }) => {
         mutate(bodyData,
             {
                 onSuccess: (resdata) => {
-                    afterSuccess({ id: 'page', resdata: resdata, type: selected.type, dataid: data?.id })
+                    afterSuccess({ id: 'page', resdata:resdata, type:selected.type, dataid:selected?.data?.id  })
                     handle(false)
                     reset(initial)
                 },
@@ -54,6 +55,9 @@ const PagesList = ({ handle, storeid, selected }) => {
     const handleChange = (name, value) => {
         clearErrors(name)
         setValue(name, value)
+    }
+    if(selected.type === "delete"){
+        return <DeleteContent modal={handle} handle={submitHandle} />
     }
     return (
         <SettingComp >

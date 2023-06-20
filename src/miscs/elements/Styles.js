@@ -146,8 +146,9 @@ export const ContentParent = styled.div`
 `
 
 export const WrapperBox = styled.div`
+  padding:40px 30px;
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-  background: ${props => props.theme.bodyBackground};
+  background: ${props => props.theme.boxBackground};
   border-radius: ${props => props.theme.borderRadius};
   overflow: hidden;
   border: 1px solid {props => props.theme.sectionBorderColor};

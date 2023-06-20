@@ -9,9 +9,6 @@ import styled from 'styled-components'
 const GroupRoles = ({ data = [], handleChange, selected = [], control }) => {
   const [select, setSelect] = useState('')
   let group = GroupBy(data, "group")
-  console.log(group)
-
-  // console.log(selected, "hh")
 
   return (
     <Container>

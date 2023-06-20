@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import Input from "components/Inputs/TextInput"
 import request from "miscs/request"
+import DeleteContent from "components/DeleteContent"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
 import { ColorPicker } from 'antd';
@@ -63,7 +64,9 @@ const SelectColor = ({ parentData, handle, selected }) => {
         clearErrors(name)
         setValue(name, value)
     }
-
+    if(selected.type === "delete"){
+        return <DeleteContent modal={handle} handle={submitHandle} />
+    }
     return (
         <SettingComp >
             <form onSubmit={handleSubmit(submitHandle)} >

@@ -3,7 +3,7 @@ import { useLoad } from "contexts/theme";
 import { Spin } from "antd"
 import styled from "styled-components"
 
-const Loading =_=> {
+const Loading = () => {
     const { loading } = useLoad()
     if (!loading) return
     return (

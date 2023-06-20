@@ -1,5 +1,5 @@
 // import { AiOutlineHome } from "react-icons/ai"
-import { BsImages, BsCollection } from "react-icons/bs"
+import { BsImages } from "react-icons/bs"
 import { AiOutlineUser,AiOutlineSetting } from "react-icons/ai"
 // import { MdOutlineDiscount } from "react-icons/md"
 import { RxDashboard } from "react-icons/rx"

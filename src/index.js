@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import ReactDOM from 'react-dom/client';
 import PrivateRoute from 'components/layouts/PrivateRoute';
-// import AppWrapper from 'pages/general/components/Wrapper'; delete hii
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'hooks/useAuth';
 import Loading from 'miscs/Loading';
@@ -20,6 +19,7 @@ import RoutesStore from 'miscs/routesStore';
 import routesGeneral from 'miscs/routesGeneral';
 import ChildWrap from 'pages/storefront/components/ChildWrap';
 import configJson from './config.json'
+// import NotFound from 'pages/NotFound';
 // import Report from 'pages/storefront/Report';
 import CollectionType from 'pages/storefront/CollectionType';
 import NotFound from '404';
@@ -35,10 +35,8 @@ export const queryClient = new QueryClient({
         },
     },
 })
-const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
 
-console.log(theme, "themem ");
-
+// const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
@@ -48,7 +46,7 @@ root.render(
                 locale={mnMN}
                 // direction="rtl"
                 theme={{
-                    algorithm: [darkAlgorithm, compactAlgorithm],
+                    // algorithm: [darkAlgorithm, compactAlgorithm],
                     colorPrimary: '#4945ff',
                     token: {
                         colorPrimary: 'rgb(77, 185, 170)',
@@ -64,7 +62,7 @@ root.render(
                         <Routes>
                             <Route path="/" element={<PrivateRoute toSign={true} />}>
                                 <Route path="/" element={<Wrapper data={routesGeneral} />}>
-                                    <Route path="/"  element={<LandingPage />} />
+                                    <Route index  element={<LandingPage />} />
                                     <Route path="/plan" element={<Plan />} />
                                     <Route path="/profile" element={<ProfilePage />} />
                                 </Route>
@@ -82,14 +80,14 @@ root.render(
                                     })}
                                     <Route path="collectiontype" element={<CollectionType />} />
                                 </Route>
-                                    
                             </Route>
+                            
                             <Route path="/" element={<PrivateRoute />}>
                                 <Route path="/signin" element={<Signin />} />
                                 <Route path="/Signup" element={<Signup />} />
                                 {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
                             </Route>
-                            <Route path='*' element={<NotFound />}/>
+                            <Route path="*" element={<NotFound />} />  
                         </Routes>
                     </ThemeProvider>
                 </BrowserRouter>
