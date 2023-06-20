@@ -1,13 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import request from "miscs/request";
+import request, { afterSuccess } from "miscs/request";
 import React from "react";
 import { useForm } from "react-hook-form";
 import SetErrorToInput from 'miscs/setErroToInput';
 import styled from "styled-components";
-import messageAlert from "miscs/MessageAlert";
-import { queryClient } from "index"
 import { InputStyle } from "miscs/elements/Styles";
-import Input from "components/library/Input"
 import Button from "components/library/Button"
 import { PlusOutlined } from "@ant-design/icons"
 import TextInput from "components/Inputs/TextInput";
@@ -30,10 +27,9 @@ const type = {
 const initial = { name: '', slug: '', webId: "" }
 
 const PagesList = ({ handle, storeid, selected }) => {
-    console.log(selected, "ainn");
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `page/${selected.data.id??``}`, method: type[selected.type]?.method, body: body }) })
 
-    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
         defaultValues: initial
     })
 
@@ -42,29 +38,13 @@ const PagesList = ({ handle, storeid, selected }) => {
     React.useEffect(() => {
         reset(selected.data)
     }, [selected])
-    // await queryClient.refetchQueries([queryKey])
     const submitHandle = (data) => {
         let bodyData = { ...data, webId: storeid }
         mutate(bodyData,
             {
                 onSuccess: (resdata) => {
-                    if (selected.type === 'add') {
-                        queryClient.setQueryData(['page'], old =>{
-                            console.log(old)
-                            if(Array.isArray(old)){
-                                return [...old, resdata]
-                            }else{
-                                return [resdata]
-                            }
-                        })
-                    } else if (selected.type === 'edit') {
-                        queryClient.setQueryData(['page'], old => [...old.filter(item => item.id !== resdata.id), resdata])
-                    } else if (selected.type === "delete") {
-                        queryClient.setQueryData(['page'], old => [...old.filter(item => item.id !== data.id)])
-                    }
-
+                    afterSuccess({ id: 'page', resdata:resdata, type:selected.type, dataid:data?.id  })
                     handle(false)
-                    messageAlert("Амжилттай хадгалагдлаа");
                     reset(initial)
                 },
                 onError: (err) => SetErrorToInput(err, setError)
@@ -72,7 +52,6 @@ const PagesList = ({ handle, storeid, selected }) => {
 
     }
     const handleChange = (name, value) => {
-        console.log(name)
         clearErrors(name)
         setValue(name, value)
     }

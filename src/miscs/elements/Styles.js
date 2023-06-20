@@ -159,6 +159,9 @@ export const InputStyle = styled.div`
       color:${props => props.theme.textColor};
       font-weight:500;
       margin-bottom:8px;
+      .req{
+        color:red;
+      }
   }
   input, .ant-input-affix-wrapper, .ant-input-number{
     border-radius: ${props => props.theme.borderRadius};
@@ -214,4 +217,6 @@ export const InputStyle = styled.div`
         color:#dc3c1e;
     }
   }
+  ${props=>props.custom?props.custom:``}
+
 `

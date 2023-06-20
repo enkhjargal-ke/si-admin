@@ -4,17 +4,12 @@ import React from "react";
 import { Controller } from "react-hook-form";
 
 const CheckboxInput = React.forwardRef(function Search(props, ref) {
-    const onChange = (checkedValues) => {
-        console.log('checked = ', checkedValues);
-    };
     return (
-        <InputStyle>
+        <InputStyle custom={props.customStyle??null}>
             {props.label && <div className="label">{props.label}</div>}
             <Controller
                 {...props}
-                render={({ field }) => <CheckboxComponent
-                    {...field} ref={ref}
-                />}
+                render={({ field }) => <CheckboxComponent  {...field} checked={props.checked} onChange={props.onChange} ref={ref} />}
             />
             <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
         </InputStyle>

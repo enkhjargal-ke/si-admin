@@ -1,15 +1,13 @@
 import React from "react"
 import { useParams } from "react-router-dom"
-import { InputStyle } from "miscs/elements/Styles"
 import { PlusOutlined } from "@ant-design/icons"
-import Input from "components/library/Input"
+import Input from "components/Inputs/TextInput"
+import SelectInput from "components/Inputs/SelectInput"
 import request from "miscs/request"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
-import Select from "components/library/Select"
-// import { Input } from "antd"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
 
@@ -25,7 +23,7 @@ const Resource = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
+    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -73,30 +71,26 @@ const Resource = ({ parentData, handle, selected }) => {
         <SettingComp>
             <form onSubmit={handleSubmit(submitHandle)} >
                 <div className='handle_body'>
-                    <InputStyle className='inputs_parent'>
-                        <div className='label'>Төрөл сонгох</div>
-                        <Select
-                            {...register("type", { required: "Төрлөө сонгоно уу" })}
-                            value={info.type}
-                            style={{ width: `100%` }}
-                            options={selectdata}
-                            placeholder="type"
-                            onChange={(value) => handleChange("type", value)}
-                            status={errors.type ? `error` : ``}
-                        />
-                        <div className='err_message'>{errors.type?.message}</div>
-                    </InputStyle>
-                    <InputStyle className='inputs_parent'>
-                        <div className='label'>Холбоос `Link`</div>
-                        <Input
-                            {...register("url", { required: true })}
-                            value={info?.url}
-                            status={errors.url ? `error` : ``}
-                            onChange={el => handleChange(el.target.name, el.target.value)}
-                            placeholder="https://example.com"
-                        />
-                        <div className='err_message'>{errors.url?.message}</div>
-                    </InputStyle>
+                    <SelectInput
+                        label="Төрөл сонгох"
+                        name="type"
+                        control={control}
+                        rules={{ required: "Төрлөө сонгоно уу" }}
+                        value={info.type}
+                        options={selectdata}
+                        onChange={(value) => handleChange("type", value)}
+                        error={errors.type}
+                    />
+                    <Input
+                        label="Холбоос `Link`"
+                        name="url"
+                        rules={{ required:true }}
+                        control={control}
+                        placeholder="https://example.com"
+                        value={info?.url}
+                        status={errors.url}
+                        onChange={el => handleChange(el.target.name, el.target.value)}
+                    />
                 </div>
                 <div className='button_par'>
                     <Button loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>

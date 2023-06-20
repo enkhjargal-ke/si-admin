@@ -1,8 +1,7 @@
 import React from "react"
 import { useParams } from "react-router-dom"
-import { InputStyle } from "miscs/elements/Styles"
 import { PlusOutlined } from "@ant-design/icons"
-import Input from "components/library/Input"
+import Input from "components/Inputs/TextInput"
 import request from "miscs/request"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
@@ -20,7 +19,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { register, handleSubmit, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
+    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -69,34 +68,35 @@ const SelectColor = ({ parentData, handle, selected }) => {
         <SettingComp >
             <form onSubmit={handleSubmit(submitHandle)} >
                 <div className='handle_body'>
-                    <InputStyle className='inputs_parent'>
-                        <div className='label'>Өнгөний нэр</div>
-                        <Input
-                            {...register("key", { required: true })}
-                            value={info?.key}
-                            status={errors.key ? `error` : ``}
-                            onChange={el => handleChange(el.target.name, el.target.value)}
-                            placeholder="Жишээ нь: Хар"
-                        />
-                        <div className='err_message'>{errors.key?.message}</div>
-                    </InputStyle>
-                    <InputStyle className='inputs_parent'>
-                        <div className='label'>Өнгөний код</div>
+                    <Input
+                        name="key"
+                        rules={{ required:true }}
+                        control={control}
+                        label="Өнгөний нэр"
+                        value={info?.key}
+                        error={errors.key}
+                        onChange={el => handleChange(el.target.name, el.target.value)}
+                        placeholder="Жишээ нь: Хар"
+                    />
+                    
+                    <div className='inputs_parent'>
                         <div className="picker">
                             <ColorPicker
                                 value={info?.value}
                                 onChange={(_, value) => handleChange("value", value)}
                             />
                             <Input
-                                {...register("value", { required: true })}
+                                name="value"
+                                label="Өнгөний код"
+                                rules={{ required:true }}
+                                control={control}
                                 value={info?.value}
-                                status={errors.value ? `error` : ``}
+                                error={errors.value}
                                 onChange={el => handleChange(el.target.name, el.target.value)}
                                 placeholder="Жишээ нь: #000"
                             />
                         </div>
-                        <div className='err_message'>{errors.value?.message}</div>
-                    </InputStyle>
+                    </div>
 
 
                 </div>
@@ -119,9 +119,11 @@ const SettingComp = styled.div`
       display:flex;
       gap:30px;
       .inputs_parent{
-        width:50%;
+        width:100%;
         .picker{
             display: flex;
+            align-items:center;
+            gap:5px;
         }
       }
     }
