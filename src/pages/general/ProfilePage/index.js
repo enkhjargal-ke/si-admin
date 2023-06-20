@@ -2,20 +2,13 @@ import NumberInput from 'components/Inputs/NumberInput';
 import TextInput from 'components/Inputs/TextInput';
 import Button from 'components/library/Button';
 // import { useBeforeUnload } from 'react-router-dom';
-import { HeadTitle, ContentParent } from 'miscs/elements/Styles';
+import { HeadTitle } from 'miscs/elements/Styles';
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
-import SelectInput from 'components/Inputs/SelectInput';
+// import SelectInput from 'components/Inputs/SelectInput';
 import InputPassword from 'components/Inputs/InputPassword';
-import { useForm, Controller } from 'react-hook-form';
-
-import {
-    Location,
-    NavigationType,
-    useLocation,
-    useNavigationType,
-} from "react-router-dom";
+import { useForm } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
@@ -44,38 +37,6 @@ const ProfilePage = () => {
         if (user) reset(user)
         return
     }, [user])
-
-
-    
-
-
-    
-   
-    // useEffect(() => {
-    //     const onBeforeUnload = (ev) => {
-
-    //       //#############     
-    //       console.log("SOME CODE HERE");
-    //       //#############
-
-    //       if(isDirty){
-    //         ev.returnValue = "Anything you wanna put here!";
-    //       }
-
-    //       return "Anything here as well, doesn't matter!";
-    //     };
-
-    //     const handlePageExit  = () =>{
-    //         Alert("heey")
-    //     }
-
-    //     window.addEventListener("beforeunload", onBeforeUnload);
-    //     window.removeEventListener("onbeforeunload", handlePageExit)
-    //     return () => {
-    //       window.removeEventListener("beforeunload", onBeforeUnload);
-    //       window.removeEventListener("onbeforeunload", handlePageExit);
-    //     };
-    //   }, [isDirty]);
 
     const handleChange = (name, value) => {
         clearErrors(name)
@@ -174,7 +135,7 @@ const ProfilePage = () => {
                             </div>
                         </div>
                     </div>
-                    <div className='wrap'>
+                    {/* <div className='wrap'>
                         <h3>Системийн өнгө</h3>
                         <SelectInput
                             options={[
@@ -182,7 +143,7 @@ const ProfilePage = () => {
                                 { value: 'Light mode', label: 'Light mode' }
                             ]}
                         />
-                    </div>
+                    </div> */}
                 </div>
             </form>
         </Container>

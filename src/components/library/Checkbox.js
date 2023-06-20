@@ -3,7 +3,7 @@ import { Checkbox } from 'antd'
 
 const CheckboxComponent = (props) => {
   return (
-      <Checkbox.Group {...props} >{props.children}</Checkbox.Group>
+      <Checkbox {...props} >{props.children}</Checkbox>
   )
 }
 

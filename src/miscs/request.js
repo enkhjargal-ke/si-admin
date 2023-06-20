@@ -1,6 +1,8 @@
 import { Auth } from 'aws-amplify';
+import { queryClient } from "index"
 import messageAlert from './MessageAlert';
 import Axios from "axios"
+
 
 
 export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={} }) => {
@@ -26,3 +28,18 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
     
     return new Promise((resolve, reject) => fetch(resolve, reject))
 }
+
+
+export const afterSuccess = (props) =>{
+    if (props.type === 'add') {
+        queryClient.setQueryData([props.id], old => [...old, props.resdata])
+        messageAlert("Амжилттай хадгалагдлаа");
+    } else if (props.type === 'edit') {
+        queryClient.setQueryData([props.id], old => [...old.filter(item => item.id !== props.resdata?.id), props.resdata])
+        messageAlert("Амжилттай хадгалагдлаа");
+    } else if (props.type === "delete") {
+        queryClient.setQueryData([props.id], old => [...old.filter(item => item.id !== props.dataid)])
+        messageAlert("Амжилттай устгагдлаа");
+    }
+}
+

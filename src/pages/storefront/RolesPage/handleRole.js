@@ -4,11 +4,8 @@ import { useForm } from "react-hook-form"
 import GroupRoles from './GroupRoles';
 import Button from 'components/library/Button';
 import SetErrorToInput from 'miscs/setErroToInput';
-import messageAlert from "miscs/MessageAlert"
 import { useMutation, useQuery } from '@tanstack/react-query';
-import request from 'miscs/request';
-import DropDown from 'components/DropDown';
-import { queryClient } from "index"
+import request, { afterSuccess } from 'miscs/request';
 import TextAreaInput from 'components/Inputs/TextAreaInput';
 import TextInput from 'components/Inputs/TextInput';
 
@@ -30,18 +27,18 @@ const type = {
 const initial = { name: '', description: '', webKey: "", permission_ids: [] }
 
 const HandleRole = ({ handle, storeid, selected }) => {
-  const { isLoading: Loading, data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission`}) })
-  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, url: `permission`, body: body }) })
+  const { data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission`}) })
+  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, method:type[selected.type].method, url: `role/${selected.data.id??``}`, body: body }) })
   
-  const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
+  const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
     defaultValues: initial
   })
 
   useEffect(() => {
-    reset(selected.data)
+    if(selected.data.id){
+      reset({ ...selected.data, permission_ids: selected.data.permissions?.map(item=>item.id) })
+    }
   }, [selected])
-
-
 
   const userInfo = watch();
 
@@ -50,18 +47,8 @@ const HandleRole = ({ handle, storeid, selected }) => {
     mutate(bodyData,
       {
         onSuccess: (resdata) => {
-          // messageAlert("Амжилттай хадгалагдлаа")
-          // queryClient.setQueryData(['role', data.webKey], data)
-          if (selected.type === 'add') {
-            queryClient.setQueryData(['role'], old => [...old, resdata])
-          } else if (selected.type === 'edit') {
-            queryClient.setQueryData(['role'], old => [...old.filter(item => item.id !== resdata.id), resdata])
-          } else if (selected.type === "delete") {
-            queryClient.setQueryData(['role'], old => [...old.filter(item => item.id !== data.id)])
-          }
-
+          afterSuccess({ id: 'role', resdata:resdata, type:selected.type, dataid:data?.id  })
           handle(false)
-          messageAlert("Амжилттай хадгалагдлаа");
           reset(initial)
         },
         onError: (err) => SetErrorToInput(err, setError)
@@ -99,7 +86,8 @@ const HandleRole = ({ handle, storeid, selected }) => {
           />
         </div>
         {/* <DropDown childComp={GroupRoles} /> */}
-        <GroupRoles data={data} />
+        {/* selected={userInfo.permission_ids} */}
+        <GroupRoles control={control} data={data} selected={userInfo.permission_ids} handleChange={handleChange} />
         <div className='button_par'>
           <Button loading={isLoading} size="large" htmlType="submit" type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>

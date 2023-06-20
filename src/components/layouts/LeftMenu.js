@@ -1,12 +1,11 @@
 import React, { useRef, useState } from 'react'
 import styled from 'styled-components'
 import { MdOutlineKeyboardBackspace, MdLogout } from "react-icons/md"
-import { useLocation, useParams, useNavigate } from 'react-router-dom'
+import { useLocation, useParams, useNavigate, NavLink } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
-import { Button, Popover, Tour } from 'antd'
+import { Popover, Tour } from 'antd'
 import { FiSettings } from "react-icons/fi"
 import { HiOutlineInformationCircle } from "react-icons/hi"
-import SelectInput from 'components/Inputs/SelectInput'
 
 const LeftMenu = ({ menuData, store }) => {
   const ref1 = useRef(null);
@@ -66,10 +65,15 @@ const LeftMenu = ({ menuData, store }) => {
           )}
         />
         <div className='menu'>
-          {store && <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} />}
-          <ul className='menu_parent' ref={ref2}>
-            {menuData.map((El, ind) => <MenuItems useLink={useLink} Data={El} key={ind} linkCond={store ? `/webspaces/${storeid}${El.path ? `/` : ``}` : `/`} />)}
-          </ul>
+          {/* {store && <MenuItems useLink={useLink} Data={{ name: "Буцах", _back: true, icon: MdOutlineKeyboardBackspace }} />} */}
+          
+          <div className='menu_parent' ref={ref2}>
+            {store && <NavLink to="/" className='menu_item'>
+              <MdOutlineKeyboardBackspace/>
+              <span className='text'>Буцах</span>
+            </NavLink>}
+            {menuData.map((El, ind) => <MenuItems useLink={useLink} Data={El} key={ind} storeid={storeid} store={store} />)}
+          </div>
         </div>
       </div>
       <div className='bottom'>
@@ -108,17 +112,35 @@ const Content = () => {
   )
 }
 
-const MenuItems = ({ Data, useLink, linkCond = '' }) => {
-  let location = useLocation();
+const MenuItems = ({ Data, storeid, store }) => {
+  // let location = useLocation();
 
+  const useLink = () => {
+    if (store)
+      return `/webspaces/${storeid}${Data.path ? `/${Data.path}` : ``}`
+    return Data.path
+  }
+
+
+  // onClick={() => useLink(Data)}
   return (
-    <li onClick={() => useLink(Data)}
-      className={`menu_item ${Data?.path === "" ? `${linkCond}${Data?.path}` === location.pathname ? "active_item" : `` : location.pathname.includes(`${linkCond}${Data?.path}`) ? `active_item` : ``}`}
+    <NavLink
+      to={useLink()}
+      className={({ isActive, isPending }) =>`menu_item ${isPending ? "pending" : isActive ? "active_item" : ""}` }
     >
       <Data.icon />
       <span className='text'>{Data.name}</span>
-    </li>
+    </NavLink>
   )
+
+  // return (
+  //   <li onClick={() => useLink(Data)}
+  //     className={`menu_item ${Data?.path === "" ? `${linkCond}${Data?.path}` === location.pathname ? "active_item" : `` : location.pathname.includes(`${linkCond}${Data?.path}`) ? `active_item` : ``}`}
+  //   >
+  //     <Data.icon />
+  //     <span className='text'>{Data.name}</span>
+  //   </li>
+  // )
 }
 
 const Container = styled.nav`

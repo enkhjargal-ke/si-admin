@@ -1,5 +1,5 @@
 import React from 'react'
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 import { BsDot } from "react-icons/bs"
 import { useLocation, useParams, useNavigate } from 'react-router-dom'
 
@@ -54,6 +54,11 @@ const MenuItems = ({ Data, useLink, linkCond = '', parentPath }) => {
   )
 }
 
+const animate = keyframes`
+    0% { width:100px; opacity:0.5;  }
+    100% { width:${props => props.theme.leftMenuWidth}px; opacity:1; }
+`
+
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
   background-color: transparent;
@@ -61,6 +66,8 @@ const Container = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  animation:${animate} 0.3s ease;
+  
   .header{
     padding: 28px 24px 37.5px 24px;
     font-size:16px;

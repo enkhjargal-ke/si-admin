@@ -1,26 +1,27 @@
 import SelectComponent from "components/library/Select";
 import { InputStyle } from "miscs/elements/Styles";
+import { Controller } from "react-hook-form"
 import React from "react";
 
-const SelectInput = React.forwardRef(function Search(props, ref) {
-    const onChange = (value) => {
-        console.log(`selected ${value}`);
-    };
-    return (
-        <InputStyle>
-            {props.label && <div className="label">{props.label}</div>}
-            <SelectComponent
-                size={props.size}
-                defaultValue={props.options[0]}
-                style={{ width: props.width }}
-                allowClear
-                options={props.options}
-                onChange={onChange}
-                ref={ref}
+const SelectInput = (props) =>{
+    return(
+        <InputStyle custom={props.customStyle??null}>
+            {props.label && <div className="label">{props.label}{props?.rules?.required ? <span className="req">*</span> : ``}</div>}
+            {/* <InputComponent status={props.error ? `error` : ``} {...props} ref={ref} /> */}
+            <Controller
+                // ref={ref}
+                {...props}
+                render={({ field }) => 
+                <SelectComponent
+                    status={props.error?`error`:``}
+                    {...props}
+                    allowClear
+                    {...field}
+                 >{props.children}</SelectComponent>}
             />
             <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
         </InputStyle>
     )
-})
+}
 
 export default SelectInput
