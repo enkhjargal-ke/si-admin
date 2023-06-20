@@ -42,7 +42,7 @@ export const CustomThemeContextProvider = (props) => {
 export default getCustomThemeContext
 
 const Body = styled.div`
-    color:${props=>props.theme.textColor};
+    color:${props=>props.theme.lightTextColor};
     background-color: ${props => props.theme.bodyBackground};
 `
 
