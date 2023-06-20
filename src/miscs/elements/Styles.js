@@ -1,19 +1,20 @@
 import styled from 'styled-components'
 
-export const Button = styled.button`
+export const ButtonStyle = styled.button`
     letter-spacing:0.15px;
     width: ${props => props.full ? `100%` : props.width ? `${props.width}px` : `100px`};
     padding: 10px 20px;
-    font-weight:700;
+    font-weight:500;
     max-height:100%;
     cursor:pointer;
     position:relative;
     transition:all 0.2s ease;
-    color: ${props => props.secondary ? props.theme.mainColor : props.theme.color2};
+    text-transform: ${props => props.uppercase ? "uppercase" : ""};
+    color: ${props => props.secondary ? props.theme.mainColor : props.theme.textColor};
     border-radius: ${props => props.theme.borderRadius};
     border: 1px solid ${props => props.theme.mainColor};
     background: ${props => props.secondary ? props.theme.boxBackground : props.theme.mainColor};
-    font-size: ${props => props.theme.fs3};
+    font-size: ${props => props.theme.fs2};
     svg{
         font-size:20px;
     }
@@ -166,8 +167,14 @@ export const InputStyle = styled.div`
   input, .ant-input-affix-wrapper, .ant-input-number{
     border-radius: ${props => props.theme.borderRadius};
     background: ${props => props.theme.inputBackground};
+    &:focus{
+      background: none;
+    }
     input{
       background: none;
+      &:focus{
+        background: none;
+      }
     }
   }
   .ant-select{

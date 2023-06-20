@@ -65,7 +65,7 @@ const StoreCard = ({ data, add, setModalOpen }) => {
                 : <div onClick={() => asLinkTag(data?.id)} className='card_parent'>
                     <h5>{data?.name}</h5>
                     <div className='img_par'>
-                        <img className='store_logo' src="https://beta-admin-tavanbogd.siro.mn/admin/c4570118aa143637a257e321153bb565.svg" alt='logo' />
+                        <img className='store_logo' src="/img/siro.svg" alt='logo' />
                     </div>
                     <div className='bottom'>
                         <p>Шинэчилсэн: 5 өдрийн өмнө</p>

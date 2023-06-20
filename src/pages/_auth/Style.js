@@ -49,7 +49,6 @@ export const Container = styled.div`
             }
             form{
                 button{
-                    padding: 10px 0;
                     height: auto;
                     text-transform: uppercase;
                     font-size: ${props => props.theme.fs2};
@@ -57,14 +56,6 @@ export const Container = styled.div`
                     color: #fff;
                     border-radius: ${props => props.theme.borderRadius}
                 }
-            }
-            button{
-                padding: 10px 0;
-                height: auto;
-                text-transform: uppercase;
-                font-size: ${props => props.theme.fs2};
-                border-radius: ${props => props.theme.borderRadius};
-                border: 1px solid ${props => props.theme.mainColor};
             }
         }
     }
