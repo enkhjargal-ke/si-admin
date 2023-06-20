@@ -58,7 +58,7 @@ height: 100%;
 .chart-wrap{
     border: 1px solid ${props => props.theme.sectionBorderColor};
     border-radius: 15px;
-    background: ${props => props.theme.bg};
+    background: ${props => props.theme.boxBackground};
     padding: 25px 30px;
     height: 100%;
     display: flex;
@@ -67,6 +67,7 @@ height: 100%;
     h3{
         text-transform: uppercase;
         font-size: ${props => props.theme.fs2};
+        color: ${props => props.theme.textColor};
     }
     .numbers{
         width: 100%;
@@ -78,7 +79,8 @@ height: 100%;
             flex-direction: column;
             align-items: center;
             h1{
-                font-size: ${props => props.theme.xl}
+                font-size: ${props => props.theme.xl};
+                color: ${props => props.theme.textColor};
             }
             .status{
                 display: flex;
@@ -88,6 +90,9 @@ height: 100%;
                     width: 8px;
                     height: 8px;
                     border-radius: 50%;
+                }
+                p{
+                    color: ${props => props.theme.lightTextColor};
                 }
             }
         }
@@ -104,6 +109,7 @@ height: 100%;
                 p{
                     width: 15%
                     text-align: end;
+                    color: ${props => props.theme.lightTextColor};
                 }
             }
         }

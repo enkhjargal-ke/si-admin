@@ -1,5 +1,5 @@
 import React from 'react';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider, theme } from 'antd';
 import mnMN from 'antd/lib/locale/mn_MN';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -34,7 +34,9 @@ export const queryClient = new QueryClient({
         },
     },
 })
-// const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
+const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
+
+console.log(theme, "themem ");
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
@@ -45,8 +47,8 @@ root.render(
                 locale={mnMN}
                 // direction="rtl"
                 theme={{
-                    // algorithm: [darkAlgorithm, compactAlgorithm],
-                    // colorPrimary: '#4945ff',
+                    algorithm: [darkAlgorithm, compactAlgorithm],
+                    colorPrimary: '#4945ff',
                     token: {
                         colorPrimary: 'rgb(77, 185, 170)',
                         // lineHeight:1.5714285714285714,

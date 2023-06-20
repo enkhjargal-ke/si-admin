@@ -21,7 +21,7 @@ export const Container = styled.div`
            padding-top:4rem;
         }
         .input_body{
-            background-color:#fff;
+            background-color: ${props => props.theme.boxBackground};
             width:100%;
             padding:40px;
             border-radius: ${props => props.theme.borderRadius};
@@ -41,8 +41,11 @@ export const Container = styled.div`
                 .text{
                     font-weight: 700;
                     font-size: 28px;
-                    color: ${props => props.theme.color};
+                    color: ${props => props.theme.textColor};
                 }
+            }
+            p{
+                color: ${props => props.theme.lightTextColor};
             }
             form{
                 button{

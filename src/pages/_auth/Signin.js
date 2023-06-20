@@ -85,7 +85,7 @@ const Signin = () => {
             <Confirm question={true} openModal={openModal} confirmHandle={confirmHandle} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
             <div className='middle_body'>
                 <div className='input_body'>
-                    <div className='logo'><img src='/img/siro.svg' alt="logo" /></div>
+                    <div className='logo'><img src="https://beta-admin-tavanbogd.siro.mn/admin/c4570118aa143637a257e321153bb565.svg" alt="logo" /></div>
                     <div className="title"><div className="text">Нэвтрэх</div></div>
                     <form onSubmit={handleSubmit(userHandle)}>
                         <InputStyle>
@@ -132,7 +132,7 @@ const Text = styled.div`
     margin-bottom: 20px;
     a{
         text-decoration: none;
-        color: ${props => props.theme.color};
+        color: ${props => props.theme.textColor};
         font-weight: 500;
         font-size: ${props => props.theme.fs2}
     }

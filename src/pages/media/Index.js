@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import Svg from './svg'
 import React from 'react'
+import { HeadTitle } from 'miscs/elements/Styles'
 
 const mainColor = "#4945ff"
 const textColor = "#32324d"
@@ -8,13 +9,13 @@ const textColor = "#32324d"
 const MediaHome = () => {
   return (
     <Container mainColor={mainColor} textColor={textColor}>
-      <div className='header'>
-        <h1 className='title'>Media Library</h1>
+      <HeadTitle>
+        <h1 className='text'>Media Library</h1>
         <div className='buttons'>
             <button className='button transparent'> <Svg name="add" color={mainColor} />Шинэ Folder нээх</button>
             <button className='button'><Svg name="add" color="#FFF" />Файл нэмэх</button>
         </div>
-      </div>
+      </HeadTitle>
       <div className='images_parent'>
             <div className='sm_title'>Зурагнууд {`(1)`}</div>
             <div className='cards_body'>
@@ -85,11 +86,11 @@ export default MediaHome
 const Container = styled.div`
     color:${props=>props.textColor};
     .images_parent{
-        padding:0px 56px;
         .sm_title{
             padding-bottom:12px;
             font-weight:600;
             font-size:15px;
+            color: ${props => props.theme.textColor};
         }
         .cards_body{
             display: grid;
@@ -101,10 +102,8 @@ const Container = styled.div`
                 max-width: 100%;
                 .ghost{
                     background: rgb(255, 255, 255);
-                    border-radius: 4px;
-                    border-style: solid;
-                    border-width: 1px;
-                    border-color: rgb(234, 234, 239);
+                    border-radius: ${props => props.theme.halfBorderRadius};
+                    border: 1px solid ${props => props.theme.sectionBorderColor};
                     box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                     height: 100%;
                     .image_sector{
@@ -122,8 +121,8 @@ const Container = styled.div`
                             height: 10.25rem;
                             width: 100%;
                             background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
-                            border-top-left-radius: 4px;
-                            border-top-right-radius: 4px;
+                            border-top-left-radius:${props => props.theme.halfBorderRadius};
+                            border-top-right-radius: ${props => props.theme.halfBorderRadius};
                             img{
                                 argin: 0px;
                                 padding: 0px;
@@ -138,21 +137,23 @@ const Container = styled.div`
                         display:flex;
                         align-items:center;
                         justify-content:space-between;
+                        background: ${props => props.theme.boxBackground};
                         .info{
                             .name{
                                 font-weight:500;
                                 padding-bottom:5px;
+                                color: ${props => props.theme.textColor};;
                             }
                             .file_size{
-                                color:#666687;
+                                color: ${props => props.theme.lightTextColor};
                             }
                         }
                         .tag_info{
                             font-weight:600;
-                            background-color:#eaeaef;
+                            background-color: ${props => props.theme.boxBackground};
                             padding:5px 9px;
                             border-radius:4px;
-                            color:#666687;
+                            color: ${props => props.theme.lightTextColor};
                             font-size:12px;
                         }
                     }

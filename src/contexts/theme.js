@@ -12,7 +12,7 @@ export const useLoad = () => {
 };
 
 export const CustomThemeContextProvider = (props) => {
-    const [darkMode, setDarkMode] = React.useState(false);
+    const [darkMode, setDarkMode] = React.useState(true);
     const [loading, setLoading] = React.useState(false);
 
     const toastSettings = getToastSettings()
@@ -43,7 +43,7 @@ export default getCustomThemeContext
 
 const Body = styled.div`
     color:${props=>props.theme.textColor2};
-    background-color: #f1f3f5;
+    background-color: ${props => props.theme.bodyBackground};
 `
 
 CustomThemeContextProvider.propTypes = {

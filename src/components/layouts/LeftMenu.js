@@ -123,7 +123,7 @@ const MenuItems = ({ Data, useLink, linkCond = '' }) => {
 
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
-  background-color: #FFF;
+  background-color: ${props => props.theme.background};
   border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;
@@ -182,7 +182,7 @@ const Container = styled.nav`
       }
     }
     .profile_sector{
-      padding: 19px 15px;
+      padding: 20px 15px;
       border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
       display: flex;
       align-items: center;
@@ -196,15 +196,18 @@ const Container = styled.nav`
             font-size: ${props => props.theme.fs2};
             font-weight: 600;
             margin-bottom: 5px;
+            color: ${props => props.theme.textColor};
           }
           .role{
             font-size: 12px;
+            color: ${props => props.theme.lightTextColor};
           }
         }
       }
       svg{
         width: 22px;
         height: 22px;
+        color: ${props => props.theme.textColor};
         cursor: pointer;
       }
     }
@@ -217,7 +220,7 @@ const Container = styled.nav`
       border-radius: ${props => props.theme.borderRadius};
       padding: 10px 15px;
       font-weight: 600;
-      color: ${props => props.theme.mainColor};
+      color: ${props => props.theme.textColor};
       font-size: ${props => props.theme.fs2};
       display: flex;
       align-items: center;
@@ -226,6 +229,7 @@ const Container = styled.nav`
       svg{
         width: 21px;
         height: 21px;
+        color: ${props => props.theme.mainColor};
       }
     }
   }
