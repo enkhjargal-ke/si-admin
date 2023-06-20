@@ -49,7 +49,7 @@ width: 100%;
         width: 100%;
         gap: ${props => props.theme.LayoutGap}px;
         cursor: pointer;
-        background: ${props => props.theme.bg};
+        background: ${props => props.theme.boxBackground};
         p{
             font-weight: 400;
             text-transform: uppercase;
@@ -64,12 +64,13 @@ width: 100%;
             h5{
                 font-size: ${props => props.theme.fs5};
                 font-weight: 700;
+                color: ${props => props.theme.textColor};
             }
             .percent{
                 padding: 5px;
                 border-radius: 6px;
-                background: ${props => props.theme.lightGreen};
-                color: ${props => props.theme.green};
+                background: ${props => props.theme.lightMainColor};
+                color: ${props => props.theme.mainColor};
             }
         }
     }

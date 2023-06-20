@@ -69,6 +69,7 @@ const Container = styled.nav`
     text-overflow: ellipsis; 
     white-space: nowrap;
     overflow: hidden;
+    color: ${props => props.theme.textColor};
   }
   .menu{
     padding:20px 0px;
@@ -89,7 +90,7 @@ const Container = styled.nav`
       transition:all 0.2s ease;
       .text{
         font-size:14px;
-        color: ${props => props.theme.textColor2};
+        color: ${props => props.theme.lightTextColor};
         max-width:100%;
         font-weight:500;
         text-overflow: ellipsis; 

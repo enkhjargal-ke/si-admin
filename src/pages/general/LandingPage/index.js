@@ -65,7 +65,7 @@ const StoreCard = ({ data, add, setModalOpen }) => {
                 : <div onClick={() => asLinkTag(data?.id)} className='card_parent'>
                     <h5>{data?.name}</h5>
                     <div className='img_par'>
-                        <img className='store_logo' src={`/img/siro.svg`} alt='logo' />
+                        <img className='store_logo' src="https://beta-admin-tavanbogd.siro.mn/admin/c4570118aa143637a257e321153bb565.svg" alt='logo' />
                     </div>
                     <div className='bottom'>
                         <p>Шинэчилсэн: 5 өдрийн өмнө</p>
@@ -94,20 +94,24 @@ const StoreCardStyle = styled.div`
     position:relative;
     width: calc((100% - 90px) / 4);
     height: 270px;
-    border-radius: ${props => props.theme.borderRadius};
     overflow:hidden;
     .card_parent{
         width:100%;
         height:100%;
         box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.03);
+        border-radius: ${props => props.theme.borderRadius};
         background: ${props => props.theme.boxBackground};
         padding: 30px;
         display: flex;
         flex-direction:column;
         justify-content: space-between;
+        &:hover{
+            border: 1px solid ${props => props.theme.mainColor};
+        }
         h5{
             font-size: ${props => props.theme.fs2};
             font-weight: 600;
+            color: ${props => props.theme.textColor};
         }
         .img_par{
             height: 40px;
@@ -123,6 +127,7 @@ const StoreCardStyle = styled.div`
             p{
                 font-size: ${props => props.theme.fs2};
                 font-weight: 400;
+                color: ${props => props.theme.lightTextColor};
             }
             .wrap{
                 display: flex;
@@ -152,7 +157,7 @@ const StoreCardStyle = styled.div`
     .add_card{
         border-radius: ${props => props.theme.borderRadius};
         border:1px solid ${props => props.theme.mainColor};
-        background-color:#fafafa;
+        background-color: ${props => props.theme.boxBackground};
         width:100%;
         height:100%;
         display:flex;

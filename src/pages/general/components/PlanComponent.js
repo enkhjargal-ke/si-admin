@@ -50,6 +50,10 @@ justify-content: space-between;
             font-size: ${props => props.theme.fs6};
             font-weight: 700;
             margin-bottom: 5px;
+            color: ${props => props.theme.textColor};
+        }
+        p{
+            color: ${props => props.theme.lightTextColor};
         }
     }
     .features{
@@ -71,6 +75,7 @@ justify-content: space-between;
                     width: calc(100% - 34px);
                     font-size: ${props => props.theme.fs2};
                     line-height: 1.5;
+                    color: ${props => props.theme.lightTextColor};
                 }
             }
         }
@@ -84,9 +89,11 @@ justify-content: space-between;
             font-size: ${props => props.theme.fs6};
             font-weight: 700;
             margin-bottom: 5px;
+            color: ${props => props.theme.textColor};
         }
         span{
             text-transform: uppercase;
+            color: ${props => props.theme.lightTextColor};
         }
     }
 }

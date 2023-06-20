@@ -76,8 +76,8 @@ export const HeadTitle = styled.div`
     font-size: 2rem;
     font-size:32px;
     line-height: 1.25;
-    color: ${props => props.theme.textColor2};
-    font-weight: 900;
+    color: ${props => props.theme.textColor};
+    font-weight: 700;
     // &:after {
     //     content: "";
     //     bottom: 0px;
@@ -129,7 +129,7 @@ export const AppWrapperStyle = styled.div`
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    background: ${props => props.theme.bg};
+    background: ${props => props.theme.boxBackground};
     svg{
       width: 24px;
       height: 24px;
@@ -146,11 +146,10 @@ export const ContentParent = styled.div`
 
 export const WrapperBox = styled.div`
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-  background: rgb(255, 255, 255);
+  background: ${props => props.theme.bodyBackground};
   border-radius: ${props => props.theme.borderRadius};
   overflow: hidden;
-  border: 1px solid rgb(234, 234, 239);
-  padding:0 30px;
+  border: 1px solid {props => props.theme.sectionBorderColor};
 `
 
 export const InputStyle = styled.div`

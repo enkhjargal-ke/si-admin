@@ -2,28 +2,21 @@ import { createGlobalStyle } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
     const config = {
-        color: darkMode ? '#fff' : '#1F1F1F',
-        color2: darkMode ? '#1F1F1F' : '#ffff',
-        bg: darkMode ? '#1F1F1F' : 'white',
-        bg2: darkMode ? '#2A2A2A' : '#f6f6f6',
-        bg3: darkMode ? '#6D6D6D' : 'rgba(215,215,215,1)',
+        background: darkMode ? '#0C0B10': '#fcfcfc',
+        bodyBackground: darkMode ? '#111111' : '#f1f3f5',
+        boxBackground: darkMode ? "#212423" : "#fff",
+        textColor: darkMode ? '#E4E4E5' : "#4A5360",
+        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#32324d',
         mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
         lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-        textColor:"#4A5360",
-        textColor2:"#32324d",
         leftMenuWidth: 250,
         LayoutGap:13,
         mainPadding:56,
-        green: "#45C025",
-        lightGreen: "#DFFAD6",
-        yellow: "#FFCB00",
-        red: "#D7415D",
         borderRadius: "16px",
         halfBorderRadius: '8px',
-        inputBackground: "#E9ECEFA6",
-        boxBackground: darkMode ? "#fff" : "#fff",
+        inputBackground: darkMode ? "#212423" :"#E9ECEFA6",
         sectionBorderColor: darkMode
-            ? 'rgba(255,255,255,0.1)'
+            ? 'rgba(112, 112, 112, 0.3)'
             : '#dcdce4',
     };
     return {
