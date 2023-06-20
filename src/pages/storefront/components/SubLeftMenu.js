@@ -69,7 +69,7 @@ const Container = styled.nav`
   animation:${animate} 0.3s ease;
   
   .header{
-    padding: 28px 24px 37.5px 24px;
+    padding: 28px 24px 40px 24px;
     font-size:16px;
     font-weight:700;
     border-bottom: 1px solid ${props => props.theme.sectionBorderColor};

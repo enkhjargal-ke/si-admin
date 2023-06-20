@@ -58,6 +58,9 @@ export const GlobalStyles = createGlobalStyle`
     }
     .ant-input, .ant-input-number{
         padding: 10px 20px;
+        &:focus{
+            background: none;
+        }
     }
     .ant-input-affix-wrapper{
         padding: 10px 20px;
@@ -141,6 +144,18 @@ export const GlobalStyles = createGlobalStyle`
             background-color: rgba(0,0,0,0.6);
             outline: 1px solid slategrey;
         }
+    }
+    .ant-modal .ant-modal-content{
+        border-radius: ${props => props.theme.borderRadius};
+        padding: 30px;
+        button.ant-modal-close{
+            top: 15px;
+            inset-inline-end: 15px;
+        }
+    }
+    .ant-select:not(.ant-select-customize-input) .ant-select-selector{
+        border-radius: ${props => props.theme.borderRadius};
+        background: ${props => props.theme.inputBackground};
     }
     @keyframes ripple {
         to {

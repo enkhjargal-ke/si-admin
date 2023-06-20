@@ -1,5 +1,5 @@
 import Modal from "components/library/Modal";
-import { Button } from "miscs/elements/Styles";
+import { ButtonStyle } from "miscs/elements/Styles";
 import React from "react";
 import styled from "styled-components";
 import SelectComponent from "../components/SelectComponent";
@@ -19,9 +19,9 @@ const CollectionType = () => {
 
     return (
         <Container>
-            <Button onClick={showModal} width="100%">
+            <ButtonStyle onClick={showModal} width="100%">
                 add new field
-            </Button>
+            </ButtonStyle>
             <Modal title="Select a field for your component" width={800} open={modalOpen} onOk={handleOk} onCancel={handleCancel} footer={null}>
                 <SelectComponent />
             </Modal>

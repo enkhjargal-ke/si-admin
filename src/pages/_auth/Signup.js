@@ -92,7 +92,7 @@ const Signup = () => {
             <Confirm phoneNum={userInfo.phoneNumber} setOpenModal={setOpenModal} openModal={openModal} confirmHandle={confirmHandle} question={false} />
             <SignupStyle className='middle_body'>
                 <div className='input_body'>
-                    <div className='logo'><img src="https://beta-admin-tavanbogd.siro.mn/admin/c4570118aa143637a257e321153bb565.svg" alt="logo" /></div>
+                    <div className='logo'><img src="/img/siro.svg" alt="logo" /></div>
                     <div className="title"><div className="text">Бүртгүүлэх</div></div>
                     <p>Аль хэдийн хэрэглэгч болсон уу? <span onClick={() => navigate("/")}>Нэвтрэх</span></p>
                     <form onSubmit={handleSubmit(userHandle)}>

@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { IoIosCheckmarkCircle } from 'react-icons/io';
-import { Button } from 'miscs/elements/Styles';
+import { ButtonStyle } from 'miscs/elements/Styles';
 const PlanComponent = ({ data }) => {
     return (
         <Container>
@@ -23,7 +23,7 @@ const PlanComponent = ({ data }) => {
                     <h5>{data.price}</h5>
                     <span>{data.deadline}</span>
                 </div>
-                <Button secondary full>Худалдаж авах</Button>
+                <ButtonStyle secondary full>Худалдаж авах</ButtonStyle>
             </div>
         </Container>
     )

@@ -11,6 +11,7 @@ import Button from 'components/library/Button';
 import messageAlert from "miscs/MessageAlert"
 import Confirm from './Confirm';
 import { useNavigate } from 'react-router-dom';
+import { ButtonStyle } from "miscs/elements/Styles";
 
 const Signin = () => {
     const [openModal, setOpenModal] = useState(false);
@@ -40,12 +41,12 @@ const Signin = () => {
                 messageAlert(message, 'error')
                 setOpenModal(true)
             } else {
-                reset({ username: userInfo.username, password:'' })
+                reset({ username: userInfo.username, password: '' })
                 messageAlert(message, 'error')
             }
-            
+
         }
-        
+
         setLoading(false)
     }
 
@@ -85,7 +86,7 @@ const Signin = () => {
             <Confirm question={true} openModal={openModal} confirmHandle={confirmHandle} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
             <div className='middle_body'>
                 <div className='input_body'>
-                    <div className='logo'><img src="https://beta-admin-tavanbogd.siro.mn/admin/c4570118aa143637a257e321153bb565.svg" alt="logo" /></div>
+                    <div className='logo'><img src="/img/siro.svg" alt="logo" /></div>
                     <div className="title"><div className="text">Нэвтрэх</div></div>
                     <form onSubmit={handleSubmit(userHandle)}>
                         <InputStyle>
@@ -114,7 +115,9 @@ const Signin = () => {
                         <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">Нэвтрэх</Button>
                     </form>
                     <Addition className='addition'>
-                        <Button type="primary" onClick={() => navigate("/signup")} style={{ width: `100%` }} >Бүртгүүлэх</Button>
+                        <ButtonStyle  uppercase secondary onClick={() => navigate("/signup")} style={{ width: `100%` }}>
+                            Бүртгүүлэх
+                        </ButtonStyle>
                     </Addition>
                 </div>
             </div>
