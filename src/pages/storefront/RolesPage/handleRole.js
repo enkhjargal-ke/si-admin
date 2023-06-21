@@ -45,6 +45,8 @@ const HandleRole = ({ handle, storeid, selected }) => {
 
   const userHandle = async (data) => {
     let bodyData = { ...data, webKey: storeid }
+    console.log(bodyData, "body")
+
     mutate(bodyData,
       {
         onSuccess: (resdata) => {

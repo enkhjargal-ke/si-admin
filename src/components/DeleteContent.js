@@ -7,7 +7,7 @@ import { CgDanger } from "react-icons/cg"
 const DeleteContent = ({ handle, modal }) => {
   return (
     <Container>
-        <h3 className='title'>Баталгаажуулалт</h3>
+        {/* <h3 className='title'>Баталгаажуулалт</h3> */}
         <div className='bodys'>
             <CgDanger />
             <div className='text'>Мэдээллийг устгахдаа итгэлтэй байна уу</div>
@@ -45,11 +45,11 @@ const Container = styled.div`
         display:flex;
         gap:15px;
     }
-    .title{
-        display:flex;
-        justify-content:center;
-        width:100%;
-        padding:20px 0px;
-        border-bottom:1px solid rgba(0,0,0,0.0757) 
-    }
+    // .title{
+    //     display:flex;
+    //     justify-content:center;
+    //     width:100%;
+    //     padding:20px 0px;
+    //     border-bottom:1px solid rgba(0,0,0,0.0757) 
+    // }
 `

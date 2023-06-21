@@ -1,18 +1,24 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { MdOutlineKeyboardBackspace, MdLogout } from "react-icons/md"
 import { useParams, useNavigate, NavLink } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { Popover, Tour } from 'antd'
 import { FiSettings } from "react-icons/fi"
+import groupBy from 'miscs/GroupBy'
 import { HiOutlineInformationCircle } from "react-icons/hi"
 
 const LeftMenu = ({ menuData, store }) => {
+  const [ data, setData ] = useState()
   const ref1 = useRef(null);
   const ref2 = useRef(null);
   const { user } = useAuth()
   const { storeid } = useParams();
-  const [open, setOpen] = useState(false);
+  const [ open, setOpen ] = useState(false);
+
+  useEffect(()=>{
+    setData(groupBy(menuData, "group"))
+  },[menuData])
 
   const steps = [
     {
@@ -56,15 +62,20 @@ const LeftMenu = ({ menuData, store }) => {
         <div className='menu'>
           
           <div className='menu_parent' ref={ref2}>
-            {store && <NavLink to="/" className='menu_item'>
-              <MdOutlineKeyboardBackspace/>
-              <span className='text'>Буцах</span>
-            </NavLink>}
-            {menuData.map((El, ind) => <MenuItems Data={El} key={ind} storeid={storeid} store={store} />)}
+            {data?.keys?.map((el,ind)=>{
+              return(
+                <div key={ind} className='sub_parent'>
+                  {(el !=="" && el !== "undefined")?<div className='sub_title'>{el}</div>:null}
+                  {data?.group[el]?.map((El, ind) => <MenuItems Data={El} key={ind} storeid={storeid} store={store} />)}
+                </div>
+              )
+            })}
+            {/* {menuData.map((El, ind) => <MenuItems Data={El} key={ind} storeid={storeid} store={store} />)} */}
           </div>
         </div>
       </div>
       <div className='bottom'>
+        {store && <NavLink to="/" className='help helpback'><MdOutlineKeyboardBackspace/> Буцах </NavLink>}
         <div className='help' onClick={() => setOpen(true)}><HiOutlineInformationCircle />Хэрэглэх заавар</div>
       </div>
     </Container>
@@ -108,10 +119,6 @@ const MenuItems = ({ Data, storeid, store }) => {
     return Data.path
   }
   
-  if(Data.push){
-    return <div className='menu_item' onClick={()=>window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><Data.icon /><span className='text'>{Data.name}</span></div>
-  }
-
   return (
     <NavLink
       to={useLink()} 
@@ -131,33 +138,47 @@ const Container = styled.nav`
   justify-content: space-between;
   .top{
     .menu{
-      padding:20px 20px;
+      padding:20px 12px;
       height: 100%;
       .menu_parent{
+        display:flex;
+        flex-direction:column;
+        gap:25px;
+        .sub_parent{
+          display:flex;
+          flex-direction:column;
+          gap:8px;
+          .sub_title{
+            text-transform:uppercase;
+            padding:4px 12px;
+            font-size:11px;
+            font-weight:bold;
+            color: ${props => props.theme.lightTextColor};
+          }
+        }
         a{
           text-decoration:none;
         }
       }
       .menu_item{
-        border-radius:6px;
+        border-radius: ${props => props.theme.halfBorderRadius};
         display:flex;
         align-items:center;
-        gap:10px;
-        padding:10px 15px;
+        gap:12px;
+        padding:11.5px 12px;
         cursor:pointer;
-        margin:12px 0px;
         svg{
           font-size:18px;
-          color: ${props => props.theme.textColor};
+          color: ${props => props.theme.lightTextColor};
         }
         .text{
-          // font-weight:500;
+          font-weight:500;
           font-size:14px;
-          color: ${props => props.theme.textColor};
+          color: ${props => props.theme.lightTextColor};
         }
         &:hover{
           background-color: ${props => props.theme.lightMainColor};
-          border-radius: ${props => props.theme.borderRadius};
+          border-radius: ${props => props.theme.halfBorderRadius};
           svg{
             color:${props => props.theme.mainColor};
           }
@@ -169,7 +190,7 @@ const Container = styled.nav`
       }
       .active_item{
         background-color: ${props => props.theme.lightMainColor};
-        border-radius: ${props => props.theme.borderRadius};
+        border-radius: ${props => props.theme.halfBorderRadius};
         svg{
           color:${props => props.theme.mainColor};
         }
@@ -180,8 +201,8 @@ const Container = styled.nav`
       }
     }
     .profile_sector{
-      padding: 20px 15px;
-      /* border-bottom: 1px solid ${props => props.theme.sectionBorderColor}; */
+      padding: 15px 12px;
+      border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -191,20 +212,20 @@ const Container = styled.nav`
         gap: 10px;
         .name-wrap{
           .name{
-            font-size: ${props => props.theme.fs2};
+            font-size: ${props => props.theme.fs};
             font-weight: 600;
             margin-bottom: 5px;
             color: ${props => props.theme.textColor};
           }
           .role{
-            font-size: 12px;
+            font-size: 11px;
             color: ${props => props.theme.lightTextColor};
           }
         }
       }
       svg{
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         color: ${props => props.theme.textColor};
         cursor: pointer;
       }
@@ -213,6 +234,7 @@ const Container = styled.nav`
   .bottom{
     width: 100%;
     padding: 32px 16px;
+    
     .help{
       background: ${props => props.theme.lightMainColor};
       border-radius: ${props => props.theme.borderRadius};
@@ -229,6 +251,11 @@ const Container = styled.nav`
         height: 21px;
         color: ${props => props.theme.mainColor};
       }
+    }
+    .helpback{
+      text-decoration:none;
+      margin-bottom:10px;
+      // background: transparent;
     }
   }
 `
@@ -274,13 +301,13 @@ const NameLetterStyle = styled.div`
   padding-bottom:${props => props.sm ? `0px` : `15px`};
   .letter{
     background-color:${props => props.theme.mainColor};;
-    width:44px;
-    height:44px;
+    width:35px;
+    height:35px;
     font-size:${props => props.sm ? `14px` : `30px`};
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius: ${props => props.theme.borderRadius};
+    border-radius: ${props => props.theme.halfBorderRadius};
     color:white;
     font-weight:500;
   }

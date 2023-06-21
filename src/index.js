@@ -28,9 +28,9 @@ window.urls = { ...configJson }
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
-            // staleTime: 5000,
+            // staleTime: 12 * 60 * 60 * 1000, // 12h
             // cacheTime: 5000,
-            networkMode: 'always',
+            // networkMode: 'always',
             refetchOnWindowFocus: false
         },
     },
@@ -57,14 +57,14 @@ root.render(
                                         return(
                                             El.subMenu
                                             ?<Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
-                                                {El.subMenu?.map((Item,ind)=> <Route path={Item.path} key={ind} element={<Item.Component />} /> )}
+                                                {El.subMenu?.map((Item,ind)=> Item.push? null : <Route path={Item.path} key={ind} element={<Item.Component />} /> )}
                                             </Route>
                                             :<Route key={ind} path="" element={<ChildWrap />}>
                                                 <Route path={El.path} key={ind} element={El.Component?<El.Component />:null} />
                                             </Route> 
                                         )
                                     })}
-                                    <Route path="collectiontype" element={<CollectionType />} />
+                                    {/* <Route path="collectiontype" element={<CollectionType />} /> */}
                                 </Route>
                             </Route>
                             

@@ -21,6 +21,9 @@ const SubLeftMenu = ({ data }) => {
 export default SubLeftMenu
 
 const MenuItems = ({ Data, parentPath, storeid }) => {
+  if(Data.push){
+    return <div className='menu_item' onClick={()=>window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><BsDot /><span className='text'>{Data.name}</span></div>
+  }
 
   return(
     <NavLink
@@ -33,8 +36,9 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
 }
 
 const animate = keyframes`
-    0% { width:100px; opacity:0.5;  }
-    100% { width:${props => props.theme.leftMenuWidth}px; opacity:1; }
+    0% { transform:translateX(-240px); opacity:0;  }
+    40% { transform:translateX(20px); opacity:1; }
+    100% { transform:translateX(0px); opacity:1; }
 `
 
 const Container = styled.nav`
@@ -44,9 +48,9 @@ const Container = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  animation:${animate} 0.3s ease;
+  animation:${animate} 0.5s ease;
   .header{
-    padding: 28px 24px 40px 24px;
+    padding: 24px 24px 24px 24px;
     font-size:16px;
     font-weight:700;
     border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
@@ -56,6 +60,7 @@ const Container = styled.nav`
     color: ${props => props.theme.textColor};
   }
   .menu{
+    animation:${animate} 0.9s ease;
     padding:20px 0px;
     height: 100%;
     .menu_parent{
@@ -64,6 +69,7 @@ const Container = styled.nav`
       }
     }
     .menu_item{
+     
       display:flex;
       align-items:center;
       padding:6px 15px 6px 20px;

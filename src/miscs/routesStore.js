@@ -1,10 +1,11 @@
 // import { AiOutlineHome } from "react-icons/ai"
-import { BsImages } from "react-icons/bs"
-import { AiOutlineUser,AiOutlineSetting } from "react-icons/ai"
-// import { MdOutlineDiscount } from "react-icons/md"
-import { RxDashboard } from "react-icons/rx"
-import { RiFileListLine, RiDragDropLine } from "react-icons/ri"
-
+import { BsFillBarChartLineFill } from "react-icons/bs"
+import { AiOutlineUser } from "react-icons/ai"
+import { MdPermMedia } from "react-icons/md"
+import { IoMdSettings } from "react-icons/io"
+import { FaLeaf } from "react-icons/fa"
+import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
+import CollectionType from "pages/storefront/CollectionType/index"
 import Media from "pages/media/Index"
 import Users from 'pages/storefront/UsersPage/index';
 import Pages from "pages/storefront/pages/Index";
@@ -12,17 +13,34 @@ import Websettings from "pages/storefront/websettings/Index";
 import RolesPage from 'pages/storefront/RolesPage/index';
 import Dashboard from 'pages/storefront/Dashboard';
 
+const groups = {
+    general: "Ерөнхий",
+    plugin: "Хэрэглүүрүүд"
+}
 
 export default [
-    { name: 'Хянах самбар', path: '', icon: RxDashboard, Component:Dashboard },
-    { name: 'Хуудас удирдах', path: 'pages', icon: RiFileListLine, Component:Pages },
-    { name: 'Media Library', path: 'media', icon: BsImages, Component:Media  },
-    { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: RiDragDropLine},
-    { 
-        name: 'Тохиргоо', path: 'settings', icon: AiOutlineSetting,
+    { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
+    { name: 'Контент удирдах', path: 'content-manager', icon: FaLeaf, group:"",
+        subMenu: [
+            { name: 'Хуудас удирдах', path: '', icon: RiFileListLine, Component:Pages },
+        ]
+    },
+    
+    { name: 'Контент бэлдэх', path: 'collectiontype', icon: RiLayoutFill, Component:CollectionType, group:groups.plugin },
+    { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:Media, group:groups.plugin },
+    
+
+    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: groups.general,
         subMenu: [
             { name: 'Вэбийн үндсэн тохиргоо', path: '', icon: AiOutlineUser, Component:Websettings },
-            { name: 'Хэрэглэгчийн эрх', path: 'roles', icon: AiOutlineUser, Component:RolesPage },
+            { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: RiDragDropLine },
+        ]
+    },
+
+    {
+        name: 'Тохиргоо', path: 'settings', icon: IoMdSettings, group: groups.general,
+        subMenu: [
+            { name: 'Хэрэглэгчийн эрх', path: '', icon: AiOutlineUser, Component:RolesPage },
             { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users },
         ]
     },

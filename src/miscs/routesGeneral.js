@@ -1,5 +1,5 @@
 import { BiWorld } from "react-icons/bi"
-import { BsBox } from "react-icons/bs"
+// import { BsBox } from "react-icons/bs"
 // import { AiOutlineUser } from "react-icons/ai"
 import { IoIosPricetags } from "react-icons/io"
 

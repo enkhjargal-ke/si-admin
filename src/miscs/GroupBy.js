@@ -1,6 +1,6 @@
 const groupBy = function(xs, key) {
   let grouped = xs.reduce(function(rv, x) {
-    (rv[x[key]] = rv[x[key]] || []).push(x);
+    (rv[x[key !== ""?key:"__"]] = rv[x[key !== ""?key:"__"]] || []).push(x);
     return rv;
   }, {});
   return { keys: Object.keys(grouped), group: grouped }

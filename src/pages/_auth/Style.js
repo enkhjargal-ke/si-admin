@@ -37,7 +37,7 @@ export const Container = styled.div`
             }
             .title{
                 display: flex;
-                padding: 30px 0;
+                padding: 30px 0px;
                 .text{
                     font-weight: 700;
                     font-size: 28px;

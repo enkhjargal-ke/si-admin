@@ -1,11 +1,11 @@
 import React, { useState, useRef } from 'react'
-import { SearchOutlined, ClearOutlined } from '@ant-design/icons';
+import { SearchOutlined, CloseOutlined  } from '@ant-design/icons';
 import { WrapperBox } from "miscs/elements/Styles"
 import Table from "components/library/Table"
 import ButtonComp from 'components/library/Button';
 import { PlusOutlined } from "@ant-design/icons"
 import Highlighter from "react-highlight-words";
-import { MdDelete, MdEdit, MdClear} from "react-icons/md"
+import { MdDelete, MdEdit } from "react-icons/md"
 import styled from "styled-components";
 import { Button, Input, Space } from 'antd';
 
@@ -61,7 +61,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                         <Button
                             onClick={() => clearFilters && handleReset(clearFilters, selectedKeys, confirm, dataIndex)}
                             size="small"
-                            icon={<ClearOutlined />}
+                            icon={<CloseOutlined />}
                             style={{
                                 width: 90,
                             }}
@@ -104,15 +104,13 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
         }
     };
 
-    console.log(tableKey)
-
     return (
         <WrapperBox>
             <Table
                 loading={isLoading}
                 title={btn
                     ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle>
-                    : () => <div ><ButtonComp icon={<MdClear />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
+                    : () => <div ><ButtonComp icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
                 columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })), {
                     title: '',
                     key: 'action',
@@ -129,7 +127,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 }}
                 rowKey={(record) => record.id}
                 size='medium'
-                bordered
+                // bordered
                 sorter={(items) => console.log(items)}
                 onFilter={(value, filters) => filters.status.indexOf(value) === 0}
                 // onChange={handleChange}
@@ -146,12 +144,12 @@ const Container = styled.div`
     width:100%;
     align-items:center;
     justify-content:center;
-    gap:10px;
+    gap:12px;
     .action{
         cursor:pointer;
         svg{
             // color:${props => props.theme.textColor};
-            font-size:17px;
+            font-size:18px;
         }
         &:hover{
             svg{
