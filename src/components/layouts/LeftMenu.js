@@ -181,7 +181,7 @@ const Container = styled.nav`
     }
     .profile_sector{
       padding: 20px 15px;
-      border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
+      /* border-bottom: 1px solid ${props => props.theme.sectionBorderColor}; */
       display: flex;
       align-items: center;
       justify-content: space-between;
