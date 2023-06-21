@@ -30,7 +30,7 @@ const initial = { name: '', slug: '', webId: "" }
 const PagesList = ({ handle, storeid, selected }) => {
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `page/${selected.data.id ?? ``}`, method: type[selected.type]?.method, body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, watch, setError, reset } = useForm({
         defaultValues: initial
     })
 
@@ -52,13 +52,11 @@ const PagesList = ({ handle, storeid, selected }) => {
             })
 
     }
-    const handleChange = (name, value) => {
-        clearErrors(name)
-        setValue(name, value)
-    }
+   
     if(selected.type === "delete"){
         return <DeleteContent modal={handle} handle={submitHandle} />
     }
+
     return (
         <SettingComp >
             <form onSubmit={handleSubmit(submitHandle)} >
@@ -70,7 +68,6 @@ const PagesList = ({ handle, storeid, selected }) => {
                         rules={{ required: true }}
                         value={info?.name}
                         error={errors.name}
-                        onChange={el => handleChange(el.target.name, el.target.value)}
                         placeholder="Хуудасны нэр"
                     />
                     <TextInput
@@ -80,7 +77,6 @@ const PagesList = ({ handle, storeid, selected }) => {
                         rules={{ required: true }}
                         value={info?.slug}
                         error={errors.slug}
-                        onChange={el => handleChange(el.target.name, el.target.value)}
                         placeholder="Жнь: /pages"
                     />
                 </div>

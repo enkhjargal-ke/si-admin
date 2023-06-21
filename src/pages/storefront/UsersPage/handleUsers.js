@@ -29,7 +29,7 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', passw
 const HandleUsers = ({ handle, storeid, selected }) => {
   const { isLoading: roleLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl: window.urls.auth, url: `role`, headerBody: { "web-id": storeid } }) })
   const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, url: `user${type[selected.type]?.method!=="post" ? `/${selected.data.id}`:""}`, method: type[selected.type]?.method, body: body }) })
-  const { handleSubmit, control, setError, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
+  const { handleSubmit, control, setError, formState: { errors }, watch, reset } = useForm({
     defaultValues: initial
   })
 
@@ -55,12 +55,6 @@ const HandleUsers = ({ handle, storeid, selected }) => {
           onError: (err) => SetErrorToInput(err, setError)
         })
     }
-
-  }
-
-  const handleChange = (name, value) => {
-    clearErrors(name)
-    setValue(name, value)
   }
 
   return (
@@ -74,7 +68,6 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             label="Нэр"
             value={userInfo?.firstName}
             error={errors.firstName}
-            onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Нэр..."
           />
 
@@ -85,7 +78,6 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             label="Овог"
             value={userInfo?.lastName}
             error={errors.lastName}
-            onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Овог..."
           />
         </div>
@@ -98,9 +90,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             label="И-мэйл хаяг"
             value={userInfo?.email}
             error={errors.email}
-            onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="И-мэйл хаяг..."
-
             type="email"
           />
 
@@ -111,7 +101,6 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             label="Утасны дугаар"
             value={userInfo?.phoneNumber}
             error={errors.phoneNumber}
-            onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Утасны дугаар..."
           />
 
@@ -127,7 +116,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             loading={roleLoading}
             style={{ width: `100%` }}
             placeholder="Хэрэглэгчийн эрх"
-            onChange={(value) => handleChange("roleIds", value)}
+            // onChange={(value) => handleChange("roleIds", value)}
             maxTagCount="responsive"
             error={errors.roleIds}
           >
@@ -145,7 +134,6 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             control={control}
             error={errors.password}
             label="Нууц үг"
-            onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Нууц үг..."
           />
         </div>

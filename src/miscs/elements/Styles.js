@@ -131,13 +131,17 @@ export const WrapperBox = styled.div`
   background: ${props => props.theme.boxBackground};
   border-radius: ${props => props.theme.borderRadius};
   overflow: hidden;
+  .ant-table-row{
+    cursor:pointer;
+  }
+
 `
 
 export const InputStyle = styled.div`
   width:100%;
-  margin-bottom:15px;
+  margin-bottom:20px;
   .label{
-      color:${props => props.theme.textColor};
+      color:${props => props.theme.lightTextColor};
       font-weight:500;
       margin-bottom:8px;
       .req{

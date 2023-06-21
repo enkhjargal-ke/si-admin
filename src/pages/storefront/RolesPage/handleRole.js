@@ -31,7 +31,7 @@ const HandleRole = ({ handle, storeid, selected }) => {
   const { data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission`}) })
   const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, method:type[selected.type].method, url: `role/${selected.data.id??``}`, body: body }) })
   
-  const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError, reset } = useForm({
+  const { handleSubmit, control, formState: { errors }, setValue, watch, setError, reset } = useForm({
     defaultValues: initial
   })
 
@@ -45,7 +45,6 @@ const HandleRole = ({ handle, storeid, selected }) => {
 
   const userHandle = async (data) => {
     let bodyData = { ...data, webKey: storeid }
-    console.log(bodyData, "body")
 
     mutate(bodyData,
       {
@@ -56,11 +55,6 @@ const HandleRole = ({ handle, storeid, selected }) => {
         },
         onError: (err) => SetErrorToInput(err, setError)
       })
-  }
-
-  const handleChange = (name, value) => {
-    clearErrors(name)
-    setValue(name, value)
   }
 
   if(selected.type === "delete"){
@@ -78,7 +72,6 @@ const HandleRole = ({ handle, storeid, selected }) => {
             rules={{ required: true }}
             value={userInfo?.name}
             error={errors.name}
-            onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Хэрэглэгчийн эрхийн нэр"
           />
           <TextAreaInput
@@ -88,13 +81,12 @@ const HandleRole = ({ handle, storeid, selected }) => {
             rules={{ required: true }}
             value={userInfo?.description}
             error={errors.description}
-            onChange={el => handleChange(el.target.name, el.target.value)}
             placeholder="Хэрэглэгчийн эрхийн тухай"
           />
         </div>
         {/* <DropDown childComp={GroupRoles} /> */}
         {/* selected={userInfo.permission_ids} */}
-        <GroupRoles control={control} data={data} selected={userInfo.permission_ids} handleChange={handleChange} />
+        <GroupRoles setValue={setValue} control={control} data={data} selected={userInfo.permission_ids} />
         <div className='button_par'>
           <Button loading={isLoading} size="large" htmlType="submit" type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>

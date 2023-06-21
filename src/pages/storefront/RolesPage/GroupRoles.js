@@ -6,7 +6,7 @@ import { IoMdArrowDropdown } from "react-icons/io"
 import styled from 'styled-components'
 
 
-const GroupRoles = ({ data = [], handleChange, selected = [], control }) => {
+const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
   const [select, setSelect] = useState('')
   let group = GroupBy(data, "group")
 
@@ -31,7 +31,9 @@ const GroupRoles = ({ data = [], handleChange, selected = [], control }) => {
                       name="permission_ids"
                       label={item.nameMon}
                       control={control}
-                      onChange={() => handleChange("permission_ids",  selected?.includes(item.id)? [...selected.filter(s=>s !== item.id)] : [...selected, item.id]  )}
+                      // condition={selected?.includes(item.id) ? [...selected.filter(s=>s !== item.id)] : [...selected, item.id]}
+                      onChange={() => setValue("permission_ids",  selected?.includes(item.id) ? [...selected.filter(s=>s !== item.id)] : [...selected, item.id]  )}
+                      // onChange={handleChange}
                       checked={selected?.includes(item.id)??false}
                       customStyle="display:flex; flex-direction:row-reverse; justify-content:flex-end; align-items:center; gap:10px; margin-bottom:8px; .label{ margin-bottom:0px;}"
                     />

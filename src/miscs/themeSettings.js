@@ -62,6 +62,21 @@ export const GlobalStyles = createGlobalStyle`
             background: none;
         }
     }
+    .ant-modal-header {
+        position: relative;
+        padding-bottom:10px;
+    }
+
+    // .ant-modal-header:after {
+    //     content: "";
+    //     position: absolute;
+    //     left: 0;
+    //     bottom: 0;
+    //     background-color: #e9e9e9;
+    //     width: 100%;
+    //     height: 1px;
+    // }
+
     .ant-input-affix-wrapper{
         padding: 10px 20px;
     }
@@ -146,7 +161,7 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
     .ant-modal .ant-modal-content{
-        border-radius: ${props => props.theme.borderRadius};
+        border-radius: ${props => props.theme.halfBorderRadius};
         padding: 30px;
         button.ant-modal-close{
             top: 15px;

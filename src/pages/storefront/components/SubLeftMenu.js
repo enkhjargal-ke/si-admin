@@ -1,6 +1,7 @@
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 import { BsDot } from "react-icons/bs"
+import { RiAddLine } from "react-icons/ri"
 import { useParams, NavLink } from 'react-router-dom'
 
 const SubLeftMenu = ({ data }) => {
@@ -25,6 +26,14 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
     return <div className='menu_item' onClick={()=>window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><BsDot /><span className='text'>{Data.name}</span></div>
   }
 
+  if(Data.addbtn){
+    return(
+      <button className="addbtn" >
+        <RiAddLine /><span className='text'>{Data.name}</span>
+      </button>
+    )
+  }
+
   return(
     <NavLink
       to={`/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`}
@@ -37,13 +46,13 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
 
 const animate = keyframes`
     0% { transform:translateX(-240px); opacity:0;  }
-    40% { transform:translateX(20px); opacity:1; }
+    50% { transform:translateX(15px); opacity:1; }
     100% { transform:translateX(0px); opacity:1; }
 `
 
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
-  background-color: ${props => props.theme.background};
+  background-color: ${props => props.theme.bodyBackground};
   border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;
@@ -69,7 +78,6 @@ const Container = styled.nav`
       }
     }
     .menu_item{
-     
       display:flex;
       align-items:center;
       padding:6px 15px 6px 20px;
@@ -94,6 +102,24 @@ const Container = styled.nav`
         opacity:0.9;
       }
     }
+    .addbtn{
+      padding:6px 10px 6px 20px;
+      color:${props => props.theme.mainColor};
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-weight:500;
+      font-size:${props => props.theme.fs2};
+      cursor:pointer;
+      background:none;
+      &:hover{
+        opacity:0.8;
+      }
+      svg{
+        font-size:22px;
+      }
+    }
+
     .active_item{
       border-right:3px solid ${props => props.theme.mainColor};
       .text{

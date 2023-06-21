@@ -110,7 +110,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 loading={isLoading}
                 title={btn
                     ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle>
-                    : () => <div ><ButtonComp icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
+                    : () => <div ><ButtonComp style={{ fontSize:"12px", fontWeight:"500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
                 columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })), {
                     title: '',
                     key: 'action',

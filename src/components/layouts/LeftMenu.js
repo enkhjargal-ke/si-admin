@@ -237,11 +237,11 @@ const Container = styled.nav`
     
     .help{
       background: ${props => props.theme.lightMainColor};
-      border-radius: ${props => props.theme.borderRadius};
-      padding: 10px 15px;
+      border-radius: ${props => props.theme.halfBorderRadius};
+      padding: 8px 15px;
       font-weight: 600;
       color: ${props => props.theme.textColor};
-      font-size: ${props => props.theme.fs2};
+      font-size: ${props => props.theme.fs};
       display: flex;
       align-items: center;
       gap: 10px;

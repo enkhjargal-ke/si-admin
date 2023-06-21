@@ -91,7 +91,7 @@ const StoreCard = ({ data, add, setModalOpen, loading }) => {
     )
 }
 
-const StoreCardStyle = styled.div`
+export const StoreCardStyle = styled.div`
     cursor:pointer;
     position:relative;
     width: calc((100% - 90px) / 4);

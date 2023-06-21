@@ -1,29 +1,37 @@
 import Modal from "components/library/Modal";
-import { ButtonStyle } from "miscs/elements/Styles";
-import React from "react";
+import Header from "components/layouts/Header";
+import { useSearchParams } from "react-router-dom";
+import { StoreCardStyle } from "pages/general/LandingPage/index"
+import React, { useState } from "react";
+import HandleCollection from "./HandleCollection";
+import { VscAdd } from "react-icons/vsc"
 import styled from "styled-components";
-import SelectComponent from "../components/SelectComponent";
+
+const useCustomSearchParams = () => {
+    const [search, setSearch] = useSearchParams();
+    const searchAsObject = Object.fromEntries(
+      new URLSearchParams(search)
+    );
+  
+    return [searchAsObject, setSearch];
+};
+  
 
 const CollectionType = () => {
-    const [modalOpen, setModalOpen] = React.useState(false);
-    
-    const showModal = () => {
-        setModalOpen(true);
-    };
-    const handleOk = () => {
-        setModalOpen(false);
-    };
-    const handleCancel = () => {
-        setModalOpen(false);
-    };
+    const [modalOpen, setModalOpen] = useState(false);
+    const [search, setSearch] = useCustomSearchParams()
 
+    console.log(search)
     return (
         <Container>
-            <ButtonStyle onClick={showModal} width="100%">
-                add new field
-            </ButtonStyle>
-            <Modal title="Select a field for your component" width={800} open={modalOpen} onOk={handleOk} onCancel={handleCancel} footer={null}>
-                <SelectComponent />
+            <Header onClick={() => setModalOpen(true)} title="Сайтууд" />
+            <StoreCardStyle>
+                <div onClick={() => setModalOpen(true)} className='add_card'> 
+                    <VscAdd /><span className='text'>Шинээр үүсгэх</span>
+                </div>
+            </StoreCardStyle>
+            <Modal title="Контент үүсгэх" width={500} open={modalOpen} onCancel={()=>setModalOpen(false)} footer={null}>
+                <HandleCollection setSearch={setSearch} />
             </Modal>
         </Container>
     )
