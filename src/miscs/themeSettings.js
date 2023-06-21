@@ -2,7 +2,7 @@ import { createGlobalStyle } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
     const config = {
-        background: darkMode ? '#0C0B10': '#fcfcfc',
+        // background: darkMode ? '#0C0B10': '#fcfcfc',
         bodyBackground: darkMode ? '#111111' : '#f1f3f5',
         boxBackground: darkMode ? "#212423" : "#fff",
         textColor: darkMode ? '#E4E4E5' : "#4A5360",

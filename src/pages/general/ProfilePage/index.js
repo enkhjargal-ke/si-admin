@@ -1,33 +1,19 @@
 import NumberInput from 'components/Inputs/NumberInput';
 import TextInput from 'components/Inputs/TextInput';
 import Button from 'components/library/Button';
-// import { useBeforeUnload } from 'react-router-dom';
 import { HeadTitle } from 'miscs/elements/Styles';
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
-// import SelectInput from 'components/Inputs/SelectInput';
 import InputPassword from 'components/Inputs/InputPassword';
 import { useForm } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
-// const changed = (defaults) => {
-//     if (JSON.stringify({ ...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)) {
-//         return true
-//     } else {
-//         return false
-//     }
-// }
-
-
-
-
-// let renderCount = 0
 
 const ProfilePage = () => {
     const { user } = useAuth();
-    const { register, handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -40,25 +26,19 @@ const ProfilePage = () => {
 
     const handleChange = (name, value) => {
         clearErrors(name)
-        console.log(value, "----");
         if (name === "phoneNumber") {
             setValue(name, value.toString())
         } else {
             setValue(name, value)
         }
     }
+
     const submitHandle = (data) => {
         console.log(data, "datas")
     }
 
-  
-    console.log(isDirty, "isDirty")
-    console.log(userInfo);
-
-
     return (
         <Container>
-            <h1>count </h1>
             <form onSubmit={handleSubmit(submitHandle)}>
                 <HeadTitle><div className='text'>{user?.firstName}</div>
                     <Button
@@ -175,7 +155,7 @@ const Container = styled.div`
         display: flex;
         flex-direction: column;
         gap: 30px;
-        background: ${props => props.theme.background};
+        background: ${props => props.theme.boxBackground};
         h3{
             text-transform: uppercase;
             font-size: ${props => props.theme.fs2};

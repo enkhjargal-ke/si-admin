@@ -5,30 +5,37 @@ import Table from "components/library/Table"
 import ButtonComp from 'components/library/Button';
 import { PlusOutlined } from "@ant-design/icons"
 import Highlighter from "react-highlight-words";
-import { MdDelete, MdEdit } from "react-icons/md"
+import { MdDelete, MdEdit, MdClear} from "react-icons/md"
 import styled from "styled-components";
 import { Button, Input, Space } from 'antd';
 
 const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
     const [searchText, setSearchText] = useState('');
+    const [tableKey, setTableKey] = useState(0);
     const [searchedColumn, setSearchedColumn] = useState('');
     const searchInput = useRef(null);
-    
+
     const handleSearch = (selectedKeys, confirm, dataIndex) => {
         confirm();
         setSearchText(selectedKeys[0]);
         setSearchedColumn(dataIndex);
     };
-    const handleReset = (clearFilters ) => {
+    const handleReset = (clearFilters, selectedKeys, confirm, dataIndex) => {
         clearFilters();
         setSearchText('');
-        // close()
+        handleSearch(selectedKeys, confirm, dataIndex)
     };
-    const getColumnSearchProps = (dataIndex, render) =>{
-        if(render) return {}
-        return{
-            filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters, close }) => (
-                <div style={{ padding: 8 }}
+
+    const resetFilters = () => {
+        setTableKey(tableKey => tableKey + 1);
+    };
+
+    const getColumnSearchProps = (dataIndex, render) => {
+        if (render) return {}
+        return {
+            filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => (
+                <div
+                    style={{ padding: 8 }}
                     onKeyDown={(e) => e.stopPropagation()}
                 >
                     <Input
@@ -37,7 +44,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                         value={selectedKeys[0]}
                         onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
                         onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
-                        style={{ marginBottom: 8, display: 'block'  }}
+                        style={{ marginBottom: 8, display: 'block' }}
                     />
                     <Space>
                         <Button
@@ -52,7 +59,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                             Хайх
                         </Button>
                         <Button
-                            onClick={() => clearFilters && handleReset(clearFilters )}
+                            onClick={() => clearFilters && handleReset(clearFilters, selectedKeys, confirm, dataIndex)}
                             size="small"
                             icon={<ClearOutlined />}
                             style={{
@@ -61,7 +68,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                         >
                             Арилгах
                         </Button>
-                   
+
                     </Space>
                 </div>
             ),
@@ -72,14 +79,14 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                     }}
                 />
             ),
-            onFilter: (value, record) =>record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
+            onFilter: (value, record) => record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
             onFilterDropdownOpenChange: (visible) => {
                 if (visible) {
                     setTimeout(() => searchInput.current?.select(), 100);
                 }
             },
-            render: (text) =>{
-                return(
+            render: (text) => {
+                return (
                     searchedColumn === dataIndex ? (
                         <Highlighter
                             highlightStyle={{
@@ -90,19 +97,23 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                             autoEscape
                             textToHighlight={text ? text.toString() : ''}
                         />
-                    ) : ( text  )
+                    ) : (text)
                 )
             }
-               
+
         }
     };
+
+    console.log(tableKey)
 
     return (
         <WrapperBox>
             <Table
                 loading={isLoading}
-                title={btn ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle> : false}
-                columns={[...TableData.columns.map(items => ({ ...items,  ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })), {
+                title={btn
+                    ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle>
+                    : () => <div ><ButtonComp icon={<MdClear />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
+                columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })), {
                     title: '',
                     key: 'action',
                     render: (data) => (
@@ -118,8 +129,11 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 }}
                 rowKey={(record) => record.id}
                 size='medium'
+                bordered
                 sorter={(items) => console.log(items)}
                 onFilter={(value, filters) => filters.status.indexOf(value) === 0}
+                // onChange={handleChange}
+                key={tableKey}
             />
         </WrapperBox>
     )
@@ -151,47 +165,3 @@ const ActionStyle = styled.div`
     display:flex;
     justify-content:flex-end;
 `
-
-const columns = [
-    {
-        title: 'Name',
-        dataIndex: 'name',
-        key: 'name',
-        render: (text) => <a>{text}</a>,
-    },
-    {
-        title: 'Age',
-        dataIndex: 'age',
-        key: 'age',
-    },
-    {
-        title: 'Address',
-        dataIndex: 'address',
-        key: 'address',
-    },
-];
-
-
-// const data = [
-//     {
-//         key: '1',
-//         name: 'John Brown',
-//         age: 32,
-//         address: 'New York No. 1 Lake Park',
-//         tags: ['nice', 'developer'],
-//     },
-//     {
-//         key: '2',
-//         name: 'Jim Green',
-//         age: 42,
-//         address: 'London No. 1 Lake Park',
-//         tags: ['loser'],
-//     },
-//     {
-//         key: '3',
-//         name: 'Joe Black',
-//         age: 32,
-//         address: 'Sydney No. 1 Lake Park',
-//         tags: ['cool', 'teacher'],
-//     },
-// ];

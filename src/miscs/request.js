@@ -12,6 +12,7 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
     const fetch = async (resolve, reject) =>{
         try{
             const res = await Axios[method](`${mainUrl||window.urls.web}${base}${url}`, body&&method!=="delete"?body:token, body?token:null)
+            console.log(res, "res")
             if(res.data.success){
                 return resolve?resolve(res.data.data):res.data.data
             }else{

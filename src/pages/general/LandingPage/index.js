@@ -25,7 +25,7 @@ const LandingPage = () => {
             <Header onClick={() => setModalOpen(true)} title="Сайтууд" />
             <div className='store_list_parent'>
                 <StoreCard setModalOpen={setModalOpen} add />
-                {isLoading ? <span>loading...</span> : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
+                {isLoading ? <StoreCard setModalOpen={setModalOpen} add loading /> : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
             </div>
             <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
         </Container>
@@ -42,7 +42,7 @@ const Container = styled.div`
     }
 `
 
-const StoreCard = ({ data, add, setModalOpen }) => {
+const StoreCard = ({ data, add, setModalOpen, loading }) => {
     const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
     const navigate = useNavigate()
 
@@ -55,13 +55,15 @@ const StoreCard = ({ data, add, setModalOpen }) => {
             queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
         } })
     }
-    console.log(data, "dataaa");
+
     return (
-        <StoreCardStyle add={add}>
+        <StoreCardStyle >
             {/* <h2 onClick={DeleteAction} className=''>delete</h2> */}
 
             {add
-                ? <div onClick={() => setModalOpen(true)} className='add_card'> <VscAdd /><span className='text'>Шинээр үүсгэх</span></div>
+                ? <div onClick={() => setModalOpen(true)} className='add_card'> 
+                    {loading?``:<><VscAdd /><span className='text'>Шинээр үүсгэх</span></> }
+                </div>
                 : <div onClick={() => asLinkTag(data?.id)} className='card_parent'>
                     <h5>{data?.name}</h5>
                     <div className='img_par'>
@@ -154,6 +156,7 @@ const StoreCardStyle = styled.div`
             }
         }
     }
+    
     .add_card{
         border-radius: ${props => props.theme.borderRadius};
         border:1px solid ${props => props.theme.mainColor};
@@ -174,7 +177,6 @@ const StoreCardStyle = styled.div`
             font-size:14px;
             color: ${props => props.theme.mainColor};
         }
-        
     }
 `
 const NameLetterStyle = styled.div`

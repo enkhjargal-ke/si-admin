@@ -124,7 +124,7 @@ const MenuItems = ({ Data, storeid, store }) => {
 
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
-  background-color: ${props => props.theme.background};
+  background-color: ${props => props.theme.boxBackground};
   border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;

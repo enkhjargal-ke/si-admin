@@ -159,7 +159,6 @@ const HandleUsers = ({ handle, storeid, selected }) => {
 
 export default HandleUsers
 
-
 const Container = styled.div`
   padding:25px 0px;
   .rows{

@@ -1,6 +1,6 @@
 import React from 'react';
-import { ConfigProvider, theme } from 'antd';
-import mnMN from 'antd/lib/locale/mn_MN';
+// import { ConfigProvider, theme } from 'antd';
+// import mnMN from 'antd/lib/locale/mn_MN';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -19,7 +19,6 @@ import RoutesStore from 'miscs/routesStore';
 import routesGeneral from 'miscs/routesGeneral';
 import ChildWrap from 'pages/storefront/components/ChildWrap';
 import configJson from './config.json'
-// import NotFound from 'pages/NotFound';
 // import Report from 'pages/storefront/Report';
 import CollectionType from 'pages/storefront/CollectionType';
 import NotFound from '404';
@@ -31,7 +30,8 @@ export const queryClient = new QueryClient({
         queries: {
             // staleTime: 5000,
             // cacheTime: 5000,
-            refetchOnWindowFocus: false,
+            networkMode: 'always',
+            refetchOnWindowFocus: false
         },
     },
 })
@@ -42,20 +42,6 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
-            <ConfigProvider
-                locale={mnMN}
-                // direction="rtl"
-                theme={{
-                    // algorithm: [darkAlgorithm, compactAlgorithm],
-                    colorPrimary: '#4945ff',
-                    token: {
-                        colorPrimary: 'rgb(77, 185, 170)',
-                        // lineHeight:1.5714285714285714,
-                        // lineHeight:2.5,
-                        // motion:false
-                    },
-                }}
-            >
                 <BrowserRouter>
                     <ThemeProvider>
                         <Loading />
@@ -91,7 +77,6 @@ root.render(
                         </Routes>
                     </ThemeProvider>
                 </BrowserRouter>
-            </ConfigProvider>
         </ProvideAuth>
         <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>

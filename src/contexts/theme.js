@@ -1,9 +1,13 @@
 import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
+import { ConfigProvider, theme } from 'antd';
+import mnMN from 'antd/lib/locale/mn_MN';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
 import { Toaster } from 'react-hot-toast';
 import styled from 'styled-components';
+
+const { darkAlgorithm } = theme;
 
 const getCustomThemeContext = React.createContext();
 
@@ -29,12 +33,23 @@ export const CustomThemeContextProvider = (props) => {
         <getCustomThemeContext.Provider
             value={{ darkMode, setDarkMode, theme: getThemeSettings(darkMode), loading:loading, useLoading:mainLoadH }}
         >
-            <ThemeProvider theme={getThemeSettings(darkMode)}>
-                <GlobalStyles />
-                <Body>{props.children}</Body>
-                <Toaster {...toastSettings} />
-                {/* <Toaster {...toastSettings} /> */}
-            </ThemeProvider>
+            <ConfigProvider
+                locale={mnMN}
+                theme={{
+                    algorithm: darkMode?[darkAlgorithm]:false,
+                    token: {
+                        colorPrimary: getThemeSettings(darkMode).mainColor,
+                        // motion:false
+                    },
+                }}
+            >
+                <ThemeProvider theme={getThemeSettings(darkMode)}>
+                    <GlobalStyles />
+                    <Body>{props.children}</Body>
+                    <Toaster {...toastSettings} />
+                    {/* <Toaster {...toastSettings} /> */}
+                </ThemeProvider>
+            </ConfigProvider>
         </getCustomThemeContext.Provider>
     );
 };
