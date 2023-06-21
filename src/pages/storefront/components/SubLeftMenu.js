@@ -45,7 +45,6 @@ const Container = styled.nav`
   flex-direction: column;
   justify-content: space-between;
   animation:${animate} 0.3s ease;
-  
   .header{
     padding: 28px 24px 40px 24px;
     font-size:16px;

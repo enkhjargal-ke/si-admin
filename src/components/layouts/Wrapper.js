@@ -5,6 +5,7 @@ import LeftMenu from 'components/layouts/LeftMenu';
 import { AppWrapperStyle } from 'miscs/elements/Styles'
 import { BsSun } from "react-icons/bs"
 import { IoMoonOutline } from "react-icons/io5"
+import { FloatButton } from 'antd';
 
 const Wrapper = ({ child, data, store }) => {
     const { setDarkMode, darkMode } = useContext(CustomThemeContextProvider)
@@ -20,7 +21,7 @@ const Wrapper = ({ child, data, store }) => {
                     </div>
                 </div>
             </div>
-            <div className='mode' onClick={()=>setDarkMode(prev=>!prev)}>{darkMode ? <IoMoonOutline/> : <BsSun />}</div>
+            <FloatButton style={{ "width": "50px", "height": "50px"}} onClick={()=>setDarkMode(prev=>!prev)} icon={darkMode ? <IoMoonOutline/> : <BsSun />}/>
         </AppWrapperStyle>
     )
 };

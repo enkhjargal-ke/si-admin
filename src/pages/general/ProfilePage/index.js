@@ -155,7 +155,7 @@ const Container = styled.div`
         display: flex;
         flex-direction: column;
         gap: 30px;
-        background: ${props => props.theme.boxBackground};
+        background: ${props => props.theme.background};
         h3{
             text-transform: uppercase;
             font-size: ${props => props.theme.fs2};
