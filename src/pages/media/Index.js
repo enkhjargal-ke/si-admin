@@ -1,203 +1,415 @@
-import styled from 'styled-components'
+import React, { useState } from "react";
+import styled from "styled-components";
+import Folder from "./components/Folder";
+import Move from "./components/Move";
+import Pagination from "./components/Pagination";
+import Upload from "./components/Upload";
 import Svg from './svg'
-import React from 'react'
-import { HeadTitle } from 'miscs/elements/Styles'
 
-const mainColor = "#4945ff"
-const textColor = "#32324d"
+const mainColor = "#4db9aa"
+const secondaryColor = '#4db9aa1a'
+const textColor = "#4a5360"
+const lightTextColor = "#666688"
+const borderColor = "rgb(234, 234, 239)"
 
-const MediaHome = () => {
-  return (
-    <Container mainColor={mainColor} textColor={textColor}>
-      <HeadTitle>
-        <h1 className='text'>Media Library</h1>
-        <div className='buttons'>
-            <button className='button transparent'> <Svg name="add" color={mainColor} />Шинэ Folder нээх</button>
-            <button className='button'><Svg name="add" color="#FFF" />Файл нэмэх</button>
-        </div>
-      </HeadTitle>
-      <div className='images_parent'>
-            <div className='sm_title'>Зурагнууд {`(1)`}</div>
-            <div className='cards_body'>
+const Media = () => {
+    const [checkboxValues, setCheckboxValues] = useState(false);
+    const handleCheck = (e) => {
+        const { value, checked } = e.target;
+        if (checked) {
+            setCheckboxValues(true)
+        }
+        else {
+            setCheckboxValues(false)
+        }
+    }
 
-                <div className='img_cards'>
-                    <article className='ghost'>
-                        <div className='image_sector'>
-                            <div className='box'>
-                                <img src="/img/test/one.jpg" alt='img' />
-                            </div>
-                        </div>
-                        <div className='info_sector'>
-                            <div className='info'>
-                                <div className='name'>one.jpg</div>
-                                <div className='file_size'>JPG - 600✕527</div>
-                            </div>
-                            <div className='tag_info'>
-                                IMAGE
-                            </div>
-                        </div>
-                    </article>
+    const media = [
+        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+    ]
+
+    const folder = [
+        {
+            title: "test",
+            location: "media library",
+            folder: [
+                {
+                    title: "aaan",
+                    location: "media library/test"
+                }
+            ],
+            assets: 0
+        },
+        {
+            title: "qwerty",
+            location: "media library",
+            folder: 0,
+            assets: [
+                "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            ]
+        },
+
+    ]
+    const [uploadMode, setUploadMode] = useState(false);
+    const [folderModal, setFolderModal] = useState(false);
+    const [move, setMove] = useState(false);
+    return (
+        <Container>
+            <div className="head_title">
+                <div className="text">Media Library</div>
+                <div className="button">
+                    <SecondaryButton onClick={() => setFolderModal()}><Svg name="add" color={mainColor} /> Шинэ хавтас үүсгэх</SecondaryButton>
+                    <PrimaryButton onClick={() => setUploadMode()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</PrimaryButton>
                 </div>
-                <div className='img_cards'>
-                    <article className='ghost'>
-                        <div className='image_sector'>
-                            <div className='box'>
-                                <img src="/img/test/one.jpg" alt='img' />
-                            </div>
-                        </div>
-                        <div className='info_sector'>
-                            <div className='info'>
-                                <div className='name'>one.jpg</div>
-                                <div className='file_size'>JPG - 600✕527</div>
-                            </div>
-                            <div className='tag_info'>
-                                IMAGE
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div className='img_cards'>
-                    <article className='ghost'>
-                        <div className='image_sector'>
-                            <div className='box'>
-                                <img src="/img/test/one.jpg" alt='img' />
-                            </div>
-                        </div>
-                        <div className='info_sector'>
-                            <div className='info'>
-                                <div className='name'>one.jpg</div>
-                                <div className='file_size'>JPG - 600✕527</div>
-                            </div>
-                            <div className='tag_info'>
-                                IMAGE
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                
             </div>
-      </div>
-    </Container>
-  )
+            <div className="body">
+                {checkboxValues && <div className="checkbox-wrap">
+                    <p>1 folder - 1 assets</p>
+                    <DeleteButton>Delete</DeleteButton>
+                    <SecondaryButton onClick={() => setMove()}>Move</SecondaryButton>
+                </div>}
+                {folder.length > 0 &&
+                    <div className="folder-wrap">
+                        <h5>Хавтас ({folder.length})</h5>
+                        <div className="folders">
+                            {folder.map((data, i) => (
+                                <div className='folder_card' key={i}>
+                                    <div className='check'>
+                                        <input type="checkbox" onChange={handleCheck} />
+                                    </div>
+                                    <div className="icon">
+                                        <Svg name="folder" color="#6CB7F1" size="24px" />
+                                    </div>
+                                    <div className='info'>
+                                        <h5>{data.title}</h5>
+                                        <p>{data.folder.length > 0 ? data.folder.length : "0"} хавтас, {data.assets.length > 0 ? data.assets.length : "0"} зураг</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="hr"></div>
+                    </div>
+                }
+                {media.length > 0 &&
+                    <div className="media-wrap">
+                        <div className="assets">
+                            <h5>Зураг ({media.length})</h5>
+                            <div className="files">
+                                {media.map((data, i) => (
+                                    <div className='img_cards' key={i}>
+                                        <div className='check'>
+                                            <input type="checkbox" onChange={handleCheck} />
+                                        </div>
+                                        <article className='ghost'>
+                                            <div className='image_sector'>
+                                                <div className='box'>
+                                                    <img src={data} alt='img' />
+                                                </div>
+                                            </div>
+                                            <div className='info_sector'>
+                                                <div className='info'>
+                                                    <div className='name'>one.jpg</div>
+                                                    <div className='file_size'>JPG - 600✕527</div>
+                                                </div>
+                                                <div className='tag_info'>
+                                                    IMAGE
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                        <Pagination />
+                    </div>}
+                {media.length == 0 && folder.length == 0 &&
+                    <div className="empty">
+                        <img src="/img/media/file.svg" alt="empty_svg" />
+                        <h5>Upload your first assets...</h5>
+                        <SecondaryButton onClick={() => setUploadMode()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</SecondaryButton>
+                    </div>
+                }
+            </div>
+            {uploadMode !== false && <Upload setOpen={setUploadMode} />}
+            {folderModal !== false && <Folder setOpen={setFolderModal} />}
+            {move !== false && <Move setOpen={setMove} />}
+        </Container>
+    )
 }
 
-export default MediaHome
+export default Media
 
 const Container = styled.div`
-    color:${props=>props.textColor};
-    .images_parent{
-        .sm_title{
-            padding-bottom:12px;
-            font-weight:600;
-            font-size:15px;
-            color: ${props => props.theme.textColor};
+.head_title{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    .text{
+        color: ${textColor};
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+    .button{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+}
+.body{
+    width: 100%;
+    .checkbox-wrap{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        p{
+            font-size: 16px;
+            color: ${lightTextColor};
         }
-        .cards_body{
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 16px;
-            .img_cards{
-                cursor:pointer;
-                grid-column: span 3 / auto;
-                max-width: 100%;
-                .ghost{
-                    background: rgb(255, 255, 255);
-                    border-radius: ${props => props.theme.halfBorderRadius};
-                    border: 1px solid ${props => props.theme.sectionBorderColor};
-                    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-                    height: 100%;
-                    .image_sector{
-                        position:relative;
-                        -webkit-box-align: center;
-                        align-items: center;
-                        display: flex;
-                        flex-direction: row;
-                        -webkit-box-pack: center;
-                        justify-content: center;
-                        .box{
+    }
+    .media-wrap{
+        .assets{
+            h5{
+                font-size: 16px;
+                font-weight: 600;
+                color: ${textColor};
+                margin-bottom: 15px;
+            }
+            .files{
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                .img_cards{
+                    cursor:pointer;
+                    grid-column: span 3 / auto;
+                    width: calc((100% - 45px) / 4);
+                    position: relative;
+                    .check{
+                        position: absolute;
+                        top: 10px;
+                        left: 10px;
+                        z-index: 1;
+                        input{
+                            width: 15px;
+                            height: 15px;
+                        }
+                    }
+                    .ghost{
+                        background: rgb(255, 255, 255);
+                        border-radius: 4px;
+                        border: 1px ${borderColor};
+                        box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+                        height: 100%;
+                        .image_sector{
+                            position:relative;
+                            -webkit-box-align: center;
+                            align-items: center;
                             display: flex;
+                            flex-direction: row;
                             -webkit-box-pack: center;
                             justify-content: center;
-                            height: 10.25rem;
-                            width: 100%;
-                            background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
-                            border-top-left-radius:${props => props.theme.halfBorderRadius};
-                            border-top-right-radius: ${props => props.theme.halfBorderRadius};
-                            img{
-                                argin: 0px;
-                                padding: 0px;
-                                max-height: 100%;
-                                max-width: 100%;
-                                object-fit: contain;
+                            .box{
+                                display: flex;
+                                -webkit-box-pack: center;
+                                justify-content: center;
+                                height: 10.25rem;
+                                width: 100%;
+                                background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
+                                border-top-left-radius: 4px;
+                                border-top-right-radius: 4px;
+                                img{
+                                    argin: 0px;
+                                    padding: 0px;
+                                    max-height: 100%;
+                                    max-width: 100%;
+                                    object-fit: contain;
+                                }
                             }
                         }
-                    }
-                    .info_sector{
-                        padding: 9px 12px;
-                        display:flex;
-                        align-items:center;
-                        justify-content:space-between;
-                        background: ${props => props.theme.boxBackground};
-                        .info{
-                            .name{
-                                font-weight:500;
-                                padding-bottom:5px;
-                                color: ${props => props.theme.textColor};;
+                        .info_sector{
+                            padding: 9px 12px;
+                            display:flex;
+                            align-items:center;
+                            justify-content:space-between;
+                            background: white;
+                            .info{
+                                .name{
+                                    font-weight:500;
+                                    padding-bottom:5px;
+                                    color: ${textColor};
+                                }
+                                .file_size{
+                                    color: ${lightTextColor};
+                                }
                             }
-                            .file_size{
-                                color: ${props => props.theme.lightTextColor};
+                            .tag_info{
+                                font-weight:600;
+                                background-color: white;
+                                padding:5px 9px;
+                                border-radius:4px;
+                                color: ${lightTextColor};
+                                font-size:12px;
                             }
-                        }
-                        .tag_info{
-                            font-weight:600;
-                            background-color: ${props => props.theme.boxBackground};
-                            padding:5px 9px;
-                            border-radius:4px;
-                            color: ${props => props.theme.lightTextColor};
-                            font-size:12px;
                         }
                     }
                 }
             }
         }
     }
-    .header{
-        display:flex;
-        justify-content:space-between;
-        padding:40px 56px;
-        .title{
-            font-weight: bold;
-            font-size: 36px;
-            line-height: 1.25;
+    .folder-wrap{
+        .hr{
+            margin: 30px 0;
+            background: ${borderColor};
+            height: 1px;
         }
-        .buttons{
-            display:flex;
-            gap:15px;
-            .button{
-                display:flex;
-                align-items:center;
+        h5{
+            font-size: 16px;
+            font-weight: 600;
+            color: ${textColor};
+            margin-bottom: 15px;
+        }
+        .folders{
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            .folder_card{
+                cursor:pointer;
+                grid-column: span 3 / auto;
+                width: calc((100% - 45px) / 4);
+                background: white;
+                box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+                border: 1px solid rgb(234, 234, 239);
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                padding: 12px;
                 gap: 8px;
-                border-radius:4px;
-                padding: 8px 16px;
-                border:1px solid ${props=>props.mainColor};
-                background-color:${props=>props.mainColor};
-                color:#fff;
-                font-weight:600;
-                &:hover{
-                    opacity:0.85;
+                .check{
+                    input{
+                        width: 15px;
+                        height: 15px;
+                    }
+                }
+                .icon{
+                    width: fit-content;
+                    background: #eaf5ff;
+                    padding: 8px 12px;
+                    border-radius: 4px;
+                }
+                .info{
+                    h5{
+                        margin: 0;
+                        color: ${textColor};
+                        font-size: 14px;
+                    }
+                    p{
+                        color: ${lightTextColor};
+                        font-size: 12px;
+                        margin-top: 3px;
+                    }
                 }
             }
-            .transparent{
-                background-color: transparent;
-                border-color: ${props=>props.mainColor};
-                color:${props=>props.mainColor};
-                &:hover{
-                    background-color: rgba(0,0,0,0.057);
-                }
-            }
-            
-            
         }
     }
-    
+    .empty{
+        background: white;
+        border-radius: 16px;
+        width: 100%;
+        padding: 50px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        img{
+            width: 200px;
+            height: 200px;
+        }
+        h5{
+            color: ${lightTextColor};
+            font-size: 16px;
+        }
+    }
+}
+`
+
+const SecondaryButton = styled.div`
+padding:10px 20px;
+align-items: center;
+width: fit-content;
+gap: 10px;
+display: flex;
+border-radius: 4px;
+background: ${secondaryColor};
+color: ${mainColor};
+font-weight: 700;
+cursor: pointer;
+font-size: 12px;
+border: 1px solid ${mainColor};
+svg{
+    path{
+        fill: ${mainColor};
+    }
+}
+&:hover{
+    background: white;
+}
+`
+const DeleteButton = styled.div`
+padding:10px 20px;
+align-items: center;
+width: fit-content;
+gap: 10px;
+display: flex;
+border-radius: 4px;
+background: #fcecea;
+color: #b72b1a;
+font-weight: 700;
+border: 1px solid rgb(245, 192, 184);
+cursor: pointer;
+font-size: 12px;
+svg{
+    path{
+        fill: ${mainColor};
+    }
+}
+&:hover{
+    background: white;
+}
+`
+
+const PrimaryButton = styled.div`
+padding:10px 20px;
+align-items: center;
+gap: 10px;
+display: flex;
+border-radius: 4px;
+background: ${mainColor};
+color: white;
+font-weight: 700;
+cursor: pointer;
+font-size: 12px;
+svg{
+    path{
+        fill: white;
+    }
+}
+&:hover{
+    background: white;
+    color: ${mainColor};
+    svg{
+    path{
+        fill: ${mainColor};
+    }
+}
+}
 `
