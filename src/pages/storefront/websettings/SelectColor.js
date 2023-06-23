@@ -20,7 +20,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -60,13 +60,14 @@ const SelectColor = ({ parentData, handle, selected }) => {
     }
 
     const handleChange = (name, value) => {
-        console.log(name)
         clearErrors(name)
         setValue(name, value)
     }
+
     if(selected.type === "delete"){
         return <DeleteContent modal={handle} handle={submitHandle} />
     }
+    
     return (
         <SettingComp >
             <form onSubmit={handleSubmit(submitHandle)} >
@@ -78,7 +79,6 @@ const SelectColor = ({ parentData, handle, selected }) => {
                         label="Өнгөний нэр"
                         value={info?.key}
                         error={errors.key}
-                        onChange={el => handleChange(el.target.name, el.target.value)}
                         placeholder="Жишээ нь: Хар"
                     />
                     
@@ -95,7 +95,6 @@ const SelectColor = ({ parentData, handle, selected }) => {
                                 control={control}
                                 value={info?.value}
                                 error={errors.value}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
                                 placeholder="Жишээ нь: #000"
                             />
                         </div>

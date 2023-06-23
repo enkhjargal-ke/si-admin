@@ -1,67 +1,56 @@
 import styled from 'styled-components'
 import TextInput from 'components/Inputs/TextInput'
-// import TextInput from 'components/library/Input'
-import { useForm, Form } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import Button from 'components/library/Button';
-import React from 'react'
-import SelectComponent from "../components/SelectComponent";
+import React, { useEffect } from 'react'
 
+const HandleCollection = ({ selectName, selected, inputs }) => {
+    const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: { name: "" } })
 
-const initial = { name: "", displayName: "" }
-
-const HandleCollection = ({ setSearch }) => {
-    const { handleSubmit, control, formState: { errors, isDirty, submitCount },  watch, setError, reset } = useForm({
-        defaultValues: initial
-    })
+    useEffect(()=>{
+        if(selected?.name) return reset(selected)
+        reset({ name: "" })
+    },[selected])
 
     const state = watch()
 
-    const submitHandle = (data) =>{
-        // console.log(data)
-        console.log("data --------------->")
-        setSearch(data)
-    }   
-
-    console.log(state, "state --->")
-
-    
-    console.log(submitCount)
-    // console.log(isDirty)
-
+    const subhandle = (data) =>{
+        if(data.name.length < 3){
+            setError("name", { type: 'manual', message: "3 аас багагүй үсэг ашиглана уу" })
+        }else if(data.name.length > 15){
+            setError("name", { type: 'manual', message: "15 аас ихгүй үсэг ашиглана уу" })
+        }else{
+            const final = selectName(data, selected?.name)
+            if(final){
+                setError(final.field, { ...final.error })
+            }else{
+                reset({ name:"" })
+            }
+        }
+    }
 
     return (
         <Container>
-           
-            <form onSubmit={handleSubmit(submitHandle)}>
+            <form onSubmit={handleSubmit(subhandle)}>
                 <TextInput
                     name="name"
                     label="Контентийн нэр"
                     control={control}
-                    rules={{ required: "Контентийн нэр" }}
+                    rules={{
+                        required: "Контентийн нэр",
+                        pattern: {
+                            value: inputs ? /^[a-zA-Z]+$/ : /^[a-zA-ZА-Яа-я0-9 ]+$/,
+                            message:  inputs ? "Зөвхөн энгийн англи текст ашиглана зай авалгүйгээр" : "Тэмдэгт ашиглаж болохгүй"
+                        },
+                    }}
                     value={state?.name}
                     error={errors.name}
-                    // onChange={handleChange}
                     placeholder="Контентийн нэр"
                 />
-
-                {/* <TextInput
-                    name="displayName"
-                    label="Контентийн нэр"
-                    control={control}
-                    rules={{ required: "Контентийн нэр" }}
-                    value={state?.displayName}
-                    error={errors.displayName}
-                    onChange={el => handleChange(el.target.name, el.target.value)}
-                    placeholder="Контентийн нэр"
-                /> */}
-              
                 <div className='button_par'>
                     <Button size="large" htmlType="submit" type="primary">Хадгалах</Button>
                 </div>
             </form>
-            {/* <Modal title="Талбар сонгох" width={800} open={modalOpen} onCancel={()=>setModalOpen(false)} footer={null}>
-                <SelectComponent />
-            </Modal> */}
         </Container>
     )
 }

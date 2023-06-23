@@ -6,7 +6,8 @@ import request, { afterSuccess } from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import { Select } from "antd"
-import InputComp, { PasswordInput } from "components/Inputs/TextInput"
+import PasswordInput from 'components/Inputs/InputPassword'
+import InputComp from "components/Inputs/TextInput"
 import SelectComp from "components/Inputs/SelectInput"
 
 const type = {

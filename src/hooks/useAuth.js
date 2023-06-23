@@ -17,8 +17,8 @@ export const useLoad = () => {
 };
 
 export const ProvideAuth = ({ children }) => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const { data, isSuccess } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
+    const [ isAuthenticated, setIsAuthenticated ] = useState(false);
+    const { data, isSuccess, isRefetching } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
     const [ user, setUser ] = React.useState(null)
     const [ isLoading, setIsLoading ] = useState(true)
 
@@ -29,10 +29,12 @@ export const ProvideAuth = ({ children }) => {
             setUser(data)
         }).catch(() => {
             console.log("")
-        }).finally(() => {
+        }).finally(() => {  
             setIsLoading(false)
         })
-    }, [isSuccess]);
+    }, [isSuccess, isRefetching]);
+
+    
 
     const signIn = async (username, password) => {
         try {

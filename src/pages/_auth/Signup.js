@@ -20,7 +20,7 @@ const Signup = () => {
     const [userData, setUser] = useState({})
     const [openModal, setOpenModal] = useState(false)
     const navigate = useNavigate();
-    const { register, handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, setError } = useForm({
+    const { handleSubmit, control, formState: { errors }, watch, setError } = useForm({
         defaultValues: initial
     })
 
@@ -82,11 +82,6 @@ const Signup = () => {
         }
     }
 
-    const handleChange = (name, value) => {
-        clearErrors(name)
-        setValue(name, value)
-    }
-
     return (
         <Container>
             <Confirm phoneNum={userInfo.phoneNumber} setOpenModal={setOpenModal} openModal={openModal} confirmHandle={confirmHandle} question={false} />
@@ -99,53 +94,54 @@ const Signup = () => {
                         <div className='rows'>
                             <TextInput
                                 control={control}
-                                {...register("firstName", { required: true })}
+                                name="firstName"
+                                rules={{ required: true }}
                                 value={userInfo?.firstName}
                                 error={errors.firstName}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
                                 placeholder="Нэр"
                             />
                             <TextInput
                                 control={control}
-                                {...register("lastName", { required: true })}
+                                name="lastName"
+                                rules={{ required: true }}
                                 value={userInfo?.lastName}
                                 error={errors.lastName}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
                                 placeholder="Овог"
                             />
                         </div>
                         <div className='rows'>
                             <TextInput
                                 control={control}
-                                {...register("email", { required: true })}
+                                name="email"
+                                rules={{ required: true }}
                                 value={userInfo?.email}
-                                style={{ width: `100%` }}
                                 error={errors.email}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
                                 placeholder="И-мэйл хаяг"
                                 type="email"
                             />
                             <TextInput
                                 control={control}
-                                {...register("phoneNumber", { required: true })}
+                                name="phoneNumber"
+                                rules={{ required: true }}
                                 type="number"
                                 value={userInfo?.phoneNumber}
                                 error={errors.phoneNumber}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
                                 placeholder="Утасны дугаар"
                             />
 
                         </div>
                         <div className='rows'>
                             <InputPassword
-                                {...register("password", { required: true })}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                control={control}
+                                name="password"
+                                rules={{ required: true }}
                                 error={errors.password}
                                 placeholder="Нууц үг"
                             />
                             <InputPassword
-                                {...register("passwordrepeat", { required: true })}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
+                                control={control}
+                                name="passwordrepeat"
+                                rules={{ required: true }}
                                 error={errors.passwordrepeat}
                                 placeholder="Нууц үг давтах"
                             />

@@ -18,7 +18,7 @@ const Signin = () => {
     const [loading, setLoading] = useState(false)
     const auth = useAuth();
     const navigate = useNavigate();
-    const { register, handleSubmit, formState: { errors }, reset, setValue, watch } = useForm({
+    const { register, handleSubmit, formState: { errors }, reset, setValue, clearErrors, watch } = useForm({
         defaultValues: { username: '', password: '' }
     })
 
@@ -81,6 +81,11 @@ const Signin = () => {
         }
     }
 
+    const handleChange = (name, value) => {
+        clearErrors(name)
+        setValue(name, value)
+    }
+
     return (
         <Container >
             <Confirm question={true} openModal={openModal} confirmHandle={confirmHandle} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
@@ -90,21 +95,19 @@ const Signin = () => {
                     <div className="title"><div className="text">Нэвтрэх</div></div>
                     <form onSubmit={handleSubmit(userHandle)}>
                         <InputStyle>
-                            {/* <div className="label">Нэвтрэх нэр</div> */}
                             <Input
                                 {...register("username", { required: true })}
                                 value={userInfo?.username}
                                 status={errors.username ? `error` : ``}
-                                onChange={el => setValue(el.target.name, el.target.value)}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
                                 size="middle"
                                 placeholder="Утасны дугаар"
                             />
                         </InputStyle>
                         <InputStyle marginnon="true">
-                            {/* <div className="label">Нууц үг</div> */}
                             <PasswordInput
                                 {...register("password", { required: true })}
-                                onChange={el => setValue(el.target.name, el.target.value)}
+                                onChange={el => handleChange(el.target.name, el.target.value)}
                                 value={userInfo?.password}
                                 status={errors.password ? `error` : ``}
                                 size="middle"

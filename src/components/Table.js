@@ -1,11 +1,11 @@
 import React, { useState, useRef } from 'react'
-import { SearchOutlined, CloseOutlined  } from '@ant-design/icons';
+import { SearchOutlined, CloseOutlined } from '@ant-design/icons';
 import { WrapperBox } from "miscs/elements/Styles"
 import Table from "components/library/Table"
+import { ActionButtons } from 'components/TableActions';
 import ButtonComp from 'components/library/Button';
 import { PlusOutlined } from "@ant-design/icons"
 import Highlighter from "react-highlight-words";
-import { MdDelete, MdEdit } from "react-icons/md"
 import styled from "styled-components";
 import { Button, Input, Space } from 'antd';
 
@@ -110,25 +110,19 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 loading={isLoading}
                 title={btn
                     ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle>
-                    : () => <div ><ButtonComp style={{ fontSize:"12px", fontWeight:"500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
-                columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })), {
-                    title: '',
-                    key: 'action',
-                    render: (data) => (
-                        <Container>
-                            <div onClick={() => handle(true, 'edit', data)} className='action'><MdEdit /></div>
-                            <div onClick={() => handle(true, 'delete', data)} className='action'><MdDelete /></div>
-                        </Container>
-                    ),
-                }]}
+                    : () => <div ><ButtonComp style={{ fontSize: "12px", fontWeight: "500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
+                columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })),
+                { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }
+                ]}
                 dataSource={Array.isArray(data) ? data : []}
+                pagination={{ defaultPageSize: 8, showSizeChanger: true, pageSizeOptions: ['8', '20', '30'] }}
                 onRow={(record) => {
                     return { onDoubleClick: () => handle(true, 'edit', record) };
                 }}
                 rowKey={(record) => record.id}
                 size='medium'
                 // bordered
-                sorter={(items) => console.log(items)}
+                // sorter={(items) => console.log(items)}
                 onFilter={(value, filters) => filters.status.indexOf(value) === 0}
                 // onChange={handleChange}
                 key={tableKey}
@@ -139,25 +133,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
 
 export default TableComponent
 
-const Container = styled.div`
-    display:flex;
-    width:100%;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    .action{
-        cursor:pointer;
-        svg{
-            // color:${props => props.theme.textColor};
-            font-size:18px;
-        }
-        &:hover{
-            svg{
-                color:${props => props.theme.mainColor};
-            }
-        }
-    }
-`
+
 
 const ActionStyle = styled.div`
     display:flex;

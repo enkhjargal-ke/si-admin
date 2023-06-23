@@ -14,37 +14,32 @@ import messageAlert from "miscs/MessageAlert";
 import { useMutation } from "@tanstack/react-query";
 
 const initial = {
-    name:"", key:"", description: ""
+    name: "", key: "", description: ""
 }
 
 const WebHandle = ({ modalOpen, setModalOpen }) => {
-    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url:"web", method:"post", body: body }) })
+    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: "web", method: "post", body: body }) })
     const { useLoading } = useLoad()
-    const { register, handleSubmit, watch, control, formState:{ errors }, clearErrors, setValue, reset } = useForm({
+    const { handleSubmit, watch, control, formState: { errors }, reset } = useForm({
         defaultValues: initial
     })
-    
+
     const createWeb = watch();
 
-    const changeHandle = (name, value) =>{
-        clearErrors(name)
-        setValue(name, value)
-    }
 
-    
     const submitHandle = (data) => {
         useLoading(true)
-        mutate({...data, domain: `${data.key}.siro.mn`},
+        mutate({ ...data, domain: `${data.key}.siro.mn` },
             {
                 onSuccess: (data) => {
                     messageAlert("Амжилттай хадгалагдлаа");
                     reset(initial)
                     setModalOpen(false)
-                    queryClient.setQueryData(['web'] , old => {
-                        if(Array.isArray(old)){
-                            return [ ...old, data ]
-                        }else{
-                            return [ data ]
+                    queryClient.setQueryData(['web'], old => {
+                        if (Array.isArray(old)) {
+                            return [...old, data]
+                        } else {
+                            return [data]
                         }
                     })
                     // queryClient.setQueryData(['web', data.id], data)
@@ -53,52 +48,49 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
             }
         )
     }
-  return (
-    <Modal
-        title="Шинэ сайт үүсгэх"
-        open={modalOpen}
-        footer={null}
-        onCancel={() => setModalOpen(false)}            
-    >   
-        
-        <FormContainer onSubmit={handleSubmit(submitHandle)} >
-            <TextInput
-                name="name"
-                control={control}
-                rules={{ required: "Сайтын нэрийг оруулна уу" }}
-                // {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
-                value={createWeb?.name}
-                error={errors.name}
-                onChange={el => changeHandle(el.target.name, el.target.value)}
-                placeholder="Сайтын нэр оруулах" 
-            />
 
-            <TextInput
-                name="key"
-                control={control}
-                rules={{ required: "Сайтын нэрийг оруулна уу" }}
-                // {...register("name", { required: "Сайтын нэрийг оруулна уу" })}
-                value={createWeb?.key}
-                error={errors.key}
-                onChange={el => changeHandle(el.target.key, el.target.value)}
-                placeholder="Домайн нэр оруулах. Жнь: " 
-            />
+    return (
+        <Modal
+            title="Шинэ сайт үүсгэх"
+            open={modalOpen}
+            footer={null}
+            onCancel={() => setModalOpen(false)}
+        >
 
-            <InputStyle >
-                <Input
-                    {...register("description")}
-                    value={createWeb?.description}
-                    className={errors.description ? `err_style` : ``}
-                    onChange={el => changeHandle(el.target.name, el.target.value)}
-                    placeholder="Тайлбар" 
+            <FormContainer onSubmit={handleSubmit(submitHandle)} >
+                <TextInput
+                    name="name"
+                    control={control}
+                    rules={{ required: "Сайтын нэрийг оруулна уу" }}
+                    value={createWeb?.name}
+                    error={errors.name}
+                    placeholder="Сайтын нэр оруулах"
                 />
-            </InputStyle>
-            <div className='buttons_par'>
-                <ButtonComponent htmlType="submit" size='large' style={{minWidth:`150px`}}>Сайт үүсгэх</ButtonComponent>
-            </div>
-        </FormContainer>
-    </Modal>
-  )
+
+                <TextInput
+                    name="key"
+                    control={control}
+                    rules={{ required: "Сайтын нэрийг оруулна уу" }}
+                    value={createWeb?.key}
+                    error={errors.key}
+                    placeholder="Домайн нэр оруулах. Жнь: "
+                />
+
+                <TextInput
+                    name="description"
+                    control={control}
+                    value={createWeb?.description}
+                    error={errors.description}
+                    placeholder="Тайлбар..."
+                />
+
+                <div className='buttons_par'>
+                    <ButtonComponent htmlType="submit" size='large' style={{ minWidth: `150px` }}>Сайт үүсгэх</ButtonComponent>
+                </div>
+
+            </FormContainer>
+        </Modal>
+    )
 }
 
 export default WebHandle

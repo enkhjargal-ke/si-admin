@@ -53,7 +53,7 @@ export const HeadTitle = styled.div`
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:30px 0px;
+  padding:34px 0px 40px 0px;
   .ant-btn{
     display:flex;
     align-items:center;
@@ -126,20 +126,30 @@ export const ContentParent = styled.div`
 `
 
 export const WrapperBox = styled.div`
-  padding:40px 30px;
+  padding:0px 25px;
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
   background: ${props => props.theme.boxBackground};
-  border-radius: ${props => props.theme.borderRadius};
+  border-radius: ${props => props.theme.halfBorderRadius};
   overflow: hidden;
   .ant-table-row{
     cursor:pointer;
+  }
+  .ant-table-thead{
+    .ant-table-cell{
+      color:${props=>props.theme.lightTextColor};
+      background-color:${props=>props.theme.boxBackground};
+      
+      font-size: 0.9rem;
+      text-transform:uppercase;
+      font-weight:bold;
+    }
   }
 
 `
 
 export const InputStyle = styled.div`
   width:100%;
-  margin-bottom:20px;
+  margin-bottom:22px;
   .label{
       color:${props => props.theme.lightTextColor};
       font-weight:500;

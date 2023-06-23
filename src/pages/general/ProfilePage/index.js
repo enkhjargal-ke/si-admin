@@ -1,11 +1,10 @@
-import NumberInput from 'components/Inputs/NumberInput';
 import TextInput from 'components/Inputs/TextInput';
 import Button from 'components/library/Button';
 import { HeadTitle } from 'miscs/elements/Styles';
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
-import InputPassword from 'components/Inputs/InputPassword';
+// import InputPassword from 'components/Inputs/InputPassword';
 import { useForm } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
@@ -13,7 +12,7 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 const ProfilePage = () => {
     const { user } = useAuth();
-    const { handleSubmit, control, formState: { errors, isDirty }, clearErrors, setValue, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors, isDirty }, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -24,18 +23,14 @@ const ProfilePage = () => {
         return
     }, [user])
 
-    const handleChange = (name, value) => {
-        clearErrors(name)
-        if (name === "phoneNumber") {
-            setValue(name, value.toString())
-        } else {
-            setValue(name, value)
-        }
-    }
-
+ 
     const submitHandle = (data) => {
         console.log(data, "datas")
     }
+
+    console.log(isDirty)
+    console.log(userInfo)
+
 
     return (
         <Container>
@@ -53,68 +48,69 @@ const ProfilePage = () => {
                         <div className='inpt-wrap'>
                             <div className='inpt'>
                                 <TextInput
-                                    name="firstName"
                                     control={control}
+                                    name="firstName"
                                     rules={{ required: "Нэрээ оруулна уу" }}
                                     value={userInfo?.firstName}
                                     label="Нэр"
                                     error={errors.firstName}
                                     placeholder="Жнь: Батаа"
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
+                                    // onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>
                             <div className='inpt'>
                                 <TextInput
-                                    name="lastName"
                                     control={control}
+                                    name="lastName"
                                     rules={{ required: "Овог оо оруулна уу" }}
                                     value={userInfo?.lastName}
                                     label="Овог"
                                     error={errors.lastName}
                                     placeholder="Жнь: Батаа"
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
+                                    // onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>
                             <div className='inpt'>
                                 <TextInput
+                                    control={control}
                                     name="email"
                                     rules={{ required: true }}
-                                    control={control}
                                     label="И-Мэйл"
                                     placeholder="Жнь: example@example.com"
                                     value={userInfo?.email}
                                     error={errors.email}
-                                    onChange={el => handleChange(el.target.name, el.target.value)}
+                                    // onChange={el => handleChange(el.target.name, el.target.value)}
                                 />
                             </div>
                             <div className='inpt'>
-                                <NumberInput
+                                <TextInput
+                                    control={control}
                                     name="phoneNumber"
                                     rules={{ required: true }}
-                                    control={control}
                                     value={userInfo?.phoneNumber}
                                     label="Утасны дугаар"
                                     placeholder="(Жнь: 9911****)"
+                                    type="number"
                                     status={errors.phoneNumber ? `error` : ``}
-                                    onChange={el => handleChange("phoneNumber", el?.toString())}
+                                    // onChange={el => handleChange("phoneNumber", el?.toString())}
                                 />
                             </div>
                         </div>
                     </div>
-                    <div className='wrap'>
+                    {/* <div className='wrap'>
                         <h3>Нууц үг солих</h3>
                         <div className='inpt-wrap'>
                             <div className='inpt'>
-                                <InputPassword label="Хуучин нууц үг" placeholder="Хуучин нууц үг" />
+                                <InputPassword control={control} name="pass" label="Хуучин нууц үг" placeholder="Хуучин нууц үг" />
                             </div>
                             <div className='inpt'>
-                                <InputPassword label="Шинэ нууц үг" placeholder="Шинэ нууц үг" />
+                                <InputPassword control={control} name="pass" label="Шинэ нууц үг" placeholder="Шинэ нууц үг" />
                             </div>
                             <div className='inpt'>
-                                <InputPassword label="Шинэ нууц үг давтах" placeholder="Шинэ нууц үг" />
+                                <InputPassword control={control} name="pass" label="Шинэ нууц үг давтах" placeholder="Шинэ нууц үг" />
                             </div>
                         </div>
-                    </div>
+                    </div> */}
                     {/* <div className='wrap'>
                         <h3>Системийн өнгө</h3>
                         <SelectInput

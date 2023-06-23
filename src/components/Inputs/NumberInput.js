@@ -10,7 +10,10 @@ const NumberInput = React.forwardRef(function Search(props, ref) {
       <Controller
         {...props}
         render={({ field }) => <NumberComponent
-          {...field} ref={ref} min={1}
+          // {...props}
+          {...field} 
+          ref={ref} 
+          min={1}
         />}
       />
       <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>

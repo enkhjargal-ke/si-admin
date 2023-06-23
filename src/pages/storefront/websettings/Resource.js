@@ -1,7 +1,7 @@
 import React from "react"
 import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
-import Input from "components/Inputs/TextInput"
+import TextInput from "components/Inputs/TextInput"
 import SelectInput from "components/Inputs/SelectInput"
 import request from "miscs/request"
 import { queryClient } from "index"
@@ -24,7 +24,7 @@ const Resource = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -63,11 +63,6 @@ const Resource = ({ parentData, handle, selected }) => {
 
     }
 
-    const handleChange = (name, value) => {
-        clearErrors(name)
-        setValue(name, value)
-    }
-    
     if(selected.type === "delete"){
         return <DeleteContent modal={handle} handle={submitHandle} />
     }
@@ -83,10 +78,9 @@ const Resource = ({ parentData, handle, selected }) => {
                         rules={{ required: "Төрлөө сонгоно уу" }}
                         value={info.type}
                         options={selectdata}
-                        onChange={(value) => handleChange("type", value)}
                         error={errors.type}
                     />
-                    <Input
+                    <TextInput
                         label="Холбоос `Link`"
                         name="url"
                         rules={{ required:true }}
@@ -94,7 +88,6 @@ const Resource = ({ parentData, handle, selected }) => {
                         placeholder="https://example.com"
                         value={info?.url}
                         status={errors.url}
-                        onChange={el => handleChange(el.target.name, el.target.value)}
                     />
                 </div>
                 <div className='button_par'>

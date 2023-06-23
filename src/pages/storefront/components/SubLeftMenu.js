@@ -22,22 +22,26 @@ const SubLeftMenu = ({ data }) => {
 export default SubLeftMenu
 
 const MenuItems = ({ Data, parentPath, storeid }) => {
-  if(Data.push){
-    return <div className='menu_item' onClick={()=>window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><BsDot /><span className='text'>{Data.name}</span></div>
+  if (Data.push) {
+    return <div className='menu_item' onClick={() => window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><BsDot /><span className='text'>{Data.name}</span></div>
   }
 
-  if(Data.addbtn){
-    return(
-      <button className="addbtn" >
+  if (Data.addbtn) {
+    return (
+      <NavLink
+       to={`/webspaces/${storeid}/${parentPath}?fromMenu=true`}
+       className="addbtn"
+      >
         <RiAddLine /><span className='text'>{Data.name}</span>
-      </button>
+        {/* <HandleCollection /> */}
+      </NavLink>
     )
   }
 
-  return(
+  return (
     <NavLink
       to={`/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`}
-      className={({ isActive }) =>`menu_item ${isActive ? "active_item" : ""}` } end={ Data.path === ""? true: false}
+      className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} end={Data.path === "" ? true : false}
     >
       <BsDot /><span className='text'>{Data.name}</span>
     </NavLink>
@@ -46,7 +50,6 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
 
 const animate = keyframes`
     0% { transform:translateX(-240px); opacity:0;  }
-    50% { transform:translateX(15px); opacity:1; }
     100% { transform:translateX(0px); opacity:1; }
 `
 
@@ -57,7 +60,7 @@ const Container = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  animation:${animate} 0.5s ease;
+  animation:${animate} 0.25s ease;
   .header{
     padding: 24px 24px 24px 24px;
     font-size:16px;
@@ -69,7 +72,7 @@ const Container = styled.nav`
     color: ${props => props.theme.textColor};
   }
   .menu{
-    animation:${animate} 0.9s ease;
+    animation:${animate} 0.5s ease;
     padding:20px 0px;
     height: 100%;
     .menu_parent{

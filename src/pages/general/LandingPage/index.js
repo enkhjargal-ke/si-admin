@@ -50,11 +50,11 @@ const StoreCard = ({ data, add, setModalOpen, loading }) => {
         navigate(`webspaces/${id}`)
     }
 
-    const DeleteAction = () =>{
-        mutate(data.id, { onSuccess: () =>{
-            queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
-        } })
-    }
+    // const DeleteAction = () =>{
+    //     mutate(data.id, { onSuccess: () =>{
+    //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
+    //     } })
+    // }
 
     return (
         <StoreCardStyle >

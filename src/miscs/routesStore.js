@@ -13,6 +13,7 @@ import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
 import RolesPage from 'pages/storefront/RolesPage/index';
 import Dashboard from 'pages/storefront/Dashboard';
+import RichText from "components/RichText"
 
 const groups = {
     general: "Ерөнхий",
@@ -30,10 +31,7 @@ export default [
         name: 'Контент бэлдэх', path: 'collectiontype', icon: RiLayoutFill, Component:CollectionType, group:groups.plugin,
         subMenu: [
             { name: 'Контент үүсгэх', path: '', addbtn:true, Component:CollectionType },
-            { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users },
-            { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users },
-            { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users },
-            { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users },
+            { name: 'richtext', path: 'richtext',  Component:RichText },
         ]
     },
     { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:Media, group:groups.plugin },

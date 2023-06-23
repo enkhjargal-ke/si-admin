@@ -2,7 +2,7 @@ import React from "react"
 import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import DeleteContent from "components/DeleteContent"
-import Input from "components/Inputs/TextInput"
+import TextInput from "components/Inputs/TextInput"
 import request from "miscs/request"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
@@ -18,7 +18,7 @@ const SelectFont = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, clearErrors, setValue, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -57,12 +57,6 @@ const SelectFont = ({ parentData, handle, selected }) => {
 
     }
 
-    const handleChange = (name, value) => {
-        console.log(name)
-        clearErrors(name)
-        setValue(name, value)
-    }
-
     if(selected.type === "delete"){
         return <DeleteContent modal={handle} handle={submitHandle} />
     }
@@ -71,36 +65,33 @@ const SelectFont = ({ parentData, handle, selected }) => {
         <SettingComp >
             <form onSubmit={handleSubmit(submitHandle)} >
                 <div className='handle_body'>
-                    <Input
+                    <TextInput
                         name="key"
                         rules={{ required:true }}
                         control={control}
                         label="Нэрлэх"
                         value={info?.key}
                         error={errors.key}
-                        onChange={el => handleChange(el.target.name, el.target.value)}
                         placeholder="Жишээ нь: font1"
                         cname="inputs_parent"
                     />
-                    <Input
+                    <TextInput
                         name="value"
                         rules={{ required:true }}
                         control={control}
                         label="Фонтны утга"
                         value={info?.value}
                         error={errors.value}
-                        onChange={el => handleChange(el.target.name, el.target.value)}
                         placeholder="font-family: 'Manrope', sans-serif;"
                         cname="inputs_parent"
                     />
-                    <Input
+                    <TextInput
                         name="url"
                         rules={{ required:true }}
                         control={control}
                         label="Линк"
                         value={info?.url}
                         error={errors.url}
-                        onChange={el => handleChange(el.target.name, el.target.value)}
                         placeholder="<link href=''>"
                         cname="inputs_parent"
                     />
