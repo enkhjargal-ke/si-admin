@@ -4,6 +4,7 @@ import Folder from "./components/Folder";
 import Move from "./components/Move";
 import Pagination from "./components/Pagination";
 import Upload from "./components/Upload";
+import MediaModal from "./MediaModal";
 import Svg from './svg'
 
 const mainColor = "#4db9aa"
@@ -53,15 +54,15 @@ const Media = () => {
                 "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
             ]
         },
-
     ]
-    const [uploadMode, setUploadMode] = useState(false);
-    const [folderModal, setFolderModal] = useState(false);
-    const [move, setMove] = useState(false);
+    const [uploadMode, setUploadMode] = useState(false)
+    const [folderModal, setFolderModal] = useState(false)
+    const [move, setMove] = useState(false)
+    const [mediaModal, setMediaModal] = useState(false)
     return (
         <Container>
             <div className="head_title">
-                <div className="text">Media Library</div>
+                <div className="text" onClick={() => setMediaModal()}>Media Library</div>
                 <div className="button">
                     <SecondaryButton onClick={() => setFolderModal()}><Svg name="add" color={mainColor} /> Шинэ хавтас үүсгэх</SecondaryButton>
                     <PrimaryButton onClick={() => setUploadMode()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</PrimaryButton>
@@ -138,6 +139,7 @@ const Media = () => {
             {uploadMode !== false && <Upload setOpen={setUploadMode} />}
             {folderModal !== false && <Folder setOpen={setFolderModal} />}
             {move !== false && <Move setOpen={setMove} />}
+            {mediaModal !== false && <MediaModal setOpen={setMediaModal} />}
         </Container>
     )
 }
