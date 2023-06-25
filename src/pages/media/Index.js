@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import Detail from "./components/Detail";
 import Folder from "./components/Folder";
 import Move from "./components/Move";
 import Pagination from "./components/Pagination";
 import Upload from "./components/Upload";
-import MediaModal from "./MediaModal";
+import MediaComponent from "./MediaComponent";
 import Svg from './svg'
 
 const mainColor = "#4db9aa"
@@ -14,6 +15,9 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 
 const Media = () => {
+    const [detail, setDetail] = React.useState(null);
+
+    //check
     const [checkboxValues, setCheckboxValues] = useState(false);
     const handleCheck = (e) => {
         const { value, checked } = e.target;
@@ -24,6 +28,14 @@ const Media = () => {
             setCheckboxValues(false)
         }
     }
+    // edit
+    const [isHovered, setIsHovered] = React.useState(null);
+    const handleMouseEnter = (i) => {
+        setIsHovered(i);
+    };
+    const handleMouseLeave = () => {
+        setIsHovered(null);
+    };
 
     const media = [
         "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
@@ -55,17 +67,14 @@ const Media = () => {
             ]
         },
     ]
-    const [uploadMode, setUploadMode] = useState(false)
-    const [folderModal, setFolderModal] = useState(false)
     const [move, setMove] = useState(false)
-    const [mediaModal, setMediaModal] = useState(false)
+    const [isFileShow, setIsFileShow] = React.useState(false);
     return (
         <Container>
             <div className="head_title">
-                <div className="text" onClick={() => setMediaModal()}>Media Library</div>
+                <div className="text">Media Library</div>
                 <div className="button">
-                    <SecondaryButton onClick={() => setFolderModal()}><Svg name="add" color={mainColor} /> Шинэ хавтас үүсгэх</SecondaryButton>
-                    <PrimaryButton onClick={() => setUploadMode()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</PrimaryButton>
+                    <PrimaryButton onClick={() => setIsFileShow()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</PrimaryButton>
                 </div>
             </div>
             <div className="body">
@@ -102,10 +111,14 @@ const Media = () => {
                             <h5>Зураг ({media.length})</h5>
                             <div className="files">
                                 {media.map((data, i) => (
-                                    <div className='img_cards' key={i}>
+                                    <div className='img_cards' onMouseEnter={() => handleMouseEnter(i)} onMouseLeave={handleMouseLeave} key={i}>
                                         <div className='check'>
                                             <input type="checkbox" onChange={handleCheck} />
                                         </div>
+                                        {i === isHovered &&
+                                            <div className="edit" onClick={() => setDetail(true)}>
+                                                <Svg name="edit" size="16px" />
+                                            </div>}
                                         <article className='ghost'>
                                             <div className='image_sector'>
                                                 <div className='box'>
@@ -132,14 +145,13 @@ const Media = () => {
                     <div className="empty">
                         <img src="/img/media/file.svg" alt="empty_svg" />
                         <h5>Upload your first assets...</h5>
-                        <SecondaryButton onClick={() => setUploadMode()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</SecondaryButton>
+                        <SecondaryButton onClick={() => setIsFileShow()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</SecondaryButton>
                     </div>
                 }
             </div>
-            {uploadMode !== false && <Upload setOpen={setUploadMode} />}
-            {folderModal !== false && <Folder setOpen={setFolderModal} />}
             {move !== false && <Move setOpen={setMove} />}
-            {mediaModal !== false && <MediaModal setOpen={setMediaModal} />}
+            {isFileShow !== false && <MediaComponent hideThis={() => setIsFileShow(false)} />}
+            {detail !== false && <Detail hideThis={() => setDetail(false)} />}
         </Container>
     )
 }
@@ -203,6 +215,22 @@ const Container = styled.div`
                         input{
                             width: 15px;
                             height: 15px;
+                        }
+                    }
+                    .edit{
+                        position: absolute;
+                        top: 5px;
+                        right: 10px;
+                        z-index: 2;
+                        border: 1px solid ${borderColor};
+                        border-radius: 4px;
+                        background: white;
+                        padding: 5px;
+                        svg{
+                            border: none;
+                            path{
+                                border: none;
+                            }
                         }
                     }
                     .ghost{

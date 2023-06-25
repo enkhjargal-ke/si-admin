@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import styled from "styled-components";
-import Svg from './svg'
-import Pagination from "./components/Pagination";
+import Svg from '../svg'
+import Pagination from "../components/Pagination";
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
@@ -10,7 +10,7 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const MediaModal = ({ setOpen }) => {
+const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFinish, setDetail }) => {
     const folder = [
         {
             title: "test",
@@ -52,30 +52,22 @@ const MediaModal = ({ setOpen }) => {
     ]
 
     const [activeTab, setActiveTab] = React.useState(0);
-    const [selected, setSelected] = useState(media ? media : []);
+    const [isHovered, setIsHovered] = React.useState(null);
+    const handleMouseEnter = (i) => {
+        setIsHovered(i);
+    };
+    const handleMouseLeave = () => {
+        setIsHovered(null);
+    };
 
     const wrapperRef = React.useRef();
     const handleClose = (e) => {
         if (wrapperRef.current === e.target) {
             wrapperRef.current.classList.add("hide");
             setTimeout(() => {
-                setOpen(false);
+                hideThis();
             }, 400);
         }
-    };
-
-    const handleSetSelected = (img) => {
-        const selectedCopy = [...selected];
-        const found = selectedCopy.find((item) => item.id === img.id);
-        const index = selectedCopy.indexOf(img);
-        if (found) {
-            selectedCopy.splice(index, 1);
-            // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1));
-            return setSelected(selectedCopy);
-        }
-        selectedCopy.push(img);
-        // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1));
-        setSelected(selectedCopy);
     };
 
     const detectSelected = (img) => {
@@ -86,6 +78,7 @@ const MediaModal = ({ setOpen }) => {
         return tmp;
     };
 
+
     return (
         <Container ref={wrapperRef} onClick={handleClose}>
             <div className="main-wrap">
@@ -93,7 +86,7 @@ const MediaModal = ({ setOpen }) => {
                 <div className="main-content">
                     <div className="title">
                         <div className="text">Add new assets</div>
-                        <div className="close" onClick={() => setOpen(false)}><Svg name="close" color={textColor} /></div>
+                        <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
                     </div>
                     <div className="main">
                         <div className="tab-wrap">
@@ -102,7 +95,7 @@ const MediaModal = ({ setOpen }) => {
                                 <div className={`tab ${activeTab === 1 && "active"}`} onClick={() => { setActiveTab(1) }}>Selected ({selected.length})</div>
                             </div>
                             <div className="button-wrap">
-                                <Button>Add more assets</Button>
+                                <Button onClick={() => setIsUploadMode(true)}>Add more assets</Button>
                             </div>
                         </div>
                         {activeTab === 0 && (
@@ -132,14 +125,18 @@ const MediaModal = ({ setOpen }) => {
                                             <h5>Зураг ({media.length})</h5>
                                             <div className="files">
                                                 {media.map((data, i) => (
-                                                    <div className='img_cards' onClick={() => handleSetSelected(data)} key={i}>
+                                                    <div className='img_cards' onMouseEnter={() => handleMouseEnter(i)} onMouseLeave={handleMouseLeave}  key={i}>
                                                         {detectSelected(data) ? (
-                                                            <div className="selected_sign">
-                                                                <Svg name="check" color="#4db9aa" size="24px" />
+                                                            <div className="selected_sign" onClick={() => handleSetSelected(data)}>
+                                                                <Svg name="check" size="24px" />
                                                             </div>
                                                         ) : (
-                                                            ""
+                                                            <div className="selected" onClick={() => handleSetSelected(data)}></div>
                                                         )}
+                                                        {i === isHovered &&
+                                                            <div className="edit" onClick={() => setDetail(true)}>
+                                                                <Svg name="edit" size="16px" />
+                                                            </div>}
                                                         <article className='ghost'>
                                                             <div className='image_sector'>
                                                                 <div className='box'>
@@ -171,14 +168,18 @@ const MediaModal = ({ setOpen }) => {
                                         <div className="assets">
                                             <div className="files">
                                                 {selected.map((data, i) => (
-                                                    <div className='img_cards' onClick={() => handleSetSelected(data)} key={i}>
+                                                    <div className='img_cards' onMouseEnter={() => handleMouseEnter(i)} onMouseLeave={handleMouseLeave} key={i}>
                                                         {detectSelected(data) ? (
-                                                            <div className="selected_sign">
+                                                            <div className="selected_sign" onClick={() => handleSetSelected(data)}>
                                                                 <Svg name="check" color="#4db9aa" size="24px" />
                                                             </div>
                                                         ) : (
-                                                            ""
+                                                            <div className="selected" onClick={() => handleSetSelected(data)}></div>
                                                         )}
+                                                        {i === isHovered &&
+                                                            <div className="edit" onClick={() => setDetail(true)}>
+                                                                <Svg name="edit" size="16px" />
+                                                            </div>}
                                                         <article className='ghost'>
                                                             <div className='image_sector'>
                                                                 <div className='box'>
@@ -205,8 +206,8 @@ const MediaModal = ({ setOpen }) => {
                         )}
                     </div>
                     <div className="footer">
-                        <SecondaryButton onClick={() => setOpen(false)}>Cancel</SecondaryButton>
-                        <PrimaryButton>Finish</PrimaryButton>
+                        <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
+                        <PrimaryButton onClick={() => handleFinish()}>Finish</PrimaryButton>
                     </div>
                 </div>
             </div>
@@ -214,7 +215,7 @@ const MediaModal = ({ setOpen }) => {
     )
 }
 
-export default MediaModal
+export default Main
 
 const Container = styled.div`
 .main-wrap{
@@ -380,11 +381,46 @@ const Container = styled.div`
                                     width: 20px;
                                     height: 20px;
                                     position: absolute;
-                                    top: 9px;
-                                    left: 9px;
+                                    top: 10px;
+                                    left: 10px;
                                     z-index: 1;
+                                    background: ${mainColor};
+                                    border-radius: 4px;
                                     svg{
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
                                         color: #fff;
+                                        path{
+                                            fill: #fff;
+                                        }
+                                    }
+                                }
+                                .selected{
+                                    width: 20px;
+                                    height: 20px;
+                                    position: absolute;
+                                    top: 10px;
+                                    left: 10px;
+                                    background: white;
+                                    border-radius: 4px;
+                                    z-index: 1;
+                                    border: 1px solid ${borderColor};
+                                }
+                                .edit{
+                                    position: absolute;
+                                    top: 5px;
+                                    right: 10px;
+                                    z-index: 2;
+                                    border: 1px solid ${borderColor};
+                                    border-radius: 4px;
+                                    background: white;
+                                    padding: 5px;
+                                    svg{
+                                        border: none;
+                                        path{
+                                            border: none;
+                                        }
                                     }
                                 }
                                 .ghost{
