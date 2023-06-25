@@ -15,8 +15,6 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 
 const Media = () => {
-    const [detail, setDetail] = React.useState(null);
-
     //check
     const [checkboxValues, setCheckboxValues] = useState(false);
     const handleCheck = (e) => {
@@ -69,6 +67,7 @@ const Media = () => {
     ]
     const [move, setMove] = useState(false)
     const [isFileShow, setIsFileShow] = React.useState(false);
+    const [detail, setDetail] = React.useState(false);
     return (
         <Container>
             <div className="head_title">
