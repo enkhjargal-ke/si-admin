@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import Svg from '../svg'
 
@@ -8,48 +8,56 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const Upload = ({ setOpen }) => {
-    const wrapperRef = React.useRef();
-    const handleClose = (e) => {
-        if (wrapperRef.current === e.target) {
-            wrapperRef.current.classList.add("hide");
-            setTimeout(() => {
-                setOpen(false);
-            }, 400);
+const Upload = ({ hideThis, setIsUploadMode, setSelected, selected }) => {
+    const [images, setImages] = useState([])
+    const handleSubmit = (e) => {
+        const test = [
+            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+        ]
+        try {
+            // const { data: fileData } = e.target.files[0];
+            // setImages(fileData);
+            // setSelected(selected.concat(fileData));
+            // setIsUploadMode()
+            setImages(test)
+        } catch (err) {
+            console.log(err, "aaaaa")
         }
     };
 
-    const test = [
-        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-        "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    ]
+    console.log(images, "images");
 
     return (
-        <Container ref={wrapperRef} onClick={handleClose}>
+        <Container>
             <div className="main-wrap">
                 <div className="overlay"></div>
                 <div className="main-content">
                     <div className="title">
                         <div className="text">Add new assets</div>
-                        <div className="close" onClick={() => setOpen(false)}><Svg name="close" color={textColor} /></div>
+                        <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
                     </div>
-                    {test.length > 0 ?
+                    {images.length > 0 ?
                         <div className="new_assets">
                             <div className="top">
-                                <h5>{test.length} {test.length == 1 && test.length > 1 ? "asset ready to upload" : "assets ready to upload"}</h5>
-                                <PrimaryButton>Add new assets</PrimaryButton>
+                                <h5>{images.length} {images.length == 1 && images.length > 1 ? "asset ready to upload" : "assets ready to upload"}</h5>
+                                <PrimaryButton onClick={() => setIsUploadMode(true)}>Add new assets</PrimaryButton>
+                            </div>
+                            <div className="input-wrap">
+                                <label>Хавтас үүсгэх</label>
+                                <input type="text" />
                             </div>
                             <div className="files">
-                                {test.map((data, i) => (
+                                {images.map((data, i) => (
                                     <div className='img_cards' key={i}>
                                         <article className='ghost'>
                                             <div className='image_sector'>
                                                 <div className='box'>
-                                                    <img src={data} alt='img' />
+                                                    <img src="https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt='img' />
                                                 </div>
                                             </div>
                                             <div className='info_sector'>
@@ -74,6 +82,7 @@ const Upload = ({ setOpen }) => {
                                     id="file-input"
                                     key={Math.random()}
                                     className="file-input__input"
+                                    onChange={handleSubmit}
                                 />
                                 <label className="file-input__label" htmlFor="file-input">
                                     <Svg name="add" color={mainColor} />
@@ -82,8 +91,8 @@ const Upload = ({ setOpen }) => {
                             </div>
                         </div>}
                     <div className="footer">
-                        <SecondaryButton onClick={() => setOpen(false)}>Cancel</SecondaryButton>
-                        {test.length !== 0 && <PrimaryButton>Upload</PrimaryButton>}
+                        <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
+                        {images.length !== 0 && <PrimaryButton onClick={() => setIsUploadMode()}>Finish</PrimaryButton>}
                     </div>
                 </div>
             </div>
@@ -120,8 +129,8 @@ const Container = styled.div`
         transform: translate(-50%, -50%);
         background: #fff;
         border-radius: 4px;
-        max-width: 1000px;
-        min-width: 800px;
+        max-width: 1100px;
+        min-width: 900px;
         height: 500px;
         display: flex;
         flex-direction: column;
@@ -171,6 +180,22 @@ const Container = styled.div`
                     color: ${textColor};
                     font-size: 14px;
 
+                }
+            }
+            .input-wrap{
+                width: 100%;
+                input, select{
+                    width: 100%;
+                    border-radius: 4px;
+                    border: 1px solid ${borderColor};
+                    margin-top:8px;
+                    &:focus{
+                        outline: none;
+                    }
+                }
+                label{
+                    color:${textColor};
+                    font-weight:600;
                 }
             }
             .files{
@@ -251,7 +276,6 @@ const Container = styled.div`
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            padding: 64px 0;
             margin: 24px 40px;
             height: 100%;
             .file-input {
