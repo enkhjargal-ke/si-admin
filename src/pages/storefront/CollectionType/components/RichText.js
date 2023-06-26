@@ -1,11 +1,11 @@
 import styled from 'styled-components';
 import React from 'react'
-import BlotFormatter from './BlobFormatter';
+import BlotFormatter from 'components/BlobFormatter';
 
-const RichText = () => {
+const RichText = ({ setChange, name }) => {
     return (
         <Container>
-            <BlotFormatter />
+            <BlotFormatter setChange={setChange} name={name} />
         </Container>
     )
 }

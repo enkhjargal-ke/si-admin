@@ -8,6 +8,11 @@ import { VscAdd } from "react-icons/vsc"
 import { IoMdAdd } from "react-icons/io"
 import SelectComponent from "pages/storefront/CollectionType/handle/SelectComponent";
 import styled from "styled-components";
+import { useMutation } from "@tanstack/react-query"
+import request from "miscs/request"
+import { queryClient } from "index"
+import messageAlert from "miscs/MessageAlert";
+import { useParams } from "react-router-dom"
 import Table from "components/library/Table"
 import { ActionButtons } from "components/TableActions";
 import useCustomSearchParams from "miscs/CustomSearchParams";
@@ -17,12 +22,20 @@ import { MdEdit } from "react-icons/md"
 import { IoMdCheckmark } from "react-icons/io"
 import Button from 'components/library/Button';
 
+
+
 const CollectionType = () => {
+    const { typeid } = useParams()
+    console.log(typeid, "typeid-->")
+    const { storeid } = useParams()
+    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `test`, method: "post", body: body }) })
+    const [ search, setSearch ] = useCustomSearchParams()
     const [dataSource, setDataSource] = useState([])
     const [modalOpen, setModalOpen] = useState(false);
     const [selectModal, setSelectModal] = useState(false)
-    const [search, setSearch] = useCustomSearchParams()
     const [selectedInp, setSelectedInp] = useState({})
+    
+    console.log(typeid)
 
     useEffect(() => {
         if (search.fromMenu === "true") {
@@ -34,7 +47,7 @@ const CollectionType = () => {
     const selectName = (data, exist) => {
         setSearch(data)
         setModalOpen(false)
-        if(exist) return
+        if (exist) return
         setSelectModal(true)
     }
 
@@ -48,7 +61,16 @@ const CollectionType = () => {
     }
 
     const SubmitHandle = () => {
-        console.log(dataSource);
+        console.log({ name: search.name, data: dataSource, web_id:storeid })
+        mutate({ name: search.name, data: dataSource, web_id:storeid },
+            {
+                onSuccess: (data) => {
+                    console.log(data)
+                    messageAlert("Амжилттай хадгалагдлаа");
+                    queryClient.refetchQueries({ queryKey: ['test'] })
+                },
+            }
+        )
     }
 
     return (
@@ -78,7 +100,7 @@ const ExistParent = ({ search, handle, dataSource, SubmitHandle, setModalOpen })
             <HeadTitle className="header_v2">
                 <div className="left">
                     <div className='text'>{search.name}</div>
-                    <Button type="default" icon={<MdEdit />} onClick={()=>setModalOpen(true)}> Засах</Button>
+                    <Button type="default" icon={<MdEdit />} onClick={() => setModalOpen(true)}> Засах</Button>
                 </div>
 
                 <div className="right">
@@ -179,11 +201,10 @@ const columns = [
         dataIndex: 'name',
         key: 'name',
         render: (item, data) => {
-            console.log(data)
             return (
                 <Render>
                     <img src={`${data.icon}`} alt="icon" />
-                    {item}
+                    {data.description || item}
                 </Render>
             )
         }

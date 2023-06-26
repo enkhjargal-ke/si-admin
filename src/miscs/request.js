@@ -3,8 +3,6 @@ import { queryClient } from "index"
 import messageAlert from './MessageAlert';
 import Axios from "axios"
 
-
-
 export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={} }) => {
     const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
     const token = { headers: { authorization:`Bearer ${session.accessToken.jwtToken}`, ...headerBody } }

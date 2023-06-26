@@ -93,12 +93,12 @@ const data = [
     //     title: "Password",
     //     description: "Password field with encryption"
     // },
-    {
-        icon: "/img/icon/number.svg",
-        title: "Number",
-        description: "Numbers (integer, float, decimal)",
-        type:"number"
-    },
+    // {
+    //     icon: "/img/icon/number.svg",
+    //     title: "Number",
+    //     description: "Numbers (integer, float, decimal)",
+    //     type:"number"
+    // },
     // {
     //     icon: "/img/icon/select.svg",
     //     title: "Enumeration",

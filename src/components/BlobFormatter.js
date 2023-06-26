@@ -42,7 +42,7 @@ function redoChange() {
     this.quill.history.redo();
 }
 
-const Editor = () => {
+const Editor = ({ setChange, name }) => {
     const { quill, quillRef, Quill } = useQuill({
         modules: {
             blotFormatter: {}, 
@@ -125,7 +125,8 @@ const Editor = () => {
 
             quill.on('text-change', (delta, oldContents) => {
                 console.log(quill.root.innerHTML); // Get innerHTML using quill
-                console.log(quillRef.current.firstChild.innerHTML); // Get innerHTML using quillRef
+                setChange(name, quill.root.innerHTML)
+                // console.log(quillRef.current.firstChild.innerHTML); // Get innerHTML using quillRef
             });
         }
     }, [quill, Quill]);

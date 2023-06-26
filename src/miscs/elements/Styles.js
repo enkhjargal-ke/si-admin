@@ -127,6 +127,7 @@ export const ContentParent = styled.div`
 
 export const WrapperBox = styled.div`
   padding:0px 25px;
+  ${props=>props.padding?`padding:${props.padding};`:``};
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
   background: ${props => props.theme.boxBackground};
   border-radius: ${props => props.theme.halfBorderRadius};
@@ -138,13 +139,11 @@ export const WrapperBox = styled.div`
     .ant-table-cell{
       color:${props=>props.theme.lightTextColor};
       background-color:${props=>props.theme.boxBackground};
-      
       font-size: 0.9rem;
       text-transform:uppercase;
       font-weight:bold;
     }
   }
-
 `
 
 export const InputStyle = styled.div`

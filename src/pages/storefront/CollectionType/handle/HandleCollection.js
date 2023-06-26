@@ -4,12 +4,14 @@ import { useForm } from "react-hook-form"
 import Button from 'components/library/Button';
 import React, { useEffect } from 'react'
 
+const initial = { name: "", description: "" }
+
 const HandleCollection = ({ selectName, selected, inputs }) => {
-    const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: { name: "" } })
+    const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: initial})
 
     useEffect(()=>{
         if(selected?.name) return reset(selected)
-        reset({ name: "" })
+        reset(initial)
     },[selected])
 
     const state = watch()
@@ -24,7 +26,7 @@ const HandleCollection = ({ selectName, selected, inputs }) => {
             if(final){
                 setError(final.field, { ...final.error })
             }else{
-                reset({ name:"" })
+                reset(initial)
             }
         }
     }
@@ -40,13 +42,23 @@ const HandleCollection = ({ selectName, selected, inputs }) => {
                         required: "Контентийн нэр",
                         pattern: {
                             value: inputs ? /^[a-zA-Z]+$/ : /^[a-zA-ZА-Яа-я0-9 ]+$/,
-                            message:  inputs ? "Зөвхөн энгийн англи текст ашиглана зай авалгүйгээр" : "Тэмдэгт ашиглаж болохгүй"
+                            message:  inputs ? "Зөвхөн энгийн англи текст ашиглана зай авалгүйгээр ( Доорх Тайлбар хэсэгт монгол текст ээр нэрлэж болно )" : "Тэмдэгт ашиглаж болохгүй"
                         },
                     }}
                     value={state?.name}
                     error={errors.name}
                     placeholder="Контентийн нэр"
                 />
+
+                {inputs && <TextInput
+                    name="description"
+                    label="Тайлбар"
+                    control={control}
+                    rules={{ required: false }}
+                    value={state?.description}
+                    error={errors.description}
+                    placeholder="Тайлбар"
+                />}
                 <div className='button_par'>
                     <Button size="large" htmlType="submit" type="primary">Хадгалах</Button>
                 </div>

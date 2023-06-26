@@ -1,18 +1,74 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 import { BsDot } from "react-icons/bs"
 import { RiAddLine } from "react-icons/ri"
 import { useParams, NavLink } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import request from 'miscs/request'
+
+const datas = [
+  {
+    id: "1",
+    name: "heeey2222",
+    data: [
+      {
+        "type": "text-short",
+        "name": "title"
+      },
+      {
+        "type": "text-long",
+        "name": "description"
+      },
+      {
+        "type": "richtext",
+        "name": "bodyCont"
+      }
+    ]
+  },
+  {
+    id: "2",
+    name: "heeey",
+    data: [
+      {
+        "type": "text-short",
+        "name": "title"
+      },
+      {
+        "type": "text-long",
+        "name": "description"
+      },
+      {
+        "type": "richtext",
+        "name": "bodyCont"
+      }
+    ]
+  }
+]
 
 const SubLeftMenu = ({ data }) => {
   const { storeid } = useParams();
+  const { isLoading, data:CollectionData } = useQuery({ queryKey: ['test'], queryFn: () => request({ url: `test?web_id=${storeid}` }) })
+  const [menuData, setMenuData] = useState({});
+
+  console.log(CollectionData, "heey --->")
+  console.log(CollectionData)
+
+  useEffect(() => {
+    setMenuData(() =>{
+      if(data.contenttype){
+        return { ...data, subMenu: [...data.subMenu, ...datas] }
+      }else{
+        return data
+      }
+    })
+  }, [data])
 
   return (
     <Container >
-      <div className='header'>{data.name}</div>
+      <div className='header'>{menuData.name}</div>
       <div className='menu'>
         <ul className='menu_parent'>
-          {data.subMenu?.map((El, ind) => <MenuItems parentPath={data.path} storeid={storeid} Data={El} key={ind} />)}
+          {menuData.subMenu?.map((El, ind) => <MenuItems parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
         </ul>
       </div>
     </Container>
@@ -22,20 +78,35 @@ const SubLeftMenu = ({ data }) => {
 export default SubLeftMenu
 
 const MenuItems = ({ Data, parentPath, storeid }) => {
-  if (Data.push) {
-    return <div className='menu_item' onClick={() => window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><BsDot /><span className='text'>{Data.name}</span></div>
+
+  if (Data.id) {
+    return (
+      <NavLink
+        to={`/webspaces/${storeid}/${parentPath}/${Data.id}?name=${Data.name}`}
+        className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} 
+      >
+        <BsDot /><span className='text'>{Data.name}</span>
+      </NavLink>
+    )
+  }
+
+  if (Data.name === "#") {
+    return
   }
 
   if (Data.addbtn) {
     return (
       <NavLink
-       to={`/webspaces/${storeid}/${parentPath}?fromMenu=true`}
-       className="addbtn"
+        to={`/webspaces/${storeid}/${parentPath}/new?fromMenu=true`}
+        className="addbtn"
       >
         <RiAddLine /><span className='text'>{Data.name}</span>
-        {/* <HandleCollection /> */}
       </NavLink>
     )
+  }
+
+  if (Data.push) {
+    return <div className='menu_item' onClick={() => window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><BsDot /><span className='text'>{Data.name}</span></div>
   }
 
   return (
@@ -60,6 +131,11 @@ const Container = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-height:100%;
+  position:sticky;
+  top:0;
+  left:0;
+  overlfow-y:scroll;
   animation:${animate} 0.25s ease;
   .header{
     padding: 24px 24px 24px 24px;

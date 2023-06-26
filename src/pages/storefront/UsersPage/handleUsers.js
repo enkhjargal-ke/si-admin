@@ -1,18 +1,19 @@
 import styled from 'styled-components'
 import React, { useEffect } from 'react'
 import { useForm } from "react-hook-form"
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { SendOutlined } from '@ant-design/icons';
+import { useMutation } from "@tanstack/react-query"
 import request, { afterSuccess } from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import { Select } from "antd"
+import SelectComp from "components/Inputs/SelectInput"
 import PasswordInput from 'components/Inputs/InputPassword'
 import InputComp from "components/Inputs/TextInput"
-import SelectComp from "components/Inputs/SelectInput"
 
 const type = {
   add: {
-    button_text: "Нэмэх",
+    button_text: "Шинээр нэмэх",
     method: "post",
   },
   edit: {
@@ -27,9 +28,8 @@ const type = {
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
 
-const HandleUsers = ({ handle, storeid, selected }) => {
-  const { isLoading: roleLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl: window.urls.auth, url: `role`, headerBody: { "web-id": storeid } }) })
-  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, url: `user${type[selected.type]?.method!=="post" ? `/${selected.data.id}`:""}`, method: type[selected.type]?.method, body: body }) })
+const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
+  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, url: `user${type[selected.type]?.method !== "post" ? `/${selected.data.id}` : ""}`, method: type[selected.type]?.method, body: body }) })
   const { handleSubmit, control, setError, formState: { errors }, watch, reset } = useForm({
     defaultValues: initial
   })
@@ -49,7 +49,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
       mutate(data,
         {
           onSuccess: (resdata) => {
-            afterSuccess({ id: 'user', resdata:resdata.user, type:selected.type, dataid:selected?.id  })
+            afterSuccess({ id: 'user', resdata: resdata.user, type: selected.type, dataid: selected?.id })
             handle(false)
             reset(initial)
           },
@@ -57,6 +57,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
         })
     }
   }
+
 
   return (
     <Container>
@@ -114,14 +115,12 @@ const HandleUsers = ({ handle, storeid, selected }) => {
             label="Хэрэглэгчийн эрх"
             value={userInfo.roleIds}
             mode="multiple"
-            loading={roleLoading}
             style={{ width: `100%` }}
             placeholder="Хэрэглэгчийн эрх"
-            // onChange={(value) => handleChange("roleIds", value)}
             maxTagCount="responsive"
             error={errors.roleIds}
           >
-            {data.map((el, ind) => {
+            {rolesData.map((el, ind) => {
               return (
                 <Select.Option key={ind} name={el.name} value={el.id} >{el.name}</Select.Option>
               )
@@ -139,6 +138,7 @@ const HandleUsers = ({ handle, storeid, selected }) => {
           />
         </div>
         <div className='button_par'>
+          {selected.type === "add" ? <Button onClick={() => (handle(false), handleInvite(true))} loading={isLoading} icon={<SendOutlined />} size="large" type="default" >Хэрэглэгч урих</Button> : <div></div>}
           <Button loading={isLoading} size="large" htmlType="submit" type="primary" >{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>
       </form>
@@ -156,7 +156,7 @@ const Container = styled.div`
   }
   .button_par{
     display:flex;
-    justify-content:flex-end;
+    justify-content:space-between;
     padding-top:20px;
   }
 `

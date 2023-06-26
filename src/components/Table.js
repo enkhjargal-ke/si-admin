@@ -23,7 +23,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
     const handleReset = (clearFilters, selectedKeys, confirm, dataIndex) => {
         clearFilters();
         setSearchText('');
-        handleSearch(selectedKeys, confirm, dataIndex)
+        handleSearch(selectedKeys, confirm, dataIndex);
     };
 
     const resetFilters = () => {

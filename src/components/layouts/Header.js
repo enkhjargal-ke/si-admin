@@ -3,11 +3,11 @@ import { HeadTitle } from 'miscs/elements/Styles';
 import { RiAddLine } from "react-icons/ri"
 import Button from 'components/library/Button';
 
-const Header = ({ title, onClick }) => {
+const Header = ({ title, onClick, btntext }) => {
   return (
     <HeadTitle>
         <div className='text'>{title}</div>
-        {onClick && <Button type="primary" icon={<RiAddLine />} onClick={onClick}> Нэмэх</Button>}
+        {onClick && <Button type="primary" icon={<RiAddLine />} onClick={onClick}>{btntext??`Нэмэх`}</Button>}
     </HeadTitle>
   )
 }
