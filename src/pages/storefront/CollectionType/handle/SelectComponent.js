@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import Field from "../components/Field";
-import HandleCollection from "pages/storefront/CollectionType/HandleCollection";
+import Field from "../../components/Field";
+import HandleCollection from "pages/storefront/CollectionType/handle/HandleCollection";
 import Modal from "components/library/Modal";
 
 const SelectComponent = ({ setDataSource, setSelectModal, dataSource, selected: selectedExist }) => {

@@ -3,10 +3,10 @@ import Header from "components/layouts/Header";
 import { WrapperBox } from "miscs/elements/Styles"
 import { StoreCardStyle } from "pages/general/LandingPage/index"
 import React, { useEffect, useState } from "react";
-import HandleCollection from "pages/storefront/CollectionType/HandleCollection";
+import HandleCollection from "pages/storefront/CollectionType/handle/HandleCollection";
 import { VscAdd } from "react-icons/vsc"
 import { IoMdAdd } from "react-icons/io"
-import SelectComponent from "pages/storefront/CollectionType/SelectComponent";
+import SelectComponent from "pages/storefront/CollectionType/handle/SelectComponent";
 import styled from "styled-components";
 import Table from "components/library/Table"
 import { ActionButtons } from "components/TableActions";
@@ -48,7 +48,7 @@ const CollectionType = () => {
     }
 
     const SubmitHandle = () => {
-        console.log(dataSource)
+        console.log(dataSource);
     }
 
     return (

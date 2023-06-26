@@ -20,7 +20,6 @@ import routesGeneral from 'miscs/routesGeneral';
 import ChildWrap from 'pages/storefront/components/ChildWrap';
 import configJson from './config.json'
 // import Report from 'pages/storefront/Report';
-import CollectionType from 'pages/storefront/CollectionType';
 import NotFound from '404';
 
 window.urls = { ...configJson }
@@ -64,7 +63,6 @@ root.render(
                                             </Route> 
                                         )
                                     })}
-                                    {/* <Route path="collectiontype" element={<CollectionType />} /> */}
                                 </Route>
                             </Route>
                             

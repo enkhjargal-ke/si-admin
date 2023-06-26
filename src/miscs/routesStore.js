@@ -4,9 +4,8 @@ import { AiOutlineUser } from "react-icons/ai"
 import { MdPermMedia } from "react-icons/md"
 import { IoMdSettings } from "react-icons/io"
 import { FaLeaf } from "react-icons/fa"
-import { GrAdd } from "react-icons/gr"
 import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
-import CollectionType from "pages/storefront/CollectionType/index"
+import CollectionType from "pages/storefront/CollectionType/handle/index"
 import Media from "pages/media/Index"
 import Users from 'pages/storefront/UsersPage/index';
 import Pages from "pages/storefront/pages/Index";
