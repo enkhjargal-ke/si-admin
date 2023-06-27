@@ -9,10 +9,7 @@ import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'hooks/useAuth';
 import Loading from 'miscs/Loading';
 import StoreRoute from "./StoreRoute"
-
 import configJson from './config.json'
-
-// import Report from 'pages/storefront/Report';
 
 window.urls = { ...configJson }
 
@@ -22,6 +19,7 @@ export const queryClient = new QueryClient({
             // staleTime: 12 * 60 * 60 * 1000, // 12h
             // cacheTime: 5000,
             // networkMode: 'always',
+            staleTime:0,
             refetchOnWindowFocus: false
         },
     },
@@ -33,12 +31,12 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
-                <BrowserRouter>
-                    <ThemeProvider>
-                        <Loading />
-                        <StoreRoute />
-                    </ThemeProvider>
-                </BrowserRouter>
+            <BrowserRouter>
+                <ThemeProvider>
+                    <Loading />
+                    <StoreRoute />
+                </ThemeProvider>
+            </BrowserRouter>
         </ProvideAuth>
         <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>

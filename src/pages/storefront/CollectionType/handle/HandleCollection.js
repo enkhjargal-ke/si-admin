@@ -7,7 +7,7 @@ import React, { useEffect } from 'react'
 const initial = { name: "", nameMn: "" }
 
 const HandleCollection = ({ selectName, selected, inputs }) => {
-    const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: initial})
+    const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: inputs ? initial : { name :"" } })
 
     useEffect(()=>{
         if(selected?.name) return reset(selected)
@@ -41,7 +41,7 @@ const HandleCollection = ({ selectName, selected, inputs }) => {
                     rules={{
                         required: "Контентийн нэр",
                         pattern: {
-                            value: inputs ? /^[a-zA-Z]+$/ : /^[a-zA-ZА-Яа-я0-9 ]+$/,
+                            value: inputs ? /^[a-zA-Z]+$/ : /^[a-zA-ZА-Яа-я0-9 ]/,
                             message:  inputs ? "Зөвхөн энгийн англи текст ашиглана зай авалгүйгээр ( Доорх Харагдах нэр хэсэгт монгол текст ээр нэрлэж болно )" : "Тэмдэгт ашиглаж болохгүй"
                         },
                     }}

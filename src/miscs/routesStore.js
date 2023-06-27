@@ -25,15 +25,15 @@ const groups = {
 export default [
     { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
 
-    {   name: 'Контент удирдах', contenttype: true, path: 'content-manager', icon: FaLeaf, group:"",
+    {   name: 'Контент бэлдэх',  contenttype: true, path: 'content-manager', icon: FaLeaf, group:"",
         subMenu: [
-            { name: 'Хуудас удирдах', path: '', icon: RiFileListLine, Component:Pages },
-            { name: '#', path: ':typeid',  Component:CollectionTypes },
+            { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
+            { name: '#',  path: ':typeid',  Component:CollectionTypes },
             { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
     {
-        name: 'Контент бэлдэх', contenttype: true, path: 'collectiontype', icon: RiLayoutFill, group:groups.plugin,
+        name: 'Контент удирдах', contenttype: true, path: 'collectiontype', icon: RiLayoutFill, group:groups.plugin,
         subMenu: [
             { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
             { name: '#', path: ':typeid', addbtn:true, Component:CollectionType },

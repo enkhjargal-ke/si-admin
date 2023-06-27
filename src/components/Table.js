@@ -110,7 +110,9 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 loading={isLoading}
                 title={btn
                     ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle>
-                    : () => <div ><ButtonComp style={{ fontSize: "12px", fontWeight: "500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp></div>}
+                    : () => <div >
+                        {data.length > 0 && <ButtonComp style={{ fontSize: "12px", fontWeight: "500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp>}
+                        </div>}
                 columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })),
                 { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }
                 ]}
@@ -119,7 +121,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 onRow={(record) => {
                     return { onDoubleClick: () => handle(true, 'edit', record) };
                 }}
-                rowKey={(record) => record.id}
+                rowKey={(record) => record.key}
                 size='medium'
                 // bordered
                 // sorter={(items) => console.log(items)}

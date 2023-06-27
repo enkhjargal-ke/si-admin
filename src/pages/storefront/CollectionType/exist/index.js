@@ -1,27 +1,38 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import TableComponent from 'components/Table';
-import useCustomSearchParams from "miscs/CustomSearchParams";
+import request from 'miscs/request';
+import { useQuery } from '@tanstack/react-query';
 import Header from 'components/layouts/Header'
 
 const index = () => {
   const navigate = useNavigate()
-  const { typeid } = useParams()
-  const [search, setSearch] = useCustomSearchParams()
-  console.log(typeid, "typeid-->")
+  const { typeid, storeid } = useParams()
+  const { isFetched, data = {} } = useQuery( { queryKey: ['test', typeid], queryFn:  () => request({ url: `test?web_id=${storeid}&id=${typeid}` }) } )
+  const { isLoading, isFetched:childFetch, data:childData = [] } = useQuery( { queryKey: [typeid], queryFn:  () => request({ url: `test?web_id=${storeid}&parent_id=${typeid}` })  } )
+  const [ tableData, setTableData ] = useState([])
+  const [ columns, setColumns ] = useState([])
+
   const Handle = () => {
-    console.log("zeze")
-    navigate('2')
+    navigate('create')
   }
+
+  useEffect(() =>{
+    setColumns(data?.data?.map(item => ({ title: item.nameMn||item.name, dataIndex:item.name, key:item.name }))??[])
+  },[typeid, isFetched])
+
+  useEffect(() =>{
+    setTableData(childData?.filter(item=> item.data && item.data )?.map(item=> ({ ...item.data }))??[])
+  },[typeid, childFetch])
 
   return (
     <div>
-      <Header title={search.name} onClick={Handle} btntext="Шинэ мэдээлэл оруулах" />
+      <Header title={data?.name??`hehe`} onClick={Handle} btntext="Шинэ мэдээлэл оруулах" />
       <TableComponent
-        // isLoading={isLoading}
+        isLoading={isLoading}
         // handle={handle}
-        data={[]}
-        TableData={Items}
+        data={tableData}
+        TableData={{ columns: columns }}
       />
     </div>
   )
@@ -29,86 +40,7 @@ const index = () => {
 
 export default index
 
-const Items = {
-  columns: [
-    {
-      title: 'Нэр',
-      dataIndex: 'firstName',
-      key: 'firstName',
-    },
-    {
-      title: 'И-мэйл хаяг',
-      dataIndex: 'email',
-      key: 'email',
-    },
-    {
-      title: 'Утасны дугаар',
-      dataIndex: 'phoneNumber',
-      key: 'phoneNumber',
-    },
-    {
-      title: 'Хэрэглэгчийн төрөл',
-      dataIndex: 'roles',
-      key: 'roles',
-    },
-  ]
-}
-
-const segment = {
-  parent_id:"3333",
-  id: "1",
-  name: "heeey2222",
-  data: [
-    {
-      "type": "text-short",
-      "name": "title"
-    },
-    {
-      "type": "text-long",
-      "name": "description"
-    },
-    {
-      "type": "richtext",
-      "name": "bodyCont"
-    }
-  ]
-}
-
-const datas = [
-  {
-    id: "1",
-    name: "heeey2222",
-    data: [
-      {
-        "type": "text-short",
-        "name": "title"
-      },
-      {
-        "type": "text-long",
-        "name": "description"
-      },
-      {
-        "type": "richtext",
-        "name": "bodyCont"
-      }
-    ]
-  },
-  {
-    id: "2",
-    name: "heeey",
-    data: [
-      {
-        "type": "text-short",
-        "name": "title"
-      },
-      {
-        "type": "text-long",
-        "name": "description"
-      },
-      {
-        "type": "richtext",
-        "name": "bodyCont"
-      }
-    ]
-  }
-]
+// export const existLoader =  async ({ params }) => {
+//   console.log(params)
+//   return params
+// }

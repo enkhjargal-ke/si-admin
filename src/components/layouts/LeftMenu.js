@@ -15,7 +15,6 @@ const LeftMenu = ({ menuData, store }) => {
   const { user } = useAuth()
   const { storeid } = useParams();
   const [ open, setOpen ] = useState(false);
-
   const [ popover, setPopover ] = useState(false)
 
   useEffect(()=>{
@@ -45,8 +44,8 @@ const LeftMenu = ({ menuData, store }) => {
               <div className='name'>{user?.firstName}</div>
               <div className='role'>Web Owner</div>
             </div>
-
           </div>
+          
           <Popover open={popover} onOpenChange={e=>setPopover(e)} placement="bottomRight" content={()=>Content(setPopover)} trigger="click">
             <FiSettings />
           </Popover>

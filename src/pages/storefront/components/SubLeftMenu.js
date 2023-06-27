@@ -6,61 +6,20 @@ import { useParams, NavLink } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'
 
-const datas = [
-  {
-    id: "1",
-    name: "heeey2222",
-    data: [
-      {
-        "type": "text-short",
-        "name": "title"
-      },
-      {
-        "type": "text-long",
-        "name": "description"
-      },
-      {
-        "type": "richtext",
-        "name": "bodyCont"
-      }
-    ]
-  },
-  {
-    id: "2",
-    name: "heeey",
-    data: [
-      {
-        "type": "text-short",
-        "name": "title"
-      },
-      {
-        "type": "text-long",
-        "name": "description"
-      },
-      {
-        "type": "richtext",
-        "name": "bodyCont"
-      }
-    ]
-  }
-]
-
 const SubLeftMenu = ({ data }) => {
   const { storeid } = useParams();
-  const { isLoading, data:CollectionData } = useQuery({ queryKey: ['test'], queryFn: () => request({ url: `test?web_id=${storeid}` }) })
+  const { isLoading, isRefetching, data: CollectionData = [] } = useQuery({ queryKey: ['test'], queryFn: () => request({ url: `test?web_id=${storeid}` }) })
   const [menuData, setMenuData] = useState({});
-
-  console.log(CollectionData, "heey --->")
 
   useEffect(() => {
     setMenuData(() =>{
       if(data.contenttype){
-        return { ...data, subMenu: [...data.subMenu, ...datas] }
+        return { ...data, subMenu: [...data.subMenu, ...CollectionData] }
       }else{
         return data
       }
     })
-  }, [data])
+  }, [data, isLoading, isRefetching])
 
   return (
     <Container >
@@ -81,7 +40,8 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
   if (Data.id) {
     return (
       <NavLink
-        to={`/webspaces/${storeid}/${parentPath}/${Data.id}?name=${Data.name}`}
+      // ?name=${Data.name}
+        to={`/webspaces/${storeid}/${parentPath}/${Data.id}`}
         className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} 
       >
         <BsDot /><span className='text'>{Data.name}</span>

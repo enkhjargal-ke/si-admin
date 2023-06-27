@@ -8,11 +8,11 @@ import { VscAdd } from "react-icons/vsc"
 import { IoMdAdd } from "react-icons/io"
 import SelectComponent from "pages/storefront/CollectionType/handle/SelectComponent";
 import styled from "styled-components";
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import request from "miscs/request"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
-import { useParams } from "react-router-dom"
+import { useParams, useNavigate } from "react-router-dom"
 import Table from "components/library/Table"
 import { ActionButtons } from "components/TableActions";
 import useCustomSearchParams from "miscs/CustomSearchParams";
@@ -22,25 +22,36 @@ import { MdEdit } from "react-icons/md"
 import { IoMdCheckmark } from "react-icons/io"
 import Button from 'components/library/Button';
 
+
 const CollectionType = () => {
-    const { typeid } = useParams()
-    console.log(typeid, "typeid-->")
-    const { storeid } = useParams()
-    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `test`, method: "post", body: body }) })
-    const [ search, setSearch ] = useCustomSearchParams()
+    const { typeid, storeid } = useParams()
+    const navigate = useNavigate()
+    const [ temp, setTemp ] = useCustomSearchParams()
+    // put ni ajillahgui bn
+    const { mutate } = useMutation({ mutationFn: (body) => request({ url: `test${typeid !== "new"? `/${typeid}` : ``}`, method: typeid !== "new" ? "put" : "post", body: body }) })
+    const [ search, setSearch ] = useState({})
     const [dataSource, setDataSource] = useState([])
     const [modalOpen, setModalOpen] = useState(false);
     const [selectModal, setSelectModal] = useState(false)
     const [selectedInp, setSelectedInp] = useState({})
-    
-    console.log(typeid)
+    const { isFetched, data:CollectionData = {}} = useQuery( { queryKey: ['test', typeid], queryFn: typeid !== "new" ? () => request({ url: `test?web_id=${storeid}&id=${typeid}` }) : () => false } )
 
-    useEffect(() => {
-        if (search.fromMenu === "true") {
-            setModalOpen(true)
+    useEffect(() =>{
+        if(typeid !== "new"){
+            setSearch(CollectionData)
+            setDataSource(CollectionData?.data)
+        }else{
             setSearch({})
+            setDataSource([])
         }
-    }, [search])
+    },[isFetched, typeid])
+    
+    useEffect(() => {
+        if (temp.fromMenu === "true") {
+            setModalOpen(true)
+            setTemp({})
+        }
+    }, [temp])
 
     const selectName = (data, exist) => {
         setSearch(data)
@@ -59,13 +70,12 @@ const CollectionType = () => {
     }
 
     const SubmitHandle = () => {
-        console.log({ name: search.name, data: dataSource, web_id:storeid })
-        mutate({ name: search.name, data: dataSource, web_id:storeid },
+        mutate( typeid !== "new"? { name: search.name} : { name: search.name, data: dataSource, web_id:storeid },
             {
                 onSuccess: (data) => {
-                    console.log(data)
                     messageAlert("Амжилттай хадгалагдлаа");
                     queryClient.refetchQueries({ queryKey: ['test'] })
+                    navigate(`/webspaces/${storeid}/collectiontype/${data?.id}`)
                 },
             }
         )

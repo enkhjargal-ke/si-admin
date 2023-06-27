@@ -4,6 +4,7 @@ import messageAlert from './MessageAlert';
 import Axios from "axios"
 
 export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={} }) => {
+    console.log("------------------------------------>>>>")
     const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
     const token = { headers: { authorization:`Bearer ${session.accessToken.jwtToken}`, ...headerBody } }
 
@@ -39,5 +40,9 @@ export const afterSuccess = (props) =>{
         queryClient.setQueryData([props.id], old => [...old.filter(item => item.id !== props.dataid)])
         messageAlert("Амжилттай устгагдлаа");
     }
+}
+
+export const useReFetch = (querykey, spec) =>{
+    queryClient.refetchQueries({ queryKey: [querykey, spec??''] })
 }
 
