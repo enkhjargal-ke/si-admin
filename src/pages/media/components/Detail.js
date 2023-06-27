@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import styled from "styled-components";
 import Svg from '../svg'
+import ReactCrop from 'react-image-crop';
+import 'react-image-crop/dist/ReactCrop.css';
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
@@ -8,7 +10,78 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
+function toDataURL(url, callback) {
+    var xhr = new XMLHttpRequest();
+    xhr.onload = function () {
+        var reader = new FileReader();
+        reader.onloadend = function () {
+            callback(reader.result);
+        }
+        reader.readAsDataURL(xhr.response);
+    };
+    xhr.open('GET', url);
+    xhr.responseType = 'blob';
+    xhr.send();
+}
+
 const Detail = ({ detail, hideThis, setDetail }) => {
+    const [src, setSrc] = useState(null);
+    const [image, setImage] = useState(null);
+    const [crop, setCrop] = useState({ aspect: 16 / 9 });
+    const [output, setOutput] = useState(null);
+
+    console.log(image);
+
+    const selectImage = (file) => {
+        // console.log(file);
+        // toDataURL(file.url, function(dataUrl) {
+        //     const sanitizedUrl = dataUrl.replace(`data:text/html`, 'data:image/png')
+        //     console.log('RESULT:', sanitizedUrl)
+        //     setSrc(sanitizedUrl)
+        //     })
+        // setSrc(URL.createObjectURL(file));
+        // setSrc(file);
+        const reader = new FileReader()
+        reader.readAsBinaryString(file)
+        reader.onload = function () {
+            const string = btoa(reader.result)
+            setSrc(string)
+            console.log(string, 'reader result')
+        }
+    };
+
+    const cropImageNow = () => {
+        const canvas = document.createElement('canvas');
+        const scaleX = image.naturalWidth / image.width;
+        const scaleY = image.naturalHeight / image.height;
+        canvas.width = crop.width;
+        canvas.height = crop.height;
+        const ctx = canvas.getContext('2d');
+
+        const pixelRatio = window.devicePixelRatio;
+        canvas.width = crop.width * pixelRatio;
+        canvas.height = crop.height * pixelRatio;
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        ctx.imageSmoothingQuality = 'high';
+
+        ctx.drawImage(
+            image,
+            crop.x * scaleX,
+            crop.y * scaleY,
+            crop.width * scaleX,
+            crop.height * scaleY,
+            0,
+            0,
+            crop.width,
+            crop.height,
+        );
+
+        // Converting to base64
+        const base64Image = canvas.toDataURL('image/jpeg');
+        setOutput(base64Image);
+    };
+    console.log(crop);
+
     return (
         <Container>
             <div className="main-wrap">
@@ -18,12 +91,25 @@ const Detail = ({ detail, hideThis, setDetail }) => {
                         <div className="text">Details</div>
                         <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
                     </div>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                            selectImage(e.target.files[0]);
+                        }}
+                    />
                     <div className="main">
                         <div className="left">
                             <article className='ghost'>
                                 <div className='image_sector'>
                                     <div className='box'>
-                                        <img src="https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt='img' />
+                                        <ReactCrop src={src} onComplete={(e) => {
+                                            const img = document.querySelector('#cropInstance')
+                                            setImage(img)
+                                        }}
+                                            crop={crop} onChange={c => setCrop(c)}>
+                                            <img id="cropInstance" src={`data:image/png;base64, ${src}`} alt='img' />
+                                        </ReactCrop>
                                     </div>
                                 </div>
                             </article>
@@ -39,8 +125,10 @@ const Detail = ({ detail, hideThis, setDetail }) => {
                                     <option selected>Media Library</option>
                                 </select>
                             </div>
+                            <button onClick={cropImageNow}>Crop</button>
                         </div>
                     </div>
+                    <div>{output && <img src={output} />}</div>
                     <div className="footer">
                         <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
                         <PrimaryButton onClick={() => hideThis()}>Finish</PrimaryButton>
