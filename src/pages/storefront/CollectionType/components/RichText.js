@@ -13,7 +13,7 @@ const RichText = ({ setChange, name }) => {
 export default RichText
 
 const Container = styled.div`
-    padding-top:100px;
+    // padding-top:30px;
     .ql-container {
         border-bottom-left-radius: 0.5em;
         border-bottom-right-radius: 0.5em;

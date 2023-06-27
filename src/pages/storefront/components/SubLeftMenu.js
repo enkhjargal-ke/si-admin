@@ -51,7 +51,6 @@ const SubLeftMenu = ({ data }) => {
   const [menuData, setMenuData] = useState({});
 
   console.log(CollectionData, "heey --->")
-  console.log(CollectionData)
 
   useEffect(() => {
     setMenuData(() =>{

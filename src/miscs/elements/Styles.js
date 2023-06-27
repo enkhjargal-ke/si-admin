@@ -109,12 +109,11 @@ export const AppWrapperStyle = styled.div`
         .main_sector{
             padding:0px ${props=>props.child?`0`:props.theme.mainPadding}px;
             width:calc(100% - ${props => props.theme.leftMenuWidth}px);
-            // overflow-y:scroll;
             max-height:100%;
             overflow-y: scroll;
-            ::-webkit-scrollbar {
-                display: none;
-            }
+            // ::-webkit-scrollbar {
+            //     display: none;
+            // }
         }
       }
   }

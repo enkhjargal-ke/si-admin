@@ -22,8 +22,6 @@ import { MdEdit } from "react-icons/md"
 import { IoMdCheckmark } from "react-icons/io"
 import Button from 'components/library/Button';
 
-
-
 const CollectionType = () => {
     const { typeid } = useParams()
     console.log(typeid, "typeid-->")
@@ -204,7 +202,7 @@ const columns = [
             return (
                 <Render>
                     <img src={`${data.icon}`} alt="icon" />
-                    {data.description || item}
+                    {data.nameMn || item}
                 </Render>
             )
         }

@@ -79,18 +79,31 @@ const HandleContent = () => {
         Буцах
       </div>
       <Header title="Шинэ мэдээлэл оруулах" onClick={clickHandle} />
-      <WrapperBox padding="25px">
+      <WrapperBox padding="25px" className='wrap_box'>
         {segment.data.map((el, ind) => {
           const Find = dataInputs.find(item => item.type === el.type)
           if (!Find) return null
           return (
-            <div key={ind}>
+            <React.Fragment key={ind} >
               {
                 el.type === "richtext"
                   ? <Find.Component setChange={setChange} label={el.name} name={el.name} />
-                  : <Find.Component rules={{ required: false }} label={el.name} name={el.name} control={control} />
+                  : <div className='rows'><Find.Component rules={{ required: false }} label={el.name} name={el.name} control={control} /></div> 
               }
-            </div >
+            </React.Fragment >
+          )
+        })}
+        {segment.data.map((el, ind) => {
+          const Find = dataInputs.find(item => item.type === el.type)
+          if (!Find) return null
+          return (
+            <React.Fragment key={ind} >
+              {
+                el.type === "richtext"
+                  ? <></>
+                  : <div className='rows'><Find.Component rules={{ required: false }} label={el.name} name={el.name} control={control} /></div> 
+              }
+            </React.Fragment >
           )
         })}
       </WrapperBox>
@@ -102,6 +115,14 @@ const HandleContent = () => {
 export default HandleContent
 
 const Container = styled.div`
+  .wrap_box{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    .rows{
+      width:calc( 50% - 25px);
+    }
+  }
   .back_head{
     padding-top:15px;
     display:flex;

@@ -36,9 +36,11 @@ const Container = styled.div`
     display:flex;
     .child_sector{
         padding:0px ${props=> props.theme.mainPadding}px;
+        padding-bottom:25px;
         width:calc(100% - ${props => props.theme.leftMenuWidth}px);
         max-height:100%;
-        mni-height:100%;
+        min-height:100%;
+        overflow-y:scroll;
     }
 
 `

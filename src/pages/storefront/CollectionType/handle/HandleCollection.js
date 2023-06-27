@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form"
 import Button from 'components/library/Button';
 import React, { useEffect } from 'react'
 
-const initial = { name: "", description: "" }
+const initial = { name: "", nameMn: "" }
 
 const HandleCollection = ({ selectName, selected, inputs }) => {
     const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: initial})
@@ -42,7 +42,7 @@ const HandleCollection = ({ selectName, selected, inputs }) => {
                         required: "Контентийн нэр",
                         pattern: {
                             value: inputs ? /^[a-zA-Z]+$/ : /^[a-zA-ZА-Яа-я0-9 ]+$/,
-                            message:  inputs ? "Зөвхөн энгийн англи текст ашиглана зай авалгүйгээр ( Доорх Тайлбар хэсэгт монгол текст ээр нэрлэж болно )" : "Тэмдэгт ашиглаж болохгүй"
+                            message:  inputs ? "Зөвхөн энгийн англи текст ашиглана зай авалгүйгээр ( Доорх Харагдах нэр хэсэгт монгол текст ээр нэрлэж болно )" : "Тэмдэгт ашиглаж болохгүй"
                         },
                     }}
                     value={state?.name}
@@ -51,13 +51,13 @@ const HandleCollection = ({ selectName, selected, inputs }) => {
                 />
 
                 {inputs && <TextInput
-                    name="description"
-                    label="Тайлбар"
+                    name="nameMn"
+                    label="Харагдах нэр"
                     control={control}
                     rules={{ required: false }}
-                    value={state?.description}
-                    error={errors.description}
-                    placeholder="Тайлбар"
+                    value={state?.nameMn}
+                    error={errors.nameMn}
+                    placeholder="Харагдах нэр"
                 />}
                 <div className='button_par'>
                     <Button size="large" htmlType="submit" type="primary">Хадгалах</Button>

@@ -34,7 +34,9 @@ const StoreRoute = () => {
                                 </Route>
                         )
                     })}
+                    <Route path="profile" element={<ProfilePage />} />
                 </Route>
+                
             </Route>
 
             <Route path="/" element={<PrivateRoute />}>

@@ -2,6 +2,7 @@ import TextInput from 'components/Inputs/TextInput';
 import Button from 'components/library/Button';
 import { HeadTitle } from 'miscs/elements/Styles';
 import React, { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
 // import InputPassword from 'components/Inputs/InputPassword';
@@ -11,6 +12,7 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 
 const ProfilePage = () => {
+    const { storeid } = useParams()
     const { user } = useAuth();
     const { handleSubmit, control, formState: { errors, isDirty }, watch, reset } = useForm({
         defaultValues: initial
@@ -33,7 +35,7 @@ const ProfilePage = () => {
 
 
     return (
-        <Container>
+        <Container padding={storeid}>
             <form onSubmit={handleSubmit(submitHandle)}>
                 <HeadTitle><div className='text'>{user?.firstName}</div>
                     <Button
@@ -129,41 +131,42 @@ const ProfilePage = () => {
 export default ProfilePage;
 
 const Container = styled.div`
-.top-title{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 30px;
-    .text{
-        font-weight: 600;
-        font-size: ${props => props.theme.fs4};
+    ${props=>props.padding? `padding:0px 56px;`: ``}
+    .top-title{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        .text{
+            font-weight: 600;
+            font-size: ${props => props.theme.fs4};
+        }
     }
-}
-.profile-wrap{
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    padding-bottom: 30px;
-    .wrap{
-        border: 1px solid rgba(5, 5, 5, 0.06);
-        border-radius: 15px;
-        padding: 30px 30px 15px 30px;
+    .profile-wrap{
         display: flex;
         flex-direction: column;
         gap: 30px;
-        background: ${props => props.theme.background};
-        h3{
-            text-transform: uppercase;
-            font-size: ${props => props.theme.fs2};
-        }
-        .inpt-wrap{
+        padding-bottom: 30px;
+        .wrap{
+            border: 1px solid rgba(5, 5, 5, 0.06);
+            border-radius: 15px;
+            padding: 30px 30px 15px 30px;
             display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            .inpt{
-                width: calc((100% - 20px) / 2);
+            flex-direction: column;
+            gap: 30px;
+            background: ${props => props.theme.background};
+            h3{
+                text-transform: uppercase;
+                font-size: ${props => props.theme.fs2};
+            }
+            .inpt-wrap{
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+                .inpt{
+                    width: calc((100% - 20px) / 2);
+                }
             }
         }
     }
-}
 `

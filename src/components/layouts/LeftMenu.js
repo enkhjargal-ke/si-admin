@@ -9,12 +9,14 @@ import groupBy from 'miscs/GroupBy'
 import { HiOutlineInformationCircle } from "react-icons/hi"
 
 const LeftMenu = ({ menuData, store }) => {
-  const [ data, setData ] = useState()
+  const [ data, setData ] = useState({});
   const ref1 = useRef(null);
   const ref2 = useRef(null);
   const { user } = useAuth()
   const { storeid } = useParams();
   const [ open, setOpen ] = useState(false);
+
+  const [ popover, setPopover ] = useState(false)
 
   useEffect(()=>{
     setData(groupBy(menuData, "group"))
@@ -45,7 +47,7 @@ const LeftMenu = ({ menuData, store }) => {
             </div>
 
           </div>
-          <Popover placement="bottomRight" content={Content} trigger="click">
+          <Popover open={popover} onOpenChange={e=>setPopover(e)} placement="bottomRight" content={()=>Content(setPopover)} trigger="click">
             <FiSettings />
           </Popover>
         </div>
@@ -83,13 +85,15 @@ const LeftMenu = ({ menuData, store }) => {
 
 export default LeftMenu
 
-const Content = () => {
+const Content = (setPopover) => {
   let navigate = useNavigate()
   const { signOut } = useAuth()
 
   const linkHandle = async ({ out }) => {
     if (!out) {
-      navigate('/profile')
+      navigate('profile')
+      setPopover(false)
+      // end zas 2 uulan deer ni haragdadgaar
     } else {
       const { success } = await signOut()
       if (success) {
