@@ -8,24 +8,15 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const Folder = ({ setOpen }) => {
-    const wrapperRef = React.useRef();
-    const handleClose = (e) => {
-        if (wrapperRef.current === e.target) {
-            wrapperRef.current.classList.add("hide");
-            setTimeout(() => {
-                setOpen(false);
-            }, 400);
-        }
-    };
+const Folder = ({ hideThis }) => {
     return (
-        <Container ref={wrapperRef} onClick={handleClose}>
+        <Container>
             <div className="main-wrap">
                 <div className="overlay"></div>
                 <div className="main-content">
                     <div className="title">
                         <div className="text">Add new assets</div>
-                        <div className="close" onClick={() => setOpen(false)}><Svg name="close" color={textColor} /></div>
+                        <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
                     </div>
                     <div className="body">
                         <div className="input-wrap">
@@ -40,8 +31,8 @@ const Folder = ({ setOpen }) => {
                         </div>
                     </div>
                     <div className="footer">
-                        <SecondaryButton onClick={() => setOpen(false)}>Cancel</SecondaryButton>
-                        <PrimaryButton>Create</PrimaryButton>
+                        <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
+                        <PrimaryButton onClick={hideThis}>Create</PrimaryButton>
                     </div>
                 </div>
             </div>
