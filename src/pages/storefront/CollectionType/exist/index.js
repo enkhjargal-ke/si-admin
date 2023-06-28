@@ -9,7 +9,7 @@ const index = () => {
   const navigate = useNavigate()
   const { typeid, storeid } = useParams()
   const { isFetched, data = {} } = useQuery( { queryKey: ['test', typeid], queryFn:  () => request({ url: `test?web_id=${storeid}&id=${typeid}` }) } )
-  const { isLoading, isFetched:childFetch, data:childData = [] } = useQuery( { queryKey: [typeid], queryFn:  () => request({ url: `test?web_id=${storeid}&parent_id=${typeid}` })  } )
+  const { isLoading, isFetched:childFetch, data:childData = [] } = useQuery( { queryKey: [typeid], queryFn:  () => request({ url: `test?web_id=${storeid}&parent_id=${typeid}` }), enabled:isFetched  } )
   const [ tableData, setTableData ] = useState([])
   const [ columns, setColumns ] = useState([])
 
