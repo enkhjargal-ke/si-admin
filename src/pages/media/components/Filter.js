@@ -5,22 +5,58 @@ import Svg from '../svg'
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
 const borderColor = "rgb(234, 234, 239)"
+const lightTextColor = "#666688"
+const secondaryColor = '#4db9aa1a'
 
-const Filter = ({ media, grid, handleSetSelected, detectSelected, toggleClass }) => {
+const Filter = ({ grid, toggleClass }) => {
+    const [sortActive, setSortActive] = React.useState(false)
+    const [filterActive, setFilterActive] = React.useState(false)
+    const toggleSort = () => {
+        setFilterActive(false)
+        if (sortActive === true)
+            setSortActive(false)
+        else
+            setSortActive(true)
+    }
+    const toggleFilter = () => {
+        setSortActive(false)
+        if (filterActive === true)
+            setFilterActive(false)
+        else
+            setFilterActive(true)
+    }
     return (
         <Container>
             <div className="wrap">
                 <div className="box">
-                    {detectSelected(media) ? (
-                        <div className="selected_sign" onClick={() => handleSetSelected(media)}>
-                            <Svg name="check" size="24px" />
-                        </div>
-                    ) : (
-                        <div className="selected" onClick={() => handleSetSelected(media)}></div>
-                    )}
+                    <div className="selected"></div>
                 </div>
-                <div className="box"><p>Sort by</p></div>
-                <div className="box"><p>Filters</p></div>
+                <div className="box sort">
+                    <p onClick={toggleSort}>Sort by</p>
+                    {sortActive && <div className="sort-wrap">
+                        <div className="list active">Most recent uploads</div>
+                        <div className="list">Oldest uploads</div>
+                    </div>}
+                </div>
+                <div className="box filter">
+                    <p onClick={toggleFilter}>Filters</p>
+                    {filterActive && <div className="filter-wrap">
+                        <div className="list active">
+                            <select>
+                                <option>CreatedAt</option>
+                                <option>CreatedAt</option>
+                                <option>CreatedAt</option>
+                            </select>
+                        </div>
+                        <div className="list">
+                            <select>
+                                <option>Other</option>
+                                <option>Other</option>
+                                <option>other</option>
+                            </select>
+                        </div>
+                    </div>}
+                </div>
             </div>
             <div className="wrap">
                 <div className="box" onClick={toggleClass}>
@@ -41,7 +77,7 @@ const Filter = ({ media, grid, handleSetSelected, detectSelected, toggleClass })
 export default Filter
 
 const Container = styled.div`
-display: flex;
+    display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
@@ -96,6 +132,66 @@ display: flex;
                 border-radius: 4px;
                 z-index: 1;
                 border: 1px solid ${borderColor};
+            }
+            &.sort{
+                position: relative;
+                .sort-wrap{
+                    position: absolute;
+                    background: white;
+                    top: 35px;
+                    left: 0;
+                    padding: 5px;
+                    width: 200px;
+                    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+                    border-radius: 4px;
+                    .list{
+                        width: 100%;
+                        padding: 10px;
+                        color: ${lightTextColor};
+                        border-radius: 4px;
+                        font-size: 13px;
+                        width: 100%;
+                        &.active{
+                            background: ${secondaryColor};
+                            color: ${textColor};
+                            font-weight: 500;
+                        }
+                    }
+                }
+            }
+            &.filter{
+                position: relative;
+                .filter-wrap{
+                    position: absolute;
+                    background: white;
+                    top: 35px;
+                    left: 0;
+                    padding: 5px;
+                    width: 300px;
+                    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+                    border-radius: 4px;
+                    .list{
+                        width: 100%;
+                        padding: 10px;
+                        color: ${lightTextColor};
+                        border-radius: 4px;
+                        font-size: 13px;
+                        select{
+                            width: 100%;
+                            padding: 0;
+                            border: none;
+                            background: transparent;
+                            &:focus{
+                                outline: none;
+                            }
+                        }
+                        &.active{
+                            background: ${secondaryColor};
+                            color: ${textColor};
+                            font-weight: 500;
+                        }
+                    }
+                }
             }
         }
     }

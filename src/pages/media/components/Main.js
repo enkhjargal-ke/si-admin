@@ -2,6 +2,9 @@ import React from "react";
 import styled from "styled-components";
 import Svg from '../svg'
 import Pagination from "../components/Pagination";
+import Filter from "./Filter";
+import List from "./List";
+import Grid from "./Grid";
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
@@ -10,7 +13,7 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFinish, setDetail }) => {
+const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFinish, setDetail, media, setDetailInfo, setFolderModal, setMove }) => {
     const folder = [
         {
             title: "test",
@@ -32,27 +35,35 @@ const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFi
             ]
         },
     ]
-    const media = [
-        {
-            id: 1,
-            url: "https://images.pexels.com/photos/4901984/pexels-photo-4901984.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        },
-        {
-            id: 2,
-            url: "https://images.pexels.com/photos/9354562/pexels-photo-9354562.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        },
-        {
-            id: 3,
-            url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        },
-        {
-            id: 4,
-            url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        }
-    ]
+    // const media = [
+    //     {
+    //         id: 1,
+    //         url: "https://images.pexels.com/photos/4901984/pexels-photo-4901984.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+    //     },
+    //     {
+    //         id: 2,
+    //         url: "https://images.pexels.com/photos/9354562/pexels-photo-9354562.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+    //     },
+    //     {
+    //         id: 3,
+    //         url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+    //     },
+    //     {
+    //         id: 4,
+    //         url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+    //     }
+    // ]
 
     const [activeTab, setActiveTab] = React.useState(0);
     const [isHovered, setIsHovered] = React.useState(null);
+    const [grid, setGrid] = React.useState(false)
+
+    const toggleClass = () => {
+        if (grid === true)
+            setGrid(false);
+        else
+            setGrid(true);
+    };
     const handleMouseEnter = (i) => {
         setIsHovered(i);
     };
@@ -77,8 +88,6 @@ const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFi
         });
         return tmp;
     };
-
-
     return (
         <Container ref={wrapperRef} onClick={handleClose}>
             <div className="main-wrap">
@@ -95,70 +104,28 @@ const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFi
                                 <div className={`tab ${activeTab === 1 && "active"}`} onClick={() => { setActiveTab(1) }}>Selected ({selected.length})</div>
                             </div>
                             <div className="button-wrap">
-                                <Button onClick={() => setIsUploadMode(true)}>Add more assets</Button>
+                                <Button onClick={() => setFolderModal(true)}>Шинэ хавтас үүсгэх</Button>
+                                <PrimaryButton onClick={() => setIsUploadMode(true)}>Шинэ файл нэмэх</PrimaryButton>
                             </div>
                         </div>
                         {activeTab === 0 && (
                             <div className="media-modal">
-                                {folder.length > 0 &&
-                                    <div className="folder-wrap">
-                                        <h5>Хавтас ({folder.length})</h5>
-                                        <div className="folders">
-                                            {folder.map((data, i) => (
-                                                <div className='folder_card' key={i}>
-                                                    <div className="icon">
-                                                        <Svg name="folder" color="#6CB7F1" size="24px" />
-                                                    </div>
-                                                    <div className='info'>
-                                                        <h5>{data.title}</h5>
-                                                        <p>{data.folder.length > 0 ? data.folder.length : "0"} хавтас, {data.assets.length > 0 ? data.assets.length : "0"} зураг</p>
-                                                    </div>
-                                                </div>
-                                            ))}
+                                <Filter toggleClass={toggleClass} grid={grid} handleSetSelected={handleSetSelected} />
+                                <div className="body">
+                                    {selected.length > 0 &&
+                                        <div className="checkbox-wrap">
+                                            <p>1 folder - 1 assets</p>
+                                            <DeleteButton>Delete</DeleteButton>
+                                            <Button onClick={() => setMove(true)}>Move</Button>
                                         </div>
-                                        <div className="hr"></div>
-                                    </div>
+                                    }
+                                </div>
+                                {grid !== false
+                                    ?
+                                    <List handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={media} />
+                                    :
+                                    <Grid handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={media} folder={folder} setDetailInfo={setDetailInfo} />
                                 }
-                                {media.length > 0 &&
-                                    <div className="media-wrap">
-                                        <div className="assets">
-                                            <h5>Зураг ({media.length})</h5>
-                                            <div className="files">
-                                                {media.map((data, i) => (
-                                                    <div className='img_cards' onMouseEnter={() => handleMouseEnter(i)} onMouseLeave={handleMouseLeave}  key={i}>
-                                                        {detectSelected(data) ? (
-                                                            <div className="selected_sign" onClick={() => handleSetSelected(data)}>
-                                                                <Svg name="check" size="24px" />
-                                                            </div>
-                                                        ) : (
-                                                            <div className="selected" onClick={() => handleSetSelected(data)}></div>
-                                                        )}
-                                                        {i === isHovered &&
-                                                            <div className="edit" onClick={() => setDetail(true)}>
-                                                                <Svg name="edit" size="16px" />
-                                                            </div>}
-                                                        <article className='ghost'>
-                                                            <div className='image_sector'>
-                                                                <div className='box'>
-                                                                    <img src={data.url} alt='img' />
-                                                                </div>
-                                                            </div>
-                                                            <div className='info_sector'>
-                                                                <div className='info'>
-                                                                    <div className='name'>one.jpg</div>
-                                                                    <div className='file_size'>JPG - 600✕527</div>
-                                                                </div>
-                                                                <div className='tag_info'>
-                                                                    IMAGE
-                                                                </div>
-                                                            </div>
-                                                        </article>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </div>
-                                        <Pagination />
-                                    </div>}
                             </div>
                         )}
                         {activeTab === 1 && (
@@ -183,7 +150,7 @@ const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFi
                                                         <article className='ghost'>
                                                             <div className='image_sector'>
                                                                 <div className='box'>
-                                                                    <img src={data.url} alt='img' />
+                                                                    <img src={`data:image/png;base64, ${data}`} alt='img' />
                                                                 </div>
                                                             </div>
                                                             <div className='info_sector'>
@@ -303,6 +270,10 @@ const Container = styled.div`
                         border-bottom: 2px solid ${mainColor};
                         }
                     }
+                }
+                .button-wrap{
+                    display: flex;
+                    gap: 15px;
                 }
             }
             .media-modal{
@@ -447,11 +418,12 @@ const Container = styled.div`
                                             border-top-left-radius: 4px;
                                             border-top-right-radius: 4px;
                                             img{
-                                                argin: 0px;
+                                                margin: 0px;
                                                 padding: 0px;
-                                                max-height: 100%;
-                                                max-width: 100%;
-                                                object-fit: contain;
+                                                height: 100%;
+                                                width: 100%;
+                                                border-radius: 4px 4px 0 0;
+                                                object-fit: cover;
                                             }
                                         }
                                     }
@@ -540,4 +512,27 @@ font-weight: 700;
 cursor: pointer;
 font-size: 12px;
 background: ${mainColor};
+`
+
+const DeleteButton = styled.div`
+padding:10px 20px;
+align-items: center;
+width: fit-content;
+gap: 10px;
+display: flex;
+border-radius: 4px;
+background: #fcecea;
+color: #b72b1a;
+font-weight: 700;
+border: 1px solid rgb(245, 192, 184);
+cursor: pointer;
+font-size: 12px;
+svg{
+    path{
+        fill: ${mainColor};
+    }
+}
+&:hover{
+    background: white;
+}
 `

@@ -8,29 +8,37 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const Upload = ({ hideThis, setIsUploadMode, setSelected, selected }) => {
+const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, setMain }) => {
     const [images, setImages] = useState([])
+    const selectImage = (file) => {
+        // console.log(file);
+        // toDataURL(file.url, function(dataUrl) {
+        //     const sanitizedUrl = dataUrl.replace(`data:text/html`, 'data:image/png')
+        //     console.log('RESULT:', sanitizedUrl)
+        //     setSrc(sanitizedUrl)
+        //     })
+        // setSrc(URL.createObjectURL(file));
+        // setSrc(file);
+        const reader = new FileReader()
+        reader.readAsBinaryString(file)
+        reader.onload = function () {
+            const string = btoa(reader.result)
+            setImages([string])
+            console.log(string, 'reader result')
+        }
+    };
+
     const handleSubmit = (e) => {
-        const test = [
-            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-            "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-        ]
         try {
             // const { data: fileData } = e.target.files[0];
             // setImages(fileData);
             // setSelected(selected.concat(fileData));
-            // setIsUploadMode()
-            setImages(test)
+            setMedia([images])
+            setIsUploadMode()
         } catch (err) {
-            console.log(err, "aaaaa")
+            console.log(err, "err")
         }
     };
-
-    console.log(images, "images");
 
     return (
         <Container>
@@ -48,8 +56,10 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected }) => {
                                 <PrimaryButton onClick={() => setIsUploadMode(true)}>Add new assets</PrimaryButton>
                             </div>
                             <div className="input-wrap">
-                                <label>Хавтас үүсгэх</label>
-                                <input type="text" />
+                                <label>Location</label>
+                                <select>
+                                    <option selected>Media Library</option>
+                                </select>
                             </div>
                             <div className="files">
                                 {images.map((data, i) => (
@@ -57,7 +67,7 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected }) => {
                                         <article className='ghost'>
                                             <div className='image_sector'>
                                                 <div className='box'>
-                                                    <img src="https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt='img' />
+                                                    <img src={`data:image/png;base64, ${data}`} alt='img' />
                                                 </div>
                                             </div>
                                             <div className='info_sector'>
@@ -82,7 +92,9 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected }) => {
                                     id="file-input"
                                     key={Math.random()}
                                     className="file-input__input"
-                                    onChange={handleSubmit}
+                                    onChange={(e) => {
+                                        selectImage(e.target.files[0])
+                                    }}
                                 />
                                 <label className="file-input__label" htmlFor="file-input">
                                     <Svg name="add" color={mainColor} />
@@ -92,7 +104,7 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected }) => {
                         </div>}
                     <div className="footer">
                         <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        {images.length !== 0 && <PrimaryButton onClick={() => setIsUploadMode()}>Finish</PrimaryButton>}
+                        {images.length !== 0 && <PrimaryButton onClick={() => handleSubmit()}>Finish</PrimaryButton>}
                     </div>
                 </div>
             </div>
@@ -231,11 +243,12 @@ const Container = styled.div`
                                 border-top-left-radius: 4px;
                                 border-top-right-radius: 4px;
                                 img{
-                                    argin: 0px;
+                                    margin: 0px;
                                     padding: 0px;
-                                    max-height: 100%;
-                                    max-width: 100%;
-                                    object-fit: contain;
+                                    height: 100%;
+                                    width: 100%;
+                                    border-radius: 4px 4px 0 0;
+                                    object-fit: cover;
                                 }
                             }
                         }

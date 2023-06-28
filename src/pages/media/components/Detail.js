@@ -6,7 +6,6 @@ import 'react-image-crop/dist/ReactCrop.css';
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
-const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
@@ -24,7 +23,8 @@ function toDataURL(url, callback) {
     xhr.send();
 }
 
-const Detail = ({ detail, hideThis, setDetail }) => {
+const Detail = ({ detail, hideThis, setDetail, detailInfo, setMedia, setIsUploadMode }) => {
+    console.log(detailInfo, "aaa");
     const [src, setSrc] = useState(null);
     const [image, setImage] = useState(null);
     const [crop, setCrop] = useState({ aspect: 16 / 9 });
@@ -78,7 +78,9 @@ const Detail = ({ detail, hideThis, setDetail }) => {
 
         // Converting to base64
         const base64Image = canvas.toDataURL('image/jpeg');
-        setOutput(base64Image);
+        const sliceString = base64Image.slice(23)
+        setMedia([sliceString]);
+        setDetail()
     };
     console.log(crop);
 
@@ -91,24 +93,17 @@ const Detail = ({ detail, hideThis, setDetail }) => {
                         <div className="text">Details</div>
                         <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
                     </div>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => {
-                            selectImage(e.target.files[0]);
-                        }}
-                    />
                     <div className="main">
                         <div className="left">
                             <article className='ghost'>
                                 <div className='image_sector'>
                                     <div className='box'>
-                                        <ReactCrop src={src} onComplete={(e) => {
+                                        <ReactCrop src={detailInfo} onComplete={(e) => {
                                             const img = document.querySelector('#cropInstance')
                                             setImage(img)
                                         }}
                                             crop={crop} onChange={c => setCrop(c)}>
-                                            <img id="cropInstance" src={`data:image/png;base64, ${src}`} alt='img' />
+                                            <img id="cropInstance" src={`data:image/png;base64, ${detailInfo}`} alt='img' />
                                         </ReactCrop>
                                     </div>
                                 </div>
@@ -125,13 +120,12 @@ const Detail = ({ detail, hideThis, setDetail }) => {
                                     <option selected>Media Library</option>
                                 </select>
                             </div>
-                            <button onClick={cropImageNow}>Crop</button>
                         </div>
                     </div>
                     <div>{output && <img src={output} />}</div>
                     <div className="footer">
                         <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        <PrimaryButton onClick={() => hideThis()}>Finish</PrimaryButton>
+                        <PrimaryButton onClick={() => cropImageNow()}>Finish</PrimaryButton>
                     </div>
                 </div>
             </div>
@@ -237,11 +231,12 @@ const Container = styled.div`
                             border-top-left-radius: 4px;
                             border-top-right-radius: 4px;
                             img{
-                                argin: 0px;
+                                margin: 0px;
                                 padding: 0px;
-                                max-height: 100%;
-                                max-width: 100%;
-                                object-fit: contain;
+                                height: 100%;
+                                width: 100%;
+                                border-radius: 4px 4px 0 0;
+                                object-fit: cover;
                             }
                         }
                     }
