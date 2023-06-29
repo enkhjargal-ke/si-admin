@@ -5,6 +5,8 @@ import Pagination from "../components/Pagination";
 import Filter from "./Filter";
 import List from "./List";
 import Grid from "./Grid";
+import MainWrapper from "./MainWrapper";
+import Detail from "./Detail";
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
@@ -13,81 +15,40 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFinish, setDetail, media, setDetailInfo, setFolderModal, setMove }) => {
-    const folder = [
-        {
-            title: "test",
-            location: "media library",
-            folder: [
-                {
-                    title: "aaan",
-                    location: "media library/test"
-                }
-            ],
-            assets: 0
-        },
-        {
-            title: "qwerty",
-            location: "media library",
-            folder: 0,
-            assets: [
-                "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-            ]
-        },
-    ]
-    // const media = [
-    //     {
-    //         id: 1,
-    //         url: "https://images.pexels.com/photos/4901984/pexels-photo-4901984.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-    //     },
-    //     {
-    //         id: 2,
-    //         url: "https://images.pexels.com/photos/9354562/pexels-photo-9354562.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-    //     },
-    //     {
-    //         id: 3,
-    //         url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-    //     },
-    //     {
-    //         id: 4,
-    //         url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-    //     }
-    // ]
+const Main = ({ hideThis, setDetail, setDetailInfo, setIsUploadMode, selected, handleSetSelected, handleFinish, setFolderModal, setMove }) => {
+    const [activeTab, setActiveTab] = React.useState(0)
 
-    const [activeTab, setActiveTab] = React.useState(0);
-    const [isHovered, setIsHovered] = React.useState(null);
-    const [grid, setGrid] = React.useState(false)
-
-    const toggleClass = () => {
-        if (grid === true)
-            setGrid(false);
-        else
-            setGrid(true);
-    };
+    const [isHovered, setIsHovered] = React.useState(null)
     const handleMouseEnter = (i) => {
-        setIsHovered(i);
+        setIsHovered(i)
     };
     const handleMouseLeave = () => {
-        setIsHovered(null);
-    };
+        setIsHovered(null)
+    }
 
-    const wrapperRef = React.useRef();
+    const wrapperRef = React.useRef()
     const handleClose = (e) => {
         if (wrapperRef.current === e.target) {
-            wrapperRef.current.classList.add("hide");
+            wrapperRef.current.classList.add("hide")
             setTimeout(() => {
-                hideThis();
-            }, 400);
+                hideThis()
+            }, 400)
         }
     };
 
     const detectSelected = (img) => {
-        let tmp = false;
+        let tmp = false
         selected.map((inst) => {
-            if (inst.id === img.id) tmp = true;
-        });
-        return tmp;
+            if (inst._id === img._id) tmp = true
+        })
+        return tmp
     };
+
+    const handleEdit = (data) => {
+        setDetailInfo(data)
+        setDetail()
+    }
+
     return (
         <Container ref={wrapperRef} onClick={handleClose}>
             <div className="main-wrap">
@@ -110,22 +71,7 @@ const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFi
                         </div>
                         {activeTab === 0 && (
                             <div className="media-modal">
-                                <Filter toggleClass={toggleClass} grid={grid} handleSetSelected={handleSetSelected} />
-                                <div className="body">
-                                    {selected.length > 0 &&
-                                        <div className="checkbox-wrap">
-                                            <p>1 folder - 1 assets</p>
-                                            <DeleteButton>Delete</DeleteButton>
-                                            <Button onClick={() => setMove(true)}>Move</Button>
-                                        </div>
-                                    }
-                                </div>
-                                {grid !== false
-                                    ?
-                                    <List handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={media} />
-                                    :
-                                    <Grid handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={media} folder={folder} setDetailInfo={setDetailInfo} />
-                                }
+                                <MainWrapper handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} setMove={setMove} setDetailInfo={setDetailInfo}/>
                             </div>
                         )}
                         {activeTab === 1 && (
@@ -144,22 +90,23 @@ const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFi
                                                             <div className="selected" onClick={() => handleSetSelected(data)}></div>
                                                         )}
                                                         {i === isHovered &&
-                                                            <div className="edit" onClick={() => setDetail(true)}>
+                                                            <div className="edit" onClick={() => handleEdit(data)}>
                                                                 <Svg name="edit" size="16px" />
-                                                            </div>}
+                                                            </div>
+                                                        }
                                                         <article className='ghost'>
                                                             <div className='image_sector'>
                                                                 <div className='box'>
-                                                                    <img src={`data:image/png;base64, ${data}`} alt='img' />
+                                                                    <img src={data._source.url} alt='img' />
                                                                 </div>
                                                             </div>
                                                             <div className='info_sector'>
                                                                 <div className='info'>
-                                                                    <div className='name'>one.jpg</div>
-                                                                    <div className='file_size'>JPG - 600✕527</div>
+                                                                    <div className='name'>{data._source.title}</div>
+                                                                    <div className='file_size'>{data._source.ext} - 600✕527</div>
                                                                 </div>
                                                                 <div className='tag_info'>
-                                                                    IMAGE
+                                                                    {data._source.ext}
                                                                 </div>
                                                             </div>
                                                         </article>
@@ -178,6 +125,7 @@ const Main = ({ hideThis, setIsUploadMode, selected, handleSetSelected, handleFi
                     </div>
                 </div>
             </div>
+            {/* {detail && <Detail convertFile={convertFile} detailInfo={detailInfo} setDetail={setDetail} />} */}
         </Container>
     )
 }
@@ -423,7 +371,7 @@ const Container = styled.div`
                                                 height: 100%;
                                                 width: 100%;
                                                 border-radius: 4px 4px 0 0;
-                                                object-fit: cover;
+                                                object-fit: contain;
                                             }
                                         }
                                     }

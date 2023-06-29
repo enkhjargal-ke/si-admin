@@ -1,6 +1,11 @@
 import React from "react";
 import styled from "styled-components";
 import Svg from '../svg'
+import axios from "axios";
+import { Auth } from 'aws-amplify';
+import { useLoad } from "contexts/theme";
+import { useNavigate } from "react-router-dom";
+import messageAlert from "miscs/MessageAlert";
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
@@ -9,6 +14,38 @@ const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
 const Folder = ({ hideThis }) => {
+    const navigate = useNavigate();
+    const { useLoading } = useLoad()
+    const [data, setData] = React.useState(
+        {
+            "paths": [
+                {
+                    "path": "",
+                    "order": ""
+                }
+            ]
+        }
+    );
+    const change = (e) => {
+        // setData(prev => ({ ...prev, path: e.target.value }));
+        setData({ paths: [{ path: e.target.value, order: 1 }] })
+    };
+    const handleSubmit = async () => {
+        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
+        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+        useLoading(true)
+        try {
+            const res = await axios.post(`http://192.168.230.160:3003/image/newFolder`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", ...data }, token)
+            messageAlert("Амжилттай хадгалагдлаа");
+            navigate(0)
+        } catch (err) {
+            messageAlert(err)
+            console.log(err, "err")
+        } finally {
+            useLoading(false)
+        }
+    }
+
     return (
         <Container>
             <div className="main-wrap">
@@ -21,7 +58,7 @@ const Folder = ({ hideThis }) => {
                     <div className="body">
                         <div className="input-wrap">
                             <label>Name</label>
-                            <input type="text" />
+                            <input type="text" name="path" onChange={change} required />
                         </div>
                         <div className="input-wrap">
                             <label>Location</label>
@@ -32,7 +69,7 @@ const Folder = ({ hideThis }) => {
                     </div>
                     <div className="footer">
                         <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        <PrimaryButton onClick={hideThis}>Create</PrimaryButton>
+                        <PrimaryButton onClick={() => handleSubmit()}>Create</PrimaryButton>
                     </div>
                 </div>
             </div>

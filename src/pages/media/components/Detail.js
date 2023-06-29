@@ -23,46 +23,24 @@ function toDataURL(url, callback) {
     xhr.send();
 }
 
-const Detail = ({ detail, hideThis, setDetail, detailInfo, setMedia, setIsUploadMode }) => {
-    console.log(detailInfo, "aaa");
-    const [src, setSrc] = useState(null);
-    const [image, setImage] = useState(null);
-    const [crop, setCrop] = useState({ aspect: 16 / 9 });
-    const [output, setOutput] = useState(null);
-
-    console.log(image);
-
-    const selectImage = (file) => {
-        // console.log(file);
-        // toDataURL(file.url, function(dataUrl) {
-        //     const sanitizedUrl = dataUrl.replace(`data:text/html`, 'data:image/png')
-        //     console.log('RESULT:', sanitizedUrl)
-        //     setSrc(sanitizedUrl)
-        //     })
-        // setSrc(URL.createObjectURL(file));
-        // setSrc(file);
-        const reader = new FileReader()
-        reader.readAsBinaryString(file)
-        reader.onload = function () {
-            const string = btoa(reader.result)
-            setSrc(string)
-            console.log(string, 'reader result')
-        }
-    };
+const Detail = ({convertFile, setImages, hideThis, setDetail, detailInfo, setMedia }) => {
+    console.log(detailInfo, "ain");
+    const [image, setImage] = useState(null)
+    const [crop, setCrop] = useState({ aspect: 16 / 9 })
 
     const cropImageNow = () => {
-        const canvas = document.createElement('canvas');
-        const scaleX = image.naturalWidth / image.width;
-        const scaleY = image.naturalHeight / image.height;
-        canvas.width = crop.width;
-        canvas.height = crop.height;
-        const ctx = canvas.getContext('2d');
+        const canvas = document.createElement('canvas')
+        const scaleX = image.naturalWidth / image.width
+        const scaleY = image.naturalHeight / image.height
+        canvas.width = crop.width
+        canvas.height = crop.height
+        const ctx = canvas.getContext('2d')
 
-        const pixelRatio = window.devicePixelRatio;
-        canvas.width = crop.width * pixelRatio;
-        canvas.height = crop.height * pixelRatio;
-        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-        ctx.imageSmoothingQuality = 'high';
+        const pixelRatio = window.devicePixelRatio
+        canvas.width = crop.width * pixelRatio
+        canvas.height = crop.height * pixelRatio
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+        ctx.imageSmoothingQuality = 'high'
 
         ctx.drawImage(
             image,
@@ -77,12 +55,12 @@ const Detail = ({ detail, hideThis, setDetail, detailInfo, setMedia, setIsUpload
         );
 
         // Converting to base64
-        const base64Image = canvas.toDataURL('image/jpeg');
+        const base64Image = canvas.toDataURL('image/jpeg')
         const sliceString = base64Image.slice(23)
-        setMedia([sliceString]);
-        setDetail()
+        setImages([sliceString])
+        convertFile(sliceString)
+        setDetail(false)
     };
-    console.log(crop);
 
     return (
         <Container>
@@ -93,7 +71,7 @@ const Detail = ({ detail, hideThis, setDetail, detailInfo, setMedia, setIsUpload
                         <div className="text">Details</div>
                         <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
                     </div>
-                    <div className="main">
+                    <div className="main-detail">
                         <div className="left">
                             <article className='ghost'>
                                 <div className='image_sector'>
@@ -111,8 +89,8 @@ const Detail = ({ detail, hideThis, setDetail, detailInfo, setMedia, setIsUpload
                         </div>
                         <div className="right">
                             <div className="input-wrap">
-                                <label>File name</label>
-                                <input type="text" />
+                                <label>Файлын нэр</label>
+                                <input type="text" value="" />
                             </div>
                             <div className="input-wrap">
                                 <label>Location</label>
@@ -122,7 +100,6 @@ const Detail = ({ detail, hideThis, setDetail, detailInfo, setMedia, setIsUpload
                             </div>
                         </div>
                     </div>
-                    <div>{output && <img src={output} />}</div>
                     <div className="footer">
                         <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
                         <PrimaryButton onClick={() => cropImageNow()}>Finish</PrimaryButton>
@@ -197,7 +174,7 @@ const Container = styled.div`
                 }
             }
         }
-        .main{
+        .main-detail{
             display: flex;
             width: 100%;
             gap: 30px;

@@ -60,7 +60,7 @@ const Filter = ({ grid, toggleClass }) => {
             </div>
             <div className="wrap">
                 <div className="box" onClick={toggleClass}>
-                    {grid !== false ? <Svg name="grid" color="rgb(142, 142, 169)" size="1rem" /> : <Svg name="list" color="rgb(142, 142, 169)" size="1rem" />}
+                    {grid == true ? <Svg name="grid" color="rgb(142, 142, 169)" size="1rem" /> : <Svg name="list" color="rgb(142, 142, 169)" size="1rem" />}
                 </div>
                 <div className="box">
                     <Svg name="setting" color="rgb(142, 142, 169)" size="16px" />
