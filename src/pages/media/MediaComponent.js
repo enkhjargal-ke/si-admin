@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Upload from "./components/Upload";
 import Main from "./components/Main";
@@ -9,32 +9,29 @@ import Move from "./components/Move";
 const MediaComponent = ({ hideThis, images }) => {
     const [isUploadMode, setIsUploadMode] = useState(false)
     const [folderModal, setFolderModal] = useState(false)
-    const [detail, setDetail] = React.useState(null);
-    const outsideRef = React.useRef();
-    const [selected, setSelected] = useState(images ? images : []);
-    const [media, setMedia] = useState([])
+    const [detail, setDetail] = React.useState(null)
+    const outsideRef = React.useRef()
+    const [selected, setSelected] = useState(images ? images : [])
     const [detailInfo, setDetailInfo] = useState(null)
     const [move, setMove] = React.useState(false)
 
     const handleSetSelected = (img) => {
-        const selectedCopy = [...selected];
-        const found = selectedCopy.find((item) => item.id === img.id);
-        const index = selectedCopy.indexOf(img);
+        const selectedCopy = [...selected]
+        const found = selectedCopy.find((item) => item._id === img._id)
+        const index = selectedCopy.indexOf(img)
         if (found) {
-            selectedCopy.splice(index, 1);
-            // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1));
-            return setSelected(selectedCopy);
+            selectedCopy.splice(index, 1)
+            // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1))
+            return setSelected(selectedCopy)
         }
-        selectedCopy.push(img);
-        // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1));
-        setSelected(selectedCopy);
+        selectedCopy.push(img)
+        // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1))
+        setSelected(selectedCopy)
     };
 
     const handleFinish = () => {
-        hideThis();
+        hideThis()
     };
-
-    console.log(media, "media");
     return (
         <Container ref={outsideRef} onClick={(e) => e.target === outsideRef.current && hideThis()}>
             {
@@ -44,7 +41,7 @@ const MediaComponent = ({ hideThis, images }) => {
                         hideThis={hideThis}
                         setDetail={setDetail}
                         detailInfo={detailInfo}
-                        setMedia={setMedia}
+                        // setMedia={setMedia}
                         setIsUploadMode={setIsUploadMode}
                     />
                 ) :
@@ -54,7 +51,7 @@ const MediaComponent = ({ hideThis, images }) => {
                             hideThis={hideThis}
                             selected={selected}
                             setSelected={setSelected}
-                            setMedia={setMedia}
+                            // setMedia={setMedia}
                         />
                     ) :
                         folderModal ? (
@@ -73,7 +70,6 @@ const MediaComponent = ({ hideThis, images }) => {
                                 selected={selected}
                                 handleSetSelected={handleSetSelected}
                                 handleFinish={handleFinish}
-                                media={media}
                                 setDetailInfo={setDetailInfo}
                                 setFolderModal={setFolderModal}
                                 setMove={setMove}

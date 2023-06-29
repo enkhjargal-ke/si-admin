@@ -9,49 +9,42 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const secondaryColor = '#4db9aa1a'
 
-const Grid = ({ media, folder, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo }) => {
+const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo, detailInfo }) => {
     const detectSelected = (img) => {
-        let tmp = false;
+        let tmp = false
+        console.log(selected, "selected")
         selected?.map((inst) => {
-            if (inst.id === img.id) tmp = true;
-        });
-        return tmp;
-    };
+            if (inst._id === img._id) tmp = true
+        })
+        return tmp
+    }
 
     const [isHovered, setIsHovered] = React.useState(null)
     const handleMouseEnter = (i) => {
         setIsHovered(i)
-    };
+    }
     const handleMouseLeave = () => {
         setIsHovered(null)
-    };
+    }
 
     const handleEdit = (data) => {
         setDetailInfo(data)
         setDetail(true)
     }
-    console.log(media, "what");
     return (
         <Container>
-            {folder.length > 0 &&
+            {media.folders?.length > 0 &&
                 <div className="folder-wrap">
-                    <h5>Хавтас ({folder.length})</h5>
+                    <h5>Хавтас ({media.folders.length})</h5>
                     <div className="folders">
-                        {folder.map((data, i) => (
+                        {media.folders.map((data, i) => (
                             <div className='folder_card' key={i}>
-                                {/* {detectSelected(data) ? (
-                                    <div className="selected_sign" onClick={() => handleSetSelected(data)}>
-                                        <Svg name="check" size="24px" />
-                                    </div>
-                                ) : (
-                                    <div className="selected" onClick={() => handleSetSelected(data)}></div>
-                                )} */}
                                 <div className="icon">
                                     <Svg name="folder" color="#6CB7F1" size="24px" />
                                 </div>
                                 <div className='info'>
-                                    <h5>{data.title}</h5>
-                                    <p>{data.folder.length > 0 ? data.folder.length : "0"} хавтас, {data.assets.length > 0 ? data.assets.length : "0"} зураг</p>
+                                    <h5>{data.key}</h5>
+                                    <p>{data.doc_count} файл</p>
                                 </div>
                             </div>
                         ))}
@@ -59,12 +52,12 @@ const Grid = ({ media, folder, selected, handleSetSelected, setDetail, setIsFile
                     <div className="hr"></div>
                 </div>
             }
-            {media.length > 0 &&
+            {media.images?.length > 0 &&
                 <div className="media-wrap">
                     <div className="assets">
-                        <h5>Зураг ({media.length})</h5>
+                        <h5>Зураг ({media.images.length})</h5>
                         <div className="files">
-                            {media.map((data, i) => (
+                            {media.images.map((data, i) => (
                                 <div className='img_cards' onMouseEnter={() => handleMouseEnter(i)} onMouseLeave={handleMouseLeave} key={i}>
                                     {detectSelected(data) ? (
                                         <div className="selected_sign" onClick={() => handleSetSelected(data)}>
@@ -76,20 +69,21 @@ const Grid = ({ media, folder, selected, handleSetSelected, setDetail, setIsFile
                                     {i === isHovered &&
                                         <div className="edit" onClick={() => handleEdit(data)}>
                                             <Svg name="edit" size="16px" />
-                                        </div>}
+                                        </div>
+                                    }
                                     <article className='ghost'>
                                         <div className='image_sector'>
                                             <div className='box'>
-                                                <img src={`data:image/png;base64, ${data}`} alt='img' />
+                                                <img src={data._source.url} alt='img' />
                                             </div>
                                         </div>
                                         <div className='info_sector'>
                                             <div className='info'>
-                                                <div className='name'>one.jpg</div>
-                                                <div className='file_size'>JPG - 600✕527</div>
+                                                <div className='name'>{data._source.title}</div>
+                                                <div className='file_size'>{data._source.ext} - 600✕527</div>
                                             </div>
                                             <div className='tag_info'>
-                                                IMAGE
+                                                {data._source.ext}
                                             </div>
                                         </div>
                                     </article>
@@ -99,7 +93,7 @@ const Grid = ({ media, folder, selected, handleSetSelected, setDetail, setIsFile
                     </div>
                     <Pagination />
                 </div>}
-            {media.length == 0 && folder.length == 0 &&
+            {media?.length == 0 &&
                 <div className="empty">
                     <img src="/img/media/file.svg" alt="empty_svg" />
                     <h5>Upload your first assets...</h5>
@@ -217,7 +211,7 @@ width: 100%;
                                     height: 100%;
                                     width: 100%;
                                     border-radius: 4px 4px 0 0;
-                                    object-fit: cover;
+                                    object-fit: contain;
                                 }
                             }
                         }
@@ -244,6 +238,7 @@ width: 100%;
                                 border-radius:4px;
                                 color: ${lightTextColor};
                                 font-size:12px;
+                                text-transform: uppercase;
                             }
                         }
                     }

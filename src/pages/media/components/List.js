@@ -11,46 +11,48 @@ const List = ({ media, handleSetSelected, selected, setDetail }) => {
     const detectSelected = (img) => {
         let tmp = false;
         selected?.map((inst) => {
-            if (inst.id === img.id) tmp = true;
+            if (inst._id === img._id) tmp = true;
         });
         return tmp;
     };
     return (
         <Container>
-            <table>
-                <tr>
-                    <th><div className="selected"></div></th>
-                    <th>Харагдац</th>
-                    <th>Файл</th>
-                    <th>Файлын төрөл</th>
-                    <th>Файлын хэмжээ</th>
-                    <th>Үүссэн огноо</th>
-                    <th></th>
-                </tr>
-                {media.map((data, i) => (
-                    <tr key={i}>
-                        <td>
-                            {detectSelected(data) ? (
-                                <div className="selected_sign" onClick={() => handleSetSelected(data)}>
-                                    <Svg name="check" size="24px" />
-                                </div>
-                            ) : (
-                                <div className="selected" onClick={() => handleSetSelected(data)}></div>
-                            )}
-                        </td>
-                        <td>
-                            <div className="preview">
-                                <img src={`data:image/png;base64, ${data}`} alt='img' />
-                            </div>
-                        </td>
-                        <td>folder/placeholder.png</td>
-                        <td style={{ "text-transform": "uppercase" }}>png</td>
-                        <td style={{ "text-transform": "uppercase" }}>57KB</td>
-                        <td>June 26, 2023</td>
-                        <td onClick={() => setDetail(true)}><Svg name="edit" color={lightTextColor} size="16px" /></td>
+            {media.images?.length > 0 &&
+                <table>
+                    <tr>
+                        <th><div className="selected"></div></th>
+                        <th>Харагдац</th>
+                        <th>Файл</th>
+                        <th>Файлын төрөл</th>
+                        <th>Файлын хэмжээ</th>
+                        <th>Үүссэн огноо</th>
+                        <th></th>
                     </tr>
-                ))}
-            </table>
+                    {media.images?.map((data, i) => (
+                        <tr key={i}>
+                            <td>
+                                {detectSelected(data) ? (
+                                    <div className="selected_sign" onClick={() => handleSetSelected(data)}>
+                                        <Svg name="check" size="24px" />
+                                    </div>
+                                ) : (
+                                    <div className="selected" onClick={() => handleSetSelected(data)}></div>
+                                )}
+                            </td>
+                            <td>
+                                <div className="preview">
+                                    <img src={data._source.url} alt='img' />
+                                </div>
+                            </td>
+                            <td>{data._source.title}</td>
+                            <td style={{ "text-transform": "uppercase" }}>{data._source.ext}</td>
+                            <td style={{ "text-transform": "uppercase" }}>57KB</td>
+                            <td>June 26, 2023</td>
+                            <td onClick={() => setDetail(true)}><Svg name="edit" color={lightTextColor} size="16px" /></td>
+                        </tr>
+                    ))}
+                </table>
+            }
         </Container>
     )
 }

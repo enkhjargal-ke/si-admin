@@ -1,6 +1,12 @@
 import React, { useState } from "react";
+import { Auth } from 'aws-amplify';
 import styled from "styled-components";
+import axios from "axios";
 import Svg from '../svg'
+import Detail from "./Detail";
+import { useNavigate } from "react-router-dom";
+import messageAlert from "miscs/MessageAlert";
+import { useLoad } from "contexts/theme";
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
@@ -9,8 +15,15 @@ const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
 const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, setMain }) => {
+    const navigate = useNavigate();
+    const { useLoading } = useLoad()
     const [images, setImages] = useState([])
-    const selectImage = (file) => {
+    const [imageFile, SetImageFile] = useState(null)
+    const [detail, setDetail] = React.useState(false)
+    const [detailInfo, setDetailInfo] = useState(null)
+
+
+    const selectImage = async (file) => {
         // console.log(file);
         // toDataURL(file.url, function(dataUrl) {
         //     const sanitizedUrl = dataUrl.replace(`data:text/html`, 'data:image/png')
@@ -19,26 +32,71 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
         //     })
         // setSrc(URL.createObjectURL(file));
         // setSrc(file);
+        // axios.post
+        // SetImageFile(formData)
+
         const reader = new FileReader()
         reader.readAsBinaryString(file)
+        SetImageFile(file)
         reader.onload = function () {
             const string = btoa(reader.result)
+            // setImages(prev => [ ...prev, { id: prev.length + 1, data:string }   ])
             setImages([string])
-            console.log(string, 'reader result')
+
+            // SetImageFile(reader.result)
+            // console.log(string, 'reader result')
+        }
+
+        // const array = Array.from(e.target.files)
+        // await Promise.all(array.map(async (img, i) => {
+        //     const result = await readURL(img)
+        //     array[i].rename = img.name.slice(0, img.name.lastIndexOf('.'))
+        //     array[i].extensionString = img.name.slice(img.name.lastIndexOf('.'), img.name.length)
+        //     array[i].url = result.slice(result.indexOf(',') + 1, result.length)
+        // }))
+    };
+
+    const convertFile = (base64) => {
+        const blob = atob(base64)
+        console.log(blob, "--blob")
+        const newFile = new File([blob], imageFile.name, { type: imageFile.type })
+        SetImageFile(newFile)
+    }
+
+
+    const handleSubmit = async () => {
+        let formData = new FormData();
+        formData.append("file", imageFile);
+        formData.append("title", imageFile.name);
+        formData.append("alt", imageFile.name);
+        formData.append("webId", "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840")
+
+        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
+        const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+        useLoading(true)
+        try {
+            const res = await axios.post(`http://192.168.230.160:3003/image/upload`, formData, token)
+            messageAlert("Амжилттай хадгалагдлаа");
+            navigate(0)
+        } catch (err) {
+            messageAlert(err)
+        } finally {
+            useLoading(false)
         }
     };
 
-    const handleSubmit = (e) => {
-        try {
-            // const { data: fileData } = e.target.files[0];
-            // setImages(fileData);
-            // setSelected(selected.concat(fileData));
-            setMedia([images])
-            setIsUploadMode()
-        } catch (err) {
-            console.log(err, "err")
-        }
-    };
+    // const [isHovered, setIsHovered] = React.useState(null)
+    // const handleMouseEnter = (i) => {
+    //     setIsHovered(i)
+    // };
+    // const handleMouseLeave = () => {
+    //     setIsHovered(null)
+    // };
+
+    const handleEdit = (data) => {
+        setDetailInfo(data)
+        setDetail(true)
+    }
 
     return (
         <Container>
@@ -53,7 +111,7 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                         <div className="new_assets">
                             <div className="top">
                                 <h5>{images.length} {images.length == 1 && images.length > 1 ? "asset ready to upload" : "assets ready to upload"}</h5>
-                                <PrimaryButton onClick={() => setIsUploadMode(true)}>Add new assets</PrimaryButton>
+                                {/* <PrimaryButton onClick={() => setIsUploadMode(true)}>Add new assets</PrimaryButton> */}
                             </div>
                             <div className="input-wrap">
                                 <label>Location</label>
@@ -64,6 +122,13 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                             <div className="files">
                                 {images.map((data, i) => (
                                     <div className='img_cards' key={i}>
+                                        {/* {i === isHovered &&
+                                        <div className="edit" onClick={() => handleEdit(data)}>
+                                            <Svg name="edit" size="16px" />
+                                        </div>} */}
+                                        <div className="edit" onClick={() => handleEdit(data)}>
+                                            <Svg name="edit" size="16px" />
+                                        </div>
                                         <article className='ghost'>
                                             <div className='image_sector'>
                                                 <div className='box'>
@@ -104,10 +169,11 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                         </div>}
                     <div className="footer">
                         <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        {images.length !== 0 && <PrimaryButton onClick={() => handleSubmit()}>Finish</PrimaryButton>}
+                        {images.length !== 0 && <PrimaryButton onClick={() => handleSubmit()}>Finish 123</PrimaryButton>}
                     </div>
                 </div>
             </div>
+            {detail && <Detail convertFile={convertFile} setImages={setImages} detailInfo={detailInfo} setDetail={setDetail} hideThis={hideThis}/>}
         </Container>
     )
 }
@@ -219,6 +285,30 @@ const Container = styled.div`
                     cursor:pointer;
                     grid-column: span 3 / auto;
                     width: calc((100% - 45px) / 4);
+                    position:relative;
+                    .edit{
+                        position: absolute;
+                        display:none;
+                        top: 5px;
+                        right: 10px;
+                        z-index: 2;
+                        border: 1px solid ${borderColor};
+                        border-radius: 4px;
+                        background: white;
+                        padding: 5px;
+                        svg{
+                            border: none;
+                            path{
+                                border: none;
+                            }
+                        }
+                    }
+                    &:hover{
+                        .edit{
+                            display:block;
+                        }
+                    }
+                    
                     .ghost{
                         background: rgb(255, 255, 255);
                         border-radius: 4px;

@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import Detail from "./components/Detail";
-import Filter from "./components/Filter";
 import Folder from "./components/Folder";
-import Grid from "./components/Grid";
-import List from "./components/List";
+import MainWrapper from "./components/MainWrapper";
 import Move from "./components/Move";
+import Upload from "./components/Upload";
 import MediaComponent from "./MediaComponent";
 import Svg from './svg'
 
@@ -15,106 +14,42 @@ const textColor = "#4a5360"
 const lightTextColor = "#666688"
 
 const Media = ({ images }) => {
-    const media = [
-        {
-            id: 1,
-            url: "https://images.pexels.com/photos/4901984/pexels-photo-4901984.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        },
-        {
-            id: 2,
-            url: "https://images.pexels.com/photos/9354562/pexels-photo-9354562.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        },
-        {
-            id: 3,
-            url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        },
-        {
-            id: 4,
-            url: "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        }
-    ]
-
-    const folder = [
-        {
-            title: "test",
-            id: 10,
-            location: "media library",
-            folder: [
-                {
-                    title: "aaan",
-                    location: "media library/test"
-                }
-            ],
-            assets: 0
-        },
-        {
-            title: "qwerty",
-            id: 20,
-            location: "media library",
-            folder: 0,
-            assets: [
-                "https://images.pexels.com/photos/10841439/pexels-photo-10841439.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-            ]
-        },
-    ]
-
+    const [media, setMedia] = useState({})
     const [move, setMove] = useState(false)
     const [file, setFile] = useState(false)
-    const [grid, setGrid] = useState(false)
-    const [isFileShow, setIsFileShow] = React.useState(false);
-    const [detail, setDetail] = React.useState(false);
-    const [selected, setSelected] = useState(images ? images : []);
-
-    const toggleClass = () => {
-        if (grid === true)
-            setGrid(false);
-        else
-            setGrid(true);
-    };
+    const [isFileShow, setIsFileShow] = React.useState(false)
+    const [isUploadMode, setIsUploadMode] = React.useState(false)
+    const [detail, setDetail] = React.useState(false)
+    const [detailInfo, setDetailInfo] = useState(null)
+    const [selected, setSelected] = useState(images ? images : [])
 
     const handleSetSelected = (img) => {
-        const selectedCopy = [...selected];
-        const found = selectedCopy.find((item) => item.id === img.id);
-        const index = selectedCopy.indexOf(img);
+        const selectedCopy = [...selected]
+        const found = selectedCopy.find((item) => item._id === img._id)
+        const index = selectedCopy.indexOf(img)
         if (found) {
-            selectedCopy.splice(index, 1);
-            // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1));
-            return setSelected(selectedCopy);
+            selectedCopy.splice(index, 1)
+            return setSelected(selectedCopy)
         }
-        selectedCopy.push(img);
-        // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1));
-        setSelected(selectedCopy);
-    };
+        selectedCopy.push(img)
+        setSelected(selectedCopy)
+    }
 
     return (
         <Container>
             <div className="head_title">
-                <div className="text">Media Library</div>
+                <div className="text" onClick={() => setIsFileShow(true)}>Media Library</div>
                 <div className="button">
                     <SecondaryButton onClick={() => setFile()}><Svg name="add" color={mainColor} /> Шинэ хавтас үүсгэх</SecondaryButton>
-                    <PrimaryButton onClick={() => setIsFileShow()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</PrimaryButton>
+                    <PrimaryButton onClick={() => setIsUploadMode(true)}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</PrimaryButton>
                 </div>
             </div>
-            <Filter toggleClass={toggleClass} grid={grid} handleSetSelected={handleSetSelected} />
-            <div className="body">
-                {selected.length > 0 &&
-                    <div className="checkbox-wrap">
-                        <p>1 folder - 1 assets</p>
-                        <DeleteButton>Delete</DeleteButton>
-                        <SecondaryButton onClick={() => setMove()}>Move</SecondaryButton>
-                    </div>
-                }
-            </div>
-            {grid !== false
-                ?
-                <List handleSetSelected={handleSetSelected} setDetail={setDetail} media={media} />
-                :
-                <Grid handleSetSelected={handleSetSelected} setDetail={setDetail} media={media} folder={folder} setIsFileShow={setIsFileShow} />
-            }
+            <MainWrapper handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} setMove={setMove} media={media} setMedia={setMedia} detailInfo={detailInfo} setDetailInfo={setDetailInfo}/>
             {file !== false && <Folder hideThis={() => setFile(false)} />}
-            {move !== false && <Move setOpen={setMove} />}
+            {move !== false && <Move hideThis={() => setMove(false)}  />}
             {isFileShow !== false && <MediaComponent hideThis={() => setIsFileShow(false)} />}
-            {detail !== false && <Detail hideThis={() => setDetail(false)} />}
+            {isUploadMode !== false && <Upload hideThis={() => setIsUploadMode(false)} />}
+            {detail !== false && <Detail detailInfo={detailInfo} hideThis={() => setDetail(false)}/>}
         </Container>
     )
 }
@@ -168,28 +103,6 @@ font-weight: 700;
 cursor: pointer;
 font-size: 12px;
 border: 1px solid ${mainColor};
-svg{
-    path{
-        fill: ${mainColor};
-    }
-}
-&:hover{
-    background: white;
-}
-`
-const DeleteButton = styled.div`
-padding:10px 20px;
-align-items: center;
-width: fit-content;
-gap: 10px;
-display: flex;
-border-radius: 4px;
-background: #fcecea;
-color: #b72b1a;
-font-weight: 700;
-border: 1px solid rgb(245, 192, 184);
-cursor: pointer;
-font-size: 12px;
 svg{
     path{
         fill: ${mainColor};
