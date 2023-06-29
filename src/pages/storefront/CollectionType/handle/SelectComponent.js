@@ -1,31 +1,33 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Field from "../../components/Field";
-import HandleCollection from "pages/storefront/CollectionType/handle/HandleCollection";
+// import HandleCollection from "pages/storefront/CollectionType/handle/HandleCollection";
+import HandleContent from "./HandleInputs";
 import Modal from "components/library/Modal";
+import TypeToObj from "miscs/TypeToObj";
 
 const SelectComponent = ({ setDataSource, setSelectModal, dataSource, selected: selectedExist }) => {
     const [ modalOpen, setModalOpen ] = useState(false);
     const [ selected , setSelected ] = useState({});
 
     useEffect(() =>{
-        if(selectedExist.name){
-            setSelected(selectedExist)
+        if(selectedExist.label){
             setSelectModal(false)
+            setSelected(selectedExist)
             setModalOpen(true)
         }
     },[selectedExist])
 
     const selectName = (data) => {
-        const filtered = dataSource.filter(item=> item.name !== selectedExist?.name)
-        const detect = filtered.find(item=> item.name === data.name)
+        const filtered = dataSource.model?.filter(item=> item.label !== selectedExist?.label)
+        const detect = filtered?.find(item=> item.label === data.label)
         if(detect){
             return { field: "name", error: { type: 'manual', message:"Нэр давхцаж байна" } }
         }else{
-            if(selectedExist?.name){
-                setDataSource(prev=>[ ...prev.filter(item=> item.name !== selectedExist?.name), { ...selected, ...data }])
+            if(selectedExist?.label){
+                setDataSource(prev=>({ ...prev, model:[ ...prev.model.filter(item=> item.label !== selectedExist?.label), { ...selected, ...data }] }))
             }else{
-                setDataSource(prev=>[ ...prev, { ...selected, ...data }])
+                setDataSource(prev=>({ ...prev, model:[ ...prev.model, { ...selected, order: prev.model.length + 1, ...data }] }))
             }
             setModalOpen(false)
         }
@@ -34,15 +36,15 @@ const SelectComponent = ({ setDataSource, setSelectModal, dataSource, selected: 
     return (
         <Container>
             <div className="component-wrap">
-                {data.map((instance, i) => (
-                    <div onClick={()=>{setSelected(instance), setSelectModal(false), setModalOpen(true)}} className="component" key={i}>
-                        <Field data={instance} />
+                {Object.keys(TypeToObj).map((instance, i) => (
+                    <div onClick={()=>{setSelected({type: TypeToObj[instance].type}), setSelectModal(false), setModalOpen(true)}} className="component" key={i}>
+                        <Field data={TypeToObj[instance]} />
                     </div>
                 ))}
             </div>
 
             <Modal title={selected?.title} width={500} open={modalOpen} onCancel={() => setModalOpen(false)} footer={null}>
-                <HandleCollection inputs={true} selected={selected} selectName={selectName} />
+                <HandleContent inputs={true} selected={selected} selectName={selectName} />
             </Modal>
 
         </Container>

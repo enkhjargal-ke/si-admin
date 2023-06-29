@@ -12,6 +12,7 @@ import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";
 import RolesPage from 'pages/storefront/RolesPage/index';
 import Dashboard from 'pages/storefront/Dashboard';
+import Builder from "pages/storefront/builder/Index"
 // import RichText from "pages/storefront/CollectionType/components/RichText"
 import CollectionTypes from "pages/storefront/CollectionType/exist/index"
 import HandleContent from "pages/storefront/CollectionType/exist/HandleContent"
@@ -42,10 +43,10 @@ export default [
         ]
     },
     { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:Media, group:groups.plugin },
-    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: groups.general,
+    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: groups.plugin,
         subMenu: [
             { name: 'Вэбийн үндсэн тохиргоо', path: '', icon: AiOutlineUser, Component:Websettings },
-            { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: RiDragDropLine },
+            { name: 'Вэб сайт editor', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn`, icon: RiDragDropLine, Component:Builder },
         ]
     },
     {

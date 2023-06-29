@@ -23,16 +23,16 @@ const dataInputs = [
     icon: "/img/icon/text.svg",
     title: "Text",
     description: "Small or long text like title or description",
-    type: "text-short",
+    type: "text",
     Component: TextInput
   },
-  {
-    icon: "/img/icon/text.svg",
-    title: "Long Text",
-    description: "Small or long text like title or description",
-    type: "text-long",
-    Component: TextArea
-  },
+  // {
+  //   icon: "/img/icon/text.svg",
+  //   title: "Long Text",
+  //   description: "Small or long text like title or description",
+  //   type: "text-long",
+  //   Component: TextArea
+  // },
   {
     icon: "/img/icon/richtext.svg",
     title: "Rich text",
@@ -40,58 +40,90 @@ const dataInputs = [
     type: "richtext",
     Component: RichText
   },
-  {
-    icon: "/img/icon/date.svg",
-    title: "Date",
-    description: "A date picker with hours, minutes and seconds",
-    type: "date",
-    Component: DateInput
-  },
-  {
-    icon: "/img/icon/media.svg",
-    title: "Media",
-    description: "Files like images, videos, etc",
-    type: "media",
-    Component: DateInput
-  },
-
+  // {
+  //   icon: "/img/icon/date.svg",
+  //   title: "Date",
+  //   description: "A date picker with hours, minutes and seconds",
+  //   type: "date",
+  //   Component: DateInput
+  // },
+  // {
+  //   icon: "/img/icon/media.svg",
+  //   title: "Media",
+  //   description: "Files like images, videos, etc",
+  //   type: "media",
+  //   Component: DateInput
+  // },
 ]
 
+const addType = (data, field) => {
+  const object = data[0]?._source?.model?.reduce((a, v) => ({ ...a, [v.label]: v.type }), {})
 
+  console.log(object, "my obj")
+
+  return object[field]
+}
 
 const HandleContent = () => {
   const navigate = useNavigate()
   const { handle, typeid, storeid } = useParams()
-  const { mutate } = useMutation({ mutationFn: (body) => request({ url: `test${handle !== "create"? `/${handle}` : ``}`, method: handle !== "create" ? "put" : "post", body: body }) })
-  const { isLoading, isFetched, data = {} } = useQuery( { queryKey: ['test', typeid], queryFn:  () => request({ url: `test?web_id=${storeid}&id=${typeid}` }) } )
-  const { control, watch, formState: { isDirty }, setValue } = useForm({ defaultValues: data?.data?.reduce((a, v) => ({ ...a, [v.name]: "" }), {}) })
+  const { mutate } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.elasticsearch, url: `/collection/createCollectionData`, body: body, method: "post", restype: "elastic" }) })
+  // const { isLoading, isFetched, data = {} } = useQuery(
+  //   {
+  //     queryKey: ['collectiondata', typeid],
+  //     enabled: handle !== "create",
+  //     queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollectionData/${handle}`, method: "post", restype: "elastic" })
+  //   }
+  // )
+
+  const { data } = useQuery(
+    {
+      queryKey: ['collection', typeid],
+      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/getCollection`, method: "post", body: { webId: storeid, _id: typeid }, restype: "elastic" })
+    }
+  )
+  const { register, watch, formState: { errors }, setValue } = useForm({ defaultValues: data?.length > 0 ? data[0]?._source?.model?.reduce((a, v) => ({ ...a, [v.label]: "" }), {}) : {} })
 
   const state = watch()
 
   const clickHandle = () => {
-    console.log(state)
-    mutate({ data:state, parent_id: typeid, web_id: storeid, name:"test" },
-        {
-            onSuccess: (data) => {
-                messageAlert("Амжилттай хадгалагдлаа");
-                queryClient.refetchQueries({ queryKey: ['test', typeid] })
-                console.log(data, " data ------------->")
-                // navigate(`/webspaces/${storeid}/collectiontype/${data?.id}`)
-            },
-        }
+    mutate(
+      {
+        webId: storeid,
+        collectionId: typeid,
+        data: Object.keys(state).map((item, i) => ({ label: item, order: i + 1, type: addType(data, item), values: { [addType(data, item)]: state[item] } }))
+      },
+      {
+        onSuccess: () => {
+          messageAlert("Амжилттай хадгалагдлаа");
+          queryClient.refetchQueries({ queryKey: ['collectiondata', typeid] })
+          navigate(`/webspaces/${storeid}/content-manager/${typeid}`)
+        },
+      }
     )
-}
+  }
+
+  // {
+  //   "webId": "string",
+  //   "collectionId": "string",
+  //   "data": {
+  //     "label": "string",
+  //     "type": "text",
+  //     "order": 0,
+  //     "values": {
+  //       "text": "string",
+  //       "richtext": "string",
+  //       "float": 0,
+  //       "date": "2023-06-29T07:31:56.621Z"
+  //     }
+  //   }
+  // }
 
   const setChange = (name, data) => {
-    console.log("anme", name)
-    console.log("data", data)
-    // console.log(data, "hheey")
     setValue(name, data)
   }
 
-  console.log(state)
-  // console.log(segment.data.reduce((a, v) => ({ ...a, [v.name]: ""}), {}), "=====>" )
-  console.log(isDirty)
+
 
   return (
     <Container>
@@ -101,21 +133,22 @@ const HandleContent = () => {
       </div>
       <Header title="Шинэ мэдээлэл оруулах" onClick={clickHandle} />
       <WrapperBox padding="25px" className='wrap_box'>
-        {data?.data?.map((el, ind) => {
+        {data?.length > 0 && data[0]?._source?.model.map((el, ind) => {
           const Find = dataInputs.find(item => item.type === el.type)
           if (!Find) return null
           return (
             <React.Fragment key={ind} >
               {
                 el.type === "richtext"
-                  ? <Find.Component setChange={setChange} label={el.name} name={el.name} />
+                  ? <Find.Component setChange={setChange} label={el.label} name={el.label} />
                   : <div className='rows'>
                     <Find.Component
-                      rules={{ required: false }}
-                      label={el.name}
-                      name={el.name}
-                      defaultValue={el.type === "date"? null : state[el.name]}
-                      control={control}
+                      {...register(el.label, { required: false })}
+                      onChange={e => setChange(e.target.name, e.target.value)}
+                      label={el.label}
+                      error={errors[el.label]}
+                      name={el.label}
+                      defaultValue={el.type === "date" ? null : state[el.label]}
                     />
                   </div>
               }

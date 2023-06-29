@@ -27,7 +27,7 @@ const StoreRoute = () => {
                         return (
                             El.subMenu
                                 ? <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
-                                    {El.subMenu?.map((Item, ind) => Item.push ? null : <Route path={Item.path} key={ind} element={<Item.Component />} />)}
+                                    {El.subMenu?.map((Item, ind) => <Route path={Item.path} key={ind} element={<Item.Component />} />)}
                                 </Route>
                                 : <Route key={ind} path="" element={<ChildWrap />}>
                                     <Route path={El.path} key={ind} element={El.Component ? <El.Component /> : null} />

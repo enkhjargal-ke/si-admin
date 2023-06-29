@@ -1,71 +1,54 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
-import { MdOutlineKeyboardBackspace, MdLogout } from "react-icons/md"
+import { MdLogout } from "react-icons/md"
 import { useParams, useNavigate, NavLink } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
-import { Popover, Tour } from 'antd'
+import { useQuery } from '@tanstack/react-query'
+import request from 'miscs/request'
+import { Popover } from 'antd'
 import { FiSettings } from "react-icons/fi"
+import { FaUser } from "react-icons/fa"
+import { IoHome } from "react-icons/io5"
 import groupBy from 'miscs/GroupBy'
-import { HiOutlineInformationCircle } from "react-icons/hi"
 
 const LeftMenu = ({ menuData, store }) => {
-  const [ data, setData ] = useState({});
-  const ref1 = useRef(null);
-  const ref2 = useRef(null);
+  const [ changed, setChanged ] = useState(false)
+  const { storeid } = useParams()
+  const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
+  const [data, setData] = useState({});
   const { user } = useAuth()
-  const { storeid } = useParams();
-  const [ open, setOpen ] = useState(false);
-  const [ popover, setPopover ] = useState(false)
+  const [popover, setPopover] = useState(false)
 
-  useEffect(()=>{
+  useEffect(() => {
     setData(groupBy(menuData, "group"))
-  },[menuData])
-
-  const steps = [
-    {
-      title: 'Profile',
-      description: 'Өөрийн үндсэн мэдээллийг харах',
-      target: () => ref1.current,
-    },
-    {
-      title: 'Menu',
-      description: 'Үндсэн меню хэсэг',
-      target: () => ref2.current,
-    },
-  ];
+  }, [menuData])
 
   return (
     <Container store={store} >
       <div className='top'>
-        <div className='profile_sector' ref={ref1}>
-          <div className='profile'>
-            <NameLetter data={user} sm />
-            <div className='name-wrap'>
-              <div className='name'>{user?.firstName}</div>
-              <div className='role'>Web Owner</div>
+        <div className='profile_sector' >
+          <>
+            <div className='profile'>
+              {storeid
+                ? <div className='img_par'><img className='store_logo' src="/img/siro.svg" alt='logo' /> </div>
+                : <NameLetter data={user} sm />
+              }
+              <div className='name-wrap'>
+                <div className='name one_line'>{storeid ? webData?.name : user?.firstName}</div>
+                <div className='role'>Web Owner</div>
+              </div>
             </div>
-          </div>
-          
-          <Popover open={popover} onOpenChange={e=>setPopover(e)} placement="bottomRight" content={()=>Content(setPopover)} trigger="click">
-            <FiSettings />
-          </Popover>
+            {!storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="bottomRight" content={() => Content(setPopover)} trigger="click">
+              <FiSettings />
+            </Popover>}
+          </>
         </div>
-        <Tour
-          open={open}
-          onClose={() => setOpen(false)}
-          steps={steps}
-          indicatorsRender={(current, total) => (
-            <span>
-              {current + 1} / {total}
-            </span>
-          )}
-        />
         <div className='menu'>
-          <div className='menu_parent' ref={ref2}>
-            {data?.keys?.map((el,ind)=>{
-              return(
+          <div className='menu_parent' >
+            {data?.keys?.map((el, ind) => {
+              return (
                 <div key={ind} className='sub_parent'>
-                  {(el !=="" && el !== "undefined")?<div className='sub_title'>{el}</div>:null}
+                  {(el !== "" && el !== "undefined") ? <div className='sub_title'>{el}</div> : null}
                   {data?.group[el]?.map((El, ind) => <MenuItems Data={El} key={ind} storeid={storeid} store={store} />)}
                 </div>
               )
@@ -75,8 +58,11 @@ const LeftMenu = ({ menuData, store }) => {
         </div>
       </div>
       <div className='bottom'>
-        {store && <NavLink to="/" className='help helpback'><MdOutlineKeyboardBackspace/> Буцах </NavLink>}
-        <div className='help' onClick={() => setOpen(true)}><HiOutlineInformationCircle />Хэрэглэх заавар</div>
+        {store && <NavLink to="/" className='help helpback'><IoHome /> Нүүр хуудас </NavLink>}
+        {/* <div className='help' onClick={() => setOpen(true)}><HiOutlineInformationCircle />Хэрэглэх заавар</div> */}
+        {storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="topRight" content={() => Content(setPopover)} trigger="click">
+          <div className='help' ><FaUser /> {user?.firstName}</div>
+        </Popover>}
       </div>
     </Container>
   )
@@ -120,11 +106,11 @@ const MenuItems = ({ Data, storeid, store }) => {
       return `/webspaces/${storeid}${Data.path ? `/${Data.path}` : ``}`
     return Data.path
   }
-  
+
   return (
     <NavLink
-      to={useLink()} 
-      className={({ isActive }) =>`menu_item ${isActive ? "active_item" : ""}` } end={ Data.path === ""? true: false}
+      to={useLink()}
+      className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} end={Data.path === "" ? true : false}
     >
       <Data.icon /><span className='text'>{Data.name}</span>
     </NavLink>
@@ -211,8 +197,17 @@ const Container = styled.nav`
       .profile{
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
+        .img_par{
+            height: 33px;
+            max-width:100px;
+            img{
+                height: 100%;
+                width: auto;
+            }
+        }
         .name-wrap{
+          max-width:110px;
           .name{
             font-size: ${props => props.theme.fs};
             font-weight: 600;
@@ -235,23 +230,25 @@ const Container = styled.nav`
   }
   .bottom{
     width: 100%;
-    padding: 32px 16px;
+    padding: 32px 20px;
     
     .help{
-      background: ${props => props.theme.lightMainColor};
       border-radius: ${props => props.theme.halfBorderRadius};
-      padding: 8px 15px;
+      padding: 6px 15px;
       font-weight: 600;
       color: ${props => props.theme.textColor};
       font-size: ${props => props.theme.fs};
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
       svg{
-        width: 21px;
-        height: 21px;
+        width: 19px;
+        height: 19px;
         color: ${props => props.theme.mainColor};
+      }
+      &:hover{
+        background-color:${props=>props.theme.lightMainColor};
       }
     }
     .helpback{
@@ -262,30 +259,30 @@ const Container = styled.nav`
   }
 `
 
-const PopoverStyle = styled.div`
-.list{
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px;
-  cursor:pointer;
-  &:hover{
-      background-color: ${props => props.theme.lightMainColor};
-      border-radius: ${props => props.theme.borderRadius};
-      p{
-        color: ${props => props.theme.mainColor};
-      }
+export const PopoverStyle = styled.div`
+  .list{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    cursor:pointer;
+    &:hover{
+        background-color: ${props => props.theme.lightMainColor};
+        border-radius: ${props => props.theme.borderRadius};
+        p{
+          color: ${props => props.theme.mainColor};
+        }
+    }
+    p{
+      width: 160px;
+      font-size: ${props => props.theme.fs2};
+      color: ${props => props.theme.textColor};
+    }
+    svg{
+      color:${props => props.theme.mainColor};
+    }
   }
-  p{
-    width: 160px;
-    font-size: ${props => props.theme.fs2};
-    color: ${props => props.theme.textColor};
-  }
-  svg{
-    color:${props => props.theme.mainColor};
-  }
-}
 `
 
 export const NameLetter = ({ data, sm }) => {

@@ -1,21 +1,30 @@
 import React, { useEffect, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
+// import { PopoverStyle } from "components/layouts/LeftMenu"
 import { BsDot } from "react-icons/bs"
+// import { Popover } from 'antd'
 import { RiAddLine } from "react-icons/ri"
-import { useParams, NavLink } from 'react-router-dom'
+// import { FaExternalLinkAlt } from "react-icons/fa"
+import { useParams, NavLink, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'
 
 const SubLeftMenu = ({ data }) => {
   const { storeid } = useParams();
-  const { isLoading, isRefetching, data: CollectionData = [] } = useQuery({ queryKey: ['test'], queryFn: () => request({ url: `test?web_id=${storeid}` }) })
+  const { isLoading, isRefetching, data: listCollection = [] } = useQuery(
+    {
+      queryKey: ['collection'],
+      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", body: { webId: storeid }, restype:"elastic" })
+    }
+  )
   const [menuData, setMenuData] = useState({});
 
+
   useEffect(() => {
-    setMenuData(() =>{
-      if(data.contenttype){
-        return { ...data, subMenu: [...data.subMenu, ...CollectionData] }
-      }else{
+    setMenuData(() => {
+      if (data.contenttype) {
+        return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
+      } else {
         return data
       }
     })
@@ -36,15 +45,16 @@ const SubLeftMenu = ({ data }) => {
 export default SubLeftMenu
 
 const MenuItems = ({ Data, parentPath, storeid }) => {
+  // const [popover, setPopover] = useState(false)
 
-  if (Data.id) {
+  if (Data._id) {
     return (
       <NavLink
-      // ?name=${Data.name}
-        to={`/webspaces/${storeid}/${parentPath}/${Data.id}`}
-        className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} 
+        // ?name=${Data.name}
+        to={`/webspaces/${storeid}/${parentPath}/${Data._id}`}
+        className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`}
       >
-        <BsDot /><span className='text'>{Data.name}</span>
+        <BsDot /><span className='text'>{Data?._source?.name}</span>
       </NavLink>
     )
   }
@@ -65,7 +75,22 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
   }
 
   if (Data.push) {
-    return <div className='menu_item' onClick={() => window.open(`${Data.path}/${storeid}?slug=/`, '_blank')}><BsDot /><span className='text'>{Data.name}</span></div>
+    return (
+      <div className='menu_item' onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/`, '_blank')}>
+        <BsDot /><span className='text'>{Data.name}</span>
+      </div>
+      // <Popover
+      //   open={popover}
+      //   onOpenChange={e => setPopover(e)}
+      //   placement="bottomRight"
+      //   content={() => Content(setPopover, `${Data.pushLink}/${storeid}?slug=/`, `/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`)}
+      //   trigger="click"
+      // >
+      //   <div className='menu_item' >
+      //     <BsDot /><span className='text'>{Data.name}</span>
+      //   </div>
+      // </Popover>
+    )
   }
 
   return (
@@ -77,6 +102,30 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
     </NavLink>
   )
 }
+
+// const Content = (setPopover, link, path) => {
+//   const navigate = useNavigate()
+
+//   const linkHandle = (push) => {
+//     if (push) {
+//       window.open(link, '_blank')
+//     } else {
+//       navigate(path)
+//     }
+//     setPopover(false)
+//   }
+
+//   return (
+//     <PopoverStyle>
+//       <div onClick={() => linkHandle(false)}>
+//         <div className='list'><p>Ашиглах</p></div>
+//       </div>
+//       <div onClick={() => linkHandle(true)}>
+//         <div className='list'><p>Үсрэх</p><FaExternalLinkAlt /></div>
+//       </div>
+//     </PopoverStyle>
+//   )
+// }
 
 const animate = keyframes`
     0% { transform:translateX(-240px); opacity:0;  }
