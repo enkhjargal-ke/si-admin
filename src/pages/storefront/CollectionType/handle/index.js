@@ -12,27 +12,36 @@ import { useMutation, useQuery } from "@tanstack/react-query"
 import request from "miscs/request"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
-import { useParams, useNavigate } from "react-router-dom"
+import { useParams, useNavigate, useBeforeUnload } from "react-router-dom"
 import Table from "components/library/Table"
+// import { usePrompt } from "miscs/useBlocker";
 import { ActionButtons } from "components/TableActions";
 import useCustomSearchParams from "miscs/CustomSearchParams";
 import { HeadTitle } from 'miscs/elements/Styles';
 import { RiAddLine } from "react-icons/ri"
 import { MdEdit } from "react-icons/md"
-import TypeToObj from "miscs/TypeToObj";
+import DynamicInputs from "miscs/DynamicInputs";
 import { IoMdCheckmark } from "react-icons/io"
 import Button from 'components/library/Button';
 
-export const useGetFetchQuery = (key, id) => {
-    // return queryClient.getQueriesData({queryKey: [key], predicate: (item) => item._id === id });
-    return queryClient.getQueryData([key]);
-};
-
 const initial = { name: null, model: [] }
+
+// const changed = (defaults) => {
+//     if(JSON.stringify({...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)){
+//         return true
+//     }else{
+//         return false
+//     }
+// }
+
+// useEffect(()=>{
+//     reset({...user,__default: structuredClone(user)})
+// },[user])
+
 
 const CollectionType = () => {
     const { typeid, storeid } = useParams()
-    const { isLoading, isFetched, data = {} } = useQuery(
+    const { isFetched, data = {} } = useQuery(
         {
             queryKey: ['collection', typeid],
             queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/getCollection`, method: "post", body: { webId: storeid, _id:typeid }, restype: "elastic" })
@@ -88,16 +97,18 @@ const CollectionType = () => {
                     messageAlert("Амжилттай хадгалагдлаа");
                     console.log(data, "res data ->")
                     queryClient.refetchQueries({ queryKey: ['collection'] })
-                    navigate(`/webspaces/${storeid}/collectiontype/new`)
+                    navigate(`/webspaces/${storeid}/collectiontype/fromMenu=true`)
                 },
             }
         )
     }
-    
+
+	// usePrompt( 'Мэдээллээ хадаглана уу!', true );
+
     return (
         <Container>
             { dataSource.name
-                ? <ExistParent isLoading={isLoading} setModalOpen={setModalOpen} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
+                ? <ExistParent setModalOpen={setModalOpen} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
                 : <BlankComponent setModalOpen={setModalOpen} />
             }
 
@@ -115,7 +126,7 @@ const CollectionType = () => {
 
 export default CollectionType
 
-const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen, isLoading }) => {
+const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
     return (
         <ExistComponent>
             <HeadTitle className="header_v2">
@@ -134,7 +145,6 @@ const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen, isLoading
                 <Table
                     dataSource={dataSource.model}
                     columns={[...columns, { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }]}
-                    loading={isLoading}
                     pagination={false}
                     rowKey={(record) => record.order}
                 />
@@ -226,7 +236,7 @@ const columns = [
         render: (item, data) => {
             return (
                 <Render>
-                    <img src={TypeToObj[data.type].icon} alt="icon" />
+                    <img src={DynamicInputs[data.type].icon} alt="icon" />
                     {item}
                 </Render>
             )

@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import PrivateRoute from 'components/layouts/PrivateRoute';
 import ChildWrap from "pages/storefront/components/ChildWrap"
-import LandingPage from 'pages/general/LandingPage';
-import ProfilePage from 'pages/general/ProfilePage';
-import Plan from "pages/general/PlanPage/index"
-import Signin from 'pages/_auth/Signin';
-import Signup from "pages/_auth/Signup";
+const LandingPage = React.lazy(() => import("pages/general/LandingPage"));
+const ProfilePage = React.lazy(() => import("pages/general/ProfilePage"));
+const Plan = React.lazy(() => import("pages/general/PlanPage/index"));
+const Signin = React.lazy(() => import("pages/_auth/Signin"));
+const Signup = React.lazy(() => import("pages/_auth/Signup"));
 import Wrapper from 'components/layouts/Wrapper';
 import routesGeneral from 'miscs/routesGeneral';
 import RoutesStore from 'miscs/routesStore';
@@ -23,20 +23,19 @@ const StoreRoute = () => {
                     <Route path="/profile" element={<ProfilePage />} />
                 </Route>
                 <Route path="/webspaces/:storeid" element={<Wrapper store={true} data={RoutesStore} child={true} />}>
-                    {RoutesStore.map((El, ind) => {
-                        return (
-                            El.subMenu
-                                ? <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
-                                    {El.subMenu?.map((Item, ind) => <Route path={Item.path} key={ind} element={<Item.Component />} />)}
-                                </Route>
-                                : <Route key={ind} path="" element={<ChildWrap />}>
-                                    <Route path={El.path} key={ind} element={El.Component ? <El.Component /> : null} />
-                                </Route>
-                        )
-                    })}
+                        {RoutesStore.map((El, ind) => {
+                            return (
+                                El.subMenu
+                                    ? <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
+                                        {El.subMenu?.map((Item, ind) => <Route path={Item.path} key={ind} element={<Item.Component />} />)}
+                                    </Route>
+                                    : <Route key={ind} path="" element={<ChildWrap />}>
+                                        <Route path={El.path} key={ind} element={El.Component ? <El.Component /> : null} />
+                                    </Route>
+                            )
+                        })}
                     <Route path="profile" element={<ProfilePage />} />
                 </Route>
-                
             </Route>
 
             <Route path="/" element={<PrivateRoute />}>

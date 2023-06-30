@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { MdLogout } from "react-icons/md"
-import { useParams, useNavigate, NavLink } from 'react-router-dom'
+import { useParams, useNavigate, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'
@@ -12,7 +12,7 @@ import { IoHome } from "react-icons/io5"
 import groupBy from 'miscs/GroupBy'
 
 const LeftMenu = ({ menuData, store }) => {
-  const [ changed, setChanged ] = useState(false)
+  const [changed, setChanged] = useState(false)
   const { storeid } = useParams()
   const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
   const [data, setData] = useState({});
@@ -100,6 +100,9 @@ const Content = (setPopover) => {
 }
 
 const MenuItems = ({ Data, storeid, store }) => {
+  const loc = useLocation()
+  let navigate = useNavigate()
+  const [active, setActive] = useState(false)
 
   const useLink = () => {
     if (store)
@@ -109,6 +112,7 @@ const MenuItems = ({ Data, storeid, store }) => {
 
   return (
     <NavLink
+      onClick={() => setActive(true)}
       to={useLink()}
       className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} end={Data.path === "" ? true : false}
     >
@@ -248,7 +252,7 @@ const Container = styled.nav`
         color: ${props => props.theme.mainColor};
       }
       &:hover{
-        background-color:${props=>props.theme.lightMainColor};
+        background-color:${props => props.theme.lightMainColor};
       }
     }
     .helpback{

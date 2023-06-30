@@ -11,6 +11,11 @@ export const useGetFetchQuery = (key, id) => {
   return queryClient.getQueryData([key]);
 };
 
+const HtmlToText = (html) => {
+  var text = html.replace(/(<([^>]+)>)/g, "");
+  return text.slice(0, 150)
+}
+
 const index = () => {
   const navigate = useNavigate()
   const { typeid, storeid } = useParams()
@@ -34,15 +39,18 @@ const index = () => {
   const [tableData, setTableData] = useState([])
   const [columns, setColumns] = useState([])
 
-  const Handle = () => {
-    navigate('create')
-  }
+  
 
   useEffect(() => {
-    if(data?.length > 0){
-      setColumns(data[0]?._source.model?.map(item => ({ title: item.label, dataIndex: item.label, key: item.label })) ?? [])
+    if (data?.length > 0) {
+      setColumns(data[0]?._source.model?.map(item => ({
+        title: item.label, dataIndex: item.label, key: item.label,
+        render: (rowItem) =>  item.type === "richtext" ? HtmlToText(rowItem) : rowItem
+      })) ?? [])
     }
   }, [typeid, isFetched])
+
+  console.log(childData, "--------------->")
 
   useEffect(() => {
     const newArr = childData.map(item => {
@@ -56,13 +64,30 @@ const index = () => {
     setTableData(newArr)
   }, [typeid, childFetch, isRefetching])
 
+  console.log(tableData)
+
+
+  // const Handle = () => {
+  //   navigate('create')
+  // }
+
+  const handle = (cond, type, data) =>{
+    // console.log(cond)
+    // console.log(type)
+    // console.log(data)
+    if(type === "add"){
+      navigate('create')
+    }else{
+      navigate(data._id)
+    }
+  }
 
   return (
     <div>
-      <Header title={data?.name ?? `hehe`} onClick={Handle} btntext="Шинэ мэдээлэл оруулах" />
+      <Header title={data?.name ?? `hehe`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
       <TableComponent
         isLoading={isLoading}
-        // handle={handle}
+        handle={handle}
         data={tableData}
         TableData={{ columns: columns }}
       />

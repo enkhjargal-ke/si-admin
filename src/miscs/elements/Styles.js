@@ -107,6 +107,7 @@ export const AppWrapperStyle = styled.div`
         height:100%;
         max-height:100%;
         .main_sector{
+            position:relative;
             padding:0px ${props=>props.child?`0`:props.theme.mainPadding}px;
             width:calc(100% - ${props => props.theme.leftMenuWidth}px);
             max-height:100%;

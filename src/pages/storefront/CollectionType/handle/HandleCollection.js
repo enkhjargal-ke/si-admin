@@ -19,7 +19,7 @@ const HandleCollection = ({ selectName, selected }) => {
     const subhandle = (data) =>{
         if(data.name.length < 3){
             setError("name", { type: 'manual', message: "3 аас багагүй үсэг ашиглана уу" })
-        }else if(data.name.length > 15){
+        }else if(data.name.length > 20){
             setError("name", { type: 'manual', message: "15 аас ихгүй үсэг ашиглана уу" })
         }else{
             const final = selectName(data, selected?.name)

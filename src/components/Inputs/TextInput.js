@@ -25,7 +25,9 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
                     />}
                 />
                 : <InputComponent
+                    {...props.register}
                     {...props}
+                    onChange={e => props.onChange(e.target.name, e.target.value)}
                     status={props.error ? `error` : ``}
                     ref={ref}
                 />

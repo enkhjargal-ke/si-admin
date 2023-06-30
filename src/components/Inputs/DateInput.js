@@ -1,29 +1,34 @@
 import React from 'react'
 import DatePicker from 'components/library/DatePicker'
-import { Controller } from "react-hook-form";
 import { InputStyle } from 'miscs/elements/Styles';
 import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+dayjs.extend(customParseFormat);
+
+var isDate = function(date) {
+  return (new Date(date) !== "Invalid Date") && !isNaN(new Date(date));
+}
 
 const DateInput = (props) => {
+  const dateVal = (val) =>{
+    if(val){
+      return dayjs(isDate(val) ? val : new Date().toISOString().slice(0, 10), "YYYY-MM-DD")
+    }else{
+      return ""
+    }
+  }
+
   return (
     <InputStyle>
       {props.label && <div className="label">{props.label}</div>}
-      <Controller
+      <DatePicker
+        {...props.register}
         {...props}
-        render={({ field }) => <DatePicker
-          {...props}
-          {...field}
-          onChange={(e, datestr) => {
-            console.log(field, "fields")
-            
-            // console.log(e.target?.date)
-            // if (props.onChange) {
-            //   props.onChange( props.name, datestr ? new Date(datestr)?.toISOString()?.slice(0, 10) : null)
-            // }
-            field.onChange(e);
-          }}
-          // defaultValue={dayjs('2015-01-01', "YYYY-MM-DD")} 
-        />}
+        value={dateVal(props.value)}
+        defaultValue={dateVal(props.defaultValue)}
+        onChange={value => props.onChange(props.register.name, value.$d.toISOString().slice(0, 10))}
+        format={"YYYY-MM-DD"}
+        placeholder="Огноо"
       />
       <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
     </InputStyle>
