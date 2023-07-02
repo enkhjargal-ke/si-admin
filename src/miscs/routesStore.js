@@ -5,17 +5,17 @@ import { MdPermMedia } from "react-icons/md"
 import { IoMdSettings } from "react-icons/io"
 import { FaLeaf } from "react-icons/fa"
 import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
-const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
-const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/handle/index"));
-const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/handle/PushRoute"));
-const Media = React.lazy(() => import("pages/media/Index"));
-const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
-const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
-const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
-const Dashboard = React.lazy(() => import("pages/storefront/Dashboard"));
-const Builder = React.lazy(() => import("pages/storefront/builder/Index"));
-const CollectionTypes = React.lazy(() => import("pages/storefront/CollectionType/exist/index"));
-const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/exist/HandleContent"));
+import CollectionType from "pages/storefront/CollectionType/handle/index"
+import Media from "pages/media/index"
+import Users from 'pages/storefront/UsersPage/index';
+import Pages from "pages/storefront/pages/Index";
+import Websettings from "pages/storefront/websettings/Index";
+import RolesPage from 'pages/storefront/RolesPage/index';
+import Dashboard from 'pages/storefront/Dashboard';
+// import RichText from "pages/storefront/CollectionType/components/RichText"
+import CollectionTypes from "pages/storefront/CollectionType/exist/index"
+import HandleContent from "pages/storefront/CollectionType/exist/HandleContent"
+import PushRoute from "pages/storefront/CollectionType/handle/PushRoute"
 
 const groups = {
     general: "Ерөнхий",

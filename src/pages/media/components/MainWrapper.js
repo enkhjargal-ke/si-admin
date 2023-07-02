@@ -1,36 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import styled from "styled-components";
 import Filter from "./Filter";
 import Grid from "./Grid";
 import List from "./List";
-import { Auth } from 'aws-amplify';
-import axios from "axios";
-import { useLoad } from "contexts/theme";
 
 const mainColor = "#4db9aa"
 const secondaryColor = '#4db9aa1a'
+const lightTextColor = "#666688"
 
-const MainWrapper = ({ handleSetSelected, selected, setDetail, setDetailInfo, detailInfo, setMove }) => {
-    const { useLoading } = useLoad()
-    const [data, setData] = useState({})
-
-    const fetch = async () => {
-        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
-        useLoading(true)
-        try {
-            const res = await axios.post(`http://192.168.230.160:3003/image/list`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840" }, token)
-            setData(res.data.data)
-        } catch (err) {
-            console.log(err, "err")
-        } finally {
-            useLoading(false)
-        }
-    };
-
-    useEffect(() => {
-        fetch()
-    }, [])
+const MainWrapper = ({ handleSetSelected, selected, setDetail, setDetailInfo, detailInfo, setMove, data, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
 
     const [grid, setGrid] = React.useState(false)
     const toggleClass = () => {
@@ -46,17 +24,17 @@ const MainWrapper = ({ handleSetSelected, selected, setDetail, setDetailInfo, de
             <div className="body">
                 {selected.length > 0 &&
                     <div className="checkbox-wrap">
-                        <p>1 folder - 1 assets</p>
-                        <DeleteButton>Delete</DeleteButton>
+                        <p><b>{selected.length}</b> файл сонгогдсон байна.</p>
+                        <DeleteButton>Устгах</DeleteButton>
                         <Button onClick={() => setMove(true)}>Move</Button>
                     </div>
                 }
             </div>
             {grid == true
                 ?
-                <List handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={data} setDetailInfo={setDetailInfo} detailInfo={detailInfo}/>
+                <List handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={data} setDetailInfo={setDetailInfo} detailInfo={detailInfo} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} setSearch={setSearch} />
                 :
-                <Grid handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={data} setDetailInfo={setDetailInfo} detailInfo={detailInfo} />
+                <Grid setSearch={setSearch} handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={data} setDetailInfo={setDetailInfo} detailInfo={detailInfo} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} />
             }
         </Container>
     )
@@ -65,7 +43,18 @@ const MainWrapper = ({ handleSetSelected, selected, setDetail, setDetailInfo, de
 export default MainWrapper
 
 const Container = styled.div`
-
+.body{
+    .checkbox-wrap{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        p{
+            font-size: 16px;
+            color: ${lightTextColor};
+        }
+    }
+}
 `
 
 const Button = styled.div`

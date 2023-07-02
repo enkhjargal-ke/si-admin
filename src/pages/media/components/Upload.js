@@ -58,32 +58,32 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
 
     const convertFile = (base64) => {
         const blob = atob(base64)
-        console.log(blob, "--blob")
         const newFile = new File([blob], imageFile.name, { type: imageFile.type })
         SetImageFile(newFile)
     }
 
 
     const handleSubmit = async () => {
-        let formData = new FormData();
-        formData.append("file", imageFile);
-        formData.append("title", imageFile.name);
-        formData.append("alt", imageFile.name);
+        let formData = new FormData()
+        formData.append("file", imageFile)
+        formData.append("title", imageFile.name)
+        formData.append("alt", imageFile.name)
         formData.append("webId", "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840")
 
         const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
         const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
         useLoading(true)
         try {
-            const res = await axios.post(`http://192.168.230.160:3003/image/upload`, formData, token)
+            const res = await axios.post(`https://content-service.siro.mn/image/upload`, formData, token)
             messageAlert("Амжилттай хадгалагдлаа");
+            // setIsUploadMode()
             navigate(0)
         } catch (err) {
             messageAlert(err)
         } finally {
             useLoading(false)
         }
-    };
+    }
 
     // const [isHovered, setIsHovered] = React.useState(null)
     // const handleMouseEnter = (i) => {
@@ -104,8 +104,8 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                 <div className="overlay"></div>
                 <div className="main-content">
                     <div className="title">
-                        <div className="text">Add new assets</div>
-                        <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
+                        <div className="text">Файл нэмэх</div>
+                        <div className="close" onClick={() => setIsUploadMode(false)}><Svg name="close" color={textColor} /></div>
                     </div>
                     {images.length > 0 ?
                         <div className="new_assets">
@@ -114,7 +114,7 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                                 {/* <PrimaryButton onClick={() => setIsUploadMode(true)}>Add new assets</PrimaryButton> */}
                             </div>
                             <div className="input-wrap">
-                                <label>Location</label>
+                                <label>Хавтас сонгох</label>
                                 <select>
                                     <option selected>Media Library</option>
                                 </select>
@@ -135,7 +135,7 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                                                     <img src={`data:image/png;base64, ${data}`} alt='img' />
                                                 </div>
                                             </div>
-                                            <div className='info_sector'>
+                                            {/* <div className='info_sector'>
                                                 <div className='info'>
                                                     <div className='name'>one.jpg</div>
                                                     <div className='file_size'>JPG - 600✕527</div>
@@ -143,7 +143,7 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                                                 <div className='tag_info'>
                                                     IMAGE
                                                 </div>
-                                            </div>
+                                            </div> */}
                                         </article>
                                     </div>
                                 ))}
@@ -163,17 +163,17 @@ const Upload = ({ hideThis, setIsUploadMode, setSelected, selected, setMedia, se
                                 />
                                 <label className="file-input__label" htmlFor="file-input">
                                     <Svg name="add" color={mainColor} />
-                                    <span>Upload file</span>
+                                    <span>Файл оруулах</span>
                                 </label>
                             </div>
                         </div>}
                     <div className="footer">
-                        <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        {images.length !== 0 && <PrimaryButton onClick={() => handleSubmit()}>Finish 123</PrimaryButton>}
+                        <SecondaryButton onClick={() => setIsUploadMode(false)}>Цуцлах</SecondaryButton>
+                        {images.length !== 0 && <PrimaryButton onClick={() => handleSubmit()}>Хадгалах</PrimaryButton>}
                     </div>
                 </div>
             </div>
-            {detail && <Detail convertFile={convertFile} setImages={setImages} detailInfo={detailInfo} setDetail={setDetail} hideThis={hideThis}/>}
+            {detail && <Detail convertFile={convertFile} setImages={setImages} detailInfo={detailInfo} setDetail={setDetail} />}
         </Container>
     )
 }
@@ -338,7 +338,7 @@ const Container = styled.div`
                                     height: 100%;
                                     width: 100%;
                                     border-radius: 4px 4px 0 0;
-                                    object-fit: cover;
+                                    object-fit: contain;
                                 }
                             }
                         }

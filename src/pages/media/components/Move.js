@@ -8,27 +8,27 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const Move = ({ hideThis }) => {
+const Move = ({ setMove }) => {
     return (
         <Container>
             <div className="main-wrap">
                 <div className="overlay"></div>
                 <div className="main-content">
                     <div className="title">
-                        <div className="text">Add new assets</div>
-                        <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
+                        <div className="text">Move</div>
+                        <div className="close" onClick={()=> setMove(false)}><Svg name="close" color={textColor} /></div>
                     </div>
                     <div className="body">
                         <div className="input-wrap">
-                            <label>Location</label>
+                            <label>Байршил сонгох</label>
                             <select>
                                 <option selected>Media Library</option>
                             </select>
                         </div>
                     </div>
                     <div className="footer">
-                        <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        <PrimaryButton onClick={hideThis}>Create</PrimaryButton>
+                        <SecondaryButton onClick={()=> setMove(false)}>Цуцлах</SecondaryButton>
+                        <PrimaryButton onClick={()=> setMove(false)}>Хадгалах</PrimaryButton>
                     </div>
                 </div>
             </div>

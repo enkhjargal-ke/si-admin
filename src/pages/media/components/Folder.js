@@ -13,8 +13,8 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const gray = "#f6f6f9"
 
-const Folder = ({ hideThis }) => {
-    const navigate = useNavigate();
+const Folder = ({ setFolderModal }) => {
+    const navigate = useNavigate()
     const { useLoading } = useLoad()
     const [data, setData] = React.useState(
         {
@@ -25,18 +25,20 @@ const Folder = ({ hideThis }) => {
                 }
             ]
         }
-    );
+    )
+
     const change = (e) => {
-        // setData(prev => ({ ...prev, path: e.target.value }));
+        // setData(prev => ({ ...prev, path: e.target.value }))
         setData({ paths: [{ path: e.target.value, order: 1 }] })
-    };
+    }
+
     const handleSubmit = async () => {
         const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
         const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
         useLoading(true)
         try {
-            const res = await axios.post(`http://192.168.230.160:3003/image/newFolder`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", ...data }, token)
-            messageAlert("Амжилттай хадгалагдлаа");
+            const res = await axios.post(`https://content-service.siro.mn/image/newFolder`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", ...data }, token)
+            messageAlert("Амжилттай хадгалагдлаа")
             navigate(0)
         } catch (err) {
             messageAlert(err)
@@ -45,31 +47,31 @@ const Folder = ({ hideThis }) => {
             useLoading(false)
         }
     }
-
+    
     return (
         <Container>
             <div className="main-wrap">
                 <div className="overlay"></div>
                 <div className="main-content">
                     <div className="title">
-                        <div className="text">Add new assets</div>
-                        <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
+                        <div className="text">Хавтас үүсгэх</div>
+                        <div className="close" onClick={() => setFolderModal(false)}><Svg name="close" color={textColor} /></div>
                     </div>
                     <div className="body">
                         <div className="input-wrap">
-                            <label>Name</label>
+                            <label>Хавтасны нэр</label>
                             <input type="text" name="path" onChange={change} required />
                         </div>
                         <div className="input-wrap">
-                            <label>Location</label>
+                            <label>Хавтасны байршил</label>
                             <select>
                                 <option selected>Media Library</option>
                             </select>
                         </div>
                     </div>
                     <div className="footer">
-                        <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        <PrimaryButton onClick={() => handleSubmit()}>Create</PrimaryButton>
+                        <SecondaryButton onClick={() => setFolderModal(false)}>Цуцлах</SecondaryButton>
+                        <PrimaryButton onClick={() => handleSubmit()}>Үүсгэх</PrimaryButton>
                     </div>
                 </div>
             </div>

@@ -23,8 +23,8 @@ function toDataURL(url, callback) {
     xhr.send();
 }
 
-const Detail = ({convertFile, setImages, hideThis, setDetail, detailInfo, setMedia }) => {
-    console.log(detailInfo, "ain");
+const Detail = ({ convertFile, setImages, setDetail, detailInfo }) => {
+    console.log(detailInfo, "detailInfo");
     const [image, setImage] = useState(null)
     const [crop, setCrop] = useState({ aspect: 16 / 9 })
 
@@ -55,11 +55,17 @@ const Detail = ({convertFile, setImages, hideThis, setDetail, detailInfo, setMed
         );
 
         // Converting to base64
-        const base64Image = canvas.toDataURL('image/jpeg')
-        const sliceString = base64Image.slice(23)
-        setImages([sliceString])
-        convertFile(sliceString)
-        setDetail(false)
+        if (detailInfo._source) {
+            const base64Image = btoa(image)
+            // setDetailInfo([base64Image])
+            setDetail(false)
+        } else {
+            const base64 = canvas.toDataURL('image/jpeg')
+            const base64Image = base64.slice(23)
+            setImages([base64Image])
+            convertFile(base64Image)
+            setDetail(false)
+        }
     };
 
     return (
@@ -68,20 +74,20 @@ const Detail = ({convertFile, setImages, hideThis, setDetail, detailInfo, setMed
                 <div className="overlay"></div>
                 <div className="main-content">
                     <div className="title">
-                        <div className="text">Details</div>
-                        <div className="close" onClick={hideThis}><Svg name="close" color={textColor} /></div>
+                        <div className="text">Файлын дэлгэрэнгүй</div>
+                        <div className="close" onClick={() => setDetail(false)}><Svg name="close" color={textColor} /></div>
                     </div>
                     <div className="main-detail">
                         <div className="left">
                             <article className='ghost'>
                                 <div className='image_sector'>
                                     <div className='box'>
-                                        <ReactCrop src={detailInfo} onComplete={(e) => {
+                                        <ReactCrop src={detailInfo._source ? detailInfo._source.url : detailInfo} onComplete={(e) => {
                                             const img = document.querySelector('#cropInstance')
                                             setImage(img)
                                         }}
                                             crop={crop} onChange={c => setCrop(c)}>
-                                            <img id="cropInstance" src={`data:image/png;base64, ${detailInfo}`} alt='img' />
+                                            <img id="cropInstance" src={detailInfo._source ? detailInfo._source.url : `data:image/png;base64, ${detailInfo}`} alt='img' />
                                         </ReactCrop>
                                     </div>
                                 </div>
@@ -93,7 +99,7 @@ const Detail = ({convertFile, setImages, hideThis, setDetail, detailInfo, setMed
                                 <input type="text" value="" />
                             </div>
                             <div className="input-wrap">
-                                <label>Location</label>
+                                <label>Файлын байршил</label>
                                 <select>
                                     <option selected>Media Library</option>
                                 </select>
@@ -101,8 +107,8 @@ const Detail = ({convertFile, setImages, hideThis, setDetail, detailInfo, setMed
                         </div>
                     </div>
                     <div className="footer">
-                        <SecondaryButton onClick={hideThis}>Cancel</SecondaryButton>
-                        <PrimaryButton onClick={() => cropImageNow()}>Finish</PrimaryButton>
+                        <SecondaryButton onClick={() => setDetail(false)}>Цуцлах</SecondaryButton>
+                        <PrimaryButton onClick={() => cropImageNow()}>Хадгалах</PrimaryButton>
                     </div>
                 </div>
             </div>
@@ -198,10 +204,12 @@ const Container = styled.div`
                         -webkit-box-pack: center;
                         justify-content: center;
                         height: 100%;
+                        width: 100%;
                         .box{
                             display: flex;
                             -webkit-box-pack: center;
                             justify-content: center;
+                            align-items: center;
                             height: 100%;
                             width: 100%;
                             background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
@@ -213,7 +221,15 @@ const Container = styled.div`
                                 height: 100%;
                                 width: 100%;
                                 border-radius: 4px 4px 0 0;
-                                object-fit: cover;
+                                object-fit: contain;
+                            }
+                            .ReactCrop{
+                                width: 100%;
+                                height: 100%;
+                                .ReactCrop__child-wrapper{
+                                    width: 100%;
+                                height: 100%;
+                                }
                             }
                         }
                     }
