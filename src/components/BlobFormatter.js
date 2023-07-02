@@ -20,7 +20,7 @@ const CustomButton = () => <Icon className="octicon" ><FaImage /></Icon>;
 const Icon = styled.span`
     font-size:20px;
     svg{
-        color:${props=>props.theme.lightTextColor};
+        color:${props => props.theme.lightTextColor};
         color:#444;
     }
 `
@@ -42,10 +42,10 @@ function redoChange() {
     this.quill.history.redo();
 }
 
-const Editor = ({ setChange, name }) => {
+const Editor = ({ setChange, name, value }) => {
     const { quill, quillRef, Quill } = useQuill({
         modules: {
-            blotFormatter: {}, 
+            blotFormatter: {},
             toolbar: {
                 container: "#toolbar",
                 handlers: {
@@ -120,16 +120,14 @@ const Editor = ({ setChange, name }) => {
 
     useEffect(() => {
         if (quill) {
-            // quill.clipboard.dangerouslyPasteHTML(7, '<h1>React Hook for Quill!</h1> <button>d 12React Hook for Quill!</button>');
-            // quill.clipboard.dangerouslyPasteHTML(');
-
+            quill.clipboard.dangerouslyPasteHTML(0, `${value}`);
             quill.on('text-change', (delta, oldContents) => {
-                console.log(quill.root.innerHTML); // Get innerHTML using quill
+                // Get innerHTML using quill
                 setChange(name, quill.root.innerHTML)
                 // console.log(quillRef.current.firstChild.innerHTML); // Get innerHTML using quillRef
             });
         }
-    }, [quill, Quill]);
+    }, [quill, Quill, value]);
 
     const handleClick = () => {
         let range = quill.selection;
@@ -156,7 +154,7 @@ const Editor = ({ setChange, name }) => {
                         <option value="lucida">Lucida</option>
                     </select>
                     <select className="ql-size" defaultValue="medium">
-                        <option  value="medium"  >Энгийн</option>
+                        <option value="medium"  >Энгийн</option>
                         <option value="small">Жижиг</option>
                         <option value="large">Том</option>
                     </select>
@@ -205,10 +203,11 @@ const Editor = ({ setChange, name }) => {
                     <button className="ql-redo">
                         <CustomRedo />
                     </button>
-                  
+
                 </span>
             </div>
-            <div ref={quillRef} />
+            <div ref={quillRef}  />
+            {/* dangerouslySetInnerHTML={{__html: `${value}` }} */}
             {/* <div id="editor" /> */}
         </div>
     );

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 // import { getRequest } from 'miscs/request';
-import { queryClient } from "index"
+// import { queryClient } from "index"
 import request from 'miscs/request';
 import Header from 'components/layouts/Header';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -43,7 +43,7 @@ const Container = styled.div`
 `
 
 const StoreCard = ({ data, add, setModalOpen, loading }) => {
-    const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
+    // const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
     const navigate = useNavigate()
 
     const asLinkTag = (id) => {

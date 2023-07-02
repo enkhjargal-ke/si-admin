@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Container, Addition } from './Style'
+import { Container } from './Style'
 import { useAuth } from 'hooks/useAuth';
 import { useForm } from 'react-hook-form'
 import SetErrorToInput from 'miscs/setErroToInput';

@@ -7,18 +7,30 @@ const NumberInput = React.forwardRef(function Search(props, ref) {
   return (
     <InputStyle>
       {props.label && <div className="label">{props.label}</div>}
-      <Controller
-        {...props}
-        render={({ field }) => <NumberComponent
-          // {...props}
-          {...field} 
-          ref={ref} 
+      {props.control
+        ? <Controller
+          {...props}
+          render={({ field }) => <NumberComponent
+            // {...props}
+            {...field}
+            ref={ref}
+            min={1}
+          />}
+        />
+        : <NumberComponent
+          {...props.register}
+          {...props}
+          ref={ref}
           min={1}
-        />}
-      />
+          onChange={value => props.onChange(props.register.name, parseFloat(value))}
+          formatter={value => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+          parser={value => value.replace(/\$\s?|(,*)/g, '')}
+        />
+      }
       <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
     </InputStyle>
   )
 });
 
 export default NumberInput
+

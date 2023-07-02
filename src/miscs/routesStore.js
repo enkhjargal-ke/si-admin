@@ -1,4 +1,4 @@
-// import { AiOutlineHome } from "react-icons/ai"
+import React from "react"
 import { BsFillBarChartLineFill } from "react-icons/bs"
 import { AiOutlineUser } from "react-icons/ai"
 import { MdPermMedia } from "react-icons/md"
@@ -42,10 +42,10 @@ export default [
         ]
     },
     { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:Media, group:groups.plugin },
-    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: groups.general,
+    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: groups.plugin,
         subMenu: [
             { name: 'Вэбийн үндсэн тохиргоо', path: '', icon: AiOutlineUser, Component:Websettings },
-            { name: 'Вэб сайт editor', push:true, path: 'https://www.builder.siro.mn', icon: RiDragDropLine },
+            { name: 'Вэб сайт editor', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn`, icon: RiDragDropLine, Component:Builder },
         ]
     },
     {

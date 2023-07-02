@@ -10,6 +10,7 @@ import styled from "styled-components";
 import { Button, Input, Space } from 'antd';
 
 const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
+    const [ changed, setChanged ] = useState({ sort:false, filter:false })
     const [searchText, setSearchText] = useState('');
     const [tableKey, setTableKey] = useState(0);
     const [searchedColumn, setSearchedColumn] = useState('');
@@ -22,12 +23,14 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
     };
     const handleReset = (clearFilters, selectedKeys, confirm, dataIndex) => {
         clearFilters();
-        setSearchText('');
         handleSearch(selectedKeys, confirm, dataIndex);
+        setSearchText('');
     };
 
     const resetFilters = () => {
         setTableKey(tableKey => tableKey + 1);
+        setSearchText('')
+        setChanged({ sort:false, filter:false })
     };
 
     const getColumnSearchProps = (dataIndex, render) => {
@@ -104,6 +107,10 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
         }
     };
 
+    const handleChange = (e, filter, sort) => {
+        setChanged({ sort: !!sort.order, filter: !!Object.keys(filter).find(item => filter[item] !== null) })
+    }
+
     return (
         <WrapperBox>
             <Table
@@ -111,7 +118,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 title={btn
                     ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle>
                     : () => <div >
-                        {data.length > 0 && <ButtonComp style={{ fontSize: "12px", fontWeight: "500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp>}
+                        {(data.length > 0 && (changed.sort || changed.filter)) && <ButtonComp style={{ fontSize: "12px", fontWeight: "500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp>}
                         </div>}
                 columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })),
                 { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }
@@ -119,14 +126,17 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 dataSource={Array.isArray(data) ? data : []}
                 pagination={{ defaultPageSize: 8, showSizeChanger: true, pageSizeOptions: ['8', '20', '30'] }}
                 onRow={(record) => {
-                    return { onDoubleClick: () => handle(true, 'edit', record) };
+                    if(handle){
+                        return { onDoubleClick: () => handle(true, 'edit', record) };
+                    }
                 }}
-                rowKey={(record) => record.key}
-                size='medium'
+                rowKey={(record) => record.id??record._id }
+                // size='middle'
+                size='large'
                 // bordered
                 // sorter={(items) => console.log(items)}
                 onFilter={(value, filters) => filters.status.indexOf(value) === 0}
-                // onChange={handleChange}
+                onChange={handleChange}
                 key={tableKey}
             />
         </WrapperBox>

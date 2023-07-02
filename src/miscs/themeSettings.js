@@ -66,6 +66,13 @@ export const GlobalStyles = createGlobalStyle`
         position: relative;
         padding-bottom:10px;
     }
+    .one_line{
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        max-width:100%;
+        width:100%;
+    }
 
     // .ant-modal-header:after {
     //     content: "";

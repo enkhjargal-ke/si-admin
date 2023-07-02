@@ -1,5 +1,6 @@
 {
     "web": "https://config-service.siro.mn/",
     "auth": "https://admin-auth-service.siro.mn/",
-    "builder": "https://www.builder.siro.mn"
+    "builder": "https://www.builder.siro.mn",
+    "elasticsearch":"https://content-service.siro.mn"
 }

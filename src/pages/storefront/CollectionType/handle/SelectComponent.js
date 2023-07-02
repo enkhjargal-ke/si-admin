@@ -1,31 +1,32 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Field from "../../components/Field";
-import HandleCollection from "pages/storefront/CollectionType/handle/HandleCollection";
+import HandleContent from "./HandleInputs";
 import Modal from "components/library/Modal";
+import DynamicInputs from "miscs/DynamicInputs";
 
 const SelectComponent = ({ setDataSource, setSelectModal, dataSource, selected: selectedExist }) => {
     const [ modalOpen, setModalOpen ] = useState(false);
     const [ selected , setSelected ] = useState({});
 
     useEffect(() =>{
-        if(selectedExist.name){
-            setSelected(selectedExist)
+        if(selectedExist.label){
             setSelectModal(false)
+            setSelected(selectedExist)
             setModalOpen(true)
         }
     },[selectedExist])
 
     const selectName = (data) => {
-        const filtered = dataSource.filter(item=> item.name !== selectedExist?.name)
-        const detect = filtered.find(item=> item.name === data.name)
+        const filtered = dataSource.model?.filter(item=> item.label !== selectedExist?.label)
+        const detect = filtered?.find(item=> item.label === data.label)
         if(detect){
             return { field: "name", error: { type: 'manual', message:"Нэр давхцаж байна" } }
         }else{
-            if(selectedExist?.name){
-                setDataSource(prev=>[ ...prev.filter(item=> item.name !== selectedExist?.name), { ...selected, ...data }])
+            if(selectedExist?.label){
+                setDataSource(prev=>({ ...prev, model:[ ...prev.model.filter(item=> item.label !== selectedExist?.label), { ...selected, ...data }] }))
             }else{
-                setDataSource(prev=>[ ...prev, { ...selected, ...data }])
+                setDataSource(prev=>({ ...prev, model:[ ...prev.model, { ...selected, order: prev.model.length + 1, ...data }] }))
             }
             setModalOpen(false)
         }
@@ -34,15 +35,15 @@ const SelectComponent = ({ setDataSource, setSelectModal, dataSource, selected: 
     return (
         <Container>
             <div className="component-wrap">
-                {data.map((instance, i) => (
-                    <div onClick={()=>{setSelected(instance), setSelectModal(false), setModalOpen(true)}} className="component" key={i}>
-                        <Field data={instance} />
+                {Object.keys(DynamicInputs).map((instance, i) => (
+                    <div onClick={()=>{setSelected({type: DynamicInputs[instance].type, title: DynamicInputs[instance].title }), setSelectModal(false), setModalOpen(true)}} className="component" key={i}>
+                        <Field data={DynamicInputs[instance]} />
                     </div>
                 ))}
             </div>
 
-            <Modal title={selected?.title} width={500} open={modalOpen} onCancel={() => setModalOpen(false)} footer={null}>
-                <HandleCollection inputs={true} selected={selected} selectName={selectName} />
+            <Modal title={<ModalHeader><img src={DynamicInputs[selected?.type]?.icon} alt="svgs" className="mdl_img" /> {selected?.title}</ModalHeader> } width={500} open={modalOpen} onCancel={() => setModalOpen(false)} footer={null}>
+                <HandleContent inputs={true} selected={selected} selectName={selectName} />
             </Modal>
 
         </Container>
@@ -51,74 +52,25 @@ const SelectComponent = ({ setDataSource, setSelectModal, dataSource, selected: 
 
 export default SelectComponent
 
-const Container = styled.div`
-padding: 15px 0;
-.component-wrap{
-    display: flex;
-    gap: ${props => props.theme.LayoutGap}px;
-    width: 100%;
-    flex-wrap: wrap;
-    .component{
-        width: calc((100% - ${props => props.theme.LayoutGap}px) / 2);
+const ModalHeader = styled.div`
+    display:flex;
+    align-items:center;
+    gap:15px;
+    .mdl_img{
+        width:30px;
     }
-}
 `
 
-const data = [
-    {
-        icon: "/img/icon/text.svg",
-        title: "Text",
-        description: "Small or long text like title or description",
-        type:"text-short",
-    },
-    {
-        icon: "/img/icon/text.svg",
-        title: "Long Text",
-        description: "Small or long text like title or description",
-        type:"text-long",
-    },
-    // {
-    //     icon: "/img/icon/email.svg",
-    //     title: "Email",
-    //     description: "Email field with validations format"
-    // },
-    {
-        icon: "/img/icon/richtext.svg",
-        title: "Rich text",
-        description: "A rich text editor with formatting options",
-        type:"richtext",
-    },
-    // {
-    //     icon: "/img/icon/password.svg",
-    //     title: "Password",
-    //     description: "Password field with encryption"
-    // },
-    // {
-    //     icon: "/img/icon/number.svg",
-    //     title: "Number",
-    //     description: "Numbers (integer, float, decimal)",
-    //     type:"number"
-    // },
-    // {
-    //     icon: "/img/icon/select.svg",
-    //     title: "Enumeration",
-    //     description: "List of values, then pick one"
-    // },
-    {
-        icon: "/img/icon/date.svg",
-        title: "Date",
-        description: "A date picker with hours, minutes and seconds",
-        type:"date"
-    },
-    {
-        icon: "/img/icon/media.svg",
-        title: "Media",
-        description: "Files like images, videos, etc",
-        type:"media"
-    },
-    // {
-    //     icon: "/img/icon/boolean.svg",
-    //     title: "Boolean",
-    //     description: "Yes or no, 1 or 0, true or false"
-    // },
-]
+const Container = styled.div`
+    padding: 15px 0;
+    .component-wrap{
+        display: flex;
+        gap: ${props => props.theme.LayoutGap}px;
+        width: 100%;
+        flex-wrap: wrap;
+        .component{
+            width: calc((100% - ${props => props.theme.LayoutGap}px) / 2);
+        }
+    }
+    
+`
