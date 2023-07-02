@@ -6,7 +6,7 @@ import { IoMdSettings } from "react-icons/io"
 import { FaLeaf } from "react-icons/fa"
 import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
 import CollectionType from "pages/storefront/CollectionType/handle/index"
-import Media from "pages/media/Index"
+import Media from "pages/media/index"
 import Users from 'pages/storefront/UsersPage/index';
 import Pages from "pages/storefront/pages/Index";
 import Websettings from "pages/storefront/websettings/Index";

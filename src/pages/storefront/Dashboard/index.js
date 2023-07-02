@@ -5,8 +5,10 @@ import StatisticCard from '../components/StatisticCard';
 import UserCard from '../components/UserCard';
 import Chart from '../components/Chart';
 import SelectComponent from 'components/library/Select';
+import Media from 'pages/media';
 
 const Dashboard = () => {
+    const [isFileShow, setIsFileShow] = React.useState(false)
     const data = {
         order: {
             total: "289",
@@ -61,7 +63,7 @@ const Dashboard = () => {
                     <StatisticCard card={data.order} />
                 </div>
             </div>
-            <div className="wrap">
+            <div className="wrap_wrap">
                 <div className="left">
                     <UserCard users={data.users} />
                 </div>
@@ -69,6 +71,8 @@ const Dashboard = () => {
                     <Chart chart={data.delivery} />
                 </div>
             </div>
+            <div className='media' onClick={() => setIsFileShow(true)}>end dar</div>
+            {isFileShow !== false && <Media hideThis={() => setIsFileShow(false)} modal={true}/>}
         </Container>
     );
 };
@@ -101,7 +105,7 @@ gap: 30px;
         }
     }
 }
-.wrap{
+.wrap_wrap{
     display: flex;
     width: 100%;
     height: 100%;

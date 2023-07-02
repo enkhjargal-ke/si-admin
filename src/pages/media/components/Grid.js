@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import Svg from '../svg'
-import Pagination from "../components/Pagination";
+import Pagination from "./Pagination";
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
@@ -9,7 +9,7 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const secondaryColor = '#4db9aa1a'
 
-const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo, detailInfo }) => {
+const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo, detailInfo, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
     const detectSelected = (img) => {
         let tmp = false
         console.log(selected, "selected")
@@ -38,7 +38,7 @@ const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, se
                     <h5>Хавтас ({media.folders.length})</h5>
                     <div className="folders">
                         {media.folders.map((data, i) => (
-                            <div className='folder_card' key={i}>
+                            <div onClick={() => setSearch(data)} className='folder_card' key={i}>
                                 <div className="icon">
                                     <Svg name="folder" color="#6CB7F1" size="24px" />
                                 </div>
@@ -91,7 +91,7 @@ const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, se
                             ))}
                         </div>
                     </div>
-                    <Pagination />
+                    <Pagination fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber}/>
                 </div>}
             {media?.length == 0 &&
                 <div className="empty">

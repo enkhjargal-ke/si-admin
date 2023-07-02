@@ -85,6 +85,7 @@ const Container = styled.div`
         display: flex;
         align-items: center;
         gap: 10px;
+        width: fit-content;
         .box{
             background: rgb(255, 255, 255);
             padding: 8px;

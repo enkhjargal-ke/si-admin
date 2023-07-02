@@ -3,18 +3,18 @@ import styled from "styled-components";
 import Svg from '../svg'
 
 const mainColor = "#4db9aa"
-const border = '#4db9aa1a'
 
 const Pagination = ({
-    totalPages,
-    currentPage,
-    itemsPerPage,
     fetch,
+    paginateNumber,
+    setPaginateNumber
 }) => {
+    const currentPage = 1;
+    const totalPages = 5;
     return (
         <Container>
             <div className="pagination-wrap">
-                <div className="icon" onClick={() => fetch(currentPage > 1 ? (currentPage - 1) : 1, itemsPerPage)}>
+                <div className="icon" onClick={() => fetch(currentPage > 1 ? (currentPage - 1) : 1, paginateNumber)}>
                     <Svg name="prev" />
                 </div>
                 {new Array(totalPages).fill(Math.random()).map((el, i) => {
@@ -24,8 +24,8 @@ const Pagination = ({
                     ) {
                         return (
                             <div
-                                className={`icon ${currentPage == i + 1 ? "active" : ""}`}
-                                onClick={() => fetch(i + 1, itemsPerPage)}
+                                className={`frame ${currentPage == i + 1 ? "active" : ""}`}
+                                onClick={() => fetch(i + 1, paginateNumber)}
                                 key={i}
                             >
                                 {i + 1}
@@ -33,7 +33,7 @@ const Pagination = ({
                         );
                     }
                 })}
-                <div className="icon" onClick={() => fetch(currentPage < totalPages ? (currentPage + 1) : totalPages, itemsPerPage)}>
+                <div className="icon" onClick={() => fetch(currentPage < totalPages ? (currentPage + 1) : totalPages, paginateNumber)}>
                     <Svg name="next" />
                 </div>
             </div>
@@ -49,15 +49,25 @@ justify-content: end;
 padding: 30px 0;
 .pagination-wrap{
     display: flex;
-    gap: 15px;
+    gap: 10px;
+    align-items: center;
     .icon{
+        cursor: pointer;
         svg{
             width: 12px;
             height: 12px;
-            path{
-                
-            }
         }
+    }
+    .frame{
+        padding: 12px 16px;
+        border-radius: 4px;
+        box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+        text-decoration: none;
+        display: flex;
+        position: relative;
+        outline: none;
+        cursor: pointer;
+        background: white;
     }
     .active {
       background-color: ${mainColor};

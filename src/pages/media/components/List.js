@@ -1,20 +1,27 @@
 import React from "react";
 import styled from "styled-components";
 import Svg from '../svg'
+import Pagination from "./Pagination";
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
 const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 
-const List = ({ media, handleSetSelected, selected, setDetail }) => {
+const List = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo, detailInfo, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
     const detectSelected = (img) => {
         let tmp = false;
         selected?.map((inst) => {
             if (inst._id === img._id) tmp = true;
         });
         return tmp;
-    };
+    }
+    const handleEdit = (data) => {
+        setDetailInfo(data)
+        setDetail(true)
+    }
+
+    console.log(media, "ain");
     return (
         <Container>
             {media.images?.length > 0 &&
@@ -28,6 +35,21 @@ const List = ({ media, handleSetSelected, selected, setDetail }) => {
                         <th>Үүссэн огноо</th>
                         <th></th>
                     </tr>
+                    {media.folders?.map((data, i) => (
+                        <tr key={i}>
+                            <td></td>
+                            <td>
+                                <div className="preview">
+                                    <Svg name="folder" color="#6CB7F1" size="24px" />
+                                </div>
+                            </td>
+                            <td>{data.key}</td>
+                            <td style={{ "text-transform": "uppercase" }}>Folder</td>
+                            <td style={{ "text-transform": "uppercase" }}>57KB</td>
+                            <td>June 26, 2023</td>
+                            <td></td>
+                        </tr>
+                    ))}
                     {media.images?.map((data, i) => (
                         <tr key={i}>
                             <td>
@@ -48,11 +70,12 @@ const List = ({ media, handleSetSelected, selected, setDetail }) => {
                             <td style={{ "text-transform": "uppercase" }}>{data._source.ext}</td>
                             <td style={{ "text-transform": "uppercase" }}>57KB</td>
                             <td>June 26, 2023</td>
-                            <td onClick={() => setDetail(true)}><Svg name="edit" color={lightTextColor} size="16px" /></td>
+                            <td onClick={() => handleEdit(data)}><Svg name="edit" color={lightTextColor} size="16px" /></td>
                         </tr>
                     ))}
                 </table>
             }
+            <Pagination fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber}/>
         </Container>
     )
 }
@@ -107,6 +130,9 @@ width: 100%;
                     height: 40px;
                     border-radius: 50%;
                     cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
                     img{
                         width: 100%;
                         height: 100%;

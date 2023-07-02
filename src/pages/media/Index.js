@@ -1,141 +1,120 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
+import Upload from "./components/Upload";
+import Main from "./components/Main";
 import Detail from "./components/Detail";
 import Folder from "./components/Folder";
-import MainWrapper from "./components/MainWrapper";
 import Move from "./components/Move";
-import Upload from "./components/Upload";
-import MediaComponent from "./MediaComponent";
-import Svg from './svg'
+import useCustomSearchParams from "miscs/CustomSearchParams";
+import { useLoad } from "contexts/theme";
+import { Auth } from 'aws-amplify';
+import axios from "axios";
 
-const mainColor = "#4db9aa"
-const secondaryColor = '#4db9aa1a'
-const textColor = "#4a5360"
-const lightTextColor = "#666688"
-
-const Media = ({ images }) => {
-    const [media, setMedia] = useState({})
-    const [move, setMove] = useState(false)
-    const [file, setFile] = useState(false)
-    const [isFileShow, setIsFileShow] = React.useState(false)
-    const [isUploadMode, setIsUploadMode] = React.useState(false)
-    const [detail, setDetail] = React.useState(false)
-    const [detailInfo, setDetailInfo] = useState(null)
+const Media = ({ hideThis, images, modal }) => {
+    const [isUploadMode, setIsUploadMode] = useState(false)
+    const [folderModal, setFolderModal] = useState(false)
+    const [detail, setDetail] = React.useState(null)
+    const outsideRef = React.useRef()
     const [selected, setSelected] = useState(images ? images : [])
+    const [detailInfo, setDetailInfo] = useState(null)
+    const [move, setMove] = React.useState(false)
+    const [paginateNumber, setPaginateNumber] = React.useState(2)
 
+    const [search, setSearch] = useCustomSearchParams()
+    const { useLoading } = useLoad()
+    const [data, setData] = useState({})
+
+    const fetch = async (number = 1, size = paginateNumber) => {
+        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
+        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+        useLoading(true)
+        try {
+            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", pagination: { size: size, number: number } }, token)
+            setData(res.data.data)
+        } catch (err) {
+            console.log(err, "err")
+        } finally {
+            useLoading(false)
+        }
+    };
+
+    useEffect(() => {
+        fetch()
+    }, [])
+
+    // data select
     const handleSetSelected = (img) => {
         const selectedCopy = [...selected]
         const found = selectedCopy.find((item) => item._id === img._id)
         const index = selectedCopy.indexOf(img)
         if (found) {
             selectedCopy.splice(index, 1)
+            // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1))
             return setSelected(selectedCopy)
         }
         selectedCopy.push(img)
+        // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1))
         setSelected(selectedCopy)
     }
 
+    const handleFinish = () => {
+        hideThis()
+    }
+    
     return (
-        <Container>
-            <div className="head_title">
-                <div className="text" onClick={() => setIsFileShow(true)}>Media Library</div>
-                <div className="button">
-                    <SecondaryButton onClick={() => setFile()}><Svg name="add" color={mainColor} /> Шинэ хавтас үүсгэх</SecondaryButton>
-                    <PrimaryButton onClick={() => setIsUploadMode(true)}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</PrimaryButton>
-                </div>
-            </div>
-            <MainWrapper handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} setMove={setMove} media={media} setMedia={setMedia} detailInfo={detailInfo} setDetailInfo={setDetailInfo}/>
-            {file !== false && <Folder hideThis={() => setFile(false)} />}
-            {move !== false && <Move hideThis={() => setMove(false)}  />}
-            {isFileShow !== false && <MediaComponent hideThis={() => setIsFileShow(false)} />}
-            {isUploadMode !== false && <Upload hideThis={() => setIsUploadMode(false)} />}
-            {detail !== false && <Detail detailInfo={detailInfo} hideThis={() => setDetail(false)}/>}
+        <Container ref={outsideRef} onClick={(e) => e.target === outsideRef.current && hideThis()}>
+            {
+                detail ? (
+                    <Detail
+                        detail={detail}
+                        hideThis={hideThis}
+                        setDetail={setDetail}
+                        detailInfo={detailInfo}
+                        setData={setData}
+                        setIsUploadMode={setIsUploadMode}
+                    />
+                ) :
+                    isUploadMode ? (
+                        <Upload
+                            setIsUploadMode={setIsUploadMode}
+                            hideThis={hideThis}
+                            selected={selected}
+                            setSelected={setSelected}
+                            setData={setData}
+                        />
+                    ) :
+                        folderModal ? (
+                            <Folder
+                                setFolderModal={setFolderModal}
+                            />
+                        ) : move ? (
+                            <Move
+                                setMove={setMove}
+                            />
+                        ) : (
+                            <Main
+                                setIsUploadMode={setIsUploadMode}
+                                setDetail={setDetail}
+                                hideThis={hideThis}
+                                selected={selected}
+                                handleSetSelected={handleSetSelected}
+                                handleFinish={handleFinish}
+                                setDetailInfo={setDetailInfo}
+                                setFolderModal={setFolderModal}
+                                setMove={setMove}
+                                modal={modal}
+                                data={data}
+                                setSearch={setSearch}
+                                fetch={fetch}
+                                setPaginateNumber={setPaginateNumber}
+                                paginateNumber={paginateNumber}
+                            />
+                        )
+            }
         </Container>
     )
 }
 
 export default Media
 
-const Container = styled.div`
-.head_title{
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 30px 0;
-    .text{
-        color: ${textColor};
-        font-size: 2rem;
-        font-weight: 700;
-        line-height: 1.25;
-    }
-    .button{
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-}
-.body{
-    width: 100%;
-    .checkbox-wrap{
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        margin-bottom: 30px;
-        p{
-            font-size: 16px;
-            color: ${lightTextColor};
-        }
-    }
-}
-`
-
-const SecondaryButton = styled.div`
-padding:10px 20px;
-align-items: center;
-width: fit-content;
-gap: 10px;
-display: flex;
-border-radius: 4px;
-background: ${secondaryColor};
-color: ${mainColor};
-font-weight: 700;
-cursor: pointer;
-font-size: 12px;
-border: 1px solid ${mainColor};
-svg{
-    path{
-        fill: ${mainColor};
-    }
-}
-&:hover{
-    background: white;
-}
-`
-
-const PrimaryButton = styled.div`
-padding:10px 20px;
-align-items: center;
-gap: 10px;
-display: flex;
-border-radius: 4px;
-background: ${mainColor};
-color: white;
-font-weight: 700;
-cursor: pointer;
-font-size: 12px;
-svg{
-    path{
-        fill: white;
-    }
-}
-&:hover{
-    background: white;
-    color: ${mainColor};
-    svg{
-    path{
-        fill: ${mainColor};
-    }
-}
-}
-`
+const Container = styled.div``
