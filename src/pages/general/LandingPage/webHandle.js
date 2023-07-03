@@ -52,9 +52,10 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
     return (
         <Modal
             title="Шинэ сайт үүсгэх"
+            onCancel={() => setModalOpen(false)}
             open={modalOpen}
             footer={null}
-            onCancel={() => setModalOpen(false)}
+            
         >
 
             <FormContainer onSubmit={handleSubmit(submitHandle)} >

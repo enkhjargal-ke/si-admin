@@ -9,7 +9,7 @@ const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 const secondaryColor = '#4db9aa1a'
 
-const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo, detailInfo, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
+const Grid = ({ hideThis, setImage, media, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo, detailInfo, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
     const detectSelected = (img) => {
         let tmp = false
         console.log(selected, "selected")
@@ -31,6 +31,13 @@ const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, se
         setDetailInfo(data)
         setDetail(true)
     }
+
+    const selectHandle = (data) =>{
+        setImage(data)
+        hideThis()
+    }
+
+
     return (
         <Container>
             {media.folders?.length > 0 &&
@@ -71,7 +78,7 @@ const Grid = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, se
                                             <Svg name="edit" size="16px" />
                                         </div>
                                     }
-                                    <article className='ghost'>
+                                    <article onClick={() => selectHandle(data)} className='ghost'>
                                         <div className='image_sector'>
                                             <div className='box'>
                                                 <img src={data._source.url} alt='img' />

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
-import { PopoverStyle } from "components/layouts/LeftMenu"
+// import { PopoverStyle } from "components/layouts/LeftMenu"
 import { BsDot } from "react-icons/bs"
-import { Popover } from 'antd'
+// import { Popover } from 'antd'
 import { RiAddLine } from "react-icons/ri"
-import { FaExternalLinkAlt } from "react-icons/fa"
+// import { FaExternalLinkAlt } from "react-icons/fa"
 import { useParams, NavLink, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'

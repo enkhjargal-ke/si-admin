@@ -10,7 +10,7 @@ import { useLoad } from "contexts/theme";
 import { Auth } from 'aws-amplify';
 import axios from "axios";
 
-const Media = ({ hideThis, images, modal }) => {
+const Media = ({ hideThis, images, modal, setImage }) => {
     const [isUploadMode, setIsUploadMode] = useState(false)
     const [folderModal, setFolderModal] = useState(false)
     const [detail, setDetail] = React.useState(null)
@@ -19,17 +19,17 @@ const Media = ({ hideThis, images, modal }) => {
     const [detailInfo, setDetailInfo] = useState(null)
     const [move, setMove] = React.useState(false)
     const [paginateNumber, setPaginateNumber] = React.useState(2)
-
     const [search, setSearch] = useCustomSearchParams()
     const { useLoading } = useLoad()
     const [data, setData] = useState({})
 
     const fetch = async (number = 1, size = paginateNumber) => {
+        // pagination: { size: size, number: number }
         const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
         const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
         useLoading(true)
         try {
-            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", pagination: { size: size, number: number } }, token)
+            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840",  }, token)
             setData(res.data.data)
         } catch (err) {
             console.log(err, "err")
@@ -57,9 +57,9 @@ const Media = ({ hideThis, images, modal }) => {
         setSelected(selectedCopy)
     }
 
-    const handleFinish = () => {
-        hideThis()
-    }
+    // const handleFinish = () => {
+    //     hideThis()
+    // }
     
     return (
         <Container ref={outsideRef} onClick={(e) => e.target === outsideRef.current && hideThis()}>
@@ -98,7 +98,8 @@ const Media = ({ hideThis, images, modal }) => {
                                 hideThis={hideThis}
                                 selected={selected}
                                 handleSetSelected={handleSetSelected}
-                                handleFinish={handleFinish}
+                                // handleFinish={handleFinish}
+                                setImage={setImage}
                                 setDetailInfo={setDetailInfo}
                                 setFolderModal={setFolderModal}
                                 setMove={setMove}

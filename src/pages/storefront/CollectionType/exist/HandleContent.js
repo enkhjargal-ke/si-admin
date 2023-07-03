@@ -16,6 +16,7 @@ import { useForm } from 'react-hook-form'
 
 const addType = (data, field) => {
   const object = data?.[0]?._source?.model?.reduce((a, v) => ({ ...a, [v.label]: v.type }), {})
+  console.log(object)
   return object[field]
 }
 
@@ -55,8 +56,6 @@ const HandleContent = () => {
   )
   const state = watch()
 
-  console.log(collcectionData)
-
   useEffect(() => {
     if (handle !== "create") {
       let object = {}
@@ -93,13 +92,13 @@ const HandleContent = () => {
   }
 
   const setChange = (name, data) => {
+    // console.log(data, "data --->")
     setValue(name, data)
   }
 
   usePrompt("Мэдээллээ хадаглаагүйдээ итгэлтэй байна уу?", changed(state, loading));
 
-  console.log(state)
-
+  console.log(state, "hehe")
 
   return (
     <Container>

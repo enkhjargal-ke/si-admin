@@ -3,6 +3,7 @@ import TextInput from 'components/Inputs/TextInput'
 import DateInput from 'components/Inputs/DateInput'
 import SwitchComponent from 'components/Inputs/SwitchInput'
 // import TextArea from 'components/Inputs/TextAreaInput'
+// import MediaInp from 'pages/storefront/CollectionType/components/MediaInp'
 import NumberInput from 'components/Inputs/NumberInput'
 import RichText from 'pages/storefront/CollectionType/components/RichText'
 
@@ -14,7 +15,8 @@ const HtmlToText = (html) => {
 const DateRender = (date) => {
     return date ? date?.slice(0, 10) : ''
 }
-// item.type === "richtext" ? HtmlToText(rowItem) : rowItem
+
+
 export default {
     text: {
         icon: "/img/icon/text.svg",
@@ -30,6 +32,7 @@ export default {
         description: "Контент бэлдэх боломжтой (Зураг, бичлэг, текст)",
         type: "richtext",
         Component: RichText,
+        // defaultValue: '<p><br></p>',
         defaultValue: '<p><br></p>',
         render: item => HtmlToText(item)
     },
@@ -58,11 +61,12 @@ export default {
         Component: SwitchComponent,
         defaultValue: false,
     },
-    // {
+    // media: {
     //   icon: "/img/icon/media.svg",
-    //   title: "Media",
-    //   description: "Files like images, videos, etc",
+    //   title: "Медиа",
+    //   description: "Зураг, бичлэг гэх мэт...",
     //   type: "media",
-    //   Component: DateInput
+    //   Component: MediaInp,
+    //   defaultValue: [],
     // },
 }

@@ -1,14 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { HeadTitle } from 'miscs/elements/Styles';
 import StatisticCard from '../components/StatisticCard';
 import UserCard from '../components/UserCard';
 import Chart from '../components/Chart';
 import SelectComponent from 'components/library/Select';
-import Media from 'pages/media/Index';
+import MediaIndex from 'pages/media/MediaIndex';
 
 const Dashboard = () => {
-    const [isFileShow, setIsFileShow] = React.useState(false)
+    const [isFileShow, setIsFileShow] = useState(false);
+    const [ mediaOpen, setMediaOpen ] = useState(false)
+
     const data = {
         order: {
             total: "289",
@@ -32,32 +34,33 @@ const Dashboard = () => {
     const handleChange = (value) => {
         console.log(`selected ${value}`);
     };
+
     return (
         <Container>
             <div className='order-wrap'>
                 <HeadTitle>
                     <div className='text'>Хянах самбар</div>
                     <SelectComponent
-                    defaultValue="day"
-                    style={{
-                        width: 120
-                    }}
-                    onChange={handleChange}
-                    options={[
-                        {
-                            value: 'daiy',
-                            label: 'Өдрөөр',
-                        },
-                        {
-                            value: 'month',
-                            label: 'Сараар',
-                        },
-                        {
-                            value: 'year',
-                            label: 'Жилээр',
-                        }
-                    ]}
-                />
+                        defaultValue="day"
+                        style={{
+                            width: 120
+                        }}
+                        onChange={handleChange}
+                        options={[
+                            {
+                                value: 'daiy',
+                                label: 'Өдрөөр',
+                            },
+                            {
+                                value: 'month',
+                                label: 'Сараар',
+                            },
+                            {
+                                value: 'year',
+                                label: 'Жилээр',
+                            }
+                        ]}
+                    />
                 </HeadTitle>
                 <div className='bottom'>
                     <StatisticCard card={data.order} />
@@ -71,8 +74,15 @@ const Dashboard = () => {
                     <Chart chart={data.delivery} />
                 </div>
             </div>
-            <div className='media' onClick={() => setIsFileShow(true)}>end dar</div>
-            {isFileShow !== false && <Media hideThis={() => setIsFileShow(false)} modal={true}/>}
+            <div className='media' onClick={() => setMediaOpen(true)}>end dar</div>
+            {/* {isFileShow !== false && <MediaIndex hideThis={() => setIsFileShow(false)} modal={true}/>} */}
+
+            <MediaIndex
+                open={mediaOpen}
+                title="Шинэ сайт үүсгэх"
+                onCancel={() => setMediaOpen(false)}
+                // hideThis={() => setMediaOpen(false)}
+            />
         </Container>
     );
 };

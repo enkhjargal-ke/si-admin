@@ -230,7 +230,7 @@ const columns = [
         render: (item, data) => {
             return (
                 <Render>
-                    <img src={DynamicInputs[data.type].icon} alt="icon" />
+                    <img src={DynamicInputs[data.type]?.icon} alt="icon" />
                     {item}
                 </Render>
             )

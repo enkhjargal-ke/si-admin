@@ -11,7 +11,7 @@ const secondaryColor = '#4db9aa1a'
 const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
 
-const Main = ({ hideThis, setDetail, setDetailInfo, setIsUploadMode, selected, handleSetSelected, handleFinish, setFolderModal, setMove, modal, data, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
+const Main = ({ setImage, hideThis, setDetail, setDetailInfo, setIsUploadMode, selected, handleSetSelected, setFolderModal, setMove, modal, data, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
     const [activeTab, setActiveTab] = React.useState(0)
 
     const [isHovered, setIsHovered] = React.useState(null)
@@ -52,7 +52,7 @@ const Main = ({ hideThis, setDetail, setDetailInfo, setIsUploadMode, selected, h
                     </div>
                     {activeTab === 0 && (
                         <div className="media-modal">
-                            <MainWrapper setSearch={setSearch} handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} setMove={setMove} setDetailInfo={setDetailInfo} data={data} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} />
+                            <MainWrapper hideThis={hideThis} setImage={setImage} setSearch={setSearch} handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} setMove={setMove} setDetailInfo={setDetailInfo} data={data} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} />
                         </div>
                     )}
                     {activeTab === 1 && (

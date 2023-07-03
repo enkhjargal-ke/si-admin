@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { MdLogout } from "react-icons/md"
-import { useParams, useNavigate, NavLink, useLocation } from 'react-router-dom'
+import { useParams, useNavigate, NavLink } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'
@@ -12,7 +12,6 @@ import { IoHome } from "react-icons/io5"
 import groupBy from 'miscs/GroupBy'
 
 const LeftMenu = ({ menuData, store }) => {
-  const [changed, setChanged] = useState(false)
   const { storeid } = useParams()
   const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
   const [data, setData] = useState({});
@@ -78,11 +77,11 @@ const Content = (setPopover) => {
     if (!out) {
       navigate('profile')
       setPopover(false)
-      // end zas 2 uulan deer ni haragdadgaar
     } else {
       const { success } = await signOut()
       if (success) {
         navigate('/')
+        window.location.reload();
       }
     }
   }
@@ -100,9 +99,7 @@ const Content = (setPopover) => {
 }
 
 const MenuItems = ({ Data, storeid, store }) => {
-  const loc = useLocation()
-  let navigate = useNavigate()
-  const [active, setActive] = useState(false)
+  // let navigate = useNavigate()
 
   const useLink = () => {
     if (store)
@@ -112,7 +109,6 @@ const MenuItems = ({ Data, storeid, store }) => {
 
   return (
     <NavLink
-      onClick={() => setActive(true)}
       to={useLink()}
       className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} end={Data.path === "" ? true : false}
     >

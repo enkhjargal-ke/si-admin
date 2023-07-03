@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useQuill } from 'react-quilljs';
 import { FaImage } from "react-icons/fa"
 import BlotFormatter from 'quill-blot-formatter'
 import 'quill/dist/quill.snow.css';
 import styled from 'styled-components';
+// {isFileShow !== false && <Media hideThis={() => setIsFileShow(false)} modal={true}/>}
 
 const CustomUndo = () => (
     <svg viewBox="0 0 18 18">
@@ -42,7 +43,7 @@ function redoChange() {
     this.quill.history.redo();
 }
 
-const Editor = ({ setChange, name, value }) => {
+const Editor = ({ setChange, name, value, setMediaOpen, image }) => {
     const { quill, quillRef, Quill } = useQuill({
         modules: {
             blotFormatter: {},
@@ -84,26 +85,39 @@ const Editor = ({ setChange, name, value }) => {
         Size.whitelist = ["extra-small", "small", "medium", "large"];
         Quill.register(Size, true);
 
-        let BlockEmbed = Quill.import('blots/block/embed');
-
+        let align = 'data-align'
+        let BlockEmbed = Quill?.import('blots/block/embed');
         class ImageBlot extends BlockEmbed {
             static create(value) {
                 let node = super.create();
                 node.setAttribute('alt', value.alt);
                 node.setAttribute('src', value.url);
+                node.setAttribute('width', value.width);
+                node.setAttribute('class', value.class);
+                node.setAttribute('height', value.height);
+                node.setAttribute('data-align', value[align]);
+                node.setAttribute('style', value.style);
+
                 return node;
             }
 
             static value(node) {
+                // setChange(name, quill?.root?.innerHTML)
                 return {
                     alt: node.getAttribute('alt'),
-                    url: node.getAttribute('src')
+                    url: node.getAttribute('src'),
+                    width: node.getAttribute('width'),
+                    class: node.getAttribute('class'),
+                    height: node.getAttribute('height'),
+                    [align]: node.getAttribute('data-align'),
+                    style: node.getAttribute('style'),
                 };
             }
         }
         ImageBlot.blotName = 'image';
         ImageBlot.tagName = 'img';
         Quill.register(ImageBlot);
+
 
         const Font = Quill.import("formats/font");
         Font.whitelist = [
@@ -118,26 +132,31 @@ const Editor = ({ setChange, name, value }) => {
         Quill.register(Font, true);
     }
 
+
+
     useEffect(() => {
         if (quill) {
             quill.clipboard.dangerouslyPasteHTML(0, `${value}`);
-            quill.on('text-change', (delta, oldContents) => {
-                // Get innerHTML using quill
+            quill.on('text-change', () => {
                 setChange(name, quill.root.innerHTML)
-                // console.log(quillRef.current.firstChild.innerHTML); // Get innerHTML using quillRef
             });
         }
     }, [quill, Quill, value]);
 
     const handleClick = () => {
-        let range = quill.selection;
-        quill.insertText(range?.index ?? 0, '\n', Quill.sources.USER);
-        quill.insertEmbed(range?.index ?? 0 + 1, 'image', {
-            alt: 'Quill Cloud',
-            url: 'https://quilljs.com/0.20/assets/images/cloud.png',
-        }, Quill.sources.USER);
-        quill.setSelection(range?.index ?? 0 + 2, Quill.sources.SILENT);
+        setMediaOpen(true)
     }
+
+    useMemo(() => {
+        let range = quill?.selection;
+        quill?.insertText(range?.index ?? 0, '\n', Quill.sources.USER);
+        quill?.insertEmbed(range?.index ?? 0 + 1, 'image', {
+            alt: image?._source?.alt,
+            url: image?._source?.url,
+        }, Quill.sources.USER);
+        quill?.setSelection(range?.index ?? 0 + 2, Quill.sources.SILENT);
+
+    }, [image?._id])
 
     return (
         <div>
@@ -206,7 +225,7 @@ const Editor = ({ setChange, name, value }) => {
 
                 </span>
             </div>
-            <div ref={quillRef}  />
+            <div ref={quillRef} onBlur={() => setChange(name, quill?.root?.innerHTML)} />
             {/* dangerouslySetInnerHTML={{__html: `${value}` }} */}
             {/* <div id="editor" /> */}
         </div>

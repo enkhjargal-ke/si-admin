@@ -30,7 +30,7 @@ const StoreRoute = () => {
                                         {El.subMenu?.map((Item, ind) => <Route path={Item.path} key={ind} element={<Item.Component />} />)}
                                     </Route>
                                     : <Route key={ind} path="" element={<ChildWrap />}>
-                                        <Route path={El.path} key={ind} element={El.Component ? <El.Component /> : null} />
+                                        <Route path={El.path} key={ind} element={El.Component ? <El.Component page={El.path === "media" ?? true} /> : null} />
                                     </Route>
                             )
                         })}

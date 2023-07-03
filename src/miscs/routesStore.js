@@ -8,7 +8,8 @@ import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "re
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/handle/index"));
 const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/handle/PushRoute"));
-const Media = React.lazy(() => import("pages/media/Index"));
+// const Media = React.lazy(() => import("pages/media/Index"));
+const MediaIndex = React.lazy(() => import("pages/media/MediaIndex"));
 const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
 const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
@@ -41,7 +42,7 @@ export default [
             // { name: 'richtext', path: 'richtext',  Component:RichText },
         ]
     },
-    { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:Media, group:groups.plugin },
+    { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:MediaIndex, group:groups.plugin },
     { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: groups.plugin,
         subMenu: [
             { name: 'Вэбийн үндсэн тохиргоо', path: '', icon: AiOutlineUser, Component:Websettings },

@@ -8,7 +8,7 @@ const mainColor = "#4db9aa"
 const secondaryColor = '#4db9aa1a'
 const lightTextColor = "#666688"
 
-const MainWrapper = ({ handleSetSelected, selected, setDetail, setDetailInfo, detailInfo, setMove, data, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
+const MainWrapper = ({ hideThis, setImage, handleSetSelected, selected, setDetail, setDetailInfo, detailInfo, setMove, data, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
 
     const [grid, setGrid] = React.useState(false)
     const toggleClass = () => {
@@ -34,7 +34,7 @@ const MainWrapper = ({ handleSetSelected, selected, setDetail, setDetailInfo, de
                 ?
                 <List handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={data} setDetailInfo={setDetailInfo} detailInfo={detailInfo} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} setSearch={setSearch} />
                 :
-                <Grid setSearch={setSearch} handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={data} setDetailInfo={setDetailInfo} detailInfo={detailInfo} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} />
+                <Grid hideThis={hideThis}  setImage={setImage} setSearch={setSearch} handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} media={data} setDetailInfo={setDetailInfo} detailInfo={detailInfo} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} />
             }
         </Container>
     )
