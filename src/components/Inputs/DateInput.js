@@ -26,7 +26,7 @@ const DateInput = (props) => {
         {...props}
         value={dateVal(props.value)}
         defaultValue={dateVal(props.defaultValue)}
-        onChange={value => props.onChange(props.register.name, value.$d.toISOString().slice(0, 10))}
+        onChange={value => props.onChange(props.register.name, value?.$d ?value?.$d.toISOString().slice(0, 10) : null )}
         format={"YYYY-MM-DD"}
         placeholder="Огноо"
       />

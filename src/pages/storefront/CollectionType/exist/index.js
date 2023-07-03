@@ -1,8 +1,9 @@
-import React, { useEffect, useState, useId } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import TableComponent from 'components/Table';
 import { queryClient } from "index"
 import request from 'miscs/request';
+import DynamicInputs from 'miscs/DynamicInputs';
 import { useQuery } from '@tanstack/react-query';
 import Header from 'components/layouts/Header'
 
@@ -10,11 +11,6 @@ export const useGetFetchQuery = (key, id) => {
   // return queryClient.getQueriesData({queryKey: [key], predicate: (item) => item._id === id });
   return queryClient.getQueryData([key]);
 };
-
-const HtmlToText = (html) => {
-  var text = html.replace(/(<([^>]+)>)/g, "");
-  return text.slice(0, 150)
-}
 
 const index = () => {
   const navigate = useNavigate()
@@ -39,18 +35,12 @@ const index = () => {
   const [tableData, setTableData] = useState([])
   const [columns, setColumns] = useState([])
 
-  
-
   useEffect(() => {
-    if (data?.length > 0) {
-      setColumns(data[0]?._source.model?.map(item => ({
+      setColumns(data?.[0]?._source?.model?.map(item => ({
         title: item.label, dataIndex: item.label, key: item.label,
-        render: (rowItem) =>  item.type === "richtext" ? HtmlToText(rowItem) : rowItem
+        render: (rowItem) => DynamicInputs[item.type]?.render?.(rowItem) ?? rowItem,
       })) ?? [])
-    }
   }, [typeid, isFetched])
-
-  console.log(childData, "--------------->")
 
   useEffect(() => {
     const newArr = childData.map(item => {
@@ -61,20 +51,15 @@ const index = () => {
         return { ...ids, ...obj }
       }
     }).filter(item => item)
+
     setTableData(newArr)
   }, [typeid, childFetch, isRefetching])
-
-  console.log(tableData)
-
 
   // const Handle = () => {
   //   navigate('create')
   // }
 
   const handle = (cond, type, data) =>{
-    // console.log(cond)
-    // console.log(type)
-    // console.log(data)
     if(type === "add"){
       navigate('create')
     }else{
@@ -84,7 +69,7 @@ const index = () => {
 
   return (
     <div>
-      <Header title={data?.name ?? `hehe`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
+      <Header title={data?.[0]?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
       <TableComponent
         isLoading={isLoading}
         handle={handle}

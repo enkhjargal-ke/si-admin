@@ -21,8 +21,8 @@ const NumberInput = React.forwardRef(function Search(props, ref) {
           {...props.register}
           {...props}
           ref={ref}
-          min={1}
-          onChange={value => props.onChange(props.register.name, parseFloat(value))}
+          min={0}
+          onChange={value => props.onChange(props.register.name, value ? parseFloat(value) : 0 )}
           formatter={value => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
           parser={value => value.replace(/\$\s?|(,*)/g, '')}
         />

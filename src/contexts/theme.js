@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import { ConfigProvider, theme } from 'antd';
+import 'dayjs/locale/mn';
 import mnMN from 'antd/lib/locale/mn_MN';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
@@ -22,6 +23,7 @@ export const CustomThemeContextProvider = (props) => {
     const toastSettings = getToastSettings()
 
     const mainLoadH = (cond, infinite) => {
+        console.log(cond, "hehehe")
         setLoading(cond);
         if (infinite === true || cond === false) return
         setTimeout(() => {
@@ -31,7 +33,7 @@ export const CustomThemeContextProvider = (props) => {
 
     return (
         <getCustomThemeContext.Provider
-            value={{ darkMode, setDarkMode, theme: getThemeSettings(darkMode), loading:loading, useLoading:mainLoadH }}
+            value={{ darkMode, setDarkMode, theme: getThemeSettings(darkMode), loading:loading, useLoading: mainLoadH }}
         >
             <ConfigProvider
                 locale={mnMN}

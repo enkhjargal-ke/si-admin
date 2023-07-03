@@ -35,12 +35,12 @@ root.render(
     <QueryClientProvider client={queryClient}>
         <ProvideAuth>
             <Router history={history}>
-
-                    <ThemeProvider>
-                        <Suspense fallback={<Loading load={true} />}>
-                            <StoreRoute />
-                        </Suspense>
-                    </ThemeProvider>
+                <ThemeProvider>
+                    <Loading />
+                    <Suspense fallback={<Loading load={true} />}>
+                        <StoreRoute />
+                    </Suspense>
+                </ThemeProvider>
             </Router>
         </ProvideAuth>
         <ReactQueryDevtools initialIsOpen={false} />

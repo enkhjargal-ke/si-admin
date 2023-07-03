@@ -12,7 +12,8 @@ import { useMutation, useQuery } from "@tanstack/react-query"
 import request from "miscs/request"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
-import { useParams, useNavigate, useBeforeUnload } from "react-router-dom"
+import { useParams, useNavigate } from "react-router-dom"
+import { useLoad } from "contexts/theme";
 import Table from "components/library/Table"
 // import { usePrompt } from "miscs/useBlocker";
 import { ActionButtons } from "components/TableActions";
@@ -26,22 +27,10 @@ import Button from 'components/library/Button';
 
 const initial = { name: null, model: [] }
 
-// const changed = (defaults) => {
-//     if(JSON.stringify({...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)){
-//         return true
-//     }else{
-//         return false
-//     }
-// }
-
-// useEffect(()=>{
-//     reset({...user,__default: structuredClone(user)})
-// },[user])
-
-
 const CollectionType = () => {
+    const { useLoading } = useLoad()
     const { typeid, storeid } = useParams()
-    const { isFetched, data = {} } = useQuery(
+    const { isLoading: loading, isFetched, data = {} } = useQuery(
         {
             queryKey: ['collection', typeid],
             queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/getCollection`, method: "post", body: { webId: storeid, _id:typeid }, restype: "elastic" })
@@ -49,7 +38,7 @@ const CollectionType = () => {
     )
     const navigate = useNavigate()
     const [temp, setTemp] = useCustomSearchParams()
-    const { mutate } = useMutation({ mutationFn: (body) => request({ restype: "elastic", mainUrl: window.urls.elasticsearch, url: `/collection/createCollection`, method: "post", body: body }) })
+    const { isLoading, mutate } = useMutation({ mutationFn: (body) => request({ restype: "elastic", mainUrl: window.urls.elasticsearch, url: `/collection/createCollection`, method: "post", body: body }) })
     // const [ search, setSearch ] = useState({})
     const [dataSource, setDataSource] = useState(initial)
     const [modalOpen, setModalOpen] = useState(false);
@@ -73,7 +62,7 @@ const CollectionType = () => {
     }, [temp])
 
     const selectName = (data, exist) => {
-        setDataSource(prev => ({ name: data.name, model: prev.model }))
+        setDataSource(prev => ({ name: data.name, model: prev?.model || [] }))
         setModalOpen(false)
         if (exist) return
         setSelectModal(true)
@@ -89,6 +78,7 @@ const CollectionType = () => {
     }
 
     const SubmitHandle = () => {
+        useLoading(true)
         const newObj = { name: dataSource.name, webId: storeid, model: dataSource.model.map((item, index) => ({ order: index + 1, label: item.label, type: item.type })) }
         mutate(
             newObj,
@@ -99,17 +89,21 @@ const CollectionType = () => {
                     queryClient.refetchQueries({ queryKey: ['collection'] })
                     navigate(`/webspaces/${storeid}/collectiontype/fromMenu=true`)
                 },
+                onSettled: () => useLoading(true)
             }
         )
+        
     }
-
+    // useLoading(true)
 	// usePrompt( 'Мэдээллээ хадаглана уу!', true );
+
+    if(typeid !== "new" && loading) return (<Header title="..." />)
 
     return (
         <Container>
             { dataSource.name
                 ? <ExistParent setModalOpen={setModalOpen} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
-                : <BlankComponent setModalOpen={setModalOpen} />
+                : <BlankComponent isLoading={isLoading} setModalOpen={setModalOpen} />
             }
 
             <Modal title="Контент үүсгэх" width={500} open={modalOpen} onCancel={() => setModalOpen(false)} footer={null}>
@@ -185,10 +179,10 @@ const ExistComponent = styled.div`
     }
 `
 
-const BlankComponent = ({ setModalOpen }) => {
+const BlankComponent = ({ setModalOpen, isLoading }) => {
     return (
         <>
-            <Header onClick={() => setModalOpen(true)} title="Шинээр үүсгэх" />
+            <Header isLoading={isLoading} onClick={() => setModalOpen(true)} title="Шинээр үүсгэх" />
             <StoreCardStyle>
                 <div onClick={() => setModalOpen(true)} className='add_card'>
                     <VscAdd /><span className='text'>Шинээр үүсгэх</span>
