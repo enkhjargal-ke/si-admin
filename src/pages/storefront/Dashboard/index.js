@@ -5,7 +5,7 @@ import StatisticCard from '../components/StatisticCard';
 import UserCard from '../components/UserCard';
 import Chart from '../components/Chart';
 import SelectComponent from 'components/library/Select';
-import Media from 'pages/media';
+import Media from 'pages/media/Index';
 
 const Dashboard = () => {
     const [isFileShow, setIsFileShow] = React.useState(false)
