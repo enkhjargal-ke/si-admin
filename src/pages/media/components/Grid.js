@@ -1,42 +1,30 @@
 import React from "react";
 import styled from "styled-components";
 import Svg from '../svg'
-import Pagination from "./Pagination";
+import { SecondaryButton } from "pages/media/components/MainWrapper"
+// import Pagination from "./Pagination"; // footer baigaa
 
 const mainColor = "#4db9aa"
 const textColor = "#4a5360"
 const lightTextColor = "#666688"
 const borderColor = "rgb(234, 234, 239)"
-const secondaryColor = '#4db9aa1a'
 
-const Grid = ({ hideThis, setImage, media, selected, handleSetSelected, setDetail, setIsFileShow, setDetailInfo, detailInfo, setSearch, fetch, setPaginateNumber, paginateNumber }) => {
+const Grid = ({ setFocus, setImage, media, selected, handleSetSelected }) => {
     const detectSelected = (img) => {
         let tmp = false
-        console.log(selected, "selected")
         selected?.map((inst) => {
             if (inst._id === img._id) tmp = true
         })
         return tmp
     }
 
-    const [isHovered, setIsHovered] = React.useState(null)
-    const handleMouseEnter = (i) => {
-        setIsHovered(i)
-    }
-    const handleMouseLeave = () => {
-        setIsHovered(null)
-    }
-
     const handleEdit = (data) => {
-        setDetailInfo(data)
-        setDetail(true)
+        setFocus({ type: 'detail', title: 'Файлын дэлгэрэнгүй', data: data })
     }
 
-    const selectHandle = (data) =>{
-        setImage(data)
-        hideThis()
+    const selectHandle = (data) => {
+        setImage?.(data)
     }
-
 
     return (
         <Container>
@@ -45,7 +33,7 @@ const Grid = ({ hideThis, setImage, media, selected, handleSetSelected, setDetai
                     <h5>Хавтас ({media.folders.length})</h5>
                     <div className="folders">
                         {media.folders.map((data, i) => (
-                            <div onClick={() => setSearch(data)} className='folder_card' key={i}>
+                            <div className='folder_card' key={i}>
                                 <div className="icon">
                                     <Svg name="folder" color="#6CB7F1" size="24px" />
                                 </div>
@@ -59,13 +47,14 @@ const Grid = ({ hideThis, setImage, media, selected, handleSetSelected, setDetai
                     <div className="hr"></div>
                 </div>
             }
+
             {media.images?.length > 0 &&
                 <div className="media-wrap">
                     <div className="assets">
                         <h5>Зураг ({media.images.length})</h5>
                         <div className="files">
                             {media.images.map((data, i) => (
-                                <div className='img_cards' onMouseEnter={() => handleMouseEnter(i)} onMouseLeave={handleMouseLeave} key={i}>
+                                <div className='img_cards' key={i}>
                                     {detectSelected(data) ? (
                                         <div className="selected_sign" onClick={() => handleSetSelected(data)}>
                                             <Svg name="check" size="24px" />
@@ -73,11 +62,9 @@ const Grid = ({ hideThis, setImage, media, selected, handleSetSelected, setDetai
                                     ) : (
                                         <div className="selected" onClick={() => handleSetSelected(data)}></div>
                                     )}
-                                    {i === isHovered &&
-                                        <div className="edit" onClick={() => handleEdit(data)}>
-                                            <Svg name="edit" size="16px" />
-                                        </div>
-                                    }
+                                    <div className="edit" onClick={() => handleEdit(data)}>
+                                        <Svg name="edit" size="16px" />
+                                    </div>
                                     <article onClick={() => selectHandle(data)} className='ghost'>
                                         <div className='image_sector'>
                                             <div className='box'>
@@ -98,13 +85,13 @@ const Grid = ({ hideThis, setImage, media, selected, handleSetSelected, setDetai
                             ))}
                         </div>
                     </div>
-                    <Pagination fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber}/>
+                    {/* <Pagination fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber}/> */}
                 </div>}
             {media?.length == 0 &&
                 <div className="empty">
                     <img src="/img/media/file.svg" alt="empty_svg" />
-                    <h5>Upload your first assets...</h5>
-                    <SecondaryButton onClick={() => setIsFileShow()}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</SecondaryButton>
+                    <h5>Мэдээлэл алга байна...</h5>
+                    <SecondaryButton onClick={() => setFocus({ type: 'upload', title: 'Файл нэмэх', data: {} })}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</SecondaryButton>
                 </div>
             }
         </Container>
@@ -114,7 +101,7 @@ const Grid = ({ hideThis, setImage, media, selected, handleSetSelected, setDetai
 export default Grid
 
 const Container = styled.div`
-width: 100%;
+    width: 100%;
     .checkbox-wrap{
         display: flex;
         align-items: center;
@@ -175,6 +162,7 @@ width: 100%;
                     }
                     .edit{
                         position: absolute;
+                        display:none;
                         top: 5px;
                         right: 10px;
                         z-index: 2;
@@ -187,6 +175,11 @@ width: 100%;
                             path{
                                 border: none;
                             }
+                        }
+                    }
+                    &:hover{
+                        .edit{
+                            display:block;
                         }
                     }
                     .ghost{
@@ -248,6 +241,7 @@ width: 100%;
                                 text-transform: uppercase;
                             }
                         }
+                       
                     }
                 }
             }
@@ -282,30 +276,6 @@ width: 100%;
                 align-items: center;
                 padding: 12px;
                 gap: 8px;
-                .selected_sign {
-                    width: 20px;
-                    height: 20px;
-                    z-index: 1;
-                    background: ${mainColor};
-                    border-radius: 4px;
-                    svg{
-                        width: 100%;
-                        height: 100%;
-                        object-fit: cover;
-                        color: #fff;
-                        path{
-                            fill: #fff;
-                        }
-                    }
-                }
-                .selected{
-                    width: 20px;
-                    height: 20px;
-                    background: white;
-                    border-radius: 4px;
-                    z-index: 1;
-                    border: 1px solid ${borderColor};
-                }
                 .icon{
                     width: fit-content;
                     background: #eaf5ff;
@@ -331,41 +301,18 @@ width: 100%;
         background: white;
         border-radius: 16px;
         width: 100%;
-        padding: 50px 0;
+        padding: 40px 0;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 20px;
         img{
-            width: 200px;
-            height: 200px;
+            width: 150px;
+            height: 150px;
         }
         h5{
             color: ${lightTextColor};
             font-size: 16px;
         }
     }
-`
-
-const SecondaryButton = styled.div`
-padding:10px 20px;
-align-items: center;
-width: fit-content;
-gap: 10px;
-display: flex;
-border-radius: 4px;
-background: ${secondaryColor};
-color: ${mainColor};
-font-weight: 700;
-cursor: pointer;
-font-size: 12px;
-border: 1px solid ${mainColor};
-svg{
-    path{
-        fill: ${mainColor};
-    }
-}
-&:hover{
-    background: white;
-}
 `

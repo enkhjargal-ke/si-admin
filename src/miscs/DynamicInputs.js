@@ -3,7 +3,7 @@ import TextInput from 'components/Inputs/TextInput'
 import DateInput from 'components/Inputs/DateInput'
 import SwitchComponent from 'components/Inputs/SwitchInput'
 // import TextArea from 'components/Inputs/TextAreaInput'
-// import MediaInp from 'pages/storefront/CollectionType/components/MediaInp'
+import MediaInp from 'pages/storefront/CollectionType/components/MediaInp'
 import NumberInput from 'components/Inputs/NumberInput'
 import RichText from 'pages/storefront/CollectionType/components/RichText'
 
@@ -61,12 +61,12 @@ export default {
         Component: SwitchComponent,
         defaultValue: false,
     },
-    // media: {
-    //   icon: "/img/icon/media.svg",
-    //   title: "Медиа",
-    //   description: "Зураг, бичлэг гэх мэт...",
-    //   type: "media",
-    //   Component: MediaInp,
-    //   defaultValue: [],
-    // },
+    media: {
+      icon: "/img/icon/media.svg",
+      title: "Медиа",
+      description: "Зураг, бичлэг гэх мэт...",
+      type: "media",
+      Component: MediaInp,
+      defaultValue: [],
+    },
 }

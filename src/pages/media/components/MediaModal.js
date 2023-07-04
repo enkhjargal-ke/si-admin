@@ -16,16 +16,17 @@ const Modal = (props) => {
                 <div onClick={props.onCancel} className="overlay"></div>
                 <div className="main-content">
                     <div className="title">
-                        <div className="text">{props.title ?? `Шинэ файл нэмэх`}</div>
+                        <div className="text">{props.title ?? `Медиа файл`}</div>
                         <div className="close" onClick={props.onCancel}><Svg name="close" color={textColor} /></div>
                     </div>
-                    <div className="main">
+                    {props.children}
+                    {/* <div className="main">
                         {props.children}
                     </div>
                     <div className="footer">
                         <SecondaryButton onClick={props.onCancel}>Цуцлах</SecondaryButton>
                         <PrimaryButton>Хадгалах</PrimaryButton>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </Container>
@@ -53,20 +54,21 @@ const Container = styled.div`
         bottom: 0;
         position: fixed;
         background: rgba(50, 50, 77, 0.2);
+        z-index: 1001;
     }
     .main-content{
         position: absolute;
-        top: 50%;
+        top: 45%;
         left: 50%;
         transform: translate(-50%, -50%);
         background: #fff;
         border-radius: 4px;
         max-width: 1100px;
         min-width: 900px;
-        height: 600px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        z-index: 1002;
         .title{
             width: 100%;
             border-radius: 4px 4px 0px 0px;
@@ -99,8 +101,11 @@ const Container = styled.div`
         .main{
             display: flex;
             flex-direction: column;
-            height: calc(100% - 132px);
+            // max-height: calc(100% - 132px);
+            // max-height: 100%;
+            max-height: 400px;
             overflow-y: auto;
+            
         }
         .footer{
             width: 100%;

@@ -21,7 +21,6 @@ const List = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, se
         setDetail(true)
     }
 
-    console.log(media, "ain");
     return (
         <Container>
             {media.images?.length > 0 &&
@@ -44,8 +43,8 @@ const List = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, se
                                 </div>
                             </td>
                             <td>{data.key}</td>
-                            <td style={{ "text-transform": "uppercase" }}>Folder</td>
-                            <td style={{ "text-transform": "uppercase" }}>57KB</td>
+                            <td style={{ textTransform: "uppercase" }}>Folder</td>
+                            <td style={{ textTransform: "uppercase" }}>57KB</td>
                             <td>June 26, 2023</td>
                             <td></td>
                         </tr>
@@ -67,8 +66,8 @@ const List = ({ media, selected, handleSetSelected, setDetail, setIsFileShow, se
                                 </div>
                             </td>
                             <td>{data._source.title}</td>
-                            <td style={{ "text-transform": "uppercase" }}>{data._source.ext}</td>
-                            <td style={{ "text-transform": "uppercase" }}>57KB</td>
+                            <td style={{ textTransform: "uppercase" }}>{data._source.ext}</td>
+                            <td style={{ textTransform: "uppercase" }}>57KB</td>
                             <td>June 26, 2023</td>
                             <td onClick={() => handleEdit(data)}><Svg name="edit" color={lightTextColor} size="16px" /></td>
                         </tr>

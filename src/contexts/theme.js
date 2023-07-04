@@ -23,7 +23,6 @@ export const CustomThemeContextProvider = (props) => {
     const toastSettings = getToastSettings()
 
     const mainLoadH = (cond, infinite) => {
-        console.log(cond, "hehehe")
         setLoading(cond);
         if (infinite === true || cond === false) return
         setTimeout(() => {

@@ -1,38 +1,44 @@
 import React, { useState, useEffect } from "react";
-import styled from "styled-components";
-import Upload from "./components/Upload";
-import Main from "./components/Main";
+import { useParams } from "react-router-dom";
+import styled, { ThemeProvider } from "styled-components";
+// import Upload from "./components/Upload"; delete hiine
+// import Main from "./components/Main"; delete hiine
+// import Modal from "./components/Modal";  delete hiine
 import Detail from "./components/Detail";
 import Folder from "./components/Folder";
 import Move from "./components/Move";
-import Modal from "./components/Modal";
 import MediaModal from "./components/MediaModal";
 import MainWrapper from "./components/MainWrapper";
-import useCustomSearchParams from "miscs/CustomSearchParams";
 import { useLoad } from "contexts/theme";
 import { Auth } from 'aws-amplify';
 import axios from "axios";
+import MediaUpload from "./components/MediaUpload";
 
-const Media = ({ page, hideThis, images, modal, setImage, onCancel, open }) => {
-    const [isUploadMode, setIsUploadMode] = useState(false)
-    const [folderModal, setFolderModal] = useState(false)
-    const [detail, setDetail] = React.useState(null)
-    const outsideRef = React.useRef()
-    const [detailInfo, setDetailInfo] = useState(null)
+const config = {
+    mainColor: "#4db9aa",
+    secondaryColor:'#4db9aa1a',
+    lightTextColor: "#666688",
+    borderColor: "rgb(234, 234, 239)",
+    textColor: '#4a5360'
+}
 
+// const gray = "#f6f6f9"
+
+const Media = ({ page, images, setImage, onCancel, open }) => {
+    const { storeid } = useParams()
+    const [focus, setFocus] = useState({ type: `main`, title: '', data: {} })
     const [selected, setSelected] = useState(images ? images : [])
-    const [move, setMove] = React.useState(false)
-    const [paginateNumber, setPaginateNumber] = React.useState(2)
-    const [search, setSearch] = useCustomSearchParams()
     const { useLoading } = useLoad()
     const [data, setData] = useState({})
 
-    const fetch = async (number = 1, size = paginateNumber) => {
+    const fetch = async () => {
         const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
         const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+
         useLoading(true)
+        // pagination: { size: size, number: number }
         try {
-            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", pagination: { size: size, number: number } }, token)
+            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: storeid, }, token)
             setData(res.data.data)
         } catch (err) {
             console.log(err, "err")
@@ -42,104 +48,56 @@ const Media = ({ page, hideThis, images, modal, setImage, onCancel, open }) => {
     };
 
     useEffect(() => {
-        fetch()
-    }, [])
+        setFocus({ type: 'main' })
+        if (page || open) fetch()
+    }, [open])
 
-    // data select
     const handleSetSelected = (img) => {
         const selectedCopy = [...selected]
         const found = selectedCopy.find((item) => item._id === img._id)
         const index = selectedCopy.indexOf(img)
         if (found) {
             selectedCopy.splice(index, 1)
-            // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1))
             return setSelected(selectedCopy)
         }
         selectedCopy.push(img)
-        // selectedCopy.sort((a, b) => (a.updatedAt > b.updatedAt ? -1 : 1))
         setSelected(selectedCopy)
     }
 
-    // const handleFinish = () => {
-    //     hideThis()
-    // }
-
-    const details = {
+    const Details = {
+        main: {
+            Component: (props) => <MainWrapper {...{ ...props, setImage: setImage }} />,
+            page: page,
+            selected: selected,
+            handleSetSelected: handleSetSelected,
+            setFocus: setFocus,
+            data: data,
+        },
         detail: {
-            Component: Detail,
-            detail: detail,
-            hideThis: hideThis,
-            setDetail: setDetail,
-            detailInfo: detailInfo,
-            setData: setData,
-            setIsUploadMode: setIsUploadMode
-        }
+            Component: (props) => <Detail {...props} />,
+            focus: focus,
+        },
+        upload: { Component: (props) => <MediaUpload {...props} /> },
+        folder: { Component: (props) => <Folder {...props} /> },
+        move: { Component: (props) => <Move {...props} /> }
     }
 
-return (
-    <Container >
-        {page
-            ? <MainWrapper handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} setMove={setMove} setDetailInfo={setDetailInfo} setSearch={setSearch} data={data} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} />
-            : <MediaModal open={open} onCancel={onCancel}>
-                <h4>header upload</h4>
-                {/* { end switch hiine  } */}
-                <MainWrapper handleSetSelected={handleSetSelected} selected={selected} setDetail={setDetail} setMove={setMove} setDetailInfo={setDetailInfo} setSearch={setSearch} data={data} fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} />
-            </MediaModal>
-        }
+    return (
+        <ThemeProvider theme={config} >
+            <Container page={page}>
+                {page && Details['main'].Component(Details['main'])}
 
-        {/* {
-                detail ? (
-                    <Detail
-                        detail={detail}
-                        hideThis={hideThis}
-                        setDetail={setDetail}
-                        detailInfo={detailInfo}
-                        setData={setData}
-                        setIsUploadMode={setIsUploadMode}
-                    />
-                ) :
-                    isUploadMode ? (
-                        <Upload
-                            setIsUploadMode={setIsUploadMode}
-                            hideThis={hideThis}
-                            selected={selected}
-                            setSelected={setSelected}
-                            setData={setData}
-                        />
-                    ) :
-                        folderModal ? (
-                            <Folder
-                                setFolderModal={setFolderModal}
-                            />
-                        ) : move ? (
-                            <Move
-                                setMove={setMove}
-                            />
-                        ) : (
-                            <Main
-                                setIsUploadMode={setIsUploadMode}
-                                setDetail={setDetail}
-                                hideThis={hideThis}
-                                selected={selected}
-                                handleSetSelected={handleSetSelected}
-                                // handleFinish={handleFinish}
-                                setImage={setImage}
-                                setDetailInfo={setDetailInfo}
-                                setFolderModal={setFolderModal}
-                                setMove={setMove}
-                                modal={modal}
-                                data={data}
-                                setSearch={setSearch}
-                                fetch={fetch}
-                                setPaginateNumber={setPaginateNumber}
-                                paginateNumber={paginateNumber}
-                            />
-                        )
-            } */}
-    </Container>
-)
+                <MediaModal title={focus.title} open={focus.type !== "main" || open} onCancel={page ? () => setFocus({ type: 'main' }) : onCancel}>
+                    {Details?.[focus.type]?.Component({ ...Details[focus.type], })}
+                </MediaModal>
+
+            </Container>
+        </ThemeProvider>
+    )
 }
 
 export default Media
 
-const Container = styled.div``
+const Container = styled.div`
+    padding-bottom:${props=>props.page ? `70px` : `0px`};
+`
