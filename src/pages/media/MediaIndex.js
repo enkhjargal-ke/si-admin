@@ -1,41 +1,47 @@
 import React, { useState, useEffect } from "react";
+import { CustomContext } from "./context/MediaCtx";
 import { useParams } from "react-router-dom";
 import styled, { ThemeProvider } from "styled-components";
-// import Upload from "./components/Upload"; delete hiine
-// import Main from "./components/Main"; delete hiine
-// import Modal from "./components/Modal";  delete hiine
-import Detail from "./components/Detail";
-import Folder from "./components/Folder";
+import { config, titles } from "./miscs/config"
+import FileDetail from "./components/FileDetail";
 import Move from "./components/Move";
-import MediaModal from "./components/MediaModal";
+import Loading from "./miscs/Loading";
+import MediaModal from "./miscs/MediaModal";
 import MainWrapper from "./components/MainWrapper";
-import { useLoad } from "contexts/theme";
+// import { useLoad } from "contexts/theme"; ashiglasan baigaa gazruudaas avna
 import { Auth } from 'aws-amplify';
 import axios from "axios";
-import MediaUpload from "./components/MediaUpload";
+import MediaUpload, { UploadFinal } from "./components/MediaUpload"; // huselttei comp
+import Folder from "./components/Folder"; // huselttei comp
 
-const config = {
-    mainColor: "#4db9aa",
-    secondaryColor:'#4db9aa1a',
-    lightTextColor: "#666688",
-    borderColor: "rgb(234, 234, 239)",
-    textColor: '#4a5360'
-}
 
-// const gray = "#f6f6f9"
+const initial = { type: `main`, title: '', data: {}, chain: [{ type: 'main' }] }
 
-const Media = ({ page, images, setImage, onCancel, open }) => {
+const MediaIndex = ({ page, setImage, onCancel, open, webId }) => {
     const { storeid } = useParams()
-    const [focus, setFocus] = useState({ type: `main`, title: '', data: {} })
-    const [selected, setSelected] = useState(images ? images : [])
-    const { useLoading } = useLoad()
+    const [loading, setLoading] = useState(false)
+    const [focus, setFocusState] = useState(initial)
     const [data, setData] = useState({})
 
+    // webId -- damjuuldag bolno
+
+    const setFocus = (data) => {
+        setFocusState(prev => {
+            let force = { ...initial, cancel: true }
+            if(data._uploaded_back) return { ...force,  _uploaded_back:true}
+            if (!data._back) return { ...data, chain: [...prev.chain, data] }
+            if (prev.chain.length <= 1) return force
+            let chains = prev.chain.slice(-2).slice(0, 1)[0]
+            return { ...chains, chain: prev.chain.slice(0, prev.chain.length - 1) }
+        })
+    }
+
+    KeyPress('Escape', setFocus, { _back: true })
+
     const fetch = async () => {
+        setLoading(true)
         const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
         const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
-
-        useLoading(true)
         // pagination: { size: size, number: number }
         try {
             const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: storeid, }, token)
@@ -43,61 +49,68 @@ const Media = ({ page, images, setImage, onCancel, open }) => {
         } catch (err) {
             console.log(err, "err")
         } finally {
-            useLoading(false)
+            setLoading(false)
         }
     };
 
     useEffect(() => {
-        setFocus({ type: 'main' })
+        setFocusState(initial)
         if (page || open) fetch()
     }, [open])
 
-    const handleSetSelected = (img) => {
-        const selectedCopy = [...selected]
-        const found = selectedCopy.find((item) => item._id === img._id)
-        const index = selectedCopy.indexOf(img)
-        if (found) {
-            selectedCopy.splice(index, 1)
-            return setSelected(selectedCopy)
+    useEffect(() => {
+        if (!page && focus.cancel){
+            onCancel?.(false)
+        }else if(page && focus._uploaded_back){
+            fetch()
         }
-        selectedCopy.push(img)
-        setSelected(selectedCopy)
-    }
+        return
+    }, [focus.cancel, focus._uploaded_back])
 
     const Details = {
         main: {
-            Component: (props) => <MainWrapper {...{ ...props, setImage: setImage }} />,
-            page: page,
-            selected: selected,
-            handleSetSelected: handleSetSelected,
-            setFocus: setFocus,
-            data: data,
+            Component: (props) => <MainWrapper {...props} />,
+            page, data, setImage, loading
         },
-        detail: {
-            Component: (props) => <Detail {...props} />,
-            focus: focus,
-        },
+        detail: { Component: (props) => <FileDetail {...props} />, focus },
         upload: { Component: (props) => <MediaUpload {...props} /> },
+        finalupload: {  Component: (props) => <UploadFinal {...props} />, focus },
         folder: { Component: (props) => <Folder {...props} /> },
         move: { Component: (props) => <Move {...props} /> }
     }
 
     return (
         <ThemeProvider theme={config} >
-            <Container page={page}>
-                {page && Details['main'].Component(Details['main'])}
-
-                <MediaModal title={focus.title} open={focus.type !== "main" || open} onCancel={page ? () => setFocus({ type: 'main' }) : onCancel}>
-                    {Details?.[focus.type]?.Component({ ...Details[focus.type], })}
-                </MediaModal>
-
-            </Container>
+            <CustomContext webId={webId}>
+                <Container page={page}>
+                    {page && Details['main'].Component({...Details['main'], setFocus})}
+                    <MediaModal title={titles[focus.type]} open={focus.type !== "main" || open} onCancel={() => setFocus({ _back: true })}>
+                        <Loading withGhost={true} />
+                        {Details?.[focus.type]?.Component({ ...Details[focus.type], setFocus:setFocus })}
+                    </MediaModal>
+                </Container>
+            </CustomContext>
         </ThemeProvider>
     )
 }
 
-export default Media
+export default MediaIndex
 
 const Container = styled.div`
-    padding-bottom:${props=>props.page ? `70px` : `0px`};
+    padding-bottom:${props => props.page ? `70px` : `0px`};
 `
+
+function KeyPress(targetKey, handleFunc, passValue) {
+    const keyPress = React.useCallback(e => {
+        if (!handleFunc) return
+        if (e.key === targetKey) {
+            if (passValue) return handleFunc(passValue)
+            handleFunc(false)
+        }
+    }, []);
+
+    React.useEffect(() => {
+        document.addEventListener('keydown', keyPress);
+        return () => document.removeEventListener('keydown', keyPress);
+    }, [keyPress]);
+}

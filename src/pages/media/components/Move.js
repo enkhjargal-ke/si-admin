@@ -1,14 +1,8 @@
 import React from "react";
 import styled from "styled-components";
-import Svg from '../svg'
 import { SecondaryButton, PrimaryButton } from "pages/media/components/MainWrapper"
-const mainColor = "#4db9aa"
-const textColor = "#4a5360"
-const lightTextColor = "#666688"
-const borderColor = "rgb(234, 234, 239)"
-const gray = "#f6f6f9"
 
-const Move = () => {
+const Move = ({ setFocus }) => {
     return (
         <Container >
             <div className="main">
@@ -22,7 +16,7 @@ const Move = () => {
                 </div>
             </div>
             <div className="footer">
-                <SecondaryButton >Цуцлах</SecondaryButton>
+                <SecondaryButton onClick={()=>setFocus({_back:true})}>Цуцлах</SecondaryButton>
                 <PrimaryButton >Хадгалах</PrimaryButton>
             </div>
         </Container>
@@ -41,14 +35,14 @@ const Container = styled.div`
             input, select{
                 width: 100%;
                 border-radius: 4px;
-                border: 1px solid ${borderColor};
+                border: 1px solid ${props=>props.theme.borderColor};
                 margin-top:8px;
                 &:focus{
                     outline: none;
                 }
             }
             label{
-                color:${lightTextColor};
+                color:${props=>props.theme.lightTextColor};
                 font-weight:500;
             }
         }

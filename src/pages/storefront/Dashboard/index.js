@@ -8,7 +8,7 @@ import SelectComponent from 'components/library/Select';
 import MediaIndex from 'pages/media/MediaIndex';
 
 const Dashboard = () => {
-    const [isFileShow, setIsFileShow] = useState(false);
+    // const [isFileShow, setIsFileShow] = useState(false);
     const [ mediaOpen, setMediaOpen ] = useState(false)
 
     const data = {
@@ -80,7 +80,7 @@ const Dashboard = () => {
             <MediaIndex
                 open={mediaOpen}
                 title="Шинэ сайт үүсгэх"
-                onCancel={() => setMediaOpen(false)}
+                onCancel={setMediaOpen}
                 // hideThis={() => setMediaOpen(false)}
             />
         </Container>

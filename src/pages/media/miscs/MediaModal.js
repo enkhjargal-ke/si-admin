@@ -1,11 +1,7 @@
 import React from "react";
 import styled from "styled-components";
-import Svg from "../svg";
-
-const textColor = "#4a5360"
-const mainColor = "#4db9aa"
-const borderColor = "rgb(234, 234, 239)"
-const gray = "#f6f6f9"
+import Svg from "./svg";
+import { config } from "./config";
 
 const Modal = (props) => {
 
@@ -17,16 +13,9 @@ const Modal = (props) => {
                 <div className="main-content">
                     <div className="title">
                         <div className="text">{props.title ?? `Медиа файл`}</div>
-                        <div className="close" onClick={props.onCancel}><Svg name="close" color={textColor} /></div>
+                        <div className="close" onClick={props.onCancel}><Svg name="close" color={config.textColor} /></div>
                     </div>
                     {props.children}
-                    {/* <div className="main">
-                        {props.children}
-                    </div>
-                    <div className="footer">
-                        <SecondaryButton onClick={props.onCancel}>Цуцлах</SecondaryButton>
-                        <PrimaryButton>Хадгалах</PrimaryButton>
-                    </div> */}
                 </div>
             </div>
         </Container>
@@ -72,19 +61,19 @@ const Container = styled.div`
         .title{
             width: 100%;
             border-radius: 4px 4px 0px 0px;
-            border-bottom: 1px solid ${borderColor};
-            background: ${gray};
+            border-bottom: 1px solid ${props=>props.theme.borderColor};
+            background: ${props=>props.theme.gray};
             padding: 16px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             .text{
-                color: ${textColor};
+                color: ${props=>props.theme.textColor};
                 font-size: 13px;
                 font-weight: 700;
             }
             .close{
-                border: 1px solid ${borderColor};
+                border: 1px solid ${props=>props.theme.borderColor};
                 background: white;
                 padding: 8px;
                 border-radius: 4px;
@@ -99,19 +88,19 @@ const Container = styled.div`
             }
         }
         .main{
+            position:relative;
             display: flex;
             flex-direction: column;
             // max-height: calc(100% - 132px);
             // max-height: 100%;
             max-height: 400px;
             overflow-y: auto;
-            
         }
         .footer{
             width: 100%;
             border-radius: 0px 0px 4px 4px;
-            border-top: 1px solid ${borderColor};
-            background: ${gray};
+            border-top: 1px solid ${props=>props.theme.borderColor};
+            background: ${props=>props.theme.gray};
             padding: 16px 20px;
             display: flex;
             justify-content: space-between;
@@ -119,32 +108,4 @@ const Container = styled.div`
         }
     }
 }
-`
-
-
-const SecondaryButton = styled.div`
-padding:10px 20px;
-align-items: center;
-gap: 10px;
-display: flex;
-border-radius: 4px;
-background: white;
-color: ${textColor};
-font-weight: 700;
-cursor: pointer;
-font-size: 12px;
-border: 1px solid ${borderColor};
-`
-const PrimaryButton = styled.div`
-padding:10px 20px;
-align-items: center;
-gap: 10px;
-display: flex;
-border-radius: 4px;
-background: white;
-color: white;
-font-weight: 700;
-cursor: pointer;
-font-size: 12px;
-background: ${mainColor};
 `

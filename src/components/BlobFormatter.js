@@ -43,7 +43,7 @@ function redoChange() {
     this.quill.history.redo();
 }
 
-const Editor = ({ setChange, name, value, setMediaOpen, image }) => {
+const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
     const { quill, quillRef, Quill } = useQuill({
         modules: {
             blotFormatter: {},
@@ -102,7 +102,6 @@ const Editor = ({ setChange, name, value, setMediaOpen, image }) => {
             }
 
             static value(node) {
-                // setChange(name, quill?.root?.innerHTML)
                 return {
                     alt: node.getAttribute('alt'),
                     url: node.getAttribute('src'),
@@ -148,14 +147,16 @@ const Editor = ({ setChange, name, value, setMediaOpen, image }) => {
     }
 
     useMemo(() => {
-        let range = quill?.selection;
-        quill?.insertText(range?.index ?? 0, '\n', Quill.sources.USER);
-        quill?.insertEmbed(range?.index ?? 0 + 1, 'image', {
-            alt: image?._source?.alt,
-            url: image?._source?.url,
-        }, Quill.sources.USER);
-        quill?.setSelection(range?.index ?? 0 + 2, Quill.sources.SILENT);
-
+        if(image?._id){
+            let range = quill?.selection;
+            quill?.insertText(range?.index ?? 0, '\n', Quill.sources.USER);
+            quill?.insertEmbed(range?.index ?? 0 + 1, 'image', {
+                alt: image?._source?.alt,
+                url: image?._source?.url,
+            }, Quill.sources.USER);
+            quill?.setSelection(range?.index ?? 0 + 2, Quill.sources.SILENT);
+            setImage({})
+        }
     }, [image?._id])
 
     return (

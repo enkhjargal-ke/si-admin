@@ -1,25 +1,14 @@
 import React from "react";
 import styled from "styled-components";
-import Svg from '../svg'
+import Svg from '../miscs/svg'
 import { SecondaryButton } from "pages/media/components/MainWrapper"
+import { config } from "../miscs/config";
 // import Pagination from "./Pagination"; // footer baigaa
 
-const mainColor = "#4db9aa"
-const textColor = "#4a5360"
-const lightTextColor = "#666688"
-const borderColor = "rgb(234, 234, 239)"
-
-const Grid = ({ setFocus, setImage, media, selected, handleSetSelected }) => {
-    const detectSelected = (img) => {
-        let tmp = false
-        selected?.map((inst) => {
-            if (inst._id === img._id) tmp = true
-        })
-        return tmp
-    }
+const Grid = ({ setFocus, setImage, media }) => {
 
     const handleEdit = (data) => {
-        setFocus({ type: 'detail', title: 'Файлын дэлгэрэнгүй', data: data })
+        setFocus({ type: 'detail', data: data })
     }
 
     const selectHandle = (data) => {
@@ -55,13 +44,6 @@ const Grid = ({ setFocus, setImage, media, selected, handleSetSelected }) => {
                         <div className="files">
                             {media.images.map((data, i) => (
                                 <div className='img_cards' key={i}>
-                                    {detectSelected(data) ? (
-                                        <div className="selected_sign" onClick={() => handleSetSelected(data)}>
-                                            <Svg name="check" size="24px" />
-                                        </div>
-                                    ) : (
-                                        <div className="selected" onClick={() => handleSetSelected(data)}></div>
-                                    )}
                                     <div className="edit" onClick={() => handleEdit(data)}>
                                         <Svg name="edit" size="16px" />
                                     </div>
@@ -85,13 +67,12 @@ const Grid = ({ setFocus, setImage, media, selected, handleSetSelected }) => {
                             ))}
                         </div>
                     </div>
-                    {/* <Pagination fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber}/> */}
                 </div>}
             {media?.length == 0 &&
                 <div className="empty">
                     <img src="/img/media/file.svg" alt="empty_svg" />
                     <h5>Мэдээлэл алга байна...</h5>
-                    <SecondaryButton onClick={() => setFocus({ type: 'upload', title: 'Файл нэмэх', data: {} })}><Svg name="add" color={mainColor} /> Шинэ файл нэмэх</SecondaryButton>
+                    <SecondaryButton onClick={() => setFocus({ type: 'upload', data: {} })}><Svg name="add" color={config.mainColor} /> Шинэ файл нэмэх</SecondaryButton>
                 </div>
             }
         </Container>
@@ -109,7 +90,7 @@ const Container = styled.div`
         margin-bottom: 30px;
         p{
             font-size: 16px;
-            color: ${lightTextColor};
+            color: ${props=> props.theme.lightTextColor};
         }
     }
     .media-wrap{
@@ -117,7 +98,7 @@ const Container = styled.div`
             h5{
                 font-size: 16px;
                 font-weight: 600;
-                color: ${textColor};
+                color: ${props=> props.theme.textColor};
                 margin-bottom: 15px;
             }
             .files{
@@ -130,43 +111,13 @@ const Container = styled.div`
                     grid-column: span 3 / auto;
                     width: calc((100% - 45px) / 4);
                     position: relative;
-                    .selected_sign {
-                        width: 20px;
-                        height: 20px;
-                        position: absolute;
-                        top: 10px;
-                        left: 10px;
-                        z-index: 1;
-                        background: ${mainColor};
-                        border-radius: 4px;
-                        svg{
-                            width: 100%;
-                            height: 100%;
-                            object-fit: cover;
-                            color: #fff;
-                            path{
-                                fill: #fff;
-                            }
-                        }
-                    }
-                    .selected{
-                        width: 20px;
-                        height: 20px;
-                        position: absolute;
-                        top: 10px;
-                        left: 10px;
-                        background: white;
-                        border-radius: 4px;
-                        z-index: 1;
-                        border: 1px solid ${borderColor};
-                    }
                     .edit{
                         position: absolute;
                         display:none;
                         top: 5px;
                         right: 10px;
                         z-index: 2;
-                        border: 1px solid ${borderColor};
+                        border: 1px solid ${props=> props.theme.borderColor};
                         border-radius: 4px;
                         background: white;
                         padding: 5px;
@@ -185,7 +136,7 @@ const Container = styled.div`
                     .ghost{
                         background: rgb(255, 255, 255);
                         border-radius: 4px;
-                        border: 1px ${borderColor};
+                        border: 1px ${props=> props.theme.borderColor};
                         box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                         height: 100%;
                         .image_sector{
@@ -225,10 +176,10 @@ const Container = styled.div`
                                 .name{
                                     font-weight:500;
                                     padding-bottom:5px;
-                                    color: ${textColor};
+                                    color: ${props=> props.theme.textColor};
                                 }
                                 .file_size{
-                                    color: ${lightTextColor};
+                                    color: ${props=> props.theme.lightTextColor};
                                 }
                             }
                             .tag_info{
@@ -236,7 +187,7 @@ const Container = styled.div`
                                 background-color: white;
                                 padding:5px 9px;
                                 border-radius:4px;
-                                color: ${lightTextColor};
+                                color: ${props=> props.theme.lightTextColor};
                                 font-size:12px;
                                 text-transform: uppercase;
                             }
@@ -250,13 +201,13 @@ const Container = styled.div`
     .folder-wrap{
         .hr{
             margin: 30px 0;
-            background: ${borderColor};
+            background: ${props=> props.theme.borderColor};
             height: 1px;
         }
         h5{
             font-size: 16px;
             font-weight: 600;
-            color: ${textColor};
+            color: ${props=> props.theme.textColor};
             margin-bottom: 15px;
         }
         .folders{
@@ -285,11 +236,11 @@ const Container = styled.div`
                 .info{
                     h5{
                         margin: 0;
-                        color: ${textColor};
+                        color: ${props=> props.theme.textColor};
                         font-size: 14px;
                     }
                     p{
-                        color: ${lightTextColor};
+                        color: ${props=> props.theme.lightTextColor};
                         font-size: 12px;
                         margin-top: 3px;
                     }
@@ -311,7 +262,7 @@ const Container = styled.div`
             height: 150px;
         }
         h5{
-            color: ${lightTextColor};
+            color: ${props=> props.theme.lightTextColor};
             font-size: 16px;
         }
     }

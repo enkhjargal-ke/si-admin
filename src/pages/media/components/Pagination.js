@@ -1,8 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import Svg from '../svg'
-
-const mainColor = "#4db9aa"
+import Svg from '../miscs/svg'
 
 const Pagination = ({
     fetch,
@@ -70,7 +68,7 @@ padding: 30px 0;
         background: white;
     }
     .active {
-      background-color: ${mainColor};
+      background-color: ${props=>props.theme.mainColor};
       color: white;
     }
 }

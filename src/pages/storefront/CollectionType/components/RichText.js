@@ -3,13 +3,18 @@ import React, { useState } from 'react'
 import Modal from "components/library/Modal"
 import { IoIosEye } from "react-icons/io"
 import BlotFormatter from 'components/BlobFormatter';
-import Media from 'pages/media/Index';
+import MediaIndex from 'pages/media/MediaIndex';
 
 
 const RichText = ({ value, setChange, name, label, changeValue }) => {
     const [prev, setPrev] = useState(false)
     const [ mediaOpen, setMediaOpen ] = useState(false)
     const [ image, setImage ] = useState({})
+
+    const selectImage = (data) =>{
+        setImage(data);
+        setMediaOpen(false);
+    }
 
     return (
         <Container>
@@ -28,8 +33,9 @@ const RichText = ({ value, setChange, name, label, changeValue }) => {
             >
                 <Preview value={changeValue} />
             </Modal>
-            <BlotFormatter image={image} setMediaOpen={setMediaOpen} value={value} setChange={setChange} name={name} />
-            {mediaOpen && <Media hideThis={() => setMediaOpen(false)} modal={true} setImage={setImage}  />}
+            <BlotFormatter setImage={setImage} image={image} setMediaOpen={setMediaOpen} value={value} setChange={setChange} name={name} />
+            {/* {mediaOpen && <Media hideThis={() => setMediaOpen(false)} modal={true} setImage={setImage}  />} */}
+            <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() =>setMediaOpen(false)} />
         </Container>
     )
 }

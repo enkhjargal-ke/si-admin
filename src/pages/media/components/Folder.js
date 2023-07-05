@@ -2,19 +2,11 @@ import React from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { Auth } from 'aws-amplify';
-import { useLoad } from "contexts/theme";
+import { useLoad } from "../context/MediaCtx";
 import { SecondaryButton, PrimaryButton } from "pages/media/components/MainWrapper"
-import { useNavigate } from "react-router-dom";
-import messageAlert from "miscs/MessageAlert";
+// import messageAlert from "miscs/MessageAlert";
 
-const mainColor = "#4db9aa"
-const textColor = "#4a5360"
-const lightTextColor = "#666688"
-const borderColor = "rgb(234, 234, 239)"
-const gray = "#f6f6f9"
-
-const Folder = () => {
-    const navigate = useNavigate()
+const Folder = ({ setFocus }) => {
     const { useLoading } = useLoad()
     const [data, setData] = React.useState(
         {
@@ -37,12 +29,11 @@ const Folder = () => {
         const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
         useLoading(true)
         try {
-            const res = await axios.post(`https://content-service.siro.mn/image/newFolder`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", ...data }, token)
-            messageAlert("Амжилттай хадгалагдлаа")
-            navigate(0)
+            await axios.post(`https://content-service.siro.mn/image/newFolder`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", ...data }, token)
+            // messageAlert("Амжилттай хадгалагдлаа")
+            setFocus({ _uploaded_back:true })
         } catch (err) {
-            messageAlert(err)
-            console.log(err, "err")
+            // messageAlert(err)
         } finally {
             useLoading(false)
         }
@@ -66,7 +57,7 @@ const Folder = () => {
             </div>
 
             <div className="footer">
-                <SecondaryButton >Цуцлах</SecondaryButton>
+                <SecondaryButton onClick={()=>setFocus({_back:true})}>Цуцлах</SecondaryButton>
                 <PrimaryButton onClick={() => handleSubmit()}>Үүсгэх</PrimaryButton>
             </div>
         </Container>
@@ -89,14 +80,14 @@ const Container = styled.div`
             input, select{
                 width: 100%;
                 border-radius: 4px;
-                border: 1px solid ${borderColor};
+                border: 1px solid ${props=>props.theme.borderColor};
                 margin-top:8px;
                 &:focus{
                     outline: none;
                 }
             }
             label{
-                color:${lightTextColor};
+                color:${props=>props.theme.lightTextColor};
                 font-weight:500;
             }
         }

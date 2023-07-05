@@ -1,87 +1,47 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import Grid from "./Grid";
-import Svg from 'pages/media/svg'
-// import Filter from "./Filter"; // tur hadgalna
-// import List from "./List"; // neg comp deer oruulna 
+import { config } from "../miscs/config";
+import Loading from "../miscs/Loading";
+import Svg from 'pages/media/miscs/svg'
+import Filter from "./Filter"; // tur hadgalna
+import List from "./List";
 
-const mainColor = "#4db9aa"
-const secondaryColor = '#4db9aa1a'
-const lightTextColor = "#666688"
-const textColor = '#4a5360'
-const borderColor = "rgb(234, 234, 239)"
+const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
+    const [grid, setGrid] = useState(false)
+    const toggleClass = () => {
+        if (grid === true)
+            setGrid(false)
+        else
+            setGrid(true)
+    }
 
-const MainWrapper = ({ setImage, setFocus, handleSetSelected, selected, data, page }) => {
-
-    // const [grid, setGrid] = React.useState(false)
-    // const toggleClass = () => {
-    //     if (grid === true)
-    //         setGrid(false)
-    //     else
-    //         setGrid(true)
-    // }
+    let props = { setFocus, setImage, media: data  }
 
     return (
         <Container>
-            {page ? <PageHead setFocus={setFocus} /> : <ModalHead selected={selected} setFocus={setFocus} />}
+            {page ? <PageHead setFocus={setFocus} /> : <ModalHead setFocus={setFocus} />}
             <div className={`${!page && `body2`}`}>
-                {/* <Filter toggleClass={toggleClass} grid={grid} handleSetSelected={handleSetSelected} /> */}
-                <div className="body">
+                <Filter toggleClass={toggleClass} grid={grid} />
+                {/* <div className="body">
                     {selected?.length > 0 &&
                         <div className="checkbox-wrap">
                             <p><b>{selected?.length}</b> файл сонгогдсон байна.</p>
                             <DeleteButton>Устгах</DeleteButton>
-                            <Button onClick={() => setFocus({ type: 'move', title: 'Зөөх' })}>Move</Button>
+                            <Button onClick={() => setFocus({ type: 'move'})}>Move</Button>
                         </div>
                     }
-                </div>
+                </div> */}
             </div>
             {/* setDetail, setDetailInfo, detailInfo, */}
             <div className={`${!page && `main`}`}>
                 <div className={`${!page && `media-modal`}`}>
-                    <Grid
-                        setFocus={setFocus}
-                        setImage={setImage}
-                        handleSetSelected={handleSetSelected}
-                        selected={selected}
-                        media={data}
-                    />
-                    {/* {grid == true
-                        ?
-                        <List
-                            handleSetSelected={handleSetSelected}
-                            selected={selected}
-                            setDetail={setDetail}
-                            media={data}
-                            setDetailInfo={setDetailInfo}
-                            detailInfo={detailInfo}
-                            fetch={fetch}
-                            setPaginateNumber={setPaginateNumber}
-                            paginateNumber={paginateNumber}
-                            setSearch={setSearch}
-                        />
-                        :
-                        <Grid
-                            setFocus={setFocus}
-                            hideThis={hideThis}
-                            setImage={setImage}
-                            setSearch={setSearch}
-                            handleSetSelected={handleSetSelected}
-                            selected={selected}
-                            setDetail={setDetail}
-                            media={data}
-                            setDetailInfo={setDetailInfo}
-                            detailInfo={detailInfo}
-                            fetch={fetch}
-                            setPaginateNumber={setPaginateNumber}
-                            paginateNumber={paginateNumber}
-                        />
-                    } */}
+                    {loading ? <Loading local={true} /> : grid ? <List {...props} /> : <Grid {...props} /> }
                 </div>
             </div>
 
             {!page && <div className="footer">
-                <SecondaryButton >Цуцлах</SecondaryButton>
+                <SecondaryButton onClick={()=>setFocus({_back:true})} >Цуцлах</SecondaryButton>
                 <PrimaryButton>Хадгалах</PrimaryButton>
             </div>}
 
@@ -101,7 +61,7 @@ const Container = styled.div`
                 h5{
                     font-size: 16px;
                     font-weight: 600;
-                    color: ${textColor};
+                    color: ${props=>props.theme.textColor};
                     margin-bottom: 15px;
                 }
                 .files{
@@ -121,7 +81,7 @@ const Container = styled.div`
                             top: 10px;
                             left: 10px;
                             z-index: 1;
-                            background: ${mainColor};
+                            background: ${props=>props.theme.mainColor};
                             border-radius: 4px;
                             svg{
                                 width: 100%;
@@ -142,14 +102,14 @@ const Container = styled.div`
                             background: white;
                             border-radius: 4px;
                             z-index: 1;
-                            border: 1px solid ${borderColor};
+                            border: 1px solid ${props=>props.theme.borderColor};
                         }
                         .edit{
                             position: absolute;
                             top: 5px;
                             right: 10px;
                             z-index: 2;
-                            border: 1px solid ${borderColor};
+                            border: 1px solid ${props=>props.theme.borderColor};
                             border-radius: 4px;
                             background: white;
                             padding: 5px;
@@ -163,7 +123,7 @@ const Container = styled.div`
                         .ghost{
                             background: rgb(255, 255, 255);
                             border-radius: 4px;
-                            border: 1px ${borderColor};
+                            border: 1px ${props=>props.theme.borderColor};
                             box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                             height: 100%;
                             .image_sector{
@@ -203,10 +163,10 @@ const Container = styled.div`
                                     .name{
                                         font-weight:500;
                                         padding-bottom:5px;
-                                        color: ${textColor};
+                                        color: ${props=>props.theme.textColor};
                                     }
                                     .file_size{
-                                        color: ${lightTextColor};
+                                        color: ${props=>props.theme.lightTextColor};
                                     }
                                 }
                                 .tag_info{
@@ -214,7 +174,7 @@ const Container = styled.div`
                                     background-color: white;
                                     padding:5px 9px;
                                     border-radius:4px;
-                                    color: ${lightTextColor};
+                                    color: ${props=>props.theme.lightTextColor};
                                     font-size:12px;
                                 }
                             }
@@ -277,7 +237,7 @@ const Container = styled.div`
             margin-bottom: 30px;
             p{
                 font-size: 16px;
-                color: ${lightTextColor};
+                color: ${props=>props.theme.lightTextColor};
             }
         }
     }
@@ -292,23 +252,23 @@ const PageHead = ({ setFocus }) => {
         <div className="head_title">
             <div className="text">Media Library</div>
             <div className="button">
-                <Button onClick={() => setFocus({ type: 'folder', title: 'Хавтас үүсгэх' })}><Svg name="add" color={mainColor} /> Шинэ хавтас үүсгэх</Button>
-                <PrimaryButton onClick={() => setFocus({ type: 'upload', title: 'Файл нэмэх' })}><Svg name="add" color={"#fff"} /> Шинэ файл нэмэх</PrimaryButton>
+                <Button onClick={() => setFocus({ type: 'folder' })}><Svg name="add" color={config.mainColor} /> Шинэ хавтас үүсгэх</Button>
+                <PrimaryButton onClick={() => setFocus({ type: 'upload' })}><Svg name="add" color={"#fff"} /> Шинэ файл нэмэх</PrimaryButton>
             </div>
         </div>
     )
 }
 
-const ModalHead = ({ selected, setFocus }) => {
+const ModalHead = ({ setFocus }) => {
     return (
         <div className="tab-wrap">
             <div className="tablist">
-                <div className={`tab `} >Browse</div>
-                <div className={`tab `} >Selected ({selected?.length})</div>
+                <div className={`tab `} >Жагсаалт</div>
+                {/* <div className={`tab `} >Selected ({selected?.length})</div> */}
             </div>
             <div className="button-wrap">
-                <Button onClick={() => setFocus({ type: 'folder', title: 'Хавтас үүсгэх' })}>Шинэ хавтас үүсгэх</Button>
-                <PrimaryButton onClick={() => setFocus({ type: 'upload', title: 'Файл нэмэх' })}>Шинэ файл нэмэх</PrimaryButton>
+                <Button onClick={() => setFocus({ type: 'folder' })}>Шинэ хавтас үүсгэх</Button>
+                <PrimaryButton onClick={() => setFocus({ type: 'upload' })}>Шинэ файл нэмэх</PrimaryButton>
             </div>
         </div>
     )
@@ -320,8 +280,8 @@ const Button = styled.div`
     gap: 10px;
     display: flex;
     border-radius: 4px;
-    background: ${secondaryColor};
-    color: ${mainColor};
+    background: ${props=>props.theme.secondaryColor};
+    color: ${props=>props.theme.mainColor};
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
@@ -342,7 +302,7 @@ const DeleteButton = styled.div`
     font-size: 12px;
     svg{
         path{
-            fill: ${mainColor};
+            fill: ${props=>props.theme.mainColor};
         }
     }
     &:hover{
@@ -360,7 +320,7 @@ export const PrimaryButton = styled.div`
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
-    background: ${mainColor};
+    background: ${props=>props.theme.mainColor};
 `
 
 export const SecondaryButton = styled.div`
@@ -370,11 +330,11 @@ export const SecondaryButton = styled.div`
     display: flex;
     border-radius: 4px;
     background: white;
-    color: ${textColor};
+    color: ${props=>props.theme.textColor};
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
-    border: 1px solid ${borderColor};
+    border: 1px solid ${props=>props.theme.borderColor};
     &:hover{
         background: rgba(0,0,0,0.037);
     }
