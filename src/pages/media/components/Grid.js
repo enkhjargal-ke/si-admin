@@ -5,7 +5,7 @@ import { SecondaryButton } from "pages/media/components/MainWrapper"
 import { config } from "../miscs/config";
 // import Pagination from "./Pagination"; // footer baigaa
 
-const Grid = ({ setFocus, setImage, media }) => {
+const Grid = ({ setFocus, setImage, media, handleFolder }) => {
 
     const handleEdit = (data) => {
         setFocus({ type: 'detail', data: data })
@@ -22,7 +22,7 @@ const Grid = ({ setFocus, setImage, media }) => {
                     <h5>Хавтас ({media.folders.length})</h5>
                     <div className="folders">
                         {media.folders.map((data, i) => (
-                            <div className='folder_card' key={i}>
+                            <div onClick={()=>handleFolder(data)} className='folder_card' key={i}>
                                 <div className="icon">
                                     <Svg name="folder" color="#6CB7F1" size="24px" />
                                 </div>

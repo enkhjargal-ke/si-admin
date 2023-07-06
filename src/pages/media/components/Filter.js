@@ -16,9 +16,9 @@ const Filter = ({ grid, toggleClass }) => {
                 <div className="box" onClick={toggleClass}>
                     {grid == true ? <Svg name="grid" color="rgb(142, 142, 169)" size="1rem" /> : <Svg name="list" color="rgb(142, 142, 169)" size="1rem" />}
                 </div>
-                <div className="box">
+                {/* <div className="box">
                     <Svg name="setting" color="rgb(142, 142, 169)" size="16px" />
-                </div>
+                </div> */}
             </div>
         </Container>
     )

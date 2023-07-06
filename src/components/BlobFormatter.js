@@ -151,7 +151,7 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
             let range = quill?.selection;
             quill?.insertText(range?.index ?? 0, '\n', Quill.sources.USER);
             quill?.insertEmbed(range?.index ?? 0 + 1, 'image', {
-                alt: image?._source?.alt,
+                alt: image?._source?.alt??image?._source?.url,
                 url: image?._source?.url,
             }, Quill.sources.USER);
             quill?.setSelection(range?.index ?? 0 + 2, Quill.sources.SILENT);

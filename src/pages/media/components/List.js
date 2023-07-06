@@ -4,7 +4,7 @@ import Svg from '../miscs/svg'
 import { config } from "../miscs/config";
 // import Pagination from "./Pagination";
 
-const List = ({ media, setFocus, setImage }) => {
+const List = ({ media, setFocus, setImage, handleFolder }) => {
 
     const handleEdit = (data) => {
         setFocus({ type: 'detail', data: data })
@@ -27,7 +27,7 @@ const List = ({ media, setFocus, setImage }) => {
                     </thead>
                     <tbody>
                         {media.folders?.map((data, i) => (
-                            <tr key={i}>
+                            <tr key={i} onClick={()=>handleFolder(data)}>
                                 {/* <td></td> */}
                                 <td>
                                     <div className="preview">

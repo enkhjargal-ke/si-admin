@@ -1,5 +1,4 @@
-import React from "react";
-import { Auth } from 'aws-amplify';
+import React, { useState } from "react";
 import styled from "styled-components";
 import { SecondaryButton, PrimaryButton } from "pages/media/components/MainWrapper"
 import axios from "axios";
@@ -7,8 +6,9 @@ import Svg from '../miscs/svg'
 import { config } from "../miscs/config";
 import { useLoad } from "../context/MediaCtx";
 
-export const UploadFinal = ({ setFocus, focus }) => {
-    const { useLoading } = useLoad()
+export const UploadFinal = ({ setFocus, focus, page, setImage }) => {
+    const [success, setSuccess] = useState({ data: null, success: false })
+    const { useLoading, webId, jwt } = useLoad()
 
     const handleEdit = (data) => {
         setFocus({ type: 'detail', data: { _source: data } })
@@ -19,15 +19,24 @@ export const UploadFinal = ({ setFocus, focus }) => {
         formData.append("file", focus.data.file)
         formData.append("title", focus.data.name)
         formData.append("alt", focus.data.name)
-        formData.append("webId", "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840")
+        formData.append("webId", webId)
 
-        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+        const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${jwt}`, } }
         useLoading(true)
         try {
-            await axios.post(`https://content-service.siro.mn/image/upload`, formData, token)
+            const res = await axios.post(`https://content-service.siro.mn/image/upload`, formData, token)
             // messageAlert("Амжилттай хадгалагдлаа");
-            setFocus({ _uploaded_back:true })
+            console.log(res)
+            if (res.data.data) {
+                if (page) {
+                    setFocus({ _uploaded_back: true })
+                } else {
+                    setSuccess({ data: res.data.data, success: true })
+                }
+            } else {
+                setFocus({ _uploaded_back: true })
+            }
+
         } catch (err) {
             console.log(err)
             // messageAlert(err)
@@ -35,6 +44,7 @@ export const UploadFinal = ({ setFocus, focus }) => {
             useLoading(false)
         }
     }
+
 
     return (
         <ContainerFinal className="main">
@@ -51,9 +61,12 @@ export const UploadFinal = ({ setFocus, focus }) => {
                 </div> */}
                 <div className="files">
                     <div className='img_cards' >
+                        {success.success ? <div className="edit block" >
+                            <Svg name="check" color="limegreen" size="24px" />
+                        </div>:
                         <div className="edit" onClick={() => handleEdit(focus.data)}>
                             <Svg name="edit" size="16px" />
-                        </div>
+                        </div> }
                         <article className='ghost'>
                             <div className='image_sector'>
                                 <div className='box'>
@@ -73,8 +86,12 @@ export const UploadFinal = ({ setFocus, focus }) => {
             </div>
 
             <div className="footer">
-                <SecondaryButton onClick={()=>setFocus({_back:true})}>Цуцлах</SecondaryButton>
-                <PrimaryButton onClick={() => handleSubmit()}>Хадгалах</PrimaryButton>
+                <SecondaryButton onClick={() => setFocus({ _back: true })}>Цуцлах</SecondaryButton>
+                {
+                    success.success
+                        ? <PrimaryButton onClick={() => setImage({ _id:success.data, _source:{ url: success.data } })}>Дуусгах</PrimaryButton>
+                        : <PrimaryButton onClick={() => handleSubmit()}>Хавсаргах</PrimaryButton>
+                }
             </div>
         </ContainerFinal>
     )
@@ -141,6 +158,10 @@ const ContainerFinal = styled.div`
                             border: none;
                         }
                     }
+                }
+                .block{
+                    padding: 3px;
+                    display:block;
                 }
                 &:hover{
                     .edit{
@@ -225,7 +246,7 @@ const MediaUpload = ({ setFocus }) => {
         reader.readAsBinaryString(file)
         reader.onload = function () {
             const string = btoa(reader.result)
-            let data = {file:file, url: imageUrl, base64: string, name: file.name, type: file.type, size: file.size, alt: '' }
+            let data = { file: file, url: imageUrl, base64: string, name: file.name, type: file.type, size: file.size, alt: '' }
             setFocus({ type: 'finalupload', data: data })
             // setImages([{ url: imageUrl, base64: string, name: file.name, type: file.type, size: file.size, alt: '' }])
         }
@@ -242,7 +263,7 @@ const MediaUpload = ({ setFocus }) => {
                             id="file-input"
                             key={Math.random()}
                             className="file-input__input"
-                            onChange={(e) => selectImage(e.target.files[0]) }
+                            onChange={(e) => selectImage(e.target.files[0])}
                         />
                         <label className="file-input__label" htmlFor="file-input">
                             <Svg name="add" color={config.mainColor} />
@@ -252,7 +273,7 @@ const MediaUpload = ({ setFocus }) => {
                 </div>
             </div>
             <div className="footer">
-                <SecondaryButton onClick={()=>setFocus({_back:true})}>Цуцлах</SecondaryButton>
+                <SecondaryButton onClick={() => setFocus({ _back: true })}>Цуцлах</SecondaryButton>
             </div>
             {/* {detail && <Detail convertFile={convertFile} setImages={setImages} detailInfo={detailInfo} setDetail={setDetail} />} */}
         </Container>

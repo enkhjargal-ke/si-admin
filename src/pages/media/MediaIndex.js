@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { CustomContext } from "./context/MediaCtx";
-import { useParams } from "react-router-dom";
 import styled, { ThemeProvider } from "styled-components";
 import { config, titles } from "./miscs/config"
 import FileDetail from "./components/FileDetail";
@@ -8,26 +7,23 @@ import Move from "./components/Move";
 import Loading from "./miscs/Loading";
 import MediaModal from "./miscs/MediaModal";
 import MainWrapper from "./components/MainWrapper";
-// import { useLoad } from "contexts/theme"; ashiglasan baigaa gazruudaas avna
-import { Auth } from 'aws-amplify';
+import Error from "./miscs/Error";
+// import { Auth } from 'aws-amplify';
 import axios from "axios";
 import MediaUpload, { UploadFinal } from "./components/MediaUpload"; // huselttei comp
 import Folder from "./components/Folder"; // huselttei comp
 
-
 const initial = { type: `main`, title: '', data: {}, chain: [{ type: 'main' }] }
 
-const MediaIndex = ({ page, setImage, onCancel, open, webId }) => {
-    const { storeid } = useParams()
-    const [loading, setLoading] = useState(false)
-    const [focus, setFocusState] = useState(initial)
-    const [data, setData] = useState({})
+const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken }) => {
+    const [ loading, setLoading ] = useState(false) // use global load
+    const [ focus, setFocusState ] = useState(initial)
+    const [ data, setData ] = useState({})
 
     // webId -- damjuuldag bolno
-
     const setFocus = (data) => {
         setFocusState(prev => {
-            let force = { ...initial, cancel: true }
+            let force = { ...initial, _back: true }
             if(data._uploaded_back) return { ...force,  _uploaded_back:true}
             if (!data._back) return { ...data, chain: [...prev.chain, data] }
             if (prev.chain.length <= 1) return force
@@ -40,16 +36,17 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId }) => {
 
     const fetch = async () => {
         setLoading(true)
-        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+    
+        const token = { headers: { Authorization: `Bearer ${accessToken}`, } }
         // pagination: { size: size, number: number }
         try {
-            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: storeid, }, token)
+            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: webId }, token)
             setData(res.data.data)
         } catch (err) {
             console.log(err, "err")
         } finally {
             setLoading(false)
+            return true
         }
     };
 
@@ -59,13 +56,15 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId }) => {
     }, [open])
 
     useEffect(() => {
-        if (!page && focus.cancel){
-            onCancel?.(false)
-        }else if(page && focus._uploaded_back){
-            fetch()
-        }
-        return
-    }, [focus.cancel, focus._uploaded_back])
+        new Promise(() => {
+            if (!page && focus._back){
+                if(!focus._uploaded_back) onCancel?.(false)
+                fetch()
+            }else if(page && focus._uploaded_back){
+                fetch()
+            }
+        }).then( setFocusState(initial) )
+    }, [focus._back, focus._uploaded_back])
 
     const Details = {
         main: {
@@ -74,19 +73,19 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId }) => {
         },
         detail: { Component: (props) => <FileDetail {...props} />, focus },
         upload: { Component: (props) => <MediaUpload {...props} /> },
-        finalupload: {  Component: (props) => <UploadFinal {...props} />, focus },
+        finalupload: {  Component: (props) => <UploadFinal {...props} />, page, setImage, focus },
         folder: { Component: (props) => <Folder {...props} /> },
         move: { Component: (props) => <Move {...props} /> }
     }
 
     return (
         <ThemeProvider theme={config} >
-            <CustomContext webId={webId}>
+            <CustomContext webId={webId} folders={data?.folders??[]} jwt={accessToken}>
                 <Container page={page}>
-                    {page && Details['main'].Component({...Details['main'], setFocus})}
+                    {(!webId && page) ? <Error /> : page && Details['main'].Component({...Details['main'], setFocus})}
                     <MediaModal title={titles[focus.type]} open={focus.type !== "main" || open} onCancel={() => setFocus({ _back: true })}>
                         <Loading withGhost={true} />
-                        {Details?.[focus.type]?.Component({ ...Details[focus.type], setFocus:setFocus })}
+                        {!webId ?  <Error /> : Details?.[focus.type]?.Component({ ...Details[focus.type], setFocus:setFocus }) }
                     </MediaModal>
                 </Container>
             </CustomContext>
@@ -97,6 +96,7 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId }) => {
 export default MediaIndex
 
 const Container = styled.div`
+    position:relative;
     padding-bottom:${props => props.page ? `70px` : `0px`};
 `
 

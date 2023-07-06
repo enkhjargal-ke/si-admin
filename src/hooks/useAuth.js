@@ -21,10 +21,14 @@ export const ProvideAuth = ({ children }) => {
     const { data, isSuccess, isRefetching } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
     const [ user, setUser ] = React.useState(null)
     const [ isLoading, setIsLoading ] = useState(true)
+    const [ accessToken, setAccessToken ] = useState(null)
 
     useEffect(() => {
+        // const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
+        // const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
         Auth.currentAuthenticatedUser()
-        .then(() => {
+        .then((res) => {
+            setAccessToken(res.signInUserSession.accessToken.jwtToken)
             setIsAuthenticated(true);
             setUser(data)
         }).catch(() => {
@@ -33,8 +37,6 @@ export const ProvideAuth = ({ children }) => {
             setIsLoading(false)
         })
     }, [isSuccess, isRefetching]);
-
-    
 
     const signIn = async (username, password) => {
         try {
@@ -100,7 +102,7 @@ export const ProvideAuth = ({ children }) => {
             signOut,
             completeNewPassword,
             user,
-            
+            accessToken
         }}>
         {children}
     </authContext.Provider>;

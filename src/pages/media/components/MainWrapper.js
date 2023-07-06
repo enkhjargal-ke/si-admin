@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Grid from "./Grid";
 import { config } from "../miscs/config";
@@ -6,9 +6,45 @@ import Loading from "../miscs/Loading";
 import Svg from 'pages/media/miscs/svg'
 import Filter from "./Filter"; // tur hadgalna
 import List from "./List";
+import axios from "axios"
+import { useLoad } from "../context/MediaCtx";
+import { Auth } from 'aws-amplify';
+
+// const initial = { key:'home', doc_count:0 }
 
 const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
-    const [grid, setGrid] = useState(false)
+    const { webId, useLoading, loading:globLoading } = useLoad()
+    const [ renderData, setRenderData ] = useState({})
+    const [ grid, setGrid ] = useState(false)
+    const [ route, setRoute ] = useState([])
+
+    const fetch = async (prop) => {
+        useLoading(true)
+        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
+        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+        // pagination: { size: size, number: number }
+        try {
+            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: webId, paths:[ prop ] }, token)
+            setRenderData(res.data.data)
+        } catch (err) {
+            console.log(err, "err")
+        } finally {
+            useLoading(false)
+        }
+    };
+
+    // const renderData = React.useMemo(()=> data ,[loading])
+
+    useEffect(() =>{
+        if(route.length === 0){
+            setRenderData(data)
+        }else{
+            const last = route[route.length - 1]
+            // console.log(route.doc_count)
+            fetch({ path: last.key, order: last.doc_count})
+        }
+    },[loading, route.length])
+
     const toggleClass = () => {
         if (grid === true)
             setGrid(false)
@@ -16,12 +52,31 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
             setGrid(true)
     }
 
-    let props = { setFocus, setImage, media: data  }
+    const handleFolder = (data) => {
+        setRoute(prev => [ ...prev, data ])
+    }
 
+    let props = { setFocus, setImage, media: renderData??{}, handleFolder }
+
+    // if(page && globLoading) return <Loading local={true} />
+    
     return (
         <Container>
             {page ? <PageHead setFocus={setFocus} /> : <ModalHead setFocus={setFocus} />}
+
             <div className={`${!page && `body2`}`}>
+                <div className="route_head">
+                    {route.length !== 0 &&<><div onClick={() =>setRoute([])} className="text">Media</div>
+                    <span className="slash">/</span></> }
+                    {route.map((el, ind) =>{
+                        return(
+                            <React.Fragment key={ind}>
+                                <div className={`text ${ind === route.length - 1 ?`active`:``}`}>{el.key} </div>
+                                <span className="slash">{ind !== route.length - 1 ?` / `:``}</span>
+                            </React.Fragment>
+                        )
+                    })}
+                </div>
                 <Filter toggleClass={toggleClass} grid={grid} />
                 {/* <div className="body">
                     {selected?.length > 0 &&
@@ -36,12 +91,12 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
             {/* setDetail, setDetailInfo, detailInfo, */}
             <div className={`${!page && `main`}`}>
                 <div className={`${!page && `media-modal`}`}>
-                    {loading ? <Loading local={true} /> : grid ? <List {...props} /> : <Grid {...props} /> }
+                    {(page && globLoading) ? <Loading local={true} /> : loading ? <Loading local={true} /> : grid ? <List {...props} /> : <Grid {...props} />}
                 </div>
             </div>
 
             {!page && <div className="footer">
-                <SecondaryButton onClick={()=>setFocus({_back:true})} >Цуцлах</SecondaryButton>
+                <SecondaryButton onClick={() => setFocus({ _back: true })} >Цуцлах</SecondaryButton>
                 <PrimaryButton>Хадгалах</PrimaryButton>
             </div>}
 
@@ -52,8 +107,31 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
 export default MainWrapper
 
 const Container = styled.div`
+    .route_head{
+        margin-bottom:8px;
+        display:flex;
+        align-items:center;
+        margin-left:-12px;
+        font-size:13px;
+        .text{
+            padding:5px 12px;
+            cursor:pointer;
+            border-radius:5px;
+            font-weight:500;
+            opacity:0.7;
+            &:hover{
+                background-color:rgba(0,0,0,0.057);
+                opacity:1;
+            }
+        }
+        .active{
+            font-weight:700;
+            opacity:1;
+        }
+    }
     .media-modal{
-        padding: 40px;
+        padding: 50px 40px;
+        padding-top:30px;
         // height: calc(100% - 83px);
         // overflow-y: auto;
         .media-wrap{
@@ -61,7 +139,7 @@ const Container = styled.div`
                 h5{
                     font-size: 16px;
                     font-weight: 600;
-                    color: ${props=>props.theme.textColor};
+                    color: ${props => props.theme.textColor};
                     margin-bottom: 15px;
                 }
                 .files{
@@ -81,7 +159,7 @@ const Container = styled.div`
                             top: 10px;
                             left: 10px;
                             z-index: 1;
-                            background: ${props=>props.theme.mainColor};
+                            background: ${props => props.theme.mainColor};
                             border-radius: 4px;
                             svg{
                                 width: 100%;
@@ -102,14 +180,14 @@ const Container = styled.div`
                             background: white;
                             border-radius: 4px;
                             z-index: 1;
-                            border: 1px solid ${props=>props.theme.borderColor};
+                            border: 1px solid ${props => props.theme.borderColor};
                         }
                         .edit{
                             position: absolute;
                             top: 5px;
                             right: 10px;
                             z-index: 2;
-                            border: 1px solid ${props=>props.theme.borderColor};
+                            border: 1px solid ${props => props.theme.borderColor};
                             border-radius: 4px;
                             background: white;
                             padding: 5px;
@@ -123,7 +201,7 @@ const Container = styled.div`
                         .ghost{
                             background: rgb(255, 255, 255);
                             border-radius: 4px;
-                            border: 1px ${props=>props.theme.borderColor};
+                            border: 1px ${props => props.theme.borderColor};
                             box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                             height: 100%;
                             .image_sector{
@@ -163,10 +241,10 @@ const Container = styled.div`
                                     .name{
                                         font-weight:500;
                                         padding-bottom:5px;
-                                        color: ${props=>props.theme.textColor};
+                                        color: ${props => props.theme.textColor};
                                     }
                                     .file_size{
-                                        color: ${props=>props.theme.lightTextColor};
+                                        color: ${props => props.theme.lightTextColor};
                                     }
                                 }
                                 .tag_info{
@@ -174,7 +252,7 @@ const Container = styled.div`
                                     background-color: white;
                                     padding:5px 9px;
                                     border-radius:4px;
-                                    color: ${props=>props.theme.lightTextColor};
+                                    color: ${props => props.theme.lightTextColor};
                                     font-size:12px;
                                 }
                             }
@@ -206,7 +284,7 @@ const Container = styled.div`
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 24px 40px 12px 40px;
+        padding: 12px 40px 12px 40px;
         border-bottom: 1px solid ${props => props.theme.borderColor};
         .tablist{
             display: flex;
@@ -237,7 +315,7 @@ const Container = styled.div`
             margin-bottom: 30px;
             p{
                 font-size: 16px;
-                color: ${props=>props.theme.lightTextColor};
+                color: ${props => props.theme.lightTextColor};
             }
         }
     }
@@ -280,8 +358,8 @@ const Button = styled.div`
     gap: 10px;
     display: flex;
     border-radius: 4px;
-    background: ${props=>props.theme.secondaryColor};
-    color: ${props=>props.theme.mainColor};
+    background: ${props => props.theme.secondaryColor};
+    color: ${props => props.theme.mainColor};
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
@@ -302,7 +380,7 @@ const DeleteButton = styled.div`
     font-size: 12px;
     svg{
         path{
-            fill: ${props=>props.theme.mainColor};
+            fill: ${props => props.theme.mainColor};
         }
     }
     &:hover{
@@ -320,7 +398,7 @@ export const PrimaryButton = styled.div`
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
-    background: ${props=>props.theme.mainColor};
+    background: ${props => props.theme.mainColor};
 `
 
 export const SecondaryButton = styled.div`
@@ -330,11 +408,11 @@ export const SecondaryButton = styled.div`
     display: flex;
     border-radius: 4px;
     background: white;
-    color: ${props=>props.theme.textColor};
+    color: ${props => props.theme.textColor};
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
-    border: 1px solid ${props=>props.theme.borderColor};
+    border: 1px solid ${props => props.theme.borderColor};
     &:hover{
         background: rgba(0,0,0,0.037);
     }

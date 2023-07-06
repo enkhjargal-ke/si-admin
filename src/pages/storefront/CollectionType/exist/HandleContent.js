@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect } from 'react'
 import { useParams, useNavigate } from "react-router-dom"
 import styled from 'styled-components'
 import Header from 'components/layouts/Header'
@@ -16,7 +16,6 @@ import { useForm } from 'react-hook-form'
 
 const addType = (data, field) => {
   const object = data?.[0]?._source?.model?.reduce((a, v) => ({ ...a, [v.label]: v.type }), {})
-  console.log(object)
   return object[field]
 }
 
@@ -92,13 +91,10 @@ const HandleContent = () => {
   }
 
   const setChange = (name, data) => {
-    // console.log(data, "data --->")
     setValue(name, data)
   }
 
   usePrompt("Мэдээллээ хадаглаагүйдээ итгэлтэй байна уу?", changed(state, loading));
-
-  console.log(state, "hehe")
 
   return (
     <Container>

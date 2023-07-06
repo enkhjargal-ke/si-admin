@@ -1,13 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import axios from "axios";
-import { Auth } from 'aws-amplify';
 import { useLoad } from "../context/MediaCtx";
 import { SecondaryButton, PrimaryButton } from "pages/media/components/MainWrapper"
 // import messageAlert from "miscs/MessageAlert";
 
 const Folder = ({ setFocus }) => {
-    const { useLoading } = useLoad()
+    const { useLoading, webId, folders, jwt } = useLoad()
+    const [ state, setState ] = useState({ path:'home', name:''  })
+    
     const [data, setData] = React.useState(
         {
             "paths": [
@@ -20,16 +21,15 @@ const Folder = ({ setFocus }) => {
     )
 
     const change = (e) => {
-        // setData(prev => ({ ...prev, path: e.target.value }))
         setData({ paths: [{ path: e.target.value, order: 1 }] })
     }
 
     const handleSubmit = async () => {
-        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+        // const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
+        const token = { headers: { Authorization: `Bearer ${jwt}`, } }
         useLoading(true)
         try {
-            await axios.post(`https://content-service.siro.mn/image/newFolder`, { webId: "c795bdf9-8f8d-4fe0-b6c1-662a5ce2b840", ...data }, token)
+            await axios.post(`https://content-service.siro.mn/image/newFolder`, { webId: webId, ...data }, token)
             // messageAlert("Амжилттай хадгалагдлаа")
             setFocus({ _uploaded_back:true })
         } catch (err) {
@@ -37,6 +37,10 @@ const Folder = ({ setFocus }) => {
         } finally {
             useLoading(false)
         }
+    }
+
+    const onChange = (name, value) =>{
+        setState(prev => ({ ...prev, [name]:value }))
     }
 
     return (
@@ -49,8 +53,13 @@ const Folder = ({ setFocus }) => {
                     </div>
                     <div className="input-wrap">
                         <label>Хавтасны байршил</label>
-                        <select>
-                            <option selected>Media Library</option>
+                        <select  onChange={(event) =>onChange( "path", event.target.value)} value={state.path??``}>
+                            <option value="home" >Media Library</option>
+                            {folders.map((el,ind) =>{
+                                return(
+                                    <option key={ind} value={el.key} name={el.key} >{el.key}</option>
+                                )
+                            })}
                         </select>
                     </div>
                 </div>

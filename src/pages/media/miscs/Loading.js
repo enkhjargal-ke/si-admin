@@ -4,7 +4,7 @@ import LoadingGif from "./loading.gif"
 import { useLoad } from "../context/MediaCtx";
 
 const Loading = ({ withGhost, local }) => {
-  const {loading} = useLoad()
+  const { loading } = useLoad()
   if(!loading && !local) return
   return (
     <Container withGhost={withGhost??false}>

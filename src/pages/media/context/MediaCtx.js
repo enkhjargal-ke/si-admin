@@ -14,10 +14,8 @@ export const CustomContext = (props) => {
         }, 5000)
     }
 
-    console.log(props.webId)
-
     return (
-        <Context.Provider value={{ loading:loading, useLoading: mainLoadH, webId:props.webId }} >
+        <Context.Provider value={{ jwt:props.jwt, loading:loading, useLoading: mainLoadH, webId:props.webId, folders:props.folders }} >
             {props.children}
         </Context.Provider>
     );
