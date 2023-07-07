@@ -15,7 +15,7 @@ import Folder from "./components/Folder"; // huselttei comp
 
 const initial = { type: `main`, title: '', data: {}, chain: [{ type: 'main' }] }
 
-const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken }) => {
+const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }) => {
     const [ loading, setLoading ] = useState(false) // use global load
     const [ focus, setFocusState ] = useState(initial)
     const [ data, setData ] = useState({})
@@ -79,7 +79,7 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken }) => {
     }
 
     return (
-        <ThemeProvider theme={config} >
+        <ThemeProvider theme={dark?.darkMode == true ? dark.theme : config} >
             <CustomContext webId={webId} folders={data?.folders??[]} jwt={accessToken}>
                 <Container page={page}>
                     {(!webId && page) ? <Error /> : page && Details['main'].Component({...Details['main'], setFocus})}

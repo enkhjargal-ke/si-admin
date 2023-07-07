@@ -177,19 +177,19 @@ const Container = styled.div`
                             position: absolute;
                             top: 10px;
                             left: 10px;
-                            background: white;
+                            background: ${props => props.theme.boxBackground};
                             border-radius: 4px;
                             z-index: 1;
-                            border: 1px solid ${props => props.theme.borderColor};
+                            border: 1px solid ${props => props.theme.sectionBorderColor};
                         }
                         .edit{
                             position: absolute;
                             top: 5px;
                             right: 10px;
                             z-index: 2;
-                            border: 1px solid ${props => props.theme.borderColor};
+                            border: 1px solid ${props => props.theme.sectionBorderColor};
                             border-radius: 4px;
-                            background: white;
+                            background: ${props => props.theme.boxBackground};
                             padding: 5px;
                             svg{
                                 border: none;
@@ -201,7 +201,7 @@ const Container = styled.div`
                         .ghost{
                             background: rgb(255, 255, 255);
                             border-radius: 4px;
-                            border: 1px ${props => props.theme.borderColor};
+                            border: 1px ${props => props.theme.sectionBorderColor};
                             box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                             height: 100%;
                             .image_sector{
@@ -218,7 +218,7 @@ const Container = styled.div`
                                     justify-content: center;
                                     height: 10.25rem;
                                     width: 100%;
-                                    background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
+                                    background: repeating-conic-gradient(${props=> props.theme.sectionBorderColor} 0%, ${props=> props.theme.sectionBorderColor} 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
                                     border-top-left-radius: 4px;
                                     border-top-right-radius: 4px;
                                     img{
@@ -236,7 +236,7 @@ const Container = styled.div`
                                 display:flex;
                                 align-items:center;
                                 justify-content:space-between;
-                                background: white;
+                                background: ${props => props.theme.boxBackground};
                                 .info{
                                     .name{
                                         font-weight:500;
@@ -249,7 +249,7 @@ const Container = styled.div`
                                 }
                                 .tag_info{
                                     font-weight:600;
-                                    background-color: white;
+                                    background-color: ${props => props.theme.boxBackground};
                                     padding:5px 9px;
                                     border-radius:4px;
                                     color: ${props => props.theme.lightTextColor};
@@ -285,7 +285,7 @@ const Container = styled.div`
         align-items: center;
         justify-content: space-between;
         padding: 12px 40px 12px 40px;
-        border-bottom: 1px solid ${props => props.theme.borderColor};
+        border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
         .tablist{
             display: flex;
             .tab{
@@ -358,7 +358,7 @@ const Button = styled.div`
     gap: 10px;
     display: flex;
     border-radius: 4px;
-    background: ${props => props.theme.secondaryColor};
+    background: ${props => props.theme.lightMainColor};
     color: ${props => props.theme.mainColor};
     font-weight: 700;
     cursor: pointer;
@@ -384,7 +384,7 @@ const DeleteButton = styled.div`
         }
     }
     &:hover{
-        background: white;
+        background: ${props => props.theme.boxBackground};
     }
 `
 export const PrimaryButton = styled.div`
@@ -393,8 +393,8 @@ export const PrimaryButton = styled.div`
     gap: 10px;
     display: flex;
     border-radius: 4px;
-    background: white;
-    color: white;
+    background: ${props => props.theme.boxBackground};
+    color: ${props => props.theme.boxBackground};
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
@@ -407,12 +407,12 @@ export const SecondaryButton = styled.div`
     gap: 10px;
     display: flex;
     border-radius: 4px;
-    background: white;
+    background: ${props => props.theme.boxBackground};
     color: ${props => props.theme.textColor};
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
-    border: 1px solid ${props => props.theme.borderColor};
+    border: 1px solid ${props => props.theme.sectionBorderColor};
     &:hover{
         background: rgba(0,0,0,0.037);
     }

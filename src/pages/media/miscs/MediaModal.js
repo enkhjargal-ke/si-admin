@@ -54,7 +54,7 @@ const Container = styled.div`
         top: 45%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background: #fff;
+        background: ${props => props.theme.bodyBackground};
         border-radius: 4px;
         max-width: 1100px;
         min-width: 900px;
@@ -65,7 +65,7 @@ const Container = styled.div`
         .title{
             width: 100%;
             border-radius: 4px 4px 0px 0px;
-            border-bottom: 1px solid ${props => props.theme.borderColor};
+            border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
             background: ${props => props.theme.gray};
             padding: 16px 20px;
             display: flex;
@@ -77,8 +77,8 @@ const Container = styled.div`
                 font-weight: 700;
             }
             .close{
-                border: 1px solid ${props => props.theme.borderColor};
-                background: white;
+                border: 1px solid ${props => props.theme.sectionBorderColor};
+                background: ${props => props.theme.boxBackground};
                 padding: 8px;
                 border-radius: 4px;
                 display: flex;
@@ -88,6 +88,9 @@ const Container = styled.div`
                 svg{
                     width: 12px;
                     heihgt: 12px;
+                    path{
+                        fill: ${props => props.theme.textColor};
+                    }
                 }
             }
         }
@@ -104,7 +107,7 @@ const Container = styled.div`
         .footer{
             width: 100%;
             border-radius: 0px 0px 4px 4px;
-            border-top: 1px solid ${props => props.theme.borderColor};
+            border-top: 1px solid ${props => props.theme.sectionBorderColor};
             background: ${props => props.theme.gray};
             padding: 16px 20px;
             display: flex;

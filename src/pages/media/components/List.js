@@ -78,19 +78,19 @@ export default List
 
 const Container = styled.div`
 width: 100%;
-    background: white;
+background: ${props => props.theme.boxBackground};
     border-radius: 4px;
     padding: 15px 25px;
     box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
     table{
         width: 100%;
-        background: white;
+        background: ${props => props.theme.boxBackground};
         border-radius: 4px;
         tr{
             th, td{
                 padding: 18px 12px;
                 text-align: left;
-                border-bottom: 1px solid ${props=>props.theme.borderColor};
+                border-bottom: 1px solid ${props=>props.theme.sectionBorderColor};
                 &:first-of-type{
                     padding: 0;
                     padding-left: 10px;
@@ -117,7 +117,7 @@ width: 100%;
                 //     background: white;
                 //     border-radius: 4px;
                 //     z-index: 1;
-                //     border: 1px solid ${props=>props.theme.borderColor};
+                //     border: 1px solid ${props=>props.theme.sectionBorderColor};
                 // }
                 .preview{
                     width: 36px;
