@@ -117,9 +117,9 @@ const Container = styled.div`
                         top: 5px;
                         right: 10px;
                         z-index: 2;
-                        border: 1px solid ${props=> props.theme.borderColor};
+                        border: 1px solid ${props=> props.theme.sectionBorderColor};
                         border-radius: 4px;
-                        background: white;
+                        background: ${props=> props.theme.boxBackground};
                         padding: 5px;
                         svg{
                             border: none;
@@ -134,9 +134,9 @@ const Container = styled.div`
                         }
                     }
                     .ghost{
-                        background: rgb(255, 255, 255);
+                        background: ${props=> props.theme.boxBackground};
                         border-radius: 4px;
-                        border: 1px ${props=> props.theme.borderColor};
+                        border: 1px ${props=> props.theme.sectionBorderColor};
                         box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                         height: 100%;
                         .image_sector{
@@ -153,7 +153,7 @@ const Container = styled.div`
                                 justify-content: center;
                                 height: 10.25rem;
                                 width: 100%;
-                                background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
+                                background: repeating-conic-gradient(${props=> props.theme.sectionBorderColor} 0%, ${props=> props.theme.sectionBorderColor} 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
                                 border-top-left-radius: 4px;
                                 border-top-right-radius: 4px;
                                 img{
@@ -171,7 +171,8 @@ const Container = styled.div`
                             display:flex;
                             align-items:center;
                             justify-content:space-between;
-                            background: white;
+                            background: ${props=> props.theme.boxBackground};
+                            height: auto;
                             .info{
                                 .name{
                                     font-weight:500;
@@ -184,7 +185,7 @@ const Container = styled.div`
                             }
                             .tag_info{
                                 font-weight:600;
-                                background-color: white;
+                                background-color: ${props=> props.theme.boxBackground};
                                 padding:5px 9px;
                                 border-radius:4px;
                                 color: ${props=> props.theme.lightTextColor};
@@ -201,7 +202,7 @@ const Container = styled.div`
     .folder-wrap{
         .hr{
             margin: 30px 0;
-            background: ${props=> props.theme.borderColor};
+            background: ${props=> props.theme.sectionBorderColor};
             height: 1px;
         }
         h5{
@@ -219,9 +220,9 @@ const Container = styled.div`
                 cursor:pointer;
                 grid-column: span 3 / auto;
                 width: calc((100% - 45px) / 4);
-                background: white;
+                background: ${props=> props.theme.boxBackground};
                 box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-                border: 1px solid rgb(234, 234, 239);
+                border: 1px solid ${props=> props.theme.sectionBorderColor};
                 border-radius: 4px;
                 display: flex;
                 align-items: center;
@@ -249,7 +250,7 @@ const Container = styled.div`
         }
     }
     .empty{
-        background: white;
+        background: ${props => props.theme.boxBackground};
         border-radius: 16px;
         width: 100%;
         padding: 40px 0;

@@ -1,10 +1,11 @@
 export const config = {
     mainColor: "#4db9aa",
-    secondaryColor:'#4db9aa1a',
+    lightMainColor:'#4db9aa1a',
     lightTextColor: "#666688",
-    borderColor: "rgb(234, 234, 239)",
+    sectionBorderColor: "rgb(234, 234, 239)",
     textColor: '#4a5360',
-    gray:"#f6f6f9"
+    gray:"#f6f6f9",
+    boxBackground: "#fff",
 }
 
 export const titles = {

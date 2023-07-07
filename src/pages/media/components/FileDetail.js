@@ -61,9 +61,9 @@ const Container = styled.div`
             width: 50%;
             heihgt: 100%;
             .ghost{
-                background: rgb(255, 255, 255);
+                background: ${props => props.theme.boxBackground};
                 border-radius: 4px;
-                border: 1px ${props => props.theme.borderColor};
+                border: 1px ${props => props.theme.sectionBorderColor};
                 box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                 height: 100%;
                 .image_sector{
@@ -83,7 +83,7 @@ const Container = styled.div`
                         align-items: center;
                         height: 100%;
                         width: 100%;
-                        background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
+                        background: repeating-conic-gradient(${props=> props.theme.sectionBorderColor} 0%, ${props=> props.theme.sectionBorderColor} 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
                         border-top-left-radius: 4px;
                         border-top-right-radius: 4px;
                         img{
@@ -116,9 +116,11 @@ const Container = styled.div`
                 input, select{
                     width: 100%;
                     border-radius: 4px;
-                    border: 1px solid ${props => props.theme.borderColor};
+                    border: 1px solid ${props => props.theme.sectionBorderColor};
                     margin-top:8px;
                     padding: 15px 20px;
+                    background: ${props => props.theme.boxBackground};
+                    color: ${props => props.theme.textColor};
                     &:focus{
                         outline: none;
                     }

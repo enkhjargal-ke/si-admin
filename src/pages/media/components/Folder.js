@@ -81,6 +81,7 @@ const Container = styled.div`
         padding: 30px;
         align-items: center;
         gap: 15px;
+        background: ${props => props.theme.boxBackground};
         .checkbox-wrap{
             
         }
@@ -89,8 +90,10 @@ const Container = styled.div`
             input, select{
                 width: 100%;
                 border-radius: 4px;
-                border: 1px solid ${props=>props.theme.borderColor};
+                border: 1px solid ${props=>props.theme.sectionBorderColor};
                 margin-top:8px;
+                background: ${props => props.theme.boxBackground};
+                color: ${props => props.theme.textColor};
                 &:focus{
                     outline: none;
                 }

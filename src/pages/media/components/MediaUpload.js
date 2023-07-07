@@ -121,7 +121,7 @@ const ContainerFinal = styled.div`
             input, select{
                 width: 100%;
                 border-radius: 4px;
-                border: 1px solid ${props => props.theme.borderColor};
+                border: 1px solid ${props => props.theme.sectionBorderColor};
                 margin-top:8px;
                 &:focus{
                     outline: none;
@@ -148,9 +148,9 @@ const ContainerFinal = styled.div`
                     top: 5px;
                     right: 10px;
                     z-index: 2;
-                    border: 1px solid ${props => props.theme.borderColor};
+                    border: 1px solid ${props => props.theme.sectionBorderColor};
                     border-radius: 4px;
-                    background: white;
+                    background: ${props => props.theme.boxBackground};
                     padding: 5px;
                     svg{
                         border: none;
@@ -170,9 +170,9 @@ const ContainerFinal = styled.div`
                 }
                 
                 .ghost{
-                    background: rgb(255, 255, 255);
+                    background: ${props => props.theme.boxBackground};
                     border-radius: 4px;
-                    border: 1px ${props => props.theme.borderColor};
+                    border: 1px ${props => props.theme.sectionBorderColor};
                     box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                     height: 100%;
                     .image_sector{
@@ -189,7 +189,7 @@ const ContainerFinal = styled.div`
                             justify-content: center;
                             height: 10.25rem;
                             width: 100%;
-                            background: repeating-conic-gradient(rgb(246, 246, 249) 0%, rgb(246, 246, 249) 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
+                            background: repeating-conic-gradient(${props=> props.theme.sectionBorderColor} 0%, ${props=> props.theme.sectionBorderColor} 25%, transparent 0%, transparent 50%) 50% center / 20px 20px;
                             border-top-left-radius: 4px;
                             border-top-right-radius: 4px;
                             img{
@@ -207,7 +207,7 @@ const ContainerFinal = styled.div`
                         display:flex;
                         align-items:center;
                         justify-content:space-between;
-                        background: white;
+                        background: ${props => props.theme.boxBackground};
                         .info{
                             max-width:100%;
                             .name{
@@ -226,7 +226,7 @@ const ContainerFinal = styled.div`
                         }
                         .tag_info{
                             font-weight:600;
-                            background-color: white;
+                            background-color: ${props => props.theme.boxBackground};
                             padding:5px 9px;
                             border-radius:4px;
                             color: ${props => props.theme.lightTextColor};
@@ -287,7 +287,7 @@ const Container = styled.div`
         .title{
             width: 100%;
             border-radius: 4px 4px 0px 0px;
-            border-bottom: 1px solid ${props => props.theme.borderColor};
+            border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
             background: ${props => props.theme.gray};
             padding: 16px 20px;
             display: flex;
@@ -299,8 +299,8 @@ const Container = styled.div`
                 font-weight: 700;
             }
             .close{
-                border: 1px solid ${props => props.theme.borderColor};
-                background: white;
+                border: 1px solid ${props => props.theme.sectionBorderColor};
+                background: ${props => props.theme.boxBackground};
                 padding: 8px;
                 border-radius: 4px;
                 display: flex;
@@ -315,7 +315,7 @@ const Container = styled.div`
         }
        
         .upload_wrap{
-            border: 1px dashed ${props => props.theme.borderColor};
+            border: 1px dashed ${props => props.theme.sectionBorderColor};
             border-radius: 4px;
             margin-top: 15px;
             display: flex;

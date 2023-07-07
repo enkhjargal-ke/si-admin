@@ -37,11 +37,11 @@ const Container = styled.div`
         gap: 10px;
         width: fit-content;
         .box{
-            background: rgb(255, 255, 255);
+            background:  ${props => props.theme.boxBackground};
             padding: 8px;
             padding-left:10px;
             border-radius: 4px;
-            border: 1px solid ${props => props.theme.borderColor};
+            border: 1px solid ${props => props.theme.sectionBorderColor};
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -51,6 +51,7 @@ const Container = styled.div`
                 width: 200px;
                 border: none;
                 padding-left: 10px;
+                background: transparent;
                 &:focus{
                     outline: none;
                 }
