@@ -8,7 +8,7 @@ import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "re
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/handle/index"));
 const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/handle/PushRoute"));
-const MediaLibrary = React.lazy(() => import("pages/media/MediaLibrary"));
+const MediaLibrary = React.lazy(() => import("pages/MediaLibrary"));
 const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
 const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));

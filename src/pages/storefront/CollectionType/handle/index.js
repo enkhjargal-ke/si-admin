@@ -9,9 +9,7 @@ import { IoMdAdd } from "react-icons/io"
 import SelectComponent from "pages/storefront/CollectionType/handle/SelectComponent";
 import styled from "styled-components";
 import { useMutation, useQuery } from "@tanstack/react-query"
-import request from "miscs/request"
-import { queryClient } from "index"
-import messageAlert from "miscs/MessageAlert";
+import request, { useReFetch } from "miscs/request"
 import { useParams, useNavigate } from "react-router-dom"
 import { useLoad } from "contexts/theme";
 import Table from "components/library/Table"
@@ -83,10 +81,8 @@ const CollectionType = () => {
         mutate(
             newObj,
             {
-                onSuccess: (data) => {
-                    messageAlert("Амжилттай хадгалагдлаа");
-                    console.log(data, "res data ->")
-                    queryClient.refetchQueries({ queryKey: ['collection'] })
+                onSuccess: () => {
+                    useReFetch('collection')
                     navigate(`/webspaces/${storeid}/collectiontype/fromMenu=true`)
                 },
                 onSettled: () => useLoading(true)
@@ -94,10 +90,10 @@ const CollectionType = () => {
         )
         
     }
-    // useLoading(true)
+
 	// usePrompt( 'Мэдээллээ хадаглана уу!', true );
 
-    if(typeid !== "new" && loading) return (<Header title="..." />)
+    if(typeid !== "new" && loading) return (<Header initialLoad />)
 
     return (
         <Container>

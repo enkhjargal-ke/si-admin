@@ -80,8 +80,8 @@ const Content = (setPopover) => {
     } else {
       const { success } = await signOut()
       if (success) {
-        navigate('/')
-        window.location.reload();
+        navigate('/', { replace: true })
+        // window.location.reload();
       }
     }
   }
@@ -231,7 +231,6 @@ const Container = styled.nav`
   .bottom{
     width: 100%;
     padding: 32px 20px;
-    
     .help{
       border-radius: ${props => props.theme.halfBorderRadius};
       padding: 6px 15px;

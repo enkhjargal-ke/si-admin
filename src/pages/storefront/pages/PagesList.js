@@ -5,7 +5,6 @@ import DeleteContent from "components/DeleteContent";
 import { useForm } from "react-hook-form";
 import SetErrorToInput from 'miscs/setErroToInput';
 import styled from "styled-components";
-import { InputStyle } from "miscs/elements/Styles";
 import Button from "components/library/Button"
 import { PlusOutlined } from "@ant-design/icons"
 import TextInput from "components/Inputs/TextInput";
@@ -40,8 +39,7 @@ const PagesList = ({ handle, storeid, selected }) => {
         reset(selected.data)
     }, [selected])
     const submitHandle = (data) => {
-        let bodyData = { ...data, webId: storeid }
-        mutate(bodyData,
+        mutate({ ...data, webId: storeid },
             {
                 onSuccess: (resdata) => {
                     afterSuccess({ id: 'page', resdata:resdata, type:selected.type, dataid:selected?.data?.id  })

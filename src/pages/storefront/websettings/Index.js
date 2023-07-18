@@ -26,7 +26,6 @@ const Index = () => {
   // "sans Sefif geh met ug oruulah"
 
   const onClick = (e) => {
-    console.log('click ', e);
     setCurrent(e.key);
   };
 
@@ -46,7 +45,7 @@ const Index = () => {
         btn={true}
       />
       <Modal
-        title="Шинэ сайт нээх"
+        title={items.find(item => item.key === current)?.label}
         open={modalOpen.isOpen}
         footer={null}
         onCancel={() => setModalOpen({ isOpen: false })}

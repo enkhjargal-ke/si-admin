@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import MediaIndex from './MediaIndex'
+import MediaIndex from 'pages/media/MediaIndex'
 import CustomThemeContextProvider  from 'contexts/theme'
 
 import { useAuth } from 'hooks/useAuth'

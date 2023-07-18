@@ -11,9 +11,12 @@ import { useLoad } from "../context/MediaCtx";
 import { Auth } from 'aws-amplify';
 
 // const initial = { key:'home', doc_count:0 }
+// paths:[
+    // { path: }
+// ]
 
 const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
-    const { webId, useLoading, loading:globLoading } = useLoad()
+    const { webId, useLoading, loading:globLoading, mainUrl } = useLoad()
     const [ renderData, setRenderData ] = useState({})
     const [ grid, setGrid ] = useState(false)
     const [ route, setRoute ] = useState([])
@@ -24,7 +27,7 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
         const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
         // pagination: { size: size, number: number }
         try {
-            const res = await axios.post(`https://content-service.siro.mn/image/list`, { webId: webId, paths:[ prop ] }, token)
+            const res = await axios.post(`${mainUrl}/image/list`, { webId: webId, paths:[ prop ] }, token)
             setRenderData(res.data.data)
         } catch (err) {
             console.log(err, "err")

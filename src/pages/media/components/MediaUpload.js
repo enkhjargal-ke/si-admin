@@ -8,7 +8,7 @@ import { useLoad } from "../context/MediaCtx";
 
 export const UploadFinal = ({ setFocus, focus, page, setImage }) => {
     const [success, setSuccess] = useState({ data: null, success: false })
-    const { useLoading, webId, jwt } = useLoad()
+    const { useLoading, webId, jwt, mainUrl } = useLoad()
 
     const handleEdit = (data) => {
         setFocus({ type: 'detail', data: { _source: data } })
@@ -24,9 +24,9 @@ export const UploadFinal = ({ setFocus, focus, page, setImage }) => {
         const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${jwt}`, } }
         useLoading(true)
         try {
-            const res = await axios.post(`https://content-service.siro.mn/image/upload`, formData, token)
+            const res = await axios.post(`${mainUrl}/image/upload`, formData, token)
             // messageAlert("Амжилттай хадгалагдлаа");
-            console.log(res)
+            // console.log(res)
             if (res.data.data) {
                 if (page) {
                     setFocus({ _uploaded_back: true })

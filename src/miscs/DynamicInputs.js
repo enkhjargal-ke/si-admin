@@ -42,7 +42,7 @@ export default {
         description: "Зөвхөн тоон утга оруулах боломжтой",
         type: "float",
         Component: NumberInput,
-        defaultValue: 0,
+        defaultValue: null,
     },
     date: {
         icon: "/img/icon/date.svg",

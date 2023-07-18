@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect } from "react"
 import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import TextInput from "components/Inputs/TextInput"
@@ -30,9 +30,10 @@ const Resource = ({ parentData, handle, selected }) => {
 
     const info = watch()
 
-    React.useEffect(() => {
+    useEffect(() => {
+        if(selected.type) reset(initial)
         reset(selected.data)
-    }, [selected])
+    }, [selected.data?.id, selected.type])
 
     const submitHandle = (data) => {
         let bodyData;
@@ -54,10 +55,10 @@ const Resource = ({ parentData, handle, selected }) => {
         mutate(bodyData,
             {
                 onSuccess: (data) => {
-                    handle(false)
                     messageAlert("Амжилттай хадгалагдлаа")
-                    reset(initial)
                     queryClient.setQueryData(['web', data.id], data)
+                    reset(initial)
+                    handle(false)
                 }
             })
 

@@ -35,11 +35,15 @@ const HandleRole = ({ handle, storeid, selected }) => {
     defaultValues: initial
   })
 
+  // console.log(selected)
+
   useEffect(() => {
     if(selected.data.id){
       reset({ ...selected.data, permission_ids: selected.data.permissions?.map(item=>item.id) })
+    }else{
+      reset(initial)
     }
-  }, [selected])
+  }, [selected.data?.id, selected.type])
 
   const userInfo = watch();
 
@@ -103,5 +107,9 @@ const Container = styled.div`
   .button_par{
     display:flex;
     justify-content:flex-end;
+  }
+  .rows{
+    display:flex;
+    gap:40px;
   }
 `

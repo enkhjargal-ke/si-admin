@@ -31,6 +31,7 @@ const RolesPage = () => {
             />
             <Modal
                 title="Хэрэглэгч эрх"
+                width={800}
                 open={selectData.isOpen}
                 footer={null}
                 onCancel={() => setSelectData({ isOpen: false })}

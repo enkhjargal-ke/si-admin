@@ -18,7 +18,6 @@ const RichText = ({ value, setChange, name, label, changeValue }) => {
         setImage(data);
         setMediaOpen(false);
     }
-
     // const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
 
     return (

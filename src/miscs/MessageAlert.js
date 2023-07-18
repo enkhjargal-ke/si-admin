@@ -7,8 +7,6 @@ const messageAlert = (message, type) => {
     }else{
         toast.success(message);
     }
-  
-  
 };
 
 export default messageAlert

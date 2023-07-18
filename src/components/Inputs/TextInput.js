@@ -21,7 +21,7 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
                             }
                             field.onChange(e);
                         }}
-                        ref={ref}
+                        ref={field.ref}
                     />}
                 />
                 : <InputComponent

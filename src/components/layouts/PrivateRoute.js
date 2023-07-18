@@ -1,14 +1,17 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import React from 'react';
 import { useAuth } from 'hooks/useAuth';
+import Loading from 'miscs/Loading';
 
 const PrivateRoute = ({ toSign }) => {
     const { isAuthenticated, isLoading } = useAuth();
     // FIX LOADER
+    if (isLoading) return <Loading load={isLoading} inside />
+
     if(toSign){
-        return (!isLoading ? (isAuthenticated ? <Outlet /> : <Navigate to="/signin" />): "loading")
+        return isAuthenticated ? <Outlet /> : <Navigate to="/signin" />
     }else{
-        return (!isLoading ? (isAuthenticated ? <Navigate to="/" />: <Outlet /> ): "loading")
+        return isAuthenticated ? <Navigate to="/" /> : <Outlet /> 
     }
 };
 

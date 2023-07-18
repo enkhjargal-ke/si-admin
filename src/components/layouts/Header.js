@@ -2,11 +2,12 @@ import React from 'react'
 import { HeadTitle } from 'miscs/elements/Styles';
 import { RiAddLine } from "react-icons/ri"
 import Button from 'components/library/Button';
+import { Skeleton } from 'antd';
 
-const Header = ({ title, onClick, btntext, isLoading }) => {
+const Header = ({ title, onClick, btntext, isLoading, initialLoad }) => {
   return (
     <HeadTitle>
-        <div className='text'>{title}</div>
+        {initialLoad ? <Skeleton.Input active size="large" shape="square" block /> : <div className='text'>{title}</div>} 
         {onClick && <Button loading={isLoading} type="primary" icon={<RiAddLine />} onClick={onClick}>{btntext??`Нэмэх`}</Button>}
     </HeadTitle>
   )

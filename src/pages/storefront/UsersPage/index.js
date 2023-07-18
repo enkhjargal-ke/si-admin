@@ -47,7 +47,7 @@ const Users = () => {
             </Modal>
 
             <Modal
-                title="Шинэ хэрэглэгч үүсгэх"
+                title="Хэрэглэгч"
                 open={selectData.isOpen}
                 width={700}
                 footer={null}

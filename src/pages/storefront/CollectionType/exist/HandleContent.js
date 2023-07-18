@@ -1,18 +1,16 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { useParams, useNavigate } from "react-router-dom"
 import styled from 'styled-components'
 import Header from 'components/layouts/Header'
-// import { useLoad } from 'contexts/theme'
 import { useLoad } from "contexts/theme";
 import { usePrompt } from 'miscs/useBlocker'
 import { WrapperBox } from 'miscs/elements/Styles'
 import { MdOutlineKeyboardBackspace } from "react-icons/md"
 import { useQuery, useMutation } from '@tanstack/react-query'
-import request from 'miscs/request'
-import { queryClient } from "index"
+import request, { useReFetch } from 'miscs/request'
 import DynamicInputs from 'miscs/DynamicInputs'
-import messageAlert from "miscs/MessageAlert";
 import { useForm } from 'react-hook-form'
+
 
 const addType = (data, field) => {
   const object = data?.[0]?._source?.model?.reduce((a, v) => ({ ...a, [v.label]: v.type }), {})
@@ -81,8 +79,7 @@ const HandleContent = () => {
       },
       {
         onSuccess: () => {
-          queryClient.refetchQueries({ queryKey: ['collectiondata', typeid] })
-          messageAlert("Амжилттай хадгалагдлаа");
+          useReFetch('collectiondata', typeid)
           navigate(`/webspaces/${storeid}/content-manager/${typeid}`)
         },
         onSettled: () => useLoading(false)
@@ -94,7 +91,8 @@ const HandleContent = () => {
     setValue(name, data)
   }
 
-  usePrompt("Мэдээллээ хадаглаагүйдээ итгэлтэй байна уу?", changed(state, loading));
+  const change = useMemo(() => changed(state, loading), [state, loading])
+  usePrompt(null, change);
 
   return (
     <Container>

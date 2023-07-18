@@ -6,7 +6,7 @@ import { SecondaryButton, PrimaryButton } from "pages/media/components/MainWrapp
 // import messageAlert from "miscs/MessageAlert";
 
 const Folder = ({ setFocus }) => {
-    const { useLoading, webId, folders, jwt } = useLoad()
+    const { useLoading, webId, folders, jwt, mainUrl } = useLoad()
     const [ state, setState ] = useState({ path:'home', name:''  })
     
     const [data, setData] = React.useState(
@@ -29,7 +29,7 @@ const Folder = ({ setFocus }) => {
         const token = { headers: { Authorization: `Bearer ${jwt}`, } }
         useLoading(true)
         try {
-            await axios.post(`https://content-service.siro.mn/image/newFolder`, { webId: webId, ...data }, token)
+            await axios.post(`${mainUrl}/image/newFolder`, { webId: webId, ...data }, token)
             // messageAlert("Амжилттай хадгалагдлаа")
             setFocus({ _uploaded_back:true })
         } catch (err) {

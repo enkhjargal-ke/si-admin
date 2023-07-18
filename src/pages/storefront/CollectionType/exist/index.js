@@ -1,16 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import TableComponent from 'components/Table';
-import { queryClient } from "index"
 import request from 'miscs/request';
 import DynamicInputs from 'miscs/DynamicInputs';
 import { useQuery } from '@tanstack/react-query';
 import Header from 'components/layouts/Header'
-
-export const useGetFetchQuery = (key, id) => {
-  // return queryClient.getQueriesData({queryKey: [key], predicate: (item) => item._id === id });
-  return queryClient.getQueryData([key]);
-};
 
 const index = () => {
   const navigate = useNavigate()
@@ -69,7 +63,7 @@ const index = () => {
 
   return (
     <div>
-      <Header title={data?.[0]?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
+      <Header initialLoad={!data?.[0]?._source?.name && true} title={data?.[0]?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
       <TableComponent
         isLoading={isLoading}
         handle={handle}

@@ -4,17 +4,17 @@ import { InputStyle } from 'miscs/elements/Styles';
 import { Controller } from "react-hook-form";
 
 
-const InputPassword = React.forwardRef(function Search(props, ref) {
+const InputPassword = React.forwardRef(function Search(props) {
     return (
         <InputStyle>
             {props.label && <div className="label">{props.label}</div>}
             <Controller
                 {...props}
                 render={({ field }) => <PasswordInput
-
                     status={props.error ? `error` : ``}
                     placeholder={props.placeholder ?? ""}
                     {...field}
+                    ref={field.ref}
                     onChange={e => {
                         if (props.onChange) {
                             props.onChange(e)

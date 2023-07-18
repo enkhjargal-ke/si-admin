@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect } from "react"
 import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import DeleteContent from "components/DeleteContent"
@@ -10,7 +10,6 @@ import messageAlert from "miscs/MessageAlert";
 import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
-
 
 const initial = { key: '', value: '' }
 
@@ -24,9 +23,10 @@ const SelectFont = ({ parentData, handle, selected }) => {
 
     const info = watch()
 
-    React.useEffect(() => {
+    useEffect(() => {
+        if(selected.type) reset(initial)
         reset(selected.data)
-    }, [selected])
+    }, [selected.data?.id, selected.type])
 
     const submitHandle = (data) => {
         let bodyData;

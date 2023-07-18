@@ -35,8 +35,12 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
   })
 
   useEffect(() => {
-    reset({ ...selected.data, roleIds: selected.data?.roles?.map(el => el.id) })
-  }, [selected])
+    if(selected.data?.id){
+      reset({ ...selected.data, roleIds: selected.data?.roles?.map(el => el.id) })
+    }else{
+      reset(initial)
+    }
+  }, [selected.data?.id, selected.type])
 
   const userInfo = watch();
 

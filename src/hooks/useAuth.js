@@ -1,7 +1,6 @@
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { queryClient } from "index"
 import { useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
 
@@ -18,31 +17,41 @@ export const useLoad = () => {
 
 export const ProvideAuth = ({ children }) => {
     const [ isAuthenticated, setIsAuthenticated ] = useState(false);
-    const { data, isSuccess, isRefetching } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
-    const [ user, setUser ] = React.useState(null)
-    const [ isLoading, setIsLoading ] = useState(true)
-    const [ accessToken, setAccessToken ] = useState(null)
+    const { refetch } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
+    const [ user, setUser ] = useState(null)
+    const [ accessToken, setAccessToken ] = useState(null);
+    const [ isLoading, setIsLoading ]= useState(true)
 
-    useEffect(() => {
-        // const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        // const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
-        Auth.currentAuthenticatedUser()
-        .then((res) => {
-            setAccessToken(res.signInUserSession.accessToken.jwtToken)
-            setIsAuthenticated(true);
-            setUser(data)
-        }).catch(() => {
-            console.log("")
-        }).finally(() => {  
+    const AfterSign = (res) => {
+        setIsAuthenticated(true);
+        setAccessToken(res.signInUserSession.accessToken.jwtToken)
+        refetch().then(response =>{
+            setUser(response.data)
             setIsLoading(false)
         })
-    }, [isSuccess, isRefetching]);
+    }
+
+    const initialFunc = () => {
+        setAccessToken(null)
+        setIsAuthenticated(false);
+        setUser(null)
+        setIsLoading(false)
+    }
+
+    useEffect(() => {
+        setIsLoading(true)
+        Auth.currentAuthenticatedUser()
+        .then((res) => {
+            AfterSign(res)
+        }).catch(() => {
+            initialFunc()
+        })
+    }, []);
 
     const signIn = async (username, password) => {
         try {
             const user = await Auth.signIn(username, password);
-            setIsAuthenticated(true);
-            await queryClient.refetchQueries({ queryKey: ['userme'] })
+            AfterSign(user)
             return { success: true, user: user };
         } catch (error) {
             const confirm = JSON.parse(JSON.stringify(error))?.code
@@ -59,7 +68,7 @@ export const ProvideAuth = ({ children }) => {
     const signOut = async () => {
         try {
             await Auth.signOut();
-            setIsAuthenticated(false);
+            initialFunc()
             return { success: true, message: '' };
         } catch (error) {
             return {

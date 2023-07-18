@@ -42,7 +42,7 @@ export function usePrompt( message, when = true ) {
 	const blocker = useCallback(
 		( tx ) => {
 			// eslint-disable-next-line no-alert
-			if ( window.confirm( message ) ) tx.retry();
+			if ( window.confirm( message??"Мэдээллээ хадаглаагүйдээ итгэлтэй байна уу?" ) ) tx.retry();
 		},
 		[ message ]
 	);

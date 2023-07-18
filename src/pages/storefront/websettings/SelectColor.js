@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect } from "react"
 import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import Input from "components/Inputs/TextInput"
@@ -6,7 +6,8 @@ import request from "miscs/request"
 import DeleteContent from "components/DeleteContent"
 import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
-import { ColorPicker } from 'antd';
+// import { ColorPicker } from 'antd';
+import ColorPicker from 'antd/es/color-picker';
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
 // import { Input } from "antd"
@@ -26,9 +27,10 @@ const SelectColor = ({ parentData, handle, selected }) => {
 
     const info = watch()
 
-    React.useEffect(() => {
+    useEffect(() => {
+        if(selected.type) reset(initial)
         reset(selected.data)
-    }, [selected])
+    }, [selected.data?.id, selected.type])
 
     const submitHandle = (data) => {
         let bodyData;

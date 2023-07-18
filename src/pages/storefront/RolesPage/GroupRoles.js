@@ -62,7 +62,7 @@ export default GroupRoles
 const Container = styled.div`
   background-color:${props => props.theme.boxBackground};
   width:100%;
-  padding:15px;
+  padding:15px 0px;
   .menu_item{
     padding:15px;
     border:1px solid transparent;
