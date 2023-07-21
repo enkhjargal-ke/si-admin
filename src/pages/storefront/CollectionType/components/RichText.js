@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 import React, { useState } from 'react'
 import { useParams } from 'react-router-dom';
-import { IoIosEye } from "react-icons/io"
 import { useAuth } from "hooks/useAuth"
+import { IoIosEye } from "react-icons/io"
 import BlotFormatter from 'components/BlobFormatter';
 import MediaIndex from 'pages/media/MediaIndex';
 import { Drawer } from 'antd';
@@ -22,7 +22,7 @@ const RichText = ({ value, setChange, name, label, changeValue }) => {
 
     return (
         <Container>
-            <div onClick={() => setPrev(prev => !prev)} className='label'>{label} <div className='prew'><IoIosEye /></div> </div>
+            <LabelStyle onClick={() => setPrev(prev => !prev)}>{label} <div className='prew'><IoIosEye /></div> </LabelStyle>
             <Drawer
                 title={label}
                 open={prev}
@@ -63,22 +63,24 @@ const PreviewStyle = styled.div`
     }
 `
 
-const Container = styled.div`
-    width:100%;
-    .label{
-        color: ${props => props.theme.lightTextColor};
-        font-weight: 500;
-        margin-bottom: 8px;
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        .prew{
-            cursor:pointer;
-            svg{
-                font-size:20px;
-            }
+export const LabelStyle = styled.div`
+    color: ${props => props.theme.lightTextColor};
+    font-weight: 500;
+    margin-bottom: 8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    .prew{
+        cursor:pointer;
+        svg{
+            font-size:20px;
         }
     }
+`
+
+const Container = styled.div`
+    width:100%;
+    
     .ql-container {
         border-bottom-left-radius: 0.5em;
         border-bottom-right-radius: 0.5em;

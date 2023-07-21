@@ -24,10 +24,11 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
     const fetch = async (prop) => {
         useLoading(true)
         const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, } }
+        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, webId:webId } }
         // pagination: { size: size, number: number }
         try {
-            const res = await axios.post(`${mainUrl}/image/list`, { webId: webId, paths:[ prop ] }, token)
+            const res = await axios.post(`${mainUrl}/image/list`, { paths:[ prop ] }, token)
+            console.log(res, "-----------res")
             setRenderData(res.data.data)
         } catch (err) {
             console.log(err, "err")
@@ -37,6 +38,7 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
     };
 
     // const renderData = React.useMemo(()=> data ,[loading])
+    console.log(route, "route--->")
 
     useEffect(() =>{
         if(route.length === 0){
@@ -44,7 +46,7 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
         }else{
             const last = route[route.length - 1]
             // console.log(route.doc_count)
-            fetch({ path: last.key, order: last.doc_count})
+            fetch({ path: last.key, order: route.length})
         }
     },[loading, route.length])
 
@@ -62,6 +64,8 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
     let props = { setFocus, setImage, media: renderData??{}, handleFolder }
 
     // if(page && globLoading) return <Loading local={true} />
+
+    console.log(renderData)
     
     return (
         <Container>

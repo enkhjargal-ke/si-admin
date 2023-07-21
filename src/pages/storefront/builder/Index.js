@@ -4,8 +4,6 @@ import styled, { keyframes } from 'styled-components'
 const Index = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  console.log(isOpen)
-
   return (
     <Container isOpen={isOpen}>
       {isOpen === false && <div className='iframe_ghost' onClick={() => setIsOpen(true)} />}

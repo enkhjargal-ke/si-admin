@@ -4,7 +4,6 @@ import { SecondaryButton, PrimaryButton } from "pages/media/components/MainWrapp
 
 
 const Detail = ({ focus, setFocus }) => {
-    console.log("#file detail ")
     const saveClick = () => {
         setFocus({ type:'upload', data:focus.data })
     }

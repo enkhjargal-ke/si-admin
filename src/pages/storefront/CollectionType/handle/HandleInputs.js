@@ -6,28 +6,20 @@ import React, { useEffect } from 'react'
 
 const initial = { label: "" }
 
-const HandleCollection = ({ selectName, selected }) => {
+const HandleCollection = ({ selectName, selected, isLoading }) => {
     const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: initial })
 
     useEffect(()=>{
-        if(selected?.label) return reset(selected)
+        if(selected?.data?.label) return reset(selected?.data)
         reset(initial)
-    },[selected])
+    },[selected?.data?.label])
 
     const state = watch()
 
     const subhandle = (data) =>{
-        if(data.label.length < 3){
-            setError("name", { type: 'manual', message: "3 аас багагүй үсэг ашиглана уу" })
-        }else if(data.label.length > 20){
-            setError("name", { type: 'manual', message: "15 аас ихгүй үсэг ашиглана уу" })
-        }else{
-            const final = selectName(data, selected?.label)
-            if(final){
-                setError(final.field, { ...final.error })
-            }else{
-                reset(initial)
-            }
+        const final = selectName(data, selected?.data?.label)
+        if(final){
+            setError(final.field, { ...final.error })
         }
     }
 
@@ -40,18 +32,17 @@ const HandleCollection = ({ selectName, selected }) => {
                     control={control}
                     rules={{
                         required: "Талбарын нэр",
-                        // pattern: {
-                        //     value: inputs ? /^[a-zA-Z]+$/ : /^[a-zA-ZА-Яа-я0-9 ]/,
-                        //     message:  inputs ? "Зөвхөн энгийн англи текст ашиглана зай авалгүйгээр ( Доорх Харагдах нэр хэсэгт монгол текст ээр нэрлэж болно )" : "Тэмдэгт ашиглаж болохгүй"
-                        // },
+                        pattern: { value: /^(?=.{3,20}$).*/, message: 'Үсэгний урт 3-20ийн хооронд байх' },
                     }}
+                    
                     value={state?.label}
                     error={errors.label}
+                    disabled={selected.type === "delete"}
                     placeholder="Талбарын нэр"
                 />
 
                 <div className='button_par'>
-                    <Button size="large" htmlType="submit" type="primary">Хадгалах</Button>
+                    <Button danger={selected.type === "delete"} loading={isLoading} size="large" htmlType="submit" type="primary">{selected.type === "delete"?`Устгах`:`Хадгалах`}</Button>
                 </div>
             </form>
         </Container>

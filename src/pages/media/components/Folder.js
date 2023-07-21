@@ -9,7 +9,7 @@ const Folder = ({ setFocus }) => {
     const { useLoading, webId, folders, jwt, mainUrl } = useLoad()
     const [ state, setState ] = useState({ path:'home', name:''  })
     
-    const [data, setData] = React.useState(
+    const [data, setData] = useState(
         {
             "paths": [
                 {
@@ -21,18 +21,20 @@ const Folder = ({ setFocus }) => {
     )
 
     const change = (e) => {
-        setData({ paths: [{ path: e.target.value, order: 1 }] })
+        setData({ paths: [{ path: e.target.value, order: 3 }, { path:'cards', order:1 }, { path:"its nest 2", order:2 } ] })
     }
 
     const handleSubmit = async () => {
         // const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        const token = { headers: { Authorization: `Bearer ${jwt}`, } }
+        const token = { headers: { Authorization: `Bearer ${jwt}`, webId: webId} }
         useLoading(true)
+
         try {
-            await axios.post(`${mainUrl}/image/newFolder`, { webId: webId, ...data }, token)
+            await axios.post(`${mainUrl}/image/newFolder`, { ...data }, token)
             // messageAlert("Амжилттай хадгалагдлаа")
             setFocus({ _uploaded_back:true })
         } catch (err) {
+            console.log(err)
             // messageAlert(err)
         } finally {
             useLoading(false)
@@ -42,6 +44,9 @@ const Folder = ({ setFocus }) => {
     const onChange = (name, value) =>{
         setState(prev => ({ ...prev, [name]:value }))
     }
+
+    console.log(folders, "^^^folders")
+    console.log(data, "^^^data")
 
     return (
         <Container >
@@ -54,7 +59,7 @@ const Folder = ({ setFocus }) => {
                     <div className="input-wrap">
                         <label>Хавтасны байршил</label>
                         <select  onChange={(event) =>onChange( "path", event.target.value)} value={state.path??``}>
-                            <option value="home" >Media Library</option>
+                            <option value="home" >Задгай</option>
                             {folders.map((el,ind) =>{
                                 return(
                                     <option key={ind} value={el.key} name={el.key} >{el.key}</option>

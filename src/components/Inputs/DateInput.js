@@ -5,16 +5,12 @@ import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(customParseFormat);
 
-var isDate = function(date) {
-  return (new Date(date) !== "Invalid Date") && !isNaN(new Date(date));
-}
-
 const DateInput = (props) => {
   const dateVal = (val) =>{
     if(val){
-      return dayjs(isDate(val) ? val : new Date().toISOString().slice(0, 10), "YYYY-MM-DD")
+      return dayjs(new Date(val).toISOString(), "YYYY-MM-DD HH:mm:ss")
     }else{
-      return ""
+      return null
     }
   }
 
@@ -24,9 +20,9 @@ const DateInput = (props) => {
       <DatePicker
         {...props.register}
         {...props}
-        value={dateVal(props.value)}
-        defaultValue={dateVal(props.defaultValue)}
-        onChange={value => props.onChange(props.register.name, value?.$d ?value?.$d.toISOString().slice(0, 10) : null )}
+        value={dateVal(props.value)} // default value gaasa zorno
+        // onChange={value => props.onChange(props.register.name, value?.$d ?value?.$d.toISOString().slice(0, 10) : null )}
+        onChange={value => props.onChange(props.register.name, value, props.type)}
         format={"YYYY-MM-DD"}
         placeholder="Огноо"
       />

@@ -2,5 +2,6 @@
     "web": "https://config-service.siro.mn/",
     "auth": "https://admin-auth-service.siro.mn/",
     "builder": "https://www.builder.siro.mn",
-    "elasticsearch":"https://content-service.siro.mn"
+    "elasticsearch":"http://192.168.230.160:3003",
+    "_elasticsearch":"https://content-service.siro.mn"
 }

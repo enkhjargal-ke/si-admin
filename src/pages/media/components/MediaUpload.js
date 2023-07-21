@@ -19,9 +19,9 @@ export const UploadFinal = ({ setFocus, focus, page, setImage }) => {
         formData.append("file", focus.data.file)
         formData.append("title", focus.data.name)
         formData.append("alt", focus.data.name)
-        formData.append("webId", webId)
+        // formData.append("webId", webId)
 
-        const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${jwt}`, } }
+        const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${jwt}`, webId: webId} }
         useLoading(true)
         try {
             const res = await axios.post(`${mainUrl}/image/upload`, formData, token)

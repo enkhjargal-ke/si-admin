@@ -2,20 +2,26 @@
 import TextInput from 'components/Inputs/TextInput'
 import DateInput from 'components/Inputs/DateInput'
 import SwitchComponent from 'components/Inputs/SwitchInput'
+import { RenderImage } from "pages/storefront/CollectionType/components/RenderColumns"
 // import TextArea from 'components/Inputs/TextAreaInput'
 import MediaInp from 'pages/storefront/CollectionType/components/MediaInp'
 import NumberInput from 'components/Inputs/NumberInput'
 import RichText from 'pages/storefront/CollectionType/components/RichText'
+import SelectInp from 'pages/storefront/CollectionType/components/SelectInp'
 
-const HtmlToText = (html) => {
-    var text = html.replace(/(<([^>]+)>)/g, "");
-    return text.slice(0, 70)
+export const HtmlToText = (html) => {
+    var text = html?.replace(/(<([^>]+)>)/g, "");
+    if(text?.replace(/\s/g, '').length === 0){
+        return null
+    }else{
+        return text
+    }
 }
 
 const DateRender = (date) => {
+    // return new Date(date)
     return date ? date?.slice(0, 10) : ''
 }
-
 
 export default {
     text: {
@@ -24,7 +30,9 @@ export default {
         description: "Урт болон богино текст Гарчиг болон тайлбар гэх мэт",
         type: "text",
         Component: TextInput,
-        defaultValue: '',
+        defaultValue: null,
+        ellipsis: true,
+        // render: (item) => RenderText(item)
     },
     richtext: {
         icon: "/img/icon/richtext.svg",
@@ -32,8 +40,9 @@ export default {
         description: "Контент бэлдэх боломжтой (Зураг, бичлэг, текст)",
         type: "richtext",
         Component: RichText,
-        // defaultValue: '<p><br></p>',
         defaultValue: '<p><br></p>',
+        // defaultValue: null,
+        ellipsis: true,
         render: item => HtmlToText(item)
     },
     float: {
@@ -59,14 +68,25 @@ export default {
         description: "Зөвхөн тийм ба үгүй гэсэн утга сонгоно",
         type: "boolean",
         Component: SwitchComponent,
-        defaultValue: false,
+        defaultValue: null,
     },
     media: {
       icon: "/img/icon/media.svg",
       title: "Медиа",
       description: "Зураг, бичлэг гэх мэт...",
       type: "media",
+      defaultValue: null,
+
+      className:"flex_center",
       Component: MediaInp,
-      defaultValue: [],
+      render: item => RenderImage(item)
+    },
+    category: {
+        icon: "/img/icon/select.svg",
+        title: "Ангилах",
+        description: "Мэдээллүүдээ ангилах грүплэхэд ашиглана",
+        type: "category",
+        Component: SelectInp,
+        defaultValue: null,
     },
 }

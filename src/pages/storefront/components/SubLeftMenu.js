@@ -5,18 +5,21 @@ import { BsDot } from "react-icons/bs"
 // import { Popover } from 'antd'
 import { RiAddLine } from "react-icons/ri"
 // import { FaExternalLinkAlt } from "react-icons/fa"
-import { useParams, NavLink, useNavigate } from 'react-router-dom'
+import { useParams, NavLink } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'
 
 const SubLeftMenu = ({ data }) => {
   const { storeid } = useParams();
+ 
   const { isLoading, isRefetching, data: listCollection = [] } = useQuery(
     {
       queryKey: ['collection'],
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", body: { webId: storeid }, restype:"elastic" })
+      // queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", body: { webId: storeid }, restype:"elastic" })
+      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/listCt`, method: "post", body:{}, headerBody:{ webId: storeid }, restype:"elastic" })
     }
   )
+
   const [menuData, setMenuData] = useState({});
 
 
@@ -45,7 +48,7 @@ const SubLeftMenu = ({ data }) => {
 export default SubLeftMenu
 
 const MenuItems = ({ Data, parentPath, storeid }) => {
-  const [popover, setPopover] = useState(false)
+  // const [popover, setPopover] = useState(false)
 
   if (Data._id) {
     return (
@@ -66,7 +69,7 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
   if (Data.addbtn) {
     return (
       <NavLink
-        to={`/webspaces/${storeid}/${parentPath}/new?fromMenu=true`}
+        to={`/webspaces/${storeid}/${parentPath}/fromMenu=true`}
         className="addbtn"
       >
         <RiAddLine /><span className='text'>{Data.name}</span>

@@ -1,5 +1,13 @@
 import styled from 'styled-components'
 
+export const LineText = styled.div`
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: ${props=>props.line?`${props.line}`:`3`};
+  white-space: pre-wrap;
+`
+
 export const ButtonStyle = styled.button`
     letter-spacing:0.15px;
     width: ${props => props.full ? `100%` : props.width ? `${props.width}px` : `100px`};
@@ -135,6 +143,14 @@ export const WrapperBox = styled.div`
   .ant-table-row{
     cursor:pointer;
   }
+  tbody{
+    .flex_center{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+  }
+  
   .ant-table-thead{
     .ant-table-cell{
       color:${props=>props.theme.lightTextColor};

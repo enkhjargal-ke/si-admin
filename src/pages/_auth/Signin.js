@@ -49,45 +49,14 @@ const Signin = () => {
         setLoading(false)
     }
 
-    const confirmHandle = async () => {
-        try {
-            const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo.username })
-            if (confirm.data.success) {
-                messageAlert(confirm.data.message)
-                const res = await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo.username, code: "000000" })
-                if (res.data.success) {
-                    try {
-                        const { success, message } = await auth.signIn(userInfo.username, userInfo.password);
-                        if (success) {
-                            messageAlert("Амжилттай нэвтэрлээ")
-                            navigate("/")
-                        } else {
-                            messageAlert(message, 'error')
-                        }
-                    } catch (err) {
-                        messageAlert(err.message, 'error')
-                    }
-                } else {
-                    messageAlert(res.data.message, 'error')
-                }
-            } else {
-                messageAlert(confirm.data.message)
-            }
-
-
-        } catch (err) {
-            messageAlert(err.message, 'error')
-        }
-    }
-
     const handleChange = (name, value) => {
         clearErrors(name)
         setValue(name, value)
     }
-
+    // input error oo avj chadahgui bn soli
     return (
         <Container >
-            <Confirm question={true} openModal={openModal} confirmHandle={confirmHandle} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
+            <Confirm question={true} openModal={openModal} confirmHandle={()=>confirmHandle(auth, navigate, userInfo)} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
             <div className='middle_body'>
                 <div className='input_body'>
                     <div className='logo'><img src="/img/siro.svg" alt="logo" /></div>
@@ -95,9 +64,16 @@ const Signin = () => {
                     <form onSubmit={handleSubmit(userHandle)}>
                         <InputStyle>
                             <Input
-                                {...register("username", { required: true })}
+                                {...register("username", { 
+                                    required: true,
+                                    pattern: {
+                                        value: /^[0-9]{8}$/,
+                                        message: 'Утасны дугаар буруу байна!',
+                                    }
+                                 })}
                                 value={userInfo?.username}
                                 status={errors.username ? `error` : ``}
+                                // status={errors.username ? `error` : ``}
                                 onChange={el => handleChange(el.target.name, el.target.value)}
                                 size="middle"
                                 placeholder="Утасны дугаар"
@@ -129,8 +105,6 @@ const Signin = () => {
 
 export default Signin
 
-
-
 const Text = styled.div`
     display:flex;
     justify-content:flex-end;
@@ -142,3 +116,31 @@ const Text = styled.div`
         font-size: ${props => props.theme.fs2}
     }
 `
+export async function confirmHandle (auth, navigate, userInfo){
+    try {
+        const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo.username })
+        if (confirm.data.success) {
+            messageAlert(confirm.data.message)
+            const res = await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo.username, code: "000000" })
+            if (res.data.success) {
+                try {
+                    const { success, message } = await auth.signIn(userInfo.username, userInfo.password);
+                    if (success) {
+                        messageAlert("Амжилттай нэвтэрлээ")
+                        navigate("/")
+                    } else {
+                        messageAlert(message, 'error')
+                    }
+                } catch (err) {
+                    messageAlert(err.message, 'error')
+                }
+            } else {
+                messageAlert(res.data.message, 'error')
+            }
+        } else {
+            messageAlert(confirm.data.message)
+        }
+    } catch (err) {
+        messageAlert(err.message, 'error')
+    }
+}

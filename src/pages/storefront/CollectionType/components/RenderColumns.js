@@ -1,0 +1,50 @@
+import styled from 'styled-components'
+import { LineText } from 'miscs/elements/Styles'
+import React from 'react'
+
+export const RenderText = (item) =>{
+    return <LineText line={item.line??1} className='text'>{item}</LineText>
+}
+
+export const RenderImage = (image) =>{
+    return <Container url={image?.url}>
+        <img className='hover_img' src={image?.url??`/img/icon/media.svg`} alt={image?.alt??'im'} />
+        <div className='zoom_image'>
+            <img src={image?.url??`/img/icon/media.svg`} alt={image?.alt??'im'} />
+        </div>
+    </Container>
+}
+
+const Container = styled.div`
+    width:50px;
+    height:50px;
+    position:relative;
+    border-radius:50%;
+    ${props=>props.url ? ``:`padding:0px;`}
+    .zoom_image{
+        border-radius:50%;
+        transition:all 0.12s ease;
+        width:50px;
+        height:50px;
+        position:absolute;
+        top: 0%;
+        left: 50%;
+        transform: translate(-50%, -70%);
+        z-index:100;
+        opacity:0;
+    }
+    img{
+        ${props=>props.url ? `border-radius:50%;`:`opacity:0.6;`}
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+    .hover_img{
+        &:hover ~ .zoom_image{
+            width:120px;
+            height:120px;
+            top: -100%;
+            opacity:1;
+        }
+    }
+`

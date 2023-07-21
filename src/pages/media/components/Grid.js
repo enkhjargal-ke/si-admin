@@ -17,11 +17,11 @@ const Grid = ({ setFocus, setImage, media, handleFolder }) => {
 
     return (
         <Container>
-            {media.folders?.length > 0 &&
+            {media?.folders?.data?.length > 0 &&
                 <div className="folder-wrap">
-                    <h5>Хавтас ({media.folders.length})</h5>
+                    <h5>Хавтас ({media?.folders?.data?.length})</h5>
                     <div className="folders">
-                        {media.folders.map((data, i) => (
+                        {media?.folders?.data?.map((data, i) => (
                             <div onClick={()=>handleFolder(data)} className='folder_card' key={i}>
                                 <div className="icon">
                                     <Svg name="folder" color="#6CB7F1" size="24px" />
@@ -37,12 +37,12 @@ const Grid = ({ setFocus, setImage, media, handleFolder }) => {
                 </div>
             }
 
-            {media.images?.length > 0 &&
+            {media?.images?.data?.length > 0 &&
                 <div className="media-wrap">
                     <div className="assets">
-                        <h5>Зураг ({media.images.length})</h5>
+                        <h5>Зураг ({media.images?.data?.length})</h5>
                         <div className="files">
-                            {media.images.map((data, i) => (
+                            {media?.images?.data?.map((data, i) => (
                                 <div className='img_cards' key={i}>
                                     <div className="edit" onClick={() => handleEdit(data)}>
                                         <Svg name="edit" size="16px" />
@@ -68,7 +68,7 @@ const Grid = ({ setFocus, setImage, media, handleFolder }) => {
                         </div>
                     </div>
                 </div>}
-            {media?.length == 0 &&
+            {(media?.images?.data?.length == 0 && media?.images?.data?.length == 0) &&
                 <div className="empty">
                     <img src="/img/media/file.svg" alt="empty_svg" />
                     <h5>Мэдээлэл алга байна...</h5>

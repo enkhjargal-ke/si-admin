@@ -3,13 +3,24 @@ import { queryClient } from "index"
 import messageAlert from './MessageAlert';
 import Axios from "axios"
 
-export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={}, restype="" }) => {
+
+//aldaa garahad 4 udaa ajillaj bn
+export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={}, restype }) => {
+    console.log("why 4444")
     const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-    const token = { headers: { authorization:`Bearer ${session.accessToken.jwtToken}`, ...headerBody } }
+    const token = { headers: { Authorization:`Bearer ${session.accessToken.jwtToken}`, ...headerBody } }
 
     const fetch = async (resolve, reject) =>{
         try{
-            const res = await Axios[method](`${mainUrl||window.urls.web}${base}${url}`, body&&method!=="delete"?body:token, body?token:null)
+            const urlPath = `${mainUrl||window.urls.web}${base}${url}`
+            let res = null
+            
+            if(restype==="elastic" && method==="delete"){
+                // zowhon elastic iin delete method deer ingej ajillaj baigaa
+                res = await Axios({url:urlPath, method:'delete', data:body, headers: token.headers})
+            }else{
+                res = await Axios[method](urlPath, body&&method!=="delete"?body:token, body?token:null)
+            }
             if(restype === "elastic"){
                 if(res.data.statusCode === 200){
                     return resolve?resolve(res.data.data):res.data.data
@@ -25,11 +36,14 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
                     return reject?reject(res.data):res.data
                 }
             }
-
-            
         }catch(e){
-            messageAlert(e.message, 'error')
-            return reject?reject(e.message):e.message
+            if(restype === "elastic"){
+                messageAlert(e.response.data.message, 'error')
+                return reject?reject(e.response.data):e.response.data
+            }else{
+                messageAlert(e.message, 'error')
+                return reject?reject(e.message):e.message
+            }
         }
     }
     
@@ -53,7 +67,10 @@ export const afterSuccess = (props) =>{
 }
 
 export const useReFetch = (querykey, spec) =>{
-    queryClient.refetchQueries({ queryKey: [querykey, spec??''] })
+    queryClient.refetchQueries({ queryKey: [querykey, spec??undefined] })
     messageAlert('Хүсэлт амжилттай')
 }
 
+export const queryData =(key) =>{
+    return queryClient.getQueryData([key])
+} 

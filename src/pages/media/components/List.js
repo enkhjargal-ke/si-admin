@@ -12,7 +12,7 @@ const List = ({ media, setFocus, setImage, handleFolder }) => {
     
     return (
         <Container>
-            {media?.images?.length > 0 &&
+            {(media?.images?.data?.length > 0 ||  media?.folders?.data?.length > 0) &&
                 <table>
                     <thead>
                         <tr>
@@ -26,7 +26,7 @@ const List = ({ media, setFocus, setImage, handleFolder }) => {
                         </tr>
                     </thead>
                     <tbody>
-                        {media.folders?.map((data, i) => (
+                        {media?.folders?.data?.map((data, i) => (
                             <tr key={i} onClick={()=>handleFolder(data)}>
                                 {/* <td></td> */}
                                 <td>
@@ -41,7 +41,7 @@ const List = ({ media, setFocus, setImage, handleFolder }) => {
                                 <td></td>
                             </tr>
                         ))}
-                        {media.images?.map((data, i) => (
+                        {media.images?.data?.map((data, i) => (
                             <tr key={i} onClick={() => setImage?.(data)}>
                                 {/* <td>
                                     {detectSelected(data) ? (

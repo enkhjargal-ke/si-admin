@@ -4,7 +4,7 @@ import ButtonComponent from 'components/library/Button'
 import { CgDanger } from "react-icons/cg"
 // import Modal
 
-const DeleteContent = ({ handle, modal }) => {
+const DeleteContent = ({ handle, modal, isLoading }) => {
   return (
     <Container>
         {/* <h3 className='title'>Баталгаажуулалт</h3> */}
@@ -14,7 +14,7 @@ const DeleteContent = ({ handle, modal }) => {
         </div>
         <div className='buttons'>
             <ButtonComponent onClick={()=>modal(false)} size="large" style={{width:"100%"}} type="default">Болих</ButtonComponent>
-            <ButtonComponent onClick={()=>handle()} size="large" style={{width:"100%"}} type="default" danger>Устгах</ButtonComponent>
+            <ButtonComponent onClick={()=>handle()} size="large" loading={isLoading} style={{width:"100%"}} danger type="default">Устгах</ButtonComponent>
         </div>
     </Container>
   )
@@ -34,7 +34,7 @@ const Container = styled.div`
         display:flex;
         flex-direction:column;
         align-items:center;
-        gap:15px;
+        gap:20px;
         svg{
             font-size:40px;
             color:#ff4d4f;
@@ -43,7 +43,7 @@ const Container = styled.div`
     .buttons{
         width:100%;
         display:flex;
-        gap:15px;
+        gap:50px;
     }
     // .title{
     //     display:flex;

@@ -15,7 +15,6 @@ import { useLoad } from "contexts/theme";
 import Table from "components/library/Table"
 // import { usePrompt } from "miscs/useBlocker";
 import { ActionButtons } from "components/TableActions";
-import useCustomSearchParams from "miscs/CustomSearchParams";
 import { HeadTitle } from 'miscs/elements/Styles';
 import { RiAddLine } from "react-icons/ri"
 import { MdEdit } from "react-icons/md"
@@ -23,72 +22,72 @@ import DynamicInputs from "miscs/DynamicInputs";
 import { IoMdCheckmark } from "react-icons/io"
 import Button from 'components/library/Button';
 
-const initial = { name: null, model: [] }
+const initial = { name: null, fields: [] }
 
+// bugdiin refetch hiiguigeer response body goo butsaah ***
 const CollectionType = () => {
     const { useLoading } = useLoad()
     const { typeid, storeid } = useParams()
-    const { isLoading: loading, isFetched, data = {} } = useQuery(
+    const { isLoading: loading, isRefetching, isSuccess, data = [] } = useQuery(
         {
             queryKey: ['collection', typeid],
-            queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/getCollection`, method: "post", body: { webId: storeid, _id:typeid }, restype: "elastic" })
+            queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", headerBody:{ webId: storeid }, body: { _id:typeid }, restype: "elastic" }),
+            enabled: typeid !== "new" && typeid !== "fromMenu=true"
         }
     )
     const navigate = useNavigate()
-    const [temp, setTemp] = useCustomSearchParams()
-    const { isLoading, mutate } = useMutation({ mutationFn: (body) => request({ restype: "elastic", mainUrl: window.urls.elasticsearch, url: `/collection/createCollection`, method: "post", body: body }) })
-    // const [ search, setSearch ] = useState({})
+    const { isLoading, mutate } = useMutation({ mutationFn: (body) => request({ restype: "elastic", mainUrl: window.urls.elasticsearch, headerBody:{ webId: storeid }, url: `/collection/ct/createCt`, method: "post", body: body }) })
     const [dataSource, setDataSource] = useState(initial)
     const [modalOpen, setModalOpen] = useState(false);
-    const [selectModal, setSelectModal] = useState(false)
-    const [selectedInp, setSelectedInp] = useState({})
+
+    const [selectedInp, setSelectedInp] = useState({ isOpen:false })
 
     useEffect(() => {
-        if (typeid !== "new") {
-            if(data.length !== 0){
-                setDataSource({ id: data[0]?._id, ...data[0]?._source })
-            }
+        if(data?.length !== 0){
+            setDataSource({ _id: data[0]?._id, ...data[0]?._source })
         }
-    }, [typeid, isFetched])
+    }, [typeid, isSuccess, isRefetching])
+
+    const resets = () =>{
+        navigate(`/webspaces/${storeid}/collectiontype/new`)
+        setDataSource(initial)
+        setSelectedInp({ isOpen:false })
+    }
 
     useEffect(() => {
-        if (temp.fromMenu === "true") {
-            setDataSource(initial)
-            setModalOpen(true)
-            setTemp({})
+        if (typeid === "fromMenu=true"){
+            resets(); setModalOpen(true)
         }
-    }, [temp])
+    }, [typeid])
 
-    const selectName = (data, exist) => {
-        setDataSource(prev => ({ name: data.name, model: prev?.model || [] }))
+    const selectName = (data, edit) => {
+        setDataSource(prev => ({ name: data.name, fields: prev?.fields || [] }))
         setModalOpen(false)
-        if (exist) return
-        setSelectModal(true)
+        if (edit) return
+        setSelectedInp({ isOpen:true, type:"add" })
     }
 
     const handle = (cond, type, data) => {
-        if (type === "delete") {
-            setDataSource(prev => ({ ...prev, model: [...prev.model.filter(item => item.order !== data.order)] }))
+        if (type === "delete" && !data.key) {
+            setDataSource(prev => ({ ...prev, fields: [...prev.fields.filter(item => item.order !== data.order)] }))
         } else {
-            setSelectedInp(data)
-            setSelectModal(cond)
+            setSelectedInp({ isOpen:cond, type:type, data:data })
         }
     }
 
     const SubmitHandle = () => {
         useLoading(true)
-        const newObj = { name: dataSource.name, webId: storeid, model: dataSource.model.map((item, index) => ({ order: index + 1, label: item.label, type: item.type })) }
+        const newObj = { name: dataSource.name, fields: dataSource.fields.map((item, index) => ({ required:false, order: index + 1, label: item.label, type: item.type,  })) }
         mutate(
             newObj,
             {
                 onSuccess: () => {
                     useReFetch('collection')
-                    navigate(`/webspaces/${storeid}/collectiontype/fromMenu=true`)
+                    resets();
                 },
                 onSettled: () => useLoading(true)
             }
         )
-        
     }
 
 	// usePrompt( 'Мэдээллээ хадаглана уу!', true );
@@ -97,17 +96,18 @@ const CollectionType = () => {
 
     return (
         <Container>
+            
             { dataSource.name
                 ? <ExistParent setModalOpen={setModalOpen} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
                 : <BlankComponent isLoading={isLoading} setModalOpen={setModalOpen} />
             }
 
             <Modal title="Контент үүсгэх" width={500} open={modalOpen} onCancel={() => setModalOpen(false)} footer={null}>
-                <HandleCollection selected={dataSource} selectName={selectName} />
+                <HandleCollection storeid={storeid} selected={dataSource} selectName={selectName} />
             </Modal>
 
-            <Modal title={dataSource.name} width={800} open={selectModal} onCancel={() => setSelectModal(false)} footer={null}>
-                <SelectComponent selected={selectedInp} dataSource={dataSource} setSelectModal={setSelectModal} setDataSource={setDataSource} />
+            <Modal title={dataSource.name} width={800} open={selectedInp.isOpen} onCancel={() => setSelectedInp({ isOpen:false })} footer={null}>
+                <SelectComponent storeid={storeid} selected={selectedInp} dataSource={dataSource} setSelectedInp={setSelectedInp} setDataSource={setDataSource} />
             </Modal>
 
         </Container>
@@ -119,6 +119,7 @@ export default CollectionType
 const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
     return (
         <ExistComponent>
+
             <HeadTitle className="header_v2">
                 <div className="left">
                     <div className='text'>{dataSource.name}</div>
@@ -133,7 +134,7 @@ const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
 
             <WrapperBox >
                 <Table
-                    dataSource={dataSource.model}
+                    dataSource={dataSource.fields}
                     columns={[...columns, { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }]}
                     pagination={false}
                     rowKey={(record) => record.order}

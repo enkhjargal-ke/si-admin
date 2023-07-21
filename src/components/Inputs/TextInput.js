@@ -11,6 +11,7 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
             {props.control
                 ? <Controller
                     {...props}
+                    ref={ref}
                     render={({ field }) => <InputComponent
                         {...props}
                         status={props.error ? `error` : ``}

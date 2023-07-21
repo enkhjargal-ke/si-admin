@@ -15,7 +15,8 @@ import Folder from "./components/Folder"; // huselttei comp
 
 const initial = { type: `main`, title: '', data: {}, chain: [{ type: 'main' }] }
 
-const mainUrl = "https://content-service.siro.mn"
+// const mainUrl = "https://content-service.siro.mn"
+const mainUrl = "http://192.168.230.160:3003"
 
 const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }) => {
     const [ loading, setLoading ] = useState(false) // use global load
@@ -39,10 +40,10 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }
     const fetch = async () => {
         setLoading(true)
     
-        const token = { headers: { Authorization: `Bearer ${accessToken}`, } }
+        const token = { headers: { Authorization: `Bearer ${accessToken}`, webId:webId } }
         // pagination: { size: size, number: number }
         try {
-            const res = await axios.post(`${mainUrl}/image/list`, { webId: webId }, token)
+            const res = await axios.post(`${mainUrl}/image/list`, { }, token)
             setData(res.data.data)
         } catch (err) {
             console.log(err, "err")
@@ -79,9 +80,11 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }
         move: { Component: (props) => <Move {...props} /> }
     }
 
+    console.log(data, "data--->")
+
     return (
         <ThemeProvider theme={dark?.darkMode == true ? dark.theme : config} >
-            <CustomContext mainUrl={mainUrl} webId={webId} folders={data?.folders??[]} jwt={accessToken}>
+            <CustomContext mainUrl={mainUrl} webId={webId} folders={data?.folders?.data??[]} jwt={accessToken}>
                 <Container page={page}>
                     {(!webId && page) ? <Error /> : page && Details['main'].Component({...Details['main'], setFocus})}
                     <MediaModal title={titles[focus.type]} open={focus.type !== "main" || open} onCancel={() => setFocus({ _back: true })}>
