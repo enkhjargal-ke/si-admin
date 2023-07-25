@@ -1,58 +1,60 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'miscs/MessageAlert';
-import Header from 'components/layouts/Header';
 import { useLoad } from 'contexts/theme';
-// import { usePrompt } from 'miscs/useBlocker';
-import { WrapperBox } from 'miscs/elements/Styles';
+import { usePrompt } from 'miscs/useBlocker';
+import { WrapperBox, HeadTitle } from 'miscs/elements/Styles';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
-import { IoMdSave } from 'react-icons/io';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'miscs/request';
+import { HiCheck } from 'react-icons/hi';
 import DynamicInputs, { HtmlToText } from 'miscs/DynamicInputs';
+import Button from 'components/library/Button';
+import { saveType, saveTypeAsset } from 'miscs/enums';
 import { useForm } from 'react-hook-form';
 
+const _blank = ['', null, 'null', undefined, 'undefined', false];
+
 const addType2 = (data, field, state) => {
-   const found = data?.[0]?._source?.fields?.find((item) => item.key === field);
+   const found = data?._source?.fields?.find((item) => item.key === field);
    return { ...found, value: { [found?.type]: state[field] } };
 };
 
 const filterArr = (item) => {
-  if(item.type === "richtext"){
-    if(HtmlToText(item.value[item.type]) !== null){
-      return item
-    }
-  }else{
-    return item
-  }
-}
+   if (item.type !== 'richtext') return item;
+   if (HtmlToText(item.value[item.type]) !== null) {
+      return item;
+   } else {
+      return null;
+   }
+};
 
-// const changed = (defaults, load) => {
-//    if (load) return false;
-//    if (defaults.__default) {
-//       if (JSON.stringify({ ...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)) {
-//          return false;
-//       } else {
-//          return true;
-//       }
-//    } else {
-//       return false;
-//    }
-// };
+const changed = (defaults, load) => {
+   if (load) return false;
+   if (!defaults.__default) return false;
+
+   if (JSON.stringify({ ...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)) {
+      return false;
+   } else {
+      return true;
+   }
+};
+
 
 const HandleContent = () => {
    const navigate = useNavigate();
    const { useLoading } = useLoad();
    const { handle, typeid, storeid } = useParams();
+   const { register, watch, formState: { errors }, setValue, reset} = useForm();
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.elasticsearch,
-            url: `/collection/cd/${handle !== 'create'?`updateCd`:`createCd`}`,
+            url: `/collection/cd/${handle !== 'create' ? `updateCd` : `createCd`}`,
             headerBody: { webId: storeid },
             body: body,
-            method: handle !== 'create'?'put':'post',
+            method: handle !== 'create' ? 'put' : 'post',
             restype: 'elastic',
          }),
    });
@@ -69,9 +71,7 @@ const HandleContent = () => {
          }),
    });
 
-   const { register,  watch, formState: { errors }, setValue,reset } = useForm();
-
-   const { data: collcectionData, isFetched: dataFetched } = useQuery({
+   const { data: collcectionData, isFetched: dataFetched, isRefetching, refetch } = useQuery({
       queryKey: ['collectiondata', handle],
       enabled: handle !== 'create' && isFetched,
       queryFn: () =>
@@ -87,68 +87,78 @@ const HandleContent = () => {
 
    const state = watch();
 
-  //  console.log(data, "hhhe")
-
    useEffect(() => {
+      const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: DynamicInputs[v.type]?.defaultValue }), {});
       if (handle !== 'create') {
-         let object = {};
+         let object = final;
          collcectionData?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
          reset({ ...object, __default: structuredClone(object) });
       } else {
-         const final = data?.[0]?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: DynamicInputs[v.type]?.defaultValue }), {});
+         //DynamicInputs[v.type]?.defaultValue
          reset({ ...final, __default: Object.freeze(structuredClone(final)) });
       }
-   }, [dataFetched, handle, isFetched]);
+   }, [dataFetched, handle, isFetched, isRefetching]);
 
-   const clickHandle = () => {
+   const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
          .filter((item) => item !== '__default')
          .map((item) => addType2(data, item, state))
-         .filter(
-            (item) =>
-               item.value[item.type] !== '' &&
-               item.value[item.type] !== null &&
-               item.value[item.type] !== undefined
-         ).filter( item => filterArr(item));
+         .filter((item) => filterArr(item))
+         .filter((item) => !_blank.includes(item.value[item.type]));
       if (bodyData?.length > 0) {
          useLoading(true);
-         let body =  { ctId: typeid, status: 'publish', data: bodyData } // when create
-         if(handle !== 'create'){ // when update
-            body = { _id:collcectionData?._id , cd:body }
+         let body = { ctId: typeid, status: _status ?? saveType.draft, data: bodyData }; // when create
+         if (handle !== 'create') {
+            // when update
+            body = { _id: collcectionData?._id, status: body.status, cd: body };
          }
-         mutate(
-            body,
-            {
-               onSuccess: () => {
-                  useReFetch('collectiondata', typeid);
-                  navigate(`/webspaces/${storeid}/content-manager/${typeid}`);
-               },
-               onSettled: () => useLoading(false),
-            }
-         );
+         mutate(body, {
+            onSuccess: (res) => {
+               useReFetch('collectiondata', typeid);
+               navigate(`/webspaces/${storeid}/content-manager/${typeid}/${res._id}`);
+               if(handle !== 'create'){
+                  refetch()
+               }
+            },
+            onSettled: () => useLoading(false),
+         });
       } else {
          messageAlert('Ядаж ганц мэдээлэл оруулчих :)', 'error');
       }
    };
 
    const setChange = (name, data, type) => {
-      // console.log(new Date(data?.$d).toLocaleString())
+      if (type === 'richtext') {
+         if (HtmlToText(data) === null) {
+            data = DynamicInputs[type]?.defaultValue;
+         }
+      }
       setValue(name, type === 'date' ? data?.$d : data);
    };
 
-   // const change = useMemo(() => changed(state, loading), [state, loading]);
-   // usePrompt(null, change);
+   const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
+   usePrompt(null, change);
 
    return (
       <Container>
          <div onClick={() => navigate(-1)} className="back_head">
             <MdOutlineKeyboardBackspace /> Буцах
          </div>
-         <Header isLoading={isLoading} title="Шинэ мэдээлэл оруулах" Icon={IoMdSave} btntext="Хадгалах" onClick={clickHandle} />
-         {/* <span>{data[0]?.name}</span> */}
+
+         <HeadTitle>
+            <div className='text'>Шинэ мэдээлэл оруулах</div>
+            <div className='addition'>
+               {collcectionData?._source && 
+               <Button icon={<HiCheck />} onClick={()=>clickHandle({ _status: collcectionData?._source?.status === saveType.draft ? saveType.published : saveType.draft })} loading={isLoading} type="primary" ghost  >
+                  {saveTypeAsset?.[collcectionData?._source?.status]?.btnText}
+               </Button>}
+               <Button disabled={!change} loading={isLoading} type="primary"  onClick={clickHandle}>Хадгалах</Button>
+            </div>
+         </HeadTitle>
+
          <WrapperBox padding="25px" className="wrap_box">
-            {data?.length > 0 &&
-               data?.[0]?._source?.fields.map((el, ind) => {
+            {
+               data?._source?.fields.map((el, ind) => {
                   const Find = Object.keys(DynamicInputs).find((item) => DynamicInputs[item].type === el.type);
                   if (!Find) return null;
                   const Final = DynamicInputs[Find];
@@ -186,7 +196,13 @@ const HandleContent = () => {
 export default HandleContent;
 
 const Container = styled.div`
-   margin-bottom:500px;
+   margin-bottom: 500px;
+   .ant-btn-background-ghost{
+      background-color: ${(props) => props.theme.lightMainColor};
+   }
+   .ant-btn{
+
+   }
    .wrap_box {
       display: flex;
       flex-wrap: wrap;

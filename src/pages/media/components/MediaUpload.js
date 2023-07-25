@@ -19,6 +19,7 @@ export const UploadFinal = ({ setFocus, focus, page, setImage }) => {
         formData.append("file", focus.data.file)
         formData.append("title", focus.data.name)
         formData.append("alt", focus.data.name)
+        // formData.append("paths", JSON.stringify([{ path:'test 999', order:1 }]))
         // formData.append("webId", webId)
 
         const token = { headers: { "content-type": "multipart/form-data", Authorization: `Bearer ${jwt}`, webId: webId} }

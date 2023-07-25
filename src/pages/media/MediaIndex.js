@@ -22,6 +22,8 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }
     const [ loading, setLoading ] = useState(false) // use global load
     const [ focus, setFocusState ] = useState(initial)
     const [ data, setData ] = useState({})
+    // , sort: { column: "createdAt", order:'0' }
+    const [ fetchBody, setFetchBody ] = useState({ paths:[], pagination: { size:10, number:1 }  })
 
     // webId -- damjuuldag bolno
     const setFocus = (data) => {
@@ -43,8 +45,9 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }
         const token = { headers: { Authorization: `Bearer ${accessToken}`, webId:webId } }
         // pagination: { size: size, number: number }
         try {
-            const res = await axios.post(`${mainUrl}/image/list`, { }, token)
+            const res = await axios.post(`${mainUrl}/image/list`, fetchBody, token)
             setData(res.data.data)
+            setFetchBody(prev=> ({ ...prev, pagination: res.data.data.images?.pagination }))
         } catch (err) {
             console.log(err, "err")
         } finally {
@@ -56,6 +59,10 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }
         setFocusState(initial)
         if (page || open) fetch()
     }, [open])
+
+    useEffect(() =>{
+        fetch()
+    },[fetchBody.paths?.length, fetchBody.pagination?.number, fetchBody.pagination?.size])
 
     useEffect(() => {
         new Promise(() => {
@@ -71,16 +78,14 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, dark }
     const Details = {
         main: {
             Component: (props) => <MainWrapper {...props} />,
-            page, data, setImage, loading
+            page, data, setImage, loading, setFetchBody, fetchBody
         },
         detail: { Component: (props) => <FileDetail {...props} />, focus },
         upload: { Component: (props) => <MediaUpload {...props} /> },
         finalupload: {  Component: (props) => <UploadFinal {...props} />, page, setImage, focus },
-        folder: { Component: (props) => <Folder {...props} /> },
+        folder: { Component: (props) => <Folder {...props} />, focus},
         move: { Component: (props) => <Move {...props} /> }
     }
-
-    console.log(data, "data--->")
 
     return (
         <ThemeProvider theme={dark?.darkMode == true ? dark.theme : config} >

@@ -5,10 +5,12 @@ import Button from 'components/library/Button';
 import React, { useEffect } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'miscs/request';
+import { useNavigate } from 'react-router-dom';
 
 const initial = { name: '' };
 
 const HandleCollection = ({ selectName, selected, storeid }) => {
+   const navigate = useNavigate()
    const {
       handleSubmit,
       control,
@@ -35,31 +37,29 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
    //set select name not working
    useEffect(() => {
       if (selected.name) return reset({ name: selected.name });
-      reset(initial);
    }, [selected.name]);
 
    const subhandle = (passData) => {
-       // const datas = queryData('collection')
-         if (selected._id) {
-            mutate(
-                { ...passData, data: { ...passData.data, _id: selected._id} },
-               {
-                  onSuccess: () => {
-                    useReFetch('collection', selected._id)
-                    selectName(passData.data, true);
-                    reset(initial)
-                  },
-               }
-            );
-         } else {
-            selectName(passData.data, selected?.name);
-            reset(initial);
-         }
+      if (selected._id) {
+         mutate(
+            { ...passData, data: { ...passData.data, _id: selected._id } },
+            {
+               onSuccess: () => {
+                  useReFetch('collection', selected._id);
+                  useReFetch('collection');
+                  selectName(passData.data, true);
+                  navigate(`/webspaces/${storeid}/collectiontype/new`);
+               },
+            }
+         );
+      } else {
+         selectName(passData.data, selected?.name);
+      }
    };
 
    return (
       <Container>
-         <form onSubmit={handleSubmit(e=>subhandle({ url: 'updateCt', method: 'put', data:e }))}>
+         <form onSubmit={handleSubmit((e) => subhandle({ url: 'updateCt', method: 'put', data: e }))}>
             <TextInput
                name="name"
                label="Контентийн нэр"
@@ -75,7 +75,12 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
 
             <div className="button_par">
                {selected._id ? (
-                  <Button onClick={() => subhandle({ url: 'deleteCt', method: 'delete', data: {} })} loading={isLoading} htmlType="button" danger>
+                  <Button
+                     onClick={() => subhandle({ url: 'deleteCt', method: 'delete', data: {} })}
+                     loading={isLoading}
+                     htmlType="button"
+                     danger
+                  >
                      Устгах
                   </Button>
                ) : (

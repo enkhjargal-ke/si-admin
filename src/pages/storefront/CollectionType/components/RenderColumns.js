@@ -16,8 +16,8 @@ export const RenderImage = (image) =>{
 }
 
 const Container = styled.div`
-    width:50px;
-    height:50px;
+    width:38px;
+    height:38px;
     position:relative;
     border-radius:50%;
     ${props=>props.url ? ``:`padding:0px;`}

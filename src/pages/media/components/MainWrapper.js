@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import Grid from "./Grid";
 import { config } from "../miscs/config";
@@ -6,49 +6,12 @@ import Loading from "../miscs/Loading";
 import Svg from 'pages/media/miscs/svg'
 import Filter from "./Filter"; // tur hadgalna
 import List from "./List";
-import axios from "axios"
 import { useLoad } from "../context/MediaCtx";
-import { Auth } from 'aws-amplify';
+import Pagination from "./Pagination";
 
-// const initial = { key:'home', doc_count:0 }
-// paths:[
-    // { path: }
-// ]
-
-const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
-    const { webId, useLoading, loading:globLoading, mainUrl } = useLoad()
-    const [ renderData, setRenderData ] = useState({})
+const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fetchBody }) => {
+    const { loading:globLoading } = useLoad()
     const [ grid, setGrid ] = useState(false)
-    const [ route, setRoute ] = useState([])
-
-    const fetch = async (prop) => {
-        useLoading(true)
-        const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-        const token = { headers: { Authorization: `Bearer ${session.accessToken.jwtToken}`, webId:webId } }
-        // pagination: { size: size, number: number }
-        try {
-            const res = await axios.post(`${mainUrl}/image/list`, { paths:[ prop ] }, token)
-            console.log(res, "-----------res")
-            setRenderData(res.data.data)
-        } catch (err) {
-            console.log(err, "err")
-        } finally {
-            useLoading(false)
-        }
-    };
-
-    // const renderData = React.useMemo(()=> data ,[loading])
-    console.log(route, "route--->")
-
-    useEffect(() =>{
-        if(route.length === 0){
-            setRenderData(data)
-        }else{
-            const last = route[route.length - 1]
-            // console.log(route.doc_count)
-            fetch({ path: last.key, order: route.length})
-        }
-    },[loading, route.length])
 
     const toggleClass = () => {
         if (grid === true)
@@ -58,28 +21,34 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
     }
 
     const handleFolder = (data) => {
-        setRoute(prev => [ ...prev, data ])
+        setFetchBody(prev=> ({ ...prev, paths: [ ...prev.paths, { path:data.key, doc_count:data.doc_count, order: prev.paths.length + 1 } ] }))
+    }
+    
+    const linkFunc = (data) =>{
+        setFetchBody(prev=> ({ ...prev, paths: [ ...prev.paths.slice(0, prev.paths.findIndex(item=> item.path === data.path) + 1 ), ] }))
     }
 
-    let props = { setFocus, setImage, media: renderData??{}, handleFolder }
+    const editFolder = (data) =>{
+        setFocus({ type: 'folder', data:data })
+    }
+
+    let props = { setFocus, setImage, media: data??{}, handleFolder, editFolder }
 
     // if(page && globLoading) return <Loading local={true} />
 
-    console.log(renderData)
-    
     return (
         <Container>
             {page ? <PageHead setFocus={setFocus} /> : <ModalHead setFocus={setFocus} />}
 
             <div className={`${!page && `body2`}`}>
                 <div className="route_head">
-                    {route.length !== 0 &&<><div onClick={() =>setRoute([])} className="text">Media</div>
+                    {fetchBody.paths.length !== 0 &&<><div onClick={() =>setFetchBody(prev=>({ ...prev, paths:[] }))} className="text">Media</div>
                     <span className="slash">/</span></> }
-                    {route.map((el, ind) =>{
+                    {fetchBody.paths?.map((el, ind) =>{
                         return(
                             <React.Fragment key={ind}>
-                                <div className={`text ${ind === route.length - 1 ?`active`:``}`}>{el.key} </div>
-                                <span className="slash">{ind !== route.length - 1 ?` / `:``}</span>
+                                <div onClick={()=>linkFunc(el)} className={`text ${ind === fetchBody.paths?.length - 1 ?`active`:``}`}>{el.path} </div>
+                                <span className="slash">{ind !== fetchBody.paths?.length - 1 ?` / `:``}</span>
                             </React.Fragment>
                         )
                     })}
@@ -99,6 +68,7 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading }) => {
             <div className={`${!page && `main`}`}>
                 <div className={`${!page && `media-modal`}`}>
                     {(page && globLoading) ? <Loading local={true} /> : loading ? <Loading local={true} /> : grid ? <List {...props} /> : <Grid {...props} />}
+                    <Pagination fetchBody={fetchBody} setFetchBody={setFetchBody} />
                 </div>
             </div>
 
@@ -372,28 +342,28 @@ const Button = styled.div`
     font-size: 12px;
 `
 
-const DeleteButton = styled.div`
-    padding:10px 20px;
-    align-items: center;
-    width: fit-content;
-    gap: 10px;
-    display: flex;
-    border-radius: 4px;
-    background: #fcecea;
-    color: #b72b1a;
-    font-weight: 700;
-    border: 1px solid rgb(245, 192, 184);
-    cursor: pointer;
-    font-size: 12px;
-    svg{
-        path{
-            fill: ${props => props.theme.mainColor};
-        }
-    }
-    &:hover{
-        background: ${props => props.theme.boxBackground};
-    }
-`
+// const DeleteButton = styled.div`
+//     padding:10px 20px;
+//     align-items: center;
+//     width: fit-content;
+//     gap: 10px;
+//     display: flex;
+//     border-radius: 4px;
+//     background: #fcecea;
+//     color: #b72b1a;
+//     font-weight: 700;
+//     border: 1px solid rgb(245, 192, 184);
+//     cursor: pointer;
+//     font-size: 12px;
+//     svg{
+//         path{
+//             fill: ${props => props.theme.mainColor};
+//         }
+//     }
+//     &:hover{
+//         background: ${props => props.theme.boxBackground};
+//     }
+// `
 export const PrimaryButton = styled.div`
     padding:10px 20px;
     align-items: center;
@@ -405,7 +375,10 @@ export const PrimaryButton = styled.div`
     font-weight: 700;
     cursor: pointer;
     font-size: 12px;
-    background: ${props => props.theme.mainColor};
+    background: ${props =>  props.theme.mainColor};
+    ${props=>props.danger?`border: 1px solid rgb(245, 192, 184);
+    background: rgb(252, 236, 234);
+    color: rgb(183, 43, 26);`:``}
 `
 
 export const SecondaryButton = styled.div`

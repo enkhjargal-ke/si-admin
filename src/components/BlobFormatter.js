@@ -4,6 +4,7 @@ import { FaImage } from "react-icons/fa"
 import BlotFormatter from 'quill-blot-formatter'
 import 'quill/dist/quill.snow.css';
 import styled from 'styled-components';
+// daraa oor file dotor oruul arai olon duudaj baina
 // {isFileShow !== false && <Media hideThis={() => setIsFileShow(false)} modal={true}/>}
 
 const CustomUndo = () => (
@@ -137,7 +138,8 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
         if (quill) {
             quill.clipboard.dangerouslyPasteHTML(0, `${value}`);
             quill.on('text-change', () => {
-                setChange(name, quill.root.innerHTML)
+                // console.log(HtmlToText)
+                setChange(name, quill.root.innerHTML, "richtext")
             });
         }
     }, [quill, Quill, value]);
@@ -226,7 +228,7 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
 
                 </span>
             </div>
-            <div ref={quillRef} onBlur={() => setChange(name, quill?.root?.innerHTML)} />
+            <div ref={quillRef} onBlur={() => setChange(name, quill?.root?.innerHTML, "richtext")} />
             {/* dangerouslySetInnerHTML={{__html: `${value}` }} */}
             {/* <div id="editor" /> */}
         </div>

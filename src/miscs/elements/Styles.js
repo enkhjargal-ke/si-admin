@@ -62,13 +62,18 @@ export const HeadTitle = styled.div`
   justify-content:space-between;
   align-items:center;
   padding:34px 0px 40px 0px;
+  .addition{
+    display:flex;
+    gap:20px;
+  }
   .ant-btn{
     display:flex;
     align-items:center;
     font-weight:500;
+    font-size:13px;
     .ant-btn-icon{
       font-size:20px;
-      color:#fff;
+      // color:#fff;
     }
   }
   
@@ -134,7 +139,7 @@ export const ContentParent = styled.div`
 `
 
 export const WrapperBox = styled.div`
-  padding:0px 25px;
+  padding:5px 25px;
   ${props=>props.padding?`padding:${props.padding};`:``};
   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
   background: ${props => props.theme.boxBackground};
@@ -145,9 +150,7 @@ export const WrapperBox = styled.div`
   }
   tbody{
     .flex_center{
-      display:flex;
-      align-items:center;
-      justify-content:center;
+      text-align:center;
     }
   }
   

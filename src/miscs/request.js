@@ -6,7 +6,6 @@ import Axios from "axios"
 
 //aldaa garahad 4 udaa ajillaj bn
 export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={}, restype }) => {
-    console.log("why 4444")
     const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
     const token = { headers: { Authorization:`Bearer ${session.accessToken.jwtToken}`, ...headerBody } }
 
@@ -23,7 +22,7 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
             }
             if(restype === "elastic"){
                 if(res.data.statusCode === 200){
-                    return resolve?resolve(res.data.data):res.data.data
+                    return resolve?resolve(res.data?.data):res.data?.data
                 }else{
                     messageAlert(res.message, 'error')
                     return reject?reject(res):res.data
@@ -38,8 +37,8 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
             }
         }catch(e){
             if(restype === "elastic"){
-                messageAlert(e.response.data.message, 'error')
-                return reject?reject(e.response.data):e.response.data
+                messageAlert(e.response?.data?.message, 'error')
+                return reject?reject(e.response?.data):e?.response?.data
             }else{
                 messageAlert(e.message, 'error')
                 return reject?reject(e.message):e.message

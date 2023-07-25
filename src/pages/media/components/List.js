@@ -4,7 +4,7 @@ import Svg from '../miscs/svg'
 import { config } from "../miscs/config";
 // import Pagination from "./Pagination";
 
-const List = ({ media, setFocus, setImage, handleFolder }) => {
+const List = ({ media, setFocus, setImage, handleFolder, editFolder }) => {
 
     const handleEdit = (data) => {
         setFocus({ type: 'detail', data: data })
@@ -27,18 +27,19 @@ const List = ({ media, setFocus, setImage, handleFolder }) => {
                     </thead>
                     <tbody>
                         {media?.folders?.data?.map((data, i) => (
-                            <tr key={i} onClick={()=>handleFolder(data)}>
+                            //onClick={()=>handleFolder(data)} map dotor hii daraa
+                            <tr key={i} >
                                 {/* <td></td> */}
-                                <td>
+                                <td onClick={()=>handleFolder(data)}>
                                     <div className="preview">
                                         <Svg name="folder" color="#6CB7F1" size="24px" />
                                     </div>
                                 </td>
-                                <td>{data.key}</td>
-                                <td style={{ textTransform: "uppercase" }}>Folder</td>
-                                <td style={{ textTransform: "uppercase" }}>57KB</td>
-                                <td>June 26, 2023</td>
-                                <td></td>
+                                <td onClick={()=>handleFolder(data)}>{data.key}</td>
+                                <td onClick={()=>handleFolder(data)} style={{ textTransform: "uppercase" }}>Folder</td>
+                                <td onClick={()=>handleFolder(data)} style={{ textTransform: "uppercase" }}>57KB</td>
+                                <td onClick={()=>handleFolder(data)}>June 26, 2023</td>
+                                <td onClick={() => editFolder(data)}><div className="action_button"><Svg name="edit" color={config.lightTextColor} size="17px" /></div> </td>
                             </tr>
                         ))}
                         {media.images?.data?.map((data, i) => (
@@ -61,15 +62,13 @@ const List = ({ media, setFocus, setImage, handleFolder }) => {
                                 <td style={{ textTransform: "uppercase" }}>{data._source.ext}</td>
                                 <td style={{ textTransform: "uppercase" }}>57KB</td>
                                 <td>June 26, 2023</td>
-                                <td onClick={() => handleEdit(data)}><Svg name="edit" color={config.lightTextColor} size="17px" /></td>
+                                <td onClick={() => handleEdit(data)}><div className="action_button"><Svg name="edit" color={config.lightTextColor} size="17px" /></div> </td>
                             </tr>
                         ))}
                     </tbody>
-
-
                 </table>
             }
-            {/* <Pagination fetch={fetch} setPaginateNumber={setPaginateNumber} paginateNumber={paginateNumber} /> */}
+            
         </Container>
     )
 }
@@ -86,6 +85,10 @@ background: ${props => props.theme.boxBackground};
         width: 100%;
         background: ${props => props.theme.boxBackground};
         border-radius: 4px;
+        .action_button{
+            display:flex;
+            justify-content:center;
+        }
         tr{
             th, td{
                 padding: 18px 12px;

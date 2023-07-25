@@ -2,12 +2,44 @@ import styled from 'styled-components'
 import TextInput from 'components/Inputs/TextInput'
 import { useForm } from "react-hook-form"
 import Button from 'components/library/Button';
+import { useMutation } from '@tanstack/react-query';
+import request, { useReFetch } from 'miscs/request';
 import React, { useEffect } from 'react'
 
 const initial = { label: "" }
 
-const HandleCollection = ({ selectName, selected, isLoading }) => {
+const type = {
+    add: {
+       button_text: 'Нэмэх',
+       method: 'post',
+       url: 'createCtField',
+    },
+    edit: {
+       button_text: 'Хадгалах',
+       method: 'put',
+       url: 'updateCtField',
+    },
+    delete: {
+       button_text: 'Устгах',
+       method: 'delete',
+       url: 'deleteCtField',
+    },
+ };
+ 
+
+const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected, storeid }) => {
     const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: initial })
+    const { isLoading, mutate } = useMutation({
+        mutationFn: (body) =>
+           request({
+              restype: 'elastic',
+              mainUrl: window.urls.elasticsearch,
+              headerBody: { webId: storeid },
+              url: `/collection/ct/${body.url}`,
+              method: body.method,
+              body: body.data,
+           }),
+     });
 
     useEffect(()=>{
         if(selected?.data?.label) return reset(selected?.data)
@@ -15,6 +47,49 @@ const HandleCollection = ({ selectName, selected, isLoading }) => {
     },[selected?.data?.label])
 
     const state = watch()
+
+    const selectName = (data) => {
+        const filtered = dataSource.fields?.filter((item) => item.label !== selected?.data?.label);
+        const detect = filtered?.find((item) => item.label === data.label);
+        if (detect) {
+           return { field: 'label', error: { type: 'manual', message: 'Нэр давхцаж байна' } };
+        }
+  
+        if (dataSource._id) {
+           let bodyData = {
+              _id: dataSource._id,
+              field: { order: dataSource.fields.length + 1, required: true, ...selected.data, ...data },
+           };
+           if(selected.type === 'delete'){
+              bodyData = { _id: dataSource._id, key: selected.data.key }
+           }
+           mutate({
+              method: type[selected.type].method,
+              url: type[selected.type].url,
+              data: bodyData,
+           },{
+                  onSuccess: () => {
+                      useReFetch('collection', dataSource._id)
+                      setModalOpen(false)
+                  },
+                  // onSettled: () =>  setModalOpen(false)
+              }
+           );
+        } else {
+           if (selected?.data?.label) {
+              setDataSource((prev) => ({
+                 ...prev,
+                 fields: [...prev.fields.filter((item) => item.label !== selected?.data?.label), { ...selected.data, ...data }],
+              }));
+           } else {
+              setDataSource((prev) => ({
+                 ...prev,
+                 fields: [...prev.fields, { ...selected.data, order: prev.fields.length + 1, ...data }],
+              }));
+           }
+           setModalOpen(false);
+        }
+     };
 
     const subhandle = (data) =>{
         const final = selectName(data, selected?.data?.label)

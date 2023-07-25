@@ -133,11 +133,11 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn }) => {
                 rowKey={(record) => record.id??record._id }
                 // size='middle'
                 size='large'
-                // bordered
                 // sorter={(items) => console.log(items)}
                 onFilter={(value, filters) => filters.status.indexOf(value) === 0}
                 onChange={handleChange}
                 key={tableKey}
+                // bordered
             />
         </WrapperBox>
     )

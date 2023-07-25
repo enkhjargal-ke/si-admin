@@ -1,11 +1,40 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { SecondaryButton, PrimaryButton } from "pages/media/components/MainWrapper"
-
+import axios from "axios";
+import { PrimaryButton } from "pages/media/components/MainWrapper"
+import { useLoad } from "../context/MediaCtx";
 
 const Detail = ({ focus, setFocus }) => {
+    const [ image, setImage ] = useState({ title:"", alt:"" })
+    const { useLoading, webId, folders, jwt, mainUrl } = useLoad()
     const saveClick = () => {
-        setFocus({ type:'upload', data:focus.data })
+        // setFocus({ type:'upload', data:focus.data })
+    }
+
+    useEffect(() =>{
+        if(focus.data._source){
+            setImage({ _id: focus.data._id, ...focus.data._source })
+        }
+    },[])
+
+    const handleSubmit = async (props, status) => {
+        const token = { headers: { Authorization: `Bearer ${jwt}`, webId: webId} }
+        useLoading(true)
+        try {
+            if(status === 'delete'){
+                await axios({ url:`${mainUrl}/image/deleteImage`, method:'delete', data:{ _id: props._id }, headers: token.headers })
+            }else{
+                await axios.put(`${mainUrl}/image/updateImage`, props, token);
+            }
+            // messageAlert("Амжилттай хадгалагдлаа")
+            setFocus({ _uploaded_back:true })
+        } finally {
+            useLoading(false)
+        }
+    }
+
+    const onChange = (e) => {
+        setImage(prev=>({ ...prev, [e.target.name]:e.target.value }))
     }
 
     return (
@@ -16,7 +45,7 @@ const Detail = ({ focus, setFocus }) => {
                         <article className='ghost'>
                             <div className='image_sector'>
                                 <div className='box'>
-                                    <img src={focus.data?._source.url} alt='img' />
+                                    <img src={image.url} alt='img' />
                                 </div>
                             </div>
                         </article>
@@ -24,24 +53,25 @@ const Detail = ({ focus, setFocus }) => {
                     <div className="right">
                         <div className="input-wrap">
                             <label>Файлын нэр</label>
-                            <input type="text" defaultValue={focus.data?._source?.name} />
+                            <input onChange={onChange} type="text" required name="title" value={image.title} />
                         </div>
                         <div className="input-wrap">
                             <label>Файл устгагдсан үед харагдах текст</label>
-                            <input type="text" defaultValue={focus.data?._source?.alt || focus.data?._source?.name} />
+                            <input onChange={onChange} type="text" value={image.alt} name="alt" required />
                         </div>
                         <div className="input-wrap">
                             <label>Файлын байршил</label>
-                            <select>
+                            {/* <select defaultValue="">
                                 <option selected>Media Library</option>
-                            </select>
+                            </select> */}
                         </div>
                     </div>
                 </div>
             </div>
             <div className="footer">
-                <SecondaryButton onClick={()=>setFocus({_back:true})}>Цуцлах</SecondaryButton>
-                <PrimaryButton onClick={()=>saveClick()}>Хадгалах</PrimaryButton>
+                {/* <SecondaryButton onClick={()=>setFocus({_back:true})}>Цуцлах</SecondaryButton> */}
+                <PrimaryButton danger onClick={()=>handleSubmit(image, "delete")}>Зураг устгах</PrimaryButton>
+                <PrimaryButton  onClick={()=>handleSubmit(image)}>Хадгалах</PrimaryButton>
             </div>
         </Container>
     )

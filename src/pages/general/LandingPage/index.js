@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 // import { getRequest } from 'miscs/request';
 // import { queryClient } from "index"
 import request from 'miscs/request';
+// import Animated from 'miscs/Animated';
 import Skeleton from 'antd/es/skeleton';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
@@ -31,17 +32,18 @@ const LandingPage = () => {
          <Header onClick={() => setModalOpen(true)} title="Сайтууд" />
          <div className="store_list_parent">
             <StoreCard setModalOpen={setModalOpen} add />
-            {isLoading
-               ? arr.map((el, ind) => (
-                    <ImageCard key={ind}>
-                       <Skeleton.Node active>
-                          {' '}
-                          <img className="store_logo" src="/img/siro.svg" alt={`logo${el}`} />
-                       </Skeleton.Node>
-                    </ImageCard>
-                 ))
-               : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
-         </div>
+               {isLoading
+                  ? arr.map((el, ind) => (
+                       <ImageCard key={ind}>
+                          <Skeleton.Node active>
+                             {' '}
+                             <img className="store_logo" src="/img/siro.svg" alt={`logo${el}`} />
+                          </Skeleton.Node>
+                       </ImageCard>
+                    ))
+                  : data?.map((El, ind) => <StoreCard data={El} key={ind} Ids={ind} />)
+                  }
+            </div>
          <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
       </Container>
    );
@@ -70,7 +72,7 @@ const Container = styled.div`
    }
 `;
 
-const StoreCard = ({ data, add, setModalOpen, loading }) => {
+const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
    // const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
    const navigate = useNavigate();
 
@@ -78,15 +80,21 @@ const StoreCard = ({ data, add, setModalOpen, loading }) => {
       navigate(`webspaces/${id}`);
    };
 
+   const [isHide, setIsHide] = useState(false);
+   useEffect(() => {
+      setTimeout(() => setIsHide(true), (Ids??-1 + 1) * 100);
+   }, []);
+
    // const DeleteAction = () =>{
    //     mutate(data.id, { onSuccess: () =>{
    //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
    //     } })
    // }
-   setTimeout(() => {}, []);
+
+   if (!isHide) return;
 
    return (
-      <StoreCardStyle>
+      <StoreCardStyle Ids={Ids}>
          {/* <h2 onClick={DeleteAction} className=''>delete</h2> */}
 
          {add ? (
@@ -102,7 +110,11 @@ const StoreCard = ({ data, add, setModalOpen, loading }) => {
             </div>
          ) : (
             <div onClick={() => asLinkTag(data?.id)} className="card_parent">
-               <h5>{data?.name}</h5>
+               <div>
+                  <div className='title'>{data?.name}</div>
+                  <div className='domain'>{data?.domain}</div>
+               </div>
+
                <div className="img_par">
                   <img className="store_logo" src="/img/siro.svg" alt="logo" />
                </div>
@@ -140,12 +152,12 @@ export const StoreCardStyle = styled.div`
    width: calc((100% - 90px) / 4);
    height: 270px;
    overflow: hidden;
-   opacity: 1;
    animation: ${animate} 0.5s ease;
+   opacity: 1;
    transition: 0.3s ease;
    &:hover {
       transform: scale(1.03);
-      box-shadow:0px 0px 20px -13px black;
+      box-shadow: 0px 0px 20px -13px black;
    }
    .card_parent {
       width: 100%;
@@ -157,10 +169,14 @@ export const StoreCardStyle = styled.div`
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      h5 {
+      .title {
          font-size: ${(props) => props.theme.fs2};
          font-weight: 600;
          color: ${(props) => props.theme.textColor};
+         padding-bottom:5px;
+      }
+      .domain{
+         color: ${(props) => props.theme.lightTextColor};
       }
       .img_par {
          height: 40px;

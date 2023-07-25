@@ -10,7 +10,8 @@ import Resource from "./Resource"
 import Table from "components/Table"
 import SelectColor from './SelectColor'
 import { MailOutlined } from '@ant-design/icons';
-import Menu from "components/library/Menu"
+// import Menu from "components/library/Menu"
+import { Tabs } from 'antd';
 import SelectFont from './SelectFont'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
@@ -25,18 +26,19 @@ const Index = () => {
   // font deer link oruulah
   // "sans Sefif geh met ug oruulah"
 
-  const onClick = (e) => {
-    setCurrent(e.key);
-  };
-
   const handle = (isOpen, type, data) => {
     setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
+  }
+
+  const onChange = (event) =>{
+    setCurrent(event)
   }
 
   return (
     <Container>
       <HeadTitle><div className='text'>Үндсэн тохиргоо</div></HeadTitle>
-      <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} />
+      {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
+      <Tabs size="large" defaultActiveKey={current} items={items} onChange={onChange} />;
       <Table
         isLoading={isLoading}
         handle={handle}

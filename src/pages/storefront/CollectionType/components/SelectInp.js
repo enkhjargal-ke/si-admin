@@ -65,7 +65,7 @@ const SelectInp = (props) => {
             value={props.value}
             onChange={(e) => props.onChange(props?.register?.name, e)}
             allowClear
-            onClear={() => props.onChange(props?.register?.name, null)}
+            // onClear={() => props.onChange(props?.register?.name, null)}
             // showSearch
             // size="large"
             loading={isLoading}

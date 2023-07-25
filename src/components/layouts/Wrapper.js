@@ -24,7 +24,7 @@ const Wrapper = ({ child, data, store }) => {
                     </div>
                 </div>
             </div>
-            <FloatButton style={{ "width": "50px", "height": "50px" }} onClick={() => setDarkMode(prev => !prev)} icon={darkMode ? <IoMoonOutline /> : <BsSun />} />
+            <FloatButton style={{ "width": "50px", "height": "50px" }} onClick={() => setDarkMode(!darkMode)} icon={darkMode ? <IoMoonOutline /> : <BsSun />} />
         </AppWrapperStyle>
     )
 };

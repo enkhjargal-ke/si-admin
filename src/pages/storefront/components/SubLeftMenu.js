@@ -184,6 +184,7 @@ const Container = styled.nav`
         text-overflow: ellipsis; 
         white-space: nowrap;
         overflow: hidden;
+        line-height: normal;
       }
       svg{
         font-size:20px;

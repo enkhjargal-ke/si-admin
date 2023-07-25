@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import ModalComp from 'components/library/Modal';
 import { useParams, useNavigate } from 'react-router-dom'
-import TableComponent from 'components/Table';
+import TableComponent from 'pages/storefront/CollectionType/components/Table';
 import DeleteContent from 'components/DeleteContent';
 import request from 'miscs/request';
-import DynamicInputs from 'miscs/DynamicInputs';
+import DynamicInputs, { tableAddition } from 'miscs/DynamicInputs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import Header from 'components/layouts/Header'
 
@@ -32,7 +32,7 @@ const index = () => {
         }),
   });
 
-  const { isFetched, data = [] } = useQuery(
+  const { isFetched, data = {} } = useQuery(
     {
       queryKey: ['collection', typeid],
       queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", headerBody:{ webId: storeid }, body: {  _id: typeid }, restype: "elastic" })
@@ -47,12 +47,17 @@ const index = () => {
     })
 
   useEffect(() => {
-      setColumns(data?.[0]?._source?.fields?.map(item => ({
-        // dynamic iig Table input 2 torol holildson baigaag salga
-        ...DynamicInputs[item.type],
-        title: item.label, dataIndex: item.key, key: item.key,
-        render: (rowItem) => DynamicInputs[item.type]?.render?.(rowItem) ?? rowItem,
-      })) ?? [])
+    const exists = data?._source?.fields?.map(item => ({
+      ...DynamicInputs[item.type],
+      title: item.label, dataIndex: item.key, key: item.key,
+      render: (rowItem) => DynamicInputs[item.type]?.render?.(rowItem) ?? rowItem,
+    }))
+    const addition = Object.keys(tableAddition).map((el)=>({
+      title: tableAddition[el].title, dataIndex: tableAddition[el].key,  addition:true, ...tableAddition[el].key,
+    }))
+
+    if(!exists) return
+    setColumns([...exists, ...addition])
   }, [typeid, isFetched])
 
   useEffect(() => {
@@ -60,12 +65,15 @@ const index = () => {
       let ids = { _id: item?._id }
       let obj = {};
       if (Array.isArray(item?._source?.data)) {
+        Object.keys(tableAddition).forEach(el => obj[el] = item?._source[el] )
         item?._source?.data.forEach(el => obj[el.key] = el.value[el.type])
         return { ...ids, ...obj }
       }
     }).filter(item => item)
 
-    if(newArr) setTableData(newArr)
+    if(newArr){
+      setTableData(newArr)
+    }
     
   }, [typeid, childFetch, isRefetching])
 
@@ -88,10 +96,10 @@ const index = () => {
   const deleteHandle = () =>{
     mutate( {_id:selected.data?._id}, { onSuccess: () => { refetch();  }, onSettled:()=> setSelected({ isOpen:false }) })
   }
-
+ // 2 table tai bolson 2 dahi table ni
   return (
     <div>
-      <Header initialLoad={!data?.[0]?._source?.name && true} title={data?.[0]?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
+      <Header initialLoad={!data?._source?.name && true} title={data?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
       <TableComponent
         isLoading={isLoading}
         handle={handle}
@@ -100,7 +108,7 @@ const index = () => {
       />
 
       <ModalComp
-        title={data?.[0]?._source?.name??``}
+        title={data?._source?.name??``}
         open={selected.isOpen}
         footer={null}
         onCancel={() => setSelected({ isOpen: false })}

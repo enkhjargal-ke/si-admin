@@ -56,8 +56,8 @@ const Container = styled.div`
         transform: translate(-50%, -50%);
         background: ${props => props.theme.bodyBackground};
         border-radius: 4px;
-        max-width: 1100px;
-        min-width: 900px;
+        max-width: 900px;
+        min-width: 800px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -113,6 +113,11 @@ const Container = styled.div`
             display: flex;
             justify-content: space-between;
             align-items: center;
+            .addition{
+                display:flex;
+                gap:20px;
+                align-items: center;
+            }
         }
     }
 }

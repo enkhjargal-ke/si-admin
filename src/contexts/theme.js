@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { ConfigProvider, theme } from 'antd';
 import 'dayjs/locale/mn';
@@ -22,6 +22,16 @@ export const CustomThemeContextProvider = (props) => {
 
     const toastSettings = getToastSettings()
 
+    useEffect(()=>{
+        setDarkMode(localStorage.getItem('theme')==='dark')
+    },[])
+
+    const setHandle = (prop) => {
+        localStorage.setItem('theme', prop?'dark':"light");
+        setDarkMode(prop)
+    }
+    
+
     const mainLoadH = (cond, infinite) => {
         setLoading(cond);
         if (infinite === true || cond === false) return
@@ -32,7 +42,7 @@ export const CustomThemeContextProvider = (props) => {
 
     return (
         <getCustomThemeContext.Provider
-            value={{ darkMode, setDarkMode, theme: getThemeSettings(darkMode), loading:loading, useLoading: mainLoadH }}
+            value={{ darkMode, setDarkMode:setHandle, theme: getThemeSettings(darkMode), loading:loading, useLoading: mainLoadH }}
         >
             <ConfigProvider
                 locale={mnMN}
