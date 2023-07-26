@@ -72,7 +72,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
             />
 
             <div className="buttons_par">
-               <ButtonComponent loading={isLoading} htmlType="submit" size="large" style={{ minWidth: `150px` }}>
+               <ButtonComponent loading={isLoading} htmlType="submit" style={{ minWidth: `150px` }}>
                   Сайт үүсгэх
                </ButtonComponent>
             </div>

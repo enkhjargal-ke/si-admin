@@ -20,7 +20,7 @@ const Confirm = ({ openModal, setOpenModal, question, phoneNum, confirmHandle })
                 </div>
                 :<div className='ask'>
                     <div className='text'><span>{phoneNum}</span> - дугаарт баталгаажуулах код илгээлээ </div>
-                    <Button size="large" style={{ width:`100%` }} onClick={confirmHandle} type="primary">Баталгаажуулах</Button>
+                    <Button style={{ width:`100%` }} onClick={confirmHandle} type="primary">Баталгаажуулах</Button>
                 </div>
                 }
             </Container>

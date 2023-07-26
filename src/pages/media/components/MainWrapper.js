@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import Grid from "./Grid";
-import { config } from "../miscs/config";
 import Loading from "../miscs/Loading";
 import Svg from 'pages/media/miscs/svg'
 import Filter from "./Filter"; // tur hadgalna
+import { ST } from "../miscs/config";
 import List from "./List";
 import { useLoad } from "../context/MediaCtx";
 import Pagination from "./Pagination";
@@ -35,6 +35,7 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fe
     let props = { setFocus, setImage, media: data??{}, handleFolder, editFolder }
 
     // if(page && globLoading) return <Loading local={true} />
+    // console.log(fetchBody)
 
     return (
         <Container>
@@ -42,7 +43,7 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fe
 
             <div className={`${!page && `body2`}`}>
                 <div className="route_head">
-                    {fetchBody.paths.length !== 0 &&<><div onClick={() =>setFetchBody(prev=>({ ...prev, paths:[] }))} className="text">Media</div>
+                    {fetchBody.paths.length !== 0 &&<><div onClick={() =>setFetchBody(prev=>({ ...prev, paths:[] }))} className="text">{ST['home']}</div>
                     <span className="slash">/</span></> }
                     {fetchBody.paths?.map((el, ind) =>{
                         return(
@@ -53,6 +54,7 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fe
                         )
                     })}
                 </div>
+                
                 <Filter toggleClass={toggleClass} grid={grid} />
                 {/* <div className="body">
                     {selected?.length > 0 &&
@@ -307,7 +309,7 @@ const PageHead = ({ setFocus }) => {
         <div className="head_title">
             <div className="text">Media Library</div>
             <div className="button">
-                <Button onClick={() => setFocus({ type: 'folder' })}><Svg name="add" color={config.mainColor} /> Шинэ хавтас үүсгэх</Button>
+                <Button onClick={() => setFocus({ type: 'folder' })}><Svg name="add" /> Шинэ хавтас үүсгэх</Button>
                 <PrimaryButton onClick={() => setFocus({ type: 'upload' })}><Svg name="add" color={"#fff"} /> Шинэ файл нэмэх</PrimaryButton>
             </div>
         </div>

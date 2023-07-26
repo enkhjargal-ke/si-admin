@@ -1,7 +1,6 @@
 import React from "react";
 import styled from "styled-components";
 import Svg from '../miscs/svg'
-import { config } from "../miscs/config";
 // import Pagination from "./Pagination";
 
 const List = ({ media, setFocus, setImage, handleFolder, editFolder }) => {
@@ -39,11 +38,11 @@ const List = ({ media, setFocus, setImage, handleFolder, editFolder }) => {
                                 <td onClick={()=>handleFolder(data)} style={{ textTransform: "uppercase" }}>Folder</td>
                                 <td onClick={()=>handleFolder(data)} style={{ textTransform: "uppercase" }}>57KB</td>
                                 <td onClick={()=>handleFolder(data)}>June 26, 2023</td>
-                                <td onClick={() => editFolder(data)}><div className="action_button"><Svg name="edit" color={config.lightTextColor} size="17px" /></div> </td>
+                                <td onClick={() => editFolder(data)}><div className="action_button"><Svg name="edit" color="lightTextColor" size="17px" /></div> </td>
                             </tr>
                         ))}
                         {media.images?.data?.map((data, i) => (
-                            <tr key={i} onClick={() => setImage?.(data)}>
+                            <tr key={i} onClick={() => setImage?.({ _id:data.id, ...data._source })}>
                                 {/* <td>
                                     {detectSelected(data) ? (
                                         <div className="selected_sign" onClick={() => handleSetSelected(data)}>
@@ -62,7 +61,7 @@ const List = ({ media, setFocus, setImage, handleFolder, editFolder }) => {
                                 <td style={{ textTransform: "uppercase" }}>{data._source.ext}</td>
                                 <td style={{ textTransform: "uppercase" }}>57KB</td>
                                 <td>June 26, 2023</td>
-                                <td onClick={() => handleEdit(data)}><div className="action_button"><Svg name="edit" color={config.lightTextColor} size="17px" /></div> </td>
+                                <td onClick={() => handleEdit(data)}><div className="action_button"><Svg name="edit" color="lightTextColor" size="17px" /></div> </td>
                             </tr>
                         ))}
                     </tbody>

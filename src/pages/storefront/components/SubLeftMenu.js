@@ -35,7 +35,7 @@ const SubLeftMenu = ({ data }) => {
 
   return (
     <Container >
-      <div className='header'>{menuData.name}</div>
+      <div className='header one_line'>{menuData.name}</div>
       <div className='menu'>
         <ul className='menu_parent'>
           {menuData.subMenu?.map((El, ind) => <MenuItems parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
@@ -179,11 +179,7 @@ const Container = styled.nav`
       .text{
         font-size:14px;
         color: ${props => props.theme.lightTextColor};
-        max-width:100%;
         font-weight:500;
-        text-overflow: ellipsis; 
-        white-space: nowrap;
-        overflow: hidden;
         line-height: normal;
       }
       svg{

@@ -12,3 +12,6 @@ edit deer 2 daraalalj darahad huuchin ni garch irj bn
 
 image dotor -  paths [ { path:"test 2" order:1 } ] - iim baival 1 dotor l orno
 image dotor -  paths [ { path:"test 2" order:1 }, { path:"test 33333" order:2 } ] - iim baival order:2 dotor l orno
+
+***********
+image cars iig neg bolgoh ( .files ) - dotor mash ih style davtaj bichsen

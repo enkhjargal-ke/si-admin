@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components';
 import Svg from '../miscs/svg';
 import { SecondaryButton } from 'pages/media/components/MainWrapper';
-import { config } from '../miscs/config';
 // import Pagination from "./Pagination"; // footer baigaa
 
 const Grid = ({ setFocus, setImage, media, handleFolder, editFolder }) => {
@@ -11,7 +10,7 @@ const Grid = ({ setFocus, setImage, media, handleFolder, editFolder }) => {
    };
 
    const selectHandle = (data) => {
-      setImage?.(data);
+      setImage?.({ _id:data.id, ...data._source });
    };
 
    return (
@@ -49,20 +48,17 @@ const Grid = ({ setFocus, setImage, media, handleFolder, editFolder }) => {
                            <div className="edit" onClick={() => handleEdit(data)}>
                               <Svg name="edit" size="18px" />
                            </div>
-                           <article onClick={() => selectHandle(data)} className="ghost">
+                           <div onClick={() => selectHandle(data)} className="ghost">
                               <div className="image_sector">
                                  <div className="box">
                                     <img src={data._source.url} alt="img" />
                                  </div>
                               </div>
                               <div className="info_sector">
-                                 <div className="info">
-                                    <div className="name">{data._source.title}</div>
-                                    <div className="file_size">{data._source.ext} - 600✕527</div>
-                                 </div>
-                                 <div className="tag_info">{data._source.ext}</div>
+                                 <div className="name one_line">{data._source.title}</div>
+                                 <div className="file_size">{data._source.ext}</div>
                               </div>
-                           </article>
+                           </div>
                         </div>
                      ))}
                   </div>
@@ -74,7 +70,7 @@ const Grid = ({ setFocus, setImage, media, handleFolder, editFolder }) => {
                <img src="/img/media/file.svg" alt="empty_svg" />
                <h5>Мэдээлэл алга байна...</h5>
                <SecondaryButton onClick={() => setFocus({ type: 'upload', data: {} })}>
-                  <Svg name="add" color={config.mainColor} /> Шинэ файл нэмэх
+                  <Svg name="add" /> Шинэ файл нэмэх
                </SecondaryButton>
             </div>
          )}
@@ -143,12 +139,8 @@ const Container = styled.div`
                   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
                   height: 100%;
                   .image_sector {
-                     position: relative;
-                     -webkit-box-align: center;
                      align-items: center;
                      display: flex;
-                     flex-direction: row;
-                     -webkit-box-pack: center;
                      justify-content: center;
                      .box {
                         display: flex;
@@ -176,30 +168,22 @@ const Container = styled.div`
                      }
                   }
                   .info_sector {
-                     padding: 9px 12px;
+                     padding: 12px 15px;
                      display: flex;
-                     align-items: center;
+                     flex-direction:column;
+                     align-items: start;
                      justify-content: space-between;
                      background: ${(props) => props.theme.boxBackground};
                      height: auto;
-                     .info {
-                        .name {
-                           font-weight: 500;
-                           padding-bottom: 5px;
-                           color: ${(props) => props.theme.textColor};
-                        }
-                        .file_size {
-                           color: ${(props) => props.theme.lightTextColor};
-                        }
+                     width: 100%;
+                     .name {
+                        font-weight: 500;
+                        padding-bottom: 5px;
+                        color: ${(props) => props.theme.textColor};
+                        max-width: 100%;
                      }
-                     .tag_info {
-                        font-weight: 600;
-                        background-color: ${(props) => props.theme.boxBackground};
-                        padding: 5px 9px;
-                        border-radius: 4px;
+                     .file_size {
                         color: ${(props) => props.theme.lightTextColor};
-                        font-size: 12px;
-                        text-transform: uppercase;
                      }
                   }
                }
@@ -237,30 +221,30 @@ const Container = styled.div`
             align-items: center;
             padding: 12px;
             gap: 8px;
-            z-index:2;
+            z-index: 2;
             .edit {
-                position: absolute;
-                display: none;
-                top: 0px;
-                right:12px;
-                transform:translate(0%, 50%);
-                z-index: 3;
-                border: 1px solid ${(props) => props.theme.sectionBorderColor};
-                border-radius: 4px;
-                background: ${(props) => props.theme.boxBackground};
-                padding: 5px;
-                svg {
-                   border: none;
-                   path {
-                      border: none;
-                   }
-                }
-             }
-             &:hover {
-                .edit {
-                   display: block;
-                }
-             }
+               position: absolute;
+               display: none;
+               top: 0px;
+               right: 12px;
+               transform: translate(0%, 50%);
+               z-index: 3;
+               border: 1px solid ${(props) => props.theme.sectionBorderColor};
+               border-radius: 4px;
+               background: ${(props) => props.theme.boxBackground};
+               padding: 5px;
+               svg {
+                  border: none;
+                  path {
+                     border: none;
+                  }
+               }
+            }
+            &:hover {
+               .edit {
+                  display: block;
+               }
+            }
             .icon {
                width: fit-content;
                background: #eaf5ff;
@@ -268,7 +252,7 @@ const Container = styled.div`
                border-radius: 4px;
             }
             .info {
-                width:100%;
+               width: 100%;
                h5 {
                   margin: 0;
                   color: ${(props) => props.theme.textColor};

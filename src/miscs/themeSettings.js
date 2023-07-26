@@ -30,6 +30,7 @@ export const getThemeSettings = (darkMode) => {
         fs5: '20px',
         fs6: '24px',
         xl: '30px',
+        oneLineText:"",
     };
 };
 

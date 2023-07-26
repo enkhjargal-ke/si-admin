@@ -2,25 +2,17 @@ import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import axios from 'axios';
 import { useLoad } from '../context/MediaCtx';
+import RouteHead from '../miscs/RouteHead';
 import { SecondaryButton, PrimaryButton } from 'pages/media/components/MainWrapper';
 // import messageAlert from "miscs/MessageAlert";
 
-const Folder = ({ setFocus, focus }) => {
-   const { useLoading, webId, folders, jwt, mainUrl } = useLoad();
-   const [state, setState] = useState({ path: 'home', name: '' });
-
-   const [data, setData] = useState({
-      paths: [
-         {
-            path: '',
-            order: '',
-         },
-      ],
-   });
-
+const Folder = ({ setFocus, focus, fetchBody }) => {
+   const { useLoading, webId, jwt, mainUrl } = useLoad();
+   const [ newFolder, setNewFolder ] = useState({ path:'', order:'' })
+ 
    useEffect(() => {
       if (focus.data?.key) {
-         setState((prev) => ({ ...prev, name: focus.data?.key }));
+         setNewFolder({ path:focus.data?.key });
       }
    }, []);
 
@@ -35,42 +27,30 @@ const Folder = ({ setFocus, focus }) => {
             await axios({
                url: `${mainUrl}/image/deleteFolderWithImages`,
                method: 'delete',
-               data: { paths: [{ path: focus.data.key, order: 1 }] },
+               data: { paths: [{ path: focus.data.key, order: fetchBody.paths?.length + 1 }] },
                headers: token.headers,
             });
          } else {
+            if(!newFolder.path && newFolder.path === "") return window.alert('Хавтасны нэр оруулна уу')
+               
             if (focus.data?.key) {
-               await axios.put(`${mainUrl}/image/updateFolder`, { path: state.name, paths:[{ path:focus.data?.key, order:1 }] }, token);
+               await axios.put(`${mainUrl}/image/updateFolder`, { path: newFolder.path, paths:[{ path:focus.data?.key, order:fetchBody.paths?.length + 1 }] }, token);
             } else {
-               await axios.post(`${mainUrl}/image/newFolder`, { ...data }, token);
+               await axios.post(`${mainUrl}/image/newFolder`, { paths: [ ...fetchBody.paths, newFolder ] }, token);
             }
          }
-         // messageAlert("Амжилттай хадгалагдлаа")
          setFocus({ _uploaded_back: true });
       } catch (err) {
          console.log(err);
-         // messageAlert(err)
       } finally {
          useLoading(false);
       }
    };
 
-   const onChange = (name, value) => {
-      if (name === 'name') {
-         setData({
-            paths: [
-               { path: value, order: 1 },
-               // { path: 'cards', order: 1 },
-               // { path: 'its nest 2', order: 2 },
-            ],
-         });
-      }
 
-      setState((prev) => ({ ...prev, [name]: value }));
+   const onChange = (value) => {
+      setNewFolder({ path:value, order:fetchBody.paths?.length + 1 })
    };
-
-   // console.log(folders, "^^^folders")
-   // console.log(data, "^^^data")
 
    return (
       <Container>
@@ -82,31 +62,19 @@ const Folder = ({ setFocus, focus }) => {
                   </div>
                </div>
             )}
-            <div className="body">
+            
+            <div className="inp_body">
+               <RouteHead fetchBody={fetchBody}/>
                <div className="input-wrap">
                   <label>Хавтасны нэр</label>
                   <input
                      type="text"
-                     name="name"
-                     onChange={(event) => onChange(event.target.name, event.target.value)}
+                     onChange={(event) => onChange(event.target.value)}
                      //  disabled={!!focus.data?.key}
-                     required
+                     // required
                      // value={focus.data ? focus.data?.key : state.name}
-                     value={state.name}
+                     value={newFolder.path}
                   />
-               </div>
-               <div className="input-wrap">
-                  <label>Хавтасны байршил</label>
-                  <select onChange={(event) => onChange('path', event.target.value)} value={state.path ?? ``}>
-                     <option value="home">Задгай</option>
-                     {folders.map((el, ind) => {
-                        return (
-                           <option key={ind} value={el.key} name={el.key}>
-                              {el.key}
-                           </option>
-                        );
-                     })}
-                  </select>
                </div>
             </div>
          </div>
@@ -147,10 +115,11 @@ const Container = styled.div`
          }
       }
    }
-   .body {
+   .inp_body {
       display: flex;
+      flex-direction:column;
       padding: 30px;
-      align-items: center;
+      align-items: start;
       gap: 15px;
       background: ${(props) => props.theme.boxBackground};
       .input-wrap {

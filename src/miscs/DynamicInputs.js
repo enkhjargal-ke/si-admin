@@ -26,10 +26,11 @@ const DateRender = (date) => {
 
 // }
 
+// width ogj table iin hargadatsiig ynzal
 // zas bugdiin 2 object iig salgaj tsegtsleh 
 export const tableAddition = {
-   createdAt: { title: 'Үүсгэсэн огноо', key: 'createdAt', render: (item) => item.slice(1, 10) },
-   updatedAt: { title: 'Өөрчилсөн огноо', key: 'updatedAt', render: (item) => item.slice(1, 10) },
+   createdAt: { title: 'Үүсгэсэн огноо', key: 'createdAt', render: (item) => item?.slice(0, 19) },
+   updatedAt: { title: 'Өөрчилсөн огноо', key: 'updatedAt', render: (item) => item?.slice(0, 19) },
    status: { title: 'Төрөл', key: 'status', render: (item) => item },
 };
 

@@ -15,3 +15,8 @@ export const titles = {
     folder: "Хавтас үүсгэх",
     move: "Зөөх"
 }
+
+export const ST = {
+    home:'Нүүр'
+}
+

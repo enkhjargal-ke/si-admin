@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 const Context = React.createContext();
 
-export const CustomContext = ({ children,jwt, webId, folders, mainUrl }) => {
+export const CustomContext = ({ children, jwt, webId, mainUrl }) => {
     const [loading, setLoading] = React.useState(false);
 
     const mainLoadH = (cond, infinite) => {
@@ -15,7 +15,7 @@ export const CustomContext = ({ children,jwt, webId, folders, mainUrl }) => {
     }
 
     return (
-        <Context.Provider value={{ useLoading: mainLoadH, jwt, loading, webId, folders, mainUrl }} >
+        <Context.Provider value={{ useLoading: mainLoadH, jwt, loading, webId, mainUrl }} >
             {children}
         </Context.Provider>
     );

@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import axios from "axios";
+import RouteHead from "../miscs/RouteHead";
 import { PrimaryButton } from "pages/media/components/MainWrapper"
 import { useLoad } from "../context/MediaCtx";
 
-const Detail = ({ focus, setFocus }) => {
+const Detail = ({ focus, setFocus, fetchBody }) => {
     const [ image, setImage ] = useState({ title:"", alt:"" })
-    const { useLoading, webId, folders, jwt, mainUrl } = useLoad()
-    const saveClick = () => {
-        // setFocus({ type:'upload', data:focus.data })
-    }
+    const { useLoading, webId, jwt, mainUrl } = useLoad()
+    // const saveClick = () => {
+    //     // setFocus({ type:'upload', data:focus.data })
+    // }
 
     useEffect(() =>{
         if(focus.data._source){
@@ -17,7 +18,7 @@ const Detail = ({ focus, setFocus }) => {
         }
     },[])
 
-    const handleSubmit = async (props, status) => {
+    const handleSubmit = async ( props, status ) => {
         const token = { headers: { Authorization: `Bearer ${jwt}`, webId: webId} }
         useLoading(true)
         try {
@@ -26,7 +27,6 @@ const Detail = ({ focus, setFocus }) => {
             }else{
                 await axios.put(`${mainUrl}/image/updateImage`, props, token);
             }
-            // messageAlert("Амжилттай хадгалагдлаа")
             setFocus({ _uploaded_back:true })
         } finally {
             useLoading(false)
@@ -38,7 +38,7 @@ const Detail = ({ focus, setFocus }) => {
     }
 
     return (
-        <Container >
+        <Container>
             <div className="main">
                 <div className="main-detail">
                     <div className="left">
@@ -52,18 +52,16 @@ const Detail = ({ focus, setFocus }) => {
                     </div>
                     <div className="right">
                         <div className="input-wrap">
-                            <label>Файлын нэр</label>
+                            <div className="custom">Файлын нэр</div>
                             <input onChange={onChange} type="text" required name="title" value={image.title} />
                         </div>
                         <div className="input-wrap">
-                            <label>Файл устгагдсан үед харагдах текст</label>
+                            <div className="custom">Файл устгагдсан үед харагдах текст</div>
                             <input onChange={onChange} type="text" value={image.alt} name="alt" required />
                         </div>
                         <div className="input-wrap">
-                            <label>Файлын байршил</label>
-                            {/* <select defaultValue="">
-                                <option selected>Media Library</option>
-                            </select> */}
+                            <div className="custom">Файлын байршил</div>
+                            <RouteHead fetchBody={fetchBody}/>
                         </div>
                     </div>
                 </div>
@@ -142,11 +140,15 @@ const Container = styled.div`
             gap: 30px;
             .input-wrap{
                 width: 100%;
+                .custom{
+                    margin-bottom:8px;
+                    color:${props => props.theme.textColor};
+                    font-weight:600;
+                }
                 input, select{
                     width: 100%;
                     border-radius: 4px;
                     border: 1px solid ${props => props.theme.sectionBorderColor};
-                    margin-top:8px;
                     padding: 15px 20px;
                     background: ${props => props.theme.boxBackground};
                     color: ${props => props.theme.textColor};
@@ -154,10 +156,7 @@ const Container = styled.div`
                         outline: none;
                     }
                 }
-                label{
-                    color:${props => props.theme.textColor};
-                    font-weight:600;
-                }
+                
             }
         }
     }

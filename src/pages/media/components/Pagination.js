@@ -17,9 +17,9 @@ const Pagination = ({ fetchBody, setFetchBody }) => {
             <select onChange={onChange} value={fetchBody.pagination.size}>
                 <option value={10}>{10}</option>
                 {pages.map((el,ind) => {
-                    // if(fetchBody.pagination.total > el){
+                    if(fetchBody.pagination.total > el){
                         return <option key={ind}>{el}</option>
-                    // }
+                    }
                 })}
             </select>
         </div>
@@ -45,6 +45,7 @@ const Pagination = ({ fetchBody, setFetchBody }) => {
                   return (
                      <div
                         className={`frame ${ind + 1 === fetchBody.pagination.number ? 'active' : ''}`}
+                        // item={el}
                         onClick={() => setFetchBody((prev) => ({ ...prev, pagination: { ...prev.pagination, number: ind + 1 } }))}
                         key={ind}
                      >

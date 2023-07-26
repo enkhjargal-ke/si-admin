@@ -79,7 +79,7 @@ const PagesList = ({ handle, storeid, selected }) => {
                     />
                 </div>
                 <div className='button_par'>
-                    <Button loading={isLoading} htmlType="submit" type="primary" size='large' icon={<PlusOutlined />}>
+                    <Button loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>
                         {selected.type === "delete" ? "Устгах" : "Хадгалах"}
                     </Button>
                 </div>

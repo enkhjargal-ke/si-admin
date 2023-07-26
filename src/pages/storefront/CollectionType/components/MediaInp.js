@@ -21,7 +21,8 @@ const MediaInp = (props) => {
    },[typeid, props.value])
 
    const selectImage = (data) => {
-      props.onChange( props.register.name, { ...data?._source, _id:data._id  })
+      console.log(data,"data------------------->")
+      props.onChange( props.register.name, data)
       setMediaOpen(false);
    };
 

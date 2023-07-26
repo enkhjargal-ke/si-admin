@@ -33,7 +33,6 @@ const CollectionType = () => {
       isLoading: loading,
       isRefetching,
       isSuccess,
-      isError,
       data = {},
    } = useQuery({
       queryKey: ['collection', typeid],

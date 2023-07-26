@@ -10,7 +10,7 @@ const MediaLibrary = () => {
     const ctx = useContext(CustomThemeContextProvider)
     const { accessToken } = useAuth()
     const { storeid } = useParams()
-    return <Container><MediaIndex dark={ctx} accessToken={accessToken} page={true} webId={storeid} /></Container> 
+    return <Container><MediaIndex theme={ctx} accessToken={accessToken} page={true} webId={storeid} /></Container> 
 }
 
 export default MediaLibrary

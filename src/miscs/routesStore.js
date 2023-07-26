@@ -24,10 +24,17 @@ const groups = {
 
 export default [
     { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
-
-    {   name: 'Контент бэлдэх',  contenttype: true, path: 'content-manager', icon: FaLeaf, group:"",
+    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: "",
         subMenu: [
             { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
+            { name: 'Үндсэн тохиргоо', path: 'setting', icon: AiOutlineUser, Component:Websettings },
+            { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn`, icon: RiDragDropLine, Component:Builder },
+        ]
+    },
+    {   name: 'Контент бэлдэх',  contenttype: true, path: 'content-manager', icon: FaLeaf,  group:groups.plugin,
+        subMenu: [
+            // { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
+            // { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
             { name: '#',  path: ':typeid',  Component:CollectionTypes },
             { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
@@ -42,12 +49,7 @@ export default [
         ]
     },
     { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:MediaLibrary, group:groups.plugin },
-    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: groups.plugin,
-        subMenu: [
-            { name: 'Вэбийн үндсэн тохиргоо', path: '', icon: AiOutlineUser, Component:Websettings },
-            { name: 'Вэб сайт editor', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn`, icon: RiDragDropLine, Component:Builder },
-        ]
-    },
+   
     {
         name: 'Тохиргоо', path: 'settings', icon: IoMdSettings, group: groups.general,
         subMenu: [

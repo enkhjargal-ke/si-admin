@@ -16,11 +16,11 @@ const Container = styled.div`
     width:100%;
     align-items:center;
     justify-content:center;
-    gap:12px;
+    gap:7px;
     .action{
         cursor:pointer;
         svg{
-            // color:${props => props.theme.textColor};
+            color:${props => props.theme.lightTextColor};
             font-size:18px;
         }
         &:hover{

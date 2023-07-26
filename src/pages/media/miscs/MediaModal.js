@@ -1,7 +1,6 @@
 import React from "react";
 import styled, { keyframes } from "styled-components";
 import Svg from "./svg";
-import { config } from "./config";
 
 const Modal = (props) => {
 
@@ -13,7 +12,7 @@ const Modal = (props) => {
                 <div className="main-content">
                     <div className="title">
                         <div className="text">{props.title ?? `Медиа файл`}</div>
-                        <div className="close" onClick={props.onCancel}><Svg name="close" color={config.textColor} /></div>
+                        <div className="close" onClick={props.onCancel}><Svg name="close" color="textColor" /></div>
                     </div>
                     {props.children}
                 </div>
