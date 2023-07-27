@@ -2,10 +2,24 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import CheckboxComponent from 'components/library/Checkbox';
 import { IoIosArrowDown } from 'react-icons/io';
+import request from 'miscs/request';
+import { useMutation } from '@tanstack/react-query';
 import { BiSearchAlt } from 'react-icons/bi';
 
-const TableMiscs = ({ columns, setColumns }) => {
+const TableMiscs = ({ columns, setColumns, storeid, typeid, handleCollectionData, childData }) => {
    const [showOpen, setShowOpen] = useState(false);
+   const [ search, setSearch ] = useState('')
+   const { mutate } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.elasticsearch,
+            url: `/collection/cd/searchCd`,
+            headerBody: { webId: storeid },
+            body: body,
+            method: 'post',
+            restype: 'elastic',
+         }),
+   });
 
    const handleClickOutside = (e) => {
       if (
@@ -25,26 +39,51 @@ const TableMiscs = ({ columns, setColumns }) => {
    }, []);
 
    const onChange = (event, key) => {
-      setColumns(prev => prev.map((item) => ({ ...item, visible: key === item.key ? event.target.checked : item.visible })   ));
+      setColumns((prev) => prev.map((item) => ({ ...item, visible: key === item.key ? event.target.checked : item.visible })));
    };
+
+   const searchHandle = (e) => {
+      e.preventDefault()
+      if(search.length === 0){
+         handleCollectionData(childData, false)
+      }else{
+         handleCollectionData([], true)
+         mutate({ value:search, ctIds:[typeid] }, {
+            onSuccess: (res) => {
+               handleCollectionData(res, false)
+            },
+            onError: () =>{
+               handleCollectionData(childData, false)
+            }
+            // onSettled: () => handleCollectionData(res, false),
+         });
+      }
+   };
+
+   const onChangeSearch = (e) =>{
+      setSearch(e.target.value)
+      if(e.target.value.length <= 1){
+         handleCollectionData(childData, false)
+      }
+   }
 
    return (
       <TableHeader>
          <div className="filter_par">
-            <div className="search_btn">
-               <BiSearchAlt /> <input className="input_search" placeholder="Хайх..." />
-            </div>
+            <form onSubmit={searchHandle} className="search_btn">
+               <BiSearchAlt /> <input type='search' onChange={onChangeSearch} value={search} className="input_search" placeholder="Хайх..." />
+            </form>
          </div>
          <div className="handle_par">
             <div className="column_show">
                <div onClick={() => setShowOpen((prev) => !prev)} className="input_item">
-                  <span>Сонгогдсон-{columns?.length}</span> <IoIosArrowDown />
+                  <span>Сонгогдсон-{columns.filter((item) => item.visible)?.length}</span> <IoIosArrowDown />
                </div>
                {showOpen && (
                   <div className="select_option">
                      {columns?.map((item, ind) => {
                         return (
-                           <label  key={ind} htmlFor={ind} className="selected_text">
+                           <label key={ind} htmlFor={ind} className="selected_text">
                               <CheckboxComponent checked={item.visible} onChange={(e) => onChange(e, item.key)} id={ind} size="large" />{' '}
                               <div className="one_line custom_item">{item.title}</div>{' '}
                            </label>
@@ -93,10 +132,10 @@ const TableHeader = styled.div`
             display: flex;
             gap: 15px;
             background-color: ${(props) => props.theme.boxBackground};
-            padding: 7px 14px;
+            padding: 7px 15px;
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
             border-radius: 4px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             svg {

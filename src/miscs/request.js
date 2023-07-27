@@ -28,12 +28,7 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
                     return reject?reject(res):res.data
                 }
             }else{
-                if(res.data.success){
-                    return resolve?resolve(res.data.data):res.data.data
-                }else{
-                    messageAlert(res.data.message, 'error')
-                    return reject?reject(res.data):res.data
-                }
+                return resolve?resolve(res.data.data):res.data.data
             }
         }catch(e){
             if(restype === "elastic"){
@@ -66,7 +61,7 @@ export const afterSuccess = (props) =>{
 }
 
 export const useReFetch = (querykey, spec) =>{
-    queryClient.refetchQueries({ queryKey: [querykey, spec??undefined] })
+    queryClient.refetchQueries({ queryKey: [querykey, spec??undefined] },)
     messageAlert('Хүсэлт амжилттай')
 }
 

@@ -9,16 +9,23 @@ import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'miscs/request';
 import { HiCheck } from 'react-icons/hi';
-import DynamicInputs, { HtmlToText } from 'miscs/DynamicInputs';
+import CD, { HtmlToText } from 'pages/storefront/CollectionType/components/assets/CD';
 import Button from 'components/library/Button';
 import { saveType, saveTypeAsset } from 'miscs/enums';
 import { useForm } from 'react-hook-form';
 
+
+//** 1. state changes sonsdogoo boliul, 2. 1egneend oruul, 3. medeelel hadgalaad neeltteigeer ni butsdag bol
+
 const _blank = ['', null, 'null', undefined, 'undefined', false];
 
 const addType2 = (data, field, state) => {
+   let obj = {}
    const found = data?._source?.fields?.find((item) => item.key === field);
-   return { ...found, value: { [found?.type]: state[field] } };
+   if(found?.type === "richtext"){
+      obj['text'] = HtmlToText(state[field])
+   }
+   return { ...found, value: { [found?.type]: state[field], ...obj } };
 };
 
 const filterArr = (item) => {
@@ -88,14 +95,13 @@ const HandleContent = () => {
    const state = watch();
 
    useEffect(() => {
-      const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: DynamicInputs[v.type]?.defaultValue }), {});
+      const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
       if (handle !== 'create') {
          let object = final;
          collcectionData?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
          reset({ ...object, __default: structuredClone(object) });
       } else {
-         //DynamicInputs[v.type]?.defaultValue
-         reset({ ...final, __default: Object.freeze(structuredClone(final)) });
+         reset({ ...final, __default: structuredClone(final)});
       }
    }, [dataFetched, handle, isFetched, isRefetching]);
 
@@ -130,7 +136,7 @@ const HandleContent = () => {
    const setChange = (name, data, type) => {
       if (type === 'richtext') {
          if (HtmlToText(data) === null) {
-            data = DynamicInputs[type]?.defaultValue;
+            data = CD[type]?.defaultValue;
          }
       }
       setValue(name, type === 'date' ? data?.$d : data);
@@ -159,9 +165,9 @@ const HandleContent = () => {
          <WrapperBox padding="25px" className="wrap_box">
             {
                data?._source?.fields.map((el, ind) => {
-                  const Find = Object.keys(DynamicInputs).find((item) => DynamicInputs[item].type === el.type);
+                  const Find = Object.keys(CD).find((item) => item === el.type);
                   if (!Find) return null;
-                  const Final = DynamicInputs[Find];
+                  const Final = CD[Find];
                   return (
                      <React.Fragment key={ind}>
                         {el.type === 'richtext' ? (

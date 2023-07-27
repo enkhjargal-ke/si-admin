@@ -3,10 +3,10 @@ import Header from 'components/layouts/Header';
 import { WrapperBox } from 'miscs/elements/Styles';
 import { StoreCardStyle } from 'pages/general/LandingPage/index';
 import React, { useEffect, useState } from 'react';
-import HandleCollection from 'pages/storefront/CollectionType/handle/HandleCollection';
+import HandleCollection from 'pages/storefront/CollectionType/collectiontype/HandleCollection';
 import { VscAdd } from 'react-icons/vsc';
 import { IoMdAdd } from 'react-icons/io';
-import SelectComponent from 'pages/storefront/CollectionType/handle/SelectComponent';
+import SelectComponent from 'pages/storefront/CollectionType/collectiontype/SelectComponent';
 import styled from 'styled-components';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'miscs/request';
@@ -19,9 +19,9 @@ import { ActionButtons } from 'components/TableActions';
 import { HeadTitle } from 'miscs/elements/Styles';
 import { RiAddLine } from 'react-icons/ri';
 import { MdEdit } from 'react-icons/md';
-import DynamicInputs from 'miscs/DynamicInputs';
 import { IoMdCheckmark } from 'react-icons/io';
 import Button from 'components/library/Button';
+import CT from 'pages/storefront/CollectionType/components/assets/CT';
 
 const initial = { name: null, fields: [] };
 
@@ -151,8 +151,8 @@ const CollectionType = () => {
          <Modal
             title={
                <ModalHeader>
-                  <img src={DynamicInputs[selectedInp?.data?.type]?.icon} alt="svgs" className="mdl_img" />
-                  {DynamicInputs[selectedInp?.data?.type]?.title}
+                  <img src={CT[selectedInp?.data?.type]?.icon} alt="svgs" className="mdl_img" />
+                  {CT[selectedInp?.data?.type]?.title}
                </ModalHeader>
             }
             width={500}
@@ -305,7 +305,7 @@ const columns = [
       render: (item, data) => {
          return (
             <Render>
-               <img src={DynamicInputs[data.type]?.icon} alt="icon" />
+               <img src={CT[data.type]?.icon} alt="icon" />
                {item}
             </Render>
          );

@@ -6,16 +6,16 @@ import { IoMdSettings } from "react-icons/io"
 import { FaLeaf } from "react-icons/fa"
 import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
-const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/handle/index"));
-const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/handle/PushRoute"));
+const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
+const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/PushRoute"));
 const MediaLibrary = React.lazy(() => import("pages/MediaLibrary"));
 const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
 const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
 const Dashboard = React.lazy(() => import("pages/storefront/Dashboard"));
 const Builder = React.lazy(() => import("pages/storefront/builder/Index"));
-const CollectionTypes = React.lazy(() => import("pages/storefront/CollectionType/exist/index"));
-const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/exist/HandleContent"));
+const CollectionTypes = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
+const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/HandleContent"));
 
 const groups = {
     general: "Ерөнхий",

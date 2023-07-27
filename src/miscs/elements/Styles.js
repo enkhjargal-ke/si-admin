@@ -151,7 +151,11 @@ export const WrapperBox = styled.div`
   tbody{
     .flex_center{
       text-align:center;
+      padding:10px !important;
     }
+  }
+  .min_width_text{
+    min-width:200px;
   }
   
   .ant-table-thead{

@@ -16,22 +16,22 @@ export const RenderImage = (image) =>{
 }
 
 const Container = styled.div`
-    width:38px;
-    height:38px;
+    width:32px;
+    height:32px;
     position:relative;
     border-radius:50%;
     ${props=>props.url ? ``:`padding:0px;`}
     .zoom_image{
         border-radius:50%;
         transition:all 0.12s ease;
-        width:50px;
-        height:50px;
+        width:60px;
+        height:60px;
         position:absolute;
         top: 0%;
         left: 50%;
-        transform: translate(-50%, -70%);
-        z-index:100;
-        opacity:0;
+        transform: translate(-50%, -100%) scale(0);
+        z-index:1000;
+        opacity:1;
     }
     img{
         ${props=>props.url ? `border-radius:50%;`:`opacity:0.6;`}
@@ -39,12 +39,13 @@ const Container = styled.div`
         height:100%;
         object-fit:cover;
     }
-    .hover_img{
-        &:hover ~ .zoom_image{
-            width:120px;
-            height:120px;
-            top: -100%;
-            opacity:1;
-        }
-    }
+    // .hover_img{
+    //     &:hover ~ .zoom_image{
+    //         width:120px;
+    //         height:120px;
+    //         z-index:1000;
+    //         transform: translate(-50%, -110%) scale(1);
+    //         opacity:1;
+    //     }
+    // }
 `

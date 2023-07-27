@@ -9,7 +9,7 @@ import List from "./List";
 import { useLoad } from "../context/MediaCtx";
 import Pagination from "./Pagination";
 
-const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fetchBody }) => {
+const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fetchBody, setData, renderData }) => {
     const { loading:globLoading } = useLoad()
     const [ grid, setGrid ] = useState(false)
 
@@ -35,14 +35,15 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fe
     let props = { setFocus, setImage, media: data??{}, handleFolder, editFolder }
 
     // if(page && globLoading) return <Loading local={true} />
-    // console.log(fetchBody)
 
     return (
         <Container>
             {page ? <PageHead setFocus={setFocus} /> : <ModalHead setFocus={setFocus} />}
 
             <div className={`${!page && `body2`}`}>
-                <div className="route_head">
+                <Filter toggleClass={toggleClass} grid={grid} fetchBody={fetchBody} setData={setData} renderData={renderData} />
+
+                {!data?.search && <div className="route_head">
                     {fetchBody.paths.length !== 0 &&<><div onClick={() =>setFetchBody(prev=>({ ...prev, paths:[] }))} className="text">{ST['home']}</div>
                     <span className="slash">/</span></> }
                     {fetchBody.paths?.map((el, ind) =>{
@@ -53,24 +54,13 @@ const MainWrapper = ({ setImage, setFocus, data, page, loading, setFetchBody, fe
                             </React.Fragment>
                         )
                     })}
-                </div>
-                
-                <Filter toggleClass={toggleClass} grid={grid} />
-                {/* <div className="body">
-                    {selected?.length > 0 &&
-                        <div className="checkbox-wrap">
-                            <p><b>{selected?.length}</b> файл сонгогдсон байна.</p>
-                            <DeleteButton>Устгах</DeleteButton>
-                            <Button onClick={() => setFocus({ type: 'move'})}>Move</Button>
-                        </div>
-                    }
-                </div> */}
+                </div>}
             </div>
-            {/* setDetail, setDetailInfo, detailInfo, */}
+            
             <div className={`${!page && `main`}`}>
                 <div className={`${!page && `media-modal`}`}>
                     {(page && globLoading) ? <Loading local={true} /> : loading ? <Loading local={true} /> : grid ? <List {...props} /> : <Grid {...props} />}
-                    <Pagination fetchBody={fetchBody} setFetchBody={setFetchBody} />
+                    { fetchBody.size < fetchBody.total  && <Pagination fetchBody={fetchBody} setFetchBody={setFetchBody} />}
                 </div>
             </div>
 
@@ -87,7 +77,7 @@ export default MainWrapper
 
 const Container = styled.div`
     .route_head{
-        margin-bottom:8px;
+        margin-bottom:15px;
         display:flex;
         align-items:center;
         margin-left:-12px;

@@ -22,7 +22,8 @@ const mainUrl = window.urls.elasticsearch
 const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, theme }) => {
    const [loading, setLoading] = useState(false); // use global load
    const [focus, setFocusState] = useState(initial);
-   const [data, setData] = useState({});
+   const [ data, setData] = useState({});
+   const [ renderData, setRenderData ] = useState({})
    // , sort: { column: "createdAt", order:'0' }
    const [fetchBody, setFetchBody] = useState({ paths: [], pagination: { size: 10, number: 1 } });
 
@@ -40,15 +41,21 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, theme 
 
    KeyPress('Escape', setFocus, { _back: true });
 
-   const fetch = async () => {
+   const fetch = async (prop) => {
       setLoading(true);
-
       const token = { headers: { Authorization: `Bearer ${accessToken}`, webId: webId } };
       // pagination: { size: size, number: number }
       try {
-         const res = await axios.post(`${mainUrl}/image/list`, fetchBody, token);
-         setData(res.data.data);
-         setFetchBody((prev) => ({ ...prev, pagination: res.data.data.images?.pagination }));
+         if(prop?.search){
+            const res = await axios.post(`${mainUrl}/image/search`, {search:prop.search}, token);
+            setData({ images:{ data:res.data.data }, search:prop.search });
+         }else{
+            const res = await axios.post(`${mainUrl}/image/list`, fetchBody, token);
+            setData(res.data.data);
+            setRenderData(res.data.data)
+            setFetchBody((prev) => ({ ...prev, pagination: res.data.data.images?.pagination }));
+         }
+         
       } catch (err) {
          console.log(err, 'err');
       } finally {
@@ -71,10 +78,10 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, theme 
             if (!focus._uploaded_back) {
                onCancel?.(false);
             } else {
-               fetch();
+               fetch(data);
             }
          } else if (page && focus._uploaded_back) {
-            fetch();
+            fetch(data);
          }
       }).then(setFocusState(initial));
    }, [focus._back, focus._uploaded_back]);
@@ -82,7 +89,7 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, theme 
    const Details = {
       main: {
          Component: (props) => <MainWrapper {...props} />,
-         page, data, setImage, loading, setFetchBody, fetchBody,
+         page, data, setImage, loading, setFetchBody, fetchBody, setData, renderData
       },
       detail: { Component: (props) => <FileDetail {...props} />, focus, fetchBody },
       upload: { Component: (props) => <MediaUpload {...props} /> },
@@ -109,8 +116,6 @@ const MediaIndex = ({ page, setImage, onCancel, open, webId, accessToken, theme 
 };
 
 export default MediaIndex;
-
-
 
 const Container = styled.div`
    position: relative;

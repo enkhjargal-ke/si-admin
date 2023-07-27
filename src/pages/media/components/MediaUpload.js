@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { SecondaryButton, PrimaryButton } from 'pages/media/components/MainWrapper';
 import axios from 'axios';
+import ImageCard from '../miscs/ImageCard';
 import Svg from '../miscs/svg';
 import { useLoad } from '../context/MediaCtx';
 import RouteHead from '../miscs/RouteHead';
@@ -11,7 +12,7 @@ export const UploadFinal = ({ setFocus, focus, page, setImage, fetchBody }) => {
    const { useLoading, webId, jwt, mainUrl } = useLoad();
 
    const handleEdit = (data) => {
-      setFocus({ type: 'detail', data: { _source: data } });
+      setFocus({ type: 'detail', data: data });
    };
 
    const handleSubmit = async () => {
@@ -19,7 +20,7 @@ export const UploadFinal = ({ setFocus, focus, page, setImage, fetchBody }) => {
       let formData = new FormData();
       formData.append('file', focus.data.file);
       formData.append('type', focus.data.type);
-      formData.append('title', focus.data.name);
+      formData.append('title', focus.data.title);
       formData.append('alt', focus.data.alt);
       if (fetchBody.paths?.length > 0) {
          formData.append('paths', JSON.stringify(fetchBody.paths));
@@ -40,9 +41,6 @@ export const UploadFinal = ({ setFocus, focus, page, setImage, fetchBody }) => {
          } else {
             setFocus({ _uploaded_back: true });
          }
-      } catch (err) {
-         console.log(err);
-         // messageAlert(err)
       } finally {
          useLoading(false);
       }
@@ -51,44 +49,19 @@ export const UploadFinal = ({ setFocus, focus, page, setImage, fetchBody }) => {
    return (
       <ContainerFinal className="main">
          <div className="new_assets">
-            {/* <div className="top"> */}
-               {/* <h5>{images.length} {images.length == 1 && images.length > 1 ? "asset ready to upload" : "assets ready to upload"}</h5> */}
-               {/* <PrimaryButton onClick={() => setIsUploadMode(true)}>Add new assets</PrimaryButton> */}
-            {/* </div> */}
             <RouteHead fetchBody={fetchBody} />
-            <div className="files">
-               <div className="img_cards">
-                  {success.success ? (
-                     <div className="edit block">
-                        <Svg name="check" color="limegreen" size="24px" />
-                     </div>
-                  ) : (
-                     <div className="edit" onClick={() => handleEdit(focus.data)}>
-                        <Svg name="edit" size="16px" />
-                     </div>
-                  )}
-                  <article className="ghost">
-                     <div className="image_sector">
-                        <div className="box">
-                           <img src={focus.data.url} alt="img" />
-                        </div>
-                     </div>
-                     {/* ynzlana */}
-                     <div className="info_sector">
-                        <div className="info">
-                           <div className="name">{focus.data.name}</div>
-                           <div className="file_size">{focus.data.type}</div>
-                        </div>
-                     </div>
-                  </article>
-               </div>
+            <div className={`files ${success.success ? `files_success`:``} `}>
+               <ImageCard data={focus.data} handleEdit={handleEdit} />
+               {success.success && <div className='aftersuccess'>
+                  <span>Амжилттай </span> <Svg name="check" color="limegreen" size="22px" />
+               </div>}
             </div>
          </div>
 
          <div className="footer">
             <SecondaryButton onClick={() => setFocus({ _back: true })}>Цуцлах</SecondaryButton>
             {success.success ? (
-               <PrimaryButton onClick={() => setImage({ _id: success.data._id, ...success.data._source  })}>Дуусгах</PrimaryButton>
+               <PrimaryButton onClick={() => setImage({ _id: success.data._id, ...success.data._source })}>Дуусгах</PrimaryButton>
             ) : (
                <PrimaryButton onClick={() => handleSubmit()}>Хавсаргах</PrimaryButton>
             )}
@@ -96,6 +69,58 @@ export const UploadFinal = ({ setFocus, focus, page, setImage, fetchBody }) => {
       </ContainerFinal>
    );
 };
+
+
+const MediaUpload = ({ setFocus }) => {
+   const selectImage = async (file) => {
+      let filEname = file.name?.slice(0, file.name?.lastIndexOf('.'));
+      const acceptedImageTypes = ['image/gif', 'image/jpeg', 'image/png']; //'image/svg+xml' -- server error ogj baigaa
+
+      if (!acceptedImageTypes.includes(file.type)) {
+         window.alert('Зөвхөн зураг хавсаргах боломжтой');
+      } else {
+         let imageUrl = URL.createObjectURL(file);
+         const reader = new FileReader();
+         reader.readAsBinaryString(file);
+         reader.onload = function () {
+            const string = btoa(reader.result);
+            let data = { ...file, file: file, type: file.type, url: imageUrl, base64: string, alt: filEname, name: filEname, title:filEname };
+            setFocus({ type: 'finalupload', data: data });
+         };
+      }
+   };
+
+   return (
+      <Container>
+         <div className="main">
+            <div className="upload_wrap">
+               <div className="file-input">
+                  <input
+                     type="file"
+                     name="filename"
+                     accept="image/*"
+                     id="file-input"
+                     key={Math.random()}
+                     className="file-input__input"
+                     onChange={(e) => selectImage(e.target.files[0])}
+                  />
+                  <label className="file-input__label" htmlFor="file-input">
+                     <Svg name="add" />
+                     <span>Файл оруулах</span>
+                  </label>
+               </div>
+            </div>
+         </div>
+         <div className="footer">
+            <SecondaryButton onClick={() => setFocus({ _back: true })}>Цуцлах</SecondaryButton>
+         </div>
+         {/* {detail && <Detail convertFile={convertFile} setImages={setImages} detailInfo={detailInfo} setDetail={setDetail} />} */}
+      </Container>
+   );
+};
+
+export default MediaUpload;
+
 
 const ContainerFinal = styled.div`
    .new_assets {
@@ -137,164 +162,32 @@ const ContainerFinal = styled.div`
          display: flex;
          flex-wrap: wrap;
          gap: 15px;
-         .img_cards {
-            cursor: pointer;
-            grid-column: span 3 / auto;
-            width: calc((100% - 45px) / 4);
-            position: relative;
-            .edit {
-               position: absolute;
-               display: none;
-               top: 5px;
-               right: 10px;
-               z-index: 2;
-               border: 1px solid ${(props) => props.theme.sectionBorderColor};
-               border-radius: 4px;
-               background: ${(props) => props.theme.boxBackground};
-               padding: 5px;
-               svg {
-                  border: none;
-                  path {
-                     border: none;
-                  }
-               }
-            }
-            .block {
-               padding: 3px;
-               display: block;
-            }
-            &:hover {
-               .edit {
-                  display: block;
-               }
-            }
+         position:relative;
+         justify-content:space-between;
+         .aftersuccess{
+            display:flex;
+            position:absolute;
+            top:-20px;
+            right:12px;
+            background: ${(props) => props.theme.gray};
+            z-index:2;
+            padding:5px 15px;
+            font-weight:500;
+            border-radius:5px;
+            align-items:center;
+            gap:10px;
+            transform:scale(0);
+         }
 
-            .ghost {
-               background: ${(props) => props.theme.boxBackground};
-               border-radius: 4px;
-               border: 1px ${(props) => props.theme.sectionBorderColor};
-               box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-               height: 100%;
-               .image_sector {
-                  position: relative;
-                  -webkit-box-align: center;
-                  align-items: center;
-                  display: flex;
-                  flex-direction: row;
-                  -webkit-box-pack: center;
-                  justify-content: center;
-                  .box {
-                     display: flex;
-                     -webkit-box-pack: center;
-                     justify-content: center;
-                     height: 10.25rem;
-                     width: 100%;
-                     background: repeating-conic-gradient(
-                           ${(props) => props.theme.sectionBorderColor} 0%,
-                           ${(props) => props.theme.sectionBorderColor} 25%,
-                           transparent 0%,
-                           transparent 50%
-                        )
-                        50% center / 20px 20px;
-                     border-top-left-radius: 4px;
-                     border-top-right-radius: 4px;
-                     img {
-                        margin: 0px;
-                        padding: 0px;
-                        height: 100%;
-                        width: 100%;
-                        border-radius: 4px 4px 0 0;
-                        object-fit: contain;
-                     }
-                  }
-               }
-               .info_sector {
-                  padding: 9px 12px;
-                  display: flex;
-                  align-items: center;
-                  justify-content: space-between;
-                  background: ${(props) => props.theme.boxBackground};
-                  .info {
-                     max-width: 100%;
-                     .name {
-                        font-weight: 500;
-                        padding-bottom: 5px;
-                        color: ${(props) => props.theme.textColor};
-                        width: 90%;
-                        overflow: hidden;
-                        display: inline-block;
-                        text-overflow: ellipsis;
-                        white-space: nowrap;
-                     }
-                     .file_size {
-                        color: ${(props) => props.theme.lightTextColor};
-                     }
-                  }
-                  .tag_info {
-                     font-weight: 600;
-                     background-color: ${(props) => props.theme.boxBackground};
-                     padding: 5px 9px;
-                     border-radius: 4px;
-                     color: ${(props) => props.theme.lightTextColor};
-                     font-size: 12px;
-                  }
-               }
-            }
+      }
+      .files_success{
+         border:1px solid green;
+         .aftersuccess{
+            transform:scale(1);
          }
       }
    }
 `;
-
-const MediaUpload = ({ setFocus }) => {
-   const selectImage = async (file) => {
-      let filEname = file.name?.slice(0, file.name?.lastIndexOf('.'));
-      const acceptedImageTypes = ['image/gif', 'image/jpeg', 'image/png']; //'image/svg+xml' -- server error ogj baigaa
-
-      if (!acceptedImageTypes.includes(file.type)) {
-         window.alert('Зөвхөн зураг хавсаргах боломжтой');
-      } else {
-         let imageUrl = URL.createObjectURL(file);
-         const reader = new FileReader();
-         reader.readAsBinaryString(file);
-         reader.onload = function () {
-            const string = btoa(reader.result);
-            let data = { ...file, file: file, type: file.type, url: imageUrl, base64: string, alt: filEname, name: filEname };
-            setFocus({ type: 'finalupload', data: data });
-            // setImages([{ url: imageUrl, base64: string, name: file.name, type: file.type, size: file.size, alt: '' }])
-         };
-      }
-   };
-
-   return (
-      <Container>
-         <div className="main">
-            <div className="upload_wrap">
-               <div className="file-input">
-                  <input
-                     type="file"
-                     name="filename"
-                     accept="image/*"
-                     id="file-input"
-                     key={Math.random()}
-                     className="file-input__input"
-                     onChange={(e) => selectImage(e.target.files[0])}
-                  />
-                  <label className="file-input__label" htmlFor="file-input">
-                     <Svg name="add" />
-                     <span>Файл оруулах</span>
-                  </label>
-               </div>
-            </div>
-         </div>
-         <div className="footer">
-            <SecondaryButton onClick={() => setFocus({ _back: true })}>Цуцлах</SecondaryButton>
-         </div>
-         {/* {detail && <Detail convertFile={convertFile} setImages={setImages} detailInfo={detailInfo} setDetail={setDetail} />} */}
-      </Container>
-   );
-};
-
-export default MediaUpload;
 
 const Container = styled.div`
    .main {

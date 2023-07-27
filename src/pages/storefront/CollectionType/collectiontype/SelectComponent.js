@@ -1,13 +1,13 @@
 import React from 'react';
 import styled from 'styled-components';
 import Field from '../../components/Field';
-import DynamicInputs from 'miscs/DynamicInputs';
+import CT from 'pages/storefront/CollectionType/components/assets/CT';
 
 const SelectComponent = ({ setTypeModal, setSelectedInp }) => {
    return (
       <Container>
          <div className="component-wrap">
-            {Object.keys(DynamicInputs).map((instance, i) => (
+            {Object.keys(CT).map((instance, i) => (
                <div
                   onClick={() => {
                      setSelectedInp((prev) => ({ ...prev, isOpen: false, data: { type: instance } }));
@@ -16,7 +16,7 @@ const SelectComponent = ({ setTypeModal, setSelectedInp }) => {
                   className="component"
                   key={i}
                >
-                  <Field data={DynamicInputs[instance]} />
+                  <Field data={CT[instance]} />
                </div>
             ))}
          </div>

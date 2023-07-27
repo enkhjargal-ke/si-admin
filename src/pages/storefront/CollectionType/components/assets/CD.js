@@ -1,0 +1,85 @@
+import TextInput from 'components/Inputs/TextInput';
+import DateInput from 'components/Inputs/DateInput';
+// import SwitchComponent from 'components/Inputs/SwitchInput';
+import { RenderImage } from 'pages/storefront/CollectionType/components/RenderColumns';
+// import TextArea from 'components/Inputs/TextAreaInput'
+import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
+import NumberInput from 'components/Inputs/NumberInput';
+import RichText from 'pages/storefront/CollectionType/components/RichText';
+import SelectInp from 'pages/storefront/CollectionType/components/SelectInp';
+import Status from 'pages/storefront/CollectionType/components/Status';
+
+export const HtmlToText = (html) => {
+   var text = html?.replace(/(<([^>]+)>)/g, '');
+   if (text?.replace(/\s/g, '').length === 0) {
+      return null;
+   } else {
+      return text;
+   }
+};
+
+
+
+const DateRender = (date) => {
+   // return new Date(date)
+   return date ? date?.slice(0, 10) : '';
+};
+
+export const tableAddition = {
+   createdAt: { title: 'Үүсгэсэн огноо', key: 'createdAt', render: (item) => item?.slice(0, 19), ellipsis: true },
+   updatedAt: { title: 'Өөрчилсөн огноо', key: 'updatedAt', render: (item) => item?.slice(0, 19), ellipsis: true },
+   status: { title: 'Төрөл', key: 'status', render: (item) => Status(item), width: `120px`, },
+};
+{
+   /* <span>
+   {roles.map((item, ind) => {
+      let color = item.name !== 'web-owner' ? 'geekblue' : 'green';
+      return (
+         <Tag color={color} key={ind}>
+            {item.name.toUpperCase()}
+         </Tag>
+      );
+   })}
+</span>; */
+}
+export default {
+   text: {
+      Component: TextInput,
+      defaultValue: '',
+      ellipsis: true,
+      className:"min_width_text",
+      // width: `200px`,
+      // render: (item) => RenderText(item)
+   },
+   richtext: {
+      Component: RichText,
+      defaultValue: '<p><br></p>',
+      // defaultValue: null,
+      ellipsis: true,
+      render: (item) => HtmlToText(item),
+   },
+   float: {
+      Component: NumberInput,
+      defaultValue: null,
+      ellipsis: true,
+   },
+   date: {
+      Component: DateInput,
+      defaultValue: null,
+      render: (item) => DateRender(item),
+      // width: `120px`,
+      ellipsis: true,
+   },
+   media: {
+      className: 'flex_center',
+      Component: MediaInp,
+      render: (item) => RenderImage(item),
+      width: `100px`,
+      ellipsis: true,
+   },
+   category: {
+      Component: SelectInp,
+      defaultValue: undefined,
+      ellipsis: true,
+   },
+};

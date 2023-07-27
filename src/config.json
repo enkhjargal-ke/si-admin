@@ -4,5 +4,4 @@
     "builder": "https://www.builder.siro.mn",
     "elasticsearch":"https://content-service.siro.mn",
     "_elasticsearch":"http://192.168.230.160:3003"
-
 }

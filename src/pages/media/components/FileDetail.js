@@ -8,28 +8,27 @@ import { useLoad } from "../context/MediaCtx";
 const Detail = ({ focus, setFocus, fetchBody }) => {
     const [ image, setImage ] = useState({ title:"", alt:"" })
     const { useLoading, webId, jwt, mainUrl } = useLoad()
-    // const saveClick = () => {
-    //     // setFocus({ type:'upload', data:focus.data })
-    // }
 
     useEffect(() =>{
-        if(focus.data._source){
-            setImage({ _id: focus.data._id, ...focus.data._source })
-        }
-    },[])
+        if(focus.data?.url){ setImage(focus.data) }
+    },[focus.data?.url])
 
     const handleSubmit = async ( props, status ) => {
-        const token = { headers: { Authorization: `Bearer ${jwt}`, webId: webId} }
-        useLoading(true)
-        try {
-            if(status === 'delete'){
-                await axios({ url:`${mainUrl}/image/deleteImage`, method:'delete', data:{ _id: props._id }, headers: token.headers })
-            }else{
-                await axios.put(`${mainUrl}/image/updateImage`, props, token);
+        if(!props._id){
+            setFocus({ type: 'finalupload', data: image });
+        }else{
+            const token = { headers: { Authorization: `Bearer ${jwt}`, webId: webId} }
+            useLoading(true)
+            try {
+                if(status === 'delete'){
+                    await axios({ url:`${mainUrl}/image/deleteImage`, method:'delete', data:{ _id: props._id }, headers: token.headers })
+                }else{
+                    await axios.put(`${mainUrl}/image/updateImage`, props, token);
+                }
+                setFocus({ _uploaded_back:true })
+            } finally {
+                useLoading(false)
             }
-            setFocus({ _uploaded_back:true })
-        } finally {
-            useLoading(false)
         }
     }
 
