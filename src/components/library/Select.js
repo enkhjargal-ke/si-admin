@@ -3,7 +3,7 @@ import { Select } from "antd"
 
 const SelectComponent = React.forwardRef(function Search(props, ref) {
   return (
-    <Select {...props} ref={ref} >{props.children}</Select>
+    <Select className={props.defaultStyle?``:'styled_select'} {...props} ref={ref} >{props.children}</Select>
   )
 });
 

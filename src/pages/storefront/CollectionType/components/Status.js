@@ -1,15 +1,17 @@
 import React from 'react';
-import { saveType } from 'miscs/enums';
+import { saveTypeAsset } from 'miscs/enums';
 import styled from 'styled-components';
 
-const Status = (item) => {
+const Status = ({ status, className}) => {
+   if(!status) return
    return (
       <StyleStatus
-         font={item === saveType.published ? `#328048` : `#0c75af`}
-         border={item === saveType.published ? `#c6f0c2` : `#b8e1ff`}
-         color={item === saveType.published ? `#eafbe8` : `#eaf5ff`}
+         font={saveTypeAsset[status].fontColor}
+         border={saveTypeAsset[status].border}
+         color={saveTypeAsset[status].color}
+         className={className}
       >
-         {item===saveType.published?`Нээлттэй`:`Хаалттай`}
+         {saveTypeAsset[status].statusText}
       </StyleStatus>
    );
 };

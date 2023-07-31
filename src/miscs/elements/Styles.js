@@ -90,15 +90,6 @@ export const HeadTitle = styled.div`
     line-height: 1.25;
     color: ${props => props.theme.textColor};
     font-weight: 700;
-    // &:after {
-    //     content: "";
-    //     bottom: 0px;
-    //     left: 0px;
-    //     height: 2px;
-    //     width: 100%;
-    //     position: absolute;
-    //     background-color: ${props => props.theme.mainColor};
-    // }
   }
 `
 
@@ -176,6 +167,18 @@ export const InputStyle = styled.div`
       margin-bottom:8px;
       .req{
         color:red;
+      }
+  }
+  .ant-picker{
+    border-radius: ${props => props.theme.borderRadius};
+    background: ${props => props.theme.inputBackground};
+    border: 1px solid ${props => props.theme.inputBackground};
+    width:100%;
+    .ant-picker-input{
+      padding:5px 8px;
+    }
+     svg{
+        color:${props => props.theme.mainColor};
       }
   }
   input, .ant-input-affix-wrapper, .ant-input-number{

@@ -58,7 +58,7 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
         },
         formats: [
             "header",
-            "font",
+            // "font",
             "size",
             "bold",
             "italic",
@@ -119,17 +119,17 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
         Quill.register(ImageBlot);
 
 
-        const Font = Quill.import("formats/font");
-        Font.whitelist = [
-            "arial",
-            "comic-sans",
-            "courier-new",
-            "georgia",
-            "helvetica",
-            "Inter",
-            "lucida"
-        ];
-        Quill.register(Font, true);
+        // const Font = Quill.import("formats/font");
+        // Font.whitelist = [
+        //     "arial",
+        //     "comic-sans",
+        //     "courier-new",
+        //     "georgia",
+        //     "helvetica",
+        //     "Inter",
+        //     "lucida"
+        // ];
+        // Quill.register(Font, true);
     }
 
 
@@ -165,7 +165,7 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
         <div>
             <div id="toolbar">
                 <span className="ql-formats">
-                    <select className="ql-font">
+                    {/* <select className="ql-font">
                         <option defaultValue >Fonts</option>
                         <option value="Inter" >Inter</option>
                         <option value="arial" > Arial </option>
@@ -174,7 +174,7 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
                         <option value="georgia">Georgia</option>
                         <option value="helvetica">Helvetica</option>
                         <option value="lucida">Lucida</option>
-                    </select>
+                    </select> */}
                     <select className="ql-size" defaultValue="medium">
                         <option value="medium"  >Энгийн</option>
                         <option value="small">Жижиг</option>

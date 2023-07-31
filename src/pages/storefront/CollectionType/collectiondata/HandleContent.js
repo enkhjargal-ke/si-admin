@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo } from 'react';
+import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'miscs/MessageAlert';
-import { useLoad } from 'contexts/theme';
+// import { useLoad } from 'contexts/theme';
 // import { usePrompt } from 'miscs/useBlocker';
 import { WrapperBox, HeadTitle } from 'miscs/elements/Styles';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
@@ -13,17 +13,17 @@ import CD, { HtmlToText } from 'pages/storefront/CollectionType/components/asset
 import Button from 'components/library/Button';
 import { saveType, saveTypeAsset } from 'miscs/enums';
 import { useForm } from 'react-hook-form';
-
+import Status from './Status';
 
 //** 1. state changes sonsdogoo boliul, 2. 1egneend oruul, 3. medeelel hadgalaad neeltteigeer ni butsdag bol
 
 const _blank = ['', null, 'null', undefined, 'undefined', false];
 
 const addType2 = (data, field, state) => {
-   let obj = {}
+   let obj = {};
    const found = data?._source?.fields?.find((item) => item.key === field);
-   if(found?.type === "richtext"){
-      obj['text'] = HtmlToText(state[field])
+   if (found?.type === 'richtext') {
+      obj['text'] = HtmlToText(state[field]);
    }
    return { ...found, value: { [found?.type]: state[field], ...obj } };
 };
@@ -40,7 +40,6 @@ const filterArr = (item) => {
 // const changed = (defaults, load) => {
 //    if (load) return false;
 //    if (!defaults.__default) return false;
-
 //    if (JSON.stringify({ ...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)) {
 //       return false;
 //    } else {
@@ -48,12 +47,17 @@ const filterArr = (item) => {
 //    }
 // };
 
-
 const HandleContent = () => {
    const navigate = useNavigate();
-   const { useLoading } = useLoad();
+   // const { useLoading } = useLoad();
    const { handle, typeid, storeid } = useParams();
-   const { register, watch, formState: { errors }, setValue, reset} = useForm();
+   const {
+      register,
+      watch,
+      formState: { errors },
+      setValue,
+      reset,
+   } = useForm();
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
@@ -65,6 +69,7 @@ const HandleContent = () => {
             restype: 'elastic',
          }),
    });
+
    const { data, isFetched } = useQuery({
       queryKey: ['collection', typeid],
       queryFn: () =>
@@ -78,7 +83,11 @@ const HandleContent = () => {
          }),
    });
 
-   const { data: collcectionData, isFetched: dataFetched, isRefetching, refetch } = useQuery({
+   const {
+      data: collcectionData,
+      isRefetching,
+      refetch,
+   } = useQuery({
       queryKey: ['collectiondata', handle],
       enabled: handle !== 'create' && isFetched,
       queryFn: () =>
@@ -90,20 +99,19 @@ const HandleContent = () => {
             body: { _id: handle },
             restype: 'elastic',
          }),
+      onSuccess: (res) => {
+         const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
+         if (handle !== 'create') {
+            let object = final;
+            res?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
+            reset({ ...object, __default: structuredClone(object) });
+         } else {
+            reset({ ...final, __default: structuredClone(final) });
+         }
+      },
    });
 
    const state = watch();
-
-   useEffect(() => {
-      const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
-      if (handle !== 'create') {
-         let object = final;
-         collcectionData?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
-         reset({ ...object, __default: structuredClone(object) });
-      } else {
-         reset({ ...final, __default: structuredClone(final)});
-      }
-   }, [dataFetched, handle, isFetched, isRefetching]);
 
    const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
@@ -112,7 +120,7 @@ const HandleContent = () => {
          .filter((item) => filterArr(item))
          .filter((item) => !_blank.includes(item.value[item.type]));
       if (bodyData?.length > 0) {
-         useLoading(true);
+         // useLoading(true);
          let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData }; // when create
          if (handle !== 'create') {
             // when update
@@ -121,13 +129,15 @@ const HandleContent = () => {
          mutate(body, {
             onSuccess: () => {
                useReFetch('collectiondata', typeid);
-               navigate(-1)
+               // navigate(-1)
                // navigate(`/webspaces/${storeid}/collectiondata/${typeid}/${res._id}`);
-               // if(handle !== 'create'){
-               //    refetch()
-               // }
+               if (handle !== 'create') {
+                  refetch();
+               } else {
+                  navigate(-1);
+               }
             },
-            onSettled: () => useLoading(false),
+            // onSettled: () => useLoading(false),
          });
       } else {
          messageAlert('Ядаж ганц мэдээлэл оруулчих :)', 'error');
@@ -153,20 +163,31 @@ const HandleContent = () => {
          </div>
 
          <HeadTitle>
-            <div className='text'>Шинэ мэдээлэл оруулах</div>
-            <div className='addition'>
-               {collcectionData?._source && 
-               <Button icon={<HiCheck />} onClick={()=>clickHandle({ _status: collcectionData?._source?.status === saveType.draft ? saveType.published : saveType.draft })} loading={isLoading} type="primary" ghost  >
-                  {saveTypeAsset?.[collcectionData?._source?.status]?.btnText}
-               </Button>}
-               <Button  loading={isLoading} type="primary"  onClick={clickHandle}>Хадгалах</Button>
+            <div className="text">Мэдээлэл</div>
+            <div className="addition">
+               {collcectionData?._source && (
+                  <Button
+                     icon={<HiCheck />}
+                     onClick={() =>
+                        clickHandle({ _status: collcectionData?._source?.status === saveType.draft ? saveType.published : saveType.draft })
+                     }
+                     loading={isLoading}
+                     type="primary"
+                     ghost
+                  >
+                     {saveTypeAsset?.[collcectionData?._source?.status]?.btnText}
+                  </Button>
+               )}
+               <Button loading={isLoading || isRefetching} type="primary" onClick={clickHandle}>
+                  Хадгалах
+               </Button>
                {/* disabled={!change} */}
             </div>
          </HeadTitle>
+         <div className="content_parent">
 
-         <WrapperBox padding="25px" className="wrap_box">
-            {
-               data?._source?.fields.map((el, ind) => {
+            <WrapperBox padding="25px" className="wrap_box">
+               {data?._source?.fields.map((el, ind) => {
                   const Find = Object.keys(CD).find((item) => item === el.type);
                   if (!Find) return null;
                   const Final = CD[Find];
@@ -196,7 +217,9 @@ const HandleContent = () => {
                      </React.Fragment>
                   );
                })}
-         </WrapperBox>
+            </WrapperBox>
+            <Status data={collcectionData} />
+         </div>
       </Container>
    );
 };
@@ -205,20 +228,31 @@ export default HandleContent;
 
 const Container = styled.div`
    margin-bottom: 500px;
-   .ant-btn-background-ghost{
+   .ant-btn-background-ghost {
       background-color: ${(props) => props.theme.lightMainColor};
    }
-   .ant-btn{
-
-   }
-   .wrap_box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-      .rows {
-         width: calc(50% - 25px);
+ 
+   .content_parent{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      .wrap_box {
+         grid-column: span 9 / auto;
+         max-width: 100%;
+         display: flex;
+         flex-wrap: wrap;
+         gap: 25px;
+         .rows {
+            // width: calc(50% - 25px);
+            width: 50%;
+            .ant-select{
+               width:100% !important;
+            }
+           
+         }
       }
    }
+   
    .back_head {
       padding-top: 15px;
       display: flex;

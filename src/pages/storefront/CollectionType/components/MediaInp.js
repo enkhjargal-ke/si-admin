@@ -71,7 +71,7 @@ export default MediaInp;
 const Container = styled.div`
    .image_par {
       background-color: ${(props) => props.theme.inputBackground};
-      width: 380px;
+      width: 386px;
       height: 170px;
       border: 1px solid ${(props) => props.theme.sectionBorderColor};
       display: flex;

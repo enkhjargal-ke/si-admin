@@ -114,6 +114,8 @@ const TableHeader = styled.div`
             border: none;
             border-radius: 5px;
             box-shadow: 0px 0px 10px -8px;
+            background-color:${props=>props.theme.boxBackground};
+            color:${props=>props.theme.lightTextColor};
          }
          svg {
             font-size: 20px;

@@ -7,11 +7,11 @@ const ProfilePage = React.lazy(() => import('pages/general/ProfilePage'));
 const Plan = React.lazy(() => import('pages/general/PlanPage/index'));
 const Signin = React.lazy(() => import('pages/_auth/Signin'));
 const Signup = React.lazy(() => import('pages/_auth/Signup'));
+import CollectionTabHeader from 'pages/storefront/CollectionType/components/CollectionTabHeader';
 import Wrapper from 'components/layouts/Wrapper';
 import routesGeneral from 'miscs/routesGeneral';
 import RoutesStore from 'miscs/routesStore';
 import NotFound from '404';
-import CollectionTabHeader from 'pages/storefront/components/CollectionTabHeader';
 
 const StoreRoute = () => {
    return (
@@ -28,7 +28,7 @@ const StoreRoute = () => {
                      <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
                         { El.subMenu?.map((Item, ind) =>
                            El.contenttype ? (
-                              <Route key={ind} path="" element={<CollectionTabHeader data={El} />}>
+                              <Route key={ind} path="" state={{name:"hehehe"}} element={<CollectionTabHeader data={El} />}>
                                  <Route path={Item.path} key={ind} element={<Item.Component />} />
                               </Route>
                            ) : (

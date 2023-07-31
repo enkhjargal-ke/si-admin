@@ -5,7 +5,9 @@ import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 // import { queryData } from 'miscs/request';
 import request from 'miscs/request';
-import { Input, Select, Space, Button } from 'antd';
+import SelectComponent from 'components/library/Select';
+import InputComponent from 'components/library/Input';
+import { Space, Button, Select } from 'antd';
 import styled from 'styled-components';
 
 const SelectInp = (props) => {
@@ -61,7 +63,7 @@ const SelectInp = (props) => {
    return (
       <div>
          <LabelStyle>{props.label}</LabelStyle>
-         <Select
+         <SelectComponent
             value={props.value}
             onChange={(e) => props.onChange(props?.register?.name, e)}
             allowClear
@@ -75,7 +77,7 @@ const SelectInp = (props) => {
                <>
                   {/* <Divider style={{ margin: '8px 0' }} /> */}
                   <Space style={{ padding: '12px 4px' }}>
-                     <Input placeholder="Төрөл..." ref={inputRef} value={name} onChange={onNameChange} />
+                     <InputComponent placeholder="Төрөл..." ref={inputRef} value={name} onChange={onNameChange} />
                      <Button type="text" icon={<PlusOutlined />} onClick={addItem}>
                         Нэмэх
                      </Button>
@@ -93,7 +95,7 @@ const SelectInp = (props) => {
                   </Select.Option>
                );
             })}
-         </Select>
+         </SelectComponent>
       </div>
    );
 };

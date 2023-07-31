@@ -2,15 +2,15 @@ import { createGlobalStyle } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
     const config = {
-        background: darkMode ? '#0C0B10' : '#fcfcfc',
-        bodyBackground: darkMode ? '#111111' : '#f1f3f5',
-        boxBackground: darkMode ? "#212423" : "#fff",
+        background: darkMode ? '#212134' : '#fcfcfc',
+        bodyBackground: darkMode ? '#181826' : '#f1f3f5',
+        boxBackground: darkMode ? "#212134" : "#fff",
         textColor: darkMode ? '#E4E4E5' : "#4A5360",
         lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#666687',
         // mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
-        mainColor: darkMode ? '#4945ff' : '#4945ff',
+        mainColor: darkMode ? '#7b79ff' : '#4945ff',
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-        lightMainColor: darkMode ? '#f0f0ff' : '#f0f0ff',
+        lightMainColor: darkMode ? '#262626' : '#f0f0ff',
         leftMenuWidth: 230,
         LayoutGap: 13,
         mainPadding: 56,
@@ -21,6 +21,7 @@ export const getThemeSettings = (darkMode) => {
             ? 'rgba(112, 112, 112, 0.3)'
             : '#dcdce4',
     }
+
     return {
         ...config,
         fs: '12px',
@@ -77,22 +78,13 @@ export const GlobalStyles = createGlobalStyle`
         width:100%;
     }
 
-    // .ant-modal-header:after {
-    //     content: "";
-    //     position: absolute;
-    //     left: 0;
-    //     bottom: 0;
-    //     background-color: #e9e9e9;
-    //     width: 100%;
-    //     height: 1px;
-    // }
 
     .ant-input-affix-wrapper{
         padding: 10px 20px;
     }
-    .ant-select{
+    .styled_select{
         .ant-select-selector{
-            height: 40px !important;
+            height: 44px !important;
             padding: 5px 15px !important;
         }
     }
@@ -178,7 +170,7 @@ export const GlobalStyles = createGlobalStyle`
             inset-inline-end: 15px;
         }
     }
-    .ant-select:not(.ant-select-customize-input) .ant-select-selector{
+    .styled_select:not(.ant-select-customize-input) .ant-select-selector{
         border-radius: ${props => props.theme.borderRadius};
         background: ${props => props.theme.inputBackground};
     }

@@ -11,6 +11,7 @@ import Header from 'components/layouts/Header'
 import styled from 'styled-components';
 // import Pagination from 'pages/media/components/Pagination';
 // import Pagination from 'antd/lib/pagination';
+import Pagination from "pages/storefront/CollectionType/components/Pagination"
 
 // if(selected.type === "delete"){
 //   return <DeleteContent modal={handle} handle={userHandle} />
@@ -20,7 +21,7 @@ import styled from 'styled-components';
 const index = () => {
   const navigate = useNavigate()
   const { typeid, storeid } = useParams()
-  const [tableData, setTableData] = useState({ data:[], isLoading:true, pagination:{ size: 20, number: 1 } })
+  const [tableData, setTableData] = useState({ data:[], isLoading:true, pagination:{ size: 8, number: 1 } })
   const [columns, setColumns] = useState([])
   const [ selected, setSelected ] = useState({ isOpen:false, type:'', data:{} })
 
@@ -64,7 +65,7 @@ const index = () => {
 
   // const fetchBody = { pagination: { size:5, number:1 } }
 
-  const { refetch, data: childData = [] } = useQuery(
+  const { refetch, isRefetching, data: childData = [] } = useQuery(
     {
       queryKey: ["collectiondata", typeid],
       enabled: isSuccess,
@@ -77,7 +78,7 @@ const index = () => {
 
 
   const handleCollectionData = (cddata, isLoading) => {
-    setTableData(prev=>({ ...prev, isLoading:isLoading }))
+    // setTableData(prev=>({ ...prev, isLoading:isLoading }))
     const newArr = cddata?.data?.map(item => {
       let ids = { _id: item?._id }
       let obj = {};
@@ -92,6 +93,11 @@ const index = () => {
       setTableData({ data:newArr, pagination:cddata.pagination, isLoading:isLoading })
     }
   }
+
+  useEffect(()=>{
+    refetch()
+    // handleCollectionData(childData, true)
+  },[tableData.pagination?.number, tableData.pagination?.size])
 
   // useEffect(() => {
   //   handleCollectionData(childData, isLoading)
@@ -119,14 +125,6 @@ const index = () => {
 
   // console.log(fetchBody,"fetchBody")
 
-  // const Onchange = (event) =>{
-  //   setTableData(prev=>({ ...prev, pagination:{ ...prev.pagination, number:3  } }))
-  //   refetch({ })
-  // }
-  
-  // const onShowSizeChange = (event) =>{
-  //   console.log(event)
-  // }
 
  // 2 table tai bolson 2 dahi table ni
   return (
@@ -136,24 +134,16 @@ const index = () => {
       <div className='table_parent'>
           <TableMiscs typeid={typeid} columns={columns} setColumns={setColumns} storeid={storeid} childData={childData} handleCollectionData={handleCollectionData} />
           <TableComponent
-            isLoading={tableData.isLoading}
+            isLoading={tableData.isLoading || isRefetching}
             handle={handle}
             data={tableData.data}
             columns={{ columns: columns.filter(item=>item.visible) }}
           />
-          {/* { tableData.pagination.size < tableData?.pagination?.total  && <Pagination fetchBody={tableData} setFetchBody={setTableData} />} */}
-          {/* <Pagination
-            defaultPageSize={tableData?.pagination?.size}
-            defaultCurrent={tableData?.pagination?.number}
-            pageSize={tableData?.pagination?.size}
-            current={tableData?.pagination?.number}
-            total={tableData?.pagination?.total}
-            showSizeChanger
-            showQuickJumper
-            showTotal={(total) => `Total ${total} items`}
-            onChange={Onchange}
-            onShowSizeChange={onShowSizeChange}
-          />; */}
+
+          <Pagination
+            tableData={tableData}
+            setTableData={setTableData}
+          />
       </div>
 
       <ModalComp
