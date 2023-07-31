@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import { HeadTitle } from 'miscs/elements/Styles';
 import StatisticCard from '../components/StatisticCard';
 import UserCard from '../components/UserCard';
 import Chart from '../components/Chart';
 import SelectComponent from 'components/library/Select';
-import MediaIndex from 'pages/media/MediaIndex';
 
 const Dashboard = () => {
     // const [isFileShow, setIsFileShow] = useState(false);
-    const [ mediaOpen, setMediaOpen ] = useState(false)
 
     const data = {
         order: {
@@ -74,15 +72,6 @@ const Dashboard = () => {
                     <Chart chart={data.delivery} />
                 </div>
             </div>
-            <div className='media' onClick={() => setMediaOpen(true)}>end dar</div>
-            {/* {isFileShow !== false && <MediaIndex hideThis={() => setIsFileShow(false)} modal={true}/>} */}
-
-            <MediaIndex
-                open={mediaOpen}
-                title="Шинэ сайт үүсгэх"
-                onCancel={setMediaOpen}
-                // hideThis={() => setMediaOpen(false)}
-            />
         </Container>
     );
 };

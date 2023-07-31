@@ -8,7 +8,8 @@ import { RiImageAddLine } from 'react-icons/ri';
 import { AiFillDelete } from 'react-icons/ai';
 import { MdEdit } from 'react-icons/md';
 import { BiLink } from 'react-icons/bi';
-import MediaIndex from 'pages/media/MediaIndex';
+// import MediaIndex from 'pages/media/MediaIndex';
+import MediaIndex from 'siro-media-library'
 
 const MediaInp = (props) => {
    const { accessToken } = useAuth();
@@ -21,7 +22,6 @@ const MediaInp = (props) => {
    },[typeid, props.value])
 
    const selectImage = (data) => {
-      console.log(data,"data------------------->")
       props.onChange( props.register.name, data)
       setMediaOpen(false);
    };

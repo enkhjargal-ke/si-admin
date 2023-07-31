@@ -53,8 +53,6 @@ const Animated = ({ children, className, finish }) => {
 
    const iLikeBlueStyles = { color: "red", backgroundColor:'red' };
 
-   
-
    // const clones = React.Children.map(children, child => {
    //    return React.cloneElement(child, { style});
    // });

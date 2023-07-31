@@ -11,6 +11,7 @@ import Wrapper from 'components/layouts/Wrapper';
 import routesGeneral from 'miscs/routesGeneral';
 import RoutesStore from 'miscs/routesStore';
 import NotFound from '404';
+import CollectionTabHeader from 'pages/storefront/components/CollectionTabHeader';
 
 const StoreRoute = () => {
    return (
@@ -25,9 +26,15 @@ const StoreRoute = () => {
                {RoutesStore.map((El, ind) => {
                   return El.subMenu ? (
                      <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
-                        {El.subMenu?.map((Item, ind) => (
-                           <Route path={Item.path} key={ind} element={<Item.Component />} />
-                        ))}
+                        { El.subMenu?.map((Item, ind) =>
+                           El.contenttype ? (
+                              <Route key={ind} path="" element={<CollectionTabHeader data={El} />}>
+                                 <Route path={Item.path} key={ind} element={<Item.Component />} />
+                              </Route>
+                           ) : (
+                              <Route path={Item.path} key={ind} element={<Item.Component />} />
+                           )
+                        )}
                      </Route>
                   ) : (
                      <Route key={ind} path="" element={<ChildWrap />}>
@@ -35,6 +42,7 @@ const StoreRoute = () => {
                      </Route>
                   );
                })}
+
                <Route path="profile" element={<ProfilePage />} />
             </Route>
          </Route>

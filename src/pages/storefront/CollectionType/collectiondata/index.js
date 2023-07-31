@@ -8,6 +8,7 @@ import TableMiscs from 'pages/storefront/CollectionType/components/TableMiscs';
 import CD, { tableAddition } from 'pages/storefront/CollectionType/components/assets/CD';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import Header from 'components/layouts/Header'
+import styled from 'styled-components';
 // import Pagination from 'pages/media/components/Pagination';
 // import Pagination from 'antd/lib/pagination';
 
@@ -15,13 +16,11 @@ import Header from 'components/layouts/Header'
 //   return <DeleteContent modal={handle} handle={userHandle} />
 // }
 
-
-
 // ** pagenation ajillahgui bgaa
 const index = () => {
   const navigate = useNavigate()
   const { typeid, storeid } = useParams()
-  const [tableData, setTableData] = useState({ data:[], isLoading:true, pagination:{ size: 5, number: 2 } })
+  const [tableData, setTableData] = useState({ data:[], isLoading:true, pagination:{ size: 20, number: 1 } })
   const [columns, setColumns] = useState([])
   const [ selected, setSelected ] = useState({ isOpen:false, type:'', data:{} })
 
@@ -131,8 +130,8 @@ const index = () => {
 
  // 2 table tai bolson 2 dahi table ni
   return (
-    <div>
-      <Header initialLoad={!data?._source?.name && true} title={data?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
+    <Container>
+      <Header className="head_v2" initialLoad={!data?._source?.name && true} title={data?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
 
       <div className='table_parent'>
           <TableMiscs typeid={typeid} columns={columns} setColumns={setColumns} storeid={storeid} childData={childData} handleCollectionData={handleCollectionData} />
@@ -165,11 +164,17 @@ const index = () => {
       >
         <DeleteContent isLoading={deleteLoad} modal={(e)=>handle(e, 'delete')} handle={deleteHandle} />
       </ModalComp>
-    </div>
+    </Container>
   )
 }
 
 export default index
+
+const Container = styled.div`
+  .head_v2{
+    padding:5px 0px 34px 0px;
+  }
+`
 
 // export const existLoader =  async ({ params }) => {
 //   console.log(params)

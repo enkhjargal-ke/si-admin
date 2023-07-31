@@ -56,8 +56,6 @@ export const ButtonStyle = styled.button`
 
 export const HeadTitle = styled.div`
   display: flex;
-  // margin-bottom: 30px;
-  // box-shadow: rgb(0 0 0 / 7%) 0px -1px 0px inset;
   display:flex;
   justify-content:space-between;
   align-items:center;

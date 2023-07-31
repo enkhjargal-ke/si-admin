@@ -69,7 +69,7 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
   if (Data.addbtn) {
     return (
       <NavLink
-        to={`/webspaces/${storeid}/${parentPath}/fromMenu=true`}
+        to={`/webspaces/${storeid}/collectiontype/fromMenu=true`}
         className="addbtn"
       >
         <RiAddLine /><span className='text'>{Data.name}</span>

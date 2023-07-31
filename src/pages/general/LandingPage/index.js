@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 // import { getRequest } from 'miscs/request';
 // import { queryClient } from "index"
 import request from 'miscs/request';
@@ -32,18 +32,17 @@ const LandingPage = () => {
          <Header onClick={() => setModalOpen(true)} title="Сайтууд" />
          <div className="store_list_parent">
             <StoreCard setModalOpen={setModalOpen} add />
-               {isLoading
-                  ? arr.map((el, ind) => (
-                       <ImageCard key={ind}>
-                          <Skeleton.Node active>
-                             {' '}
-                             <img className="store_logo" src="/img/siro.svg" alt={`logo${el}`} />
-                          </Skeleton.Node>
-                       </ImageCard>
-                    ))
-                  : data?.map((El, ind) => <StoreCard data={El} key={ind} Ids={ind} />)
-                  }
-            </div>
+            {isLoading
+               ? arr.map((el, ind) => (
+                    <ImageCard key={ind}>
+                       <Skeleton.Node active>
+                          {' '}
+                          <img className="store_logo" src="/img/siro.svg" alt={`logo${el}`} />
+                       </Skeleton.Node>
+                    </ImageCard>
+                 ))
+               : data?.map((El, ind) => <StoreCard data={El} key={ind} Ids={ind} />)}
+         </div>
          <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
       </Container>
    );
@@ -73,6 +72,11 @@ const Container = styled.div`
 `;
 
 const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
+   const { data: Users = [] } = useQuery({
+      queryKey: ['user', data?.id],
+      enabled: !add,
+      queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { 'web-id': data.id } }),
+   });
    // const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
    const navigate = useNavigate();
 
@@ -80,18 +84,14 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
       navigate(`webspaces/${id}`);
    };
 
-   const [isHide, setIsHide] = useState(false);
-   useEffect(() => {
-      setTimeout(() => setIsHide(true), (Ids??-1 + 1) * 100);
-   }, []);
-
    // const DeleteAction = () =>{
    //     mutate(data.id, { onSuccess: () =>{
    //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
    //     } })
    // }
 
-   if (!isHide) return;
+   // console.log(Users);
+   // console.log(data, ' data');
 
    return (
       <StoreCardStyle Ids={Ids}>
@@ -111,23 +111,24 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
          ) : (
             <div onClick={() => asLinkTag(data?.id)} className="card_parent">
                <div>
-                  <div className='title'>{data?.name}</div>
-                  <div className='domain'>{data?.domain}</div>
+                  <div className="title">{data?.name}</div>
+                  <div className="domain">{data?.domain}</div>
                </div>
 
                <div className="img_par">
                   <img className="store_logo" src="/img/siro.svg" alt="logo" />
                </div>
                <div className="bottom">
-                  <p>Шинэчилсэн: 5 өдрийн өмнө</p>
+                  <p>Үүсгэсэн: {data.createdAt.slice(0, 10)}</p>
                   <div className="wrap">
                      <div className="users">
-                        <NameLetterStyle className="profile">
-                           <div className="letter">A</div>
-                        </NameLetterStyle>
-                        <NameLetterStyle className="profile">
-                           <div className="letter">Б</div>
-                        </NameLetterStyle>
+                        {Users?.map((el, ind) => {
+                           return (
+                              <NameLetterStyle key={ind} Ids={ind} className="profile">
+                                 <div className="letter">{el.firstName?.slice(0,1)}</div>
+                              </NameLetterStyle>
+                           );
+                        })}
                      </div>
                      <div className="more">
                         <FiMoreHorizontal />
@@ -141,7 +142,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
 };
 
 const animate = keyframes`
-    0% { transform:scale(0.8); opacity:0;  }
+    0% { transform:scale(0.7); opacity:0;  }
     60% { transform:scale(1.02); opacity:1; }
     100% { transform:scale(1); opacity:1; }
 `;
@@ -152,7 +153,7 @@ export const StoreCardStyle = styled.div`
    width: calc((100% - 90px) / 4);
    height: 270px;
    overflow: hidden;
-   animation: ${animate} 0.5s ease;
+   animation: ${animate} calc(${(props) => (props.Ids === 0 ? 1 : props.Ids ? props.Ids + 1 : 1)} * 500ms) ease;
    opacity: 1;
    transition: 0.3s ease;
    &:hover {
@@ -173,9 +174,9 @@ export const StoreCardStyle = styled.div`
          font-size: ${(props) => props.theme.fs2};
          font-weight: 600;
          color: ${(props) => props.theme.textColor};
-         padding-bottom:5px;
+         padding-bottom: 5px;
       }
-      .domain{
+      .domain {
          color: ${(props) => props.theme.lightTextColor};
       }
       .img_par {
@@ -247,6 +248,7 @@ const NameLetterStyle = styled.div`
    align-items: center;
    justify-content: center;
    .letter {
+      animation: ${animate} calc(${(props) => (props.Ids === 0 ? 1 : props.Ids ? props.Ids + 1 : 1)} * 500ms) ease;
       background-color: ${(props) => props.theme.mainColor};
       width: 32px;
       height: 32px;

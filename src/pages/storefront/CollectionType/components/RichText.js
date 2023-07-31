@@ -4,7 +4,8 @@ import { useParams } from 'react-router-dom';
 import { useAuth } from "hooks/useAuth"
 import { IoIosEye } from "react-icons/io"
 import BlotFormatter from 'components/BlobFormatter';
-import MediaIndex from 'pages/media/MediaIndex';
+// import MediaIndex from 'pages/media/MediaIndex';
+import MediaIndex from 'siro-media-library'
 import { Drawer } from 'antd';
 
 const RichText = ({ value, setChange, name, label, changeValue }) => {

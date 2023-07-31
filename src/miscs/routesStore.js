@@ -8,7 +8,7 @@ import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "re
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
 const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/PushRoute"));
-const MediaLibrary = React.lazy(() => import("pages/MediaLibrary"));
+const MediaLibrary = React.lazy(() => import("pages/storefront/MediaLibrary"));
 const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
 const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
@@ -31,11 +31,11 @@ export default [
             { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn`, icon: RiDragDropLine, Component:Builder },
         ]
     },
-    {   name: 'Контент бэлдэх',  contenttype: true, path: 'content-manager', icon: FaLeaf,  group:groups.plugin,
+    {  name: 'Контент бэлдэх', hide:true, contenttype: true, path: 'collectiondata', icon: FaLeaf,  group:groups.plugin,
         subMenu: [
             // { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
-            // { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
-            { name: '#',  path: ':typeid',  Component:CollectionTypes },
+            { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
+            { name: '#',  path: ':typeid', Component:CollectionTypes },
             { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
@@ -43,7 +43,7 @@ export default [
         name: 'Контент удирдах', contenttype: true, path: 'collectiontype', icon: RiLayoutFill, group:groups.plugin,
         subMenu: [
             { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
-            { name: '#', path: ':typeid', addbtn:true, Component:CollectionType },
+            { name: '#', path: ':typeid', Component:CollectionType },
             // { name: '#', path: ':typeid',  Component:CollectionTypes },
             // { name: 'richtext', path: 'richtext',  Component:RichText },
         ]

@@ -19,7 +19,7 @@ const LeftMenu = ({ menuData, store }) => {
   const [popover, setPopover] = useState(false)
 
   useEffect(() => {
-    setData(groupBy(menuData, "group"))
+    setData(groupBy(menuData.filter(item=>!item.hide), "group"))
   }, [menuData])
 
   return (

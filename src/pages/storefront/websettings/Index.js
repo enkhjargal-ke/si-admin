@@ -38,7 +38,7 @@ const Index = () => {
     <Container>
       <HeadTitle><div className='text'>Үндсэн тохиргоо</div></HeadTitle>
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
-      <Tabs size="large" defaultActiveKey={current} items={items} onChange={onChange} />;
+      <Tabs size="large" defaultActiveKey={current} items={items} onChange={onChange} />
       <Table
         isLoading={isLoading}
         handle={handle}

@@ -16,10 +16,11 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
             
             if(restype==="elastic" && method==="delete"){
                 // zowhon elastic iin delete method deer ingej ajillaj baigaa
-                res = await Axios({url:urlPath, method:'delete', data:body, headers: token.headers})
+                res = await Axios({ url:urlPath, method:'delete', data:body, headers: token.headers })
             }else{
                 res = await Axios[method](urlPath, body&&method!=="delete"?body:token, body?token:null)
             }
+
             if(restype === "elastic"){
                 if(res.data.statusCode === 200){
                     return resolve?resolve(res.data?.data):res.data?.data

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'miscs/MessageAlert';
 import { useLoad } from 'contexts/theme';
-import { usePrompt } from 'miscs/useBlocker';
+// import { usePrompt } from 'miscs/useBlocker';
 import { WrapperBox, HeadTitle } from 'miscs/elements/Styles';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -37,16 +37,16 @@ const filterArr = (item) => {
    }
 };
 
-const changed = (defaults, load) => {
-   if (load) return false;
-   if (!defaults.__default) return false;
+// const changed = (defaults, load) => {
+//    if (load) return false;
+//    if (!defaults.__default) return false;
 
-   if (JSON.stringify({ ...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)) {
-      return false;
-   } else {
-      return true;
-   }
-};
+//    if (JSON.stringify({ ...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)) {
+//       return false;
+//    } else {
+//       return true;
+//    }
+// };
 
 
 const HandleContent = () => {
@@ -113,18 +113,19 @@ const HandleContent = () => {
          .filter((item) => !_blank.includes(item.value[item.type]));
       if (bodyData?.length > 0) {
          useLoading(true);
-         let body = { ctId: typeid, status: _status ?? saveType.draft, data: bodyData }; // when create
+         let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData }; // when create
          if (handle !== 'create') {
             // when update
             body = { _id: collcectionData?._id, status: body.status, cd: body };
          }
          mutate(body, {
-            onSuccess: (res) => {
+            onSuccess: () => {
                useReFetch('collectiondata', typeid);
-               navigate(`/webspaces/${storeid}/content-manager/${typeid}/${res._id}`);
-               if(handle !== 'create'){
-                  refetch()
-               }
+               navigate(-1)
+               // navigate(`/webspaces/${storeid}/collectiondata/${typeid}/${res._id}`);
+               // if(handle !== 'create'){
+               //    refetch()
+               // }
             },
             onSettled: () => useLoading(false),
          });
@@ -142,8 +143,8 @@ const HandleContent = () => {
       setValue(name, type === 'date' ? data?.$d : data);
    };
 
-   const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
-   usePrompt(null, change);
+   // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
+   // usePrompt(null, change);
 
    return (
       <Container>
@@ -158,7 +159,8 @@ const HandleContent = () => {
                <Button icon={<HiCheck />} onClick={()=>clickHandle({ _status: collcectionData?._source?.status === saveType.draft ? saveType.published : saveType.draft })} loading={isLoading} type="primary" ghost  >
                   {saveTypeAsset?.[collcectionData?._source?.status]?.btnText}
                </Button>}
-               <Button disabled={!change} loading={isLoading} type="primary"  onClick={clickHandle}>Хадгалах</Button>
+               <Button  loading={isLoading} type="primary"  onClick={clickHandle}>Хадгалах</Button>
+               {/* disabled={!change} */}
             </div>
          </HeadTitle>
 

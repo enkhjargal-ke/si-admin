@@ -61,7 +61,6 @@ const CollectionType = () => {
    });
    const [dataSource, setDataSource] = useState(initial);
    const [modalOpen, setModalOpen] = useState(false);
-
    const [selectedInp, setSelectedInp] = useState({ isOpen: false });
 
    const [typeModal, setTypeModal] = useState(false);
@@ -227,6 +226,7 @@ const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
 
 const ExistComponent = styled.div`
    .header_v2 {
+      padding:5px 0px 34px 0px;
       .left,
       .right {
          display: flex;
