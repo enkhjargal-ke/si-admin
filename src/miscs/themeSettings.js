@@ -1,6 +1,8 @@
 import { createGlobalStyle } from 'styled-components';
 
+
 export const getThemeSettings = (darkMode) => {
+    const config_main = { mainColor: darkMode ? '#7b79ff' : '#4945ff' }
     const config = {
         background: darkMode ? '#212134' : '#fcfcfc',
         bodyBackground: darkMode ? '#181826' : '#f1f3f5',
@@ -8,9 +10,8 @@ export const getThemeSettings = (darkMode) => {
         textColor: darkMode ? '#E4E4E5' : "#4A5360",
         lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#666687',
         // mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
-        mainColor: darkMode ? '#7b79ff' : '#4945ff',
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-        lightMainColor: darkMode ? '#262626' : '#f0f0ff',
+        lightMainColor: darkMode ? '#262626' : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
         leftMenuWidth: 230,
         LayoutGap: 13,
         mainPadding: 56,
@@ -24,6 +25,7 @@ export const getThemeSettings = (darkMode) => {
 
     return {
         ...config,
+        ...config_main,
         fs: '12px',
         fs2: '14px',
         fs3: '16px',

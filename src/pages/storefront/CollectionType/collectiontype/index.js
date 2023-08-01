@@ -128,7 +128,7 @@ const CollectionType = () => {
 
          <Modal
             destroyOnClose={true}
-            title="Контент үүсгэх"
+            title="Контент удирдах"
             width={500}
             open={modalOpen}
             onCancel={() => setModalOpen(false)}

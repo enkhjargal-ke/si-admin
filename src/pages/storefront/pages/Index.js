@@ -10,7 +10,7 @@ import PagesList from './PagesList';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
-const Index = () => {
+const Index = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
    const { storeid } = useParams();
    const { isLoading, data = [] } = useQuery({
@@ -24,7 +24,7 @@ const Index = () => {
 
    return (
       <Container>
-         <Header onClick={() => handle(true, 'add', {})} title="Хуудас удирдах" />
+         <Header onClick={() => handle(true, 'add', {})} title={props.name} />
          <TableComponent isLoading={isLoading} data={data} TableData={Items} handle={handle} />
          <ModalComp title="Шинэ хуудас үүсгэх" open={selectData.isOpen} footer={null} onCancel={() => setSelectData({ isOpen: false })}>
             <PagesList handle={handle} selected={selectData} storeid={storeid} />

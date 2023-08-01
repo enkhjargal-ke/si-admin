@@ -7,6 +7,7 @@ const ProfilePage = React.lazy(() => import('pages/general/ProfilePage'));
 const Plan = React.lazy(() => import('pages/general/PlanPage/index'));
 const Signin = React.lazy(() => import('pages/_auth/Signin'));
 const Signup = React.lazy(() => import('pages/_auth/Signup'));
+const ChangePasswordPage = React.lazy(() => import('pages/_auth/ChangePassword'));
 import CollectionTabHeader from 'pages/storefront/CollectionType/components/CollectionTabHeader';
 import Wrapper from 'components/layouts/Wrapper';
 import routesGeneral from 'miscs/routesGeneral';
@@ -29,16 +30,16 @@ const StoreRoute = () => {
                         { El.subMenu?.map((Item, ind) =>
                            El.contenttype ? (
                               <Route key={ind} path="" state={{name:"hehehe"}} element={<CollectionTabHeader data={El} />}>
-                                 <Route path={Item.path} key={ind} element={<Item.Component />} />
+                                 <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
                               </Route>
                            ) : (
-                              <Route path={Item.path} key={ind} element={<Item.Component />} />
+                              <Route path={Item.path} key={ind} element={<Item.Component  {...Item} />} />
                            )
                         )}
                      </Route>
                   ) : (
                      <Route key={ind} path="" element={<ChildWrap />}>
-                        <Route path={El.path} key={ind} element={El.Component ? <El.Component /> : null} />
+                        <Route path={El.path} key={ind} element={El.Component ? <El.Component {...El} /> : null} />
                      </Route>
                   );
                })}
@@ -50,7 +51,7 @@ const StoreRoute = () => {
          <Route path="/" element={<PrivateRoute />}>
             <Route path="/signin" element={<Signin />} />
             <Route path="/Signup" element={<Signup />} />
-            {/* <Route path="/change-password" element={<ChangePasswordPage />} /> */}
+            <Route path="/changepassword" element={<ChangePasswordPage />} />
          </Route>
 
          <Route path="*" element={<NotFound />} />

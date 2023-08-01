@@ -13,6 +13,7 @@ const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
 const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
 const Dashboard = React.lazy(() => import("pages/storefront/Dashboard"));
+const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
 const Builder = React.lazy(() => import("pages/storefront/builder/Index"));
 const CollectionTypes = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
 const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/HandleContent"));
@@ -53,8 +54,10 @@ export default [
     {
         name: 'Тохиргоо', path: 'settings', icon: IoMdSettings, group: groups.general,
         subMenu: [
-            { name: 'Хэрэглэгчийн эрх', path: '', icon: AiOutlineUser, Component:RolesPage },
-            { name: 'Хэрэглэгчид', path: 'users', icon: AiOutlineUser, Component:Users },
+            { name: 'Хэрэглэгчийн эрх', path: '', Component:RolesPage },
+            { name: 'Хэрэглэгчид', path: 'users', Component:Users },
+            { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
+
         ]
     },
 ]

@@ -39,7 +39,6 @@ const index = () => {
         }),
   });
 
-
   const { isSuccess, data = {} } = useQuery(
     {
       queryKey: ['collection', typeid],
@@ -62,6 +61,7 @@ const index = () => {
       }
     }
   )
+  // title: Asc or desc
 
   // const fetchBody = { pagination: { size:5, number:1 } }
 
@@ -72,7 +72,17 @@ const index = () => {
       onSuccess:(data) =>{
         handleCollectionData(data, false)
       },
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/cd/listCd`, method: "post",  headerBody:{ webId: storeid }, body: { ctId: typeid, pagination:tableData.pagination }, restype: "elastic" }),
+      queryFn: () => request({ 
+        mainUrl: window.urls.elasticsearch, 
+        url: `/collection/cd/listCd`, 
+        method: "post",  
+        headerBody:{ webId: storeid }, 
+        body: { ctId: typeid, pagination:tableData.pagination, sort:{ fields:[{  field:'createdAt', order:'desc' }] } }, 
+        //** sort ni ajillahgui baina field uud deer */
+        // sort:{ fields:[{ key:"e99114a2-7b00-417e-9e4f-ca00ecd8fe1a", field:'гарчиг', type:'text', order:'desc' }] }
+        // { key:"099f7d74-1a66-4031-9d6f-16f50c3670b4", field:'Гарчиг', type:'text', order:'desc' }
+        restype: "elastic" 
+      }),
     })
     
 

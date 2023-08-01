@@ -5,14 +5,13 @@ import Header from 'components/layouts/Header'
 import { Tag } from "antd"
 import request from 'miscs/request';
 import { useQuery } from '@tanstack/react-query';
-import styled from 'styled-components'
 import TableComponent from 'components/Table'
 import HandleUsers from './handleUsers'
 import InviteUser from './InviteUser'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
-const Users = () => {
+const Users = (props) => {
     const { storeid } = useParams()
     const { data: rolesData } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl: window.urls.auth, url: `role`, headerBody: { "web-id": storeid } }) })
     const { isLoading, data = [] } = useQuery({ queryKey: ['user'], queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { "web-id": storeid } }) })
@@ -28,8 +27,8 @@ const Users = () => {
     }
 
     return (
-        <Container>
-            <Header title="Хэрэглэгчид" onClick={() => handle(true, 'add', {})} />
+        <>
+            <Header title={props.name} onClick={() => handle(true, 'add', {})} />
             <TableComponent
                 isLoading={isLoading}
                 handle={handle}
@@ -55,15 +54,11 @@ const Users = () => {
             >
                 <HandleUsers rolesData={rolesData} selected={selectData} handle={handle} handleInvite={handleInvite} />
             </Modal>
-        </Container>
+        </>
     )
 }
 
 export default Users
-
-const Container = styled.div`
-    
-`
 
 const Items = {
     columns: [

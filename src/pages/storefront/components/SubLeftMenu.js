@@ -22,7 +22,6 @@ const SubLeftMenu = ({ data }) => {
 
   const [menuData, setMenuData] = useState({});
 
-
   useEffect(() => {
     setMenuData(() => {
       if (data.contenttype) {
@@ -147,7 +146,7 @@ const Container = styled.nav`
   top:0;
   left:0;
   overlfow-y:scroll;
-  animation:${animate} 0.25s ease;
+  animation:${animate} 0.2s ease;
   .header{
     padding: 24px 24px 24px 24px;
     font-size:16px;

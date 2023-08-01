@@ -3,7 +3,7 @@ import { Modal} from 'antd'
 
 const ModalComp = (props) => {
   return (
-    <Modal {...props} destroyOnClose={true} >{props.children}</Modal>
+    <Modal {...props} destroyOnClose={true} footer={null} >{props.children}</Modal>
   )
 }
 // destroyOnClose={true}

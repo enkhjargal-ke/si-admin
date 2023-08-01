@@ -13,8 +13,8 @@ const DeleteContent = ({ handle, modal, isLoading }) => {
             <div className='text'>Мэдээллийг устгахдаа итгэлтэй байна уу</div>
         </div>
         <div className='buttons'>
-            <ButtonComponent onClick={()=>modal(false)} size="large" style={{width:"100%"}} type="default">Болих</ButtonComponent>
-            <ButtonComponent onClick={()=>handle()} size="large" loading={isLoading} style={{width:"100%"}} danger type="default">Устгах</ButtonComponent>
+            <ButtonComponent onClick={()=>modal(false)} style={{width:"100%"}} type="default">Болих</ButtonComponent>
+            <ButtonComponent onClick={()=>handle()} loading={isLoading} style={{width:"100%"}} danger type="default">Устгах</ButtonComponent>
         </div>
     </Container>
   )
@@ -45,11 +45,4 @@ const Container = styled.div`
         display:flex;
         gap:50px;
     }
-    // .title{
-    //     display:flex;
-    //     justify-content:center;
-    //     width:100%;
-    //     padding:20px 0px;
-    //     border-bottom:1px solid rgba(0,0,0,0.0757) 
-    // }
 `

@@ -16,7 +16,7 @@ import SelectFont from './SelectFont'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
-const Index = () => {
+const Index = (props) => {
   const [modalOpen, setModalOpen] = useState(initalModal);
   const { storeid } = useParams()
   const { isLoading, data = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }) })
@@ -36,7 +36,7 @@ const Index = () => {
 
   return (
     <Container>
-      <HeadTitle><div className='text'>Үндсэн тохиргоо</div></HeadTitle>
+      <HeadTitle><div className='text'>{props.name}</div></HeadTitle>
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
       <Tabs size="large" defaultActiveKey={current} items={items} onChange={onChange} />
       <Table

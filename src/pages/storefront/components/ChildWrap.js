@@ -41,6 +41,7 @@ const Container = styled.div`
     min-height:100%;
     display:flex;
     .child_sector{
+        scroll-behavior: smooth;
         position:relative;
         padding:0px ${props => props.theme.mainPadding}px;
         padding-bottom:25px;

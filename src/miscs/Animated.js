@@ -1,86 +1,38 @@
-import styled from 'styled-components';
-import React, { useEffect, useRef, useState } from 'react';
+import styled, { keyframes } from 'styled-components';
+import React, { useEffect, useState } from 'react';
+import { Children, cloneElement } from 'react';
 
-// const Animated = React.forwardRef(function Search(props, ref) {
-//    //    const refs = useRef();
-
-//    useEffect(() => {
-//       if (ref?.current) {
-//          for (let i = 0; i < ref.current.children.length; i++) {
-//             let item = ref.current.children[i];
-//             console.log(item);
-//             item.className += ' children_items';
-//             item.style.transform = 'scale(0.7)';
-//             item.style.opacity = '0';
-//             setTimeout(() => {
-//                item.style.transform = 'scale(1)';
-//                item.style.opacity = '1';
-//             }, (i + 1) * 100);
-//          }
-//       }
-//    }, [ref?.current]);
-
-//    console.log(ref)
-
-//    return (
-//       <Contianer ref={ref} className={props.className}>
-//          {props?.children}
-//       </Contianer>
-//    );
-// });
-
-const Animated = ({ children, className, finish }) => {
-   const refs = useRef();
-
-   
-
-   useEffect(() => {
-      if(!finish){
-         for (let i = 0; i < refs.current.children?.length; i++) {
-            let item = refs.current.children[i];
-            item.className += ' children_items';
-            item.style.transition = 'all 0.3s ease;';
-            item.style.transform = 'scale(0.7)';
-            item.style.opacity = '0';
-            setTimeout(() => {
-               item.style.transition = 'all 0.3s ease;';
-               item.style.transform = 'scale(1.2)';
-               item.style.opacity = '1';
-            }, (i + 1) * 100);
-         }
-      }
-   }, [finish]);
-
-   const iLikeBlueStyles = { color: "red", backgroundColor:'red' };
-
-   // const clones = React.Children.map(children, child => {
-   //    return React.cloneElement(child, { style});
-   // });
-
-   if(finish) return
+const Animated = ({ children, className }) => {
+   const arrayChildren = Children.toArray(children);
 
    return (
-      <Contianer ref={refs} className={className}>
-         {children}
-         {/* {children} */}
-         {/* <div></div> {children ?? ``} */}
-         {/* {clones} */}
-
-         {/* {React.Children.map(children, child => {
-            return React.cloneElement(child, {
-               // onClick: onImgClick,
-               style: { backgroundColor:`red`, opacity:0 },
-               className:"heeeey111"
-            });
-         })} */}
-      </Contianer>
+      <div className={className}>
+         {Children.map(arrayChildren, (child, index) => {
+            return (<RenderChild Child={cloneElement(child,{ className:"ddd" })} index={index} />);
+         })}
+      </div>
    );
 };
 
 export default Animated;
 
-const Contianer = styled.div`
-   .children_items {
-      transition: all 0.3s ease;
-   }
+const RenderChild = ({ Child, index }) => {
+   const [render, setRender] = useState(false);
+
+   useEffect(() => {
+      setTimeout(() => {
+         setRender(true)
+      }, (index + 1) * 80);
+   }, []);
+   if(render) return <ItemChild index={index}>{Child}</ItemChild> 
+};
+
+const animate = keyframes`
+    0% { transform:translateX(-100px); opacity:0;  }
+    25%, 100% { transform:translateX(0px); opacity:1; }
+`
+
+const ItemChild = styled.div`
+   // animation: ${animate} 0.3s ease;
+   animation: ${animate} calc(${(props) => (props.index === 0 ? 1 : props.index ? props.index + 1 : 1)} * 800ms) ease;
 `;

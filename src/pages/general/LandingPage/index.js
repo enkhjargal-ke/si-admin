@@ -90,9 +90,6 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
    //     } })
    // }
 
-   // console.log(Users);
-   // console.log(data, ' data');
-
    return (
       <StoreCardStyle Ids={Ids}>
          {/* <h2 onClick={DeleteAction} className=''>delete</h2> */}

@@ -6,7 +6,7 @@ import UserCard from '../components/UserCard';
 import Chart from '../components/Chart';
 import SelectComponent from 'components/library/Select';
 
-const Dashboard = () => {
+const Dashboard = (props) => {
     // const [isFileShow, setIsFileShow] = useState(false);
 
     const data = {
@@ -37,7 +37,7 @@ const Dashboard = () => {
         <Container>
             <div className='order-wrap'>
                 <HeadTitle>
-                    <div className='text'>Хянах самбар</div>
+                    <div className='text'>{props.name}</div>
                     <SelectComponent
                         defaultValue="day"
                         style={{

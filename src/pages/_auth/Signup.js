@@ -24,22 +24,19 @@ const Signup = () => {
    const { handleSubmit,  control, formState: { errors }, watch, setError } = useForm({
       defaultValues: initial,
    });
-
+   // ene heregtsee  baihgui arilga
    const userInfo = watch();
 
    const userHandle = async (data) => {
       setLoading(true);
       try {
          const res = await axios.post(window.urls.auth + 'auth/signup', data);
-         if (res.data.success === true) {
-            messageAlert(res.data.message);
-            setOpenModal(true);
-            setUser({ ...res.data.data?.user, password: userInfo.password });
-         } else {
-            SetErrorToInput(res.data, setError, true);
-         }
+         messageAlert("Амжилттай");
+         setOpenModal(true);
+         setUser({ ...res.data.data, username: res.data.data?.phoneNumber, password: userInfo.password });
+        
       } catch (err) {
-         messageAlert(err.message, 'error');
+         SetErrorToInput(err.response?.data, setError, true);
       } finally {
          setLoading(false);
       }
@@ -70,7 +67,7 @@ const Signup = () => {
                      <TextInput
                         control={control}
                         name="firstName"
-                        rules={{ required: true }}
+                        rules={{ required: "Өөрийн нэр" }}
                         value={userInfo?.firstName}
                         error={errors.firstName}
                         placeholder="Нэр"
@@ -78,7 +75,7 @@ const Signup = () => {
                      <TextInput
                         control={control}
                         name="lastName"
-                        rules={{ required: true }}
+                        rules={{ required: "Овог" }}
                         value={userInfo?.lastName}
                         error={errors.lastName}
                         placeholder="Овог"

@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
 import { useParams } from "react-router-dom"
-import styled from 'styled-components'
 import Header from 'components/layouts/Header'
 import request from 'miscs/request'
 import { Tag } from "antd"
@@ -11,18 +10,18 @@ import RolesHandle from './handleRole'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
-const RolesPage = () => {
+const RolesPage = (props) => {
     const [ selectData, setSelectData ] = useState(initalModal);
     const { storeid } = useParams()
     const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
     
-    const handle = (isOpen, type, data) =>{
+    const handle = (isOpen, type, data) => {
         setSelectData({ isOpen:isOpen, type: type??'add', data:data??{} })
     }
 
     return (
-        <Container>
-            <Header onClick={() => handle(true, 'add', {})} title="Хэрэглэгчийн эрх удирдах" />
+        <>
+            <Header onClick={() => handle(true, 'add', {})} title={props.name} />
             <TableComponent
                 isLoading={isLoading} 
                 handle={handle}
@@ -38,15 +37,11 @@ const RolesPage = () => {
             >
                 <RolesHandle handle={handle} selected={selectData} storeid={storeid} />
             </Modal>
-        </Container>
+        </>
     )
 }
 
 export default RolesPage
-
-const Container = styled.div`
-
-`
 
 const Items = {
     columns: [

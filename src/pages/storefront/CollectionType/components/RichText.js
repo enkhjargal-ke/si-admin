@@ -85,10 +85,10 @@ const Container = styled.div`
     .ql-container {
         border-bottom-left-radius: 0.5em;
         border-bottom-right-radius: 0.5em;
-        background: #fefcfc;
+        background: ${props => props.theme.inputBackground};
     }
     
-    .ql-snow.ql-toolbar {
+    .ql-toolbar {
         display: block;
         background: #eaecec;
         border-top-left-radius: ${props => props.theme.halfBorderRadius};

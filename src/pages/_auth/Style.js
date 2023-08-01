@@ -2,15 +2,9 @@ import styled, { keyframes } from "styled-components"
 
 
 const animate = keyframes`
-    0% { transform:translateY(20px); opacity:0;  }
-    50% { transform:translateY(-5px); opacity:1; }
-    100% { transform:translateY(0px); opacity:1; }
+    0% { transform:scale(0.94); opacity:0.3;  }
+    30%, 100% { transform:scale(1); opacity:1; }
 `;
-// const animate = keyframes`
-//     0% { transform:scale(0.9); opacity:0;  }
-//     60% { transform:scale(1.02); opacity:1; }
-//     100% { transform:scale(1); opacity:1; }
-// `;
 
 export const Addition = styled.div`
     margin-top: 15px;
@@ -22,7 +16,7 @@ export const Container = styled.div`
     align-items:center;
     justify-content:space-between;
     .middle_body{
-        animation: ${animate} 0.6s ease;
+        animation: ${animate} 1.2s ease;
         width:440px;
         height:100%;
         display:flex;

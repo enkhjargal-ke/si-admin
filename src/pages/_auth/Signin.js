@@ -18,7 +18,7 @@ const Signin = () => {
     const [loading, setLoading] = useState(false)
     const auth = useAuth();
     const navigate = useNavigate();
-    const { register, handleSubmit, formState: { errors }, reset, setValue, clearErrors, watch } = useForm({
+    const { register, handleSubmit, formState: { errors }, setValue, clearErrors, watch } = useForm({
         defaultValues: { username: '', password: '' }
     })
 
@@ -41,7 +41,7 @@ const Signin = () => {
                 messageAlert(message, 'error')
                 setOpenModal(true)
             } else {
-                reset({ username: userInfo.username, password: '' })
+                // reset({ username: userInfo.username, password: '' })
                 messageAlert(message, 'error')
             }
 
@@ -65,7 +65,7 @@ const Signin = () => {
                         <InputStyle>
                             <Input
                                 {...register("username", { 
-                                    required: true,
+                                    required: "Утасны дугаараа оруулна уу",
                                     pattern: {
                                         value: /^[0-9]{8}$/,
                                         message: 'Утасны дугаар буруу байна!',
@@ -78,18 +78,21 @@ const Signin = () => {
                                 size="middle"
                                 placeholder="Утасны дугаар"
                             />
+                            <div className='error_message'>{errors.username?.message}</div>
                         </InputStyle>
                         <InputStyle marginnon="true">
                             <PasswordInput
-                                {...register("password", { required: true })}
+                                {...register("password", { required: "Нууц үгээ оруулна уу" })}
                                 onChange={el => handleChange(el.target.name, el.target.value)}
                                 value={userInfo?.password}
                                 status={errors.password ? `error` : ``}
                                 size="middle"
                                 placeholder="Нууц үг"
                             />
+                            <div className='error_message'>{errors.password?.message}</div>
                         </InputStyle>
-                        <Text><Link to="/">Нууц үг мартсан ?</Link></Text>
+                        {/* <Text><Link to="/changepassword">Нууц үг мартсан </Link></Text> */}
+                        <Text><Link to="/changepassword">Нууц үг мартсан </Link></Text>
                         <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">Нэвтрэх</Button>
                     </form>
                     <Addition className='addition'>
@@ -111,7 +114,7 @@ const Text = styled.div`
     margin-bottom: 20px;
     a{
         text-decoration: none;
-        color: ${props => props.theme.textColor};
+        color: ${props => props.theme.lightTextColor};
         font-weight: 500;
         font-size: ${props => props.theme.fs2}
     }
@@ -119,28 +122,25 @@ const Text = styled.div`
 export async function confirmHandle (auth, navigate, userInfo){
     try {
         const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo.username })
-        if (confirm.data.success) {
-            messageAlert(confirm.data.message)
-            const res = await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo.username, code: "000000" })
-            if (res.data.success) {
-                try {
-                    const { success, message } = await auth.signIn(userInfo.username, userInfo.password);
-                    if (success) {
-                        messageAlert("Амжилттай нэвтэрлээ")
-                        navigate("/")
-                    } else {
-                        messageAlert(message, 'error')
-                    }
-                } catch (err) {
-                    messageAlert(err.message, 'error')
+        // batalgaajuulah code ilgeegdsen ued
+        try{
+            messageAlert(confirm.data.data)
+            await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo.username, code: "000000" })
+            try {
+                const { success, message } = await auth.signIn(userInfo.username, userInfo.password);
+                if (success) {
+                    messageAlert("Амжилттай нэвтэрлээ")
+                    navigate("/")
+                } else {
+                    messageAlert(message, 'error')
                 }
-            } else {
-                messageAlert(res.data.message, 'error')
+            } catch (err) {
+                messageAlert(err.message, 'error')
             }
-        } else {
-            messageAlert(confirm.data.message)
+        }catch(err){
+            messageAlert(err?.response?.data?.message, 'error') 
         }
     } catch (err) {
-        messageAlert(err.message, 'error')
+        messageAlert(err?.response?.data?.message, 'error')
     }
 }

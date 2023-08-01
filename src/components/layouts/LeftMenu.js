@@ -131,11 +131,11 @@ const Container = styled.nav`
       .menu_parent{
         display:flex;
         flex-direction:column;
-        gap:25px;
+        gap:30px;
         .sub_parent{
           display:flex;
           flex-direction:column;
-          gap:8px;
+          gap:7px;
           .sub_title{
             text-transform:uppercase;
             padding:4px 12px;

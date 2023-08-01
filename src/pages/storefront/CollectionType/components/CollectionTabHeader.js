@@ -10,7 +10,7 @@ const CollectionTabHeader = ({ data }) => {
 
    useEffect(() => {
       setCurrent(data.path);
-   }, [typeid]);
+   }, [data.path]);
 
    const onChange = (event) => {
       navigate(`/webspaces/${storeid}/${event}/${typeid}`);
@@ -19,7 +19,7 @@ const CollectionTabHeader = ({ data }) => {
 
    return (
       <Container>
-         {typeid !== 'new' && !handle && <Tabs size="small" defaultActiveKey={current} items={items} onChange={onChange} />}
+         {typeid !== 'new' && !handle && <Tabs size="small" activeKey={current} items={items} onChange={onChange} />}
          <Outlet />
       </Container>
    );

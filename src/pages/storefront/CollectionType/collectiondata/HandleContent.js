@@ -104,9 +104,11 @@ const HandleContent = () => {
          if (handle !== 'create') {
             let object = final;
             res?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
-            reset({ ...object, __default: structuredClone(object) });
+            reset(object);
+            // reset({ ...object, __default: structuredClone(object) });
          } else {
-            reset({ ...final, __default: structuredClone(final) });
+            // reset({ ...final, __default: structuredClone(final) });
+            reset(final);
          }
       },
    });
@@ -184,8 +186,7 @@ const HandleContent = () => {
                {/* disabled={!change} */}
             </div>
          </HeadTitle>
-         <div className="content_parent">
-
+         <div className="parents">
             <WrapperBox padding="25px" className="wrap_box">
                {data?._source?.fields.map((el, ind) => {
                   const Find = Object.keys(CD).find((item) => item === el.type);
@@ -218,7 +219,7 @@ const HandleContent = () => {
                   );
                })}
             </WrapperBox>
-            <Status data={collcectionData} />
+            <Status data={collcectionData} handle={handle} />
          </div>
       </Container>
    );
@@ -232,7 +233,7 @@ const Container = styled.div`
       background-color: ${(props) => props.theme.lightMainColor};
    }
  
-   .content_parent{
+   .parents{
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 16px;
