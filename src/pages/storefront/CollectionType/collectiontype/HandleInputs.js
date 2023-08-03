@@ -27,14 +27,13 @@ const type = {
  };
  
 
-const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected, storeid }) => {
+const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected }) => {
     const { handleSubmit, control, formState: { errors }, setError,  watch, reset } = useForm({ defaultValues: initial })
     const { isLoading, mutate } = useMutation({
         mutationFn: (body) =>
            request({
               restype: 'elastic',
               mainUrl: window.urls.elasticsearch,
-              headerBody: { webId: storeid },
               url: `/collection/ct/${body.url}`,
               method: body.method,
               body: body.data,

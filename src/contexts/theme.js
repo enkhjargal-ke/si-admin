@@ -39,6 +39,10 @@ export const CustomThemeContextProvider = (props) => {
       }, 5000);
    };
 
+   useEffect(() =>{
+      localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(darkMode)))
+   },[darkMode])
+
    return (
       <getCustomThemeContext.Provider
          value={{ darkMode, setDarkMode: setHandle, theme: getThemeSettings(darkMode), loading: loading, useLoading: mainLoadH }}

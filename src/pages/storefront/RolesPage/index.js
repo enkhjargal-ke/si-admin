@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
-import { useParams } from "react-router-dom"
 import Header from 'components/layouts/Header'
 import request from 'miscs/request'
 import { Tag } from "antd"
@@ -12,8 +11,7 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const RolesPage = (props) => {
     const [ selectData, setSelectData ] = useState(initalModal);
-    const { storeid } = useParams()
-    const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role`, headerBody:{"web-id": storeid} }) })
+    const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl:window.urls.auth, url: `role` }) })
     
     const handle = (isOpen, type, data) => {
         setSelectData({ isOpen:isOpen, type: type??'add', data:data??{} })
@@ -35,7 +33,7 @@ const RolesPage = (props) => {
                 footer={null}
                 onCancel={() => setSelectData({ isOpen: false })}
             >
-                <RolesHandle handle={handle} selected={selectData} storeid={storeid} />
+                <RolesHandle handle={handle} selected={selectData} />
             </Modal>
         </>
     )

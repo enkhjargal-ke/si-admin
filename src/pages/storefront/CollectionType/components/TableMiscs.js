@@ -6,7 +6,7 @@ import request from 'miscs/request';
 import { useMutation } from '@tanstack/react-query';
 import { BiSearchAlt } from 'react-icons/bi';
 
-const TableMiscs = ({ columns, setColumns, storeid, typeid, handleCollectionData, childData }) => {
+const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childData }) => {
    const [showOpen, setShowOpen] = useState(false);
    const [ search, setSearch ] = useState('')
    const { mutate } = useMutation({
@@ -14,7 +14,6 @@ const TableMiscs = ({ columns, setColumns, storeid, typeid, handleCollectionData
          request({
             mainUrl: window.urls.elasticsearch,
             url: `/collection/cd/searchCd`,
-            headerBody: { webId: storeid },
             body: body,
             method: 'post',
             restype: 'elastic',

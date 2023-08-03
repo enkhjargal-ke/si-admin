@@ -29,9 +29,6 @@ const Dashboard = (props) => {
         }
     }
 
-    const handleChange = (value) => {
-        console.log(`selected ${value}`);
-    };
 
     return (
         <Container>
@@ -43,7 +40,7 @@ const Dashboard = (props) => {
                         style={{
                             width: 120
                         }}
-                        onChange={handleChange}
+                        // onChange={handleChange}
                         options={[
                             {
                                 value: 'daiy',

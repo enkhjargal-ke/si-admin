@@ -11,7 +11,7 @@ import { Space, Button, Select } from 'antd';
 import styled from 'styled-components';
 
 const SelectInp = (props) => {
-   const { typeid, storeid } = useParams();
+   const { typeid } = useParams();
    const [items, setItems] = useState([]);
    const [name, setName] = useState('');
    const inputRef = useRef(null);
@@ -28,7 +28,6 @@ const SelectInp = (props) => {
             mainUrl: window.urls.elasticsearch,
             url: `/collection/cd/listCategory`,
             method: 'post',
-            headerBody: { webId: storeid },
             body: { key: props.register?.name, ctId: typeid },
             restype: 'elastic',
          }),

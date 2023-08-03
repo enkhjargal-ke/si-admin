@@ -15,8 +15,8 @@ const SubLeftMenu = ({ data }) => {
   const { isLoading, isRefetching, data: listCollection = [] } = useQuery(
     {
       queryKey: ['collection'],
-      // queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", body: { webId: storeid }, restype:"elastic" })
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/listCt`, method: "post", body:{}, headerBody:{ webId: storeid }, restype:"elastic" })
+      // queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", restype:"elastic" })
+      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/listCt`, method: "post", restype:"elastic" })
     }
   )
 
@@ -78,7 +78,7 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
 
   if (Data.push) {
     return (
-      <div className='menu_item' onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/`, '_blank')}>
+      <div className='menu_item' onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
         <BsDot /><span className='text'>{Data.name}</span>
       </div>
       // <Popover

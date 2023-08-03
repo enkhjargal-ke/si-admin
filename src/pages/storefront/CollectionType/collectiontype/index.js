@@ -41,7 +41,6 @@ const CollectionType = () => {
             mainUrl: window.urls.elasticsearch,
             url: `/collection/ct/getCt`,
             method: 'post',
-            headerBody: { webId: storeid },
             body: { _id: typeid },
             restype: 'elastic',
          }),
@@ -53,7 +52,6 @@ const CollectionType = () => {
          request({
             restype: 'elastic',
             mainUrl: window.urls.elasticsearch,
-            headerBody: { webId: storeid },
             url: `/collection/ct/createCt`,
             method: 'post',
             body: body,
@@ -134,7 +132,7 @@ const CollectionType = () => {
             onCancel={() => setModalOpen(false)}
             footer={null}
          >
-            <HandleCollection storeid={storeid} selected={dataSource} selectName={selectName} />
+            <HandleCollection selected={dataSource} selectName={selectName} />
          </Modal>
 
          <Modal
@@ -161,7 +159,6 @@ const CollectionType = () => {
          >
             <HandleContent
                dataSource={dataSource}
-               storeid={storeid}
                setDataSource={setDataSource}
                selected={selectedInp}
                setModalOpen={setTypeModal}

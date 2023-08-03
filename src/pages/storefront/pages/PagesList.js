@@ -24,9 +24,9 @@ const type = {
     }
 }
 
-const initial = { name: '', slug: '', webId: "" }
+const initial = { name: '', slug: '' }
 
-const PagesList = ({ handle, storeid, selected }) => {
+const PagesList = ({ handle, selected }) => {
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `page/${selected.data.id ?? ``}`, method: type[selected.type]?.method, body: body }) })
 
     const { handleSubmit, control, formState: { errors }, watch, setError, reset } = useForm({
@@ -39,7 +39,7 @@ const PagesList = ({ handle, storeid, selected }) => {
         reset(selected.data)
     }, [selected])
     const submitHandle = (data) => {
-        mutate({ ...data, webId: storeid },
+        mutate(data,
             {
                 onSuccess: (resdata) => {
                     afterSuccess({ id: 'page', resdata:resdata, type:selected.type, dataid:selected?.data?.id  })

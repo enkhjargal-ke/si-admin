@@ -2,17 +2,17 @@ import React from 'react';
 import { WrapperBox } from 'miscs/elements/Styles';
 import Table from 'components/library/Table';
 import { ActionButtons } from 'components/TableActions';
-import { ImArrowDown2, ImArrowUp2 } from "react-icons/im"
+import { ImArrowDown2, ImArrowUp2 } from 'react-icons/im';
 import styled, { keyframes } from 'styled-components';
 
 const orders = {
-    ascend:{
-        Icon: ImArrowUp2
-    },
-    descend:{
-        Icon: ImArrowDown2
-    }
-}
+   ascend: {
+      Icon: ImArrowUp2,
+   },
+   descend: {
+      Icon: ImArrowDown2,
+   },
+};
 
 const TableComponent = ({ data, columns = {}, handle, isLoading }) => {
    return (
@@ -21,12 +21,12 @@ const TableComponent = ({ data, columns = {}, handle, isLoading }) => {
             loading={isLoading}
             columns={[
                ...columns.columns.map((items) => ({
-                  ...items, 
+                  ...items,
                   title: ({ sortColumns }) => {
                      const sortedColumn = sortColumns?.find(({ column }) => column.key === items.key);
-                     const Order = orders[sortedColumn?.order]
+                     const Order = orders[sortedColumn?.order];
                      return (
-                        <HeaderStyle className='one_line'>
+                        <HeaderStyle className="one_line">
                            {items.title}
                            {sortedColumn ? Order ? <Order.Icon /> : null : null}
                         </HeaderStyle>
@@ -73,16 +73,15 @@ const animate = keyframes`
     100% { transform:scale(1); opacity:1; }
 `;
 
-
 export default TableComponent;
 
 const HeaderStyle = styled.div`
-    svg{
-        font-size:17px;
-        color:${props=>props.theme.mainColor};
-        position:absolute;
-        right:0;
-        user-select:none;
-        animation:${animate} 0.3s ease;
-    }
-`
+   svg {
+      font-size: 17px;
+      color: ${(props) => props.theme.mainColor};
+      position: absolute;
+      right: 0;
+      user-select: none;
+      animation: ${animate} 0.3s ease;
+   }
+`;

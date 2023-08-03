@@ -20,19 +20,18 @@ import Pagination from "pages/storefront/CollectionType/components/Pagination"
 // ** pagenation ajillahgui bgaa
 const index = () => {
   const navigate = useNavigate()
-  const { typeid, storeid } = useParams()
+  const { typeid } = useParams()
   const [tableData, setTableData] = useState({ data:[], isLoading:true, pagination:{ size: 8, number: 1 } })
   const [columns, setColumns] = useState([])
   const [ selected, setSelected ] = useState({ isOpen:false, type:'', data:{} })
 
   // const [fetchBody, setFetchBody] = useState({ pagination: { size: 5, number: 1 } });
-  // const { isFetched, data = [] } = useQuery({ enabled: false, queryKey: ['collection'], queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", body: { webId: storeid }, restype: "elastic" }) })
+  // const { isFetched, data = [] } = useQuery({ enabled: false, queryKey: ['collection'], queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", restype: "elastic" }) })
   const { isLoading:deleteLoad, mutate } = useMutation({
       mutationFn: (body) =>
         request({
             mainUrl: window.urls.elasticsearch,
             url: `/collection/cd/deleteCd`,
-            headerBody: { webId: storeid },
             body: body,
             method: "delete",
             restype: 'elastic',
@@ -42,7 +41,7 @@ const index = () => {
   const { isSuccess, data = {} } = useQuery(
     {
       queryKey: ['collection', typeid],
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", headerBody:{ webId: storeid }, body: {  _id: typeid }, restype: "elastic" }),
+      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid }, restype: "elastic" }),
       onSuccess: (data) =>{
         const exists = data?._source?.fields?.map(item => ({
           ...CD[item.type],
@@ -76,7 +75,6 @@ const index = () => {
         mainUrl: window.urls.elasticsearch, 
         url: `/collection/cd/listCd`, 
         method: "post",  
-        headerBody:{ webId: storeid }, 
         body: { ctId: typeid, pagination:tableData.pagination, sort:{ fields:[{  field:'createdAt', order:'desc' }] } }, 
         //** sort ni ajillahgui baina field uud deer */
         // sort:{ fields:[{ key:"e99114a2-7b00-417e-9e4f-ca00ecd8fe1a", field:'гарчиг', type:'text', order:'desc' }] }
@@ -142,7 +140,7 @@ const index = () => {
       <Header className="head_v2" initialLoad={!data?._source?.name && true} title={data?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
 
       <div className='table_parent'>
-          <TableMiscs typeid={typeid} columns={columns} setColumns={setColumns} storeid={storeid} childData={childData} handleCollectionData={handleCollectionData} />
+          <TableMiscs typeid={typeid} columns={columns} setColumns={setColumns} childData={childData} handleCollectionData={handleCollectionData} />
           <TableComponent
             isLoading={tableData.isLoading || isRefetching}
             handle={handle}

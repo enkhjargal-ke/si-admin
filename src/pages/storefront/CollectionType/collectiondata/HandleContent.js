@@ -50,7 +50,7 @@ const filterArr = (item) => {
 const HandleContent = () => {
    const navigate = useNavigate();
    // const { useLoading } = useLoad();
-   const { handle, typeid, storeid } = useParams();
+   const { handle, typeid } = useParams();
    const {
       register,
       watch,
@@ -63,7 +63,6 @@ const HandleContent = () => {
          request({
             mainUrl: window.urls.elasticsearch,
             url: `/collection/cd/${handle !== 'create' ? `updateCd` : `createCd`}`,
-            headerBody: { webId: storeid },
             body: body,
             method: handle !== 'create' ? 'put' : 'post',
             restype: 'elastic',
@@ -77,7 +76,6 @@ const HandleContent = () => {
             mainUrl: window.urls.elasticsearch,
             url: `/collection/ct/getCt`,
             method: 'post',
-            headerBody: { webId: storeid },
             body: { _id: typeid },
             restype: 'elastic',
          }),
@@ -95,7 +93,6 @@ const HandleContent = () => {
             mainUrl: window.urls.elasticsearch,
             url: `/collection/cd/getCd`,
             method: 'post',
-            headerBody: { webId: storeid },
             body: { _id: handle },
             restype: 'elastic',
          }),
@@ -142,7 +139,7 @@ const HandleContent = () => {
             // onSettled: () => useLoading(false),
          });
       } else {
-         messageAlert('Ядаж ганц мэдээлэл оруулчих :)', 'error');
+         messageAlert('Мэдээлэл оруулаагүй байна', 'error');
       }
    };
 

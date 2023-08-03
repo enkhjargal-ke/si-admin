@@ -27,7 +27,6 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
          request({
             restype: 'elastic',
             mainUrl: window.urls.elasticsearch,
-            headerBody: { webId: storeid },
             url: `/collection/ct/${body.url}`,
             method: body.method,
             body: body.data,

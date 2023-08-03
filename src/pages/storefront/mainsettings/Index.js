@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react';
 import Header from 'components/layouts/Header';
 import CustomThemeContextProvider from 'contexts/theme';
 import request from 'miscs/request';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
 import ButtonComponent from 'components/library/Button';
@@ -17,10 +17,10 @@ import DeleteContent from 'components/DeleteContent';
 
 // delete ni ajillahgui baigaa
 const Index = (props) => {
-   const navigate = useNavigate()
+   // const navigate = useNavigate()
    const { storeid } = useParams();
    const [confirm, setConfirm] = useState(false);
-   const { mutate, isLoading } = useMutation({ mutationFn: () => request({ url: `web/${storeid}`, method: 'delete' }), onSuccess: (res) =>{
+   const { mutate, isLoading } = useMutation({ mutationFn: () => request({ url: `web/${storeid}`, method: 'delete' }), onSuccess: () =>{
       // navigate('/') 
    }});
    const { setDarkMode, darkMode } = useContext(CustomThemeContextProvider);

@@ -75,8 +75,12 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
    const { data: Users = [] } = useQuery({
       queryKey: ['user', data?.id],
       enabled: !add,
-      queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { 'web-id': data.id } }),
+      // zowhon end oor - (web id ni damjuulah shaardlagatai)
+      queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { 'webid': data.id } }),
    });
+
+   
+
    // const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
    const navigate = useNavigate();
 
@@ -89,6 +93,8 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
    //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
    //     } })
    // }
+
+   // neg l buruu baina aldaa irj baigaa ni
 
    return (
       <StoreCardStyle Ids={Ids}>
@@ -119,7 +125,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
                   <p>Үүсгэсэн: {data.createdAt.slice(0, 10)}</p>
                   <div className="wrap">
                      <div className="users">
-                        {Users?.map((el, ind) => {
+                        {Array.isArray(Users) && Users?.map((el, ind) => {
                            return (
                               <NameLetterStyle key={ind} Ids={ind} className="profile">
                                  <div className="letter">{el.firstName?.slice(0,1)}</div>
@@ -150,7 +156,7 @@ export const StoreCardStyle = styled.div`
    width: calc((100% - 90px) / 4);
    height: 270px;
    overflow: hidden;
-   animation: ${animate} calc(${(props) => (props.Ids === 0 ? 1 : props.Ids ? props.Ids + 1 : 1)} * 500ms) ease;
+   animation: ${animate} calc(${(props) => (props.Ids === 0 ? 1 : props.Ids ? props.Ids + 1 : 1)} * 300ms) ease;
    opacity: 1;
    transition: 0.3s ease;
    &:hover {

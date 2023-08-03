@@ -25,9 +25,9 @@ const type = {
   }
 }
 
-const initial = { name: '', description: '', webKey: "", permission_ids: [] }
+const initial = { name: '', description: '', permission_ids: [] }
 
-const HandleRole = ({ handle, storeid, selected }) => {
+const HandleRole = ({ handle, selected }) => {
   const { data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission`}) })
   const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, method:type[selected.type].method, url: `role/${selected.data.id??``}`, body: body }) })
   
@@ -48,9 +48,8 @@ const HandleRole = ({ handle, storeid, selected }) => {
   const userInfo = watch();
 
   const userHandle = async (data) => {
-    let bodyData = { ...data, webKey: storeid }
 
-    mutate(bodyData,
+    mutate(data,
       {
         onSuccess: (resdata) => {
           afterSuccess({ id: 'role', resdata:resdata, type:selected.type, dataid:selected.data.id  })
