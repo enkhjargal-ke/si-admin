@@ -35,18 +35,17 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
    <CookiesProvider>
       <QueryClientProvider client={queryClient}>
-         <ProvideAuth>
-            <Router history={history}>
+         <Router history={history}>
+            <ProvideAuth>
                <ThemeProvider>
                   <Loading />
                   <Suspense fallback={<Loading load={true} />}>
                      <StoreRoute />
                   </Suspense>
                </ThemeProvider>
-            </Router>
-         </ProvideAuth>
+            </ProvideAuth>
+         </Router>
          <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>
    </CookiesProvider>
-   
 );

@@ -4,7 +4,7 @@ import { AiOutlineUser } from "react-icons/ai"
 import { MdPermMedia } from "react-icons/md"
 import { IoMdSettings } from "react-icons/io"
 import { FaLeaf } from "react-icons/fa"
-import { RiFileListLine, RiDragDropLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
+import { RiFileListLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
 const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/PushRoute"));
@@ -14,7 +14,6 @@ const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
 const Dashboard = React.lazy(() => import("pages/storefront/Dashboard"));
 const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
-const Builder = React.lazy(() => import("pages/storefront/builder/Index"));
 const CollectionTypes = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
 const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/HandleContent"));
 
@@ -25,11 +24,11 @@ const groups = {
 
 export default [
     { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
-    { name: 'Вэб сайт', path: 'builder', icon: RiDragDropFill, group: "",
+    { name: 'Вэб сайт', path: 'webbuilder', icon: RiDragDropFill, group: "",
         subMenu: [
             { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
             { name: 'Үндсэн тохиргоо', path: 'setting', icon: AiOutlineUser, Component:Websettings },
-            { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn`, icon: RiDragDropLine, Component:Builder },
+            { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn` },
         ]
     },
     {  name: 'Контент бэлдэх', hide:true, contenttype: true, path: 'collectiondata', icon: FaLeaf,  group:groups.plugin,

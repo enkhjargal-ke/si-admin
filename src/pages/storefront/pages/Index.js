@@ -23,8 +23,8 @@ const Index = (props) => {
    return (
       <Container>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
-         <TableComponent isLoading={isLoading} data={data} TableData={Items} handle={handle} />
-         <ModalComp title="Шинэ хуудас үүсгэх" open={selectData.isOpen} footer={null} onCancel={() => setSelectData({ isOpen: false })}>
+         <TableComponent isLoading={isLoading} data={data} TableData={Items} handle={handle} additionbtn />
+         <ModalComp title={props.name} open={selectData.isOpen} footer={null} onCancel={() => setSelectData({ isOpen: false })}>
             <PagesList handle={handle} selected={selectData} />
          </ModalComp>
       </Container>

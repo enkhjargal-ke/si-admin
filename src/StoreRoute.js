@@ -27,15 +27,18 @@ const StoreRoute = () => {
                {RoutesStore.map((El, ind) => {
                   return El.subMenu ? (
                      <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
-                        { El.subMenu?.map((Item, ind) =>
-                           El.contenttype ? (
-                              <Route key={ind} path="" state={{name:"hehehe"}} element={<CollectionTabHeader data={El} />}>
+                        {El.subMenu?.map((Item, ind) => {
+                           if(Item.push) return
+                           return(
+                              El.contenttype ? (
+                                 <Route key={ind} path="" state={{ name: 'hehehe' }} element={<CollectionTabHeader data={El} />}>
+                                    <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
+                                 </Route>
+                              ) : (
                                  <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
-                              </Route>
-                           ) : (
-                              <Route path={Item.path} key={ind} element={<Item.Component  {...Item} />} />
+                              )
                            )
-                        )}
+                        })}
                      </Route>
                   ) : (
                      <Route key={ind} path="" element={<ChildWrap />}>

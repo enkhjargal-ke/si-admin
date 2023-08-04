@@ -1,5 +1,6 @@
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
+import { useCookies } from 'react-cookie';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
@@ -16,15 +17,15 @@ export const useLoad = () => {
 };
 
 export const ProvideAuth = ({ children }) => {
+    const [ ,setCookie, removeCookie ] = useCookies(['jwt', 'webid']);
     const [ isAuthenticated, setIsAuthenticated ] = useState(false);
     const { refetch } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
     const [ user, setUser ] = useState(null)
-    const [ accessToken, setAccessToken ] = useState(null);
     const [ isLoading, setIsLoading ]= useState(true)
 
     const AfterSign = (res) => {
         setIsAuthenticated(true);
-        setAccessToken(res.signInUserSession.accessToken.jwtToken)
+        setCookie('jwt', res.signInUserSession.accessToken.jwtToken, { path: '/', expires:setDate(365), domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
         refetch().then(response =>{
             setUser(response.data)
             setIsLoading(false)
@@ -32,7 +33,6 @@ export const ProvideAuth = ({ children }) => {
     }
 
     const initialFunc = () => {
-        setAccessToken(null)
         setIsAuthenticated(false);
         setUser(null)
         setIsLoading(false)
@@ -68,6 +68,8 @@ export const ProvideAuth = ({ children }) => {
     const signOut = async () => {
         try {
             await Auth.signOut();
+            removeCookie('jwt', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
+            removeCookie('webid', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
             initialFunc()
             return { success: true, message: '' };
         } catch (error) {
@@ -111,8 +113,14 @@ export const ProvideAuth = ({ children }) => {
             signOut,
             completeNewPassword,
             user,
-            accessToken
         }}>
         {children}
     </authContext.Provider>;
 };
+
+
+export const setDate = () =>{
+    var d = new Date();
+    d.setTime(d.getTime() + (365 *24*60*60*1000)); // 365 day one year
+    return d
+}

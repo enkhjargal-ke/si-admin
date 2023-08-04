@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import messageAlert from 'miscs/MessageAlert';
 import { LabelStyle } from "./RichText"
-import { useAuth } from 'hooks/useAuth';
 import { RiImageAddLine } from 'react-icons/ri';
 import { AiFillDelete } from 'react-icons/ai';
 import { MdEdit } from 'react-icons/md';
@@ -12,8 +11,7 @@ import { BiLink } from 'react-icons/bi';
 import MediaIndex from 'siro-media-library'
 
 const MediaInp = (props) => {
-   const { accessToken } = useAuth();
-   const { storeid, typeid } = useParams();
+   const { typeid } = useParams();
    const [mediaOpen, setMediaOpen] = useState(false);
    const [image, setImage] = useState({});
 
@@ -55,8 +53,6 @@ const MediaInp = (props) => {
             )}
 
          <MediaIndex
-            accessToken={accessToken}
-            webId={storeid}
             setImage={selectImage}
             open={mediaOpen}
             onCancel={() => setMediaOpen(false)}

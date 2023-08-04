@@ -1,10 +1,13 @@
 import React from "react"
 import styled from "styled-components"
 import { MdDelete, MdEdit } from "react-icons/md"
+import { BiDuplicate } from "react-icons/bi"
 
-export const ActionButtons = ({ data, handle }) =>{
+export const ActionButtons = ({ data, handle, additionbtn }) =>{
     return(
         <Container>
+            {additionbtn &&  <div onClick={() => handle(true, 'copy', data)} className='action'><BiDuplicate /></div>}
+
             <div onClick={() => handle(true, 'edit', data)} className='action'><MdEdit /></div>
             <div onClick={() => handle(true, 'delete', data)} className='action'><MdDelete /></div>
         </Container>

@@ -36,7 +36,7 @@ const Signup = () => {
          setUser({ ...res.data.data, username: res.data.data?.phoneNumber, password: userInfo.password });
         
       } catch (err) {
-         SetErrorToInput(err.response?.data, setError, true);
+         SetErrorToInput(err.response?.data, setError);
       } finally {
          setLoading(false);
       }

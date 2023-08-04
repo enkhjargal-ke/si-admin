@@ -1,7 +1,5 @@
 import styled from 'styled-components';
 import React, { useState } from 'react'
-import { useParams } from 'react-router-dom';
-import { useAuth } from "hooks/useAuth"
 import { IoIosEye } from "react-icons/io"
 import BlotFormatter from 'components/BlobFormatter';
 // import MediaIndex from 'pages/media/MediaIndex';
@@ -9,8 +7,6 @@ import MediaIndex from 'siro-media-library'
 import { Drawer } from 'antd';
 
 const RichText = ({ value, setChange, name, label, changeValue }) => {
-    const { accessToken } = useAuth()
-    const { storeid } = useParams()
     const [prev, setPrev] = useState(false)
     const [mediaOpen, setMediaOpen] = useState(false)
     const [image, setImage] = useState({})
@@ -19,7 +15,6 @@ const RichText = ({ value, setChange, name, label, changeValue }) => {
         setImage(data);
         setMediaOpen(false);
     }
-    // const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
 
     return (
         <Container>
@@ -36,7 +31,7 @@ const RichText = ({ value, setChange, name, label, changeValue }) => {
             </Drawer>
             <BlotFormatter setImage={setImage} image={image} setMediaOpen={setMediaOpen} value={value} setChange={setChange} name={name} />
             {/* {mediaOpen && <Media hideThis={() => setMediaOpen(false)} modal={true} setImage={setImage}  />} */}
-            <MediaIndex accessToken={accessToken} webId={storeid} setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+            <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
         </Container>
     )
 }
