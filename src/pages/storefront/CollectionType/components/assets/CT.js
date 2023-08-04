@@ -23,7 +23,6 @@ export default {
       description: 'Он сар өдөр сонгох боломжтой',
       type: 'date',
    },
-
    media: {
       icon: '/img/icon/media.svg',
       title: 'Медиа',
@@ -36,12 +35,11 @@ export default {
       description: 'Мэдээллүүдээ ангилах грүплэхэд ашиглана',
       type: 'category',
    },
-   // boolean: {
-   //    icon: '/img/icon/boolean.svg',
-   //    title: 'Тийм ба үгүй',
-   //    description: 'Зөвхөн тийм ба үгүй гэсэн утга сонгоно',
-   //    type: 'boolean',
-   //    Component: SwitchComponent,
-   //    defaultValue: false,
-   // },
+
+   boolean: {
+      icon: '/img/icon/boolean.svg',
+      title: 'Тийм ба үгүй',
+      description: 'Зөвхөн тийм ба үгүй гэсэн утга сонгоно',
+      type: 'boolean',
+   },
 };

@@ -1,6 +1,6 @@
 import TextInput from 'components/Inputs/TextInput';
 import DateInput from 'components/Inputs/DateInput';
-// import SwitchComponent from 'components/Inputs/SwitchInput';
+import SwitchComponent from 'components/Inputs/SwitchInput';
 import { RenderImage } from 'pages/storefront/CollectionType/components/RenderColumns';
 // import TextArea from 'components/Inputs/TextAreaInput'
 import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
@@ -81,5 +81,11 @@ export default {
       Component: SelectInp,
       defaultValue: undefined,
       ellipsis: true,
+   },
+   //zas ajillahgui bga
+   boolean: {
+      type: 'boolean',
+      Component: SwitchComponent,
+      defaultValue: false,
    },
 };

@@ -101,11 +101,11 @@ const HandleContent = () => {
          if (handle !== 'create') {
             let object = final;
             res?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
-            reset(object);
-            // reset({ ...object, __default: structuredClone(object) });
+            // reset(object);
+            reset({ ...object, __default: structuredClone(object) });
          } else {
-            // reset({ ...final, __default: structuredClone(final) });
-            reset(final);
+            reset({ ...final, __default: structuredClone(final) });
+            // reset(final);
          }
       },
    });
@@ -155,6 +155,7 @@ const HandleContent = () => {
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
    // usePrompt(null, change);
 
+   // boolean true yvuulsan ch tsaanaa huleej avahgui baigaa
    return (
       <Container>
          <div onClick={() => navigate(-1)} className="back_head">
@@ -194,6 +195,7 @@ const HandleContent = () => {
                         {el.type === 'richtext' ? (
                            <Final.Component
                               changeValue={state?.[el.key]}
+                              //zowhon end _default value ashiglana
                               value={state?.__default?.[el.key] ?? `<p><br></p>`}
                               setChange={setChange}
                               label={el.label}
