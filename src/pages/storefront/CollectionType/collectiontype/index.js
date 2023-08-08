@@ -46,6 +46,7 @@ const CollectionType = () => {
          }),
       enabled: typeid !== 'new' && typeid !== 'fromMenu=true',
    });
+   
    const navigate = useNavigate();
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
@@ -132,7 +133,7 @@ const CollectionType = () => {
             onCancel={() => setModalOpen(false)}
             footer={null}
          >
-            <HandleCollection selected={dataSource} selectName={selectName} />
+            <HandleCollection storeid={storeid} selected={dataSource} selectName={selectName} />
          </Modal>
 
          <Modal

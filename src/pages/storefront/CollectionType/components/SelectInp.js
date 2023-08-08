@@ -21,7 +21,7 @@ const SelectInp = (props) => {
       isLoading,
       isSuccess,
    } = useQuery({
-      queryKey: ['cdcategory', props.register?.name],
+      queryKey: ['cdcategory', typeid],
       enabled: !!props.register?.name,
       queryFn: () =>
          request({

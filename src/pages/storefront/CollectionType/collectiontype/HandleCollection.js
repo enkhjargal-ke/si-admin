@@ -46,7 +46,6 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
             { ...passData, data: { ...passData.data, _id: selected._id } },
             {
                onSuccess: () => {
-                  useReFetch('collection', selected._id);
                   useReFetch('collection');
                   setConfirm(false);
                   selectName(passData.data, true);

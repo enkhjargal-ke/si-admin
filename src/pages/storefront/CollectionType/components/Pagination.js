@@ -2,13 +2,13 @@ import React from 'react';
 import Pagination from 'antd/lib/pagination';
 import styled from 'styled-components';
 
-const PaginationComp = ({tableData, setTableData}) => {
+const PaginationComp = ({ tableData, setTableData }) => {
    const Onchange = (number) => {
-      setTableData((prev) => ({ ...prev, pagination: { ...prev.pagination, number: number } }));
+      setTableData((prev) => ({ ...prev, isRefetch:true, pagination: { ...prev.pagination, number: number } }));
    };
 
    const onShowSizeChange = (number, size) => {
-      setTableData((prev) => ({ ...prev, pagination: { ...prev.pagination, size: size, number: number } }));
+      setTableData((prev) => ({ ...prev, isRefetch:true, pagination: { ...prev.pagination, size: size, number: number } }));
    };
    return (
       <Container>

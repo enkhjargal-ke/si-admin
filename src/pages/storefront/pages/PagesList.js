@@ -65,7 +65,6 @@ const PagesList = ({ handle, selected }) => {
 
     }
 
-   
     if(selected.type === "delete"){
         return <DeleteContent modal={handle} handle={submitHandle} />
     }

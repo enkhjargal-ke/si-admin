@@ -2,21 +2,15 @@ import React, { useState } from 'react';
 // import { getRequest } from 'miscs/request';
 // import { queryClient } from "index"
 import request from 'miscs/request';
-// import Animated from 'miscs/Animated';
+import { QueueAnimate } from 'miscs/Animated';
 import Skeleton from 'antd/es/skeleton';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { VscAdd } from 'react-icons/vsc';
 import WebHandle from './webHandle';
 import { FiMoreHorizontal } from 'react-icons/fi';
-
-// const listData = [
-//     { name:'Дэлгүүр нэг', id:"one", },
-//     { name:'Shop 2', id:"two", },
-//     { name:'Дэлгүүр 3', id: "three", },
-// ]
 
 let arr = [];
 for (let i = 0; i < 3; i++) {
@@ -30,19 +24,19 @@ const LandingPage = () => {
    return (
       <Container>
          <Header onClick={() => setModalOpen(true)} title="Сайтууд" />
-         <div className="store_list_parent">
+         <QueueAnimate className="store_list_parent" type="fadeInUp">
             <StoreCard setModalOpen={setModalOpen} add />
             {isLoading
                ? arr.map((el, ind) => (
-                    <ImageCard key={ind}>
+                    <ImageCard disable_anim key={ind}>
                        <Skeleton.Node active>
                           {' '}
                           <img className="store_logo" src="/img/siro.svg" alt={`logo${el}`} />
                        </Skeleton.Node>
                     </ImageCard>
                  ))
-               : data?.map((El, ind) => <StoreCard data={El} key={ind} Ids={ind} />)}
-         </div>
+               : data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
+         </QueueAnimate>
          <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
       </Container>
    );
@@ -71,33 +65,21 @@ const Container = styled.div`
    }
 `;
 
-const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
+const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
    const { data: Users = [] } = useQuery({
       queryKey: ['user', data?.id],
       enabled: !add,
-      // zowhon end oor - (web id ni damjuulah shaardlagatai)
-      queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { 'webid': data.id } }),
+      queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { webid: data.id } }),
    });
 
-   
-
-   // const { mutate } = useMutation({ mutationFn: (id) => request({ url: `web/${id}`, method: "delete" }) })
    const navigate = useNavigate();
 
    const asLinkTag = (id) => {
       navigate(`webspaces/${id}`);
    };
 
-   // const DeleteAction = () =>{
-   //     mutate(data.id, { onSuccess: () =>{
-   //         queryClient.setQueryData(['web'] , old => [ ...old.filter( item=> item.id !== data.id) ])
-   //     } })
-   // }
-
-   // neg l buruu baina aldaa irj baigaa ni
-
    return (
-      <StoreCardStyle Ids={Ids}>
+      <StoreCardStyle className={`store_item `} {...animprop}>
          {/* <h2 onClick={DeleteAction} className=''>delete</h2> */}
 
          {add ? (
@@ -124,15 +106,16 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
                <div className="bottom">
                   <p>Үүсгэсэн: {data.createdAt.slice(0, 10)}</p>
                   <div className="wrap">
-                     <div className="users">
-                        {Array.isArray(Users) && Users?.map((el, ind) => {
-                           return (
-                              <NameLetterStyle key={ind} Ids={ind} className="profile">
-                                 <div className="letter">{el.firstName?.slice(0,1)}</div>
-                              </NameLetterStyle>
-                           );
-                        })}
-                     </div>
+                     <QueueAnimate className="users" type="zoomIn">
+                        {Array.isArray(Users) &&
+                           Users?.map((el, ind) => {
+                              return (
+                                 <NameLetterStyle key={ind} Ids={ind}>
+                                    <div className="letter">{el.firstName?.slice(0, 1)}</div>
+                                 </NameLetterStyle>
+                              );
+                           })}
+                     </QueueAnimate>
                      <div className="more">
                         <FiMoreHorizontal />
                      </div>
@@ -144,11 +127,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, Ids }) => {
    );
 };
 
-const animate = keyframes`
-    0% { transform:scale(0.7); opacity:0;  }
-    60% { transform:scale(1.02); opacity:1; }
-    100% { transform:scale(1); opacity:1; }
-`;
+
 
 export const StoreCardStyle = styled.div`
    cursor: pointer;
@@ -156,7 +135,6 @@ export const StoreCardStyle = styled.div`
    width: calc((100% - 90px) / 4);
    height: 270px;
    overflow: hidden;
-   animation: ${animate} calc(${(props) => (props.Ids === 0 ? 1 : props.Ids ? props.Ids + 1 : 1)} * 300ms) ease;
    opacity: 1;
    transition: 0.3s ease;
    &:hover {
@@ -246,12 +224,13 @@ export const StoreCardStyle = styled.div`
       }
    }
 `;
+
+
 const NameLetterStyle = styled.div`
    display: flex;
    align-items: center;
    justify-content: center;
    .letter {
-      animation: ${animate} calc(${(props) => (props.Ids === 0 ? 1 : props.Ids ? props.Ids + 1 : 1)} * 500ms) ease;
       background-color: ${(props) => props.theme.mainColor};
       width: 32px;
       height: 32px;

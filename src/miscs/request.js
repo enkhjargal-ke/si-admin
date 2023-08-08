@@ -14,8 +14,6 @@ const getJwt = () =>{
 }
 
 export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={}, restype }) => {
-    // const { signInUserSession: session } = await Auth.currentAuthenticatedUser()
-    // const webid = document.cookie?.split('; ')?.find(row => row.startsWith('webid='))?.split('=')[1]
     const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), ...headerBody } }
 
     const fetch = async (resolve, reject) =>{

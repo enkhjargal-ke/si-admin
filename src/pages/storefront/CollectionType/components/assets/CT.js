@@ -35,7 +35,6 @@ export default {
       description: 'Мэдээллүүдээ ангилах грүплэхэд ашиглана',
       type: 'category',
    },
-
    boolean: {
       icon: '/img/icon/boolean.svg',
       title: 'Тийм ба үгүй',

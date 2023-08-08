@@ -154,8 +154,8 @@ const HandleContent = () => {
 
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
    // usePrompt(null, change);
-
    // boolean true yvuulsan ch tsaanaa huleej avahgui baigaa
+
    return (
       <Container>
          <div onClick={() => navigate(-1)} className="back_head">
@@ -231,7 +231,6 @@ const Container = styled.div`
    .ant-btn-background-ghost {
       background-color: ${(props) => props.theme.lightMainColor};
    }
- 
    .parents{
       display: grid;
       grid-template-columns: repeat(12, 1fr);

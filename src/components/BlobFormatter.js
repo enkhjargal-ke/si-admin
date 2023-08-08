@@ -132,8 +132,6 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
         // Quill.register(Font, true);
     }
 
-
-
     useEffect(() => {
         if (quill) {
             quill.clipboard.dangerouslyPasteHTML(0, `${value}`);
@@ -151,15 +149,15 @@ const Editor = ({ setChange, name, value, setMediaOpen, image, setImage }) => {
     useMemo(() => {
         if(image?._id){
             let range = quill?.selection;
-            quill?.insertText(range?.index ?? 0, '\n', Quill.sources.USER);
-            quill?.insertEmbed(range?.index ?? 0 + 1, 'image', {
-                alt: image?._source?.alt??image?._source?.url,
-                url: image?._source?.url,
+            quill?.insertText(range?.savedRange?.index ?? 0, '\n', Quill.sources.USER);
+            quill?.insertEmbed(range?.savedRange?.index ?? 0 + 1, 'image', {
+                alt: image?.alt??image?.name,
+                url: image?.url,
             }, Quill.sources.USER);
-            quill?.setSelection(range?.index ?? 0 + 2, Quill.sources.SILENT);
+            quill?.setSelection(range?.savedRange?.index ?? 0 + 2, Quill.sources.SILENT);
             setImage({})
         }
-    }, [image?._id])
+    }, [image?._id, quill])
 
     return (
         <div>
