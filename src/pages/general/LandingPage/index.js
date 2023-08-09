@@ -108,10 +108,13 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
                   <div className="wrap">
                      <QueueAnimate className="users" type="zoomIn">
                         {Array.isArray(Users) &&
-                           Users?.map((el, ind) => {
+                           Users?.slice(0,5).map((el, ind) => {
                               return (
                                  <NameLetterStyle key={ind} Ids={ind}>
                                     <div className="letter">{el.firstName?.slice(0, 1)}</div>
+                                    <div className='more_detail'>
+                                       <div className='one_line'>{el.firstName}</div>
+                                    </div>
                                  </NameLetterStyle>
                               );
                            })}
@@ -127,15 +130,68 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
    );
 };
 
-
+const NameLetterStyle = styled.div`
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   posititon:relative;
+   .letter {
+      text-transform:uppercase;
+      background-color: ${(props) => props.theme.lightMainColor};
+      width: 28px;
+      height: 28px;
+      font-size: ${(props) => props.theme.fs};
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      color: ${(props) => props.theme.textColor};
+      font-weight: 700;
+      
+   }
+   .more_detail{
+      border-radius:${(props) => props.theme.halfBorderRadius};
+      transition:all 0.2s ease;
+      width:60px;
+      box-shadow: 0px 0px 20px -13px black;
+      height:60px;
+      position:absolute;
+      background-color: ${(props) => props.theme.boxBackground};
+      top: 0%;
+      left: 50%;
+      transform: translate(-50%, -100%) scale(0);
+      z-index:1000;
+      opacity:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:600;
+      font-size:14px;
+   }
+   .letter{
+      &:hover{
+         background-color: ${(props) => props.theme.mainColor};
+         color:#fff;
+      }
+      &:hover ~ .more_detail{
+         padding:10px 15px;
+         width:120px;
+         height:80px;
+         z-index:1000;
+         transform: translate(-50%, -110%) scale(1);
+         opacity:1;
+      }
+   }
+`;
 
 export const StoreCardStyle = styled.div`
    cursor: pointer;
    position: relative;
    width: calc((100% - 90px) / 4);
    height: 270px;
-   overflow: hidden;
+   // overflow: hidden;
    opacity: 1;
+   user-select:none;
    transition: 0.3s ease;
    &:hover {
       transform: scale(1.03);
@@ -152,7 +208,7 @@ export const StoreCardStyle = styled.div`
       flex-direction: column;
       justify-content: space-between;
       .title {
-         font-size: ${(props) => props.theme.fs2};
+         font-size: ${(props) => props.theme.fs3};
          font-weight: 600;
          color: ${(props) => props.theme.textColor};
          padding-bottom: 5px;
@@ -172,8 +228,8 @@ export const StoreCardStyle = styled.div`
          flex-direction: column;
          gap: 20px;
          p {
-            font-size: ${(props) => props.theme.fs2};
-            font-weight: 400;
+            font-size: ${(props) => props.theme.fs};
+            font-weight: 500;
             color: ${(props) => props.theme.lightTextColor};
          }
          .wrap {
@@ -187,21 +243,20 @@ export const StoreCardStyle = styled.div`
             .more {
                border-radius: ${(props) => props.theme.halfBorderRadius};
                border: 1px solid ${(props) => props.theme.mainColor};
-               width: 32px;
-               height: 32px;
+               width: 28px;
+               height: 28px;
                display: flex;
                align-items: center;
                justify-content: center;
                svg {
                   color: ${(props) => props.theme.mainColor};
-                  width: 18px;
-                  height: 18px;
+                  width: 17px;
+                  height: 17px;
                }
             }
          }
       }
    }
-
    .add_card {
       border-radius: ${(props) => props.theme.borderRadius};
       border: 1px solid ${(props) => props.theme.mainColor};
@@ -226,20 +281,3 @@ export const StoreCardStyle = styled.div`
 `;
 
 
-const NameLetterStyle = styled.div`
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   .letter {
-      background-color: ${(props) => props.theme.mainColor};
-      width: 32px;
-      height: 32px;
-      font-size: ${(props) => props.theme.fs2};
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: ${(props) => props.theme.halfBorderRadius};
-      color: white;
-      font-weight: 500;
-   }
-`;

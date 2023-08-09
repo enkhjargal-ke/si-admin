@@ -17,6 +17,8 @@ const CustomUndo = () => (
     </svg>
 );
 
+
+//ADD TABLE
 const CustomButton = () => <Icon className="octicon" ><FaImage /></Icon>;
 
 const Icon = styled.span`
