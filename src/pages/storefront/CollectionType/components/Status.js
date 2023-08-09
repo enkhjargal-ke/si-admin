@@ -1,17 +1,25 @@
 import React from 'react';
-import { saveTypeAsset } from 'miscs/enums';
+import { saveTypeAsset, booleanType } from 'miscs/enums';
 import styled from 'styled-components';
 
-const Status = ({ status, className}) => {
-   if(!status) return
+const rtype = {
+   boolean:booleanType,
+   status:saveTypeAsset
+}
+
+const Status = ({ status, className, rendertype}) => {
+   if(rendertype === "boolean"){
+      status = status??false
+   }
+   // if(!status) return
    return (
       <StyleStatus
-         font={saveTypeAsset[status].fontColor}
-         border={saveTypeAsset[status].border}
-         color={saveTypeAsset[status].color}
+         font={rtype[rendertype][status].fontColor}
+         border={rtype[rendertype][status].border}
+         color={rtype[rendertype][status].color}
          className={className}
       >
-         {saveTypeAsset[status].statusText}
+         {rtype[rendertype][status].statusText}
       </StyleStatus>
    );
 };

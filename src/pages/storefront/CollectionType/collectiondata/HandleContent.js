@@ -25,6 +25,9 @@ const addType2 = (data, field, state) => {
    if (found?.type === 'richtext') {
       obj['text'] = HtmlToText(state[field]);
    }
+   if(found?.type === 'float'){
+      obj['text'] = state[field]?.toString()
+   }
    return { ...found, value: { [found?.type]: state[field], ...obj } };
 };
 

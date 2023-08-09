@@ -18,8 +18,6 @@ export const HtmlToText = (html) => {
    }
 };
 
-
-
 const DateRender = (date) => {
    // return new Date(date)
    return date ? date?.slice(0, 10) : '';
@@ -28,7 +26,7 @@ const DateRender = (date) => {
 export const tableAddition = {
    createdAt: { title: 'Үүсгэсэн огноо', key: 'createdAt', type:'date', render: (item) => item?.slice(0, 19), ellipsis: true },
    updatedAt: { title: 'Өөрчилсөн огноо', key: 'updatedAt', type:'date', render: (item) => item?.slice(0, 19), ellipsis: true },
-   status: { title: 'Төрөл', key: 'status', type:'text', render: (item) => Status({ status:item }), width: `120px`, },
+   status: { title: 'Төрөл', key: 'status', type:'text', render: (item) => Status({ status:item, rendertype:'status' }), width: `120px`, },
 };
 {
    /* <span>
@@ -84,8 +82,9 @@ export default {
    },
    //zas ajillahgui bga
    boolean: {
-      type: 'boolean',
       Component: SwitchComponent,
+      render: (item) => Status({ status:item, rendertype:'boolean' }),
       defaultValue: false,
    },
 };
+

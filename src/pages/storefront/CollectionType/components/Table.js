@@ -1,6 +1,7 @@
 import React from 'react';
 import { WrapperBox } from 'miscs/elements/Styles';
 import Table from 'components/library/Table';
+import { ctypes } from 'miscs/enums';
 import { ActionButtons } from 'components/TableActions';
 import { ImArrowDown2, ImArrowUp2 } from 'react-icons/im';
 import styled, { keyframes } from 'styled-components';
@@ -14,29 +15,47 @@ const orders = {
    },
 };
 
-const TableComponent = ({ data, columns = {}, handle, isLoading }) => {
+const forField = [ 'createdAt', 'updatedAt' ]
+const acceptedSort = [ ctypes.text, ctypes.richtext, ctypes.date, ctypes.float ]
+
+const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, initialSort }) => {
+
+   const handleChange = (_, __, sorter) => {
+      const sortType = sorter.order?.slice(0,sorter.order === "ascend"?3:4)
+
+      if(sorter.column?.dataIndex){
+         if(forField.includes(sorter.column?.dataIndex)){
+            setTableData(prev=>({ ...prev, isRefetch: true, sort: { fields: [{ field:sorter.column?.dataIndex, order:sortType}] } }))
+         }else{
+            setTableData(prev=>({ 
+               ...prev, isRefetch: true, 
+               sort: { fields: [{ key:sorter.column?.dataIndex, type:sorter.column?.type, order:sortType}] } 
+            }))
+         }
+      }else{
+         setTableData(prev=>({ ...prev, isRefetch: true, sort: initialSort }))
+      }
+
+    };
+
    return (
       <WrapperBox custom_icon={true}>
          <Table
             loading={isLoading}
             columns={[
-               ...columns.columns.map((items) => ({
-                  ...items,
+               ...columns.columns.map((item) => ({
+                  ...item,
                   title: ({ sortColumns }) => {
-                     const sortedColumn = sortColumns?.find(({ column }) => column.key === items.key);
+                     const sortedColumn = sortColumns?.find(({ column }) => column.key === item.key);
                      const Order = orders[sortedColumn?.order];
                      return (
                         <HeaderStyle className="one_line">
-                           {items.title}
+                           {item.title}
                            {sortedColumn ? Order ? <Order.Icon /> : null : null}
                         </HeaderStyle>
                      );
                   },
-                  sorter: {
-                     compare: (_, __, type) => {
-                        console.log(type, 'c------->');
-                     },
-                  },
+                  sorter:acceptedSort.includes(item.type)&&item.key!=="status"
                })),
                {
                   title: '',
@@ -54,6 +73,7 @@ const TableComponent = ({ data, columns = {}, handle, isLoading }) => {
                   return { onDoubleClick: () => handle(true, 'edit', record) };
                }
             }}
+            onChange={handleChange}
             rowKey={(record) => record.id ?? record._id}
             // size='middle'
             size="large"

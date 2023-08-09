@@ -51,7 +51,7 @@ const index = () => {
       onSuccess: (data) =>{
         const exists = data?._source?.fields?.map(item => ({
           ...CD[item.type], type:item.type,
-          title: item.label, dataIndex: item.key, key: item.key, visible:true,  
+          title: item.label, dataIndex: item.key, key: item.key, visible:true,
           render: (rowItem) => CD[item.type]?.render?.(rowItem) ?? rowItem,
         }))
     
@@ -77,7 +77,9 @@ const index = () => {
       onSuccess:(data) =>{
         handleCollectionData(data, false)
       },
-      
+      onError:() =>{
+        setTableData(prev=>({...prev, isRefetch: false,}))
+      },
       queryFn: () => request({ 
         mainUrl: window.urls.elasticsearch, 
         url: `/collection/cd/listCd`, 
@@ -90,13 +92,10 @@ const index = () => {
           // sort:{ fields:[{  field:'Гачиг', key:"7bdc6fc5-64be-4725-990c-c507eed7fcef", type:"text", order:'asc' }] },
           // filters: [ { field:'Гачиг', key:"7bdc6fc5-64be-4725-990c-c507eed7fcef", type:"text",order:1,  action: { eq:'Инфляц энэ оны долдугаар сард 9.2 хувьтай гарлаа' } } ],
           // filters: [ { key:"4aa48c0c-f587-4b4e-a99a-d9935e420791", type:"category", order:7,  action: {  values:['улс төр'] } } ],
-          
           // filters: [ { field:'createdAt', action: { lte: new Date() } } ],
         }, 
           // filter -- values zowhon category deer ajillana
           //** sort ni ajillahgui baina field uud deer */
-          // sort:{ fields:[{ key:"e99114a2-7b00-417e-9e4f-ca00ecd8fe1a", field:'гарчиг', type:'text', order:'desc' }] }
-          // { key:"099f7d74-1a66-4031-9d6f-16f50c3670b4", field:'Гарчиг', type:'text', order:'desc' }
         restype: "elastic" 
       })
     })
@@ -156,7 +155,10 @@ const index = () => {
             handleCollectionData={handleCollectionData}
             setTableData={setTableData}
           />
+
           <TableComponent
+            initialSort={initialSort}
+            setTableData={setTableData}
             isLoading={tableData.isLoading || isRefetching}
             handle={handle}
             data={tableData.data}
@@ -167,7 +169,7 @@ const index = () => {
             tableData={tableData}
             setTableData={setTableData}
           />
-          
+
       </div>
 
       <ModalComp

@@ -103,7 +103,7 @@ const CollectionType = () => {
       useLoading(true);
       const newObj = {
          name: dataSource.name,
-         fields: dataSource.fields.map((item, index) => ({ required: false, order: index + 1, label: item.label, type: item.type })),
+         fields: dataSource.fields.map((item, index) => ({ required: false, order: index + 1, label: item.label, type: item.type })), // order - iig daraa zasna index + 1 iig
       };
       mutate(newObj, {
          onSuccess: () => {
@@ -180,6 +180,7 @@ const ModalHeader = styled.div`
    }
 `;
 
+
 const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
    return (
       <ExistComponent>
@@ -206,9 +207,9 @@ const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
          <WrapperBox>
             <Table
                dataSource={dataSource.fields}
-               columns={[...columns, { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }]}
+               columns={[ ...columns, { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }]}
                pagination={false}
-               rowKey={(record) => record.order}
+               rowKey={(record) => record.key}
             />
          </WrapperBox>
 

@@ -3,8 +3,17 @@ export const saveType = Object.freeze({
 	draft: "draft",
 })
 
+export const ctypes = Object.freeze({
+	text: "text",
+	richtext: "richtext",
+	float: "float",
+	date: "date",
+	media: "media",
+	category: "category",
+	boolean: "boolean",
+})
 
-export const saveTypeAsset = {
+export const saveTypeAsset = Object.freeze({
 	published:{
 		btnText:'Мэдээлэл хаах',
 		statusText:'Нээлттэй',
@@ -19,4 +28,18 @@ export const saveTypeAsset = {
 		border:"#b8e1ff",
 		color:"#eaf5ff"
 	}
-}
+})
+
+export const booleanType = Object.freeze({
+	true:{
+		...saveTypeAsset.published,
+		btnText:'',
+		statusText:'Тийм',
+	},
+	false:{
+		...saveTypeAsset.draft,
+		btnText:'',
+		statusText:'Үгүй',
+	}
+})
+

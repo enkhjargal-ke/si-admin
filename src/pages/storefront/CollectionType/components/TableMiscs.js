@@ -1,38 +1,53 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import styled from 'styled-components';
+import { ctypes } from 'miscs/enums';
 import CheckboxComponent from 'components/library/Checkbox';
+import { CgClose } from 'react-icons/cg';
 import { IoIosArrowDown } from 'react-icons/io';
 import request from 'miscs/request';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { BiSearchAlt, BiFilter } from 'react-icons/bi';
 import { Popover, Select } from 'antd';
 import SelectComponent from 'components/library/Select';
+import NumberInput from 'components/Inputs/NumberInput';
 import DateInput from 'components/Inputs/DateInput';
 import ButtonComponent from 'components/library/Button';
 
-const filterType = [
-   {
-      key: 'eq',
-      label: 'Тэнцүү',
-   },
-   {
-      key: 'lte',
-      label: 'Үүнээс доош',
-   },
-   {
-      key: 'gte',
-      label: 'Үүнээс дээш',
-   },
-];
+class filterType {
+   date= [ { key: 'lte', label: 'Үүнээс доош', }, { key: 'gte', label: 'Үүнээс дээш' } ]
+   other= [ { key: 'eq', label: 'Тэнцүү' } ]
+   both= [ ...this.date, ...this.other ]
+}
 
+const booleanType = [
+   {
+      key:true,
+      label: 'Тийм',
+   },
+   {
+      key:false,
+      label: 'Үгүй',
+   },
+]
+
+// const initial = { field: 'createdAt', type: ctypes.date, condition: 'lte', value: null };
+const initial = { field: null, type: null, condition: null, value: null };
+
+// ooriin uusgesen date field ajillahgui baigaa
+// boolean filter ni ajillahgui 
+
+// createdAt, updatedAt - iig zugeer "key" talbar deeree avah ( sort deer bas tegej ashiglana )
 const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childData, setTableData }) => {
-   const [filterBody, setFilterBody] = useState({ field: 'createdAt', type: 'date', condition: 'eq', value: null });
+   const filterOptions = new filterType
+   const [filterBody, setFilterBody] = useState(initial);
    const [showOpen, setShowOpen] = useState(false);
    const [search, setSearch] = useState({ active: false, value: '' });
 
+   const [open, setOpen] = useState(false);
+
    const { data: categoryData = [], isFetching } = useQuery({
       queryKey: ['cdcategory', typeid],
-      enabled: filterBody.type === 'category',
+      enabled: filterBody.type === ctypes.category,
       queryFn: () =>
          request({
             mainUrl: window.urls.elasticsearch,
@@ -53,6 +68,22 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
             restype: 'elastic',
          }),
    });
+
+   const filteredColumns = useMemo(() =>{
+      const validTypes = [ctypes.category, ctypes.date, ctypes.boolean, ctypes.float]
+      return columns.filter(el=>validTypes.includes(el.type) && el.visible)
+   },[open])
+
+   useEffect(() =>{
+      if(filterBody.value!==null) return
+      const firstitem = filteredColumns?.[0]
+      if(firstitem){
+         setFilterBody({...initial, field: firstitem.key, type:firstitem.type, condition: filterOptions?.[firstitem.type]?.[0]?.key??filterOptions['other'][0].key })
+      }else{
+         setFilterBody(initial)
+      }
+
+   },[open])
 
    const handleClickOutside = (e) => {
       if (
@@ -111,23 +142,99 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
    };
 
    const onChangeFilters = (name, value, type) => {
-      setFilterBody((prev) => ({ ...prev, condition:type==="category"?`eq`:prev.condition, type: type, [name]: value, value:null }));
+      let defaultValue = filterOptions[type !== ctypes.date?`other`:`date`]
+      setFilterBody((prev) => ({
+         ...prev, condition: defaultValue[0].key??null, type: type, [name]: value, value: null,
+      }));
    };
 
-   const onChangeValue = (_, value, type) => {
-      setFilterBody((prev) => ({ ...prev, value: type === 'date' ? value?.$d??null : value }));
-   };
-
-   const filterSubmit = () =>{
-      if(filterBody.type === "category"){
-         setTableData(prev=>({ ...prev, isRefetch:true, filters: [ { key:filterBody.field, type:filterBody.type, action: { values: [ filterBody.value ] } } ] }))
-      }else{ //its date only
-         setTableData(prev=>({ ...prev, isRefetch:true, filters: [ { field:filterBody.field, type:filterBody.type, action: { [filterBody.condition]:filterBody.value } } ] }))
-      }
+   const onChangeCondition = (name, value) => {
+      setFilterBody((prev) => ({ ...prev, [name]: value }));
    }
 
-   // filters: [ { key:"4aa48c0c-f587-4b4e-a99a-d9935e420791", type:"category", order:7,  action: {  values:['улс төр'] } } ],
+   const onChangeValue = (_, value, type) => { // only date deer type="date" ooroo butsaaj baigaa
+      setFilterBody((prev) => ({ ...prev, value: type === ctypes.date ? value?.$d ?? null : value }));
+   };
 
+
+   const filterSubmit = () => {
+      if (filterBody.field !== 'createdAt' && filterBody.field !== 'updateAt') {
+         //values - depends only on category fields
+         // buh type deer
+         const action = {
+            [filterBody.type === ctypes.category ? 'values' : filterBody.condition]:
+               filterBody.type === ctypes.category ? [filterBody.value] : filterBody.value,
+         };
+
+         setTableData((prev) => ({
+            ...prev,
+            isRefetch: true,
+            filters: [
+               {
+                  key: filterBody.field,
+                  type: filterBody.type,
+                  action: action,
+               },
+            ],
+         }));
+      } else {
+         setTableData((prev) => ({
+            ...prev,
+            isRefetch: true,
+            filters: [{ field: filterBody.field, type: filterBody.type, action: { [filterBody.condition]: filterBody.value } }],
+         }));
+         //its date only
+      }
+      setOpen(false);
+   };
+
+   // filters: [ { key:"4aa48c0c-f587-4b4e-a99a-d9935e420791", type:ctypes.category, order:7,  action: {  values:['улс төр'] } } ],
+
+   const typeComp = {
+      [ctypes.date]: (
+         <DateInput value={filterBody.value} onChange={onChangeValue} register={{ name: filterBody.field }} type={ctypes.date} />
+      ),
+      [ctypes.category]: (
+         <SelectComponent
+            defaultstyle={true.toString()}
+            loading={isFetching}
+            value={filterBody.value}
+            onChange={(e) => onChangeValue(filterBody.field, e)}
+            style={{ width: `100%` }}
+         >
+            {categoryData.map((el, ind) => {
+               return (
+                  <Select.Option value={el.key} label={el.key} key={ind}>
+                     {el.label}
+                  </Select.Option>
+               );
+            })}
+         </SelectComponent>
+      ),
+      [ctypes.boolean]: (
+         <SelectComponent
+            defaultstyle={true.toString()}
+            value={filterBody.value}
+            onChange={(e) => onChangeValue(filterBody.field, e)}
+            style={{ width: `100%` }}
+         >
+            {booleanType.map((el, ind) => {
+               return <Select.Option value={el.key} label={el.label} key={ind}>{el.label}</Select.Option>
+            })}
+         </SelectComponent>
+      ),
+      [ctypes.float]: (
+         <NumberInput
+            value={filterBody.value}
+            register={{ name: filterBody.field }} 
+            onChange={(name, value) => onChangeValue(name, value)}
+            style={{ width: `100%` }}
+         />
+      ),
+   };
+
+
+   //boolean, number 2 nem && number field deer nemeed text yvuul
    return (
       <TableHeader>
          <div className="filter_par">
@@ -150,6 +257,9 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
                )}
             </form>
             <Popover
+               open={open}
+               onOpenChange={(e) => setOpen(e)}
+               trigger="click"
                placement="bottomLeft"
                content={
                   <FActionStyle>
@@ -159,61 +269,65 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
                         onChange={(e, props) => onChangeFilters('field', e, props.type)}
                         style={{ width: `100%` }}
                      >
-                        {columns
-                           .filter((el) => el.type === 'category' || el.type === 'date')
-                           .map((el, ind) => {
+                        {filteredColumns.map((el, ind) => {
                               return (
                                  <Select.Option value={el.key} type={el.type} label={el.title} key={ind}>
                                     {el.title}
                                  </Select.Option>
                               );
-                           })}
+                        })}
                      </SelectComponent>
 
                      <SelectComponent
                         defaultstyle={true.toString()}
                         value={filterBody.condition}
-                        onChange={(e) => onChangeFilters('condition', e, 'date')}
+                        onChange={(e) => onChangeCondition('condition', e)}
                         style={{ width: `100%` }}
                      >
-                        {filterType.filter(item=>filterBody.type!== "category"?item:item.key==="eq").map((el, ind) => {
-                           return (
-                              <Select.Option value={el.key} label={el.label} key={ind}>
-                                 {el.label}
-                              </Select.Option>
-                           );
-                        })}
-                     </SelectComponent>
-
-                     {filterBody.type === 'date' ? (
-                        <DateInput value={filterBody.value} onChange={onChangeValue} register={{ name: filterBody.field }} type="date" />
-                     ) : (
-                        <SelectComponent
-                           defaultstyle={true.toString()}
-                           loading={isFetching}
-                           value={filterBody.value}
-                           onChange={(e) => onChangeValue(filterBody.field, e, 'category')}
-                           style={{ width: `100%` }}
-                        >
-                           {categoryData.map((el, ind) => {
+                        {filterOptions[filterBody.type !== ctypes.date? filterBody.type === ctypes.float? `both`:`other`:`date`]
+                           // .filter((item) => (filterBody.type !== ctypes.category ? item : item.key === 'eq'))
+                           .map((el, ind) => {
                               return (
-                                 <Select.Option value={el.key} label={el.key} key={ind}>
+                                 <Select.Option value={el.key} label={el.label} key={ind}>
                                     {el.label}
                                  </Select.Option>
                               );
-                           })}
-                        </SelectComponent>
-                     )}
+                        })}
+                     </SelectComponent>
 
-                     <ButtonComponent onClick={filterSubmit}>Шүүх</ButtonComponent>
+                     {typeComp[filterBody.type]}
+
+                     <ButtonComponent disabled={filterBody.value===null} onClick={filterSubmit}>
+                        Шүүх
+                     </ButtonComponent>
                   </FActionStyle>
                }
-               trigger="click"
             >
                <div className="filter">
                   <BiFilter /> Ангилах
                </div>
             </Popover>
+
+            <div className={`filtered_list ${filterBody.value && !open && `f_active`}`}>
+               {/* filterBody.value */}
+               {filterBody.value !== null && !open && (
+                  <>
+                     <span>{columns.find((item) => item.key === filterBody.field)?.title}</span>
+                     <span>{filterOptions.both.find((item) => item.key === filterBody.condition)?.label}</span>
+                     <span>
+                        {filterBody.type === ctypes.date
+                           ? filterBody?.value?.toISOString().replace('T', ' ').replace('Z', '')
+                           : filterBody?.value}
+                     </span>
+                     <div
+                        onClick={() => (setFilterBody(initial), setTableData((prev) => ({ ...prev, filters: [], isRefetch: true })))}
+                        className="close_button"
+                     >
+                        <CgClose />
+                     </div>
+                  </>
+               )}
+            </div>
          </div>
          <div className="handle_par">
             <div className="column_show">
@@ -258,6 +372,36 @@ const TableHeader = styled.div`
       display:flex;
       align-items:center;
       gap:15px;
+      .filtered_list{
+         display:flex;
+         align-items:center;
+         gap:6px;
+         transition:all 0.2s ease;
+         background-color:${(props) => props.theme.lightMainColor};
+         color:${(props) => props.theme.mainColor};
+         border: 1px solid ${(props) => props.theme.sectionBorderColor};
+         border-radius:5px;
+         font-weight:600;
+         user-select:none;
+         font-size:11px;
+         .close_button{
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            border-left:1px solid ${(props) => props.theme.sectionBorderColor};
+            padding-left:10px;
+            svg{
+               font-size:15px;
+            }
+            &:hover{
+               opacity:0.8;
+            }
+         }
+      }
+      .f_active{
+         padding:6px 10px;
+
+      }
       .filter{
          border: none;
          border-radius: 5px;

@@ -35,7 +35,6 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
 
    const state = watch();
 
-   //set select name not working
    useEffect(() => {
       if (selected.name) return reset({ name: selected.name });
    }, [selected.name]);
