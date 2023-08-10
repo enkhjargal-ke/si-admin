@@ -5,8 +5,8 @@ export const getThemeSettings = (darkMode) => {
     const config_main = { mainColor: darkMode ? '#7b79ff' : '#4945ff' }
     const config = {
         // background: darkMode ? '#212134' : '#fcfcfc',
-        bodyBackground: darkMode ? '#181826' : '#f1f3f5',
-        boxBackground: darkMode ? "#212134" : "#fff",
+        bodyBackground: darkMode ? '#303a45' : '#f1f3f5',
+        boxBackground: darkMode ? "#192430" : "#fff",
         maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.45)",
         textColor: darkMode ? '#E4E4E5' : "#4A5360",
         lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#666687',
