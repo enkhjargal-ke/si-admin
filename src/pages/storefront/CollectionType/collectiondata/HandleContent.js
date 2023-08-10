@@ -87,7 +87,7 @@ const HandleContent = () => {
    const {
       data: collcectionData,
       isRefetching,
-      refetch,
+      refetch
    } = useQuery({
       queryKey: ['collectiondata', handle],
       enabled: handle !== 'create' && isFetched,
@@ -131,9 +131,10 @@ const HandleContent = () => {
          mutate(body, {
             onSuccess: () => {
                useReFetch('collectiondata', typeid);
+               useReFetch('cdcategory', typeid);
                // navigate(-1)
                // navigate(`/webspaces/${storeid}/collectiondata/${typeid}/${res._id}`);
-               if (handle !== 'create') {
+               if (_status) {
                   refetch();
                } else {
                   navigate(-1);

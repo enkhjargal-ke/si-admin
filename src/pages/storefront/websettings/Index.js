@@ -38,7 +38,7 @@ const Index = (props) => {
     <Container>
       <HeadTitle><div className='text'>{props.name}</div></HeadTitle>
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
-      <Tabs size="large" defaultActiveKey={current} items={items} onChange={onChange} />
+      <Tabs defaultActiveKey={current} items={items} onChange={onChange} />
       <Table
         isLoading={isLoading}
         handle={handle}

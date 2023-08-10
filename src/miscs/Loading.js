@@ -4,10 +4,10 @@ import { Spin } from "antd"
 import styled from "styled-components"
 
 const Loading = ({ load, inside }) => {
-    const { loading, darkMode } = useLoad()
+    const { loading } = useLoad()
     if (!loading && !load) return
     return (
-        <MainLoadStyle className="loading" darkMode={darkMode} inside={inside}>
+        <MainLoadStyle className="loading" inside={inside}>
             <Spin size="large" />
             <div />
         </MainLoadStyle>
@@ -22,7 +22,7 @@ const MainLoadStyle = styled.div`
     left:0;
     width: ${props=>props.inside ? `100%`: `100vw`};
     height: 100vh;
-    background-color:${props=>props.darkMode?props.theme.maskBackground:`rgba(255,255,255, 0.4)`};
+    background-color:${props=>props.theme.status === "dark"?props.theme.maskBackground:`rgba(255,255,255, 0.4)`};
     display:flex;
     flex-direction:column;
     align-items:center;

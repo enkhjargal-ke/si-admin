@@ -27,11 +27,11 @@ const Status = ({ status, className, rendertype}) => {
 export default Status;
 
 const StyleStatus = styled.span`
-   background-color: ${(props) => props.color};
-   padding: 6px 10px;
+   background-color: ${(props) => props.theme.status==="dark"?"#181826":props.color};
+   padding: 7px 10px;
    border-radius: 5px;
    border: 1px solid ${(props) => props.border};
    color: ${(props) => props.font};
-   font-size: 12px;
-   font-weight: 500;
+   font-size: 11px;
+   font-weight: 600;
 `;

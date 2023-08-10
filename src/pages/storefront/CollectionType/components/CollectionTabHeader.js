@@ -19,7 +19,7 @@ const CollectionTabHeader = ({ data }) => {
 
    return (
       <Container>
-         {typeid !== 'new' && !handle && <Tabs size="small" activeKey={current} items={items} onChange={onChange} />}
+         {typeid !== 'new' && !handle && <Tabs activeKey={current} items={items} onChange={onChange} />}
          <Outlet />
       </Container>
    );

@@ -141,14 +141,14 @@ const Container = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height:100%;
-  position:sticky;
-  top:0;
-  left:0;
-  overlfow-y:scroll;
+  height:100vh;
+  max-height:100vh;
+  overlfow-y:hidden;
   animation:${animate} 0.2s ease;
   .header{
-    padding: 24px 24px 24px 24px;
+    padding:0px 24px;
+    display:flex;
+    align-items:center;
     font-size:16px;
     font-weight:700;
     border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
@@ -156,11 +156,14 @@ const Container = styled.nav`
     white-space: nowrap;
     overflow: hidden;
     color: ${props => props.theme.textColor};
+    min-height:64px;
   }
   .menu{
     animation:${animate} 0.5s ease;
     padding:20px 0px;
-    height: 100%;
+    flex: 1;
+    max-height:calc(100% - 64px);
+    overflow-y:scroll;
     .menu_parent{
       a{
         text-decoration:none;

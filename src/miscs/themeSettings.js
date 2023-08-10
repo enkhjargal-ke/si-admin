@@ -5,14 +5,16 @@ export const getThemeSettings = (darkMode) => {
     const config_main = { mainColor: darkMode ? '#7b79ff' : '#4945ff' }
     const config = {
         // background: darkMode ? '#212134' : '#fcfcfc',
+        status: darkMode ? 'dark' : "light",
         bodyBackground: darkMode ? '#303a45' : '#f1f3f5',
         boxBackground: darkMode ? "#192430" : "#fff",
         maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.45)",
-        textColor: darkMode ? '#E4E4E5' : "#4A5360",
+        // textColor: darkMode ? '#E4E4E5' : "#4A5360",
+        textColor: darkMode ? '#FFFFFF' : "#4A5360",
         lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#666687',
         // mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-        lightMainColor: darkMode ? '#262626' : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
+        lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
         leftMenuWidth: 230,
         LayoutGap: 13,
         mainPadding: 56,

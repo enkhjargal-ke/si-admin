@@ -25,21 +25,28 @@ export const CustomThemeContextProvider = (props) => {
    const [ darkMode, setDarkMode ] = React.useState(false);
    const [ happpyWork, setHappyWork ] = useState(true);
    const [ compact, setCompact ] = useState(false);
-
    const [loading, setLoading] = React.useState(false);
-
    const toastSettings = getToastSettings();
 
+   // end baigaa 3 state iig 1 bolgood tsegtsel daraa
    useEffect(() => {
       const happy = localStorage.getItem('happy')
+      const darkmode = localStorage.getItem('theme')
       if(!happy){
          localStorage.setItem('happy', 'happy')
          setHappyWork(true)
       }else{
          setHappyWork(localStorage.getItem('happy') === 'happy');
       }
+
+      if(!darkmode){
+         localStorage.setItem('theme', 'dark')
+         setDarkMode(true)
+      }else{
+         setDarkMode(localStorage.getItem('theme') === 'dark');
+      }
+
       setCompact(localStorage.getItem('compact') === 'compact');
-      setDarkMode(localStorage.getItem('theme') === 'dark');
    }, []);
 
    const setHandle = (prop) => {
@@ -102,6 +109,8 @@ export const CustomThemeContextProvider = (props) => {
                   colorBgContainer: getThemeSettings(darkMode).boxBackground,
                   colorBgElevated: getThemeSettings(darkMode).boxBackground,
                   colorBgMask: getThemeSettings(darkMode).maskBackground,
+                  colorTextBase: getThemeSettings(darkMode).textColor,
+                  // fontSize:13
                   // motion:false
                },
             }}
