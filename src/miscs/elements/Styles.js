@@ -114,8 +114,14 @@ export const AppWrapperStyle = styled.div`
             width: calc(100% - ${(props) => props.theme.leftMenuWidth}px);
             max-height: 100%;
             overflow-y: scroll;
-            ::-webkit-scrollbar {
-               display: none;
+            // ::-webkit-scrollbar {
+            //    display: none;
+            // }
+            #section2{
+               scroll-margin-top: 150px;
+            }
+            #section1{
+               scroll-margin-top: 100px;
             }
          }
       }

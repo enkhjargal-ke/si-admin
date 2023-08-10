@@ -7,7 +7,32 @@ const animate = keyframes`
 `;
 
 export const Addition = styled.div`
-    margin-top: 15px;
+    .line_par{
+       padding:18px 0px;
+       position:relative;
+       display:flex;
+       align-items:center;
+       justify-content:center;
+       &::before{
+            content:'';
+            position:absolute;
+            height:1px;
+            width:100%;
+            top:50%;
+            left:0;
+            z-index:0;
+            background-color:red;
+            background-color: ${props => props.theme.sectionBorderColor};
+       }
+       .line_text{
+            position:relative;
+            z-index:1;
+            background-color: ${props => props.theme.boxBackground};
+            padding:0px 10px;
+            font-size:10px;
+            color:${props=>props.theme.lightTextColor};
+       }
+    }
 `
 export const Container = styled.div`
     height:100vh;

@@ -96,6 +96,7 @@ const Signin = () => {
                         <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">Нэвтрэх</Button>
                     </form>
                     <Addition className='addition'>
+                        <div className='line_par' ><div className='line_text'>Эсвэл</div></div>
                         <ButtonStyle  uppercase secondary onClick={() => navigate("/signup")} style={{ width: `100%` }}>
                             Бүртгүүлэх
                         </ButtonStyle>

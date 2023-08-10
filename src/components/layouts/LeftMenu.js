@@ -11,6 +11,9 @@ import { FaUser } from "react-icons/fa"
 import { IoHome } from "react-icons/io5"
 import groupBy from 'miscs/GroupBy'
 
+// lib/button/style/index.less
+// import 'antd/styles'
+
 const LeftMenu = ({ menuData, store }) => {
   const { storeid } = useParams()
   const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
@@ -119,7 +122,7 @@ const MenuItems = ({ Data, storeid, store }) => {
 
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
-  background-color: ${props => props.theme.background};
+  background-color: ${props => props.theme.boxBackground};
   border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;

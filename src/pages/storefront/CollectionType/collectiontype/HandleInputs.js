@@ -116,7 +116,7 @@ const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected })
                 />
 
                 <div className='button_par'>
-                    <Button danger={selected.type === "delete"} loading={isLoading} size="large" htmlType="submit" type="primary">{selected.type === "delete"?`Устгах`:`Хадгалах`}</Button>
+                    <Button danger={selected.type === "delete"} loading={isLoading} htmlType="submit" type="primary">{selected.type === "delete"?`Устгах`:`Хадгалах`}</Button>
                 </div>
             </form>
         </Container>

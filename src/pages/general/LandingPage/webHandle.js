@@ -46,6 +46,7 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
       <Modal title="Шинэ сайт үүсгэх" onCancel={() => setModalOpen(false)} open={modalOpen} footer={null}>
          <FormContainer onSubmit={handleSubmit(submitHandle)}>
             <TextInput
+               label="Сайтын нэр"
                name="name"
                control={control}
                rules={{ required: 'Сайтын нэрийг оруулна уу' }}
@@ -55,15 +56,17 @@ const WebHandle = ({ modalOpen, setModalOpen }) => {
             />
 
             <TextInput
+               label="Домайн нэр оруулах"
                name="key"
                control={control}
-               rules={{ required: 'Сайтын нэрийг оруулна уу' }}
+               rules={{ required: 'Домайн нэр оруулах' }}
                value={createWeb?.key}
                error={errors.key}
                placeholder="Домайн нэр оруулах. Жнь: "
             />
 
             <TextInput
+               label="Тайлбар"
                name="description"
                control={control}
                value={createWeb?.description}
