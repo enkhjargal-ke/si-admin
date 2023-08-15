@@ -10,6 +10,7 @@ import { PlusOutlined } from "@ant-design/icons"
 import { MdEdit } from "react-icons/md"
 import { BiDuplicate } from "react-icons/bi"
 import TextInput from "components/Inputs/TextInput";
+import MediaInp from "pages/storefront/CollectionType/components/MediaInp";
 
 const type = {
     add: {
@@ -33,12 +34,12 @@ const type = {
     }
 }
 
-const initial = { name: '', slug: '' }
+const initial = { name: '', slug: '',  title:null, description:'', image:{} }
 
 const PagesList = ({ handle, selected }) => {
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `page/${selected.type === "copy"?``:selected.data.id ?? ``}`, method: type[selected.type]?.method, body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, watch, setError, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, watch, setError, reset, setValue } = useForm({
         defaultValues: initial
     })
 
@@ -53,7 +54,8 @@ const PagesList = ({ handle, selected }) => {
     }, [])
 
     const submitHandle = (data) => {
-        mutate(data,
+        let body = data ? { name: data.name, slug: data.slug, seo:{ title:data.title, description:data.description, image:data.image.url } }: {}
+        mutate(body,
             {
                 onSuccess: (resdata) => {
                     afterSuccess({ id: 'page', resdata:resdata, type:selected.type === "copy"?`add`:selected.type, dataid:selected?.data?.id  })
@@ -69,6 +71,15 @@ const PagesList = ({ handle, selected }) => {
         return <DeleteContent modal={handle} handle={submitHandle} />
     }
 
+    const onChange = (name, data) => {
+        if(typeof name === "object" && name.name === "name"){
+            setValue('slug', `/${name.target.value}`)
+            setValue('title', name.target.value)
+        }else{
+            setValue(name, data)
+        }
+    }
+
     return (
         <>
             {selected.type === "copy" && <CopyStyle><BiDuplicate /> {selected.data.name}</CopyStyle>}
@@ -79,20 +90,52 @@ const PagesList = ({ handle, selected }) => {
                             label="Хуудасны нэр"
                             name="name"
                             control={control}
-                            rules={{ required: true }}
+                            rules={{ required: "Хуудасны нэр ээ оруулна уу" }}
                             value={info?.name}
                             error={errors.name}
+                            onChange={(e)=>onChange({ ...e, name:'name' })}
                             placeholder="Хуудасны нэр"
                         />
                         <TextInput
                             label="Холбоос (URL)"
                             name="slug"
                             control={control}
-                            rules={{ required: true }}
+                            rules={{ required: "Холбоос аа оруулна уу" }}
                             value={info?.slug}
                             error={errors.slug}
                             placeholder="Жнь: /pages"
                         />
+                    </div>
+                    <div className="seo_sector">
+                        <div className="title_par">Google - SEO</div>
+                        <div className="row">
+                            <TextInput
+                                // label="Хуудасны нэр"
+                                name="title"
+                                control={control}
+                                rules={{ required: false }}
+                                value={info.name}
+                                error={errors.title}
+                                placeholder="Гарчиг"
+                            />
+                            <TextInput
+                                // label="Холбоос (URL)"
+                                name="description"
+                                control={control}
+                                rules={{ required: false }}
+                                value={info?.description}
+                                error={errors.description}
+                                placeholder="Тайлбар"
+                            />
+                        </div>
+                        <div className="image_sector">
+                            <MediaInp 
+                                register={{ name:'image' }}
+                                width={"100%"}
+                                value={info.image}
+                                onChange={onChange}
+                            />
+                        </div>
                     </div>
                     <div className='button_par'>
                         <Button loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type].icon}>
@@ -125,8 +168,28 @@ const CopyStyle = styled.div`
 `
 
 const SettingComp = styled.div`
-    padding-top: 30px;
+    padding-top: 10px;
     user-select:none;
+    .seo_sector{
+        position:relative;
+        border:1px solid ${props=>props.theme.sectionBorderColor};
+        padding:30px;
+        margin-bottom:12px;
+        .title_par{
+            position:absolute;
+            top:-14px;
+            left:18px;
+            background-color:${props=>props.theme.lightMainColor};
+            padding:2px 12px;
+            border-radius:10px;
+            font-size:12px;
+            font-weight:500;
+        }
+        .row{
+            display:flex;
+            gap:15px;
+        }
+    }
     .handle_body{
       .inputs_parent{
         width:50%;

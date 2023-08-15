@@ -6,8 +6,8 @@ import { useMutation } from "@tanstack/react-query"
 import request, { afterSuccess } from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
-import { Select } from "antd"
-import SelectComp from "components/Inputs/SelectInput"
+import SelectComp, { Option } from "components/Inputs/SelectInput"
+import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
 import PasswordInput from 'components/Inputs/InputPassword'
 import InputComp from "components/Inputs/TextInput"
 
@@ -62,14 +62,17 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
     }
   }
 
-
   return (
     <Container>
       <form onSubmit={handleSubmit(submitHandle)}>
         <div className='rows'>
           <InputComp
             name="firstName"
-            rules={{ required: true }}
+            rules={{
+                required: "Өөрийн нэр ээ оруулна уу",
+                validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
+                ...olyMnText
+            }}
             control={control}
             label="Нэр"
             value={userInfo?.firstName}
@@ -79,7 +82,11 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
 
           <InputComp
             name="lastName"
-            rules={{ required: true }}
+            rules={{
+                required: "Өөрийн овог оо оруулна уу",
+                validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
+                ...olyMnText
+            }}
             control={control}
             label="Овог"
             value={userInfo?.lastName}
@@ -91,7 +98,10 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
         <div className='rows'>
           <InputComp
             name="email"
-            rules={{ required: true }}
+            rules={{ 
+                required: "Е-мэйл хаяг аа оруулна уу",
+                ...validEmail
+            }}
             control={control}
             label="И-мэйл хаяг"
             value={userInfo?.email}
@@ -102,14 +112,16 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
 
           <InputComp
             name="phoneNumber"
-            rules={{ required: "Утасны дугаар аа оруулна уу" }}
+            rules={{
+                required: 'Утасны дугаараа оруулна уу',
+                ...validPhoneNum
+            }}
             control={control}
             label="Утасны дугаар"
             value={userInfo?.phoneNumber}
             error={errors.phoneNumber}
             placeholder="Утасны дугаар..."
           />
-
         </div>
         <div className='rows'>
           <SelectComp
@@ -126,16 +138,19 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
           >
             {rolesData.map((el, ind) => {
               return (
-                <Select.Option key={ind} name={el.name} value={el.id} >{el.name}</Select.Option>
+                <Option key={ind} name={el.name} value={el.id} >{el.name}</Option>
               )
             })}
-
           </SelectComp>
-
           <PasswordInput
             name="password"
-            rules={{ required: true }}
+            // rules={{ required: true }}
+            rules={{
+                required: true,
+                pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
+            }}
             control={control}
+            disabled={selected.type !== "add"}
             error={errors.password}
             label="Нууц үг"
             placeholder="Нууц үг..."

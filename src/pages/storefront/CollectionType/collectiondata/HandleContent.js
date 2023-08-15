@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'miscs/MessageAlert';
@@ -19,7 +19,7 @@ import Status from './Status';
 
 const _blank = ['', null, 'null', undefined, 'undefined', false];
 
-const addType2 = (data, field, state) => {
+const addType = (data, field, state, seo) => {
    let obj = {};
    const found = data?._source?.fields?.find((item) => item.key === field);
    if (found?.type === 'richtext') {
@@ -28,6 +28,12 @@ const addType2 = (data, field, state) => {
    if(found?.type === 'float'){
       obj['text'] = state[field]?.toString()
    }
+   Object.keys(seo).forEach(item=>{
+      if(found.key === seo[item].value){
+         obj['seo'] = item
+      }
+   })
+   // if(found.key === )
    return { ...found, value: { [found?.type]: state[field], ...obj } };
 };
 
@@ -52,15 +58,11 @@ const filterArr = (item) => {
 
 const HandleContent = () => {
    const navigate = useNavigate();
+   // const [ seo, setSeo ] = useState({ title:'', description:'', image:'' })
+   const [ seo, setSeo ] = useState({})
    // const { useLoading } = useLoad();
    const { handle, typeid } = useParams();
-   const {
-      register,
-      watch,
-      formState: { errors },
-      setValue,
-      reset,
-   } = useForm();
+   const { register, watch, formState: { errors }, setValue, reset } = useForm();
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
@@ -104,11 +106,11 @@ const HandleContent = () => {
          if (handle !== 'create') {
             let object = final;
             res?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
-            // reset(object);
-            reset({ ...object, __default: structuredClone(object) });
+            reset(object);
+            // reset({ ...object, __default: structuredClone(object) });
          } else {
-            reset({ ...final, __default: structuredClone(final) });
-            // reset(final);
+            // reset({ ...final, __default: structuredClone(final) });
+            reset(final);
          }
       },
    });
@@ -117,8 +119,8 @@ const HandleContent = () => {
 
    const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
-         .filter((item) => item !== '__default')
-         .map((item) => addType2(data, item, state))
+         // .filter((item) => item !== '__default')
+         .map((item) => addType(data, item, state, seo))
          .filter((item) => filterArr(item))
          .filter((item) => !_blank.includes(item.value[item.type]));
       if (bodyData?.length > 0) {
@@ -148,17 +150,17 @@ const HandleContent = () => {
    };
 
    const setChange = (name, data, type) => {
-      if (type === 'richtext') {
-         if (HtmlToText(data) === null) {
-            data = CD[type]?.defaultValue;
-         }
-      }
       setValue(name, type === 'date' ? data?.$d : data);
    };
+
 
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
    // usePrompt(null, change);
    // boolean true yvuulsan ch tsaanaa huleej avahgui baigaa
+
+   // const obj = {
+   //    value: {text: '', seo: 'title'}
+   // }
 
    return (
       <Container>
@@ -188,6 +190,7 @@ const HandleContent = () => {
                {/* disabled={!change} */}
             </div>
          </HeadTitle>
+         
          <div className="parents">
             <WrapperBox padding="25px" className="wrap_box">
                {data?._source?.fields.map((el, ind) => {
@@ -198,9 +201,7 @@ const HandleContent = () => {
                      <React.Fragment key={ind}>
                         {el.type === 'richtext' ? (
                            <Final.Component
-                              changeValue={state?.[el.key]}
-                              //zowhon end _default value ashiglana
-                              value={state?.__default?.[el.key] ?? `<p><br></p>`}
+                              value={state?.[el.key]}
                               setChange={setChange}
                               label={el.label}
                               name={el.key}
@@ -222,7 +223,7 @@ const HandleContent = () => {
                   );
                })}
             </WrapperBox>
-            <Status data={collcectionData} handle={handle} />
+            <Status data={collcectionData} handle={handle} seo={seo} setSeo={setSeo} ct={data} create={handle === 'create'} />
          </div>
       </Container>
    );

@@ -18,7 +18,7 @@ const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
             <div className='box_countainer' onClick={() => setSelect(prev => prev !== el ? el : "")}>
               <div className='text_sector'>
                 <div className='title'>{el}</div>
-                <div className='description'>description</div>
+                <div className='description'>Тайлбар...</div>
               </div>
               <div className='right_icon'> <IoMdArrowDropdown /></div>
             </div>

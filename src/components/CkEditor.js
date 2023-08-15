@@ -1,0 +1,49 @@
+import React from 'react';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+// import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import Editor from "ckeditor5-custom-build"
+// import { Paragraph } from '@ckeditor/ckeditor5-paragraph';
+import styled from 'styled-components';
+
+const CkEditor = ({ setChange, name, value }) => {
+   return (
+      <CkEditorStyle>
+         
+         <CKEditor
+            editor={Editor}
+            data={value}
+            // onReady={(editor) => {
+            //    // editor.ui.view.editable.element.style.minHeight = '500px';
+            //    // You can store the "editor" and use when it is needed.
+            //    // console.log('Editor is ready to use!', editor);
+            // }}
+            onChange={(_, editor) => {
+               const data = editor.getData();
+               // console.log({ event, editor, data });
+               setChange(name, data)
+            }}
+            // onBlur={(event, editor) => {
+            //    console.log('Blur.', editor);
+            // }}
+            // onFocus={(event, editor) => {
+            //    console.log('Focus.', editor);
+            // }}
+         />
+
+      </CkEditorStyle>
+   );
+};
+
+export default CkEditor;
+
+const CkEditorStyle = styled.div`
+   padding-bottom: 20px;
+   color:#4A5360;
+   .ck-editor {
+      .ck-editor__main {
+         .ck-content {
+            height: 500px;
+         }
+      }
+   }
+`;

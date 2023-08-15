@@ -39,25 +39,30 @@ export const Container = styled.div`
     display:flex;
     flex-direction:column;
     align-items:center;
-    justify-content:space-between;
+    justify-content:center;
     .middle_body{
         animation: ${animate} 1.2s ease;
         width:440px;
-        height:100%;
+        height:auto;
+        border-radius: ${props => props.theme.borderRadius};
+        box-shadow: 0px 20px 60px rgba(23, 24, 33, 0.04);
+        background-color: ${props => props.theme.boxBackground};
         display:flex;
         align-items:center;
-        padding-bottom:5rem;
+        gap:15px;
+        margin-bottom:10rem;
         @media (max-width:400px){
            width:100%;
            padding:0px 15px;
            padding-top:4rem;
         }
         .input_body{
-            background-color: ${props => props.theme.boxBackground};
-            width:100%;
+            // width:400px;
+            // background-color: ${props => props.theme.boxBackground};
             padding:40px;
-            border-radius: ${props => props.theme.borderRadius};
-            box-shadow: 0px 20px 60px rgba(23, 24, 33, 0.04);
+            width:100%;
+            // flex:1;
+         
             .logo{
                 height: 24px;
                 width: fit-content;
@@ -67,12 +72,16 @@ export const Container = styled.div`
                     object-fit: contain;
                 }
             }
+            .logo_img{
+                color: ${props => props.theme.mainColor};
+                width:70px;
+            }
             .title{
                 display: flex;
                 padding: 30px 0px;
                 .text{
                     font-weight: 700;
-                    font-size: 28px;
+                    font-size: 24px;
                     color: ${props => props.theme.textColor};
                 }
             }

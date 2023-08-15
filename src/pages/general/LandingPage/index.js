@@ -9,6 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { VscAdd } from 'react-icons/vsc';
+import Modal from 'components/library/Modal';
 import WebHandle from './webHandle';
 import { FiMoreHorizontal } from 'react-icons/fi';
 
@@ -37,7 +38,9 @@ const LandingPage = () => {
                  ))
                : data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
          </QueueAnimate>
-         <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
+         <Modal title="Шинэ сайт үүсгэх" onCancel={() => setModalOpen(false)} open={modalOpen} footer={null}>
+            <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
+         </Modal>
       </Container>
    );
 };
@@ -58,6 +61,7 @@ const ImageCard = styled.div`
 `;
 
 const Container = styled.div`
+   padding-bottom: 60px;
    .store_list_parent {
       display: flex;
       flex-wrap: wrap;
@@ -108,12 +112,12 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
                   <div className="wrap">
                      <QueueAnimate className="users" type="zoomIn">
                         {Array.isArray(Users) &&
-                           Users?.slice(0,5).map((el, ind) => {
+                           Users?.slice(0, 5).map((el, ind) => {
                               return (
                                  <NameLetterStyle key={ind} Ids={ind}>
                                     <div className="letter">{el.firstName?.slice(0, 1)}</div>
-                                    <div className='more_detail'>
-                                       <div className='one_line'>{el.firstName}</div>
+                                    <div className="more_detail">
+                                       <div className="one_line">{el.firstName}</div>
                                     </div>
                                  </NameLetterStyle>
                               );
@@ -134,9 +138,9 @@ const NameLetterStyle = styled.div`
    display: flex;
    align-items: center;
    justify-content: center;
-   posititon:relative;
+   posititon: relative;
    .letter {
-      text-transform:uppercase;
+      text-transform: uppercase;
       background-color: ${(props) => props.theme.lightMainColor};
       width: 28px;
       height: 28px;
@@ -147,39 +151,38 @@ const NameLetterStyle = styled.div`
       border-radius: ${(props) => props.theme.halfBorderRadius};
       color: ${(props) => props.theme.textColor};
       font-weight: 700;
-      
    }
-   .more_detail{
-      border-radius:${(props) => props.theme.halfBorderRadius};
-      transition:all 0.2s ease;
-      width:60px;
+   .more_detail {
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      transition: all 0.2s ease;
+      width: 60px;
       box-shadow: 0px 0px 20px -13px black;
-      height:60px;
-      position:absolute;
+      height: 60px;
+      position: absolute;
       background-color: ${(props) => props.theme.boxBackground};
       top: 0%;
       left: 50%;
       transform: translate(-50%, -100%) scale(0);
-      z-index:1000;
-      opacity:1;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-weight:600;
-      font-size:14px;
+      z-index: 1000;
+      opacity: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
    }
-   .letter{
-      &:hover{
+   .letter {
+      &:hover {
          background-color: ${(props) => props.theme.mainColor};
-         color:#fff;
+         color: #fff;
       }
-      &:hover ~ .more_detail{
-         padding:10px 15px;
-         width:120px;
-         height:80px;
-         z-index:1000;
+      &:hover ~ .more_detail {
+         padding: 10px 15px;
+         width: 120px;
+         height: 80px;
+         z-index: 1000;
          transform: translate(-50%, -110%) scale(1);
-         opacity:1;
+         opacity: 1;
       }
    }
 `;
@@ -191,7 +194,7 @@ export const StoreCardStyle = styled.div`
    height: 270px;
    // overflow: hidden;
    opacity: 1;
-   user-select:none;
+   user-select: none;
    transition: 0.3s ease;
    &:hover {
       transform: scale(1.03);
@@ -279,5 +282,3 @@ export const StoreCardStyle = styled.div`
       }
    }
 `;
-
-

@@ -3,9 +3,10 @@ import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
 import { Link } from 'react-router-dom';
 import axios from "axios"
+import { Signin, Siro } from '../../components/svgs';
 import { Container, Addition } from './Style'
 import { useForm } from 'react-hook-form'
-import Input, { PasswordInput } from 'components/library/Input'
+import Input, { PasswordInput, TooltipComp } from 'components/library/Input'
 import { InputStyle } from 'miscs/elements/Styles'
 import Button from 'components/library/Button';
 import messageAlert from "miscs/MessageAlert"
@@ -13,7 +14,7 @@ import Confirm from './Confirm';
 import { useNavigate } from 'react-router-dom';
 import { ButtonStyle } from "miscs/elements/Styles";
 
-const Signin = () => {
+const SigninPage = () => {
     const [openModal, setOpenModal] = useState(false);
     const [loading, setLoading] = useState(false)
     const auth = useAuth();
@@ -57,27 +58,37 @@ const Signin = () => {
     return (
         <Container >
             <Confirm question={true} openModal={openModal} confirmHandle={()=>confirmHandle(auth, navigate, userInfo)} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
-            <div className='middle_body'>
+
+            <MiddleBody className='middle_body'>
+                <div className='left_par'>
+                    <Signin />
+                </div>
                 <div className='input_body'>
-                    <div className='logo'><img src="/img/siro.svg" alt="logo" /></div>
+                    <div className='logo'>
+                        <Siro className='logo_img' />
+                    </div>
                     <div className="title"><div className="text">Нэвтрэх</div></div>
                     <form onSubmit={handleSubmit(userHandle)}>
+                        
                         <InputStyle>
-                            <Input
-                                {...register("username", { 
-                                    required: "Утасны дугаараа оруулна уу",
-                                    pattern: {
-                                        value: /^[0-9]{8}$/,
-                                        message: 'Утасны дугаар буруу байна!',
-                                    }
-                                 })}
-                                value={userInfo?.username}
-                                status={errors.username ? `error` : ``}
-                                // status={errors.username ? `error` : ``}
-                                onChange={el => handleChange(el.target.name, el.target.value)}
-                                size="middle"
-                                placeholder="Утасны дугаар"
-                            />
+                            <TooltipComp tooltip="Зөвхөн утасны дугаараар нэвтрэх">
+                                <Input
+                                    {...register("username", { 
+                                        required: "Утасны дугаараа оруулна уу",
+                                        pattern: {
+                                            value: /^[0-9]{8}$/,
+                                            message: 'Утасны дугаар 8 оронтой байх ёстой',
+                                        }
+                                    })}
+                                    value={userInfo?.username}
+                                    status={errors.username ? `error` : ``}
+                                    // status={errors.username ? `error` : ``}
+                                    type="number"
+                                    onChange={el => handleChange(el.target.name, el.target.value)}
+                                    size="middle"
+                                    placeholder="Утасны дугаар"
+                                />
+                            </TooltipComp>
                             <div className='error_message'>{errors.username?.message}</div>
                         </InputStyle>
                         <InputStyle marginnon="true">
@@ -102,12 +113,29 @@ const Signin = () => {
                         </ButtonStyle>
                     </Addition>
                 </div>
-            </div>
+            </MiddleBody>
         </Container>
     )
 }
 
-export default Signin
+export default SigninPage
+
+const MiddleBody = styled.div`
+    width:860px !important;
+    justify-content:space-between;
+    gap:20px !important; 
+    .left_par{
+        padding:70px;
+        flex:1;
+        // border-right:1px solid ${props => props.theme.sectionBorderColor};
+        svg{
+            fill:${props => props.theme.mainColor};
+        }
+    }
+    .input_body{
+        width:420px !important;
+    }
+`
 
 const Text = styled.div`
     display:flex;

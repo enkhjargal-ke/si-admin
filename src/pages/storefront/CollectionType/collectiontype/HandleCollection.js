@@ -70,9 +70,26 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
                name="name"
                label="Контентийн нэр"
                control={control}
+               // rules={{
+               //    required: 'Контентийн нэр',
+               //    pattern: { value: /^[a-z]{3,15}$/, 
+               //    message: 'Зөвхөн жижиг энгийн англи текст ашиглана зай авалгүйгээр мөн үсэгний урт 3-15ийн хооронд байх' 
+               //    },
+               // }}
                rules={{
-                  required: 'Контентийн нэр',
-                  pattern: { value: /^(?=.{3,15}$).*/, message: 'Үсэгний урт 3-15ийн хооронд байх' },
+                  required: 'Контентийн нэр ээ оруулна уу',
+                  maxLength:{
+                     value:15,
+                     message:'Үсэгний урт 15-аас ихгүй байх'
+                  },
+                  minLength:{
+                     value:3,
+                     message:'Үсэгний урт 3-аас багагүй байх'
+                  },
+                  pattern: {
+                     value: /^[a-z0-9]+$/,
+                     message: 'Зөвхөн жижиг энгийн англи текст болон тоо ашиглана зай авалгүйгээр мөн үсэгний урт 3-15ийн хооронд байх',
+                  },
                }}
                value={state?.name}
                error={errors.name}

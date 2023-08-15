@@ -14,3 +14,25 @@ const SetErrorToInput = (data, setError) =>{
 }
 
 export default SetErrorToInput
+
+export const olyMnText = {
+    pattern: {
+       value: /^[-а-яА-ЯЁёҮүӨө ]*$/,
+       message: 'Зөвхөн кириллээр үсэг ашиглана уу',
+    },
+ };
+ 
+ export const validEmail = {
+    pattern: {
+       value: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/,
+       message: 'Е-мэйл хаяг аа зөв оруулна уу',
+    },
+ };
+ 
+ export const validPhoneNum = {
+     pattern: {
+         value: /^[0-9]{8}$/,
+         message: 'Утасны дугаар 8 оронтой байх ёстой',
+     },
+ };
+ 

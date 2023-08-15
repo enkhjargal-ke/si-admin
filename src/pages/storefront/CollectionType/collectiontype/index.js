@@ -29,6 +29,7 @@ const initial = { name: null, fields: [] };
 const CollectionType = () => {
    const { useLoading } = useLoad();
    const { typeid, storeid } = useParams();
+   
    const {
       isLoading: loading,
       isRefetching,
@@ -58,10 +59,10 @@ const CollectionType = () => {
             body: body,
          }),
    });
+
    const [dataSource, setDataSource] = useState(initial);
    const [modalOpen, setModalOpen] = useState(false);
    const [selectedInp, setSelectedInp] = useState({ isOpen: false });
-
    const [typeModal, setTypeModal] = useState(false);
 
    const resets = () => {

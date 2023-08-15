@@ -1,17 +1,57 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
+import { ctypes as cts } from 'miscs/enums';
 import { BsDot } from 'react-icons/bs';
+import SelectInput, { Option } from 'components/library/Select';
 import { MdModeEditOutline } from 'react-icons/md';
+// import { SiGooglesearchconsole } from 'react-icons/si';
 import { saveTypeAsset } from 'miscs/enums';
 
-const Status = ({ data, handle }) => {
+// type davhtsaj bolohgui 
+const seoSetup = {
+   title: {
+      title: 'Гарчиг',
+      types: [cts.text],
+   },
+   description: {
+      title: 'Тайлбар',
+      types: [cts.richtext, cts.float, cts.date],
+   },
+   image: {
+      title: 'Зураг',
+      types: [cts.media],
+   },
+};
+
+// const initialSeo = Object.keys(seoSetup).reduce((a,v)=>({ ...a, [v]:'' }), {})
+
+const Status = ({ data, handle, seo, setSeo, ct, create }) => {
    const loc = useLocation();
    const navigate = useNavigate();
 
    const pushModel = () => {
       navigate(loc.pathname.replace(`/${handle}`, '').replace('collectiondata', 'collectiontype'));
    };
+
+   useEffect(() => {
+      let newobject = {};
+      Object.keys(seoSetup).forEach((item) => {
+         let localarr = [];
+         ct?._source?.fields?.forEach((ctitem) => {
+            if (seoSetup[item].types.includes(ctitem.type)) {
+               localarr.push(ctitem);
+            }
+         });
+         //daraa collection collcectionData - oruulj ireed set leh
+         newobject[item] = { ...seoSetup[item], options: localarr, value: create ? localarr?.at(0)?.key : null };
+      });
+      setSeo(newobject);
+   }, [ct?._id]);
+
+   const onChange = (name, value) => {
+      setSeo(prev=>({ ...prev, [name]: { ...prev[name], value:value } }))
+   }
 
    return (
       <Container>
@@ -30,6 +70,32 @@ const Status = ({ data, handle }) => {
                   <span className="value">{data?._source?.updatedAt?.slice(0, 10) ?? 'Одоо'}</span>
                </div>
             </div>
+            <div className="general_info select_parent">
+               <div className="title"> Google - SEO</div>
+               {Object.keys(seo)?.map((item, ind) => {
+                  return (
+                     <div key={ind} className="item_list">
+                        <div className="field">{seo[item].title}</div>
+                        <SelectInput 
+                           defaultstyle={true.toString()} 
+                           value={seo[item].value}
+                           onChange={e=>onChange(item, e)}
+                           style={{ width: `60%`}}
+                           size="small"
+                         >
+                           {seo[item].options?.map((el, ind) => {
+                              return (
+                                 <Option key={ind} name={el.label} value={el.key}>
+                                    {el.label}
+                                 </Option>
+                              );
+                           })}
+                        </SelectInput>
+                     </div>
+                  );
+               })}
+            </div>
+
             <div onClick={pushModel} className="edit_model">
                <MdModeEditOutline /> Контент засварлах
             </div>
@@ -42,11 +108,24 @@ export default Status;
 
 const Container = styled.div`
    grid-column: span 3 / auto;
+   .ant-select{
+      .ant-select-selector{
+         font-size:12px;
+      }
+   }
    max-width: 100%;
    .contents {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      .select_parent {
+         .item_list {
+            padding-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+         }
+      }
       .general_info {
          background-color: ${(props) => props.theme.boxBackground};
          padding: 24px 16px 16px;

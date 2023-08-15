@@ -10,6 +10,7 @@ import messageAlert from 'miscs/MessageAlert';
 import { useNavigate } from 'react-router-dom';
 import Confirm from './Confirm';
 import styled from 'styled-components';
+import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
 import axios from 'axios';
 import { confirmHandle } from './Signin';
 
@@ -67,7 +68,11 @@ const Signup = () => {
                      <TextInput
                         control={control}
                         name="firstName"
-                        rules={{ required: "Өөрийн нэр" }}
+                        rules={{
+                           required: "Өөрийн нэр ээ оруулна уу",
+                           validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
+                           ...olyMnText
+                        }}
                         value={userInfo?.firstName}
                         error={errors.firstName}
                         placeholder="Нэр"
@@ -75,7 +80,12 @@ const Signup = () => {
                      <TextInput
                         control={control}
                         name="lastName"
-                        rules={{ required: "Овог" }}
+                        // rules={{ required: "Овог" }}
+                        rules={{
+                           required: "Өөрийн овог оо оруулна уу",
+                           validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
+                           ...olyMnText
+                        }}
                         value={userInfo?.lastName}
                         error={errors.lastName}
                         placeholder="Овог"
@@ -85,21 +95,22 @@ const Signup = () => {
                      <TextInput
                         control={control}
                         name="email"
-                        rules={{ required: true }}
+                        rules={{ 
+                           required: "Е-мэйл хаяг аа оруулна уу",
+                           ...validEmail
+                        }}
                         value={userInfo?.email}
                         error={errors.email}
                         placeholder="И-мэйл хаяг"
-                        type="email"
+                        // type="email"
                      />
                      <TextInput
                         control={control}
+                        tooltip="Оруулсан утасны дугаараар нэвтэрнэ"
                         name="phoneNumber"
                         rules={{
                            required: 'Утасны дугаараа оруулна уу',
-                           pattern: {
-                              value: /^[0-9]{8}$/,
-                              message: 'Утасны дугаар буруу байна!',
-                           },
+                           ...validPhoneNum
                         }}
                         type="number"
                         value={userInfo?.phoneNumber}

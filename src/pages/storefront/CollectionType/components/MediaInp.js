@@ -25,12 +25,12 @@ const MediaInp = (props) => {
    };
 
    const ClickCopy = (url) =>{
-    messageAlert('Амжилттай хуулагдлаа')
-    navigator.clipboard.writeText(url);
+      messageAlert('Амжилттай хуулагдлаа')
+      navigator.clipboard.writeText(url);
    }
 
    return (
-      <Container bgurl={image?.url}>
+      <Container bgurl={image?.url} width={props.width}>
          <LabelStyle className="label">{props.label}</LabelStyle>
             {image.url ? (
               <div className='image_par'>
@@ -67,7 +67,7 @@ export default MediaInp;
 const Container = styled.div`
    .image_par {
       background-color: ${(props) => props.theme.inputBackground};
-      width: 386px;
+      width: ${props=>props.width??`386px`};
       height: 170px;
       border: 1px solid ${(props) => props.theme.sectionBorderColor};
       display: flex;
@@ -132,11 +132,12 @@ const Container = styled.div`
       // }
       svg {
          color: ${(props) => props.theme.mainColor};
-         font-size: 34px;
+         font-size: 30px;
       }
       .desc {
-         font-weight: 600;
+         font-weight: 500;
          color: ${(props) => props.theme.lightTextColor};
+         font-size:12px;
       }
    }
 `;

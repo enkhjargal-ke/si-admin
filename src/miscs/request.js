@@ -9,7 +9,7 @@ const getWebId = () =>{
     return document.cookie?.split('; ')?.find(row => row.startsWith('webid='))?.split('=')[1]
 }
 
-const getJwt = () =>{
+export const getJwt = () =>{
     return document.cookie?.split('; ')?.find(row => row.startsWith('jwt='))?.split('=')[1]
 }
 
@@ -70,6 +70,6 @@ export const useReFetch = (querykey, spec) =>{
     messageAlert('Хүсэлт амжилттай')
 }
 
-export const queryData =(key) =>{
-    return queryClient.getQueryData([key])
+export const queryData =(key, id) =>{
+    return queryClient.getQueryData([key, id??undefined])
 } 

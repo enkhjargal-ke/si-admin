@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { InputStyle } from 'miscs/elements/Styles';
 import { Container } from './Style';
+import SetErrorToInput, { validPhoneNum } from 'miscs/setErroToInput';
 import InputPassword from 'components/Inputs/InputPassword';
 import TextInput from 'components/Inputs/TextInput';
 import messageAlert from 'miscs/MessageAlert';
@@ -27,7 +28,7 @@ const ChangePasswordPage = () => {
    return (
       <Container>
          <ForgotPassword className="middle_body">
-            <div className="input_body">{render[current.type].Component(setCurrent, current)}</div>
+            <div className="input_body">{render?.[current.type]?.Component(setCurrent, current)}</div>
          </ForgotPassword>
       </Container>
    );
@@ -76,16 +77,18 @@ const EnterNewPassword = ({ current }) => {
             name="phoneNumber"
             rules={{
                required: 'Утасны дугаараа оруулна уу',
-               pattern: {
-                  value: /^[0-9]{8}$/,
-                  message: 'Утасны дугаар буруу байна!',
-               },
+               ...validPhoneNum
+               // pattern: {
+               //    value: /^[0-9]{8}$/,
+               //    message: 'Утасны дугаар буруу байна!',
+               // },
             }}
             type="number"
             // value={userInfo?.phoneNumber}
             error={errors.phoneNumber}
             placeholder="Утасны дугаар"
          />
+         
          <InputPassword
             control={control}
             name="password"
@@ -121,45 +124,47 @@ const SendCode = ({ setCurrent }) => {
       formState: { errors },
       setValue,
       watch,
-   } = useForm({ defaultValues: { username: '' } });
+      setError
+   } = useForm({ defaultValues: { phoneNumber: '' } });
    const [loading, setLoading] = useState(false);
 
    const userInfo = watch();
 
    const SendCode = async (data) => {
       setLoading(true);
+      let body = { username: data.phoneNumber }
       try {
-         const res = await axios.post(window.urls.auth + 'auth/start_reset_password', data);
+         const res = await axios.post(window.urls.auth + 'auth/start_reset_password', body);
          messageAlert(res.data.data);
-         setCurrent({ type: 'enterpassword', data: data });
+         setCurrent({ type: 'enterpassword', data: body });
       } catch (err) {
-         messageAlert(err.response?.data.message, 'error');
+         SetErrorToInput(err.response?.data, setError);
+         // console.log(err)
+         // messageAlert(err?.response?.data.message, 'error');
       } finally {
          setLoading(false);
       }
-      setLoading(false);
    };
 
    return (
       <form onSubmit={handleSubmit(SendCode)}>
          <InputStyle>
             <div className="label">Утасны дугаараа оруулна уу</div>
+            
             <Input
-               {...register('username', {
+               {...register('phoneNumber', {
                   required: 'Утасны дугаараа оруулна уу',
-                  pattern: {
-                     value: /^[0-9]{8}$/,
-                     message: 'Утасны дугаар буруу байна!',
-                  },
+                  ...validPhoneNum
                })}
-               value={userInfo?.username}
-               status={errors.username ? `error` : ``}
-               // status={errors.username ? `error` : ``}
+               value={userInfo?.phoneNumber}
+               status={errors.phoneNumber ? `error` : ``}
+               // status={errors.phoneNumber ? `error` : ``}
                onChange={(el) => setValue(el.target.name, el.target.value)}
                size="middle"
                placeholder="Утасны дугаар"
+               type="number"
             />
-            <div className="error_message">{errors.username?.message}</div>
+            <div className="error_message">{errors.phoneNumber?.message}</div>
          </InputStyle>
 
          <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">

@@ -6,11 +6,11 @@ import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
 import { usePrompt } from 'miscs/useBlocker'
+import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
 // import InputPassword from 'components/Inputs/InputPassword';
 import { useForm } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
-
 
 const ProfilePage = () => {
     const { storeid } = useParams()
@@ -51,7 +51,11 @@ const ProfilePage = () => {
                                 <TextInput
                                     control={control}
                                     name="firstName"
-                                    rules={{ required: "Нэрээ оруулна уу" }}
+                                    rules={{
+                                        required: "Өөрийн нэр ээ оруулна уу",
+                                        validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
+                                        ...olyMnText
+                                    }}
                                     value={userInfo?.firstName}
                                     label="Нэр"
                                     error={errors.firstName}
@@ -63,7 +67,11 @@ const ProfilePage = () => {
                                 <TextInput
                                     control={control}
                                     name="lastName"
-                                    rules={{ required: "Овог оо оруулна уу" }}
+                                    rules={{
+                                        required: "Өөрийн овог оо оруулна уу",
+                                        validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
+                                        ...olyMnText
+                                    }}
                                     value={userInfo?.lastName}
                                     label="Овог"
                                     error={errors.lastName}
@@ -75,7 +83,10 @@ const ProfilePage = () => {
                                 <TextInput
                                     control={control}
                                     name="email"
-                                    rules={{ required: true }}
+                                    rules={{ 
+                                        required: "Е-мэйл хаяг аа оруулна уу",
+                                        ...validEmail
+                                    }}
                                     label="И-Мэйл"
                                     placeholder="Жнь: example@example.com"
                                     value={userInfo?.email}
@@ -87,12 +98,15 @@ const ProfilePage = () => {
                                 <TextInput
                                     control={control}
                                     name="phoneNumber"
-                                    rules={{ required: true }}
+                                    rules={{
+                                        required: 'Утасны дугаараа оруулна уу',
+                                        ...validPhoneNum
+                                    }}
                                     value={userInfo?.phoneNumber}
                                     label="Утасны дугаар"
                                     placeholder="(Жнь: 9911****)"
                                     type="number"
-                                    status={errors.phoneNumber ? `error` : ``}
+                                    error={errors.phoneNumber}
                                     // onChange={el => handleChange("phoneNumber", el?.toString())}
                                 />
                             </div>

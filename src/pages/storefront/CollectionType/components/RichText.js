@@ -1,96 +1,83 @@
 import styled from 'styled-components';
-import React, { useState } from 'react'
-import { IoIosEye } from "react-icons/io"
-import BlotFormatter from 'components/BlobFormatter';
+import React, { useState } from 'react';
+// import { IoIosEye } from 'react-icons/io';
+// import BlotFormatter from 'components/BlobFormatter';
 // import MediaIndex from 'pages/media/MediaIndex';
-import MediaIndex from 'siro-media-library'
-import { Drawer } from 'antd';
+import MediaIndex from 'siro-media-library';
+import CkEditor from 'components/CkEditor';
+import ButtonComponent from 'components/library/Button';
+import { BsImage } from 'react-icons/bs';
+// import { Drawer } from 'antd';
 
-const RichText = ({ value, setChange, name, label, changeValue }) => {
-    const [prev, setPrev] = useState(false)
-    const [mediaOpen, setMediaOpen] = useState(false)
-    const [image, setImage] = useState({})
+const RichText = ({ setChange, name, label, value }) => {
+   const [mediaOpen, setMediaOpen] = useState(false);
 
-    const selectImage = (data) => {
-        setImage(data);
-        setMediaOpen(false);
-    }
+   const selectImage = (data) => {
+      setMediaOpen(false);
+      setChange(
+         name,
+         `${value} <figure class="image ck-widget ck-widget_selected ck-widget_with-resizer" contenteditable="false"><img src="${
+            data.url
+         }" alt="${
+            data.alt ?? data.name
+         }"><div class="ck ck-reset_all ck-widget__type-around"><div class="ck ck-widget__type-around__button ck-widget__type-around__button_before" title="Insert paragraph before block" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 8"><path d="M9.055.263v3.972h-6.77M1 4.216l2-2.038m-2 2 2 2.038"></path></svg></div><div class="ck ck-widget__type-around__button ck-widget__type-around__button_after" title="Insert paragraph after block" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 8"><path d="M9.055.263v3.972h-6.77M1 4.216l2-2.038m-2 2 2 2.038"></path></svg></div><div class="ck ck-widget__type-around__fake-caret"></div></div><div class="ck ck-reset_all ck-widget__resizer" style="height:1574px;left:0px;top:0px;width:728px;"><div class="ck-widget__resizer__handle ck-widget__resizer__handle-top-left"></div><div class="ck-widget__resizer__handle ck-widget__resizer__handle-top-right"></div><div class="ck-widget__resizer__handle ck-widget__resizer__handle-bottom-right"></div><div class="ck-widget__resizer__handle ck-widget__resizer__handle-bottom-left"></div><div class="ck ck-size-view" style="display: none;"></div></div></figure>`
+      );
+   };
 
-    return (
-        <Container>
-            <LabelStyle onClick={() => setPrev(prev => !prev)}>{label} <div className='prew'><IoIosEye /></div> </LabelStyle>
-            <Drawer
-                title={label}
-                open={prev}
-                closable={true}
-                placement="left"
-                width={1058}
-                onClose={() => setPrev(false)}
-            >
-                <Preview value={changeValue} />
-            </Drawer>
-            <BlotFormatter setImage={setImage} image={image} setMediaOpen={setMediaOpen} value={value} setChange={setChange} name={name} />
-            {/* {mediaOpen && <Media hideThis={() => setMediaOpen(false)} modal={true} setImage={setImage}  />} */}
-            <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
-        </Container>
-    )
-}
+   return (
+      <Container>
+         <LabelStyle >
+            {label}
+          
+            <div className="ck_header">
+               <ButtonComponent size="small" onClick={() => setMediaOpen(true)}>
+                   <div className='button_div'><BsImage /> Зураг оруулах</div> 
+               </ButtonComponent>
+            </div>
+         </LabelStyle>
+       
+         <CkEditor value={value} setChange={setChange} name={name} />
+         <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+      </Container>
+   );
+};
 
-export default RichText
-
-const Preview = ({ value }) => {
-    return (
-        <PreviewStyle>
-            <iframe srcDoc={value} />
-        </PreviewStyle>
-
-    )
-}
-
-const PreviewStyle = styled.div`
-    padding:0px 30px;
-    border-radius:7px;
-    border:1px solid rgba(0,0,0,0.1);
-    height:100%;
-    iframe{
-        border:none;
-        width:100%;
-        height:100%;
-    }
-`
+export default RichText;
 
 export const LabelStyle = styled.div`
-    color: ${props => props.theme.lightTextColor};
-    font-weight: 500;
-    margin-bottom: 8px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    .prew{
-        cursor:pointer;
-        svg{
-            font-size:20px;
+   color: ${(props) => props.theme.lightTextColor};
+   font-weight: 500;
+   margin-bottom: 8px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   .ck_header {
+        margin-bottom: 4px;
+        .button_div{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            font-size:11px;
         }
-    }
-`
+   }
+`;
 
 const Container = styled.div`
-    width:100%;
-    
-    .ql-container {
-        border-bottom-left-radius: 0.5em;
-        border-bottom-right-radius: 0.5em;
-        background: ${props => props.theme.inputBackground};
-    }
-    
-    .ql-toolbar {
-        display: block;
-        background: #eaecec;
-        border-top-left-radius: ${props => props.theme.halfBorderRadius};
-        border-top-right-radius: ${props => props.theme.halfBorderRadius};
-    }
-    
-    .ql-editor {
-        min-height: 18em;
-    }
-`
+   width: 100%;
+   .ql-container {
+      border-bottom-left-radius: 0.5em;
+      border-bottom-right-radius: 0.5em;
+      background: ${(props) => props.theme.inputBackground};
+   }
+
+   .ql-toolbar {
+      display: block;
+      background: #eaecec;
+      border-top-left-radius: ${(props) => props.theme.halfBorderRadius};
+      border-top-right-radius: ${(props) => props.theme.halfBorderRadius};
+   }
+
+   .ql-editor {
+      min-height: 18em;
+   }
+`;

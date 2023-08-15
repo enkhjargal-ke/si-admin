@@ -7,7 +7,6 @@ const RadioInput = React.forwardRef(function Search(props, ref) {
     const [value, setValue] = React.useState(0);
 
     const onChange = (e) => {
-        console.log('radio checked', e.target.value);
         setValue(e.target.value);
     };
 

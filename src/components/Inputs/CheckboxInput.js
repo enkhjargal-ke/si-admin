@@ -8,11 +8,13 @@ const CheckboxInput = React.forwardRef(function Search(props, ref) {
         <InputStyle custom={props.customStyle ?? null}>
             {props.label && <div className="label">{props.label}</div>}
             <Controller
+                // ref={ref}
                 {...props}
                 render={({ field }) => <CheckboxComponent
                     {...field}
                     checked={props.checked}
                     onChange={props.onChange}
+                    // ref={field.ref}
                     ref={ref}
                 />}
             />

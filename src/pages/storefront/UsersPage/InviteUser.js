@@ -5,9 +5,8 @@ import { useMutation } from "@tanstack/react-query"
 import request, { afterSuccess } from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
-import { Select } from "antd"
 import InputComp from "components/Inputs/TextInput"
-import SelectComp from "components/Inputs/SelectInput"
+import SelectComp, { Option } from "components/Inputs/SelectInput"
 
 const initial = { phoneNumber: "", roleIds: [] }
 
@@ -62,7 +61,7 @@ const InviteUser = ({ rolesData, handleInvite }) => {
                 >
                     {rolesData.map((el, ind) => {
                         return (
-                            <Select.Option key={ind} name={el.name} value={el.id} >{el.name}</Select.Option>
+                            <Option key={ind} name={el.name} value={el.id} >{el.name}</Option>
                         )
                     })}
                 </SelectComp>
@@ -76,8 +75,6 @@ const InviteUser = ({ rolesData, handleInvite }) => {
 }
 
 export default InviteUser
-
-
 
 const Container = styled.div`
   padding:25px 0px;

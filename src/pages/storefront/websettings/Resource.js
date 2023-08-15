@@ -12,7 +12,6 @@ import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
 
-
 const selectdata = [
     { value: "js" },
     { value: "css" },
@@ -24,7 +23,7 @@ const Resource = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, setError, watch, reset } = useForm({
         defaultValues: initial
     })
 
@@ -38,8 +37,13 @@ const Resource = ({ parentData, handle, selected }) => {
     const submitHandle = (data) => {
         let bodyData;
         const resource = parentData.renderData?.resource ?? []
+        if(resource.find(item=> item?.url === data?.url)){
+            setError('url', { message:'Утга давхцаж байна' })
+            return
+        }
+            
         if (selected.type === "delete") {
-            bodyData = { ...parentData, renderData: { ...parentData.renderData, resource: resource.filter(item => item.url !== selected.data?.url) } }
+            bodyData = { ...parentData, renderData: { ...parentData.renderData, resource: resource.filter(item => item?.url !== selected.data?.url) } }
         } else if (selected.type === "edit") {
             bodyData = {
                 ...parentData, renderData:
@@ -88,7 +92,7 @@ const Resource = ({ parentData, handle, selected }) => {
                         control={control}
                         placeholder="https://example.com"
                         value={info?.url}
-                        status={errors.url}
+                        error={errors.url}
                     />
                 </div>
                 <div className='button_par'>

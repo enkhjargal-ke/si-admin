@@ -17,7 +17,7 @@ const SelectFont = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, watch, reset } = useForm({
+    const { handleSubmit, control, formState: { errors }, watch, reset, setError } = useForm({
         defaultValues: initial
     })
 
@@ -31,6 +31,10 @@ const SelectFont = ({ parentData, handle, selected }) => {
     const submitHandle = (data) => {
         let bodyData;
         const font = parentData.renderData?.font ?? []
+        if(font.find(item=> item?.key === data?.key)){
+            setError('key', { message:'Нэр давхцаж байна' })
+            return
+        }
         if (selected.type === "delete") {
             bodyData = { ...parentData, renderData: { ...parentData.renderData, font: font.filter(item => item.key !== selected.data?.key) } }
         } else if (selected.type === "edit") {

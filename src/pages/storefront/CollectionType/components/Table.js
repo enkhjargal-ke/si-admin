@@ -59,11 +59,11 @@ const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, i
                })),
                {
                   title: '',
-                  width: 70,
+                  // width: 70,
                   align: 'center',
                   fixed: 'right',
                   key: 'action',
-                  render: (data) => <ActionButtons data={data} handle={handle} />,
+                  render: (data) => <ActionButtons data={data} handle={handle} cdtable />,
                },
             ]}
             dataSource={Array.isArray(data) ? data : []}

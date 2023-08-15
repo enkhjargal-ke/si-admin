@@ -1,5 +1,6 @@
 import React from 'react'
 import { Select } from "antd"
+export const Option  = Select.Option
 
 const SelectComponent = React.forwardRef(function Search(props, ref) {
   return (
@@ -8,11 +9,4 @@ const SelectComponent = React.forwardRef(function Search(props, ref) {
 });
 
 export default SelectComponent;
-
-
-export const OptionComponent = React.forwardRef(function Search(props, ref) {
-  return (
-    <Select.Option {...props} ref={ref} />
-  )
-});
 

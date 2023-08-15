@@ -14,6 +14,7 @@ const InputPassword = React.forwardRef(function Search(props) {
                     status={props.error ? `error` : ``}
                     placeholder={props.placeholder ?? ""}
                     {...field}
+                    disabled={props.disabled}
                     ref={field.ref}
                     onChange={e => {
                         if (props.onChange) {

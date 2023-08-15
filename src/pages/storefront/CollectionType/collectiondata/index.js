@@ -3,7 +3,7 @@ import ModalComp from 'components/library/Modal';
 import { useParams, useNavigate } from 'react-router-dom'
 import TableComponent from 'pages/storefront/CollectionType/components/Table';
 import DeleteContent from 'components/DeleteContent';
-import request from 'miscs/request';
+import request, { queryData } from 'miscs/request';
 import TableMiscs from 'pages/storefront/CollectionType/components/TableMiscs';
 import CD, { tableAddition } from 'pages/storefront/CollectionType/components/assets/CD';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -13,16 +13,14 @@ import styled from 'styled-components';
 // import Pagination from 'antd/lib/pagination';
 import Pagination from "pages/storefront/CollectionType/components/Pagination"
 
-// if(selected.type === "delete"){
-//   return <DeleteContent modal={handle} handle={userHandle} />
-// }
-
 const initialSort = { fields: [{ field:'createdAt', order:'desc'}] }
 
 // ** pagenation ajillahgui bgaa
 const index = () => {
   const navigate = useNavigate()
-  const { typeid } = useParams()
+  const { typeid, storeid } = useParams()
+  const webData = queryData('web', storeid)
+
   const [ tableData, setTableData ] = useState({ 
     data:[], 
     isLoading:true, 
@@ -49,9 +47,9 @@ const index = () => {
       queryKey: ['collection', typeid],
       queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid }, restype: "elastic" }),
       onSuccess: (data) =>{
-        const exists = data?._source?.fields?.map(item => ({
+        const exists = data?._source?.fields?.map((item, index) => ({
           ...CD[item.type], type:item.type,
-          title: item.label, dataIndex: item.key, key: item.key, visible:true,
+          title: item.label, dataIndex: item.key, key: item.key, visible: index < 5 ? true : false,
           render: (rowItem) => CD[item.type]?.render?.(rowItem) ?? rowItem,
         }))
     
@@ -60,15 +58,13 @@ const index = () => {
           dataIndex: tableAddition[el].key, visible:true, 
           render: item => tableAddition[el].render?.(item) ?? item,
         }))
-    
-        if(!exists) return
+        
+        
+        if(!exists || exists.length === 0) return
         setColumns([...exists, ...addition])
       }
     }
   )
-
-  // title: Asc or desc
-  // const fetchBody = { pagination: { size:5, number:1 } }
 
   const { refetch, isRefetching, data: childData = [] } = useQuery(
     {
@@ -84,27 +80,13 @@ const index = () => {
         mainUrl: window.urls.elasticsearch, 
         url: `/collection/cd/listCd`, 
         method: "post",  
-      
-        body: {
-          ctId: typeid, 
-          // pagination:tableData.pagination, 
-          ...tableData,
-          // sort:{ fields:[{  field:'Гачиг', key:"7bdc6fc5-64be-4725-990c-c507eed7fcef", type:"text", order:'asc' }] },
-          // filters: [ { field:'Гачиг', key:"7bdc6fc5-64be-4725-990c-c507eed7fcef", type:"text",order:1,  action: { eq:'Инфляц энэ оны долдугаар сард 9.2 хувьтай гарлаа' } } ],
-          // filters: [ { key:"4aa48c0c-f587-4b4e-a99a-d9935e420791", type:"category", order:7,  action: {  values:['улс төр'] } } ],
-          // filters: [ { field:'createdAt', action: { lte: new Date() } } ],
-        }, 
+        body: { ctId: typeid, ...tableData }, 
           // filter -- values zowhon category deer ajillana
           //** sort ni ajillahgui baina field uud deer */
         restype: "elastic" 
       })
-    })
+  })
 
-    // {key: 'нийгэм', doc_count: 2}
-    // {key: 'спорт', doc_count: 1}
-    // {key: 'улс төр', doc_count: 2}
-
-    
   const handleCollectionData = (cddata, isLoading) => {
     // setTableData(prev=>({ ...prev, isLoading:isLoading }))
     const newArr = cddata?.data?.map(item => {
@@ -125,16 +107,28 @@ const index = () => {
     if(tableData.isRefetch) refetch()
   },[tableData.isRefetch])
 
-  const handle = (cond, type, data) =>{
+  const handle = (cond, type, cddata) =>{
+
+    if(type === "to_builder"){
+      window.open(`${window.urls.builder}/${storeid}?slug=/${data?._source?.name?.toLowerCase()}&type=page&collectionId=${cddata._id}`, '_blank')
+      return;
+    }
+      
+    if(type === "to_web"){
+      window.open(`https://${webData?.domain}/${data?._source?.name?.toLowerCase()}/${cddata._id}`, '_blank')
+      return;
+    }
+      
     if(type === "add"){
       navigate('create')
-    }else{
-      if(type === "delete"){
-        setSelected({ isOpen:cond, type:type, data:data })
-      }else{
-        navigate(data._id, { data:cond })
-      }
+      return;
     }
+    if(type === "delete"){
+      setSelected({ isOpen:cond, type:type, data:cddata })
+      return;
+    }
+
+    navigate(cddata._id, { data:cond })
   }
 
   const deleteHandle = () =>{

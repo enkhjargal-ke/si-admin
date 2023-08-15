@@ -1,7 +1,8 @@
-import SelectComponent from "components/library/Select";
+import SelectComponent, { Option as SelectOption } from "components/library/Select";
 import { InputStyle } from "miscs/elements/Styles";
 import { Controller } from "react-hook-form"
 import React from "react";
+export const Option = SelectOption
 
 const SelectInput = (props) =>{
     return(
