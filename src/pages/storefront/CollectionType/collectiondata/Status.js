@@ -108,6 +108,7 @@ export default Status;
 
 const Container = styled.div`
    grid-column: span 3 / auto;
+
    .ant-select{
       .ant-select-selector{
          font-size:12px;
@@ -118,6 +119,8 @@ const Container = styled.div`
       display: flex;
       flex-direction: column;
       gap: 10px;
+      position:sticky;
+      top:80px;
       .select_parent {
          .item_list {
             padding-bottom: 16px;

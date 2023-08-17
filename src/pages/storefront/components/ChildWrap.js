@@ -11,7 +11,7 @@ const ChildWrap = ({ data, child, sub }) => {
             {sub ?
                 <Container >
                     {child ? <SubLeftMenu withChild="true" data={data} /> : <div />}
-                    <div className='child_sector'>
+                    <div id="scrollable" className='child_sector'>
                         <Suspense fallback={<Loading load={true} inside={true} />}>
                             <Outlet />
                         </Suspense>

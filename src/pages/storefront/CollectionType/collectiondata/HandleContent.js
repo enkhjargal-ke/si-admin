@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'miscs/MessageAlert';
@@ -117,6 +117,18 @@ const HandleContent = () => {
 
    const state = watch();
 
+   const [ fxHead, setFxHead ] = useState(false)
+   useEffect(() => {
+      const scrollable = document.getElementById("scrollable")
+      scrollable.addEventListener('scroll', (e) => {
+         if(e.target.scrollTop > 2){
+            setFxHead(true)
+         }else{
+            setFxHead(false)
+         }
+      });
+   }, []);
+
    const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
          // .filter((item) => item !== '__default')
@@ -153,43 +165,46 @@ const HandleContent = () => {
       setValue(name, type === 'date' ? data?.$d : data);
    };
 
-
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
    // usePrompt(null, change);
    // boolean true yvuulsan ch tsaanaa huleej avahgui baigaa
-
    // const obj = {
    //    value: {text: '', seo: 'title'}
    // }
 
    return (
       <Container>
-         <div onClick={() => navigate(-1)} className="back_head">
-            <MdOutlineKeyboardBackspace /> Буцах
-         </div>
-
-         <HeadTitle>
-            <div className="text">Мэдээлэл</div>
-            <div className="addition">
-               {collcectionData?._source && (
-                  <Button
-                     icon={<HiCheck />}
-                     onClick={() =>
-                        clickHandle({ _status: collcectionData?._source?.status === saveType.draft ? saveType.published : saveType.draft })
-                     }
-                     loading={isLoading}
-                     type="primary"
-                     ghost
-                  >
-                     {saveTypeAsset?.[collcectionData?._source?.status]?.btnText}
-                  </Button>
-               )}
-               <Button loading={isLoading || isRefetching} type="primary" onClick={clickHandle}>
-                  Хадгалах
-               </Button>
-               {/* disabled={!change} */}
+         <FixedHead fixed={fxHead}>
+            <div onClick={() => navigate(-1)} className="back_head">
+               <MdOutlineKeyboardBackspace /> Буцах
             </div>
-         </HeadTitle>
+
+            <HeadTitle className='main_head'>
+               <div className="text">Мэдээлэл</div>
+               <div className="addition">
+                  
+                  {collcectionData?._source && (
+                     <Button
+                        icon={<HiCheck />}
+                        onClick={() =>
+                           clickHandle({ _status: collcectionData?._source?.status === saveType.draft ? saveType.published : saveType.draft })
+                        }
+                        loading={isLoading}
+                        type="primary"
+                        ghost
+                     >
+                        {saveTypeAsset?.[collcectionData?._source?.status]?.btnText}
+                     </Button>
+                  )}
+
+                  <Button loading={isLoading || isRefetching} type="primary" onClick={clickHandle}>
+                     Хадгалах
+                  </Button>
+                  {/* disabled={!change} */}
+               </div>
+            </HeadTitle>
+         </FixedHead>
+        
          
          <div className="parents">
             <WrapperBox padding="25px" className="wrap_box">
@@ -230,6 +245,32 @@ const HandleContent = () => {
 };
 
 export default HandleContent;
+
+const FixedHead = styled.div`
+   transition:all 0.3s ease;
+   ${props=>props.fixed?`
+      display:flex;
+      align-items:center;
+      gap:30px;
+      position:sticky;
+      top:2px;
+      z-index:100;
+      background-color:${props.theme.boxBackground};
+      box-shadow: 0 2px 12px -4px ${props.theme.lightTextColor};
+      padding:12px 20px;
+      border-radius:8px;
+      .back_head{
+         padding-top:0 !important;
+      }
+      .main_head{
+         padding:0px;
+         width:100%;
+         .text {
+            font-size: 1.4rem;
+         }
+      }
+   `:``}
+`
 
 const Container = styled.div`
    margin-bottom: 500px;

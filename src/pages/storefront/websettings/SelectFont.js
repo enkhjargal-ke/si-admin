@@ -31,22 +31,22 @@ const SelectFont = ({ parentData, handle, selected }) => {
     const submitHandle = (data) => {
         let bodyData;
         const font = parentData.renderData?.font ?? []
-        if(font.find(item=> item?.key === data?.key)){
+        if(font.find(item=> item?.key === data?.key && selected.data?.key !== item.key)){
             setError('key', { message:'Нэр давхцаж байна' })
             return
         }
         if (selected.type === "delete") {
-            bodyData = { ...parentData, renderData: { ...parentData.renderData, font: font.filter(item => item.key !== selected.data?.key) } }
+            bodyData = { renderData: { ...parentData.renderData, font: font.filter(item => item.key !== selected.data?.key) } }
         } else if (selected.type === "edit") {
             bodyData = {
-                ...parentData, renderData:
+                renderData:
                 {
                     ...parentData.renderData,
                     font: [...font.filter(item => item.key !== selected.data?.key), data]
                 }
             }
         } else {
-            bodyData = { ...parentData, renderData: { ...parentData.renderData, font: [...font, data] } }
+            bodyData = { renderData: { ...parentData.renderData, font: [...font, data] } }
         }
 
         mutate(bodyData,

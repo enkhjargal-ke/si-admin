@@ -43,7 +43,7 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
             if(!Array.isArray(e.response?.data?.message)){
                 messageAlert(e.response?.data?.message, 'error')
             }
-            return reject?reject(e.response?.data):e?.response?.data
+            return reject?reject(e.response?.data):e
         }
     }
     

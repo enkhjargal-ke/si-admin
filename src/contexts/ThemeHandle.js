@@ -35,7 +35,7 @@ export const ThemeFloatButtons = ({ state, setState }) => {
             return (
                <FloatButton
                   key={ind}
-                  tooltip="Шөнийн горим"
+                  tooltip={Theme[el].tooltip}
                   type={state[el] ? `primary` : `default`}
                   onClick={() => themeHandle(!state[el], el, Theme[el].orNot)}
                   icon={Theme[el].Icon}

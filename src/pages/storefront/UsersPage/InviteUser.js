@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form"
 import { useMutation } from "@tanstack/react-query"
 import request, { afterSuccess } from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
+import { validPhoneNum } from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import InputComp from "components/Inputs/TextInput"
 import SelectComp, { Option } from "components/Inputs/SelectInput"
@@ -25,7 +26,7 @@ const InviteUser = ({ rolesData, handleInvite }) => {
             mutate(data,
                 {
                     onSuccess: (resdata) => {
-                        afterSuccess({ id: 'user', resdata: resdata.user, type: "add" })
+                        afterSuccess({ id: 'user', resdata: resdata, type: "add" })
                         handleInvite(false)
                         reset(initial)
                     },
@@ -39,7 +40,10 @@ const InviteUser = ({ rolesData, handleInvite }) => {
             <form onSubmit={handleSubmit(submitHandle)}>
                 <InputComp
                     name="phoneNumber"
-                    rules={{ required: "Утасны дугаар аа оруулна уу" }}
+                    rules={{
+                        required: 'Утасны дугаараа оруулна уу',
+                        ...validPhoneNum
+                    }}
                     control={control}
                     label="Утасны дугаар"
                     value={userInfo?.phoneNumber}

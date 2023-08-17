@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query"
 import request, { afterSuccess } from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
+import DeleteContent from 'components/DeleteContent';
 import SelectComp, { Option } from "components/Inputs/SelectInput"
 import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
 import PasswordInput from 'components/Inputs/InputPassword'
@@ -43,24 +44,28 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
   }, [selected.data?.id, selected.type])
 
   const userInfo = watch();
-
-  const submitHandle = async (data) => {
-    if (userInfo.phoneNumber.length !== 8) {
-      setError("phoneNumber", { type: 'manual', message: "Утасны дугаар буруу байна" })
-    } else if (userInfo.password.length < 4) {
-      setError("password", { type: 'manual', message: "4-аас дээш урттай байх ёстой" })
-    } else {
-      mutate(data,
-        {
-          onSuccess: (resdata) => {
-            afterSuccess({ id: 'user', resdata: resdata.user, type: selected.type, dataid: selected?.id })
-            handle(false)
-            reset(initial)
-          },
-          onError: (err) => SetErrorToInput(err, setError)
-        })
-    }
+  
+  const submitHandle = (data) => {
+    mutate(data,
+      {
+        onSuccess: (resdata) => {
+          afterSuccess({ id: 'user', resdata: resdata, type: selected.type, dataid: selected?.id })
+          handle(false)
+          reset(initial)
+        },
+        onError: (err) => SetErrorToInput(err, setError)
+      })
   }
+
+  const DeleteHandle = () =>{
+    mutate({},{ onSuccess: () => {
+      afterSuccess({ id: 'user', type: selected.type, dataid: selected?.id })
+      handle(false)
+      reset(initial)
+    },})
+  }
+
+  if(selected.type === "delete") return <DeleteContent handle={DeleteHandle} isLoading={isLoading} />
 
   return (
     <Container>
@@ -142,19 +147,18 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
               )
             })}
           </SelectComp>
-          <PasswordInput
+          {selected.type === "add"&&<PasswordInput
             name="password"
-            // rules={{ required: true }}
             rules={{
                 required: true,
                 pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
             }}
             control={control}
-            disabled={selected.type !== "add"}
+            // disabled={selected.type !== "add"}
             error={errors.password}
             label="Нууц үг"
             placeholder="Нууц үг..."
-          />
+          />}
         </div>
         <div className='button_par'>
           {selected.type === "add" ? <Button onClick={() => (handle(false), handleInvite(true))} loading={isLoading} icon={<SendOutlined />} size="large" type="default" >Хэрэглэгч урих</Button> : <div></div>}

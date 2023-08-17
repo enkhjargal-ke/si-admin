@@ -37,23 +37,23 @@ const Resource = ({ parentData, handle, selected }) => {
     const submitHandle = (data) => {
         let bodyData;
         const resource = parentData.renderData?.resource ?? []
-        if(resource.find(item=> item?.url === data?.url)){
+        if(resource.find(item=> item?.url === data?.url && selected.data?.url !== item.url)){
             setError('url', { message:'Утга давхцаж байна' })
             return
         }
             
         if (selected.type === "delete") {
-            bodyData = { ...parentData, renderData: { ...parentData.renderData, resource: resource.filter(item => item?.url !== selected.data?.url) } }
+            bodyData = { renderData: { ...parentData.renderData, resource: resource.filter(item => item?.url !== selected.data?.url) } }
         } else if (selected.type === "edit") {
             bodyData = {
-                ...parentData, renderData:
+                renderData:
                 {
                     ...parentData.renderData,
                     resource: [...resource.filter(item => item.url !== selected.data?.url), data]
                 }
             }
         } else {
-            bodyData = { ...parentData, renderData: { ...parentData.renderData, resource: [...resource, data] } }
+            bodyData = { renderData: { ...parentData.renderData, resource: [...resource, data] } }
         }
 
         mutate(bodyData,

@@ -14,7 +14,6 @@ import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
 
-
 const initial = { key: '', value: '' }
 
 const SelectColor = ({ parentData, handle, selected }) => {
@@ -35,23 +34,23 @@ const SelectColor = ({ parentData, handle, selected }) => {
     const submitHandle = (data) => {
         let bodyData;
         const color = parentData.renderData?.color ?? []
-        if(color.find(item=> item?.key === data?.key)){
+        if(color.find(item=> item?.key === data?.key && selected.data?.key !== item.key)){
             setError('key', { message:'Нэр давхцаж байна' })
             return
         }
 
         if (selected.type === "delete") {
-            bodyData = { ...parentData, renderData: { ...parentData.renderData, color: color.filter(item => item.key !== selected.data?.key) } }
+            bodyData = { renderData: { ...parentData.renderData, color: color.filter(item => item.key !== selected.data?.key) } }
         } else if (selected.type === "edit") {
             bodyData = {
-                ...parentData, renderData:
+                renderData:
                 {
                     ...parentData.renderData,
                     color: [...color.filter(item => item.key !== selected.data?.key), data]
                 }
             }
         } else {
-            bodyData = { ...parentData, renderData: { ...parentData.renderData, color: [...color, data] } }
+            bodyData = { renderData: { ...parentData.renderData, color: [...color, data] } }
         }
 
         mutate(bodyData,

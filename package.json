@@ -27,15 +27,14 @@
     "react-scripts": "5.0.1",
     "siro-media-library": "^0.2.3",
     "styled-components": "^5.3.11",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+    "webpack": "^5.88.2"
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "export NODE_OPTIONS=--max_old_space_size=8198 & react-scripts build",
+    "build": "export NODE_OPTIONS=--max_old_space_size=8198 && react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "report": "npm run build --withReport true",
-    "webpack-dev": "webpack-bundle-analyzer stats.json"
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
@@ -67,9 +66,6 @@
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",
-    "prettier": "^2.8.8",
-    "webpack": "^5.88.2",
-    "webpack-bundle-analyzer": "^4.9.0",
-    "webpack-dev-server": "^4.15.1"
+    "prettier": "^2.8.8"
   }
 }

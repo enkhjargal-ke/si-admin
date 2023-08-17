@@ -28,7 +28,7 @@ const LandingPage = () => {
          <QueueAnimate className="store_list_parent" type="fadeInUp">
             <StoreCard setModalOpen={setModalOpen} add />
             {isLoading
-               ? arr.map((el, ind) => (
+               ? arr?.map((el, ind) => (
                     <ImageCard disable_anim key={ind}>
                        <Skeleton.Node active>
                           {' '}
@@ -36,7 +36,7 @@ const LandingPage = () => {
                        </Skeleton.Node>
                     </ImageCard>
                  ))
-               : data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
+               : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
          </QueueAnimate>
          <Modal title="Шинэ сайт үүсгэх" onCancel={() => setModalOpen(false)} open={modalOpen} footer={null}>
             <WebHandle modalOpen={modalOpen} setModalOpen={setModalOpen} />
@@ -112,7 +112,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
                   <div className="wrap">
                      <QueueAnimate className="users" type="zoomIn">
                         {Array.isArray(Users) &&
-                           Users?.slice(0, 5).map((el, ind) => {
+                           Users?.slice(0, 5)?.map((el, ind) => {
                               return (
                                  <NameLetterStyle key={ind} Ids={ind}>
                                     <div className="letter">{el.firstName?.slice(0, 1)}</div>
