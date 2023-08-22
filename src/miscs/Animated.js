@@ -4,15 +4,15 @@ import './Animated.css';
 
 const types = [ 'fadeInUp', 'fadeInDown', 'fadeInLeft', 'fadeInRight', 'zoomIn', 'zoomOut' ]
 
- export const QueueAnimate = ({ children, className, ...props }) => {
+export const QueueAnimate = ({ children, className, ...props }) => {
    const arrayChildren = Children.toArray(children);
 
    return (
       <div className={className}>
          {Children.map(arrayChildren, (child, index) => {
             if (isValidElement(child)) {
-               let animprop = { animprop: 
-                  { 
+               let animprop = { 
+                  animprop: { 
                      style: { '--order': index + 1, '--type':types.includes(props.type)?props.type:'fadeInUp' }, 
                      className: `${child.props.disable_anim ? `` : `animated_child`} ${child.props?.className??``}` 
                   }

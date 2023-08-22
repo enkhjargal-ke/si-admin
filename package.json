@@ -25,7 +25,7 @@
     "react-image-crop": "^10.1.5",
     "react-router-dom": "^6.11.2",
     "react-scripts": "5.0.1",
-    "siro-media-library": "^0.2.3",
+    "siro-media-library": "^0.2.4",
     "styled-components": "^5.3.11",
     "web-vitals": "^2.1.4",
     "webpack": "^5.88.2"
@@ -55,7 +55,6 @@
     ]
   },
   "devDependencies": {
-    "@svgr/webpack": "^8.0.1",
     "eslint": "^8.41.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-node": "^4.1.0",

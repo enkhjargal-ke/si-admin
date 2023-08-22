@@ -21,6 +21,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
         setSearchText(selectedKeys[0]);
         setSearchedColumn(dataIndex);
     };
+    
     const handleReset = (clearFilters, selectedKeys, confirm, dataIndex) => {
         clearFilters();
         handleSearch(selectedKeys, confirm, dataIndex);
@@ -89,6 +90,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                 }
             },
             render: (text) => {
+                // return text
                 return (
                     searchedColumn === dataIndex ? (
                         <Highlighter

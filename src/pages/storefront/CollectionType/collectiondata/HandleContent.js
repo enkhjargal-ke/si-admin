@@ -6,14 +6,16 @@ import messageAlert from 'miscs/MessageAlert';
 // import { usePrompt } from 'miscs/useBlocker';
 import { WrapperBox, HeadTitle } from 'miscs/elements/Styles';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
+import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'miscs/request';
-import { HiCheck } from 'react-icons/hi';
+import { HiCheck, HiOutlineLockClosed } from 'react-icons/hi';
 import CD, { HtmlToText } from 'pages/storefront/CollectionType/components/assets/CD';
 import Button from 'components/library/Button';
 import { saveType, saveTypeAsset } from 'miscs/enums';
 import { useForm } from 'react-hook-form';
 import Status from './Status';
+
 
 //** 1. state changes sonsdogoo boliul, 2. 1egneend oruul, 3. medeelel hadgalaad neeltteigeer ni butsdag bol
 
@@ -87,7 +89,7 @@ const HandleContent = () => {
    });
 
    const {
-      data: collcectionData,
+      data: collectiondata,
       isRefetching,
       refetch
    } = useQuery({
@@ -140,7 +142,7 @@ const HandleContent = () => {
          let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData }; // when create
          if (handle !== 'create') {
             // when update
-            body = { _id: collcectionData?._id, status: body.status, cd: body };
+            body = { _id: collectiondata?._id, status: body.status, cd: body };
          }
          mutate(body, {
             onSuccess: () => {
@@ -183,21 +185,24 @@ const HandleContent = () => {
                <div className="text">Мэдээлэл</div>
                <div className="addition">
                   
-                  {collcectionData?._source && (
+                  {collectiondata?._source && (
                      <Button
-                        icon={<HiCheck />}
+                        icon={collectiondata?._source?.status === saveType.draft ? <HiOutlineLockClosed />  : <HiCheck /> }
                         onClick={() =>
-                           clickHandle({ _status: collcectionData?._source?.status === saveType.draft ? saveType.published : saveType.draft })
+                           clickHandle({ _status: collectiondata?._source?.status === saveType.draft ? saveType.published : saveType.draft })
+                        }
+                        style={
+                           collectiondata?._source?.status === saveType.draft ? {} 
+                           :{color:`#328048`, borderColor:`#c6f0c2`, backgroundColor:`#eafbe8`}
                         }
                         loading={isLoading}
-                        type="primary"
                         ghost
                      >
-                        {saveTypeAsset?.[collcectionData?._source?.status]?.btnText}
+                        {saveTypeAsset?.[collectiondata?._source?.status]?.statusText}
                      </Button>
                   )}
 
-                  <Button loading={isLoading || isRefetching} type="primary" onClick={clickHandle}>
+                  <Button icon={<BsDatabaseUp />} loading={isLoading || isRefetching} onClick={clickHandle}>
                      Хадгалах
                   </Button>
                   {/* disabled={!change} */}
@@ -238,7 +243,7 @@ const HandleContent = () => {
                   );
                })}
             </WrapperBox>
-            <Status data={collcectionData} handle={handle} seo={seo} setSeo={setSeo} ct={data} create={handle === 'create'} />
+            <Status data={collectiondata} handle={handle} seo={seo} setSeo={setSeo} ct={data} create={handle === 'create'} />
          </div>
       </Container>
    );

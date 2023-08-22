@@ -2,7 +2,7 @@ import styled, { keyframes } from "styled-components"
 
 
 const animate = keyframes`
-    0% { transform:scale(0.94); opacity:0.3;  }
+    0% { transform:scale(0.94); opacity:0.5;  }
     30%, 100% { transform:scale(1); opacity:1; }
 `;
 
@@ -41,7 +41,7 @@ export const Container = styled.div`
     align-items:center;
     justify-content:center;
     .middle_body{
-        animation: ${animate} 1.2s ease;
+        animation: ${animate} 1s ease;
         width:440px;
         height:auto;
         border-radius: ${props => props.theme.borderRadius};

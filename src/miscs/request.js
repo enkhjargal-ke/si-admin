@@ -67,7 +67,7 @@ export const afterSuccess = (props) =>{
 
 export const useReFetch = (querykey, spec) =>{
     queryClient.refetchQueries({ queryKey: [querykey, spec??undefined] },)
-    messageAlert('Хүсэлт амжилттай')
+    // messageAlert('Хүсэлт амжилттай')
 }
 
 export const queryData =(key, id) =>{

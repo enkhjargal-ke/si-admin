@@ -70,7 +70,7 @@ export const HeadTitle = styled.div`
       font-weight: 500;
       font-size: 13px;
       .ant-btn-icon {
-         font-size: 20px;
+         font-size: 16px;
          // color:#fff;
       }
    }
