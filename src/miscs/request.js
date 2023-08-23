@@ -54,13 +54,13 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
 
 export const afterSuccess = (props) =>{
     if (props.type === 'add') {
-        queryClient.setQueryData([props.id], old => [...old, props.resdata])
+        queryClient.setQueryData([props.id], old => [props.resdata , ...old])
         messageAlert("Амжилттай хадгалагдлаа");
     } else if (props.type === 'edit') {
-        queryClient.setQueryData([props.id], old => [...old.filter(item => item.id !== props.resdata?.id), props.resdata])
+        queryClient.setQueryData([props.id], old => [props.resdata, ...old.filter(item => item.id !== props.resdata?.id)])
         messageAlert("Амжилттай хадгалагдлаа");
     } else if (props.type === "delete") {
-        queryClient.setQueryData([props.id], old => [...old.filter(item => item.id !== props.dataid)])
+        queryClient.setQueryData([props.id], old => [ ...old.filter(item => item.id !== props.dataid)])
         messageAlert("Амжилттай устгагдлаа");
     }
 }
