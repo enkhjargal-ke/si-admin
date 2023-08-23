@@ -52,6 +52,7 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
     return new Promise((resolve, reject) => fetch(resolve, reject))
 }
 
+
 export const afterSuccess = (props) =>{
     if (props.type === 'add') {
         queryClient.setQueryData([props.id], old => [props.resdata , ...old])
