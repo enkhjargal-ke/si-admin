@@ -16,7 +16,6 @@ import { saveType, saveTypeAsset } from 'miscs/enums';
 import { useForm } from 'react-hook-form';
 import Status from './Status';
 
-
 //** 1. state changes sonsdogoo boliul, 2. 1egneend oruul, 3. medeelel hadgalaad neeltteigeer ni butsdag bol
 
 const _blank = ['', null, 'null', undefined, 'undefined', false];

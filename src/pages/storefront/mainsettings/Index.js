@@ -25,6 +25,7 @@ const Index = (props) => {
          // navigate('/')
       },
    });
+   
    // const { setDarkMode, darkMode } = useContext(CustomThemeContextProvider);
 
    const finalDelete = () => {

@@ -134,7 +134,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                 }}
                 rowKey={(record) => record.id??record._id }
                 // size='middle'
-                size='large'
+                // size='large'
                 // sorter={(items) => console.log(items)}
                 onFilter={(value, filters) => filters.status.indexOf(value) === 0}
                 onChange={handleChange}
