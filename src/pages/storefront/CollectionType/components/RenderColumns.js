@@ -8,7 +8,7 @@ export const RenderText = (item) =>{
 
 export const RenderImage = (image) =>{
     return <Container url={image?.url}>
-        <img className='hover_img' src={image?.url??`/img/icon/media.svg`} alt={image?.alt??'im'} />
+        <img className='hover_img' src={image?.url??`/img/placeholder.jpeg`} alt={image?.alt??'im'} />
         <div className='zoom_image'>
             <img src={image?.url??`/img/icon/media.svg`} alt={image?.alt??'im'} />
         </div>
@@ -38,6 +38,9 @@ const Container = styled.div`
         width:100%;
         height:100%;
         object-fit:cover;
+    }
+    .hover_img{
+        border-radius:500px;
     }
     // .hover_img{
     //     &:hover ~ .zoom_image{

@@ -34,7 +34,7 @@ const type = {
    },
 };
 
-const initial = { name: '', slug: '', title: null, description: null, image: {} };
+const initial = { name: '', slug: '', title: null, description: null, media: {} };
 
 const PagesList = ({ handle, selected }) => {
    const { mutate, isLoading } = useMutation({
@@ -61,21 +61,23 @@ const PagesList = ({ handle, selected }) => {
    const info = watch();
 
    React.useEffect(() => {
+      // daraa ene seo g zas media ntr tei ni`
       if (selected.type === 'copy') {
-         reset({ ...selected.data, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
+         reset({ ...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media }, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
       } else {
-         reset(selected.data);
+         reset({...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media } });
       }
    }, []);
 
    const submitHandle = (data) => {
       let body = data
-         ? { name: data.name, slug: data.slug, seo: { title: data.title, description: data.description, image: data.image?.url ?? null } }
+         ? { name: data.name, slug: data.slug, seo: { title: data.title, description: data.description, media: data?.media?.url ?? null } }
          : {};
 
       if (selected.type === 'copy') {
          body = { ...selected.data, ...body };
       }
+
       mutate(body, {
          onSuccess: (resdata) => {
             afterSuccess({
@@ -96,6 +98,8 @@ const PagesList = ({ handle, selected }) => {
    }
 
    const onChange = (name, data) => {
+      if(name === "media") return  setValue(name, data);
+
       if (typeof name === 'object' && name.name === 'name') {
          setValue('slug', `/${name.target.value}`);
          setValue('title', name.target.value);
@@ -157,7 +161,7 @@ const PagesList = ({ handle, selected }) => {
                      />
                   </div>
                   <div className="image_sector">
-                     <MediaInp register={{ name: 'image' }} width={'100%'} value={info.image} onChange={onChange} />
+                     <MediaInp register={{ name: 'media' }} width={'100%'} value={info.media} onChange={onChange} />
                   </div>
                </div>
                <div className="button_par">

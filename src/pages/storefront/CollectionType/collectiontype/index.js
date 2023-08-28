@@ -121,7 +121,7 @@ const CollectionType = () => {
    return (
       <Container>
          {dataSource.name ? (
-            <ExistParent setModalOpen={setModalOpen} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
+            <ExistParent setModalOpen={setModalOpen} typeid={typeid} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
          ) : (
             <BlankComponent isLoading={isLoading} setModalOpen={setModalOpen} />
          )}
@@ -181,8 +181,7 @@ const ModalHeader = styled.div`
    }
 `;
 
-
-const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
+const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen, typeid }) => {
    return (
       <ExistComponent>
          <HeadTitle className="header_v2">
@@ -198,10 +197,10 @@ const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen }) => {
                <Button className="add_field" type="default" icon={<RiAddLine />} onClick={() => handle(true, 'add', {})}>
                   Шинэ талбар Нэмэх
                </Button>
-               <Button type="primary" icon={<IoMdCheckmark />} onClick={SubmitHandle}>
+               {typeid === 'new' && <Button type="primary" icon={<IoMdCheckmark />} onClick={SubmitHandle}>
                   {' '}
                   Хадгалах
-               </Button>
+               </Button>}
             </div>
          </HeadTitle>
 

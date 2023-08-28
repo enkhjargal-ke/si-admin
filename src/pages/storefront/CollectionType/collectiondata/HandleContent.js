@@ -18,9 +18,9 @@ import Status from './Status';
 
 //** 1. state changes sonsdogoo boliul, 2. 1egneend oruul, 3. medeelel hadgalaad neeltteigeer ni butsdag bol
 
-const _blank = ['', null, 'null', undefined, 'undefined', false];
+const _blank = ['', null, 'null', undefined, 'undefined'];
 
-const addType = (data, field, state, seo) => {
+const addType = (data, field, state) => {
    let obj = {};
    const found = data?._source?.fields?.find((item) => item.key === field);
    if (found?.type === 'richtext') {
@@ -29,23 +29,18 @@ const addType = (data, field, state, seo) => {
    if(found?.type === 'float'){
       obj['text'] = state[field]?.toString()
    }
-   Object.keys(seo).forEach(item=>{
-      if(found.key === seo[item].value){
-         obj['seo'] = item
-      }
-   })
-   // if(found.key === )
+
    return { ...found, value: { [found?.type]: state[field], ...obj } };
 };
 
-const filterArr = (item) => {
-   if (item.type !== 'richtext') return item;
-   if (HtmlToText(item.value[item.type]) !== null) {
-      return item;
-   } else {
-      return null;
-   }
-};
+// const filterArr = (item) => {
+//    if (item.type !== 'richtext') return item;
+//    if (HtmlToText(item.value[item.type]) !== null) {
+//       return item;
+//    } else {
+//       return null;
+//    }
+// };
 
 // const changed = (defaults, load) => {
 //    if (load) return false;
@@ -59,11 +54,13 @@ const filterArr = (item) => {
 
 const HandleContent = () => {
    const navigate = useNavigate();
-   // const [ seo, setSeo ] = useState({ title:'', description:'', image:'' })
-   const [ seo, setSeo ] = useState({})
-   // const { useLoading } = useLoad();
    const { handle, typeid } = useParams();
+   const [ seo, setSeo ] = useState({ title:null, description:null, media:null })
+   const [ fxHead, setFxHead ] = useState(false)
    const { register, watch, formState: { errors }, setValue, reset } = useForm();
+
+   const state = watch();
+
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
@@ -90,6 +87,7 @@ const HandleContent = () => {
    const {
       data: collectiondata,
       isRefetching,
+      isSuccess,
       refetch
    } = useQuery({
       queryKey: ['collectiondata', handle],
@@ -101,28 +99,27 @@ const HandleContent = () => {
             method: 'post',
             body: { _id: handle },
             restype: 'elastic',
-         }),
-      onSuccess: (res) => {
-         const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
-         if (handle !== 'create') {
-            let object = final;
-            res?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
-            reset(object);
-            // reset({ ...object, __default: structuredClone(object) });
-         } else {
-            // reset({ ...final, __default: structuredClone(final) });
-            reset(final);
-         }
-      },
+         })
    });
 
-   const state = watch();
+   useEffect(() =>{
+      const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
+      if(handle === 'create') return reset(final);
+      
+      if(collectiondata?._source?.seo){
+         setSeo(collectiondata?._source?.seo)
+      }
 
-   const [ fxHead, setFxHead ] = useState(false)
+      let object = final;
+      collectiondata?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
+      reset(object);
+     
+   },[isSuccess])
+
    useEffect(() => {
       const scrollable = document.getElementById("scrollable")
       scrollable.addEventListener('scroll', (e) => {
-         if(e.target.scrollTop > 2){
+         if(e.target.scrollTop > 1){
             setFxHead(true)
          }else{
             setFxHead(false)
@@ -133,12 +130,13 @@ const HandleContent = () => {
    const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
          // .filter((item) => item !== '__default')
-         .map((item) => addType(data, item, state, seo))
-         .filter((item) => filterArr(item))
+         .map((item) => addType(data, item, state))
+         // .filter((item) => filterArr(item)) // rich text only image deer ajillahgui baisan
          .filter((item) => !_blank.includes(item.value[item.type]));
+
       if (bodyData?.length > 0) {
          // useLoading(true);
-         let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData }; // when create
+         let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData, seo:seo }; // when create
          if (handle !== 'create') {
             // when update
             body = { _id: collectiondata?._id, status: body.status, cd: body };
@@ -168,11 +166,6 @@ const HandleContent = () => {
 
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
    // usePrompt(null, change);
-   // boolean true yvuulsan ch tsaanaa huleej avahgui baigaa
-   // const obj = {
-   //    value: {text: '', seo: 'title'}
-   // }
-
    return (
       <Container>
          <FixedHead fixed={fxHead}>

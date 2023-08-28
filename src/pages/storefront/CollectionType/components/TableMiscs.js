@@ -34,18 +34,19 @@ const booleanType = [
 const initial = { field: null, type: null, condition: null, value: null };
 
 // ooriin uusgesen date field ajillahgui baigaa
-// boolean filter ni ajillahgui 
+// boolean filter ni ajillahgui
 
 // createdAt, updatedAt - iig zugeer "key" talbar deeree avah ( sort deer bas tegej ashiglana )
-const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childData, setTableData }) => {
+const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childData, setTableData, tableData }) => {
    const filterOptions = new filterType
-   const [filterBody, setFilterBody] = useState(initial);
+   const [ filterBody, setFilterBody ] = useState(initial);
    const [showOpen, setShowOpen] = useState(false);
    const [search, setSearch] = useState({ active: false, value: '' });
-
    const [open, setOpen] = useState(false);
 
-   const { data: categoryData = [], isFetching } = useQuery({
+   // console.log(columns, "-------->")
+
+   const { data: categoryData = [], isFetching, refetch } = useQuery({
       queryKey: ['cdcategory', typeid],
       enabled: filterBody.type === ctypes.category,
       queryFn: () =>
@@ -71,7 +72,8 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
 
    const filteredColumns = useMemo(() =>{
       const validTypes = [ctypes.category, ctypes.date, ctypes.boolean, ctypes.float]
-      return columns.filter(el=>validTypes.includes(el.type) && el.visible)
+      return columns.filter(el=>validTypes.includes(el.type))
+      // && el.visible
    },[open])
 
    useEffect(() =>{
@@ -82,8 +84,14 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
       }else{
          setFilterBody(initial)
       }
-
    },[open])
+
+   useEffect(() =>{
+      // when filters change
+      if(open && filterBody.type === ctypes.category){
+         refetch()
+      }
+   },[filterBody.field])
 
    const handleClickOutside = (e) => {
       if (
@@ -156,7 +164,6 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
       setFilterBody((prev) => ({ ...prev, value: type === ctypes.date ? value?.$d ?? null : value }));
    };
 
-
    const filterSubmit = () => {
       if (filterBody.field !== 'createdAt' && filterBody.field !== 'updateAt') {
          //values - depends only on category fields
@@ -187,8 +194,6 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
       }
       setOpen(false);
    };
-
-   // filters: [ { key:"4aa48c0c-f587-4b4e-a99a-d9935e420791", type:ctypes.category, order:7,  action: {  values:['улс төр'] } } ],
 
    const typeComp = {
       [ctypes.date]: (
@@ -233,7 +238,7 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
       ),
    };
 
-
+   // console.log(typeComp, "----->")
    //boolean, number 2 nem && number field deer nemeed text yvuul
    return (
       <TableHeader>
@@ -307,27 +312,22 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
                   <BiFilter /> Ангилах
                </div>
             </Popover>
-
-            <div className={`filtered_list ${filterBody.value && !open && `f_active`}`}>
-               {/* filterBody.value */}
-               {filterBody.value !== null && !open && (
-                  <>
-                     <span>{columns.find((item) => item.key === filterBody.field)?.title}</span>
-                     <span>{filterOptions.both.find((item) => item.key === filterBody.condition)?.label}</span>
-                     <span>
-                        {filterBody.type === ctypes.date
-                           ? filterBody?.value?.toISOString().replace('T', ' ').replace('Z', '')
-                           : filterBody?.value}
-                     </span>
-                     <div
-                        onClick={() => (setFilterBody(initial), setTableData((prev) => ({ ...prev, filters: [], isRefetch: true })))}
-                        className="close_button"
-                     >
-                        <CgClose />
-                     </div>
-                  </>
-               )}
-            </div>
+            {tableData?.filters?.length > 0 && 
+               <div className='filtered_list'>
+                  <span>{columns.find((item) => item.key === filterBody.field)?.title}</span>
+                  <span>{filterOptions.both.find((item) => item.key === filterBody.condition)?.label}</span>
+                  <span>
+                     {filterBody.type === ctypes.date
+                        ? filterBody?.value?.toISOString().replace('T', ' ').replace('Z', '')
+                        : filterBody.type === ctypes.boolean ? booleanType.find(item=> item.key === filterBody?.value )?.label : filterBody?.value}
+                  </span>
+                  <div
+                     onClick={() => (setFilterBody(initial), setTableData((prev) => ({ ...prev, filters: [], isRefetch: true })))}
+                     className="close_button"
+                  >
+                     <CgClose />
+                  </div>
+            </div>}
          </div>
          <div className="handle_par">
             <div className="column_show">
@@ -384,6 +384,7 @@ const TableHeader = styled.div`
          font-weight:600;
          user-select:none;
          font-size:11px;
+         padding:6px 10px;
          .close_button{
             cursor:pointer;
             display:flex;
@@ -398,10 +399,9 @@ const TableHeader = styled.div`
             }
          }
       }
-      .f_active{
-         padding:6px 10px;
-
-      }
+      // .f_active{
+      //    padding:6px 10px;
+      // }
       .filter{
          border: none;
          border-radius: 5px;
@@ -486,6 +486,8 @@ const TableHeader = styled.div`
             padding: 5px;
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
             background: ${(props) => props.theme.boxBackground};
+            max-height:500px;
+            overflow-y:scroll;
             .selected_text {
                cursor: pointer;
                padding: 10px;

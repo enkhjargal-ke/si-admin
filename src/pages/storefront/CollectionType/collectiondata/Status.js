@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 import { ctypes as cts } from 'miscs/enums';
@@ -18,7 +18,7 @@ const seoSetup = {
       title: 'Тайлбар',
       types: [cts.richtext, cts.float, cts.date],
    },
-   image: {
+   media: {
       title: 'Зураг',
       types: [cts.media],
    },
@@ -34,7 +34,7 @@ const Status = ({ data, handle, seo, setSeo, ct, create }) => {
       navigate(loc.pathname.replace(`/${handle}`, '').replace('collectiondata', 'collectiontype'));
    };
 
-   useEffect(() => {
+   const SetupSeo = useMemo(() =>{
       let newobject = {};
       Object.keys(seoSetup).forEach((item) => {
          let localarr = [];
@@ -46,11 +46,20 @@ const Status = ({ data, handle, seo, setSeo, ct, create }) => {
          //daraa collection collcectionData - oruulj ireed set leh
          newobject[item] = { ...seoSetup[item], options: localarr, value: create ? localarr?.at(0)?.key : null };
       });
-      setSeo(newobject);
-   }, [ct?._id]);
+      return newobject
+   },[ct?._id])
+
+   useEffect(() => {
+      if(create){
+         let setState = {}
+         Object.keys(SetupSeo).forEach((item) => setState[item] = SetupSeo[item].value)
+         setSeo(setState)
+      }
+   }, [SetupSeo]);
 
    const onChange = (name, value) => {
-      setSeo(prev=>({ ...prev, [name]: { ...prev[name], value:value } }))
+      // setSeo(prev=>({ ...prev, [name]: { ...prev[name], value:value } }))
+      setSeo(prev=>({...prev, [name]: value}))
    }
 
    return (
@@ -72,18 +81,18 @@ const Status = ({ data, handle, seo, setSeo, ct, create }) => {
             </div>
             <div className="general_info select_parent">
                <div className="title"> Google - SEO</div>
-               {Object.keys(seo)?.map((item, ind) => {
+               {Object.keys(SetupSeo)?.map((item, ind) => {
                   return (
                      <div key={ind} className="item_list">
-                        <div className="field">{seo[item].title}</div>
+                        <div className="field">{SetupSeo[item].title}</div>
                         <SelectInput 
                            defaultstyle={true.toString()} 
-                           value={seo[item].value}
+                           value={seo[item]}
                            onChange={e=>onChange(item, e)}
                            style={{ width: `60%`}}
                            size="small"
                          >
-                           {seo[item].options?.map((el, ind) => {
+                           {SetupSeo[item].options?.map((el, ind) => {
                               return (
                                  <Option key={ind} name={el.label} value={el.key}>
                                     {el.label}

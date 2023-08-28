@@ -63,10 +63,13 @@ export const GlobalStyles = createGlobalStyle`
     *::after {
         box-sizing: border-box;
     }
-    html {
+    html, body {
         font-size: ${props => props.theme.fs};
         font-family: 'Manrope', sans-serif;
     }
+    // .ant-select-dropdown{
+    //     z-index:999;
+    //  }
     .ant-input, .ant-input-number{
         padding: 10px 20px;
         &:focus{

@@ -14,6 +14,7 @@ import styled from 'styled-components';
 import Pagination from "pages/storefront/CollectionType/components/Pagination"
 
 const initialSort = { fields: [{ field:'createdAt', order:'desc'}] }
+const initial = { data:[], isLoading:true, filters:[], isRefetch:false, pagination:{ size: 8, number: 1 }, sort: initialSort }
 
 // ** pagenation ajillahgui bgaa
 const index = () => {
@@ -21,13 +22,7 @@ const index = () => {
   const { typeid, storeid } = useParams()
   const webData = queryData('web', storeid)
 
-  const [ tableData, setTableData ] = useState({ 
-    data:[], 
-    isLoading:true, 
-    isRefetch:false, 
-    pagination:{ size: 8, number: 1 }, 
-    sort: initialSort 
-  })
+  const [ tableData, setTableData ] = useState(initial)
   const [ columns, setColumns ] = useState([])
   const [ selected, setSelected ] = useState({ isOpen:false, type:'', data:{} })
 
@@ -58,7 +53,6 @@ const index = () => {
           dataIndex: tableAddition[el].key, visible:true, 
           render: item => tableAddition[el].render?.(item) ?? item,
         }))
-        
         
         if(!exists || exists.length === 0) return
         setColumns([...exists, ...addition])
@@ -148,6 +142,7 @@ const index = () => {
             childData={childData} 
             handleCollectionData={handleCollectionData}
             setTableData={setTableData}
+            tableData={tableData}
           />
 
           <TableComponent

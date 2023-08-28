@@ -28,10 +28,10 @@ export default Status;
 
 const StyleStatus = styled.span`
    background-color: ${(props) => props.theme.status==="dark"?"#181826":props.color};
-   padding: 7px 10px;
+   padding: 5px 8px;
    border-radius: 5px;
    border: 1px solid ${(props) => props.border};
    color: ${(props) => props.font};
-   font-size: 11px;
-   font-weight: 600;
+   font-size: 10px;
+   font-weight: 500;
 `;

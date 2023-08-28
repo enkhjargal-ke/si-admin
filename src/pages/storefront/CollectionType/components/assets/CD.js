@@ -26,7 +26,7 @@ const DateRender = (date) => {
 export const tableAddition = {
    createdAt: { title: 'Үүсгэсэн огноо', key: 'createdAt', type:'date', render: (item) => item?.slice(0, 19), ellipsis: true },
    updatedAt: { title: 'Өөрчилсөн огноо', key: 'updatedAt', type:'date', render: (item) => item?.slice(0, 19), ellipsis: true },
-   status: { title: 'Төрөл', key: 'status', type:'text', render: (item) => Status({ status:item, rendertype:'status' }), width: `120px`, },
+   status: { title: 'Төлөв', key: 'status', type:'text', render: (item) => Status({ status:item, rendertype:'status' }), width: `100px`, },
 };
 {
    /* <span>
