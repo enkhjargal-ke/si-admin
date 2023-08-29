@@ -26,7 +26,7 @@ const seoSetup = {
 
 // const initialSeo = Object.keys(seoSetup).reduce((a,v)=>({ ...a, [v]:'' }), {})
 
-const Status = ({ data, handle, seo, setSeo, ct, create }) => {
+const Status = ({ data, handle, seo, setSeo, ct }) => {
    const loc = useLocation();
    const navigate = useNavigate();
 
@@ -44,21 +44,18 @@ const Status = ({ data, handle, seo, setSeo, ct, create }) => {
             }
          });
          //daraa collection collcectionData - oruulj ireed set leh
-         newobject[item] = { ...seoSetup[item], options: localarr, value: create ? localarr?.at(0)?.key : null };
+         newobject[item] = { ...seoSetup[item], options: localarr, value: localarr?.at(0)?.key };
       });
       return newobject
    },[ct?._id])
 
    useEffect(() => {
-      if(create){
-         let setState = {}
-         Object.keys(SetupSeo).forEach((item) => setState[item] = SetupSeo[item].value)
-         setSeo(setState)
-      }
+      let setState = {}
+      Object.keys(SetupSeo).forEach((item) => setState[item] = SetupSeo[item].value)
+      setSeo(setState)
    }, [SetupSeo]);
 
    const onChange = (name, value) => {
-      // setSeo(prev=>({ ...prev, [name]: { ...prev[name], value:value } }))
       setSeo(prev=>({...prev, [name]: value}))
    }
 
@@ -117,7 +114,6 @@ export default Status;
 
 const Container = styled.div`
    grid-column: span 3 / auto;
-
    .ant-select{
       .ant-select-selector{
          font-size:12px;

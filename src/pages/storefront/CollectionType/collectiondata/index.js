@@ -21,7 +21,6 @@ const index = () => {
   const navigate = useNavigate()
   const { typeid, storeid } = useParams()
   const webData = queryData('web', storeid)
-
   const [ tableData, setTableData ] = useState(initial)
   const [ columns, setColumns ] = useState([])
   const [ selected, setSelected ] = useState({ isOpen:false, type:'', data:{} })

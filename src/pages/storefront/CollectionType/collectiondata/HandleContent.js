@@ -105,9 +105,11 @@ const HandleContent = () => {
    useEffect(() =>{
       const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
       if(handle === 'create') return reset(final);
+      let seoObj = collectiondata?._source?.seo
       
-      if(collectiondata?._source?.seo){
-         setSeo(collectiondata?._source?.seo)
+      if(seoObj){
+         Object.keys(seoObj).forEach(item=> seoObj[item] === '' || !seoObj[item] ? delete seoObj[item] : item)
+         setSeo(prev=>({ ...prev, ...seoObj }))
       }
 
       let object = final;
@@ -235,7 +237,7 @@ const HandleContent = () => {
                   );
                })}
             </WrapperBox>
-            <Status data={collectiondata} handle={handle} seo={seo} setSeo={setSeo} ct={data} create={handle === 'create'} />
+            <Status data={collectiondata} handle={handle} seo={seo} setSeo={setSeo} ct={data} />
          </div>
       </Container>
    );

@@ -46,26 +46,17 @@ const PagesList = ({ handle, selected }) => {
          }),
    });
 
-   const {
-      handleSubmit,
-      control,
-      formState: { errors },
-      watch,
-      setError,
-      reset,
-      setValue,
-   } = useForm({
-      defaultValues: initial,
-   });
+   const { handleSubmit, control, formState: { errors }, watch, setError, reset, setValue } = useForm({ defaultValues: initial });
 
    const info = watch();
 
    React.useEffect(() => {
       // daraa ene seo g zas media ntr tei ni`
+      const setReset = { ...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media }}
       if (selected.type === 'copy') {
-         reset({ ...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media }, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
+         reset({...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
       } else {
-         reset({...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media } });
+         reset({...setReset, ...selected.data.seo, media:{ url:selected.data.seo?.media } });
       }
    }, []);
 
