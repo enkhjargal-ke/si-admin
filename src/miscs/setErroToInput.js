@@ -31,8 +31,8 @@ export const olyMnText = {
  
  export const validPhoneNum = {
      pattern: {
-         value: /^[0-9]{8}$/,
-         message: 'Утасны дугаар 8 оронтой байх ёстой',
+        value: /^[0-9]{8}$/,
+        message: 'Утасны дугаар 8 оронтой байх ёстой',
      },
  };
  

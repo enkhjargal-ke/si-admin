@@ -60,6 +60,7 @@ export const LabelStyle = styled.div`
             font-size:11px;
         }
    }
+   
 `;
 
 const Container = styled.div`
@@ -69,15 +70,20 @@ const Container = styled.div`
       border-bottom-right-radius: 0.5em;
       background: ${(props) => props.theme.inputBackground};
    }
-
+  
    .ql-toolbar {
       display: block;
       background: #eaecec;
       border-top-left-radius: ${(props) => props.theme.halfBorderRadius};
       border-top-right-radius: ${(props) => props.theme.halfBorderRadius};
    }
-
+   .ck-editor__editable_inline {
+      ul{
+         padding: 0 30px !important;
+      }
+   }
    .ql-editor {
       min-height: 18em;
+     
    }
 `;

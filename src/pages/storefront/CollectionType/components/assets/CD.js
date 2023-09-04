@@ -19,9 +19,20 @@ export const HtmlToText = (html) => {
 };
 
 const DateRender = (date) => {
-   // return new Date(date)
    return date ? date?.slice(0, 10) : '';
 };
+
+const Comma = (el) => {
+   if(el){
+      let number = parseFloat(parseFloat(el).toFixed(2)).toFixed(2) ;
+      number=number.toLocaleString('mn'); 
+      return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+   }else{
+       return ''
+   }
+}
+
+// 35000.2455.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2,style: 'currency', currency: 'USD' })
 
 export const tableAddition = {
    createdAt: { title: 'Үүсгэсэн огноо', key: 'createdAt', type:'date', render: (item) => item?.slice(0, 19), ellipsis: true },
@@ -60,6 +71,8 @@ export default {
       Component: NumberInput,
       defaultValue: null,
       ellipsis: true,
+      className: 'flex_right',
+      render: (item) => Comma(item)
    },
    date: {
       Component: DateInput,

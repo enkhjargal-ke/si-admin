@@ -4,6 +4,7 @@ import InputComponent, { TooltipComp } from 'components/library/Input';
 import { Controller } from 'react-hook-form';
 
 export const TextInput = React.forwardRef(function Search(props, ref) {
+  
    return (
       <InputStyle>
          {props.label && (
@@ -16,7 +17,7 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
          {props.control ? (
             <Controller
                {...props}
-               ref={ref}
+               // ref={ref}
                render={({ field }) => {
                   return (
                      <TooltipComp tooltip={props.tooltip}>

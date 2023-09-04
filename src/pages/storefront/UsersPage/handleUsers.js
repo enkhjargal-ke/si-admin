@@ -118,8 +118,8 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
           <InputComp
             name="phoneNumber"
             rules={{
-                required: 'Утасны дугаараа оруулна уу',
-                ...validPhoneNum
+              required: 'Утасны дугаараа оруулна уу',
+              ...validPhoneNum
             }}
             control={control}
             label="Утасны дугаар"

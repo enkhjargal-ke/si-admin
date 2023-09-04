@@ -108,7 +108,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
                   <img className="store_logo" src="/img/siro.svg" alt="logo" />
                </div>
                <div className="bottom">
-                  <p>Үүсгэсэн: {data.createdAt.slice(0, 10)}</p>
+                  <p>Үүсгэсэн: {data.createdAt?.slice(0, 10)}</p>
                   <div className="wrap">
                      <QueueAnimate className="users" type="zoomIn">
                         {Array.isArray(Users) &&

@@ -24,6 +24,7 @@ const Signup = () => {
    const navigate = useNavigate();
    const { handleSubmit,  control, formState: { errors }, watch, setError } = useForm({
       defaultValues: initial,
+      mode:'onBlur'
    });
    // ene heregtsee  baihgui arilga
    const userInfo = watch();

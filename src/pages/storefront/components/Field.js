@@ -5,7 +5,7 @@ const Field = ({ data }) => {
     return (
         <Container>
             <div className="icon">
-                <img src={data.icon} alt="icon" />
+                <img src={data.icon} alt="icons" />
             </div>
             <div className="text">
                 <p>{data.title}</p>

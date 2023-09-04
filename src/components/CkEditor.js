@@ -3,15 +3,14 @@ import { CKEditor } from '@ckeditor/ckeditor5-react';
 // import Loading from 'miscs/Loading';
 // import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import Editor from "ckeditor5-custom-build"
-// const Editor = React.lazy(() => import("ckeditor5-custom-build"));
+// const Editor = React.lazy(() => import('ckeditor5-custom-build'));
 // import { Paragraph } from '@ckeditor/ckeditor5-paragraph';
 import styled from 'styled-components';
 
 const CkEditor = ({ setChange, name, value }) => {
-
-
    return (
-      <CkEditorStyle>
+      // <Suspense fallback={<Loading load={true} />}>
+         <CkEditorStyle>
             <CKEditor
                editor={Editor}
                data={value}
@@ -23,7 +22,7 @@ const CkEditor = ({ setChange, name, value }) => {
                onChange={(_, editor) => {
                   const data = editor.getData();
                   // console.log({ event, editor, data });
-                  setChange(name, data)
+                  setChange(name, data);
                }}
                // onBlur={(event, editor) => {
                //    console.log('Blur.', editor);
@@ -32,7 +31,8 @@ const CkEditor = ({ setChange, name, value }) => {
                //    console.log('Focus.', editor);
                // }}
             />
-      </CkEditorStyle>
+         </CkEditorStyle>
+      // </Suspense>
    );
 };
 
@@ -40,7 +40,7 @@ export default CkEditor;
 
 const CkEditorStyle = styled.div`
    padding-bottom: 20px;
-   color:#4A5360;
+   color: #4a5360;
    .ck-editor {
       .ck-editor__main {
          .ck-content {

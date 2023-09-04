@@ -151,6 +151,9 @@ export const WrapperBox = styled.div`
          text-align: center;
          padding: 10px !important;
       }
+      .flex_right{
+         text-align: right;
+      }
    }
    .min_width_text {
       min-width: 200px;

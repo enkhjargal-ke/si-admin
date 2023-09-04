@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
 import { Link } from 'react-router-dom';
 import axios from "axios"
-import { Signin, Siro } from '../../components/svgs';
+import { Siro } from '../../components/svgs'; //Signins
 import { Container, Addition } from './Style'
 import { useForm } from 'react-hook-form'
 import Input, { PasswordInput, TooltipComp } from 'components/library/Input'
@@ -20,7 +20,7 @@ const SigninPage = () => {
     const auth = useAuth();
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors }, setValue, clearErrors, watch } = useForm({
-        defaultValues: { username: '', password: '' }
+        defaultValues: { username: '', password: '' },
     })
 
     const userInfo = watch();
@@ -52,6 +52,7 @@ const SigninPage = () => {
 
     const handleChange = (name, value) => {
         clearErrors(name)
+        if(name === "username" && value.length > 8) return
         setValue(name, value)
     }
     // input error oo avj chadahgui bn soli
@@ -60,9 +61,9 @@ const SigninPage = () => {
             <Confirm question={true} openModal={openModal} confirmHandle={()=>confirmHandle(auth, navigate, userInfo)} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
 
             <MiddleBody className='middle_body'>
-                <div className='left_par'>
+                {/* <div className='left_par'>
                     <Signin />
-                </div>
+                </div> */}
                 <div className='input_body'>
                     <div className='logo'>
                         <Siro className='logo_img' />
@@ -121,19 +122,20 @@ const SigninPage = () => {
 export default SigninPage
 
 const MiddleBody = styled.div`
-    width:860px !important;
+    width:420px !important;
     justify-content:space-between;
     gap:20px !important; 
-    .left_par{
-        padding:70px;
-        flex:1;
-        // border-right:1px solid ${props => props.theme.sectionBorderColor};
-        svg{
-            fill:${props => props.theme.mainColor};
-        }
-    }
+    // .left_par{
+    //     padding:70px;
+    //     flex:1;
+    //     // border-right:1px solid ${props => props.theme.sectionBorderColor};
+    //     svg{
+    //         fill:${props => props.theme.mainColor};
+    //     }
+    // }
     .input_body{
-        width:420px !important;
+        // width:420px !important;
+        width:100%;
     }
 `
 
