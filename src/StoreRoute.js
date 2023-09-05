@@ -31,7 +31,7 @@ const StoreRoute = () => {
                            if(Item.push) return
                            return(
                               El.contenttype ? (
-                                 <Route key={ind} path="" state={{ name: 'hehehe' }} element={<CollectionTabHeader data={El} />}>
+                                 <Route key={ind} path="" element={<CollectionTabHeader data={El} />}>
                                     <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
                                  </Route>
                               ) : (

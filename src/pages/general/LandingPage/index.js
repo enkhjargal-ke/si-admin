@@ -10,7 +10,7 @@ import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { VscAdd } from 'react-icons/vsc';
 import Modal from 'components/library/Modal';
-import WebHandle from './webHandle';
+import WebHandle from 'pages/general/LandingPage/Handle';
 import { FiMoreHorizontal } from 'react-icons/fi';
 
 let arr = [];
@@ -70,11 +70,11 @@ const Container = styled.div`
 `;
 
 const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
-   const { data: Users = [] } = useQuery({
-      queryKey: ['user', data?.id],
-      enabled: !add,
-      queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { webid: data.id } }),
-   });
+   // const { data: Users = [] } = useQuery({
+   //    queryKey: ['user', data?.id],
+   //    enabled: !add,
+   //    queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { webid: data.id } }),
+   // });
 
    const navigate = useNavigate();
 
@@ -110,7 +110,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
                <div className="bottom">
                   <p>Үүсгэсэн: {data.createdAt?.slice(0, 10)}</p>
                   <div className="wrap">
-                     <QueueAnimate className="users" type="zoomIn">
+                     {/* <QueueAnimate className="users" type="zoomIn">
                         {Array.isArray(Users) &&
                            Users?.slice(0, 5)?.map((el, ind) => {
                               return (
@@ -122,7 +122,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
                                  </NameLetterStyle>
                               );
                            })}
-                     </QueueAnimate>
+                     </QueueAnimate> */}
                      <div className="more">
                         <FiMoreHorizontal />
                      </div>

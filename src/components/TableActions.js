@@ -5,7 +5,7 @@ import { BiDuplicate } from "react-icons/bi"
 import { FaEye } from "react-icons/fa"
 import { ImLink } from "react-icons/im"
 
-export const ActionButtons = ({ data, handle, additionbtn, cdtable }) =>{
+export const ActionButtons = ({ data, handle, additionbtn, cdtable }) => {
     return(
         <Container>
             {additionbtn &&  <div onClick={() => handle(true, 'copy', data)} className='action'><BiDuplicate /></div>}

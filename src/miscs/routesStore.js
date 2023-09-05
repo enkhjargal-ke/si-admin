@@ -7,6 +7,8 @@ import { FaLeaf } from "react-icons/fa"
 import { RiFileListLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
+const CollectionData = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
+const FormType = React.lazy(() => import("pages/storefront/forms/formtype"));
 const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/PushRoute"));
 const MediaLibrary = React.lazy(() => import("pages/storefront/MediaLibrary"));
 const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
@@ -14,7 +16,6 @@ const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
 const Dashboard = React.lazy(() => import("pages/storefront/Dashboard"));
 const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
-const CollectionTypes = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
 const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/HandleContent"));
 
 const groups = {
@@ -35,19 +36,30 @@ export default [
         subMenu: [
             // { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
             { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
-            { name: '#',  path: ':typeid', Component:CollectionTypes },
+            { name: '#',  path: ':typeid', Component:CollectionData },
             { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
     {
         name: 'Контент удирдах', contenttype: true, path: 'collectiontype', icon: RiLayoutFill, group:groups.plugin,
         subMenu: [
-            { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
-            { name: '#', path: ':typeid', Component:CollectionType },
-            // { name: '#', path: ':typeid',  Component:CollectionTypes },
+            { name: 'Контент үүсгэх', path: '', addbtn:true, Component:FormType },
+            // { name: '#', path: ':typeid', Component:CollectionType },
+            // { name: '#', path: ':typeid',  Component:CollectionData },
             // { name: 'richtext', path: 'richtext',  Component:RichText },
         ]
     },
+
+    {
+        name: 'Form Удирдах', path: 'formtype', icon: RiLayoutFill, group:groups.plugin,
+        subMenu: [
+            { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
+            { name: '#', path: ':typeid', Component:CollectionType },
+            // { name: '#', path: ':typeid',  Component:CollectionData },
+            // { name: 'richtext', path: 'richtext',  Component:RichText },
+        ]
+    },
+
     { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:MediaLibrary, group:groups.plugin },
    
     {
