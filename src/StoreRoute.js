@@ -30,7 +30,7 @@ const StoreRoute = () => {
                         {El.subMenu?.map((Item, ind) => {
                            if(Item.push) return
                            return(
-                              El.contenttype ? (
+                              El.dynamicmenu ? (
                                  <Route key={ind} path="" element={<CollectionTabHeader data={El} />}>
                                     <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
                                  </Route>

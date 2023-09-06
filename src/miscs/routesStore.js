@@ -1,15 +1,16 @@
 import React from "react"
 import { BsFillBarChartLineFill } from "react-icons/bs"
+import { CoreDynamic, coretypes } from "miscs/enums"  
 import { AiOutlineUser } from "react-icons/ai"
 import { MdPermMedia } from "react-icons/md"
 import { IoMdSettings } from "react-icons/io"
-import { FaLeaf } from "react-icons/fa"
+import { FaListAlt } from "react-icons/fa"
 import { RiFileListLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
 const CollectionData = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
 const FormType = React.lazy(() => import("pages/storefront/forms/formtype"));
-const PushRoute = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/PushRoute"));
+const FormData = React.lazy(() => import("pages/storefront/forms/formdata/"));
 const MediaLibrary = React.lazy(() => import("pages/storefront/MediaLibrary"));
 const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
 const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
@@ -32,35 +33,43 @@ export default [
             { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn` },
         ]
     },
-    {  name: 'Контент бэлдэх', hide:true, contenttype: true, path: 'collectiondata', icon: FaLeaf,  group:groups.plugin,
+    // text uudiig enum bolgo
+    {  name: 'Контент бэлдэх', hide:true, path: 'collectiondata', group:groups.plugin,
+        ...CoreDynamic[coretypes.ct],
         subMenu: [
-            // { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
-            { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
+            {...CoreDynamic[coretypes.ct].sub},
             { name: '#',  path: ':typeid', Component:CollectionData },
             { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
     {
-        name: 'Контент удирдах', contenttype: true, path: 'collectiontype', icon: RiLayoutFill, group:groups.plugin,
+        name: 'Контент удирдах', path: 'collectiontype',  icon: RiLayoutFill, group:groups.plugin,
+        ...CoreDynamic[coretypes.ct],
         subMenu: [
-            { name: 'Контент үүсгэх', path: '', addbtn:true, Component:FormType },
-            // { name: '#', path: ':typeid', Component:CollectionType },
-            // { name: '#', path: ':typeid',  Component:CollectionData },
-            // { name: 'richtext', path: 'richtext',  Component:RichText },
+            {...CoreDynamic[coretypes.ct].sub},
+            { name: '#', path: ':typeid', Component:CollectionType },
         ]
     },
-
     {
-        name: 'Form Удирдах', path: 'formtype', icon: RiLayoutFill, group:groups.plugin,
+        name: 'Форм удирдах', path: 'formtype', icon: FaListAlt, group:groups.plugin,
+         ...CoreDynamic[coretypes.ft],
         subMenu: [
-            { name: 'Контент үүсгэх', path: '', addbtn:true, Component:PushRoute },
-            { name: '#', path: ':typeid', Component:CollectionType },
-            // { name: '#', path: ':typeid',  Component:CollectionData },
-            // { name: 'richtext', path: 'richtext',  Component:RichText },
+            {...CoreDynamic[coretypes.ft].sub},
+            { name: '#', path: ':typeid', Component:FormType },
+        ]
+    },
+    {  name: 'Форм дата', hide:true, path: 'formdata', group:groups.plugin,
+         ...CoreDynamic[coretypes.ft],
+        subMenu: [
+            {...CoreDynamic[coretypes.ft].sub},
+            { name: '#',  path: ':typeid', Component:FormData },
+            // { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
 
     { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:MediaLibrary, group:groups.plugin },
+
+    // { name: 'formbuild', path: 'mediatest', icon: MdPermMedia, Component:TestPage, group:groups.plugin },
    
     {
         name: 'Тохиргоо', path: 'settings', icon: IoMdSettings, group: groups.general,

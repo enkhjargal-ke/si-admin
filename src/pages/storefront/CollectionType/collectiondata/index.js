@@ -38,7 +38,7 @@ const index = () => {
 
   const { isSuccess, data = {} } = useQuery(
     {
-      queryKey: ['collection', typeid],
+      queryKey: ['collectiontype', typeid],
       queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid }, restype: "elastic" }),
       onSuccess: (data) =>{
         const exists = data?._source?.fields?.map((item, index) => ({

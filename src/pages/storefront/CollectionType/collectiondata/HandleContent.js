@@ -73,7 +73,7 @@ const HandleContent = () => {
    });
 
    const { data, isFetched } = useQuery({
-      queryKey: ['collection', typeid],
+      queryKey: ['collectiontype', typeid],
       queryFn: () =>
          request({
             mainUrl: window.urls.elasticsearch,

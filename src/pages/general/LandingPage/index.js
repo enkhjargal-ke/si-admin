@@ -8,10 +8,10 @@ import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import { VscAdd } from 'react-icons/vsc';
 import Modal from 'components/library/Modal';
 import WebHandle from 'pages/general/LandingPage/Handle';
 import { FiMoreHorizontal } from 'react-icons/fi';
+import AddCard from 'components/AddCard';
 
 let arr = [];
 for (let i = 0; i < 3; i++) {
@@ -83,21 +83,11 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
    };
 
    return (
-      <StoreCardStyle className={`store_item `} {...animprop}>
-         {/* <h2 onClick={DeleteAction} className=''>delete</h2> */}
+      <StoreCardStyle className={`store_item`} {...animprop}>
 
-         {add ? (
-            <div onClick={() => setModalOpen(true)} className="add_card">
-               {loading ? (
-                  ``
-               ) : (
-                  <>
-                     <VscAdd />
-                     <span className="text">Шинээр үүсгэх</span>
-                  </>
-               )}
-            </div>
-         ) : (
+         {add 
+         ?  <AddCard action={() => setModalOpen(true)} loading={loading} />
+         : (
             <div onClick={() => asLinkTag(data?.id)} className="card_parent">
                <div>
                   <div className="title">{data?.name}</div>
@@ -134,60 +124,60 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop }) => {
    );
 };
 
-const NameLetterStyle = styled.div`
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   posititon: relative;
-   .letter {
-      text-transform: uppercase;
-      background-color: ${(props) => props.theme.lightMainColor};
-      width: 28px;
-      height: 28px;
-      font-size: ${(props) => props.theme.fs};
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: ${(props) => props.theme.halfBorderRadius};
-      color: ${(props) => props.theme.textColor};
-      font-weight: 700;
-   }
-   .more_detail {
-      border-radius: ${(props) => props.theme.halfBorderRadius};
-      transition: all 0.2s ease;
-      width: 60px;
-      box-shadow: 0px 0px 20px -13px black;
-      height: 60px;
-      position: absolute;
-      background-color: ${(props) => props.theme.boxBackground};
-      top: 0%;
-      left: 50%;
-      transform: translate(-50%, -100%) scale(0);
-      z-index: 1000;
-      opacity: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      font-size: 14px;
-   }
-   .letter {
-      &:hover {
-         background-color: ${(props) => props.theme.mainColor};
-         color: #fff;
-      }
-      &:hover ~ .more_detail {
-         padding: 10px 15px;
-         width: 120px;
-         height: 80px;
-         z-index: 1000;
-         transform: translate(-50%, -110%) scale(1);
-         opacity: 1;
-      }
-   }
-`;
+// const NameLetterStyle = styled.div`
+//    display: flex;
+//    align-items: center;
+//    justify-content: center;
+//    posititon: relative;
+//    .letter {
+//       text-transform: uppercase;
+//       background-color: ${(props) => props.theme.lightMainColor};
+//       width: 28px;
+//       height: 28px;
+//       font-size: ${(props) => props.theme.fs};
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       border-radius: ${(props) => props.theme.halfBorderRadius};
+//       color: ${(props) => props.theme.textColor};
+//       font-weight: 700;
+//    }
+//    .more_detail {
+//       border-radius: ${(props) => props.theme.halfBorderRadius};
+//       transition: all 0.2s ease;
+//       width: 60px;
+//       box-shadow: 0px 0px 20px -13px black;
+//       height: 60px;
+//       position: absolute;
+//       background-color: ${(props) => props.theme.boxBackground};
+//       top: 0%;
+//       left: 50%;
+//       transform: translate(-50%, -100%) scale(0);
+//       z-index: 1000;
+//       opacity: 1;
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       font-weight: 600;
+//       font-size: 14px;
+//    }
+//    .letter {
+//       &:hover {
+//          background-color: ${(props) => props.theme.mainColor};
+//          color: #fff;
+//       }
+//       &:hover ~ .more_detail {
+//          padding: 10px 15px;
+//          width: 120px;
+//          height: 80px;
+//          z-index: 1000;
+//          transform: translate(-50%, -110%) scale(1);
+//          opacity: 1;
+//       }
+//    }
+// `;
 
-export const StoreCardStyle = styled.div`
+const StoreCardStyle = styled.div`
    cursor: pointer;
    position: relative;
    width: calc((100% - 90px) / 4);
@@ -195,9 +185,9 @@ export const StoreCardStyle = styled.div`
    // overflow: hidden;
    opacity: 1;
    user-select: none;
-   transition: 0.3s ease;
+   transition:all 0.3s ease;
    &:hover {
-      transform: scale(1.03);
+      transform: scale(1.01);
       box-shadow: 0px 0px 20px -13px black;
    }
    .card_parent {
@@ -258,27 +248,6 @@ export const StoreCardStyle = styled.div`
                }
             }
          }
-      }
-   }
-   .add_card {
-      border-radius: ${(props) => props.theme.borderRadius};
-      border: 1px solid ${(props) => props.theme.mainColor};
-      background-color: ${(props) => props.theme.boxBackground};
-      width: 100%;
-      height: 100%;
-      display: flex;
-      gap: 8px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: ${(props) => props.theme.textColor};
-      svg {
-         font-size: 24px;
-         color: ${(props) => props.theme.mainColor};
-      }
-      .text {
-         font-size: 14px;
-         color: ${(props) => props.theme.mainColor};
       }
    }
 `;

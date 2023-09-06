@@ -1,10 +1,9 @@
 import Modal from 'components/library/Modal';
 import Header from 'components/layouts/Header';
 import { WrapperBox } from 'miscs/elements/Styles';
-import { StoreCardStyle } from 'pages/general/LandingPage/index';
 import React, { useEffect, useState } from 'react';
 import HandleCollection from 'pages/storefront/CollectionType/collectiontype/HandleCollection';
-import { VscAdd } from 'react-icons/vsc';
+// import { VscAdd } from 'react-icons/vsc';
 import { IoMdAdd } from 'react-icons/io';
 import SelectComponent from 'pages/storefront/CollectionType/collectiontype/SelectComponent';
 import styled from 'styled-components';
@@ -22,6 +21,7 @@ import { MdEdit } from 'react-icons/md';
 import { IoMdCheckmark } from 'react-icons/io';
 import Button from 'components/library/Button';
 import CT from 'pages/storefront/CollectionType/components/assets/CT';
+import AddCard from 'components/AddCard';
 
 const initial = { name: null, fields: [] };
 
@@ -29,14 +29,14 @@ const initial = { name: null, fields: [] };
 const CollectionType = () => {
    const { useLoading } = useLoad();
    const { typeid, storeid } = useParams();
-   
+
    const {
       isLoading: loading,
       isRefetching,
       isSuccess,
       data = {},
    } = useQuery({
-      queryKey: ['collection', typeid],
+      queryKey: ['collectiontype', typeid],
       queryFn: () =>
          request({
             mainUrl: window.urls.elasticsearch,
@@ -47,7 +47,7 @@ const CollectionType = () => {
          }),
       enabled: typeid !== 'new' && typeid !== 'fromMenu=true',
    });
-   
+
    const navigate = useNavigate();
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
@@ -108,7 +108,7 @@ const CollectionType = () => {
       };
       mutate(newObj, {
          onSuccess: () => {
-            useReFetch('collection');
+            useReFetch('collectiontype');
             resets();
          },
          onSettled: () => useLoading(true),
@@ -256,12 +256,7 @@ const BlankComponent = ({ setModalOpen, isLoading }) => {
    return (
       <>
          <Header isLoading={isLoading} onClick={() => setModalOpen(true)} title="Шинээр үүсгэх" />
-         <StoreCardStyle>
-            <div onClick={() => setModalOpen(true)} className="add_card">
-               <VscAdd />
-               <span className="text">Шинээр үүсгэх</span>
-            </div>
-         </StoreCardStyle>
+         <AddCard action={() => setModalOpen(true)} height="270px" width="300px" />
       </>
    );
 };

@@ -7,37 +7,42 @@ import { RiAddLine } from "react-icons/ri"
 // import { FaExternalLinkAlt } from "react-icons/fa"
 import { useParams, NavLink } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
+import { coretypes } from 'miscs/enums'
 import request from 'miscs/request'
 
 const SubLeftMenu = ({ data }) => {
   const { storeid } = useParams();
+  const [menuData, setMenuData] = useState({});
  
-  const { isLoading, isRefetching, data: listCollection = [] } = useQuery(
+  const { isSuccess, isRefetching, data: listCollection = [] } = useQuery(
     {
-      queryKey: ['collection'],
+      queryKey: [data.mainpath],
+      enabled:!!data.mainpath,
       // queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", restype:"elastic" })
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/listCt`, method: "post", restype:"elastic" })
+      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: data.fetchpath, method: "post", restype:"elastic" })
     }
   )
 
-  const [menuData, setMenuData] = useState({});
-
   useEffect(() => {
     setMenuData(() => {
-      if (data.contenttype) {
-        return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
+      if (data.dynamicmenu) {
+        if(data.key === coretypes.ct){
+          return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
+        }else{ //else === data.key === coretypes.ft 
+          return data
+        }
       } else {
         return data
       }
     })
-  }, [data, isLoading, isRefetching])
+  }, [data.path, isSuccess, isRefetching])
 
   return (
     <Container >
-      <div className='header one_line'>{menuData.name}</div>
+      <div className='header one_line'>{menuData?.name}</div>
       <div className='menu'>
         <ul className='menu_parent'>
-          {menuData.subMenu?.map((El, ind) => <MenuItems parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
+          {menuData.subMenu?.map((El, ind) => <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
         </ul>
       </div>
     </Container>
@@ -46,7 +51,7 @@ const SubLeftMenu = ({ data }) => {
 
 export default SubLeftMenu
 
-const MenuItems = ({ Data, parentPath, storeid }) => {
+const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
   // const [popover, setPopover] = useState(false)
 
   if (Data._id) {
@@ -65,10 +70,10 @@ const MenuItems = ({ Data, parentPath, storeid }) => {
     return
   }
 
-  if (Data.addbtn) {
+  if (parentdata.dynamicmenu) {
     return (
       <NavLink
-        to={`/webspaces/${storeid}/collectiontype/fromMenu=true`}
+        to={`/webspaces/${storeid}/${parentdata.mainpath}/${parentdata.key === coretypes.ct?`fromMenu=true`:`new`}`}
         className="addbtn"
       >
         <RiAddLine /><span className='text'>{Data.name}</span>

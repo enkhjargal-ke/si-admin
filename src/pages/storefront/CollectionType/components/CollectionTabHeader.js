@@ -19,7 +19,7 @@ const CollectionTabHeader = ({ data }) => {
 
    return (
       <Container>
-         {typeid !== 'new' && !handle && <Tabs activeKey={current} items={items} onChange={onChange} />}
+         {typeid !== 'new' && !handle && <Tabs activeKey={current} items={data?.tabs} onChange={onChange} />}
          <Outlet />
       </Container>
    );
@@ -31,13 +31,13 @@ const Container = styled.div`
    padding-top: 10px;
 `;
 
-const items = [
-   {
-      label: 'Контент удирдах',
-      key: 'collectiontype',
-   },
-   {
-      label: 'Контент оруулах',
-      key: 'collectiondata',
-   },
-];
+// const items = [
+//    {
+//       label: 'Контент удирдах',
+//       key: 'collectiontype',
+//    },
+//    {
+//       label: 'Контент оруулах',
+//       key: 'collectiondata',
+//    },
+// ];

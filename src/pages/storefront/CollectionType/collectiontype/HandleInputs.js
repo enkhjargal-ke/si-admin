@@ -68,7 +68,7 @@ const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected })
               data: bodyData,
            },{
                   onSuccess: () => {
-                      useReFetch('collection', dataSource._id)
+                      useReFetch('collectiontype', dataSource._id)
                       setModalOpen(false)
                   },
                   // onSettled: () =>  setModalOpen(false)

@@ -3,7 +3,7 @@ import { Switch } from 'antd'
 
 const SwitchComponent = (props) => {
   return (
-    <Switch {...props} >{props.children}</Switch>
+    <Switch {...props}>{props.children}</Switch>
   )
 }
 

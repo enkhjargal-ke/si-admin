@@ -1,45 +1,77 @@
 export const saveType = Object.freeze({
-	published: "published",
-	draft: "draft",
-})
+   published: 'published',
+   draft: 'draft',
+});
 
 export const ctypes = Object.freeze({
-	text: "text",
-	richtext: "richtext",
-	float: "float",
-	date: "date",
-	media: "media",
-	category: "category",
-	boolean: "boolean",
-})
+   text: 'text',
+   richtext: 'richtext',
+   float: 'float',
+   date: 'date',
+   media: 'media',
+   category: 'category',
+   boolean: 'boolean',
+});
 
 export const saveTypeAsset = Object.freeze({
-	published:{
-		btnText:'Мэдээлэл хаах',
-		statusText:'Нээлттэй',
-		fontColor:'#328048',
-		border:"#c6f0c2",
-		color:"#eafbe8"
-	},
-	draft:{
-		btnText:'Мэдээлэл нээх',
-		statusText:'Хаалттай',
-		fontColor:'#0c75af',
-		border:"#b8e1ff",
-		color:"#eaf5ff"
-	}
-})
+   published: {
+      btnText: 'Мэдээлэл хаах',
+      statusText: 'Нээлттэй',
+      fontColor: '#328048',
+      border: '#c6f0c2',
+      color: '#eafbe8',
+   },
+   draft: {
+      btnText: 'Мэдээлэл нээх',
+      statusText: 'Хаалттай',
+      fontColor: '#0c75af',
+      border: '#b8e1ff',
+      color: '#eaf5ff',
+   },
+});
 
 export const booleanType = Object.freeze({
-	true:{
-		...saveTypeAsset.published,
-		btnText:'',
-		statusText:'Тийм',
-	},
-	false:{
-		...saveTypeAsset.draft,
-		btnText:'',
-		statusText:'Үгүй',
-	}
+   true: {
+      ...saveTypeAsset.published,
+      btnText: '',
+      statusText: 'Тийм',
+   },
+   false: {
+      ...saveTypeAsset.draft,
+      btnText: '',
+      statusText: 'Үгүй',
+   },
+});
+
+export const coretypes = Object.freeze({
+   ct:'collection',
+   ft:'form'
 })
 
+import { lazy } from "react"
+const PushRoute = lazy(() => import("pages/storefront/CollectionType/collectiontype/PushRoute"));
+//text uudiig enum bolgo
+export const CoreDynamic = Object.freeze({
+   [coretypes.ct]: {
+      key: coretypes.ct,
+      mainpath: 'collectiontype',
+      fetchpath: '/collection/ct/listCt',
+      dynamicmenu: true,
+      tabs: [
+         { label: 'Контент удирдах', key: 'collectiontype' },
+         { label: 'Контент оруулах', key: 'collectiondata' },
+      ],
+      sub: { name: 'Контент үүсгэх', path: '', Component:PushRoute },
+   },
+   [coretypes.ft]: {
+      key: coretypes.ft,
+      mainpath: 'formtype',
+      fetchpath: '/form',
+      dynamicmenu: true,
+      tabs: [
+         { label: 'Форм удирдах', key: 'formtype' },
+         { label: 'Форм дата', key: 'formdata' },
+      ],
+      sub: { name: 'Форм үүсгэх', path: '', Component:PushRoute },
+   },
+});

@@ -45,7 +45,7 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
             { ...passData, data: { ...passData.data, _id: selected._id } },
             {
                onSuccess: () => {
-                  useReFetch('collection');
+                  useReFetch('collectiontype');
                   setConfirm(false);
                   selectName(passData.data, true);
                   navigate(`/webspaces/${storeid}/collectiontype/new`);
