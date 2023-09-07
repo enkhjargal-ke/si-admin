@@ -2,9 +2,8 @@ import React, { useEffect } from "react"
 import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import Input from "components/Inputs/TextInput"
-import request from "miscs/request"
+import request, { afterSuccess } from "miscs/request"
 import DeleteContent from "components/DeleteContent"
-import { queryClient } from "index"
 import messageAlert from "miscs/MessageAlert";
 // import { ColorPicker } from 'antd';
 // import ColorPicker from 'antd/es/color-picker';
@@ -57,12 +56,10 @@ const SelectColor = ({ parentData, handle, selected }) => {
             {
                 onSuccess: (data) => {
                     handle(false)
-                    messageAlert("Амжилттай хадгалагдлаа");
-                    reset(initial)
-                    queryClient.setQueryData(['web', data.id], data)
+                    messageAlert("Хүсэлт амжилттай")
+                    afterSuccess({ isOne:true, key:'web', id:data.id, data:data })
                 }
             })
-
     }
 
     const handleChange = (name, value) => {

@@ -42,7 +42,7 @@ const MediaInp = (props) => {
                         <div onClick={() => props.onChange( props.register.name, null)}  className='btn_svg'><AiFillDelete /></div>
                      </div>
                   </div>
-                  <div className="text">{image?.title}</div>
+                  {image?.title && <div className="text">{image?.title}</div>}
                  </div>
               </div>
             ) : (

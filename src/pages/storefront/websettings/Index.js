@@ -12,6 +12,7 @@ import SelectColor from './SelectColor'
 import { MailOutlined } from '@ant-design/icons';
 // import Menu from "components/library/Menu"
 import { Tabs } from 'antd';
+import MainConfig from './MainConfig'
 import SelectFont from './SelectFont'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
@@ -20,8 +21,8 @@ const initalModal = { isOpen: false, type: 'add', data: {} }
 const Index = (props) => {
   const [modalOpen, setModalOpen] = useState(initalModal);
   const { storeid } = useParams()
-  const { isLoading, data = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }) })
-  const [current, setCurrent] = useState('resource');
+  const { isLoading, isSuccess, data = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }) })
+  const [current, setCurrent] = useState('mainconfig');
 
   // console.log(data)
   // font deer link oruulah
@@ -39,22 +40,28 @@ const Index = (props) => {
     <Container>
       <HeadTitle><div className='text'>{props.name}</div></HeadTitle>
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
-      <Tabs defaultActiveKey={current} items={items} onChange={onChange} />
-      <Table
-        isLoading={isLoading}
-        handle={handle}
-        data={isLoading ? [] : data?.renderData ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))] : null}
-        TableData={Items[current]?.table}
-        btn={true}
-      />
-      <Modal
-        title={items.find(item => item.key === current)?.label}
-        open={modalOpen.isOpen}
-        footer={null}
-        onCancel={() => setModalOpen({ isOpen: false })}
-      >
-        {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}
-      </Modal>
+      <Tabs size="small" defaultActiveKey={current} items={items} onChange={onChange} />
+      {current === "mainconfig" 
+      ? <MainConfig parentData={data} isSuccess={isSuccess} /> 
+      : <>
+          <Table
+            isLoading={isLoading}
+            handle={handle}
+            data={isLoading ? [] : data?.renderData ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))] : null}
+            TableData={Items[current]?.table}
+            btn={true}
+          />
+          <Modal
+            title={items.find(item => item.key === current)?.label}
+            open={modalOpen.isOpen}
+            footer={null}
+            onCancel={() => setModalOpen({ isOpen: false })}
+          >
+            {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}
+          </Modal>
+        </>
+      }
+      
     </Container>
   )
 }
@@ -111,8 +118,35 @@ const Container = styled.div`
     }
   }
 `
-
+// bugdiin 1 comp bolgoj bolvol bolgo
 const Items = {
+  // mainconfig: {
+  //   actionComp: (props) => <MainConfig {...props} />,
+  //   table: {
+  //     columns: [
+  //       {
+  //         title: 'Вэбийн гарчиг',
+  //         dataIndex: 'title',
+  //         key: 'title',
+  //       },
+  //       {
+  //         title: 'Вэбийн тайлбар',
+  //         dataIndex: 'description',
+  //         key: 'description',
+  //       },
+  //       {
+  //         title: 'Үндсэн зураг',
+  //         dataIndex: 'thumbnail',
+  //         key: 'thumbnail',
+  //       },
+  //       {
+  //         title: 'Жижиг зураг',
+  //         dataIndex: 'thumbnail_sm',
+  //         key: 'thumbnail_sm',
+  //       },
+  //     ]
+  //   }
+  // },
   resource: {
     actionComp: (props) => <Resource {...props} />,
     table: {
@@ -171,9 +205,12 @@ const Items = {
   }
 }
 
-// Үсэгний фонт
-
 const items = [
+  {
+    label: 'Үндсэн тохиргоо',
+    key: 'mainconfig',
+    icon: <MailOutlined />,
+  },
   {
     label: 'Вэбийн нэмэлт сан',
     key: 'resource',

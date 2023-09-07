@@ -6,14 +6,18 @@ import { CheckOnly, DownArrow } from './assets/svgs';
 // import { violet, mauve, blackA } from '@radix-ui/colors';
 // import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@radix-ui/react-icons';
 
-const SelectComponent = forwardRef(({ options, ...props }, forwardRef) => {
+const SelectComponent = forwardRef(({ options, trigger, ...props }, forwardRef) => {
    return (
       <Select.Root defaultValue={props.defaultValue} value={props.value} onValueChange={props.onValueChange}>
          <SelectTrigger aria-label="Food">
-            <Select.Value placeholder="Сонго..." />
-            <SelectIcon>
-               <DownArrow />
-            </SelectIcon>
+            {trigger ?? (
+               <>
+                  <Select.Value placeholder="Сонго..." />
+                  <SelectIcon>
+                     <DownArrow />
+                  </SelectIcon>
+               </>
+            )}
          </SelectTrigger>
 
          <Select.Portal>
@@ -28,7 +32,7 @@ const SelectComponent = forwardRef(({ options, ...props }, forwardRef) => {
                      {options?.map((el, ind) => {
                         return (
                            <SelectItem key={ind} value={el.value}>
-                              {el.children}
+                              {el.label}
                            </SelectItem>
                         );
                      })}
@@ -50,10 +54,11 @@ export default SelectComponent;
 const SelectItem = ({ children, ...props }) => {
    return (
       <StyledItem {...props}>
-         <Select.ItemText>{children}</Select.ItemText>
-         <StyledItemIndicator>
+         {children}
+         {/* <Select.ItemText>{children}</Select.ItemText> */}
+         {/* <StyledItemIndicator>
             <CheckOnly />
-         </StyledItemIndicator>
+         </StyledItemIndicator> */}
       </StyledItem>
    );
 };
@@ -69,20 +74,21 @@ const SelectIcon = styled(Select.SelectIcon)`
 `;
 
 const SelectTrigger = styled(Select.SelectTrigger)`
-   border: 1px solid ${(props) => props.theme.borderColor};
+   border: 1px solid ${(props) => props.theme.sectionBorderColor};
    display: inline-flex;
    align-items: center;
    justify-content: space-between;
    border-radius: 5px;
    padding: 0px 4px 0px 12px;
-   font-size: 13px;
    line-height: 1;
    height: 35px;
    gap: 8px;
    background-color: white;
-   color: ${(props) => props.theme.textColor};
+   color: ${(props) => props.theme.lightTextColor};
+   font-weight: 500;
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
    width: fit-content;
+   min-width:200px;
    svg {
       fill: ${(props) => props.theme.lightTextColor};
    }
@@ -133,45 +139,43 @@ const SelectViewport = styled(Select.Viewport)`
 `;
 
 const StyledItem = styled(Select.Item)`
-   font-size: 13px;
    line-height: 1;
    color: ${(props) => props.theme.textColor};
    border-radius: 3px;
    display: flex;
    align-items: center;
    height: 27px;
-   padding: 10px 25px;
+   padding: 10px 10px;
    position: relative;
    user-select: none;
    &[data-disabled] {
       color: ${(props) => props.theme.lightTextColor};
       pointer-events: none;
    }
-
    &[data-state='checked'] {
       background-color: ${(props) => props.theme.inputBackground};
    }
    &[data-highlighted] {
       outline: none;
-      background-color: ${(props) => props.theme.mainColor};
-      color: #fff;
-      svg {
-         fill: #fff;
-      }
+      background-color: ${(props) => props.theme.inputBackground};
+      // color: #fff;
+      // svg {
+      //    fill: #fff;
+      // }
    }
 `;
 
-const StyledItemIndicator = styled(Select.ItemIndicator)`
-   position: absolute;
-   left: 0;
-   width: 25px;
-   display: inline-flex;
-   align-items: center;
-   justify-content: center;
-   svg {
-      color: ${(props) => props.theme.textColor};
-   }
-`;
+// const StyledItemIndicator = styled(Select.ItemIndicator)`
+//    position: absolute;
+//    left: 0;
+//    width: 25px;
+//    display: inline-flex;
+//    align-items: center;
+//    justify-content: center;
+//    svg {
+//       color: ${(props) => props.theme.textColor};
+//    }
+// `;
 
 const ScrollButtonStyles = styled(Select.ScrollUpButton)`
    display: flex;

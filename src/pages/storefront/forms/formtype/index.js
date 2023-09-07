@@ -9,7 +9,7 @@ import ButtonComponent from 'components/library/Button';
 import { AiOutlineDelete } from 'react-icons/ai';
 import { Tooltip } from "antd"
 import SelectComponent from 'components/custom/Select';
-
+import { columns } from './SelectItems';
 
 const Forms = () => {
    const { watch } = useForm({ defaultValues:{ title:'', desc:'' }  })
@@ -20,7 +20,7 @@ const Forms = () => {
       console.log('save');
    };
 
-   console.log(mainState)
+   // console.log(mainState)
 
    return (
       <Container>
@@ -50,9 +50,9 @@ const Forms = () => {
                   </div>
                   <div className='action'>
                      <SelectComponent
-                        defaultValues="1"
-                        value="1"
-                        options={[ { children: <div className='heey'>one</div>, value:'1' } ]}
+                        defaultValues="stringInput"
+                        // value="stringInput"
+                        options={columns}
                      />
                   </div>
                </div>
@@ -72,6 +72,7 @@ const Forms = () => {
 };
 
 export default Forms;
+
 
 const cardWidth = `768px`
 
@@ -178,4 +179,3 @@ const StyledInput = styled.div`
    }
 `
 
-// [ stringInput, textArea, number, numberRange, point, date, dateRange, time, timeRange, dropdownSelect, dropdownSelectWithOption, radio, radioWithOption, checkbox, checkboxWithOption ]

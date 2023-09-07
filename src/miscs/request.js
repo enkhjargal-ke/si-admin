@@ -43,6 +43,9 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
             if(!Array.isArray(e.response?.data?.message)){
                 messageAlert(e.response?.data?.message, 'error')
             }
+            if(restype === "elastic"){
+                messageAlert(e.message, 'error')
+            }
             return reject?reject(e.response?.data):e
         }
     }
@@ -53,6 +56,11 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
 }
 
 export const afterSuccess = (props) =>{
+    if(props.isOne){
+        queryClient.setQueryData([props.key, props.data?.id], props.data)
+        return
+    }
+
     if (props.type === 'add') {
         queryClient.setQueryData([props.id], old => [props.resdata , ...old])
         messageAlert("Амжилттай хадгалагдлаа");

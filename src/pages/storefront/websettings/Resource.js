@@ -3,14 +3,14 @@ import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import TextInput from "components/Inputs/TextInput"
 import SelectInput from "components/Inputs/SelectInput"
-import request from "miscs/request"
-import { queryClient } from "index"
+import request, { afterSuccess } from "miscs/request"
 import DeleteContent from "components/DeleteContent"
 import messageAlert from "miscs/MessageAlert";
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
+
 
 const selectdata = [
     { value: "js" },
@@ -30,7 +30,7 @@ const Resource = ({ parentData, handle, selected }) => {
     const info = watch()
 
     useEffect(() => {
-        if(selected.type) reset(initial)
+        if(selected.type) return reset(initial)
         reset(selected.data)
     }, [selected.data?.id, selected.type])
 
@@ -59,13 +59,11 @@ const Resource = ({ parentData, handle, selected }) => {
         mutate(bodyData,
             {
                 onSuccess: (data) => {
-                    messageAlert("Амжилттай хадгалагдлаа")
-                    queryClient.setQueryData(['web', data.id], data)
-                    reset(initial)
+                    messageAlert("Хүсэлт амжилттай")
+                    afterSuccess({ isOne:true, key:'web', id:data.id, data:data })
                     handle(false)
                 }
             })
-
     }
 
     if(selected.type === "delete"){

@@ -107,60 +107,58 @@ const PagesList = ({ handle, selected }) => {
             </CopyStyle>
          )}
          <SettingComp>
-            <form onSubmit={handleSubmit(submitHandle)}>
-               <div className="handle_body">
-                  <TextInput
-                     label="Хуудасны нэр"
-                     name="name"
-                     control={control}
-                     rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
-                     value={info?.name}
-                     error={errors.name}
-                     onChange={(e) => onChange({ ...e, name: 'name' })}
-                     placeholder="Хуудасны нэр"
-                  />
-                  <TextInput
-                     label="Холбоос (URL)"
-                     name="slug"
-                     control={control}
-                     rules={{ required: 'Холбоос аа оруулна уу' }}
-                     value={info?.slug}
-                     error={errors.slug}
-                     placeholder="Жнь: /pages"
-                  />
-               </div>
-               <div className="seo_sector">
-                  <div className="title_par">Google - SEO</div>
-                  <div className="row">
-                     <TextInput
-                        // label="Хуудасны нэр"
-                        name="title"
-                        control={control}
-                        rules={{ required: false }}
-                        value={info.name}
-                        error={errors.title}
-                        placeholder="Гарчиг"
-                     />
-                     <TextInput
-                        // label="Холбоос (URL)"
-                        name="description"
-                        control={control}
-                        rules={{ required: false }}
-                        value={info?.description}
-                        error={errors.description}
-                        placeholder="Тайлбар"
-                     />
-                  </div>
-                  <div className="image_sector">
-                     <MediaInp register={{ name: 'media' }} width={'100%'} value={info.media} onChange={onChange} />
-                  </div>
-               </div>
-               <div className="button_par">
-                  <Button loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type].icon}>
-                     {type[selected.type].button_text}
-                  </Button>
-               </div>
+            <form id="form-id" onSubmit={handleSubmit(submitHandle)} className="handle_body">
+               <TextInput
+                  label="Хуудасны нэр"
+                  name="name"
+                  control={control}
+                  rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
+                  value={info?.name}
+                  error={errors.name}
+                  onChange={(e) => onChange({ ...e, name: 'name' })}
+                  placeholder="Хуудасны нэр"
+               />
+               <TextInput
+                  label="Холбоос (URL)"
+                  name="slug"
+                  control={control}
+                  rules={{ required: 'Холбоос аа оруулна уу' }}
+                  value={info?.slug}
+                  error={errors.slug}
+                  placeholder="Жнь: /pages"
+               />
             </form>
+            <div className="seo_sector">
+               <div className="title_par">Google - SEO</div>
+               <div className="row">
+                  <TextInput
+                     // label="Хуудасны нэр"
+                     name="title"
+                     control={control}
+                     rules={{ required: false }}
+                     value={info.name}
+                     error={errors.title}
+                     placeholder="Гарчиг"
+                  />
+                  <TextInput
+                     // label="Холбоос (URL)"
+                     name="description"
+                     control={control}
+                     rules={{ required: false }}
+                     value={info?.description}
+                     error={errors.description}
+                     placeholder="Тайлбар"
+                  />
+               </div>
+               <div className="image_sector">
+                  <MediaInp register={{ name: 'media' }} width={'100%'} value={info.media} onChange={onChange} />
+               </div>
+            </div>
+            <div className="button_par">
+               <Button form="form-id" loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type].icon}>
+                  {type[selected.type].button_text}
+               </Button>
+            </div>
          </SettingComp>
       </>
    );

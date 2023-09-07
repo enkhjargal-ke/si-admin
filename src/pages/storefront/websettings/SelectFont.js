@@ -4,8 +4,7 @@ import { PlusOutlined } from "@ant-design/icons"
 import DeleteContent from "components/DeleteContent"
 import TextInput from "components/Inputs/TextInput"
 import { useMutation } from "@tanstack/react-query"
-import request from "miscs/request"
-import { queryClient } from "index"
+import request, { afterSuccess } from "miscs/request"
 import messageAlert from "miscs/MessageAlert";
 import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'
@@ -53,12 +52,10 @@ const SelectFont = ({ parentData, handle, selected }) => {
             {
                 onSuccess: (data) => {
                     handle(false)
-                    messageAlert("Амжилттай хадгалагдлаа");
-                    reset(initial)
-                    queryClient.setQueryData(['web', data.id], data)
+                    messageAlert("Хүсэлт амжилттай")
+                    afterSuccess({ isOne:true, key:'web', id:data.id, data:data })
                 }
             })
-
     }
 
     if(selected.type === "delete"){

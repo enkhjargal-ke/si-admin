@@ -106,16 +106,15 @@ const HandleContent = () => {
       const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
       if(handle === 'create') return reset(final);
       let seoObj = collectiondata?._source?.seo
-      
+
       if(seoObj){
          Object.keys(seoObj).forEach(item=> seoObj[item] === '' || !seoObj[item] ? delete seoObj[item] : item)
          setSeo(prev=>({ ...prev, ...seoObj }))
       }
-
+      // ustgagdsan type deerh data irj biagaa
       let object = final;
-      collectiondata?._source?.data.forEach((el) => (object[el.key] = el.value[el.type]));
+      collectiondata?._source?.data?.filter(items=>!!Object.keys(final).find(item=>item === items.key))?.forEach((el) => (object[el.key] = el.value[el.type]));
       reset(object);
-     
    },[isSuccess])
 
    useEffect(() => {
@@ -168,6 +167,7 @@ const HandleContent = () => {
 
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
    // usePrompt(null, change);
+
    return (
       <Container>
          <FixedHead fixed={fxHead}>
