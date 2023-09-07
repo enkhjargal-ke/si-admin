@@ -120,33 +120,6 @@ const Container = styled.div`
 `
 // bugdiin 1 comp bolgoj bolvol bolgo
 const Items = {
-  // mainconfig: {
-  //   actionComp: (props) => <MainConfig {...props} />,
-  //   table: {
-  //     columns: [
-  //       {
-  //         title: 'Вэбийн гарчиг',
-  //         dataIndex: 'title',
-  //         key: 'title',
-  //       },
-  //       {
-  //         title: 'Вэбийн тайлбар',
-  //         dataIndex: 'description',
-  //         key: 'description',
-  //       },
-  //       {
-  //         title: 'Үндсэн зураг',
-  //         dataIndex: 'thumbnail',
-  //         key: 'thumbnail',
-  //       },
-  //       {
-  //         title: 'Жижиг зураг',
-  //         dataIndex: 'thumbnail_sm',
-  //         key: 'thumbnail_sm',
-  //       },
-  //     ]
-  //   }
-  // },
   resource: {
     actionComp: (props) => <Resource {...props} />,
     table: {
