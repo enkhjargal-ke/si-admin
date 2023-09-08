@@ -16,7 +16,7 @@ const SelectItems = ({ value, label }) => {
 
 export default SelectItems;
 
-const StyledItem = styled.div`
+export const StyledItem = styled.div`
    font-family: 'Manrope', sans-serif;
    display: flex;
    align-items: center;
@@ -34,72 +34,55 @@ const StyledItem = styled.div`
    }
 `;
 
-const BodyContent = ({ value, label, ...props }) => {
-    //console.log(props, '=---------');
-    //buruu irj baigaa
-   return (
-      <StyledContent>
-         {columns.find((item) => item.value === value)?.icon}
-         <div className="text">{label}</div>
-      </StyledContent>
-   );
-};
-
-const StyledContent = styled(StyledItem)`
-   opacity: 0.6;
-   border-bottom: 1px dashed ${(props) => props.theme.sectionBorderColor};
-   padding-bottom: 14px;
-`;
-
 export const columns = [
    {
       label: <SelectItems value="stringInput" label="Богино текст" />,
       icon: <MdShortText />,
       value: 'stringInput',
       group: 'write',
-      Component: (props) => <BodyContent {...props} value="stringInput" label="Богино текст" />,
+    //   Component: () => <BodyContent value="stringInput" label="Богино текст" />,
    },
    {
       label: <SelectItems value="textArea" label="Урт текст" />,
       icon: <BsTextParagraph />,
       value: 'textArea',
       group: 'write',
-      Component: (props) => <BodyContent {...props} value="textArea" label="Урт текст" />,
+    //   Component: () => <BodyContent value="textArea" label="Урт текст" />, 
    },
    {
       label: <SelectItems value="checkbox" label="Checkbox" />,
       icon: <BiCheckSquare />,
       value: 'checkbox',
       group: 'select',
-      Component: (props) => <BodyContent {...props} value="checkbox" label="Checkbox" />,
+    //   Component: (props) => <SelectBody {...props} value="checkbox" label="Checkbox" />,
    },
    {
-      label: <SelectItems value="radio" label="Radio" />,
+      label: <SelectItems value="radio"  label="Radio" />,
       icon: <MdRadioButtonChecked />,
       value: 'radio',
       group: 'select',
-      Component: (props) => <BodyContent {...props} value="radio" label="Radio" />,
+    //   Component: (props) => <SelectBody {...props} value="radio" label="Radio" />,
    },
    {
       label: <SelectItems value="dropdownSelect" label="Сонголттой" />,
       icon: <MdOutlineArrowDropDownCircle />,
       value: 'dropdownSelect',
       group: 'select',
-      Component: (props) => <BodyContent {...props} value="dropdownSelect" label="Сонголттой" />,
+    //   Component: (props) => <SelectBody {...props} value="dropdownSelect" label="Сонголттой" />,
    },
    {
       label: <SelectItems value="number" label="Тоо" />,
       icon: <PiListNumbers />,
       value: 'number',
       group: 'advanced',
-      Component: (props) => <BodyContent {...props} value="number" label="Тоо" />,
+    //   Component: () => <BodyContent value="number" label="Тоо" />,
    },
    {
       label: <SelectItems value="date" label="Огноо" />,
       icon: <BsCalendar2Date />,
       value: 'date',
       group: 'advanced',
-      Component: (props) => <BodyContent {...props} value="date" label="Огноо" />,
+    //   Component: () => <BodyContent value="date" label="Огноо" />,
    },
 ];
 

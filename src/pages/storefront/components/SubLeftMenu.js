@@ -23,14 +23,20 @@ const SubLeftMenu = ({ data }) => {
     }
   )
 
+  console.log(listCollection)
+
   useEffect(() => {
     setMenuData(() => {
       if (data.dynamicmenu) {
-        if(data.key === coretypes.ct){
-          return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
-        }else{ //else === data.key === coretypes.ft 
-          return data
-        }
+        return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
+        
+        // if(data.key === coretypes.ct){
+        //   return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
+        // }
+        // if(data.key === coretypes.ft){ //else === data.key === coretypes.ft 
+        //   return data
+        // }
+        // return data
       } else {
         return data
       }
@@ -54,20 +60,20 @@ export default SubLeftMenu
 const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
   // const [popover, setPopover] = useState(false)
 
-  if (Data._id) {
+  if (Data?._id) {
     return (
       <NavLink
         // ?name=${Data.name}
         to={`/webspaces/${storeid}/${parentPath}/${Data._id}`}
         className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`}
       >
-        <BsDot /><span className='text'>{Data?._source?.name}</span>
+        <BsDot /><span className='text'>{parentdata.key === coretypes.ct ? Data?._source?.name:Data?._source?.title}</span>
       </NavLink>
     )
   }
 
   if (Data.name === "#") {
-    return
+    return <div />
   }
 
   if (parentdata.dynamicmenu) {

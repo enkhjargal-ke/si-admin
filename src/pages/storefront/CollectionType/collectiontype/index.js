@@ -111,7 +111,7 @@ const CollectionType = () => {
             useReFetch('collectiontype');
             resets();
          },
-         onSettled: () => useLoading(true),
+         onSettled: () => useLoading(false),
       });
    };
    // usePrompt( 'Мэдээллээ хадаглана уу!', true );

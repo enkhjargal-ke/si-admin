@@ -7,14 +7,14 @@ import groupBy from 'miscs/GroupBy';
 // import { violet, mauve, blackA } from '@radix-ui/colors';
 // import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@radix-ui/react-icons';
 
-const SelectComponent = forwardRef(({ options, trigger, isGroup, ...props }, forwardRef) => {
+const SelectComponent = forwardRef(({ options, disabled, trigger, isGroup, ...props }, forwardRef) => {
    let isGroped = {};
    if (isGroup) {
       isGroped = groupBy(options, 'group');
    }
 
    return (
-      <Select.Root defaultValue={props.defaultValue} value={props.value} onValueChange={props.onValueChange}>
+      <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value} onValueChange={props.onValueChange}>
          <SelectTrigger aria-label="Food">
             {trigger ?? (
                <>
