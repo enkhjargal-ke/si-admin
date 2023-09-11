@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Header from 'components/layouts/Header';
 import styled, { keyframes } from 'styled-components';
@@ -16,25 +16,28 @@ import { useLoad } from 'contexts/theme';
 import { Tooltip } from 'antd';
 import SelectComponent from 'components/custom/Select';
 import { columns, StyledItem } from './SelectItems';
+import ModalComp from 'components/library/Modal';
+import DeleteContent from 'components/DeleteContent';
 
-const initialchoice = { value: 'Сонголт', label:'Сонголт' };
+const initialchoice = { value: '', label:'', focus:true };
 const initial = { title: '', description: '' };
 const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice:[initialchoice] };
 
 const Forms = () => {
+   const navigate = useNavigate();
    const { typeid, storeid } = useParams();
+   const isNew = typeid === 'new'
+   const [confirm, setConfirm] = useState(false);
    const { useLoading } = useLoad();
    const [cardlist, setCardlist] = useState([initalcard]);
-   const {
-      watch,
-      register,
-      formState: { errors },
-      setValue,
-      handleSubmit,
-      reset,
-      setError,
-      clearErrors,
-   } = useForm({ defaultValues: initial });
+   const {  watch, register, formState: { errors }, setValue, handleSubmit, reset, setError, clearErrors } = useForm({ defaultValues: initial });
+
+   const resets = () => {
+      navigate(`/webspaces/${storeid}/formtype/new`);
+      reset(initial)
+      setCardlist([initalcard])
+   };
+
    const {
       isLoading: loading,
       // formData = {},
@@ -45,56 +48,56 @@ const Forms = () => {
             mainUrl: window.urls.elasticsearch,
             url: `/form?id=${typeid}`,
             method: 'get',
-            body: { },
             restype: 'elastic',
          }),
-      enabled: typeid !== 'new',
+      enabled: !isNew,
       onSuccess:(result) =>{
-         reset({ _id: result._id, title:result?._source.title, description: result?._source.description, })
-         setCardlist(result?._source.fields)
+         reset({ _id: result._id, title:result?._source?.title, description: result?._source?.description, })
+         setCardlist(result?._source?.fields?.map((item,index)=> index === 0 ? { ...item, focus:true } : item))
       },
-      // onSettled: () => useLoading(false),
    });
 
-   // if(typeid !== 'new'){
-   //    useLoading(loading)
-   // }
-   
-
-   // console.log(formData)
+   useEffect(() =>{
+      if(isNew) return resets()
+   },[typeid])
 
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.elasticsearch,
-            url: `/form/create`,
-            body: body,
-            method: 'post',
+            url: `/form${body.url}`,
+            body: body.data,
+            method: body.method,
             restype: 'elastic',
          }),
+      onSuccess:() => {
+         resets();
+         useReFetch('formtype');
+      }, 
+      onSettled:() => useLoading(false) 
    });
 
    const mainState = watch();
-   
 
    const saveAction = (data) => {
       useLoading(true);
-      let BodyData = { ...data, onlyAuth:false, status:'active', fields: cardlist }
-      mutate(BodyData, {
-         onSuccess: (resdata) => {
-            // useReFetch('formtype')
-            console.log(resdata, "res data ---------->")
-         },
-         onSettled: () => useLoading(false),
-     })
+      if(isNew){
+         mutate({ url:'/create', method:'post', data:{ ...data, onlyAuth:false, status:'active', fields: cardlist } })
+      }else{
+         mutate({ url:'', method:'patch', data:{ ...data, onlyAuth:false, status:'active', fields: cardlist } })
+      }
    };
 
-   // console.log(mainState)
+   const deleteAction = () =>{
+      useLoading(true);
+      mutate({ url:`?id=${typeid}`, method:'delete', data:{} })
+      setConfirm(false)
+   }
 
-   const onChange = (name, value, type) => {
-      if (type === 'select') {
-         return;
-      }
+   const onChange = (name, value, /* type */) => {
+      // if (type === 'select') {
+      //    return;
+      // }
       setValue(name, value);
    };
 
@@ -146,13 +149,16 @@ const Forms = () => {
       );
    };
 
+   const checkKeyDown = (e) => {
+      if (e.key === 'Enter') e.preventDefault();
+   };
+
    // if (typeid !== 'new' && loading) return <Loading load inside />;
 
    return (
       <Container>
-         
-         <form form="submit" onSubmit={handleSubmit(saveAction)}>
-            <Header isLoading={isLoading} Icon={BsDatabaseUp} title="Форм үүсгэх" btntext="Хадгалах" htmlType="submit" />
+         <form form="submit" onSubmit={handleSubmit(saveAction)} onKeyDown={(e) => checkKeyDown(e)}>
+            <Header isLoading={isLoading} Icon={BsDatabaseUp} title="Форм удирдах" btntext="Хадгалах" htmlType="submit" />
             {/* <Header isLoading={isLoading} onClick={() => setModalOpen(true)} title="Форм үүсгэх" /> */}
             {typeid !== 'new' && loading && <Loading load inside />}
             <div className="form_parent">
@@ -161,17 +167,27 @@ const Forms = () => {
                      <TopBorder />
                      <div className="title">
                         <StyledInput>
-                           <div className={`input_par ${errors.title?.message ? `error` : ``}`}>
+                           <div className={`input_par ${errors?.title?.message ? `error` : ``}`}>
                               <input
-                                 {...register('title', { required: 'Нэр оруулна уу' })}
+                                 { ...register('title', {
+                                    required: 'Нэр ээ оруулна уу',
+                                    maxLength:{
+                                       value:15,
+                                       message:'Үсэгний урт 15-аас ихгүй байх'
+                                    },
+                                    minLength:{
+                                       value:3,
+                                       message:'Үсэгний урт 3-аас багагүй байх'
+                                    }}
+                                 )}
                                  onChange={(e) => onChange(e.target.name, e.target.value)}
-                                 autoFocus={!mainState.title}
-                                 value={mainState.title}
+                                 autoFocus={!mainState?.title}
+                                 value={mainState?.title}
                                  placeholder="Гарчиг"
                               />
                               <div className="line" />
                            </div>
-                           <div className="error_message">{errors.title?.message}</div>
+                           <div className="error_message">{errors?.title?.message}</div>
                         </StyledInput>
                      </div>
                      <div className="description">
@@ -223,7 +239,7 @@ const Forms = () => {
                                        isGroup
                                        defaultValues={item.type}
                                        value={item.type}
-                                       disabled={!item.focus}
+                                       disabled={!!item.key}
                                        options={columns}
                                     />
                                  )}
@@ -240,7 +256,7 @@ const Forms = () => {
                                                 <div className={`input_par ${item.focus ? `` : `blurred`} `}>
                                                    <input
                                                       name="value"
-                                                      // autoFocus={mainState.title && item.focus}
+                                                      autoFocus={item.focus && el.focus}
                                                       value={el.value}
                                                       onChange={(e) => selectOnChange(e.target.value, ind, index)}
                                                       placeholder="Гарчиг"
@@ -311,7 +327,6 @@ const Forms = () => {
                                        />
                                     </Tooltip>
                                  )}
-
                                  <div className="required">
                                     <label htmlFor="req" className="label">
                                        Заавал бөглөх
@@ -334,9 +349,15 @@ const Forms = () => {
                   <ButtonComponent onClick={() => Actions('add')} type="button" className="action_items">
                      <MdAddCircleOutline />
                   </ButtonComponent>
+                  {!isNew && <ButtonComponent onClick={() => setConfirm(true)} type="button" className="action_items">
+                     <AiOutlineDelete />
+                  </ButtonComponent>}
                </div>
             </div>
          </form>
+         <ModalComp title="Мэдээлэл устгах" open={confirm} onCancel={() => setConfirm(false)}>
+            <DeleteContent handle={deleteAction} modal={setConfirm} isLoading={isLoading} />
+         </ModalComp>
       </Container>
    );
 };
@@ -380,6 +401,9 @@ const Container = styled.div`
          height: 100%;
          position: sticky;
          top: 50px;
+         display:flex;
+         flex-direction:column;
+         gap:15px;
          .action_items {
             all: unset;
             cursor: pointer;

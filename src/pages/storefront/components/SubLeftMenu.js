@@ -23,20 +23,10 @@ const SubLeftMenu = ({ data }) => {
     }
   )
 
-  console.log(listCollection)
-
   useEffect(() => {
     setMenuData(() => {
       if (data.dynamicmenu) {
         return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
-        
-        // if(data.key === coretypes.ct){
-        //   return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
-        // }
-        // if(data.key === coretypes.ft){ //else === data.key === coretypes.ft 
-        //   return data
-        // }
-        // return data
       } else {
         return data
       }

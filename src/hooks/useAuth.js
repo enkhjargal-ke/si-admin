@@ -5,6 +5,9 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
 
+// import { Hub, Logger } from 'aws-amplify';
+// const logger = new Logger('My-Logger');
+
 Amplify.configure({ Auth: AwsConfigAuth });
 const authContext = createContext({});
 
@@ -40,6 +43,7 @@ export const ProvideAuth = ({ children }) => {
 
     useEffect(() => {
         setIsLoading(true)
+        
         Auth.currentAuthenticatedUser()
         .then((res) => {
             AfterSign(res)
@@ -117,7 +121,6 @@ export const ProvideAuth = ({ children }) => {
         {children}
     </authContext.Provider>;
 };
-
 
 export const setDate = () =>{
     var d = new Date();

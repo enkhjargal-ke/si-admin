@@ -49,6 +49,13 @@ const CollectionType = () => {
    });
 
    const navigate = useNavigate();
+
+   const resets = () => {
+      navigate(`/webspaces/${storeid}/collectiontype/new`);
+      setDataSource(initial);
+      setSelectedInp({ isOpen: false });
+   };
+
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
@@ -58,18 +65,17 @@ const CollectionType = () => {
             method: 'post',
             body: body,
          }),
+      onSuccess: () => {
+         useReFetch('collectiontype');
+         resets();
+      },
+      onSettled: () => useLoading(false),
    });
 
    const [dataSource, setDataSource] = useState(initial);
    const [modalOpen, setModalOpen] = useState(false);
    const [selectedInp, setSelectedInp] = useState({ isOpen: false });
    const [typeModal, setTypeModal] = useState(false);
-
-   const resets = () => {
-      navigate(`/webspaces/${storeid}/collectiontype/new`);
-      setDataSource(initial);
-      setSelectedInp({ isOpen: false });
-   };
 
    useEffect(() => {
       setDataSource({ _id: data?._id, ...data?._source });
@@ -106,13 +112,7 @@ const CollectionType = () => {
          name: dataSource.name,
          fields: dataSource.fields.map((item, index) => ({ required: false, order: index + 1, label: item.label, type: item.type })), // order - iig daraa zasna index + 1 iig
       };
-      mutate(newObj, {
-         onSuccess: () => {
-            useReFetch('collectiontype');
-            resets();
-         },
-         onSettled: () => useLoading(false),
-      });
+      mutate(newObj);
    };
    // usePrompt( 'Мэдээллээ хадаглана уу!', true );
 

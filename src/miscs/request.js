@@ -29,22 +29,27 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
                 res = await Axios({ url:urlPath, method:method, data:body??{}, headers: token.headers })
             }
 
-            if(restype === "elastic"){
-                if(res.data.statusCode === 200){
-                    return resolve?resolve(res.data?.data):res.data?.data
-                }else{
-                    messageAlert(res.message, 'error')
-                    return reject?reject(res):res.data
-                }
-            }else{
-                return resolve?resolve(res.data.data):res.data.data
-            }
+            // tur darsan
+            // if(restype === "elastic"){
+            //     if(res.data.statusCode === 200){
+            //         return resolve?resolve(res.data?.data):res.data?.data
+            //     }else{
+            //         messageAlert(res.message, 'error')
+            //         return reject?reject(res):res.data
+            //     }
+            // }else{
+            //     return resolve?resolve(res.data.data):res.data.data
+            // }
+
+            return resolve?resolve(res.data.data):res.data.data
+
         }catch(e){
             if(!Array.isArray(e.response?.data?.message)){
                 messageAlert(e.response?.data?.message, 'error')
             }
             if(restype === "elastic"){
                 messageAlert(e.message, 'error')
+                return reject?reject(e.response?.data):e
             }
             return reject?reject(e.response?.data):e
         }
