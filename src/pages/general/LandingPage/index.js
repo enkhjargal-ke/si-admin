@@ -29,7 +29,7 @@ const LandingPage = () => {
             <StoreCard setModalOpen={setModalOpen} add />
             {isLoading
                ? arr?.map((el, ind) => (
-                    <ImageCard disable_anim key={ind}>
+                    <ImageCard key={ind}>
                        <Skeleton.Node active>
                           {' '}
                           <img className="store_logo" src="/img/siro.svg" alt={`logo${el}`} />

@@ -9,12 +9,13 @@ import { useParams, NavLink } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { coretypes } from 'miscs/enums'
 import request from 'miscs/request'
+import { Skeleton } from 'antd';
 
 const SubLeftMenu = ({ data }) => {
   const { storeid } = useParams();
   const [menuData, setMenuData] = useState({});
  
-  const { isSuccess, isRefetching, data: listCollection = [] } = useQuery(
+  const { isSuccess, isRefetching, isLoading, data: listCollection = [] } = useQuery(
     {
       queryKey: [data.mainpath],
       enabled:!!data.mainpath,
@@ -33,12 +34,19 @@ const SubLeftMenu = ({ data }) => {
     })
   }, [data.path, isSuccess, isRefetching])
 
+  // console.log(data.key === coretypes.ft)
   return (
     <Container >
       <div className='header one_line'>{menuData?.name}</div>
       <div className='menu'>
         <ul className='menu_parent'>
           {menuData.subMenu?.map((El, ind) => <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
+          {/* {data.key === coretypes.ft && <div>add more</div>} */}
+          {isLoading && !!data.mainpath && <div className='loader'>
+            {[1,2,3,4,5,6].map((_,index)=>{
+              return <Skeleton.Input key={index} active size="small" shape="square" block />
+            })}
+          </div>}
         </ul>
       </div>
     </Container>
@@ -168,6 +176,13 @@ const Container = styled.nav`
     .menu_parent{
       a{
         text-decoration:none;
+      }
+      .loader{
+        padding:6px 25px 6px 25px;
+        display:flex;
+        flex-direction:column;
+        margin-top:18px;
+        gap:18px;
       }
     }
     .menu_item{

@@ -87,3 +87,6 @@ export const columns = [
 ];
 
 // [ stringInput, textArea, number, numberRange, point, date, dateRange, time, timeRange, dropdownSelect, dropdownSelectWithOption, radio, radioWithOption, checkbox, checkboxWithOption ]
+
+
+export const selectTypes = [ 'dropdownSelect', 'radio',  'checkbox' ]
