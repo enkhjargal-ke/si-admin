@@ -101,7 +101,7 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    border-radius: 5px;
    padding: 0px 6px 0px 0px;
    line-height: 1;
-   height: 40px;
+   height: 42px;
    gap: 8px;
    background-color: white;
    color: ${(props) => props.theme.lightTextColor};

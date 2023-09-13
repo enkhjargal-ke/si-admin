@@ -33,19 +33,19 @@ export const queryClient = new QueryClient({
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
-   <CookiesProvider>
-      <QueryClientProvider client={queryClient}>
-         <Router history={history}>
-            <ProvideAuth>
+   <ProvideAuth>
+      <CookiesProvider>
+         <QueryClientProvider client={queryClient}>
+            <Router history={history}>
                <ThemeProvider>
                   <Loading />
                   <Suspense fallback={<Loading load={true} />}>
                      <StoreRoute />
                   </Suspense>
                </ThemeProvider>
-            </ProvideAuth>
-         </Router>
-         <ReactQueryDevtools initialIsOpen={false} />
-      </QueryClientProvider>
-   </CookiesProvider>
+            </Router>
+            <ReactQueryDevtools initialIsOpen={false} />
+         </QueryClientProvider>
+      </CookiesProvider>
+   </ProvideAuth>
 );

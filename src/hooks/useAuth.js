@@ -2,9 +2,8 @@ import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
 import { useCookies } from 'react-cookie';
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import request from 'miscs/request';
-
+import { getJwt } from 'miscs/request';
+import axios from 'axios';
 // import { Hub, Logger } from 'aws-amplify';
 // const logger = new Logger('My-Logger');
 
@@ -22,17 +21,20 @@ export const useLoad = () => {
 export const ProvideAuth = ({ children }) => {
     const [ ,setCookie, removeCookie ] = useCookies(['jwt', 'webid']);
     const [ isAuthenticated, setIsAuthenticated ] = useState(false);
-    const { refetch } = useQuery({ queryKey:['userme'], queryFn: () => request({ mainUrl:window.urls.auth, url:`user/me` }), enabled:isAuthenticated })
     const [ user, setUser ] = useState(null)
     const [ isLoading, setIsLoading ]= useState(true)
+
+    const fetchMe = () =>{
+        axios.get(window.urls.auth + 'user/me',{ headers: { Authorization: `Bearer ${getJwt()}` } }).then(resMe=>{
+            setUser(resMe?.data?.data??null)
+            setIsLoading(false)
+        })
+    }
 
     const AfterSign = (res) => {
         setIsAuthenticated(true);
         setCookie('jwt', res.signInUserSession.accessToken.jwtToken, { path: '/', expires:setDate(365), domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
-        refetch().then(response =>{
-            setUser(response.data)
-            setIsLoading(false)
-        })
+        fetchMe()
     }
 
     const initialFunc = () => {
@@ -71,7 +73,7 @@ export const ProvideAuth = ({ children }) => {
 
     const signOut = async () => {
         try {
-            await Auth.signOut();
+            await Auth.signOut({ global: true });
             removeCookie('jwt', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
             removeCookie('webid', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
             initialFunc()

@@ -1,20 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Header from 'components/layouts/Header';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
+import  { Skeleton, zoomOut, fadeInUp, StyledSelectBody, StyledCard, BorderLeft, TopBorder } from "../components/Styles"
 import { BsDatabaseUp } from 'react-icons/bs';
 import { IoCopyOutline, IoClose } from 'react-icons/io5';
 import { MdAddCircleOutline } from 'react-icons/md';
 import SwitchComponent from 'components/library/Switch';
 import ButtonComponent from 'components/library/Button';
 import request, { useReFetch } from 'miscs/request';
-// import Loading from 'miscs/Loading';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AiOutlineDelete } from 'react-icons/ai';
-import { Tooltip, Skeleton } from 'antd';
+import { Tooltip } from 'antd';
 import SelectComponent from 'components/custom/Select';
-import { columns, StyledItem, selectTypes } from './SelectItems';
+import { columns, StyledItem, selectTypes } from '../components/SelectItems';
 import ModalComp from 'components/library/Modal';
 import DeleteContent from 'components/DeleteContent';
 
@@ -37,13 +37,17 @@ const Forms = () => {
 
    const resets = () => {
       navigate(`/webspaces/${storeid}/formtype/new`);
-      setCardlist([initalcard])
+      setCardlist([])
+      
       setValue('description', '')
       title.forEach((_, index)=>{
          let str = title.slice(0, index + 1)
          setTimeout(() => {
             setValue('title', str.join(''))
-         }, index * 90)
+         }, index * 70)
+         setTimeout(() =>{
+            setCardlist([initalcard])
+         },100)
       })
    };
 
@@ -192,16 +196,13 @@ const Forms = () => {
    return (
       <Container isNew={isNew}>
          <form form="submit" onSubmit={handleSubmit(saveAction)} onKeyDown={(e) => checkKeyDown(e)}>
-            {isNew && <Header className={!isNew ?`header_v2`:``} isLoading={isLoading} Icon={BsDatabaseUp} title="Форм удирдах" btntext="Хадгалах" htmlType="submit" />}
+            {isNew && <Header className={!isNew ?`header_v2`:``} isLoading={isLoading} Icon={BsDatabaseUp} title="Форм үүсгэх" btntext="Хадгалах" htmlType="submit" />}
             {/* <Header isLoading={isLoading} onClick={() => setModalOpen(true)} title="Форм үүсгэх" /> */}
             {/* {!isNew && isLoading && <Loading load />} */}
-            
 
             <div className="form_parent">
                <div className="card_sector">
-                  {!isNew && loading ? <ImageCard>
-                     <Skeleton.Node active />
-                  </ImageCard>:
+                  {!isNew && loading ? <Skeleton />:
                   <>
                      <StyledCard className="form_header">
                      <TopBorder />
@@ -228,7 +229,7 @@ const Forms = () => {
                               />
                               <div className="line" />
                            </div>
-                           <div className="error_message">{errors?.title?.message}</div>
+                           <div className="error_message">{errors?.title?.message} </div>
                         </StyledInput>
                      </div>
                      <div className="description">
@@ -432,29 +433,6 @@ const InputComponent = ({ item, onChangeContent, index }) =>{
    )
 }
 
-const cardWidth = `768px`;
-
-const zoomOut = keyframes`
-   0% { transform:scale(1); opacity:1; }
-   100% { transform:scale(0.9); opacity:0; }
-`;
-const fadeInUp = keyframes`
-   0% { transform:translateY(25px); opacity:0; }
-   100% { transform:translateY(0px); opacity:1; }
-`;
-
-const StyledCard = styled.div`
-   position: relative;
-   background-color: ${(props) => props.theme.boxBackground};
-   box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.141), 0 1px 3px 0 rgba(0, 0, 0, 0.122);
-   border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding: 30px;
-   display: flex;
-   flex-direction: column;
-   gap: 10px;
-   width: ${cardWidth};
-`;
-
 const Container = styled.div`
    ${props=>props.isNew ? `` : `padding-top:30px;`}
    .header_v2{
@@ -463,7 +441,7 @@ const Container = styled.div`
    .form_parent {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 15px;
       margin-bottom: 50px;
       .action_parent {
          background-color: ${(props) => props.theme.boxBackground};
@@ -511,7 +489,7 @@ const Container = styled.div`
          display: flex;
          flex-direction: column;
          align-items: center;
-         gap: 12px;
+         gap: 15px;
          transition: all 0.3s ease;
          .form_header {
             .title {
@@ -529,7 +507,6 @@ const Container = styled.div`
          .content_card {
             transition: all 0.3s ease;
             // transform: scale(0.98);
-            border: 1px solid transparent;
             &[data-state='closed'] {
                animation: ${zoomOut} 0.3s ease;
             }
@@ -542,8 +519,9 @@ const Container = styled.div`
 
             &[data-focused='true'] {
                // transform: scale(1);
+               box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.141), 0 1px 3px 0 rgba(0, 0, 0, 0.122);
                &:hover {
-                  border: 1px solid transparent;
+                  border: 1px solid ${(props) => props.theme.sectionBorderColor};
                }
             }
 
@@ -554,9 +532,10 @@ const Container = styled.div`
                .title {
                   font-size: ${(props) => props.theme.fs3};
                   font-weight: 500;
-                  width: calc(${cardWidth} - 50%);
+                  width:55%;
                }
                .action {
+                  height:100%;
                }
             }
             .content_body {
@@ -593,29 +572,9 @@ const Container = styled.div`
    }
 `;
 
-const TopBorder = styled.div`
-   border-top-left-radius: ${(props) => props.theme.halfBorderRadius};
-   border-top-right-radius: ${(props) => props.theme.halfBorderRadius};
-   height: 6px;
-   left: -1px;
-   top: -1px;
-   position: absolute;
-   width: calc(100% + 1px);
-   color: rgba(255, 255, 255, 1);
-   background-color: ${(props) => props.theme.mainColor};
-`;
-
-const BorderLeft = styled(TopBorder)`
-   border-radius: 0;
-   border-top-left-radius: ${(props) => props.theme.halfBorderRadius};
-   border-bottom-left-radius: ${(props) => props.theme.halfBorderRadius};
-   width: 6px;
-   height: calc(100% + 2px);
-   left: -1px;
-   top: -1px;
-`;
-
 const StyledInput = styled.div`
+   position:relative;
+   margin-bottom:14px;
    .input_par {
       position: relative;
       width: 100%;
@@ -665,11 +624,14 @@ const StyledInput = styled.div`
       }
    }
    .error_message {
-      font-size: 13px;
+      font-size: 12px;
+      font-weight:500;
       color: #dc3c1e;
       text-align: right;
       padding-top: 5px;
-      height: 12px;
+      position:absolute;
+      right:0;
+      top:100%;
    }
 `;
 
@@ -679,77 +641,3 @@ const StyledContent = styled(StyledItem)`
    padding-bottom: 18px;
 `;
 
-const StyledSelectBody = styled.div`
-   padding-bottom: 24px;
-   
-   .choice_items {
-      animation: ${fadeInUp} 0.4s ease;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      // padding: 12px 0px;
-      svg {
-         color: ${(props) => props.theme.lightTextColor};
-         font-size: 25px;
-      }
-      .ant-btn {
-         padding: 0px;
-         font-weight: 500;
-      }
-      .close_button {
-         all:unset;
-         cursor: pointer;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         border: 1px solid transparent;
-         border-radius: 50px;
-         height:100%;
-         margin-top:10px;
-         &:hover {
-            border: 1px solid ${(props) => props.theme.sectionBorderColor};
-         }
-      }
-      .hide {
-         opacity: 0;
-      }
-      .tag_svg {
-         height:100%;
-         display:flex;
-         align-items:center;
-         padding-top:10px;
-         svg {
-            opacity: 0.5;
-         }
-      }
-      .styled_input {
-         width: 100%;
-         input {
-            padding-top:22px;
-            background-color: transparent;
-            font-size:${(props) => props.theme.fs2};
-         }
-      }
-   }
-   .last_one{
-      padding-top:18px;  
-      .tag_svg {
-         padding-top:0px;
-      }
-   }
-`;
-
-
-const ImageCard = styled.div`
-   .ant-skeleton {
-      .ant-skeleton-image {
-         width: ${cardWidth};
-         height: 270px;
-         height:80vh;
-         border-radius: ${(props) => props.theme.halfBorderRadius};
-         svg{
-            display:none;
-         }
-      }
-   }
-`;

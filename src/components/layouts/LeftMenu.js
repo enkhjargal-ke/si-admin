@@ -84,7 +84,7 @@ const Content = (setPopover) => {
       const { success } = await signOut()
       if (success) {
         navigate('/', { replace: true })
-        // window.location.reload();
+        window.location.reload();
       }
     }
   }

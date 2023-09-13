@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import styled, { keyframes } from 'styled-components'
+import styled from 'styled-components'
 // import { PopoverStyle } from "components/layouts/LeftMenu"
 import { BsDot } from "react-icons/bs"
 // import { Popover } from 'antd'
@@ -138,14 +138,9 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
 //   )
 // }
 
-const animate = keyframes`
-    0% { transform:translateX(-40px); opacity:0;  }
-    100% { transform:translateX(0px); opacity:1; }
-`
-
 const Container = styled.nav`
   width:${props => props.theme.leftMenuWidth}px;
-  background-color: ${props => props.theme.boxBackground};
+  background-color: ${props => props.theme.bodyBackround};
   border-right: 1px solid ${props => props.theme.sectionBorderColor};
   display: flex;
   flex-direction: column;
@@ -153,7 +148,6 @@ const Container = styled.nav`
   height:100vh;
   max-height:100vh;
   overlfow-y:hidden;
-  animation:${animate} 0.2s ease;
   .header{
     padding:0px 24px;
     display:flex;
@@ -168,7 +162,6 @@ const Container = styled.nav`
     min-height:64px;
   }
   .menu{
-    animation:${animate} 0.5s ease;
     padding:20px 0px;
     flex: 1;
     max-height:calc(100% - 64px);
@@ -188,15 +181,15 @@ const Container = styled.nav`
     .menu_item{
       display:flex;
       align-items:center;
-      padding:6px 15px 6px 20px;
+      padding:10px 15px 10px 20px;
       cursor:pointer;
       gap:3px;
-      margin:18px 0px;
+      margin:14px 0px;
       border-right:0px solid ${props => props.theme.mainColor};
       transition:all 0.2s ease;
       .text{
         font-size:14px;
-        color: ${props => props.theme.lightTextColor};
+        color: ${props => props.theme.textColor};
         font-weight:500;
         line-height: normal;
       }
@@ -226,6 +219,7 @@ const Container = styled.nav`
     }
 
     .active_item{
+      background-color:${props => props.theme.lightMainColor};
       border-right:3px solid ${props => props.theme.mainColor};
       .text{
         font-weight:600;

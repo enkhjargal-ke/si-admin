@@ -157,7 +157,6 @@ const index = () => {
             tableData={tableData}
             setTableData={setTableData}
           />
-
       </div>
 
       <ModalComp

@@ -14,6 +14,8 @@ export const getJwt = () =>{
 }
 
 export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={}, restype }) => {
+    // const User = await Auth.currentAuthenticatedUser()
+    // console.log(User)
     const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), ...headerBody } }
 
     const fetch = async (resolve, reject) =>{
