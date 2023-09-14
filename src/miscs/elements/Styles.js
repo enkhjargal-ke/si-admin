@@ -56,9 +56,9 @@ export const ButtonStyle = styled.button`
 
 export const HeadTitle = styled.div`
    display: flex;
-   display: flex;
    justify-content: space-between;
    align-items: center;
+   gap:20px;
    padding: 34px 0px 40px 0px;
    .addition {
       display: flex;

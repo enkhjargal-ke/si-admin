@@ -16,14 +16,15 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
 
          {props.control ? (
             <Controller
-               {...props}
-               // ref={ref}
+               control={props.control}
+               rules={props.rules}
+               name={props.name}
                render={({ field }) => {
                   return (
                      <TooltipComp tooltip={props.tooltip}>
                         <InputComponent
-                           {...props}
                            status={props.error ? `error` : ``}
+                           {...props}
                            {...field}
                            onChange={(e) => {
                               if (props.onChange) {

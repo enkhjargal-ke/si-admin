@@ -1,6 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState } from 'react'
+import { useParams } from 'react-router-dom'
 import styled from 'styled-components'
+import { useQuery } from '@tanstack/react-query'
+import request from 'miscs/request'
 import  { StyledCard, TopBorder } from "../components/Styles"
+
+import { PieChart } from 'react-minimal-pie-chart';
+import Tabs from "components/custom/Tabs"
 
 
 const items = [
@@ -16,28 +22,36 @@ const items = [
   },
 ]
 
+
 const FormData = () => {
+  const { typeid } = useParams();
   const [ currentTab, setCurrentTab ] = useState('summary');
-  const [ activeBorder, setActiveBorder ] = useState({ width:0, offsetLeft:0 })
+  
+  const {
+    isLoading: loading,
+    // formData = {},
+ } = useQuery({
+    queryKey: ['formdata', typeid],
+    queryFn: () =>
+       request({
+          mainUrl: window.urls.elasticsearch,
+          url: `/formdata/${typeid}`,
+          // method: 'get',
+          restype: 'elastic',
+       }),
+    // enabled: !isNew,
+    onSuccess:(result) =>{
+      console.log(result, "--------------->")
+    },
+ });
 
   return (
     <Container>
       <div className='card_sector'>
-        {/* <Skeleton /> */}
         <StyledCard className='card_parent'>
           <TopBorder />
           <div className='title'>3 хариулт ирсэн</div>
-          {/* <div className='title'>hehehehe</div> */}
-          <div className='tabs'>
-            {items.map((item,index)=>{
-              return(
-                <Tabitems currentTab={currentTab} items={item} key={index} onChange={setCurrentTab} 
-                  setActiveBorder={setActiveBorder}
-                />
-              )
-            })}
-            <ActiveBorder {...activeBorder} className='active_line'/>
-          </div>
+          <Tabs activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
         </StyledCard>
         <div className='body_sector'>
             {items.find(item=>item.key ===currentTab)?.Component()}
@@ -49,31 +63,123 @@ const FormData = () => {
 
 export default FormData
 
-const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) =>{
-  const elementRef = useRef()
-
-  useEffect(() => {
-    if(currentTab === items.key){
-      const current = elementRef.current
-      setActiveBorder({ width: current.offsetWidth, offsetLeft: current.offsetLeft })
+const Container = styled.div`
+  padding-top:30px;
+  .card_sector{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    .card_parent{
+      padding-bottom:0px;
+      .title{
+        font-size: ${(props) => props.theme.xl};
+        font-size: ${(props) => props.theme.fs6};
+        color: ${(props) => props.theme.textColor};
+        margin-bottom:24px;
+      }
     }
-  }, [currentTab]);
+    .body_sector{
+      .select_body{
+        .chart_parent{
+          padding:25px;
+          width:300px;
+        }
+      }
+    }
+  }
+`
 
+const data = [
+  { title: 'One', value: 10, color: '#E38627' },
+  { title: 'Two', value: 15, color: '#C13C37' },
+  { title: 'Three', value: 20, color: '#6A2135' },
+]
+
+const Label = () =>{
   return(
-    <div onClick={()=>onChange(items.key)} className={`tab_item ${currentTab === items.key ? `active_tab` : ``}`}>
-      <div ref={elementRef}  className='text_item'>{items.label}</div>
-    </div>
+    <div>Heeey</div>
   )
 }
 
 const SummaryComp = () => {
+  const [selected, setSelected] = useState(null);
+  const [hovered, setHovered] = useState(undefined);
+  const lineWidth = 600;
+
+  const datas = data.map((entry, i) => {
+    if (hovered === i) {
+      return {
+        ...entry,
+        color: 'grey',
+      };
+    }
+    return entry;
+  });
+
   return(
-    <div className=''>
-      <StyledCard>
-        <div className='title'>SummaryComp</div>
-        <div className='title'>SummaryComp</div>
-      </StyledCard>
-  </div>
+    <StyledCard className='select_body'>
+      <div className='title'>SummaryComp</div>
+      <div className='title'>SummaryComp</div>
+      <div className='chart_parent'>
+        <PieChart
+          data={datas}
+          animate
+          // style={{ height: '100%', width:'100%' }}
+          // lengthAngle={-360}
+          animationDuration={500}
+          animationEasing="ease-out"
+          // label={(data) => `${data.dataEntry.value} %`}
+          label={({ x, y, dx, dy, dataEntry }) => (
+            <text
+              x={x}
+              y={y}
+              dx={dx}
+              dy={dy}
+              dominantBaseline="central"
+              textAnchor="middle"
+              style={{
+                fontSize: '5px',
+                fontFamily: 'sans-serif',
+              }}
+            >
+              {/* {Math.round(dataEntry.percentage) + '%'} */}
+              {/* {Math.round(dataEntry.value) + '%'} */}
+              {dataEntry.value}
+            </text>
+          )}
+          segmentsStyle={{ transition: 'stroke .3s', cursor: 'pointer' }}
+          radius={50 - 7}
+          segmentsShift={(index) => (index === selected ? 7 : 0.5)}
+          labelStyle={{
+            fontSize: "10px",
+            fontColor: "FFFFFA",
+            fontWeight: "600",
+          }}
+          // lineWidth={50} // border-width
+          onClick={(event, index) =>{
+            // console.log(e, "e------->")
+            // console.log(segmentIndex, "segmentIndex------->")
+            setSelected(index === selected ? undefined : index);
+          }}
+
+          onMouseOver={(_, index) => {
+            setHovered(index);
+          }}
+          onMouseOut={() => {
+            setHovered(undefined);
+          }}
+
+          // onKeyDown={(e, segmentIndex) =>{
+          //   console.log(e, "e------->")
+          //   console.log(segmentIndex, "segmentIndex------->")
+          // }}
+          center={[50, 50]}
+        />;
+      </div>
+      
+    </StyledCard>
   )
 }
 
@@ -88,57 +194,3 @@ const DetailComp = () => {
   )
 }
 
-const ActiveBorder = styled.div`
-  position:absolute;
-  bottom:0;
-  height:3px;
-  background-color:${props=>props.theme.mainColor};
-  width:${props=>props.width}px;
-  left:${props=>props.offsetLeft}px;
-  transition:all 0.2s ease;
-  border-radius: 3px 3px 0px 0px;
-`
-
-const Container = styled.div`
-  padding-top:30px;
-  .card_sector{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    transition: all 0.3s ease;
-    .card_parent{
-      padding-bottom:0px;
-      .tabs{
-        position:relative;
-        display:flex;
-        justify-content:space-evenly;
-        // gap:30px;
-        .tab_item{
-          cursor:pointer;
-          line-height:46px;
-          font-weight:500;
-          font-size:${(props) => props.theme.fs2};
-          color: ${(props) => props.theme.textColor};
-          user-select:none;
-          width:50%;
-          display:flex;
-          justify-content:center;
-          border-radius: 6px 6px 0px 0px;
-          &:hover{
-            background-color:${props=>props.theme.inputBackground};
-          }
-        }
-        .active_tab{
-          color: ${(props) => props.theme.mainColor};
-        }
-      }
-      .title{
-        font-size: ${(props) => props.theme.xl};
-        font-size: ${(props) => props.theme.fs6};
-        color: ${(props) => props.theme.textColor};
-        margin-bottom:24px;
-      }
-    }
-  }
-`

@@ -11,7 +11,7 @@ import Table from "components/Table"
 import SelectColor from './SelectColor'
 import { MailOutlined } from '@ant-design/icons';
 // import Menu from "components/library/Menu"
-import { Tabs } from 'antd';
+import Tabs from 'components/custom/Tabs'
 import MainConfig from './MainConfig'
 import SelectFont from './SelectFont'
 
@@ -40,7 +40,7 @@ const Index = (props) => {
     <Container>
       <HeadTitle><div className='text'>{props.name}</div></HeadTitle>
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
-      <Tabs size="small" defaultActiveKey={current} items={items} onChange={onChange} />
+      <Tabs size="small" activeKey={current} items={items} onChange={onChange} />
       {current === "mainconfig" 
       ? <MainConfig parentData={data} isSuccess={isSuccess} /> 
       : <>

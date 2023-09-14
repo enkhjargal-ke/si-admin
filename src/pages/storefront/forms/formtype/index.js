@@ -31,15 +31,15 @@ const Forms = () => {
    const navigate = useNavigate();
    const { typeid, storeid } = useParams();
    const isNew = typeid === 'new'
-   const [ confirm, setConfirm ] = useState(false);
+   const [ confirm, setConfirm ] = useState({ isOpen:false });
    const [cardlist, setCardlist] = useState([initalcard]);
    const {  watch, register, formState: { errors }, setValue, handleSubmit, reset, setError, clearErrors } = useForm({ defaultValues: initial });
 
    const resets = () => {
       navigate(`/webspaces/${storeid}/formtype/new`);
       setCardlist([])
-      
       setValue('description', '')
+      
       title.forEach((_, index)=>{
          let str = title.slice(0, index + 1)
          setTimeout(() => {
@@ -125,9 +125,21 @@ const Forms = () => {
       }
    };
 
-   const deleteAction = () =>{
+   const rowDelete = (key) =>{
+      setCardlist((prev) =>
+         prev.map((item, ind) => (key !== ind ? (prev.length === 2 ? { ...item, focus: true } : item) : { ...item, closed: true }))
+      );
+      setTimeout(() => setCardlist((prev) => prev.filter((_, ind) => key !== ind)), 290);
+   }
+
+   const deleteAction = (type, key) =>{
+      if (type === "row"){
+         rowDelete(key)
+         setConfirm({ isOpen:false })
+         return
+      }
       mutate({ url:`?id=${typeid}`, method:'delete', data:{} })
-      setConfirm(false)
+      setConfirm({ isOpen:false })
    }
 
    const onChange = (name, value, /* type */) => {
@@ -136,17 +148,10 @@ const Forms = () => {
       // }
       setValue(name, value);
    };
-
+  
    const onChangeContent = (name, value, key) => {
-      // const selectType = columns.find((el) => el.value === value)?.group === 'select';
-      if (name === 'delete') {
-         setCardlist((prev) =>
-            prev.map((item, ind) => (key !== ind ? (prev.length === 2 ? { ...item, focus: true } : item) : { ...item, closed: true }))
-         );
-         setTimeout(() => setCardlist((prev) => prev.filter((_, ind) => key !== ind)), 290);
-         return;
-      }
-
+      if (name === 'delete') return rowDelete(key)
+         
       setCardlist((prev) =>
          // prev.map((item, ind) => (key === ind ? { ...item, [name]: value, choice: selectType ? initialchoice : [] } : item))
          prev.map((item, ind) => (key === ind ? { ...item, [name]: value } : item))
@@ -354,7 +359,7 @@ const Forms = () => {
                                  {(index !== 0 || cardlist.length > 1) && (
                                     <Tooltip title="Устгах">
                                        <ButtonComponent
-                                          onClick={() => onChangeContent('delete', null, index)}
+                                          onClick={() => item.key ? setConfirm({ isOpen:true, index:index }) : onChangeContent('delete', null, index)}
                                           icon={<AiOutlineDelete />}
                                           type="default"
                                           className="action_button"
@@ -391,13 +396,13 @@ const Forms = () => {
                   </Tooltip>
                   
                   {!isNew &&<Tooltip title="Устгах" placement='right'>
-                     <ButtonComponent loading={isLoading} onClick={() => setConfirm(true)} icon={<AiOutlineDelete />} htmlType="button" className="action_items" />
+                     <ButtonComponent loading={isLoading} onClick={() => setConfirm({ isOpen:true })} icon={<AiOutlineDelete />} htmlType="button" className="action_items" />
                   </Tooltip> }
                </div>
             </div>
          </form>
-         <ModalComp title="Мэдээлэл устгах" open={confirm} onCancel={() => setConfirm(false)}>
-            <DeleteContent handle={deleteAction} modal={setConfirm} isLoading={isLoading} />
+         <ModalComp title="Мэдээлэл устгах" open={confirm.isOpen} onCancel={() => setConfirm({ isOpen:false })}>
+            <DeleteContent handle={()=> confirm.index ? deleteAction('row', confirm.index) : deleteAction()} modal={e=>setConfirm({ isOpen:e })} isLoading={isLoading} />
          </ModalComp>
       </Container>
    );

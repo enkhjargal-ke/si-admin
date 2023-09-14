@@ -1,6 +1,6 @@
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
-import SkeletonComp from 'components/library/Skeleton';
+import SkeletonComp from 'components/custom/Skeleton';
 
 export const cardWidth = `768px`;
 

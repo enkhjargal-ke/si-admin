@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 // import { queryClient } from "index"
 import request from 'miscs/request';
 import { QueueAnimate } from 'miscs/Animated';
-import Skeleton from 'antd/es/skeleton';
+import Skeleton from 'components/custom/Skeleton';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
@@ -14,7 +14,7 @@ import { FiMoreHorizontal } from 'react-icons/fi';
 import AddCard from 'components/AddCard';
 
 let arr = [];
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 6; i++) {
    arr.push(i);
 }
 
@@ -28,14 +28,7 @@ const LandingPage = () => {
          <QueueAnimate className="store_list_parent" type="fadeInUp">
             <StoreCard setModalOpen={setModalOpen} add />
             {isLoading
-               ? arr?.map((el, ind) => (
-                    <ImageCard key={ind}>
-                       <Skeleton.Node active>
-                          {' '}
-                          <img className="store_logo" src="/img/siro.svg" alt={`logo${el}`} />
-                       </Skeleton.Node>
-                    </ImageCard>
-                 ))
+               ? arr?.map((ind) => <Skeleton key={ind} width="270px" height="270px" />)
                : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} />)}
          </QueueAnimate>
          <Modal title="Шинэ сайт үүсгэх" onCancel={() => setModalOpen(false)} open={modalOpen} footer={null}>
@@ -46,19 +39,6 @@ const LandingPage = () => {
 };
 
 export default LandingPage;
-
-const ImageCard = styled.div`
-   .ant-skeleton {
-      .ant-skeleton-image {
-         width: 270px;
-         height: 270px;
-         border-radius: ${(props) => props.theme.borderRadius};
-         store_logo {
-            width: 100%;
-         }
-      }
-   }
-`;
 
 const Container = styled.div`
    padding-bottom: 60px;

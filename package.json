@@ -24,6 +24,7 @@
     "react-hot-toast": "^2.4.1",
     "react-icons": "^4.9.0",
     "react-image-crop": "^10.1.5",
+    "react-minimal-pie-chart": "^8.4.0",
     "react-router-dom": "^6.11.2",
     "react-scripts": "5.0.1",
     "siro-media-library": "^0.2.91",

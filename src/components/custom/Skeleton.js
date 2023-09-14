@@ -1,0 +1,22 @@
+import React from 'react'
+import styled, { keyframes } from 'styled-components'
+
+const Skeleton = ({ width, height }) => <StyledSkeleton width={width} height={height} />
+
+export default Skeleton
+
+const loading = keyframes`
+    to {
+      background-position-x: -400%;
+    }
+`
+
+const StyledSkeleton = styled.div`
+    border-radius:8px;
+    background: linear-gradient(90deg, rgba(50, 50, 77, 0.06) 25%, rgba(50, 50, 77, 0.15) 37%, rgba(50, 50, 77, 0.06) 63%);
+    background-size: 400% 100%;
+    animation: 2.5s ${loading} ease-in-out infinite;
+    width:${props=>props.width??`100%`};
+    height:${props=>props.height??`24px`};
+`
+

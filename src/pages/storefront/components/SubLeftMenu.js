@@ -6,28 +6,41 @@ import { BsDot } from "react-icons/bs"
 import { RiAddLine } from "react-icons/ri"
 // import { FaExternalLinkAlt } from "react-icons/fa"
 import { useParams, NavLink } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueries } from '@tanstack/react-query'
 import { coretypes } from 'miscs/enums'
 import request from 'miscs/request'
-import { Skeleton } from 'antd';
+import Skeleton from 'components/custom/Skeleton'
 
 const SubLeftMenu = ({ data }) => {
-  const { storeid } = useParams();
+  const { storeid, typeid } = useParams();
   const [menuData, setMenuData] = useState({});
  
-  const { isSuccess, isRefetching, isLoading, data: listCollection = [] } = useQuery(
+  const { isSuccess, isRefetching, isLoading, data: listdata = [] } = useQuery(
     {
       queryKey: [data.mainpath],
       enabled:!!data.mainpath,
-      // queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/listCollection`, method: "post", restype:"elastic" })
       queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: data.fetchpath, method: "post", restype:"elastic" })
     }
   )
 
+  const formdataCount = useQueries({
+    enabled:data.mainpath === coretypes.ft,
+    queries: (listdata ?? []).map(item=>{
+      return {
+        queryKey: ['formdata_count', item._id],
+        queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/formdata/count/${item._id}`, restype:"elastic" })
+      }
+    })
+  })
+
+  console.log(formdataCount, "------->formdataCount")
+  // console.log(countData, "----------->")
+  // console.log(typeid, "---------->")
+
   useEffect(() => {
     setMenuData(() => {
       if (data.dynamicmenu) {
-        return { ...data, subMenu: [ ...data.subMenu, ...listCollection ] }
+        return { ...data, subMenu: [ ...data.subMenu, ...listdata ] }
       } else {
         return data
       }
@@ -41,10 +54,10 @@ const SubLeftMenu = ({ data }) => {
       <div className='menu'>
         <ul className='menu_parent'>
           {menuData.subMenu?.map((El, ind) => <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
-          {/* {data.key === coretypes.ft && <div>add more</div>} */}
+          
           {isLoading && !!data.mainpath && <div className='loader'>
             {[1,2,3,4,5,6].map((_,index)=>{
-              return <Skeleton.Input key={index} active size="small" shape="square" block />
+              return <Skeleton key={index} />
             })}
           </div>}
         </ul>

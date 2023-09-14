@@ -1,0 +1,80 @@
+import React, { useState, useEffect, useRef } from 'react'
+import styled from 'styled-components'
+
+const Tabs = ({ items, activeKey, onChange, className, fill }) => {
+  const [ activeBorder, setActiveBorder ] = useState({ width:0, offsetLeft:0 })
+  return (
+    <StyledTabs className={className} fill={fill?'true':null}>
+        {items.map((item,index)=>{
+            return(
+            <Tabitems currentTab={activeKey} items={item} key={index} onChange={onChange} 
+                setActiveBorder={setActiveBorder}
+            />
+            )
+        })}
+        <ActiveBorder {...activeBorder} fill={fill?'true':null} className='active_line'/>
+    </StyledTabs>
+  )
+}
+
+export default Tabs
+
+const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) =>{
+    const elementRef = useRef()
+
+    useEffect(() => {
+        if(currentTab === items.key){
+        const current = elementRef.current
+        setActiveBorder({ width: current.offsetWidth, offsetLeft: current.offsetLeft })
+        }
+    }, [currentTab]);
+
+    return(
+        <button onClick={()=>onChange(items.key)} className={`tab_item ${currentTab === items.key ? `active_tab` : ``}`}>
+            <div ref={elementRef}  className='text_item'>{items.label}</div>
+        </button>
+    )
+}
+
+const StyledTabs = styled.div`
+    position:relative;
+    display:flex;
+    gap: ${props=>props.fill?`0px`:`30px`};
+    margin-bottom:${props=>props.fill?`0px`:`20px`};
+    .tab_item{
+      all:unset;
+      cursor:pointer;
+      line-height:46px;
+      font-weight:500;
+      font-size:${(props) => props.theme.fs2};
+      color: ${(props) => props.theme.textColor};
+      user-select:none;
+      display:flex;
+      justify-content:center;
+      flex-grow: ${props=>props.fill?`1`:`0`};
+      border-radius: 6px 6px 0px 0px;
+      &:focus{
+        background-color:${props=>props.theme.inputBackground};
+      }
+      .text_item{
+        padding:0px 8px;
+      }
+      &:hover{
+        background-color:${props=>props.theme.inputBackground};
+      }
+    }
+    .active_tab{
+      color: ${(props) => props.theme.mainColor};
+    }
+`
+
+const ActiveBorder = styled.div`
+  position:absolute;
+  bottom:0;
+  height: ${props=>props.fill?`3px`:`2px`};
+  background-color:${props=>props.theme.mainColor};
+  width:${props=>props.width}px;
+  left:${props=>props.offsetLeft}px;
+  transition:all 0.2s ease;
+  border-radius: 3px 3px 0px 0px;
+`
