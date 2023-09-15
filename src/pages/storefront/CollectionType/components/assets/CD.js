@@ -39,6 +39,7 @@ export const tableAddition = {
    updatedAt: { title: 'Өөрчилсөн огноо', key: 'updatedAt', type:'date', render: (item) => item?.slice(0, 10), ellipsis: true },
    status: { title: 'Төлөв', key: 'status', type:'text', render: (item) => Status({ status:item, rendertype:'status' }), width: `100px`, },
 };
+
 {
    /* <span>
    {roles.map((item, ind) => {
@@ -51,6 +52,7 @@ export const tableAddition = {
    })}
 </span>; */
 }
+
 export default {
    text: {
       Component: TextInput,
@@ -100,4 +102,3 @@ export default {
       defaultValue: false,
    },
 };
-

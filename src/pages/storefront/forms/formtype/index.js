@@ -11,6 +11,7 @@ import ButtonComponent from 'components/library/Button';
 import request, { useReFetch } from 'miscs/request';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { coretypes } from 'miscs/enums';
 import { AiOutlineDelete } from 'react-icons/ai';
 import { Tooltip } from 'antd';
 import SelectComponent from 'components/custom/Select';
@@ -39,7 +40,7 @@ const Forms = () => {
       navigate(`/webspaces/${storeid}/formtype/new`);
       setCardlist([])
       setValue('description', '')
-      
+
       title.forEach((_, index)=>{
          let str = title.slice(0, index + 1)
          setTimeout(() => {
@@ -55,7 +56,7 @@ const Forms = () => {
       isLoading: loading,
       // formData = {},
    } = useQuery({
-      queryKey: ['formtype', typeid],
+      queryKey: [coretypes.ft, typeid],
       queryFn: () =>
          request({
             mainUrl: window.urls.elasticsearch,
@@ -94,7 +95,6 @@ const Forms = () => {
       // onSettled:() => useLoading(false) 
    });
 
-
    const saveAction = (data) => {
       const withError = cardlist.map(item=> {
          if(!item.label || item.label === ""){
@@ -108,7 +108,6 @@ const Forms = () => {
          }
       }).filter(item=>!item.delete)
      
-
       const countErr = withError.filter(item => item.error)
 
       if(countErr.length > 0){

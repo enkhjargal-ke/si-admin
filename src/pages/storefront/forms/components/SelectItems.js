@@ -90,3 +90,41 @@ export const columns = [
 
 
 export const selectTypes = [ 'dropdownSelect', 'radio',  'checkbox' ]
+
+const customRender = (item) =>{
+   return <div>{item}</div>
+}
+
+export const tableColumns = {
+   stringInput: {
+      ellipsis: true,
+      className:"min_width_text",
+   },
+   textArea: {
+      ellipsis: true,
+      className: 'min_width_text',
+      
+   },
+   checkbox: {
+      ellipsis: true,
+      render: (item) => customRender(item)
+   },
+   radio: {
+      ellipsis: true,
+      render: (item) => customRender(item)
+   },
+   dropdownSelect: {
+      ellipsis: true,
+      render: (item) => customRender(item)
+   },
+   number: {
+      ellipsis: true,
+      className: 'flex_right',
+      render: (item) => customRender(item)
+   },
+   date: {
+      ellipsis: true,
+      className: 'flex_right',
+      render: (item) => customRender(item)
+   },
+};

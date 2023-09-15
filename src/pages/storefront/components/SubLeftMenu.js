@@ -6,60 +6,50 @@ import { BsDot } from "react-icons/bs"
 import { RiAddLine } from "react-icons/ri"
 // import { FaExternalLinkAlt } from "react-icons/fa"
 import { useParams, NavLink } from 'react-router-dom'
-import { useQuery, useQueries } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { coretypes } from 'miscs/enums'
 import request from 'miscs/request'
 import Skeleton from 'components/custom/Skeleton'
 
+// formtype bolon collectiontype oor data tai irj baigaa pagination etc
 const SubLeftMenu = ({ data }) => {
-  const { storeid, typeid } = useParams();
+  const { storeid } = useParams();
   const [menuData, setMenuData] = useState({});
- 
-  const { isSuccess, isRefetching, isLoading, data: listdata = [] } = useQuery(
+
+  const { isLoading } = useQuery(
     {
       queryKey: [data.mainpath],
       enabled:!!data.mainpath,
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: data.fetchpath, method: "post", restype:"elastic" })
+      queryFn: () => request({ 
+        mainUrl: window.urls.elasticsearch, url: data.fetchpath, method: "post", restype:"elastic",
+        body: { pagination: { size: 50, number: 0 } },
+     }),
+      onSuccess:(resdata) =>{
+        let arraydata = data.mainpath === coretypes.ft ? resdata?.data : resdata
+        setMenuData(() => ({ ...data, subMenu: [ ...data.subMenu, ...arraydata] }) )
+      }
     }
   )
 
-  const formdataCount = useQueries({
-    enabled:data.mainpath === coretypes.ft,
-    queries: (listdata ?? []).map(item=>{
-      return {
-        queryKey: ['formdata_count', item._id],
-        queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/formdata/count/${item._id}`, restype:"elastic" })
-      }
-    })
-  })
-
-  console.log(formdataCount, "------->formdataCount")
-  // console.log(countData, "----------->")
-  // console.log(typeid, "---------->")
+  // body:{ pagination: { size:0, number:1 } }, 
 
   useEffect(() => {
-    setMenuData(() => {
-      if (data.dynamicmenu) {
-        return { ...data, subMenu: [ ...data.subMenu, ...listdata ] }
-      } else {
-        return data
-      }
-    })
-  }, [data.path, isSuccess, isRefetching])
+    if(!data.mainpath) return setMenuData(data)
+  }, [data.path])
 
-  // console.log(data.key === coretypes.ft)
   return (
     <Container >
       <div className='header one_line'>{menuData?.name}</div>
+      {/* <h1 onClick={()=>useReFetch('formtype')}>hehehehe</h1> */}
       <div className='menu'>
         <ul className='menu_parent'>
-          {menuData.subMenu?.map((El, ind) => <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
+          { (!isLoading || !data.mainpath) && menuData.subMenu?.map((El, ind) => <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
           
           {isLoading && !!data.mainpath && <div className='loader'>
             {[1,2,3,4,5,6].map((_,index)=>{
               return <Skeleton key={index} />
             })}
-          </div>}
+          </div> }
         </ul>
       </div>
     </Container>
@@ -78,7 +68,8 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
         to={`/webspaces/${storeid}/${parentPath}/${Data._id}`}
         className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`}
       >
-        <BsDot /><span className='text'>{parentdata.key === coretypes.ct ? Data?._source?.name:Data?._source?.title}</span>
+        <BsDot />
+        <span className='text one_line'>{parentdata.key === coretypes.ct ? Data?._source?.name:Data?._source?.title}</span>
       </NavLink>
     )
   }
@@ -197,9 +188,14 @@ const Container = styled.nav`
       padding:10px 15px 10px 20px;
       cursor:pointer;
       gap:3px;
+      position:relative;
       margin:14px 0px;
       border-right:0px solid ${props => props.theme.mainColor};
       transition:all 0.2s ease;
+      .items{
+        display:flex;
+        align-items:center;
+      }
       .text{
         font-size:14px;
         color: ${props => props.theme.textColor};

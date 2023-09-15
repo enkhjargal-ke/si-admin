@@ -31,7 +31,10 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) =>{
 
     return(
         <button onClick={()=>onChange(items.key)} className={`tab_item ${currentTab === items.key ? `active_tab` : ``}`}>
-            <div ref={elementRef}  className='text_item'>{items.label}</div>
+            <div ref={elementRef}  className='text_item'>
+              {/* {items.label} */}
+              {items?.labelRender ?? items.label}
+            </div>
         </button>
     )
 }

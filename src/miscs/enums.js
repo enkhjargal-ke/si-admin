@@ -45,7 +45,7 @@ export const booleanType = Object.freeze({
 
 export const coretypes = Object.freeze({
    ct:'collection',
-   ft:'form'
+   ft:'formtype'
 })
 
 import { lazy } from "react"
@@ -65,11 +65,11 @@ export const CoreDynamic = Object.freeze({
    },
    [coretypes.ft]: {
       key: coretypes.ft,
-      mainpath: 'formtype',
+      mainpath: coretypes.ft,
       fetchpath: '/form',
       dynamicmenu: true,
       tabs: [
-         { label: 'Форм удирдах', key: 'formtype' },
+         { label: 'Форм удирдах', key: coretypes.ft },
          { label: 'Форм дата', key: 'formdata' },
       ],
       sub: { name: 'Форм үүсгэх', path: '', Component:PushRoute },
