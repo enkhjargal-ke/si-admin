@@ -75,6 +75,7 @@ const EnterNewPassword = ({ current }) => {
          <TextInput
             control={control}
             name="phoneNumber"
+            label="Утасны дугаар"
             rules={{
                required: 'Утасны дугаараа оруулна уу',
                ...validPhoneNum
@@ -91,6 +92,7 @@ const EnterNewPassword = ({ current }) => {
          
          <InputPassword
             control={control}
+            label="Шинэ нууц үг"
             name="password"
             rules={{
                required: true,
@@ -103,6 +105,7 @@ const EnterNewPassword = ({ current }) => {
          <InputPassword
             control={control}
             name="passwordrepeat"
+            label="Шинэ нууц үг давтах"
             rules={{
                required: 'Нууц үгээ давтаж оруулна уу',
                validate: (value, { password }) => (value !== password ? 'Нууц үг адил биш байна' : null),
@@ -111,7 +114,7 @@ const EnterNewPassword = ({ current }) => {
             placeholder="Нууц үг давтах"
          />
          <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">
-            Нэг удаагийн код авах
+            Шинэ нууц үгээ оруулах
          </Button>
       </form>
    );

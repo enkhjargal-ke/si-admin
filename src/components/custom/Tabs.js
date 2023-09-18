@@ -30,7 +30,7 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) =>{
     }, [currentTab]);
 
     return(
-        <button onClick={()=>onChange(items.key)} className={`tab_item ${currentTab === items.key ? `active_tab` : ``}`}>
+        <button disabled={items.disabled} onClick={()=>onChange(items.key)} className={`tab_item ${items.disabeld?`disabled`:``} ${currentTab === items.key ? `active_tab` : ``}`}>
             <div ref={elementRef}  className='text_item'>
               {/* {items.label} */}
               {items?.labelRender ?? items.label}
@@ -68,6 +68,9 @@ const StyledTabs = styled.div`
     }
     .active_tab{
       color: ${(props) => props.theme.mainColor};
+    }
+    .disabled{
+      opacity:0.6;
     }
 `
 

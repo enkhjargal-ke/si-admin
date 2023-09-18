@@ -22,11 +22,9 @@ const SubLeftMenu = ({ data }) => {
       enabled:!!data.mainpath,
       queryFn: () => request({ 
         mainUrl: window.urls.elasticsearch, url: data.fetchpath, method: "post", restype:"elastic",
-        body: { pagination: { size: 50, number: 0 } },
      }),
       onSuccess:(resdata) =>{
-        let arraydata = data.mainpath === coretypes.ft ? resdata?.data : resdata
-        setMenuData(() => ({ ...data, subMenu: [ ...data.subMenu, ...arraydata] }) )
+        setMenuData(() => ({ ...data, subMenu: [ ...data.subMenu, ...resdata] }) )
       }
     }
   )

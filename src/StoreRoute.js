@@ -5,7 +5,7 @@ import ChildWrap from 'pages/storefront/components/ChildWrap';
 const LandingPage = React.lazy(() => import('pages/general/LandingPage'));
 const ProfilePage = React.lazy(() => import('pages/general/ProfilePage'));
 const Plan = React.lazy(() => import('pages/general/PlanPage/index'));
-const Signin = React.lazy(() => import('pages/_auth/Signin'));
+import Signin from 'pages/_auth/Signin';
 const Signup = React.lazy(() => import('pages/_auth/Signup'));
 const ChangePasswordPage = React.lazy(() => import('pages/_auth/ChangePassword'));
 import CollectionTabHeader from 'pages/storefront/CollectionType/components/CollectionTabHeader';

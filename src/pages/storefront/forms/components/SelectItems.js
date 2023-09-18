@@ -4,6 +4,7 @@ import { MdShortText, MdRadioButtonChecked, MdOutlineArrowDropDownCircle } from 
 import { BsCalendar2Date, BsTextParagraph } from 'react-icons/bs';
 import { BiCheckSquare } from 'react-icons/bi';
 import { PiListNumbers } from 'react-icons/pi';
+import { DateRender, Comma } from 'miscs/utility/CellRenders';
 
 const SelectItems = ({ value, label }) => {
    return (
@@ -92,8 +93,38 @@ export const columns = [
 export const selectTypes = [ 'dropdownSelect', 'radio',  'checkbox' ]
 
 const customRender = (item) =>{
-   return <div>{item}</div>
+   return <StyleStatus>{item.value}</StyleStatus>
 }
+
+const StyleStatus = styled.span`
+   background-color: ${(props) => props.theme.lightMainColor};
+   padding: 5px 8px;
+   border-radius: 5px;
+   border: 1px solid ${(props) => props.theme.sectionBorderColor};
+   color: ${(props) => props.theme.mainColor};
+   font-size: 10px;
+   font-weight: 500;
+`;
+
+const cellCheck = (item) =>{
+   return <StyledCheck>
+      {item?.map((item,index)=>{
+         return(
+            <StyleStatus key={index} className='items'>{item.value}</StyleStatus>
+         )
+      })}
+   </StyledCheck>
+}
+
+const StyledCheck = styled.div`
+   display:flex;
+   gap 10px;
+`
+
+export const tableAddition = {
+   createdAt: { title: 'Оруулсан огноо', key: 'createdAt', type:'date', render: (item) => item?.slice(0, 10), ellipsis: true },
+};
+
 
 export const tableColumns = {
    stringInput: {
@@ -105,26 +136,28 @@ export const tableColumns = {
       className: 'min_width_text',
       
    },
+
    checkbox: {
       ellipsis: true,
-      render: (item) => customRender(item)
+      render: (item) => cellCheck(item)
    },
    radio: {
+      className:"center",
       ellipsis: true,
       render: (item) => customRender(item)
    },
    dropdownSelect: {
+      className:"center",
       ellipsis: true,
       render: (item) => customRender(item)
    },
    number: {
       ellipsis: true,
       className: 'flex_right',
-      render: (item) => customRender(item)
+      render: (item) => Comma(item)
    },
    date: {
       ellipsis: true,
-      className: 'flex_right',
-      render: (item) => customRender(item)
+      render: (item) => DateRender(item)
    },
 };

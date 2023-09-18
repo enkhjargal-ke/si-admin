@@ -1,38 +1,56 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 import  { StyledCard, TopBorder } from "../components/Styles"
+import List from "pages/storefront/forms/formdata/ListFormdata"
 import Summary from './Summary'
+import Detail from './Detail'
 // import { PieChart } from 'react-minimal-pie-chart';
 import Tabs from "components/custom/Tabs"
-
-
-const items = [
-  {
-    label: 'Хураангуй',
-    key: 'summary',
-    Component: (props) => <Summary {...props} />
-  },
-  {
-    label: 'Дэлгэрэнгүй',
-    key: 'detail',
-    Component: (props) => <DetailComp {...props} />
-  },
-]
+import { useParams } from 'react-router-dom';
+import { coretypes } from 'miscs/enums';
+import request from 'miscs/request';
+import { useQuery } from '@tanstack/react-query';
 
 
 const FormData = () => {
+  const { typeid } = useParams();
+  const [selected, setSelected] = useState({});
   const [ currentTab, setCurrentTab ] = useState('summary');
 
+  const {
+    isError,
+    data:formData,
+ } = useQuery({
+    queryKey: [coretypes.ft, typeid],
+    queryFn: () =>
+       request({
+          mainUrl: window.urls.elasticsearch,
+          url: `/form?id=${typeid}`,
+          method: 'get',
+          restype: 'elastic',
+       }),
+ });
+
+  const setSelect = (props) => {
+    setSelected(props)
+    setCurrentTab('detail')
+  }
+
+  if(isError) return <div>Серверийн алдаа!!!</div>
+ // 2 tab tai rout iig ijil comp solidog bolgo 
   return (
     <Container>
       <div className='card_sector'>
         <StyledCard className='card_parent'>
           <TopBorder />
-          <div className='title'>3 хариулт ирсэн</div>
+          <div className='title'>
+            <div className='text'>{formData?._source?.title}</div>
+            <div className='count'>Нийт - {formData?._source?.fields?.length}</div>
+          </div>
           <Tabs activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
         </StyledCard>
         <div className='body_sector'>
-            {items.find(item=>item.key ===currentTab)?.Component({ })}
+            {items.find(item=>item.key ===currentTab)?.Component({ setSelect, selected, formData })}
         </div>
       </div>
     </Container>
@@ -42,7 +60,7 @@ const FormData = () => {
 export default FormData
 
 const Container = styled.div`
-  padding-top:30px;
+  padding-top:10px;
   .card_sector{
     display: flex;
     flex-direction: column;
@@ -50,12 +68,21 @@ const Container = styled.div`
     gap: 15px;
     transition: all 0.3s ease;
     .card_parent{
+      width:100%;
       padding-bottom:0px;
       .title{
-        font-size: ${(props) => props.theme.xl};
-        font-size: ${(props) => props.theme.fs6};
         color: ${(props) => props.theme.textColor};
-        margin-bottom:24px;
+        margin-bottom:18px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        font-weight:500;
+        .text{
+          font-size: ${(props) => props.theme.fs6};
+        }
+        .count{
+          font-size: ${(props) => props.theme.fs2};
+        }
       }
     }
     .body_sector{
@@ -68,6 +95,25 @@ const Container = styled.div`
     }
   }
 `
+
+const items = [
+  {
+    label: 'Хураангуй',
+    key: 'summary',
+    Component: (props) => <Summary {...props} />
+  },
+  {
+    label: 'Жагсаалт',
+    key: 'list',
+    Component: (props) => <List {...props} />
+  },
+  {
+    label: 'Дэлгэрэнгүй',
+    key: 'detail',
+    disabled:true,
+    Component: (props) => <Detail {...props} />
+  },
+]
 
 // const data = [
 //   { title: 'One', value: 10, color: '#E38627' },
@@ -154,15 +200,3 @@ const Container = styled.div`
 //     </StyledCard>
 //   )
 // }
-
-const DetailComp = () => {
-  return(
-    <div className=''>
-        <StyledCard>
-          <div className='title'>detail</div>
-          <div className='title'>Detail</div>
-        </StyledCard>
-    </div>
-  )
-}
-

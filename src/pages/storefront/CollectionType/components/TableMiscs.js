@@ -37,7 +37,7 @@ const initial = { field: null, type: null, condition: null, value: null };
 // boolean filter ni ajillahgui
 
 // createdAt, updatedAt - iig zugeer "key" talbar deeree avah ( sort deer bas tegej ashiglana )
-const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childData, setTableData, tableData }) => {
+const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childData, setTableData, tableData, cdtable }) => {
    const filterOptions = new filterType
    const [ filterBody, setFilterBody ] = useState(initial);
    const [showOpen, setShowOpen] = useState(false);
@@ -243,7 +243,7 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
    return (
       <TableHeader>
          <div className="filter_par">
-            <form
+            {cdtable && <form
                onSubmit={searchHandle}
                onClick={() => setSearch((prev) => ({ active: true, value: prev.value }))}
                className={`search_btn ${search.active ? `search_btn_active` : ``}`}
@@ -260,7 +260,7 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
                      placeholder="Хайх..."
                   />
                )}
-            </form>
+            </form>}
             <Popover
                open={open}
                onOpenChange={(e) => setOpen(e)}

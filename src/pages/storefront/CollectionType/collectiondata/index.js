@@ -59,7 +59,7 @@ const index = () => {
     }
   )
 
-  const { refetch, isRefetching, data: childData = [] } = useQuery(
+  const { refetch, isRefetching, data: cddatas = [] } = useQuery(
     {
       queryKey: ["collectiondata", typeid],
       enabled: isSuccess,
@@ -81,7 +81,6 @@ const index = () => {
   })
 
   const handleCollectionData = (cddata, isLoading) => {
-    // setTableData(prev=>({ ...prev, isLoading:isLoading }))
     const newArr = cddata?.data?.map(item => {
       let ids = { _id: item?._id }
       let obj = {};
@@ -133,15 +132,16 @@ const index = () => {
     <Container>
       <Header className="head_v2" initialLoad={!data?._source?.name && true} title={data?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
 
-      <div className='table_parent'>
+      <div>
           <TableMiscs 
             typeid={typeid} 
             columns={columns} 
             setColumns={setColumns} 
-            childData={childData} 
+            childData={cddatas} 
             handleCollectionData={handleCollectionData}
             setTableData={setTableData}
             tableData={tableData}
+            cdtable
           />
 
           <TableComponent
@@ -151,6 +151,7 @@ const index = () => {
             handle={handle}
             data={tableData.data}
             columns={{ columns: columns.filter(item=>item.visible) }}
+            cdtable
           />
 
           <Pagination

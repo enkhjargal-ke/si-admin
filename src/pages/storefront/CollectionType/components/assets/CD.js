@@ -8,29 +8,7 @@ import NumberInput from 'components/Inputs/NumberInput';
 import RichText from 'pages/storefront/CollectionType/components/RichText';
 import SelectInp from 'pages/storefront/CollectionType/components/SelectInp';
 import Status from 'pages/storefront/CollectionType/components/Status';
-
-export const HtmlToText = (html) => {
-   var text = html?.replace(/(<([^>]+)>)/g, '');
-   if (text?.replace(/\s/g, '').length === 0) {
-      return null;
-   } else {
-      return text;
-   }
-};
-
-const DateRender = (date) => {
-   return date ? date?.slice(0, 10) : '';
-};
-
-const Comma = (el) => {
-   if(el){
-      let number = parseFloat(parseFloat(el).toFixed(2)).toFixed(2) ;
-      number=number.toLocaleString('mn'); 
-      return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-   }else{
-       return ''
-   }
-}
+import { HtmlToText, DateRender, Comma } from 'miscs/utility/CellRenders';
 
 // 35000.2455.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2,style: 'currency', currency: 'USD' })
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { WrapperBox } from 'miscs/elements/Styles';
 import Table from 'components/library/Table';
 import { ctypes } from 'miscs/enums';
-import { ActionButtons } from 'components/TableActions';
+import { ActionButtons, FTdataAction } from 'components/TableActions';
 import { ImArrowDown2, ImArrowUp2 } from 'react-icons/im';
 import styled, { keyframes } from 'styled-components';
 
@@ -16,9 +16,10 @@ const orders = {
 };
 
 const forField = [ 'createdAt', 'updatedAt' ]
+const aSortFD = [ 'stringInput', 'textArea', 'date', 'number' ]
 const acceptedSort = [ ctypes.text, ctypes.richtext, ctypes.date, ctypes.float ]
 
-const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, initialSort }) => {
+const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, initialSort, cdtable }) => {
 
    const handleChange = (_, __, sorter) => {
       const sortType = sorter.order?.slice(0,sorter.order === "ascend"?3:4)
@@ -35,8 +36,7 @@ const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, i
       }else{
          setTableData(prev=>({ ...prev, isRefetch: true, sort: initialSort }))
       }
-
-    };
+   };
 
    return (
       <WrapperBox custom_icon={true}>
@@ -55,15 +55,15 @@ const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, i
                         </HeaderStyle>
                      );
                   },
-                  sorter:acceptedSort.includes(item.type)&&item.key!=="status"
+                  sorter: cdtable ? acceptedSort.includes(item.type)&&item.key!=="status" : aSortFD.includes(item.type)
                })),
                {
                   title: '',
-                  // width: 70,
+                  width: cdtable ? 120 : 70,
                   align: 'center',
                   fixed: 'right',
                   key: 'action',
-                  render: (data) => <ActionButtons data={data} handle={handle} cdtable />,
+                  render: (data) =>  cdtable ?<ActionButtons data={data} handle={handle} cdtable={cdtable} /> : <FTdataAction data={data} handle={handle} />,
                },
             ]}
             dataSource={Array.isArray(data) ? data : []}

@@ -158,6 +158,9 @@ export const WrapperBox = styled.div`
    .min_width_text {
       min-width: 200px;
    }
+   .center {
+      text-align center;
+   }
 
    .ant-table-thead {
       .ant-table-cell {

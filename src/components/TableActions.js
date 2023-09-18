@@ -40,3 +40,11 @@ const Container = styled.div`
         }
     }
 `
+
+export const FTdataAction = ({ data, handle }) => {
+    return(
+        <Container>
+           <div onClick={() => handle(true, 'edit', data)} className='action'><FaEye /></div>
+        </Container>
+    )
+}

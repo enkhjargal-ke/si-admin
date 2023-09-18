@@ -7,7 +7,13 @@ import { Controller } from "react-hook-form";
 const InputPassword = React.forwardRef(function Search(props) {
     return (
         <InputStyle>
-            {props.label && <div className="label">{props.label}</div>}
+            {/* {props.label && <div className="label">{props.label}</div>} */}
+            {props.label && (
+                <div className="label">
+                {props.label}
+                {props?.rules?.required ? <span className="req">*</span> : ``}
+                </div>
+            )}
             <Controller
                 {...props}
                 render={({ field }) => <PasswordInput
