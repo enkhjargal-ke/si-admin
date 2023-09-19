@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import styled from 'styled-components'
 import  { StyledCard, TopBorder } from "../components/Styles"
 import List from "pages/storefront/forms/formdata/ListFormdata"
-import Summary from './Summary'
+// import Summary from './Summary'
 import Detail from './Detail'
 // import { PieChart } from 'react-minimal-pie-chart';
 import Tabs from "components/custom/Tabs"
@@ -11,16 +11,18 @@ import { coretypes } from 'miscs/enums';
 import request from 'miscs/request';
 import { useQuery } from '@tanstack/react-query';
 
-
 const FormData = () => {
   const { typeid } = useParams();
+  // const total = queryData('formdata_count', typeid)
   const [selected, setSelected] = useState({});
-  const [ currentTab, setCurrentTab ] = useState('summary');
+  const [ currentTab, setCurrentTab ] = useState('list');
+  
+  // const query = useQuery({
+  //     queryKey: ['formdata_count', typeid],
+  //     queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/formdata/count/${typeid}`, restype:"elastic" }),
+  // })
 
-  const {
-    isError,
-    data:formData,
- } = useQuery({
+  const { isError, isSuccess, data:formData } = useQuery({
     queryKey: [coretypes.ft, typeid],
     queryFn: () =>
        request({
@@ -37,20 +39,20 @@ const FormData = () => {
   }
 
   if(isError) return <div>Серверийн алдаа!!!</div>
- // 2 tab tai rout iig ijil comp solidog bolgo 
+ // 2 tab tai rout iig ijil comp solidog bolgo
   return (
     <Container>
       <div className='card_sector'>
         <StyledCard className='card_parent'>
-          <TopBorder />
-          <div className='title'>
+          <TopBorder className='top_border' />
+          {/* <div className='title'>
             <div className='text'>{formData?._source?.title}</div>
-            <div className='count'>Нийт - {formData?._source?.fields?.length}</div>
-          </div>
-          <Tabs activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
+            <div className='count'>Нийт - <div className='bold'>{query.data}</div></div>
+          </div> */}
+          <Tabs className="custom_tabs" activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
         </StyledCard>
         <div className='body_sector'>
-            {items.find(item=>item.key ===currentTab)?.Component({ setSelect, selected, formData })}
+            {items.find(item=>item.key ===currentTab)?.Component({ setSelect, selected, formData, isSuccess })}
         </div>
       </div>
     </Container>
@@ -70,6 +72,15 @@ const Container = styled.div`
     .card_parent{
       width:100%;
       padding-bottom:0px;
+      padding-top:0px;
+      .custom_tabs{
+        .tab_item{
+          line-height: 54px;
+        }
+      }
+      .top_border{
+        height:2px;
+      }
       .title{
         color: ${(props) => props.theme.textColor};
         margin-bottom:18px;
@@ -81,7 +92,13 @@ const Container = styled.div`
           font-size: ${(props) => props.theme.fs6};
         }
         .count{
+          display:flex;
+          color: ${(props) => props.theme.lightTextColor};
           font-size: ${(props) => props.theme.fs2};
+          .bold{
+            font-weight:500;
+            color: ${(props) => props.theme.textColor};
+          }
         }
       }
     }
@@ -97,11 +114,11 @@ const Container = styled.div`
 `
 
 const items = [
-  {
-    label: 'Хураангуй',
-    key: 'summary',
-    Component: (props) => <Summary {...props} />
-  },
+  // {
+  //   label: 'Хураангуй',
+  //   key: 'summary',
+  //   Component: (props) => <Summary {...props} />
+  // },
   {
     label: 'Жагсаалт',
     key: 'list',

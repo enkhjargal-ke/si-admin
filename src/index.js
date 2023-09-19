@@ -1,8 +1,9 @@
 import React, { Suspense } from 'react';
 // import { ConfigProvider, theme } from 'antd';
 // import mnMN from 'antd/lib/locale/mn_MN';
-// import {  BrowserRouter } from 'react-router-dom';
-import { unstable_HistoryRouter as Router } from 'react-router-dom';
+import {  BrowserRouter } from 'react-router-dom';
+// import { unstable_HistoryRouter as Router } from 'react-router-dom';
+// import history from './history'; if you want changes listener
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CookiesProvider } from 'react-cookie';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
@@ -12,7 +13,6 @@ import { ProvideAuth } from 'hooks/useAuth';
 import Loading from 'miscs/Loading';
 import StoreRoute from './StoreRoute';
 import configJson from './config.json';
-import history from './history';
 
 window.urls = { ...configJson };
 
@@ -36,14 +36,14 @@ root.render(
    <ProvideAuth>
       <CookiesProvider>
          <QueryClientProvider client={queryClient}>
-            <Router history={history}>
+            <BrowserRouter future={{ v7_startTransition: true }}>
                <ThemeProvider>
                   <Loading />
                   <Suspense fallback={<Loading load={true} />}>
                      <StoreRoute />
                   </Suspense>
                </ThemeProvider>
-            </Router>
+            </BrowserRouter>
             <ReactQueryDevtools initialIsOpen={false} />
          </QueryClientProvider>
       </CookiesProvider>

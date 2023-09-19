@@ -9,7 +9,7 @@ import { DateRender, Comma } from 'miscs/utility/CellRenders';
 const SelectItems = ({ value, label }) => {
    return (
       <StyledItem>
-         {columns.find((item) => item.value === value)?.icon}
+         {ftAssets[value]?.icon}
          <span className="text one_line">{label}</span>
       </StyledItem>
    );
@@ -35,65 +35,77 @@ export const StyledItem = styled.div`
    }
 `;
 
-export const columns = [
-   {
-      label: <SelectItems value="stringInput" label="Богино текст" />,
+export const ftAssets = {
+   stringInput: {
+      ellipsis: true,
+      className:"min_width_text",
+
+      label:"Богино текст",
       icon: <MdShortText />,
-      value: 'stringInput',
       group: 'write',
-    //   Component: () => <BodyContent value="stringInput" label="Богино текст" />,
    },
-   {
-      label: <SelectItems value="textArea" label="Урт текст" />,
+   textArea: {
+      ellipsis: true,
+      className: 'min_width_text',
       icon: <BsTextParagraph />,
-      value: 'textArea',
       group: 'write',
-    //   Component: () => <BodyContent value="textArea" label="Урт текст" />, 
+      label:"Урт текст"
    },
-   {
-      label: <SelectItems value="checkbox" label="Checkbox" />,
+   checkbox: {
+      ellipsis: true,
+      render: (item) => cellCheck(item),
       icon: <BiCheckSquare />,
-      value: 'checkbox',
       group: 'select',
-    //   Component: (props) => <SelectBody {...props} value="checkbox" label="Checkbox" />,
+      label:"Checkbox"
    },
-   {
-      label: <SelectItems value="radio"  label="Radio" />,
+   radio: {
+      className:"center",
+      ellipsis: true,
+      render: (item) => customRender(item),
       icon: <MdRadioButtonChecked />,
-      value: 'radio',
       group: 'select',
-    //   Component: (props) => <SelectBody {...props} value="radio" label="Radio" />,
+      label:"Radio"
    },
-   {
-      label: <SelectItems value="dropdownSelect" label="Сонголттой" />,
+   dropdownSelect: {
+      className:"center",
+      ellipsis: true,
+      render: (item) => customRender(item),
       icon: <MdOutlineArrowDropDownCircle />,
-      value: 'dropdownSelect',
       group: 'select',
-    //   Component: (props) => <SelectBody {...props} value="dropdownSelect" label="Сонголттой" />,
+      label:"Сонголттой"
    },
-   {
-      label: <SelectItems value="number" label="Тоо" />,
+   number: {
+      ellipsis: true,
+      className: 'flex_right',
+      render: (item) => Comma(item),
       icon: <PiListNumbers />,
-      value: 'number',
       group: 'advanced',
-    //   Component: () => <BodyContent value="number" label="Тоо" />,
+      label:"Тоо"
    },
-   {
-      label: <SelectItems value="date" label="Огноо" />,
+   date: {
+      ellipsis: true,
+      render: (item) => DateRender(item),
       icon: <BsCalendar2Date />,
-      value: 'date',
       group: 'advanced',
-    //   Component: () => <BodyContent value="date" label="Огноо" />,
+      label:"Огноо"
    },
-];
+};
+
+export const columns = Object.keys(ftAssets).map(item=> {
+   return { 
+      label: <SelectItems value={item} label={ftAssets[item].label} />,
+      value:item,
+      group: ftAssets[item].group,
+      icon:ftAssets[item].icon
+   }
+})
 
 // [ stringInput, textArea, number, numberRange, point, date, dateRange, time, timeRange, dropdownSelect, dropdownSelectWithOption, radio, radioWithOption, checkbox, checkboxWithOption ]
-
 
 export const selectTypes = [ 'dropdownSelect', 'radio',  'checkbox' ]
 
 const customRender = (item) =>{
-   return <StyleStatus>{item.value}</StyleStatus>
+   return <StyleStatus>{item?.value??``}</StyleStatus>
 }
 
 const StyleStatus = styled.span`
@@ -126,38 +138,3 @@ export const tableAddition = {
 };
 
 
-export const tableColumns = {
-   stringInput: {
-      ellipsis: true,
-      className:"min_width_text",
-   },
-   textArea: {
-      ellipsis: true,
-      className: 'min_width_text',
-      
-   },
-
-   checkbox: {
-      ellipsis: true,
-      render: (item) => cellCheck(item)
-   },
-   radio: {
-      className:"center",
-      ellipsis: true,
-      render: (item) => customRender(item)
-   },
-   dropdownSelect: {
-      className:"center",
-      ellipsis: true,
-      render: (item) => customRender(item)
-   },
-   number: {
-      ellipsis: true,
-      className: 'flex_right',
-      render: (item) => Comma(item)
-   },
-   date: {
-      ellipsis: true,
-      render: (item) => DateRender(item)
-   },
-};

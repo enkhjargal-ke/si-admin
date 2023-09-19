@@ -5,7 +5,7 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
-import { usePrompt } from 'miscs/useBlocker'
+// import { usePrompt } from 'miscs/useBlocker'
 import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
 // import InputPassword from 'components/Inputs/InputPassword';
 import { useForm } from 'react-hook-form';
@@ -31,7 +31,7 @@ const ProfilePage = () => {
         reset(user)
     }
 
-    usePrompt(null, isDirty);
+    // usePrompt(null, isDirty);
 
     return (
         <Container padding={storeid}>

@@ -2,42 +2,44 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import TableComponent from 'pages/storefront/CollectionType/components/Table';
 import TableMiscs from 'pages/storefront/CollectionType/components/TableMiscs';
-import { tableColumns, tableAddition } from '../components/SelectItems';
+import { ftAssets, tableAddition } from '../components/SelectItems';
 import request from 'miscs/request';
 import { useQuery } from '@tanstack/react-query';
-import Pagination from "pages/storefront/CollectionType/components/Pagination"
+import Pagination from 'pages/storefront/CollectionType/components/Pagination';
 // import { StyledCard } from '../components/Styles';
 
 const initialSort = { fields: [] };
-const initial = { data: [], isLoading: true, filters: [], isRefetch: false, pagination: { size: 10, number: 1 }, sort: initialSort };
+const initial = { data: [], isLoading: true, filters: [], isRefetch: false, pagination: { size: 8, number: 1 }, sort: initialSort };
 
 //# endees ehlene 1 dehed
-const List = ({ setSelect, formData }) => {
+const List = ({ setSelect, formData, isSuccess }) => {
    const { typeid } = useParams();
    const [tableData, setTableData] = useState(initial);
    const [columns, setColumns] = useState([]);
 
-   useEffect(() =>{
-    const exists = formData?._source?.fields?.map((item, index) => ({
-        ...tableColumns[item.type],
-        type: item.type,
-        title: item.label,
-        dataIndex: item.key,
-        key: item.key,
-        visible: index < 6 ? true : false,
-        render: (rowItem) => tableColumns[item.type]?.render?.(rowItem) ?? rowItem,
-     }));
+   useEffect(() => {
+      if (!isSuccess) return;
+      
+      const exists = formData?._source?.fields?.map((item, index) => ({
+         ...ftAssets[item.type],
+         type: item.type,
+         title: item.label,
+         dataIndex: item.key,
+         key: item.key,
+         visible: index < 6 ? true : false,
+         render: (rowItem) => ftAssets[item.type]?.render?.(rowItem) ?? rowItem,
+      }));
 
-     const addition = Object.keys(tableAddition).map((el) => ({
-        ...tableAddition[el],
-        dataIndex: tableAddition[el].key,
-        visible: true,
-        render: (item) => tableAddition[el].render?.(item) ?? item,
-     }));
+      const addition = Object.keys(tableAddition).map((el) => ({
+         ...tableAddition[el],
+         dataIndex: tableAddition[el].key,
+         visible: true,
+         render: (item) => tableAddition[el].render?.(item) ?? item,
+      }));
 
-     setColumns([...exists, ...addition]);
+      setColumns([...exists, ...addition]);
 
-   },[])
+   }, [isSuccess]);
 
    const {
       isRefetching,
@@ -50,14 +52,13 @@ const List = ({ setSelect, formData }) => {
          request({
             mainUrl: window.urls.elasticsearch,
             url: `/formdata`,
-            body:{ formId:typeid, ...tableData },
+            body: { formId: typeid, ...tableData },
             method: 'post',
             restype: 'elastic',
          }),
       // enabled: !isNew,
       onSuccess: (result) => {
-        // console.log(result, "-------->")
-        // update orohoor ni zas
+         // update orohoor ni zas
          handleCollectionData(result, false);
       },
       onError: () => {
@@ -85,16 +86,16 @@ const List = ({ setSelect, formData }) => {
    }, [tableData.isRefetch]);
 
    const handle = (cond, type, fdata) => {
-      setSelect({ cond:cond, type:type, fdata })
+      setSelect({ cond: cond, type: type, fdata });
    };
 
    return (
       <div>
-         <TableMiscs 
-            typeid={typeid} 
-            columns={columns} 
-            setColumns={setColumns} 
-            childData={ftdata} 
+         <TableMiscs
+            typeid={typeid}
+            columns={columns}
+            setColumns={setColumns}
+            childData={ftdata}
             handleCollectionData={handleCollectionData}
             setTableData={setTableData}
             tableData={tableData}

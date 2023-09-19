@@ -16,7 +16,7 @@ const orders = {
 };
 
 const forField = [ 'createdAt', 'updatedAt' ]
-const aSortFD = [ 'stringInput', 'textArea', 'date', 'number' ]
+const aSortFD = [ 'date', 'number' ]
 const acceptedSort = [ ctypes.text, ctypes.richtext, ctypes.date, ctypes.float ]
 
 const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, initialSort, cdtable }) => {

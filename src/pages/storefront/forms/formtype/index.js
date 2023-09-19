@@ -265,7 +265,10 @@ const Forms = () => {
                         >
                            <div className="header_card">
                               <div className="title">
-                                 <InputComponent item={item} onChangeContent={onChangeContent} index={index} />
+                                 {  item.focus
+                                    ? <InputComponent item={item} onChangeContent={onChangeContent} index={index} /> 
+                                    : <div className='text'>{item.label}{item.required&&<span className='req'>*</span>}</div>
+                                 }
                               </div>
                               <div className="action">
                                  {item.focus && (
@@ -287,7 +290,6 @@ const Forms = () => {
                                        return (
                                           <div className="choice_items" key={ind}>
                                              <div className="tag_svg">{findedCol?.icon}</div>
-
                                              <StyledInput className="styled_input">
                                                 <div className={`input_par ${item.focus ? `` : `blurred`} `}>
                                                    <input
@@ -537,9 +539,13 @@ const Container = styled.div`
                   font-size: ${(props) => props.theme.fs3};
                   font-weight: 500;
                   width:55%;
+                  margin-bottom:14px;
                }
                .action {
                   height:100%;
+               }
+               .req{
+                  color:#d93025;
                }
             }
             .content_body {
@@ -578,7 +584,6 @@ const Container = styled.div`
 
 const StyledInput = styled.div`
    position:relative;
-   margin-bottom:14px;
    .input_par {
       position: relative;
       width: 100%;

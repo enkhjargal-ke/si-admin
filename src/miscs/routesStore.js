@@ -81,3 +81,8 @@ export default [
         ]
     },
 ]
+
+
+
+// { name: 'Контент удирдах', path: 'collection',  icon: RiLayoutFill, group:groups.plugin, ...CoreDynamic[coretypes.ct]},
+// { name: 'Форм удирдах', path: 'formtype', icon: FaListAlt, group:groups.plugin, ...CoreDynamic[coretypes.ft]},

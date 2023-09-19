@@ -18,19 +18,6 @@ export const tableAddition = {
    status: { title: 'Төлөв', key: 'status', type:'text', render: (item) => Status({ status:item, rendertype:'status' }), width: `100px`, },
 };
 
-{
-   /* <span>
-   {roles.map((item, ind) => {
-      let color = item.name !== 'web-owner' ? 'geekblue' : 'green';
-      return (
-         <Tag color={color} key={ind}>
-            {item.name.toUpperCase()}
-         </Tag>
-      );
-   })}
-</span>; */
-}
-
 export default {
    text: {
       Component: TextInput,

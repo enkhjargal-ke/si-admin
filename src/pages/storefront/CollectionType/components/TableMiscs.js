@@ -261,7 +261,7 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
                   />
                )}
             </form>}
-            <Popover
+            {cdtable && <Popover
                open={open}
                onOpenChange={(e) => setOpen(e)}
                trigger="click"
@@ -311,7 +311,7 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
                <div className="filter">
                   <BiFilter /> Ангилах
                </div>
-            </Popover>
+            </Popover>}
             {tableData?.filters?.length > 0 && 
                <div className='filtered_list'>
                   <span>{columns.find((item) => item.key === filterBody.field)?.title}</span>

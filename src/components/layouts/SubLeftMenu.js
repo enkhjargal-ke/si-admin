@@ -5,7 +5,7 @@ import { BsDot } from "react-icons/bs"
 // import { Popover } from 'antd'
 import { RiAddLine } from "react-icons/ri"
 // import { FaExternalLinkAlt } from "react-icons/fa"
-import { useParams, NavLink } from 'react-router-dom'
+import { useParams, NavLink, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { coretypes } from 'miscs/enums'
 import request from 'miscs/request'
@@ -15,21 +15,20 @@ import Skeleton from 'components/custom/Skeleton'
 const SubLeftMenu = ({ data }) => {
   const { storeid } = useParams();
   const [menuData, setMenuData] = useState({});
-
+  
   const { isLoading } = useQuery(
     {
       queryKey: [data.mainpath],
       enabled:!!data.mainpath,
       queryFn: () => request({ 
         mainUrl: window.urls.elasticsearch, url: data.fetchpath, method: "post", restype:"elastic",
+        body: { pagination: { size: 50, number: 0 } },
      }),
       onSuccess:(resdata) =>{
         setMenuData(() => ({ ...data, subMenu: [ ...data.subMenu, ...resdata] }) )
       }
     }
   )
-
-  // body:{ pagination: { size:0, number:1 } }, 
 
   useEffect(() => {
     if(!data.mainpath) return setMenuData(data)
@@ -42,7 +41,6 @@ const SubLeftMenu = ({ data }) => {
       <div className='menu'>
         <ul className='menu_parent'>
           { (!isLoading || !data.mainpath) && menuData.subMenu?.map((El, ind) => <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
-          
           {isLoading && !!data.mainpath && <div className='loader'>
             {[1,2,3,4,5,6].map((_,index)=>{
               return <Skeleton key={index} />
@@ -57,14 +55,19 @@ const SubLeftMenu = ({ data }) => {
 export default SubLeftMenu
 
 const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
+  const { typeid } = useParams();
+  const location = useLocation()
+
   // const [popover, setPopover] = useState(false)
 
   if (Data?._id) {
+    const activeCollection = location.pathname.includes('collectiondata') && parentPath === 'collectiontype' && Data._id === typeid
+    const activeForm = location.pathname.includes('formdata') && parentPath === 'formtype' && Data._id === typeid
     return (
       <NavLink
         // ?name=${Data.name}
         to={`/webspaces/${storeid}/${parentPath}/${Data._id}`}
-        className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`}
+        className={({ isActive }) => `menu_item ${isActive || activeCollection || activeForm ? "active_item" : ""}`}
       >
         <BsDot />
         <span className='text one_line'>{parentdata.key === coretypes.ct ? Data?._source?.name:Data?._source?.title}</span>

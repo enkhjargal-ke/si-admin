@@ -92,7 +92,7 @@ export const StyledCard = styled.div`
 export const TopBorder = styled.div`
    border-top-left-radius: ${(props) => props.theme.halfBorderRadius};
    border-top-right-radius: ${(props) => props.theme.halfBorderRadius};
-   height: 6px;
+   height: 5px;
    left: -1px;
    top: -1px;
    position: absolute;
@@ -105,7 +105,7 @@ export const BorderLeft = styled(TopBorder)`
    border-radius: 0;
    border-top-left-radius: ${(props) => props.theme.halfBorderRadius};
    border-bottom-left-radius: ${(props) => props.theme.halfBorderRadius};
-   width: 6px;
+   width: 4px;
    height: calc(100% + 2px);
    left: -1px;
    top: -1px;

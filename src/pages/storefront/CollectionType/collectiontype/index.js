@@ -13,7 +13,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useLoad } from 'contexts/theme';
 import HandleContent from './HandleInputs';
 import Table from 'components/library/Table';
-// import { usePrompt } from "miscs/useBlocker";
 import { ActionButtons } from 'components/TableActions';
 import { HeadTitle } from 'miscs/elements/Styles';
 import { RiAddLine } from 'react-icons/ri';
@@ -114,7 +113,6 @@ const CollectionType = () => {
       };
       mutate(newObj);
    };
-   // usePrompt( 'Мэдээллээ хадаглана уу!', true );
 
    if (typeid !== 'new' && loading) return <Header initialLoad />;
 

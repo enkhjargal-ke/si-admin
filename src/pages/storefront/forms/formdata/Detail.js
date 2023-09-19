@@ -1,45 +1,83 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { coretypes } from 'miscs/enums';
-import { StyledCard, TopBorder } from '../components/Styles';
-import request from 'miscs/request';
-import { useQuery } from '@tanstack/react-query';
+import React from 'react';
+import { StyledCard } from '../components/Styles';
+import styled from 'styled-components';
+import { selectTypes, ftAssets } from '../components/SelectItems';
 
 const Detail = ({ selected, formData }) => {
-   //    console.log(selected?.fdata?._id);
-
-   const {
-      isLoading,
-   } = useQuery({
-      enabled: !!formData,
-      // queryKey: ['formdata', typeid],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.elasticsearch,
-            url: `/formdata/${selected?.fdata?._id}`,
-            method: 'get',
-            restype: 'elastic',
-         }),
-      // enabled: !isNew,
-      onSuccess: (result) => {
-         console.log(result, "result ----------123")
-      },
-      
-   });
-
-   console.log(selected);
-   console.log(formData);
 
    return (
-      <div>
-         <StyledCard>
+      <Container>
+         {/* <StyledCard>
             <TopBorder />
-         </StyledCard>
+         </StyledCard> */}
          {formData?._source?.fields?.map((item, index) => {
-            return <StyledCard key={index}>{item.label}</StyledCard>;
+            return <StyledCard key={index} className='detail_card'>
+               <div className='title'>{item.label} {item.required&&<span className='req'>*</span>}</div>
+               <div className='content_body'>
+                  {selectTypes.includes(item.type) 
+                  ? <div className='select_body'>
+                     {item.choice.map((el,index)=>{
+                        return(
+                           <div key={index} className={`select_items ${
+                              item.type !== 'checkbox'? selected?.fdata[item.key]?.choiceKey === el.choiceKey ? `select_items_active`:``
+                              : selected?.fdata[item.key]?.find(item=>item.choiceKey === el.choiceKey) ? `select_items_active` : ``
+                           }`}>
+                              {ftAssets[item.type]?.icon}
+                              <span >{el.label}</span>
+                           </div>
+                        )
+                     })}
+                  </div>
+                  : <div className='text_type'>{selected?.fdata[item.key]}</div>
+                  }
+               </div>
+            </StyledCard>;
          })}
-      </div>
+      </Container>
    );
 };
 
 export default Detail;
+
+const Container = styled.div`
+   display:flex;
+   flex-direction:column;
+   gap:15px;
+   .detail_card{
+      .content_body{
+         .text_type{
+            padding:12px 0px;
+            border-bottom: 1px solid ${props=>props.theme.sectionBorderColor};
+         }
+         .select_body{
+            .select_items{
+               padding:6px 0px;;
+               display:flex;
+               align-items:center;
+               gap:15px;
+               svg{
+                  opacity:0.25;
+                  font-size:25px;
+               }
+            }
+            .select_items_active{
+               color:${props=>props.theme.textColor};
+               font-weight:500;
+               svg{
+                  opacity:1;
+                  color:${props=>props.theme.mainColor};
+               }
+            }
+         }
+      }
+      .title{
+         color:${props=>props.theme.textColor};
+         font-size:${props=>props.theme.fs2};
+         font-weight:500;
+         margin-bottom:10px;
+         .req{
+            color:#d93025;
+         }
+      }
+   }
+`

@@ -29,7 +29,6 @@ const CollectionTabHeader = ({ data }) => {
    const [current, setCurrent] = useState(data.path);
    // const [ countData, setCountData ] = useState(0)
    // const countData = queryData('formdata_count', typeid)
-
    // console.log(, "============")
 
    const query = useQuery({
@@ -38,7 +37,7 @@ const CollectionTabHeader = ({ data }) => {
       queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/formdata/count/${typeid}`, restype:"elastic" }),
       // onSuccess:(resdata) => setCountData(resdata),
       refetchOnWindowFocus:true,
-      refetchInterval:3000, //10sec
+      refetchInterval:4000, //10sec
    })
 
    useEffect(() => {
@@ -57,7 +56,7 @@ const CollectionTabHeader = ({ data }) => {
    return (
       <Container>
          {typeid !== 'new' && !handle && <Tabs activeKey={current} 
-         items={data?.tabs.map(item=>({ ...item, labelRender: (item.key === "formdata"&&coretypes.ft === data.path) ? <CustomLabel count={countData} label={item.label} /> : undefined }))} 
+         items={data?.tabs.map(item=>({ ...item, labelRender: (item.key === "formdata") ? <CustomLabel count={countData} label={item.label} /> : undefined }))} 
          onChange={onChange} />}
          <Outlet />
       </Container>

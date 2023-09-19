@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'miscs/MessageAlert';
 // import { useLoad } from 'contexts/theme';
-// import { usePrompt } from 'miscs/useBlocker';
 import { WrapperBox, HeadTitle } from 'miscs/elements/Styles';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 import { BsDatabaseUp } from 'react-icons/bs';
@@ -167,7 +166,6 @@ const HandleContent = () => {
    };
 
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
-   // usePrompt(null, change);
 
    return (
       <Container>

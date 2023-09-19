@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { MdLogout } from "react-icons/md"
-import { useParams, useNavigate, NavLink } from 'react-router-dom'
+import { useParams, useNavigate, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'
@@ -102,7 +102,11 @@ const Content = (setPopover) => {
 }
 
 const MenuItems = ({ Data, storeid, store }) => {
+  const location = useLocation()
+  const activeCollection = location.pathname.includes('collectiondata') && Data.path === 'collectiontype'
+  const activeForm = location.pathname.includes('formdata') && Data.path === 'formtype'
   // let navigate = useNavigate()
+
 
   const useLink = () => {
     if (store)
@@ -113,7 +117,7 @@ const MenuItems = ({ Data, storeid, store }) => {
   return (
     <NavLink
       to={useLink()}
-      className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} end={Data.path === "" ? true : false}
+      className={({ isActive }) => `menu_item ${isActive || activeCollection || activeForm ? "active_item" : ""}`} end={Data.path === "" ? true : false}
     >
       <Data.icon /><span className='text'>{Data.name}</span>
     </NavLink>
