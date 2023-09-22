@@ -36,7 +36,7 @@ root.render(
    <ProvideAuth>
       <CookiesProvider>
          <QueryClientProvider client={queryClient}>
-            <BrowserRouter future={{ v7_startTransition: true }}>
+            <BrowserRouter>
                <ThemeProvider>
                   <Loading />
                   <Suspense fallback={<Loading load={true} />}>

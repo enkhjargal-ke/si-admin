@@ -45,7 +45,6 @@ export const ProvideAuth = ({ children }) => {
 
     useEffect(() => {
         setIsLoading(true)
-        
         Auth.currentAuthenticatedUser()
         .then((res) => {
             AfterSign(res)
@@ -121,7 +120,7 @@ export const ProvideAuth = ({ children }) => {
             user,
         }}>
         {children}
-    </authContext.Provider>;
+    </authContext.Provider>
 };
 
 export const setDate = () =>{

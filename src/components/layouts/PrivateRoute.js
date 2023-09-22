@@ -5,7 +5,7 @@ import Loading from 'miscs/Loading';
 
 const PrivateRoute = ({ toSign }) => {
     const { isAuthenticated, isLoading } = useAuth();
-    // FIX LOADER
+    
     if (isLoading) return <Loading load={isLoading} inside />
 
     if(toSign){

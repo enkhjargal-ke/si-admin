@@ -5,6 +5,7 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
+import ThemeSettings from './ThemeSettings';
 // import { usePrompt } from 'miscs/useBlocker'
 import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
 // import InputPassword from 'components/Inputs/InputPassword';
@@ -137,6 +138,8 @@ const ProfilePage = () => {
                     </div> */}
                 </div>
             </form>
+
+            <ThemeSettings />
         </Container>
     );
 };
@@ -169,8 +172,8 @@ const Container = styled.div`
             gap: 30px;
             background: ${props => props.theme.boxBackground};
             h3{
-                text-transform: uppercase;
-                font-size: ${props => props.theme.fs2};
+                // text-transform: uppercase;
+                font-size: ${props => props.theme.fs3};
             }
             .inpt-wrap{
                 display: flex;

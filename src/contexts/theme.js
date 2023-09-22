@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useLayoutEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { ThemeFloatButtons, showInsetEffect } from './ThemeHandle';
+import { showInsetEffect } from './ThemeHandle';
 import { ConfigProvider, theme } from 'antd';
-import { HappyProvider } from '@ant-design/happy-work-theme';
+// import { HappyProvider } from '@ant-design/happy-work-theme'; // uninstall
 import 'dayjs/locale/mn';
 import mnMN from 'antd/lib/locale/mn_MN';
 import { ThemeProvider } from 'styled-components';
@@ -10,7 +10,7 @@ import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSet
 import { Toaster } from 'react-hot-toast';
 import styled from 'styled-components';
 
-const { darkAlgorithm, defaultAlgorithm, compactAlgorithm } = theme;
+const { darkAlgorithm, defaultAlgorithm } = theme;
 // compactAlgorithm // bugdiin jijig bolgono
 const getCustomThemeContext = React.createContext();
 
@@ -19,7 +19,7 @@ export const useLoad = () => {
 };
 
 export const CustomThemeContextProvider = (props) => {
-   const [lTh, setLTh] = useState({ dark: false, happy: true, compact: false });
+   const [lTh, setLTh] = useState({ dark: false });
    const [loading, setLoading] = React.useState(false);
    const toastSettings = getToastSettings();
 
@@ -32,38 +32,27 @@ export const CustomThemeContextProvider = (props) => {
    };
 
    useLayoutEffect(() => {
-      if (!localStorage.getItem('happy')) {
-         localStorage.setItem('happy', 'happy');
-         setLTh((prev) => ({ ...prev, happy: true }));
+      const dark = localStorage.getItem('dark')
+      if (dark) {
+         setLTh({ dark: dark === 'true' });
       }
    }, []);
 
-   useEffect(() => {
-      initialHandle(['dark', 'compact', 'happy']);
-   }, []);
+   const setDarkMode = (condition) => {
+      localStorage.setItem('dark', condition);
+      setLTh({ dark:condition });
+   };
 
    useEffect(() => {
       localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(lTh.dark)));
    }, [lTh.dark]);
 
-   const HappyWorkTheme = ({ enable, children }) => {
-      return enable ? <HappyProvider>{children}</HappyProvider> : children;
-   };
-
-   const initialHandle = (types) => {
-      types.forEach((type) => {
-         setLTh((prev) => ({ ...prev, [type]: localStorage.getItem(type) === type }));
-      });
-   };
-
    return (
-      <getCustomThemeContext.Provider value={{ theme: getThemeSettings(lTh.dark), loading: loading, useLoading: mainLoadH }}>
+      <getCustomThemeContext.Provider value={{ theme: getThemeSettings(lTh.dark), setDarkMode, darkMode:lTh.dark, loading: loading, useLoading: mainLoadH }}>
          <ConfigProvider
             locale={mnMN}
             theme={{
-               algorithm: lTh.dark
-                  ? [darkAlgorithm, lTh.compact ? compactAlgorithm : darkAlgorithm]
-                  : [defaultAlgorithm, lTh.compact ? compactAlgorithm : defaultAlgorithm],
+               algorithm: lTh.dark ? [darkAlgorithm] : [defaultAlgorithm],
                token: {
                   colorPrimary: getThemeSettings(lTh.dark).mainColor,
                   colorBgContainer: getThemeSettings(lTh.dark).boxBackground,
@@ -76,15 +65,12 @@ export const CustomThemeContextProvider = (props) => {
             }}
             wave={{ showEffect: showInsetEffect }}
          >
-            <HappyWorkTheme enable={lTh.happy}>
                <ThemeProvider theme={getThemeSettings(lTh.dark)}>
                   <GlobalStyles />
                   <Body>{props.children}</Body>
                   <Toaster {...toastSettings} />
-                  {/* <Toaster {...toastSettings} /> */}
-                  <ThemeFloatButtons state={lTh} setState={setLTh} />
+                  {/* <ThemeFloatButtons state={lTh} setState={setLTh} /> */}
                </ThemeProvider>
-            </HappyWorkTheme>
          </ConfigProvider>
       </getCustomThemeContext.Provider>
    );

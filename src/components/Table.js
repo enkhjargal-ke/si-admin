@@ -5,32 +5,23 @@ import Table from "components/library/Table"
 import { ActionButtons } from 'components/TableActions';
 import ButtonComp from 'components/library/Button';
 import { PlusOutlined } from "@ant-design/icons"
-import Highlighter from "react-highlight-words";
 import styled from "styled-components";
 import { Button, Input, Space } from 'antd';
 
 const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, additionbtn }) => {
     const [ changed, setChanged ] = useState({ sort:false, filter:false })
-    const [searchText, setSearchText] = useState('');
     const [tableKey, setTableKey] = useState(0);
-    const [searchedColumn, setSearchedColumn] = useState('');
     const searchInput = useRef(null);
 
-    const handleSearch = (selectedKeys, confirm, dataIndex) => {
-        confirm();
-        setSearchText(selectedKeys[0]);
-        setSearchedColumn(dataIndex);
-    };
+    const handleSearch = (confirm) => confirm();
     
-    const handleReset = (clearFilters, selectedKeys, confirm, dataIndex) => {
+    const handleReset = (clearFilters, confirm) => {
         clearFilters();
-        handleSearch(selectedKeys, confirm, dataIndex);
-        setSearchText('');
+        handleSearch(confirm);
     };
 
     const resetFilters = () => {
         setTableKey(tableKey => tableKey + 1);
-        setSearchText('')
         setChanged({ sort:false, filter:false })
     };
 
@@ -47,13 +38,13 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                         placeholder={`Search ${dataIndex}`}
                         value={selectedKeys[0]}
                         onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
-                        onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
+                        onPressEnter={() => handleSearch( confirm )}
                         style={{ marginBottom: 8, display: 'block' }}
                     />
                     <Space>
                         <Button
                             type="primary"
-                            onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
+                            onClick={() => handleSearch( confirm )}
                             icon={<SearchOutlined />}
                             size="small"
                             style={{
@@ -63,7 +54,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                             Хайх
                         </Button>
                         <Button
-                            onClick={() => clearFilters && handleReset(clearFilters, selectedKeys, confirm, dataIndex)}
+                            onClick={() => clearFilters && handleReset(clearFilters, confirm)}
                             size="small"
                             icon={<CloseOutlined />}
                             style={{
@@ -89,23 +80,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                     setTimeout(() => searchInput.current?.select(), 100);
                 }
             },
-            render: (text) => {
-                // return text
-                return (
-                    searchedColumn === dataIndex ? (
-                        <Highlighter
-                            highlightStyle={{
-                                backgroundColor: '#ffc069',
-                                padding: 0,
-                            }}
-                            searchWords={[searchText]}
-                            autoEscape
-                            textToHighlight={text ? text?.toString() : ''}
-                        />
-                    ) : (text)
-                )
-            }
-
+            render: (text) => text??''
         }
     };
 

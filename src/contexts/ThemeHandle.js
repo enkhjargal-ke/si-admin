@@ -1,51 +1,3 @@
-import React from 'react';
-import { PiMagicWand } from 'react-icons/pi';
-import { FloatButton } from 'antd';
-import { SlSizeActual } from 'react-icons/sl';
-import { FaRegFaceSmileBeam } from 'react-icons/fa6';
-import { TbMoon } from 'react-icons/tb';
-
-const Theme = {
-   dark: {
-      tooltip: 'Шөнийн горим',
-      Icon: <TbMoon />,
-      orNot: 'light',
-   },
-   happy: {
-      tooltip: 'Жаргалтай горим',
-      Icon: <FaRegFaceSmileBeam />,
-      orNot: 'false',
-   },
-   compact: {
-      tooltip: 'Жижиг горим',
-      Icon: <SlSizeActual />,
-      orNot: 'false',
-   },
-};
-
-export const ThemeFloatButtons = ({ state, setState }) => {
-   const themeHandle = (value, type, orNot) => {
-      localStorage.setItem(type, value ? type : orNot);
-      setState((prev) => ({ ...prev, [type]: value }));
-   };
-
-   return (
-      <FloatButton.Group trigger="click" style={{ right: 24 }} icon={<PiMagicWand />}>
-         {Object.keys(Theme).map((el, ind) => {
-            return (
-               <FloatButton
-                  key={ind}
-                  tooltip={Theme[el].tooltip}
-                  type={state[el] ? `primary` : `default`}
-                  onClick={() => themeHandle(!state[el], el, Theme[el].orNot)}
-                  icon={Theme[el].Icon}
-               />
-            );
-         })}
-      </FloatButton.Group>
-   );
-};
-
 const createHolder = (node) => {
     const { borderWidth } = getComputedStyle(node);
     const borderWidthNum = parseInt(borderWidth, 10);
@@ -60,6 +12,7 @@ const createHolder = (node) => {
     node.appendChild(div);
     return div;
  };
+
  const createDot = (holder, color, left, top, size = 0) => {
     const dot = document.createElement('div');
     dot.style.position = 'absolute';

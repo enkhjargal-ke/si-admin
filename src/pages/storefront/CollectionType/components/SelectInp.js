@@ -4,7 +4,7 @@ import { LabelStyle } from './RichText';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 // import { queryData } from 'miscs/request';
-import MediaIndex from 'siro-media-library';
+// import MediaIndex from 'siro-media-library';
 import request from 'miscs/request';
 import SelectComponent from 'components/library/Select';
 import InputComponent from 'components/library/Input';
@@ -13,7 +13,7 @@ import styled from 'styled-components';
 
 const SelectInp = (props) => {
    const { typeid } = useParams();
-   const [ imgModal, setImgModal ] = useState({isOpen:false, data:{}})
+   // const [ imgModal, setImgModal ] = useState({isOpen:false, data:{}})
    const [items, setItems] = useState([]);
    const [name, setName] = useState('');
    const inputRef = useRef(null);
@@ -61,16 +61,16 @@ const SelectInp = (props) => {
       }
    };
 
-   const setImage = (img) =>{
-      setImgModal({isOpen:false, data:img})
-   }
+   // const setImage = (img) =>{
+   //    setImgModal({isOpen:false, data:img})
+   // }
 
    // aytaihan open iig set hiine
-   const IsOpen = imgModal.isOpen ? { open:true } : { }
+   // const IsOpen = imgModal.isOpen ? { open:true } : { }
 
    return (
       <div>
-         <MediaIndex open={imgModal.isOpen} setImage={setImage} onCancel={(cond)=>setImgModal(prev=>({...prev, isOpen:cond }))} />
+         {/* <MediaIndex open={imgModal.isOpen} setImage={setImage} onCancel={(cond)=>setImgModal(prev=>({...prev, isOpen:cond }))} /> */}
          <LabelStyle>{props.label}</LabelStyle>
          <SelectComponent
             value={props.value}
@@ -79,7 +79,7 @@ const SelectInp = (props) => {
             // onClear={() => props.onChange(props?.register?.name, null)}
             // showSearch
             // size="large"
-            {...IsOpen}
+            // {...IsOpen}
             loading={isLoading}
             style={{ width: 300 }}
             placeholder={props.label}
@@ -87,14 +87,11 @@ const SelectInp = (props) => {
                <>
                   {/* <Divider style={{ margin: '8px 0' }} /> */}
                   <AddCategoryStyle >
-                     <div className='image' onClick={()=>setImgModal(prev=>({...prev, isOpen:true }))}>
-                        {/* <img src="https://d3sz3sn6rfkupg.cloudfront.net/ed3cc972-e978-44b7-aeab-5b25d5fd7124/64cb121f-8bce-4b53-b800-df0ac0adc493.png" alt='iamges' /> */}
+                     {/* <div className='image' onClick={()=>setImgModal(prev=>({...prev, isOpen:true }))}>
                         <img src={imgModal.data?.url?imgModal.data.url:`/img/placeholder.jpeg` } alt='image' />
-                     </div>
+                     </div> */}
                      <InputComponent placeholder="Нэрлэх..." ref={inputRef} value={name} onChange={onNameChange} />
-                     <Button type="default" icon={<PlusOutlined />} onClick={addItem}>
-                        Нэмэх
-                     </Button>
+                     <Button type="default" icon={<PlusOutlined />} onClick={addItem}>Нэмэх</Button>
                   </AddCategoryStyle>
                   {menu}
                </>

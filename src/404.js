@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import styled from "styled-components";
-import { Result } from 'antd';
+// import { Result } from 'antd';
 import { useNavigate } from 'react-router-dom'
 
 const NotFound = () => {
@@ -12,11 +12,12 @@ const NotFound = () => {
 
     return (
         <Container>
-            <Result
+            <h1>Уучлаарай энэ хуудас олсонгүй...</h1>
+            {/* <Result
                 status="404"
                 title="Уучлаарай энэ хуудас олсонгүй"
                 subTitle="Та мэдээллээ дахин шалгана уу"
-            />
+            /> */}
         </Container>
     )
 }

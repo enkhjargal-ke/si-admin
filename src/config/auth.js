@@ -6,7 +6,7 @@ export const AwsConfigAuth = {
         domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
         path: "/",
         expires: 365,
-        sameSite: "lax",
+        sameSite: "lax", //'lax'
         secure: process.env.REACT_APP_AUTH_COOKIE_STORAGE_SECURE,
     },
     authenticationFlowType: "USER_PASSWORD_AUTH",

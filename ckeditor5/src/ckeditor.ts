@@ -12,10 +12,10 @@ import { BlockQuote } from '@ckeditor/ckeditor5-block-quote';
 // import { CloudServices } from '@ckeditor/ckeditor5-cloud-services';
 // import { TableOfContents } from '@ckeditor/ckeditor5-document-outline';
 import { Essentials } from '@ckeditor/ckeditor5-essentials';
-import { FontBackgroundColor, FontColor, FontFamily, FontSize } from '@ckeditor/ckeditor5-font';
+import { FontColor, FontSize } from '@ckeditor/ckeditor5-font'; //FontFamily , FontBackgroundColor
 import { Heading } from '@ckeditor/ckeditor5-heading';
-import { Highlight } from '@ckeditor/ckeditor5-highlight';
-import { HtmlEmbed } from '@ckeditor/ckeditor5-html-embed';
+// import { Highlight } from '@ckeditor/ckeditor5-highlight';
+// import { HtmlEmbed } from '@ckeditor/ckeditor5-html-embed';
 import {
 	AutoImage,
 	Image,
@@ -58,13 +58,13 @@ class Editor extends ClassicEditor {
 		// CKBox,
 		// CloudServices,
 		Essentials,
-		FontBackgroundColor,
+		// FontBackgroundColor,
 		FontColor,
-		FontFamily,
+		// FontFamily,
 		FontSize,
 		Heading,
-		Highlight,
-		HtmlEmbed,
+		// Highlight,
+		// HtmlEmbed,
 		Image,
 		ImageCaption,
 		ImageInsert,

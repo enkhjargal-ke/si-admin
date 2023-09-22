@@ -1,16 +1,15 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import PrivateRoute from 'components/layouts/PrivateRoute';
-import ChildWrap from 'pages/storefront/components/ChildWrap';
-// const ChildWrap = React.lazy(() => import('pages/storefront/components/ChildWrap'));
+import Signin from 'pages/_auth/Signin';
+const ChildWrap = React.lazy(() => import('pages/storefront/components/ChildWrap'));
 const LandingPage = React.lazy(() => import('pages/general/LandingPage'));
 const ProfilePage = React.lazy(() => import('pages/general/ProfilePage'));
 const Plan = React.lazy(() => import('pages/general/PlanPage/index'));
-import Signin from 'pages/_auth/Signin';
 const Signup = React.lazy(() => import('pages/_auth/Signup'));
 const ChangePasswordPage = React.lazy(() => import('pages/_auth/ChangePassword'));
-import CollectionTabHeader from 'pages/storefront/CollectionType/components/CollectionTabHeader';
-import Wrapper from 'components/layouts/Wrapper';
+const Wrapper = React.lazy(() => import('components/layouts/Wrapper'));
+const CollectionTabHeader = React.lazy(() => import('pages/storefront/CollectionType/components/CollectionTabHeader'));
 import routesGeneral from 'miscs/routesGeneral';
 import RoutesStore from 'miscs/routesStore';
 import NotFound from '404';
@@ -30,9 +29,6 @@ const StoreRoute = () => {
                      <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
                         {El.subMenu?.map((Item, ind) => {
                            if(Item.push) return
-                           // return(
-                           //    <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
-                           // )
                            return(
                               El.dynamicmenu ? (
                                  <Route key={ind} path="" element={<CollectionTabHeader data={El} />}>
