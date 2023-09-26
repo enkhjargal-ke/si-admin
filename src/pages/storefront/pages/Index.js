@@ -1,39 +1,39 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
 import { useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
 import Header from 'components/layouts/Header';
 import TableComponent from 'components/Table';
 import ModalComp from 'components/library/Modal';
 import PagesList from './PagesList';
+import { BiDuplicate } from "react-icons/bi"
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
+export const usePages = () =>{
+   const { isLoading, data = [] } = useQuery({ queryKey: ['page'], queryFn: () => request({ url: `page` }) });
+   return { isLoading, data }
+}
+
 const Index = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data = [] } = useQuery({
-      queryKey: ['page'],
-      queryFn: () => request({ url: `page` }),
-   });
+   const { isLoading, data = [] } = usePages()
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
    };
 
    return (
-      <Container>
+      <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
-         <TableComponent isLoading={isLoading} data={data} TableData={Items} handle={handle} additionbtn />
+         <TableComponent isLoading={isLoading} data={data} TableData={Items} handle={handle} additionbtn={({data}) => <div onClick={() => handle(true, 'copy', data)} className='action'><BiDuplicate /></div>} />
          <ModalComp title={props.name} open={selectData.isOpen} footer={null} onCancel={() => setSelectData({ isOpen: false })}>
             <PagesList handle={handle} selected={selectData} />
          </ModalComp>
-      </Container>
+      </>
    );
 };
 
 export default Index;
-
-const Container = styled.div``;
 
 const Items = {
    columns: [

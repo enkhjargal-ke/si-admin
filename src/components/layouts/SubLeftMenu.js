@@ -190,7 +190,7 @@ const Container = styled.nav`
       cursor:pointer;
       gap:3px;
       position:relative;
-      margin:14px 0px;
+      margin:8px 0px;
       border-right:0px solid ${props => props.theme.mainColor};
       transition:all 0.2s ease;
       .items{
@@ -198,7 +198,7 @@ const Container = styled.nav`
         align-items:center;
       }
       .text{
-        font-size:14px;
+        font-size:${props => props.theme.fs2};
         color: ${props => props.theme.textColor};
         font-weight:500;
         line-height: normal;

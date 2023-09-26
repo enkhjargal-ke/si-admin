@@ -5,10 +5,10 @@ import { useParams, useNavigate, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 import { useQuery } from '@tanstack/react-query'
 import request from 'miscs/request'
+import { IoHome } from 'react-icons/io5'
 import { Popover } from 'antd'
 import { FiSettings } from "react-icons/fi"
-import { FaUser } from "react-icons/fa"
-import { IoHome } from "react-icons/io5"
+import { BsArrowLeft } from "react-icons/bs"
 import groupBy from 'miscs/GroupBy'
 
 // lib/button/style/index.less
@@ -28,6 +28,7 @@ const LeftMenu = ({ menuData, store }) => {
   return (
     <Container store={store} >
       <div className='top'>
+
         <div className='profile_sector' >
           <>
             <div className='profile'>
@@ -37,7 +38,7 @@ const LeftMenu = ({ menuData, store }) => {
               }
               <div className='name-wrap'>
                 <div className='name one_line'>{storeid ? webData?.name : user?.firstName}</div>
-                <div className='role'>Web Owner</div>
+                <div className='role one_line'>{webData?.domain}</div>
               </div>
             </div>
             {!storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="bottomRight" content={() => Content(setPopover)} trigger="click">
@@ -45,6 +46,9 @@ const LeftMenu = ({ menuData, store }) => {
             </Popover>}
           </>
         </div>
+
+        {storeid && <NavLink to="/" className='back_btn'><IoHome /><span className='text'>Нүүр хуудас</span><BsArrowLeft /></NavLink> }
+
         <div className='menu'>
           <div className='menu_parent' >
             {data?.keys?.map((el, ind) => {
@@ -59,13 +63,15 @@ const LeftMenu = ({ menuData, store }) => {
           </div>
         </div>
       </div>
-      <div className='bottom'>
-        {store && <NavLink to="/" className='help helpback'><IoHome /> Нүүр хуудас </NavLink>}
+        {/* <NavLink to="/" className='help helpback'><IoHome /> Нүүр хуудас </NavLink> */}
         {/* <div className='help' onClick={() => setOpen(true)}><HiOutlineInformationCircle />Хэрэглэх заавар</div> */}
         {storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="topRight" content={() => Content(setPopover)} trigger="click">
-          <div className='help' ><FaUser /> {user?.firstName}</div>
+          <div className='bottom_profile'>
+            <NameLetter data={user} sm />
+            <span className='one_line'>{user?.firstName}</span> 
+            <FiSettings className="profile_svg" />
+          </div>
         </Popover>}
-      </div>
     </Container>
   )
 }
@@ -84,7 +90,7 @@ const Content = (setPopover) => {
       const { success } = await signOut()
       if (success) {
         navigate('/', { replace: true })
-        window.location.reload();
+        // window.location.reload();
       }
     }
   }
@@ -168,7 +174,7 @@ const Container = styled.nav`
         }
         .text{
           font-weight:500;
-          font-size:14px;
+          font-size:${props => props.theme.fs2};
           color: ${props => props.theme.lightTextColor};
         }
         &:hover{
@@ -217,8 +223,7 @@ const Container = styled.nav`
           max-width:110px;
           .name{
             font-size: ${props => props.theme.fs};
-            font-weight: 600;
-            margin-bottom: 5px;
+            font-weight: 500;
             color: ${props => props.theme.textColor};
           }
           .role{
@@ -235,32 +240,38 @@ const Container = styled.nav`
       }
     }
   }
-  .bottom{
-    width: 100%;
-    padding: 32px 20px;
-    .help{
-      border-radius: ${props => props.theme.halfBorderRadius};
-      padding: 6px 15px;
-      font-weight: 600;
-      color: ${props => props.theme.textColor};
-      font-size: ${props => props.theme.fs};
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      svg{
-        width: 19px;
-        height: 19px;
-        color: ${props => props.theme.mainColor};
-      }
-      &:hover{
-        background-color:${props => props.theme.lightMainColor};
-      }
+  .bottom_profile{
+    border-top: 1px solid ${props => props.theme.sectionBorderColor};
+    padding: 12px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    font-weight:500;
+    .profile_svg{
+      font-size:28px;
+      color: ${props => props.theme.lightTextColor};
     }
-    .helpback{
-      text-decoration:none;
-      margin-bottom:10px;
-      // background: transparent;
+  }
+  .back_btn{
+    border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
+    padding: 10px 20px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    text-decoration:none;
+    color:${props => props.theme.lightTextColor};
+    .text{
+      font-size:11px;
+      flex:1;
+      font-weight:500;
+    }
+    svg{
+      font-size:14px;
+    }
+    &:hover{
+      background:${props => props.theme.lightMainColor};
     }
   }
 `
@@ -306,8 +317,8 @@ const NameLetterStyle = styled.div`
   padding-bottom:${props => props.sm ? `0px` : `15px`};
   .letter{
     background-color:${props => props.theme.mainColor};;
-    width:35px;
-    height:35px;
+    width:28px;
+    height:28px;
     font-size:${props => props.sm ? `14px` : `30px`};
     display:flex;
     align-items:center;

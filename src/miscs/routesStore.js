@@ -1,11 +1,10 @@
 import React from "react"
 import { BsFillBarChartLineFill } from "react-icons/bs"
 import { CoreDynamic, coretypes } from "miscs/enums"  
-import { AiOutlineUser } from "react-icons/ai"
 import { MdPermMedia } from "react-icons/md"
 import { IoMdSettings } from "react-icons/io"
 import { FaListAlt } from "react-icons/fa"
-import { RiFileListLine, RiLayoutFill, RiDragDropFill } from "react-icons/ri"
+import { RiLayoutFill, RiDragDropFill } from "react-icons/ri"
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
 const CollectionData = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
@@ -18,6 +17,7 @@ const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
 const Dashboard = React.lazy(() => import("pages/storefront/Dashboard"));
 const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
 const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/HandleContent"));
+const InApp = React.lazy(() => import("pages/storefront/inapp/Index"));
 
 const groups = {
     general: "Ерөнхий",
@@ -28,9 +28,10 @@ export default [
     { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
     { name: 'Вэб сайт', path: 'webbuilder', icon: RiDragDropFill, group: "",
         subMenu: [
-            { name: 'Хуудас удирдах',  path: '', icon: RiFileListLine, Component:Pages },
-            { name: 'Үндсэн тохиргоо', path: 'setting', icon: AiOutlineUser, Component:Websettings },
             { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn` },
+            { name: 'Хуудас удирдах',  path: 'pages',  Component:Pages },
+            { name: 'Үндсэн тохиргоо', path: '', Component:Websettings },
+            { name: 'Мэдэгдэл илгээх', path: 'inapp', Component:InApp },
         ]
     },
     // text uudiig enum bolgo
@@ -66,7 +67,7 @@ export default [
             // { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
-
+   
     { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:MediaLibrary, group:groups.plugin },
 
     // { name: 'formbuild', path: 'mediatest', icon: MdPermMedia, Component:TestPage, group:groups.plugin },

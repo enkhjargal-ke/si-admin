@@ -30,7 +30,7 @@ export const getThemeSettings = (darkMode) => {
         ...config,
         ...config_main,
         fs: '12px',
-        fs2: '14px',
+        fs2: '13px',
         fs3: '16px',
         fs4: '18px',
         fs5: '20px',
@@ -71,7 +71,7 @@ export const GlobalStyles = createGlobalStyle`
     //     z-index:999;
     //  }
     .ant-input, .ant-input-number{
-        padding: 10px 20px;
+        padding: 8px 20px;
         &:focus{
             background: none;
         }
@@ -91,8 +91,9 @@ export const GlobalStyles = createGlobalStyle`
         padding: 10px 20px;
     }
     .styled_select{
+        height: 40px !important;
         .ant-select-selector{
-            height: 44px !important;
+            border:1px solid ${props=>props.theme.sectionBorderColor} !important;
             padding: 5px 15px !important;
         }
     }

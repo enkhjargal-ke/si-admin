@@ -5,7 +5,6 @@ import CheckboxInput from 'components/Inputs/CheckboxInput'
 import { IoMdArrowDropdown } from "react-icons/io"
 import styled from 'styled-components'
 
-
 const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
   const [select, setSelect] = useState('')
   let group = GroupBy(data, "group")
@@ -24,7 +23,7 @@ const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
             </div>
 
             {select === el ? <div className='handle_container'>
-              {group.group[el].map((item, ind) => {
+              {group?.group?.[el].map((item, ind) => {
                 return (
                   <div key={ind} className='items'>
                     <CheckboxInput

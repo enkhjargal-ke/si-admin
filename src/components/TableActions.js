@@ -1,14 +1,13 @@
 import React from "react"
 import styled from "styled-components"
 import { MdDelete, MdEdit } from "react-icons/md"
-import { BiDuplicate } from "react-icons/bi"
 import { FaEye } from "react-icons/fa"
 import { ImLink } from "react-icons/im"
 
-export const ActionButtons = ({ data, handle, additionbtn, cdtable }) => {
+export const ActionButtons = ({ data, handle, Additionbtn, cdtable }) => {
     return(
         <Container>
-            {additionbtn &&  <div onClick={() => handle(true, 'copy', data)} className='action'><BiDuplicate /></div>}
+            {Additionbtn ? <Additionbtn data={data} /> : null}
             {cdtable  && <>
                 <div onClick={() => handle(true, 'to_builder', data)} className='action'><ImLink /></div>
                 <div onClick={() => handle(true, 'to_web', data)} className='action'><FaEye /></div>

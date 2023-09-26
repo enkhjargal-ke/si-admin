@@ -4,7 +4,7 @@ export const Option  = Select.Option
 
 const SelectComponent = React.forwardRef(function Search(props, ref) {
   return (
-    <Select className={props.defaultstyle?``:'styled_select'} {...props} ref={ref} >{props.children}</Select>
+    <Select className={props.defaultstyle?``:'styled_select'} ref={ref} {...props} >{props.children}</Select>
   )
 });
 

@@ -68,14 +68,3 @@ export default CollectionTabHeader;
 const Container = styled.div`
    padding-top: 10px;
 `;
-
-// const items = [
-//    {
-//       label: 'Контент удирдах',
-//       key: 'collectiontype',
-//    },
-//    {
-//       label: 'Контент оруулах',
-//       key: 'collectiondata',
-//    },
-// ];

@@ -11,21 +11,7 @@ import SelectComp, { Option } from "components/Inputs/SelectInput"
 import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
 import PasswordInput from 'components/Inputs/InputPassword'
 import InputComp from "components/Inputs/TextInput"
-
-const type = {
-  add: {
-    button_text: "Шинээр нэмэх",
-    method: "post",
-  },
-  edit: {
-    button_text: "Хадгалах",
-    method: "put",
-  },
-  delete: {
-    button_text: "Устгах",
-    method: "delete",
-  }
-}
+import { actionTypes as type } from 'miscs/enums';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
 

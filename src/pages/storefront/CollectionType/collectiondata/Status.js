@@ -12,11 +12,11 @@ import { saveTypeAsset } from 'miscs/enums';
 const seoSetup = {
    title: {
       title: 'Гарчиг',
-      types: [cts.text],
+      types: [cts.text, cts.richtext],
    },
    description: {
       title: 'Тайлбар',
-      types: [cts.richtext, cts.float, cts.date],
+      types: [cts.richtext, cts.float, cts.date, cts.text],
    },
    media: {
       title: 'Зураг',
@@ -82,7 +82,7 @@ const Status = ({ data, handle, seo, setSeo, ct }) => {
                   return (
                      <div key={ind} className="item_list">
                         <div className="field">{SetupSeo[item].title}</div>
-                        <SelectInput 
+                        <SelectInput
                            defaultstyle={true.toString()} 
                            value={seo[item]}
                            onChange={e=>onChange(item, e)}

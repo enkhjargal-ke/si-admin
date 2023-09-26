@@ -19,11 +19,11 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
                control={props.control}
                rules={props.rules}
                name={props.name}
-               render={({ field }) => {
+               render={({ field, fieldState }) => {
                   return (
                      <TooltipComp tooltip={props.tooltip}>
                         <InputComponent
-                           status={props.error ? `error` : ``}
+                           status={fieldState.error ? `error` : ``}
                            {...props}
                            {...field}
                            onChange={(e) => {
@@ -34,6 +34,7 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
                            }}
                            ref={field.ref}
                         />
+                        <div className={`error_message ${fieldState.error?.message ? `err_active` : ``}`}>{fieldState.error?.message}</div>
                      </TooltipComp>
                   );
                }}
@@ -47,10 +48,9 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
                   status={props.error ? `error` : ``}
                   ref={ref}
                />
+               <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
             </TooltipComp>
          )}
-
-         <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
       </InputStyle>
    );
 });

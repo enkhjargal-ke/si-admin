@@ -44,7 +44,7 @@ root.render(
                   </Suspense>
                </ThemeProvider>
             </BrowserRouter>
-            <ReactQueryDevtools initialIsOpen={false} />
+            <ReactQueryDevtools position="bottom-right" initialIsOpen={false} />
          </QueryClientProvider>
       </CookiesProvider>
    </ProvideAuth>

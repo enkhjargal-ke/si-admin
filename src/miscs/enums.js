@@ -48,7 +48,7 @@ export const coretypes = Object.freeze({
    ft:'formtype'
 })
 
-import { lazy } from "react"
+import React, { lazy } from "react"
 const PushRoute = lazy(() => import("pages/storefront/CollectionType/collectiontype/PushRoute"));
 //text uudiig enum bolgo
 export const CoreDynamic = Object.freeze({
@@ -75,3 +75,23 @@ export const CoreDynamic = Object.freeze({
       sub: { name: 'Форм үүсгэх', path: '', Component:PushRoute },
    },
 });
+
+import { MdEdit } from 'react-icons/md';
+import { PlusOutlined } from '@ant-design/icons';
+
+export const actionTypes = {
+   add: {
+      button_text: 'Шинээр нэмэх',
+      method: 'post',
+      icon: <PlusOutlined />,
+   },
+   edit: {
+      button_text: 'Хадгалах',
+      method: 'put',
+      icon: <MdEdit />,
+   },
+   delete: {
+      button_text: 'Устгах',
+      method: 'delete',
+   },
+};

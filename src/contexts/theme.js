@@ -20,7 +20,7 @@ export const useLoad = () => {
 
 export const CustomThemeContextProvider = (props) => {
    const [lTh, setLTh] = useState({ dark: false });
-   const [loading, setLoading] = React.useState(false);
+   const [ loading, setLoading ] = React.useState(false);
    const toastSettings = getToastSettings();
 
    const mainLoadH = (cond, infinite) => {
@@ -59,7 +59,7 @@ export const CustomThemeContextProvider = (props) => {
                   colorBgElevated: getThemeSettings(lTh.dark).boxBackground,
                   colorBgMask: getThemeSettings(lTh.dark).maskBackground,
                   colorTextBase: getThemeSettings(lTh.dark).textColor,
-                  // fontSize:13
+                  fontSize:13
                   // motion:false
                },
             }}
@@ -81,7 +81,7 @@ export default getCustomThemeContext;
 const Body = styled.div`
    color: ${(props) => props.theme.lightTextColor};
    background-color: ${(props) => props.theme.bodyBackground};
- 
+   
 `;
 
 CustomThemeContextProvider.propTypes = {

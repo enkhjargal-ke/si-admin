@@ -97,11 +97,22 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                     : () => <div >
                         {(data?.length > 0 && (changed.sort || changed.filter)) && <ButtonComp style={{ fontSize: "12px", fontWeight: "500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp>}
                         </div>}
-                columns={[...TableData.columns.map(items => ({ ...items, ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) } })),
-                { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} additionbtn={additionbtn} /> }
+                columns={[...TableData.columns.map(items => ({ 
+                    ...items, 
+                    // title: () => {
+                    //     return (
+                    //        <div className="one_line">
+                    //           {items.title}
+                    //        </div>
+                    //     );
+                    //  },
+                    ...getColumnSearchProps(items.key, items.render), sorter: items.render ? false : { compare: (a, b) => a[items.key]?.localeCompare(b[items.key]) }
+                })),
+                
+                { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} Additionbtn={additionbtn} /> }
                 ]}
                 dataSource={Array.isArray(data) ? data : []}
-                pagination={{ defaultPageSize: 8, showSizeChanger: true, pageSizeOptions: ['8', '20', '30'] }}
+                pagination={{ defaultPageSize: 9, showSizeChanger: true, pageSizeOptions: ['9', '20', '30'] }}
                 onRow={(record) => {
                     if(handle){
                         return { onDoubleClick: () => handle(true, 'edit', record) };
@@ -109,7 +120,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                 }}
                 rowKey={(record) => record.id??record._id }
                 // size='middle'
-                // size='large'
+                size='middle'
                 // sorter={(items) => console.log(items)}
                 onFilter={(value, filters) => filters.status.indexOf(value) === 0}
                 onChange={handleChange}

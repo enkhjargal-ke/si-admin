@@ -7,30 +7,16 @@ import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'miscs/setErroToInput';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { afterSuccess } from 'miscs/request';
+import { actionTypes as type } from 'miscs/enums';
 import TextAreaInput from 'components/Inputs/TextAreaInput';
 import TextInput from 'components/Inputs/TextInput';
-
-const type = {
-  add: {
-    button_text: "Нэмэх",
-    method: "post",
-  },
-  edit: {
-    button_text: "Хадгалах",
-    method: "put",
-  },
-  delete: {
-    button_text: "Устгах",
-    method: "delete",
-  }
-}
 
 const initial = { name: '', description: '', permission_ids: [] }
 
 const HandleRole = ({ handle, selected }) => {
-  const { data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission`}) })
+  const { data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission?type=NORMAL`}) })
   const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, method:type[selected.type].method, url: `role/${selected.data.id??``}`, body: body }) })
-  
+
   const { handleSubmit, control, formState: { errors }, setValue, watch, setError, reset } = useForm({
     defaultValues: initial
   })
@@ -48,7 +34,6 @@ const HandleRole = ({ handle, selected }) => {
   const userInfo = watch();
 
   const userHandle = async (data) => {
-
     mutate(data,
       {
         onSuccess: (resdata) => {
@@ -91,7 +76,7 @@ const HandleRole = ({ handle, selected }) => {
         {/* selected={userInfo.permission_ids} */}
         <GroupRoles setValue={setValue} control={control} data={data} selected={userInfo.permission_ids} />
         <div className='button_par'>
-          <Button loading={isLoading} size="large" htmlType="submit" type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
+          <Button loading={isLoading} size="large" htmlType="submit" icon={type[selected.type].icon} type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>
       </form>
     </Container>

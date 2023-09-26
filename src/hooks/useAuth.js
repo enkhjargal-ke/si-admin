@@ -1,6 +1,7 @@
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
 import { useCookies } from 'react-cookie';
+import messageAlert from 'miscs/MessageAlert';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { getJwt } from 'miscs/request';
 import axios from 'axios';
@@ -25,10 +26,13 @@ export const ProvideAuth = ({ children }) => {
     const [ isLoading, setIsLoading ]= useState(true)
 
     const fetchMe = () =>{
-        axios.get(window.urls.auth + 'user/me',{ headers: { Authorization: `Bearer ${getJwt()}` } }).then(resMe=>{
+        axios.get(window.urls.auth + 'user/me', { headers: { Authorization: `Bearer ${getJwt()}` } }).then(resMe=>{
+            if(resMe?.data?.data.type === "SUPER"){
+                messageAlert('Нэвтрэх боломжгүй хэрэглэгч байна!', 'error')
+                signOut()
+            }
             setUser(resMe?.data?.data??null)
-            setIsLoading(false)
-        })
+        }).finally(()=>setIsLoading(false))
     }
 
     const AfterSign = (res) => {
@@ -49,7 +53,8 @@ export const ProvideAuth = ({ children }) => {
         .then((res) => {
             AfterSign(res)
         }).catch(() => {
-            initialFunc()
+            // initialFunc()
+            signOut()
         })
     }, []);
 
@@ -71,6 +76,7 @@ export const ProvideAuth = ({ children }) => {
     };
 
     const signOut = async () => {
+        setIsLoading(true)
         try {
             await Auth.signOut({ global: true });
             removeCookie('jwt', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
@@ -78,11 +84,8 @@ export const ProvideAuth = ({ children }) => {
             initialFunc()
             return { success: true, message: '' };
         } catch (error) {
-            return {
-                success: false,
-                message: 'LOGOUT FAIL',
-            };
-        }
+            return { success: false,  message: 'LOGOUT FAIL' };
+        }finally{ setIsLoading(false) }
     };
 
     const completeNewPassword = async (username, oldPassword, newPassword) => {

@@ -26,7 +26,7 @@ const Status = ({ status, className, rendertype}) => {
 
 export default Status;
 
-const StyleStatus = styled.span`
+export const StyleStatus = styled.span`
    background-color: ${(props) => props.theme.status==="dark"?"#181826":props.color};
    padding: 5px 8px;
    border-radius: 5px;

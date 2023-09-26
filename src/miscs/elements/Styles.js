@@ -175,10 +175,11 @@ export const WrapperBox = styled.div`
 
 export const InputStyle = styled.div`
    width: 100%;
-   margin-bottom: 20px;
+   margin-bottom: 24px;
    .label {
       color: ${(props) => props.theme.lightTextColor};
       font-weight: 500;
+      font-size:${(props) => props.theme.fs};
       margin-bottom: 8px;
       .req {
          color: red;

@@ -2,9 +2,7 @@
 import { queryClient } from "index"
 import messageAlert from './MessageAlert';
 import Axios from "axios"
-// import { useCookies } from 'react-cookie';
 
-//aldaa garahad 4 udaa ajillaj bn
 const getWebId = () =>{
     return document.cookie?.split('; ')?.find(row => row.startsWith('webid='))?.split('=')[1]
 }
@@ -14,8 +12,7 @@ export const getJwt = () =>{
 }
 
 export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={}, restype }) => {
-    // const User = await Auth.currentAuthenticatedUser()
-    // console.log(User)
+    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
     const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), ...headerBody } }
 
     const fetch = async (resolve, reject) =>{
@@ -31,29 +28,20 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
                 res = await Axios({ url:urlPath, method:method, data:body??{}, headers: token.headers })
             }
 
-            // tur darsan
-            // if(restype === "elastic"){
-            //     if(res.data.statusCode === 200){
-            //         return resolve?resolve(res.data?.data):res.data?.data
-            //     }else{
-            //         messageAlert(res.message, 'error')
-            //         return reject?reject(res):res.data
-            //     }
-            // }else{
-            //     return resolve?resolve(res.data.data):res.data.data
-            // }
-
             return resolve?resolve(res.data.data):res.data.data
 
         }catch(e){
             if(!Array.isArray(e.response?.data?.message)){
                 messageAlert(e.response?.data?.message, 'error')
-            }
-            if(restype === "elastic"){
+            }else if(e.response?.data?.message?.at(0)?.message){
+                messageAlert(e.response?.data?.message?.at(0)?.message, 'error')
+            }else{
                 messageAlert(e.message, 'error')
-                return reject?reject(e.response?.data):e
             }
-            return reject?reject(e.response?.data):e
+
+            if(!reject){ throw e }
+
+            return reject(e.response?.data)
         }
     }
     

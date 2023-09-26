@@ -5,28 +5,14 @@ import DeleteContent from 'components/DeleteContent';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'miscs/setErroToInput';
 import styled from 'styled-components';
-import Button from 'components/library/Button';
-import { PlusOutlined } from '@ant-design/icons';
-import { MdEdit } from 'react-icons/md';
+import ButtonComponent from 'components/library/Button';
 import { BiDuplicate } from 'react-icons/bi';
 import TextInput from 'components/Inputs/TextInput';
+import { actionTypes } from 'miscs/enums';
 import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
 
 const type = {
-   add: {
-      button_text: 'Нэмэх',
-      method: 'post',
-      icon: <PlusOutlined />,
-   },
-   edit: {
-      button_text: 'Хадгалах',
-      method: 'put',
-      icon: <MdEdit />,
-   },
-   delete: {
-      button_text: 'Устгах',
-      method: 'delete',
-   },
+   ...actionTypes,
    copy: {
       button_text: 'Хуулах',
       method: 'post',
@@ -46,7 +32,7 @@ const PagesList = ({ handle, selected }) => {
          }),
    });
 
-   const { handleSubmit, control, formState: { errors }, watch, setError, reset, setValue } = useForm({ defaultValues: initial });
+   const { handleSubmit, control, watch, setError, reset, setValue } = useForm({ defaultValues: initial });
 
    const info = watch();
 
@@ -113,8 +99,6 @@ const PagesList = ({ handle, selected }) => {
                   name="name"
                   control={control}
                   rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
-                  value={info?.name}
-                  error={errors.name}
                   onChange={(e) => onChange({ ...e, name: 'name' })}
                   placeholder="Хуудасны нэр"
                />
@@ -123,8 +107,6 @@ const PagesList = ({ handle, selected }) => {
                   name="slug"
                   control={control}
                   rules={{ required: 'Холбоос аа оруулна уу' }}
-                  value={info?.slug}
-                  error={errors.slug}
                   placeholder="Жнь: /pages"
                />
             </form>
@@ -136,8 +118,6 @@ const PagesList = ({ handle, selected }) => {
                      name="title"
                      control={control}
                      rules={{ required: false }}
-                     value={info.name}
-                     error={errors.title}
                      placeholder="Гарчиг"
                   />
                   <TextInput
@@ -145,8 +125,6 @@ const PagesList = ({ handle, selected }) => {
                      name="description"
                      control={control}
                      rules={{ required: false }}
-                     value={info?.description}
-                     error={errors.description}
                      placeholder="Тайлбар"
                   />
                </div>
@@ -155,9 +133,9 @@ const PagesList = ({ handle, selected }) => {
                </div>
             </div>
             <div className="button_par">
-               <Button form="form-id" loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type].icon}>
+               <ButtonComponent form="form-id" loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type].icon}>
                   {type[selected.type].button_text}
-               </Button>
+               </ButtonComponent>
             </div>
          </SettingComp>
       </>
@@ -218,6 +196,7 @@ const SettingComp = styled.div`
       display: flex;
       justify-content: flex-end;
       gap: 15px;
+      padding-top:6px;
       button {
          display: flex;
          align-items: center;
