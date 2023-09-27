@@ -93,7 +93,7 @@ export const GlobalStyles = createGlobalStyle`
     .styled_select{
         height: 40px !important;
         .ant-select-selector{
-            border:1px solid ${props=>props.theme.sectionBorderColor} !important;
+            // border:1px solid ${props=>props.theme.sectionBorderColor} !important;
             padding: 5px 15px !important;
         }
     }

@@ -23,16 +23,15 @@ const Resource = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, setError, watch, reset } = useForm({
+    const { handleSubmit, control, setError, reset } = useForm({
         defaultValues: initial
     })
-
-    const info = watch()
+    // const info = watch()
 
     useEffect(() => {
-        if(selected.type) return reset(initial)
+        if(selected.type === "add") return reset(initial)
         reset(selected.data)
-    }, [selected.data?.id, selected.type])
+    }, [])
 
     const submitHandle = (data) => {
         let bodyData;
@@ -79,9 +78,7 @@ const Resource = ({ parentData, handle, selected }) => {
                         name="type"
                         control={control}
                         rules={{ required: "Төрлөө сонгоно уу" }}
-                        value={info.type}
                         options={selectdata}
-                        error={errors.type}
                     />
                     <TextInput
                         label="Холбоос `Link`"
@@ -89,8 +86,6 @@ const Resource = ({ parentData, handle, selected }) => {
                         rules={{ required:true }}
                         control={control}
                         placeholder="https://example.com"
-                        value={info?.url}
-                        error={errors.url}
                     />
                 </div>
                 <div className='button_par'>

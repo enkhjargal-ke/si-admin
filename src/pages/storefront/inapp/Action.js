@@ -54,9 +54,10 @@ const Action = ({ selected, handle }) => {
             endDate: data.endDate?.$d,
             waitTimeAfterClose: 12,
             waitTimeAfterCloseUnit: 'minute',
-            pages: data.pages,
             repetition: 'always',
             audience: 'all',
+            pages: data.pages,
+          
          },
       });
    };

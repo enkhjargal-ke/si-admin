@@ -5,12 +5,9 @@ import Input from "components/Inputs/TextInput"
 import request, { afterSuccess } from "miscs/request"
 import DeleteContent from "components/DeleteContent"
 import messageAlert from "miscs/MessageAlert";
-// import { ColorPicker } from 'antd';
-// import ColorPicker from 'antd/es/color-picker';
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
-// import { Input } from "antd"
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import styled from 'styled-components';
 
 const initial = { key: '', value: '' }
@@ -19,11 +16,9 @@ const SelectColor = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, clearErrors, setError, setValue, watch, reset } = useForm({
+    const { handleSubmit, control, setError, reset } = useForm({
         defaultValues: initial
     })
-
-    const info = watch()
 
     useEffect(() => {
         if(selected.type) reset(initial)
@@ -62,11 +57,6 @@ const SelectColor = ({ parentData, handle, selected }) => {
             })
     }
 
-    const handleChange = (name, value) => {
-        clearErrors(name)
-        setValue(name, value)
-    }
-
     if(selected.type === "delete"){
         return <DeleteContent modal={handle} handle={submitHandle} />
     }
@@ -80,24 +70,22 @@ const SelectColor = ({ parentData, handle, selected }) => {
                         rules={{ required:"Өнгөний нэр ээ оруулна уу" }}
                         control={control}
                         label="Өнгөний нэр"
-                        value={info?.key}
-                        error={errors.key}
                         placeholder="Жишээ нь: Хар"
                     />
-                    
                     <div className='inputs_parent'>
                         <div className="picker">
-                            {/* <ColorPicker
-                                value={info?.value} onChange={(_, value) => handleChange("value", value)}
-                            /> */}
-                            <input className="color_inp" type="color" value={info?.value} onChange={e => handleChange("value", e.target.value)} />
+                            <Controller
+                                name="value"
+                                control={control}
+                                render={({ field }) => {
+                                    return <input className="color_inp" type="color" {...field} />
+                                }}
+                            />
                             <Input
                                 name="value"
                                 label="Өнгөний код"
                                 rules={{ required:"Өнгөний код оо оруулна уу" }}
                                 control={control}
-                                value={info?.value}
-                                error={errors.value}
                                 placeholder="Жишээ нь: #000"
                             />
                         </div>

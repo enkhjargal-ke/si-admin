@@ -16,11 +16,11 @@ const SelectFont = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
     const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
 
-    const { handleSubmit, control, formState: { errors }, watch, reset, setError } = useForm({
+    const { handleSubmit, control, reset, setError } = useForm({
         defaultValues: initial
     })
 
-    const info = watch()
+    // const info = watch()
 
     useEffect(() => {
         if(selected.type) reset(initial)
@@ -71,8 +71,6 @@ const SelectFont = ({ parentData, handle, selected }) => {
                         rules={{ required:true }}
                         control={control}
                         label="Нэрлэх"
-                        value={info?.key}
-                        error={errors.key}
                         placeholder="Жишээ нь: font1"
                         cname="inputs_parent"
                     />
@@ -81,8 +79,6 @@ const SelectFont = ({ parentData, handle, selected }) => {
                         rules={{ required:true }}
                         control={control}
                         label="Фонтны утга"
-                        value={info?.value}
-                        error={errors.value}
                         placeholder="font-family: 'Manrope', sans-serif;"
                         cname="inputs_parent"
                     />
@@ -91,8 +87,6 @@ const SelectFont = ({ parentData, handle, selected }) => {
                         rules={{ required:true }}
                         control={control}
                         label="Линк"
-                        value={info?.url}
-                        error={errors.url}
                         placeholder="<link href=''>"
                         cname="inputs_parent"
                     />
