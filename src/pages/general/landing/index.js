@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import Modal from 'components/library/Modal';
-import WebHandle from 'pages/general/LandingPage/Handle';
+import WebHandle from 'pages/general/landing/Handle';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import AddCard from 'components/AddCard';
 

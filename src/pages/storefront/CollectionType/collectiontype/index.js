@@ -38,11 +38,10 @@ const CollectionType = () => {
       queryKey: ['collectiontype', typeid],
       queryFn: () =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/ct/getCt`,
             method: 'post',
             body: { _id: typeid },
-            restype: 'elastic',
          }),
       enabled: typeid !== 'new' && typeid !== 'fromMenu=true',
    });
@@ -58,8 +57,7 @@ const CollectionType = () => {
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
-            restype: 'elastic',
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/ct/createCt`,
             method: 'post',
             body: body,

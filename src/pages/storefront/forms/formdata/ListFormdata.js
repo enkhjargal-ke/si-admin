@@ -50,11 +50,10 @@ const List = ({ setSelect, formData, isSuccess }) => {
       queryKey: ['formdata', typeid],
       queryFn: () =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/formdata`,
             body: { formId: typeid, ...tableData },
             method: 'post',
-            restype: 'elastic',
          }),
       // enabled: !isNew,
       onSuccess: (result) => {

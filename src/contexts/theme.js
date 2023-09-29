@@ -59,7 +59,7 @@ export const CustomThemeContextProvider = (props) => {
                   colorBgElevated: getThemeSettings(lTh.dark).boxBackground,
                   colorBgMask: getThemeSettings(lTh.dark).maskBackground,
                   colorTextBase: getThemeSettings(lTh.dark).textColor,
-                  fontSize:13
+                  fontSize:13,
                   // motion:false
                },
             }}

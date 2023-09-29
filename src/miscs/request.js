@@ -11,7 +11,7 @@ export const getJwt = () =>{
     return document.cookie?.split('; ')?.find(row => row.startsWith('jwt='))?.split('=')[1]
 }
 
-export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={}, restype }) => {
+export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={} }) => {
     // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
     const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), ...headerBody } }
 
@@ -20,11 +20,10 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
             const urlPath = `${mainUrl||window.urls.web}${base}${url}`
             let res = null
             
-            if(restype==="elastic" && method==="delete"){
+            if(mainUrl===window.urls.mainservice && method==="delete"){
                 // zowhon elastic iin delete method deer ingej ajillaj baigaa
                 res = await Axios({ url:urlPath, method:'delete', data:body??{}, headers: token.headers })
             }else{
-                // res = await Axios[method](urlPath, body&&method!=="delete"?body:token, body?token:null)
                 res = await Axios({ url:urlPath, method:method, data:body??{}, headers: token.headers })
             }
 

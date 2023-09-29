@@ -16,20 +16,19 @@ const FormData = () => {
   // const total = queryData('formdata_count', typeid)
   const [selected, setSelected] = useState({});
   const [ currentTab, setCurrentTab ] = useState('list');
-  
+
   // const query = useQuery({
   //     queryKey: ['formdata_count', typeid],
-  //     queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/formdata/count/${typeid}`, restype:"elastic" }),
+  //     queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
   // })
 
   const { isError, isSuccess, data:formData } = useQuery({
     queryKey: [coretypes.ft, typeid],
     queryFn: () =>
        request({
-          mainUrl: window.urls.elasticsearch,
+          mainUrl: window.urls.mainservice,
           url: `/form?id=${typeid}`,
           method: 'get',
-          restype: 'elastic',
        }),
  });
 

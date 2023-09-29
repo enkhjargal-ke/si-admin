@@ -6,6 +6,7 @@ import TextInput from "components/Inputs/TextInput"
 import { useMutation } from "@tanstack/react-query"
 import request, { afterSuccess } from "miscs/request"
 import messageAlert from "miscs/MessageAlert";
+import { CheckSubmit } from "./Index"
 import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
@@ -20,33 +21,14 @@ const SelectFont = ({ parentData, handle, selected }) => {
         defaultValues: initial
     })
 
-    // const info = watch()
-
     useEffect(() => {
         if(selected.type) reset(initial)
         reset(selected.data)
     }, [selected.data?.id, selected.type])
 
     const submitHandle = (data) => {
-        let bodyData;
-        const font = parentData.renderData?.font ?? []
-        if(font.find(item=> item?.key === data?.key && selected.data?.key !== item.key)){
-            setError('key', { message:'Нэр давхцаж байна' })
-            return
-        }
-        if (selected.type === "delete") {
-            bodyData = { renderData: { ...parentData.renderData, font: font.filter(item => item.key !== selected.data?.key) } }
-        } else if (selected.type === "edit") {
-            bodyData = {
-                renderData:
-                {
-                    ...parentData.renderData,
-                    font: [...font.filter(item => item.key !== selected.data?.key), data]
-                }
-            }
-        } else {
-            bodyData = { renderData: { ...parentData.renderData, font: [...font, data] } }
-        }
+        const { success, data:bodyData } = CheckSubmit({ parentData, selected, data, mainKey: 'font' })
+        if(!success) return setError('key', { message:'Нэр давхцаж байна' })
 
         mutate(bodyData,
             {

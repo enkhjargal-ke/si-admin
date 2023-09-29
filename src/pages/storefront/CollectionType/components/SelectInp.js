@@ -27,11 +27,10 @@ const SelectInp = (props) => {
       enabled: !!props.register?.name,
       queryFn: () =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/cd/listCategory`,
             method: 'post',
             body: { key: props.register?.name, ctId: typeid },
-            restype: 'elastic',
          }),
    });
 

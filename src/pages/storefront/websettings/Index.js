@@ -118,7 +118,31 @@ const Container = styled.div`
     }
   }
 `
-// bugdiin 1 comp bolgoj bolvol bolgo
+
+export const CheckSubmit = ({ parentData, data, selected, mainKey }) => {
+  let filterKey = mainKey === "resource" ? 'url': 'key'
+  let bodyData;
+  const temp = parentData.renderData[mainKey] ?? []
+  if(temp.find(item=> item?.[filterKey] === data?.[filterKey] && selected.data?.[filterKey] !== item[filterKey])){
+    return { success:false }
+  }
+
+  if (selected.type === "delete") {
+      bodyData = { renderData: { ...parentData.renderData, [mainKey]: temp.filter(item => item[filterKey] !== selected.data?.[filterKey]) } }
+  } else if (selected.type === "edit") {
+      bodyData = {
+          renderData:
+          {
+              ...parentData.renderData,
+              [mainKey]: [data, ...temp.filter(item => item[filterKey] !== selected.data?.[filterKey])]
+          }
+      }
+  } else {
+      bodyData = { renderData: { ...parentData.renderData, [mainKey]: [...temp, data] } }
+  }
+  return { success:true, data:bodyData }
+}
+
 const Items = {
   resource: {
     actionComp: (props) => <Resource {...props} />,

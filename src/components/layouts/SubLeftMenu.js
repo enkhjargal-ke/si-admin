@@ -4,6 +4,7 @@ import styled from 'styled-components'
 import { BsDot } from "react-icons/bs"
 // import { Popover } from 'antd'
 import { RiAddLine } from "react-icons/ri"
+import { RxExternalLink } from "react-icons/rx"
 // import { FaExternalLinkAlt } from "react-icons/fa"
 import { useParams, NavLink, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -21,7 +22,7 @@ const SubLeftMenu = ({ data }) => {
       queryKey: [data.mainpath],
       enabled:!!data.mainpath,
       queryFn: () => request({ 
-        mainUrl: window.urls.elasticsearch, url: data.fetchpath, method: "post", restype:"elastic",
+        mainUrl: window.urls.mainservice, url: data.fetchpath, method: "post",
         body: { pagination: { size: 50, number: 0 } },
      }),
       onSuccess:(resdata) =>{
@@ -92,8 +93,9 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
 
   if (Data.push) {
     return (
-      <div className='menu_item' onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
-        <BsDot /><span className='text'>{Data.name}</span>
+      <div className='menu_item menu_item_uniq' onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
+        <div className='item'><BsDot /><span className='text'>{Data.name}</span></div>
+        <RxExternalLink />
       </div>
       // <Popover
       //   open={popover}
@@ -183,6 +185,7 @@ const Container = styled.nav`
         gap:18px;
       }
     }
+  
     .menu_item{
       display:flex;
       align-items:center;
@@ -207,7 +210,15 @@ const Container = styled.nav`
         font-size:20px;
       }
       &:hover{
-        opacity:0.9;
+        background-color:${props => props.theme.lightMainColor};
+      }
+    }
+    .menu_item_uniq{
+      justify-content:space-between;
+      .item{
+        display:flex;
+        align-items:center;
+        gap:3px;
       }
     }
     .addbtn{

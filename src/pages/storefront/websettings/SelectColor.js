@@ -5,6 +5,7 @@ import Input from "components/Inputs/TextInput"
 import request, { afterSuccess } from "miscs/request"
 import DeleteContent from "components/DeleteContent"
 import messageAlert from "miscs/MessageAlert";
+import { CheckSubmit } from "./Index"
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
 import { useForm, Controller } from 'react-hook-form'
@@ -26,26 +27,8 @@ const SelectColor = ({ parentData, handle, selected }) => {
     }, [selected.data?.id, selected.type])
 
     const submitHandle = (data) => {
-        let bodyData;
-        const color = parentData.renderData?.color ?? []
-        if(color.find(item=> item?.key === data?.key && selected.data?.key !== item.key)){
-            setError('key', { message:'Нэр давхцаж байна' })
-            return
-        }
-
-        if (selected.type === "delete") {
-            bodyData = { renderData: { ...parentData.renderData, color: color.filter(item => item.key !== selected.data?.key) } }
-        } else if (selected.type === "edit") {
-            bodyData = {
-                renderData:
-                {
-                    ...parentData.renderData,
-                    color: [...color.filter(item => item.key !== selected.data?.key), data]
-                }
-            }
-        } else {
-            bodyData = { renderData: { ...parentData.renderData, color: [...color, data] } }
-        }
+        const { success, data:bodyData } = CheckSubmit({ parentData, selected, data, mainKey: 'color' })
+        if(!success) return setError('key', { message:'Нэр давхцаж байна' })
 
         mutate(bodyData,
             {

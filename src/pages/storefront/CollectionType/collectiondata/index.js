@@ -28,18 +28,17 @@ const index = () => {
   const { isLoading:deleteLoad, mutate } = useMutation({
       mutationFn: (body) =>
         request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/cd/deleteCd`,
             body: body,
             method: "delete",
-            restype: 'elastic',
         }),
   });
 
   const { isSuccess, data = {} } = useQuery(
     {
       queryKey: ['collectiontype', typeid],
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid }, restype: "elastic" }),
+      queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid } }),
       onSuccess: (data) =>{
         const exists = data?._source?.fields?.map((item, index) => ({
           ...CD[item.type], type:item.type,
@@ -70,13 +69,12 @@ const index = () => {
         setTableData(prev=>({...prev, isRefetch: false,}))
       },
       queryFn: () => request({ 
-        mainUrl: window.urls.elasticsearch, 
+        mainUrl: window.urls.mainservice, 
         url: `/collection/cd/listCd`, 
         method: "post",  
         body: { ctId: typeid, ...tableData }, 
           // filter -- values zowhon category deer ajillana
           //** sort ni ajillahgui baina field uud deer */
-        restype: "elastic" 
       })
   })
 

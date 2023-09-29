@@ -34,7 +34,7 @@ const CollectionTabHeader = ({ data }) => {
    const query = useQuery({
       enabled:coretypes.ft === data.path && typeid !== 'new',
       queryKey: ['formdata_count', typeid],
-      queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/formdata/count/${typeid}`, restype:"elastic" }),
+      queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
       // onSuccess:(resdata) => setCountData(resdata),
       refetchOnWindowFocus:true,
       refetchInterval:4000, //10sec

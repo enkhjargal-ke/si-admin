@@ -51,22 +51,20 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
       enabled: filterBody.type === ctypes.category,
       queryFn: () =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/cd/listCategory`,
             method: 'post',
             body: { key: filterBody.field, ctId: typeid },
-            restype: 'elastic',
          }),
    });
 
    const { mutate } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/cd/searchCd`,
             body: body,
             method: 'post',
-            restype: 'elastic',
          }),
    });
 

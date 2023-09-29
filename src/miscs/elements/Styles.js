@@ -10,7 +10,7 @@ export const LineText = styled.div`
 
 export const ButtonStyle = styled.button`
    letter-spacing: 0.15px;
-   width: ${(props) => (props.full ? `100%` : props.width ? `${props.width}px` : `100px`)};
+   width: ${(props) => (props.full ? `100%` : props.width ? `${props.width}px` : `fit-content`)};
    padding: 10px 20px;
    font-weight: 500;
    max-height: 100%;
@@ -18,7 +18,7 @@ export const ButtonStyle = styled.button`
    position: relative;
    transition: all 0.2s ease;
    text-transform: ${(props) => (props.uppercase ? 'uppercase' : '')};
-   color: ${(props) => (props.secondary ? props.theme.mainColor : props.theme.textColor)};
+   color: ${(props) => (props.secondary ? props.theme.mainColor : "#FFF")};
    border-radius: ${(props) => props.theme.borderRadius};
    border: 1px solid ${(props) => props.theme.mainColor};
    background: ${(props) => (props.secondary ? props.theme.boxBackground : props.theme.mainColor)};

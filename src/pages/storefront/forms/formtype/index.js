@@ -59,7 +59,7 @@ const Forms = () => {
       queryKey: [coretypes.ft, typeid],
       queryFn: () =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/form?id=${typeid}`,
             method: 'get',
             restype: 'elastic',
@@ -82,7 +82,7 @@ const Forms = () => {
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/form${body.url}`,
             body: body.data,
             method: body.method,
@@ -403,7 +403,7 @@ const Forms = () => {
             </div>
          </form>
          <ModalComp title="Мэдээлэл устгах" open={confirm.isOpen} onCancel={() => setConfirm({ isOpen:false })}>
-            <DeleteContent handle={()=> confirm.index ? deleteAction('row', confirm.index) : deleteAction()} modal={e=>setConfirm({ isOpen:e })} isLoading={isLoading} />
+            <DeleteContent handle={()=> confirm.index || confirm.index === 0 ? deleteAction('row', confirm.index) : deleteAction()} modal={e=>setConfirm({ isOpen:e })} isLoading={isLoading} />
          </ModalComp>
       </Container>
    );

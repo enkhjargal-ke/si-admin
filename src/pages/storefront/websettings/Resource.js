@@ -4,13 +4,13 @@ import { PlusOutlined } from "@ant-design/icons"
 import TextInput from "components/Inputs/TextInput"
 import SelectInput from "components/Inputs/SelectInput"
 import request, { afterSuccess } from "miscs/request"
+import { CheckSubmit } from "./Index"
 import DeleteContent from "components/DeleteContent"
 import messageAlert from "miscs/MessageAlert";
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'
 import styled from 'styled-components';
-
 
 const selectdata = [
     { value: "js" },
@@ -34,27 +34,9 @@ const Resource = ({ parentData, handle, selected }) => {
     }, [])
 
     const submitHandle = (data) => {
-        let bodyData;
-        const resource = parentData.renderData?.resource ?? []
-        if(resource.find(item=> item?.url === data?.url && selected.data?.url !== item.url)){
-            setError('url', { message:'Утга давхцаж байна' })
-            return
-        }
-            
-        if (selected.type === "delete") {
-            bodyData = { renderData: { ...parentData.renderData, resource: resource.filter(item => item?.url !== selected.data?.url) } }
-        } else if (selected.type === "edit") {
-            bodyData = {
-                renderData:
-                {
-                    ...parentData.renderData,
-                    resource: [...resource.filter(item => item.url !== selected.data?.url), data]
-                }
-            }
-        } else {
-            bodyData = { renderData: { ...parentData.renderData, resource: [...resource, data] } }
-        }
-
+        const { success, data:bodyData } = CheckSubmit({ parentData, selected, data, mainKey: 'resource' })
+        if(!success) return setError('url', { message:'Утга давхцаж байна' })
+             
         mutate(bodyData,
             {
                 onSuccess: (data) => {

@@ -1,9 +1,10 @@
 {
+    "builder": "https://www.builder.siro.mn",
     "web": "https://config-service.siro.mn/",
     "auth": "https://admin-auth-service.siro.mn/",
-    "builder": "https://www.builder.siro.mn",
     "notification":"https://notification-service1.siro.mn/",
+    "plan":"https://plan-service.siro.mn/",
+    "mainservice":"https://content-service.siro.mn",
 
-    "elasticsearch":"https://content-service.siro.mn",
-    "_elasticsearch":"http://192.168.230.160:3003"
+    "_mainservice":"http://192.168.230.160:3003"
 }

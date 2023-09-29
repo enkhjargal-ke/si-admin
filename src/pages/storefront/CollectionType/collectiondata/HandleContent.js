@@ -64,11 +64,10 @@ const HandleContent = () => {
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/cd/${handle !== 'create' ? `updateCd` : `createCd`}`,
             body: body,
             method: handle !== 'create' ? 'put' : 'post',
-            restype: 'elastic',
          }),
    });
 
@@ -76,11 +75,10 @@ const HandleContent = () => {
       queryKey: ['collectiontype', typeid],
       queryFn: () =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/ct/getCt`,
             method: 'post',
             body: { _id: typeid },
-            restype: 'elastic',
          }),
    });
 
@@ -94,11 +92,10 @@ const HandleContent = () => {
       enabled: handle !== 'create' && isFetched,
       queryFn: () =>
          request({
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/cd/getCd`,
             method: 'post',
             body: { _id: handle },
-            restype: 'elastic',
          })
    });
 

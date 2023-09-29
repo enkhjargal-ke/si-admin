@@ -25,8 +25,7 @@ const HandleCollection = ({ selectName, selected, storeid }) => {
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
-            restype: 'elastic',
-            mainUrl: window.urls.elasticsearch,
+            mainUrl: window.urls.mainservice,
             url: `/collection/ct/${body.url}`,
             method: body.method,
             body: body.data,

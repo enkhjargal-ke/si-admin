@@ -17,10 +17,9 @@ const Summary = () => {
    //      queryKey: [coretypes.ft, typeid],
    //      queryFn: () =>
    //         request({
-   //            mainUrl: window.urls.elasticsearch,
+   //            mainUrl: window.urls.mainservice,
    //            url: `/form?id=${typeid}`,
    //            method: 'get',
-   //            restype: 'elastic',
    //         }),
    //      onSuccess:(result) =>{
    //          console.log(result, "---------------> formtype")
@@ -37,7 +36,7 @@ const Summary = () => {
    //  // const { isSuccess, data = {} } = useQuery(
    //  //     {
    //  //         queryKey: [coretypes.ft, typeid],
-   //  //         queryFn: () => request({ mainUrl: window.urls.elasticsearch, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid }, restype: "elastic" }),
+   //  //         queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid } }),
    //  //         onSuccess: (result) =>{
    //  //         }
    //  //     }
@@ -51,11 +50,10 @@ const Summary = () => {
    //    queryKey: ['formdata', typeid],
    //    queryFn: () =>
    //       request({
-   //          mainUrl: window.urls.elasticsearch,
+   //          mainUrl: window.urls.mainservice,
    //          url: `/formdata`,
    //          body:{ formId:typeid, pagination: { size: 100, number: 0 }},
    //          method: 'post',
-   //          restype: 'elastic',
    //       }),
    //    // enabled: !isNew,
    //    onSuccess:(result) =>{
