@@ -17,7 +17,6 @@ export const QueueAnimate = ({ children, className, ...props }) => {
                      className: `${child.props.disable_anim ? `` : `animated_child`} ${child.props?.className??``}` 
                   }
                }
-
                if(typeof child.type === "string" || typeof child.type === "object"){ // all normal html tags & styled-components
                   animprop = { ...animprop.animprop }
                } // else function & class components

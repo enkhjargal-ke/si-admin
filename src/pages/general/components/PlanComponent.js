@@ -12,13 +12,13 @@ const features = [
     "Сургалт, тусламж, засвар үйлчилгээ"
 ]
 
-const PlanComponent = ({ data, setSearch }) => {
+const PlanComponent = ({ data, setSearch, search }) => {
     return (
         <Container>
             <div className='top'>
                 <div className='caption'>
                     <h5 className='title'>{data.name}</h5>
-                    <p>{data.name}</p>
+                    <div className='description'>{data.name}</div>
                 </div>
                 <div className='features'>
                     <ul>
@@ -30,10 +30,10 @@ const PlanComponent = ({ data, setSearch }) => {
             </div>
             <div className='bottom'>
                 <div className='caption'>
-                    <span>1 өдрийн</span>
-                    <h5>{data.price} ₮</h5>
+                    <span><span className='count'>1</span>өдрийн</span> 
+                    <h5> / {data.price} ₮</h5>
                 </div>
-                <ButtonStyle onClick={()=>setSearch({ detail:data.id })} secondary full>Сонгох</ButtonStyle>
+                <ButtonStyle onClick={()=>setSearch({ ...search, detail:data.id })} secondary full>Сонгох</ButtonStyle>
             </div>
         </Container>
     )
@@ -62,7 +62,7 @@ const Container = styled.div`
                 margin-bottom: 5px;
                 color: ${props => props.theme.textColor};
             }
-            p{
+            .description{
                 color: ${props => props.theme.lightTextColor};
             }
         }
@@ -93,8 +93,9 @@ const Container = styled.div`
     }
     .bottom{
         .caption{
-            flex-direction: column;
-            margin-bottom: 20px;
+            display:flex;
+            gap:10px;
+            margin-bottom: 25px;
             h5{
                 font-size: ${props => props.theme.fs6};
                 font-weight: 700;
@@ -104,6 +105,10 @@ const Container = styled.div`
             span{
                 text-transform: uppercase;
                 color: ${props => props.theme.lightTextColor};
+            }
+            .count{
+                font-size: ${props => props.theme.fs6};
+                font-weight: 600;
             }
         }
     }

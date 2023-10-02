@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
+
+import SubscriptionActivate from './SubscriptionActivate';
+import ModalComp from 'components/library/Modal';
 import { WrapperBox, ButtonStyle } from 'miscs/elements/Styles';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { IoIosCheckmarkCircle } from 'react-icons/io';
 import { BiTimeFive } from 'react-icons/bi';
+import useSearchParams from 'miscs/CustomSearchParams';
+import Skeleton from 'components/custom/Skeleton';
 import { getThemeSettings } from 'miscs/themeSettings';
+import ButtonComponent from 'components/library/Button';
 import { BsArrowLeft } from 'react-icons/bs';
 import request from 'miscs/request';
 import { Slider, ConfigProvider } from 'antd';
@@ -12,39 +18,75 @@ import styled from 'styled-components';
 const initialDay = 30;
 
 const PlanDetail = ({ data, setSearch }) => {
-   const [price, setPrice] = useState(0);
-   const [day, setDay] = useState(initialDay);
+   const [ activate, setActivate ] = useState({ open:false, data:{} })
+   const [ search ] = useSearchParams({});
+   const [ price, setPrice ] = useState({ price:0, loading:false });
+   const [ day, setDay ] = useState(initialDay);
+
    const { data: variantData = [], isSuccess } = useQuery({
       enabled: !!data?.id,
       queryKey: ['variant'],
       queryFn: () => request({ mainUrl: window.urls.plan, url: `plan-variant?plan_id=${data?.id}` }),
    });
 
-   const { mutate } = useMutation({
-      enabled: !!data?.id,
-      queryKey: ['check_calculate'],
-      queryFn: () => request({ mainUrl: window.urls.plan, url: `/subscription/calculate` }),
+   const { mutate, isLoading } = useMutation({
+      enabled: !price.loading,
+      mutationKey: ['check_calculate'],
+      mutationFn: (body) => request({ mainUrl: window.urls.plan, body:body, method:'post', url: `subscription/calculate` }),
+      onSuccess:(resdata) => {
+         setPrice({ price:Comma(resdata?.newSubscription?.price), loading:false });
+      }
+   });
+
+   const { mutate:finalSubmit, isLoading:finalLoad } = useMutation({
+      enabled: !price.loading,
+      mutationKey: ['subscription'],
+      mutationFn: (body) => request({ mainUrl: window.urls.plan, body:body, method:'post', url: `subscription` }),
+      onSuccess:(resdata) => {
+         setActivate({ open:true, data:{...resdata.subscription} })
+      }
    });
 
    const filtered = variantData?.filter((item) => item.duration !== 1);
 
-   const onDayChange = (event) => {
-      const discount = filtered?.find((item) => item.duration === event);
+   const onDayChange = (event, initial) => {
       setDay(event);
-
-      setPrice(Comma(discount ? discount.price : event * data?.price));
+      setPrice(prev=>({ price:prev.price, loading:true }));
+      setTimeout(() =>{
+         setPrice(prev=>({ price:prev.price, loading:false }));
+      },initial?0:1000)
    };
 
+   useEffect(()=>{
+      if(search.subid){
+         setActivate({ open:true, data: { id:search.subid, webId:search.webid } })
+      }
+   },[])
+
+   useEffect(() =>{
+      if(!price.loading && data?.id){
+         mutate({ planId: data?.id, webId:search.webid, duration: day, })
+      }
+   },[price.loading, data?.id])
+
    useEffect(() => {
-      onDayChange(initialDay);
+      if(isSuccess){
+         onDayChange(initialDay, true);
+      }
    }, [isSuccess]);
+
+   function Subscription(){
+      finalSubmit({ planId: data?.id, webId:search.webid, duration: day, })
+   }
 
    return (
       <Container>
          <div className="header">
             <BsArrowLeft className="svg" onClick={() => setSearch({})} />
          </div>
-
+         <ModalComp title="Төлбөр баталгаажуулах" open={activate.open} maskClosable={false} onCancel={()=>setActivate({open:false})}>
+            <SubscriptionActivate {...activate} />
+         </ModalComp>
          <WrapperBox className="wrapper_box">
             <div className="caption">
                <h5 className="title">{data?.name} </h5>
@@ -56,42 +98,47 @@ const PlanDetail = ({ data, setSearch }) => {
                      <BiTimeFive /> {day} - өдөр
                   </span>
                   <span>/</span>
-                  {price} ₮
+                  { (price.loading || isLoading) ? <Skeleton width="125px" /> : price.price} ₮
                </div>
                <div className="slider">
-                  <ConfigProvider
-                    theme={{
-                      components: {
-                        Slider: {
-                          trackBg:getThemeSettings()?.mainColor,
-                          // dotActiveBorderColor:'#000',
-                          dotSize:14,
-                          railSize:8,
-                          handleSize:17,
-                          handleSizeHover:22,
+                  <ButtonComponent disabled={day <= 14} onClick={()=> onDayChange(day - 1, true)} type="default" className='countbtn'>-</ButtonComponent>
+                  <div className='slider_item'>
+                     <ConfigProvider
+                     theme={{
+                        components: {
+                           Slider: {
+                           trackBg:getThemeSettings()?.mainColor,
+                           // dotActiveBorderColor:'#000',
+                           dotSize:14,
+                           railSize:4,
+                           handleSize:15,
+                           handleSizeHover:22,
+                           },
                         },
-                      },
-                    }}
-                  >
-                     <Slider
-                        onChange={onDayChange}
-                        value={day}
-                        draggableTrack
-                        min={14}
-                        max={365}
-                        defaultValue={30}
-                        marks={{ ...convert(filtered, 'duration'), ...marks }}
-                     />
-                  </ConfigProvider>
+                     }}
+                     >
+                        <Slider
+                           onChange={e=>onDayChange(e)}
+                           value={day}
+                           draggableTrack
+                           min={14}
+                           max={365}
+                           defaultValue={30}
+                           marks={{ ...convert(filtered, 'duration'), ...marks }}
+                        />
+                     </ConfigProvider>
+                  </div>
+                  
+                  <ButtonComponent disabled={day >= 365} onClick={()=> onDayChange(day + 1, true)} type="default" className='countbtn'>+</ButtonComponent>
                </div>
                <div className="filter_buttons">
                   {filtered.map((item, i) => {
                      return (
                         <ButtonStyle
-                           onClick={() => onDayChange(item.duration)}
+                           onClick={() => onDayChange(item.duration, true)}
                            key={i}
                            secondary
-                           className={item.duration === day ? `active_button` : ''}
+                           className={item.duration === day ? `active_button` : 'custom_btn'}
                         >
                            <div className="one_line">
                               {item.duration}өдөр / {Comma(item.price)} ₮
@@ -104,7 +151,7 @@ const PlanDetail = ({ data, setSearch }) => {
                   })}
                </div>
             </div>
-            <div className='footer'><ButtonStyle >Худалдаж авах</ButtonStyle></div>
+            <div className='footer'><ButtonComponent disabled={price.loading || isLoading} size="large" loading={finalLoad} onClick={Subscription}>Худалдаж авах</ButtonComponent></div>
          </WrapperBox>
       </Container>
    );
@@ -144,6 +191,25 @@ const Container = styled.div`
          display: flex;
          flex-direction: column;
          gap: 50px;
+         .slider{
+            display:flex;
+            // align-items:center;
+            gap:20px;
+            .slider_item{
+               flex-grow:1;
+            }
+            .countbtn{
+               width:30px;
+               height:30px;
+               font-size:20px;
+               font-size: ${(props) => props.theme.fs5};
+               border-radius:100px;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color: ${(props) => props.theme.lightTextColor};
+            }
+         }
          .price_holder {
             font-size: ${(props) => props.theme.fs6};
             font-weight: 600;
@@ -174,9 +240,18 @@ const Container = styled.div`
                transition: scale 0.3s ease;
                scale: 0;
             }
+            .custom_btn{
+               position:relative;
+               color: ${(props) => props.theme.lightTextColor};
+               border: 1px solid ${(props) => props.theme.sectionBorderColor};
+             
+            }
             .active_button {
+               position:relative;
                color: green;
                border: 1px solid green;
+               color: ${(props) => props.theme.mainColor};
+               border: 1px solid ${(props) => props.theme.mainColor};
                .check {
                   scale: 1;
                }
@@ -225,7 +300,7 @@ const SLabel = styled.div`
 
 const marks = {
    14: { label: <SLabel>14</SLabel> },
-   100: { label: <SLabel>100</SLabel> },
+   // 100: { label: <SLabel>100</SLabel> },
    200: { label: <SLabel>200</SLabel> },
    300: { label: <SLabel>300</SLabel> },
    365: { label: <SLabel className="one_line">1-жил</SLabel> },

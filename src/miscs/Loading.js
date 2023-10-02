@@ -25,7 +25,7 @@ const Loading = ({ load, inside }) => {
 }
 export default Loading
 
-const rotate = keyframes`
+export const rotate = keyframes`
   from {
     transform: rotate(0deg);
   }
