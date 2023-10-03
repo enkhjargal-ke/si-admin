@@ -9,20 +9,21 @@ import Resource from "./Resource"
 // import ConfigColors from './ConfigColors'
 import Table from "components/Table"
 import SelectColor from './SelectColor'
-import { MailOutlined } from '@ant-design/icons';
+// import { MailOutlined } from '@ant-design/icons';
 // import Menu from "components/library/Menu"
 import Tabs from 'components/custom/Tabs'
 import MainConfig from './MainConfig'
 import SelectFont from './SelectFont'
+import OtherService from './OtherService'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
 //daraa 3 handle function iig 1 bolgoj bolno
 const Index = (props) => {
-  const [modalOpen, setModalOpen] = useState(initalModal);
+  const [ modalOpen, setModalOpen ] = useState(initalModal);
   const { storeid } = useParams()
   const { isLoading, isSuccess, data = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }) })
-  const [current, setCurrent] = useState('mainconfig');
+  const [ current, setCurrent ] = useState('mainconfig');
 
   // console.log(data)
   // font deer link oruulah
@@ -43,6 +44,7 @@ const Index = (props) => {
       <Tabs size="small" activeKey={current} items={items} onChange={onChange} />
       {current === "mainconfig" 
       ? <MainConfig parentData={data} isSuccess={isSuccess} /> 
+      : current === "others"? <OtherService />
       : <>
           <Table
             isLoading={isLoading}
@@ -206,21 +208,21 @@ const items = [
   {
     label: 'Үндсэн тохиргоо',
     key: 'mainconfig',
-    icon: <MailOutlined />,
   },
   {
     label: 'Вэбийн нэмэлт сан',
     key: 'resource',
-    icon: <MailOutlined />,
   },
   {
     label: 'Үндсэн өнгөнүүд',
     key: 'color',
-    icon: <MailOutlined />,
   },
   {
     label: 'Үсэгний фонт',
     key: 'font',
-    icon: <MailOutlined />,
+  },
+  {
+    label: 'Бусад',
+    key: 'others',
   },
 ]

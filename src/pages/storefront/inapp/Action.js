@@ -46,7 +46,7 @@ const Action = ({ selected, handle }) => {
 
    const submitHandle = (data) => {
       mutate({
-         data: {},
+         data: null,
          name: data.name,
          status: data.status,
          rule: {
@@ -57,7 +57,6 @@ const Action = ({ selected, handle }) => {
             repetition: 'always',
             audience: 'all',
             pages: data.pages,
-          
          },
       });
    };

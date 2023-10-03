@@ -14,56 +14,77 @@ const Plan = () => {
    const { data = [] } = useQuery({ queryKey: ['plan'], queryFn: () => request({ mainUrl: window.urls.plan, url: 'plan' }) });
 
    const RouteAction = ({ webid }) => {
-      setSearch({ webid:webid, detail:search.detail })
+      setSearch({ webid:webid, plan:search.plan })
    }
 
-   const selectedPlan = data.find(item=>item.id === search.detail)
+   const selectedPlan = data.find(item=>item.id === search.plan)
    // duussan web ees userj orj ireh bolomjtoigoor ingej hiisen
 
    return (
       <Container>
-         <HeadTitle><div className="text">Plan</div></HeadTitle>
-         <div className='active_header'>
-            <div className='webinfo'>{webData?.name}, {selectedPlan?.name}</div>
-         </div>
-         {!search.detail ? (
-            <div className="plans">
-               {data.map((plan, i) => (
-                  <PlanComponent setSearch={setSearch} search={search} key={i} data={plan} />
-               ))}
+         <HeadTitle><div className="text">Багц сонгох</div></HeadTitle>
+         <div className='section_parent'>
+            <div className='middle_body'>
+               <div className='active_header'>
+                  <div onClick={()=>setSearch(search.type === "redirect"?{type:search.type, webid:search.webid}:{})} className='item_text'>{selectedPlan?.name}</div>
+                  {(selectedPlan?.name && webData?.name) ? <span className='slash'>/</span> : null}
+                  <div onClick={()=> search.type === "redirect" ? null : setSearch({ plan: selectedPlan.id  }) } className='item_text'>{webData?.name}</div>
+               </div>
+               {!search.plan ? (
+                  <div className="plans">
+                     {data.map((plan, i) => (
+                        <PlanComponent setSearch={setSearch} search={search} key={i} data={plan} />
+                     ))}
+                  </div>
+               ) : (
+                  !search.webid
+                  ? <div className='container_list'><LandingPage onlyList setSearch={RouteAction} /></div>
+                  : <PlanDetail setSearch={setSearch} data={selectedPlan} />
+               )}
             </div>
-         ) : (
-            !search.webid
-            ? <WebList><div className='container_list'><LandingPage onlyList setSearch={RouteAction} /></div></WebList> 
-            : <PlanDetail setSearch={setSearch} data={selectedPlan} />
-         )}
+         </div>
       </Container>
    );
 };
 
 export default Plan;
 
-const WebList = styled.div`
-   display: flex;
-   justify-content:center;
-   width:100%;
-   padding-bottom:50px;
-   .container_list{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      max-width: 60dvw;
-   }
-`
-
 const Container = styled.div`
-   .plans {
-      width: 100%;
-      gap: 30px;
+   .section_parent{
       display: flex;
-      justify-content: center;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
+      justify-content:center;
+      width:100%;
+      .middle_body{
+         max-width: 60dvw;
+         width:60dvw;
+         .active_header{
+            display:flex;
+            padding: 20px 0px;
+            gap:15px;
+            font-weight:600;
+            font-size:${props=>props.theme.fs2};
+            .item_text{
+               cursor:pointer;
+               &:hover{
+                  opacity:0.8;
+                  background-color:${props=>props.theme.inputBackground};
+               }
+            }
+         }
+
+         .plans {
+            width: 100%;
+            gap: 40px;
+            display: flex;
+            margin-bottom: 30px;
+            justify-content:center;
+         }
+         .container_list{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+         }
+      }
    }
 `;
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { AiOutlineCloseCircle } from 'react-icons/ai';
+// import { AiOutlineCloseCircle } from 'react-icons/ai';
 import request from 'miscs/request';
 import ButtonComponent from 'components/library/Button';
 import { useNavigate } from 'react-router-dom';
@@ -14,29 +14,36 @@ const SubscriptionActivate = ({ data }) => {
       mutationKey: ['subscription_active', data?.id],
       mutationFn: (body) => request({ mainUrl: window.urls.plan, body: body, method: 'post', url: `subscription/${data?.id}/activate` }),
       onSuccess: () => {
-         messageAlert('Хүсэлт амжилттай')
-         navigate('/')
+         messageAlert('Хүсэлт амжилттай');
+         navigate('/');
       },
    });
 
-   const { mutate:deleteSubmit, isLoading:finalLoad } = useMutation({
-    // enabled: !price.loading,
-    mutationKey: ['subscription'],
-    mutationFn: (body) => request({ mainUrl: window.urls.plan, body:body, method:'delete', url: `subscription/${data.webId}` }),
-    onSuccess:() => {
-        navigate('/plan')
-    //    setActivate({ open:true, data:resdata.subscription })
-    }
- });
+//    const { mutate: deleteSubmit, isLoading: finalLoad } = useMutation({
+//       // enabled: !price.loading,
+//       mutationKey: ['subscription'],
+//       mutationFn: (body) => request({ mainUrl: window.urls.plan, body: body, method: 'delete', url: `subscription/${data.webId}` }),
+//       onSuccess: () => {
+//          navigate('/plan');
+//       },
+//    });
 
    return (
       <Container>
-         <QRCode size={200} errorLevel="M" value="https://www.admin.siro.mn/plan" iconSize={50} icon="https://www.admin.siro.mn/img/siro.svg" />
+         <QRCode
+            size={200}
+            errorLevel="M"
+            value="https://www.admin.siro.mn/plan"
+            iconSize={50}
+            icon="https://www.admin.siro.mn/img/siro.svg"
+         />
 
-         <div className='footer'>
-            <ButtonComponent loading={finalLoad} icon={<AiOutlineCloseCircle />} onClick={() =>deleteSubmit({})} type="default" danger>Болиулах</ButtonComponent>
-            <ButtonComponent loading={isLoading} onClick={()=>mutate({})}>Баталгаажуулах</ButtonComponent>
-        </div>
+         <div className="footer">
+            {/* <ButtonComponent loading={finalLoad} icon={<AiOutlineCloseCircle />} onClick={() =>deleteSubmit({})} type="default" danger>Болиулах</ButtonComponent> */}
+            <ButtonComponent loading={isLoading} onClick={() => mutate({})}>
+               Баталгаажуулах
+            </ButtonComponent>
+         </div>
       </Container>
    );
 };
@@ -44,23 +51,23 @@ const SubscriptionActivate = ({ data }) => {
 export default SubscriptionActivate;
 
 const Container = styled.div`
-    padding-top:20px;
-    display:flex;
-    align-items:center;
-    flex-direction:column;
-    gap:30px;
-    .footer{
-        padding:15px 0px;
-        width:100%;
-        display:flex;
-        justify-content:space-between;
-        button{
-            display:flex;
-            align-items:center;
-            svg{
-                font-size:16px;
-            }
-        }
-        
-    }
+   padding-top: 20px;
+   display: flex;
+   align-items: center;
+   flex-direction: column;
+   gap: 30px;
+   .footer {
+      padding: 15px 0px;
+      width: 100%;
+      display: flex;
+      // justify-content: space-between;
+      justify-content: end;
+      button {
+         display: flex;
+         align-items: center;
+         svg {
+            font-size: 16px;
+         }
+      }
+   }
 `;

@@ -1,11 +1,8 @@
 import React, { useState } from 'react';
 import request from 'miscs/request';
-import { FaRegCircleCheck } from "react-icons/fa6"
-import { AiOutlineReload } from "react-icons/ai"
-import { PiWarningCircleBold } from "react-icons/pi"
-import { MdOutlineDangerous } from "react-icons/md"
+import { FaRegCircleCheck, FaArrowRightLong } from "react-icons/fa6"
+import { MdOutlineDangerous, MdWorkspacePremium } from "react-icons/md"
 import { QueueAnimate } from 'miscs/Animated';
-import { planStatus } from '../components/enums';
 import Skeleton from 'components/custom/Skeleton';
 import { rotate } from 'miscs/Loading';
 import Header from 'components/layouts/Header';
@@ -13,6 +10,7 @@ import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import Modal from 'components/library/Modal';
+import { useCheckPlan } from 'pages/general/components/useQueryFn';
 import { Tag } from 'antd';
 import WebHandle from 'pages/general/landing/Handle';
 import AddCard from 'components/AddCard';
@@ -68,45 +66,30 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
       queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { webid: data.id } }),
    });
 
-   const { data: checkPlan, isLoading:statusLoad } = useQuery({
-      queryKey: ['check_plan', data?.id],
-      enabled: !add,
-      queryFn: () => request({ mainUrl: window.urls.plan, url: `subscription/last-subscription/${data.id}` }),
-   });
+   const { checkPlan, statusLoad } = useCheckPlan({ id:data?.id });
 
    const navigate = useNavigate();
 
    const asLinkTag = (id) => {
       // zowhon plan baigaa ued tsaashaa yvna baihgui bol shalga
-      if(checkPlan.lastSub?.status !== planStatus.ACTIVE && checkPlan?.pendingSub){
-         navigate(`/plan?webid=${id}&detail=${checkPlan?.pendingSub.planId}&subid=${checkPlan?.pendingSub?.id}`);
-         return
-      }
-      
       if(setSearch) return setSearch({ webid: id })
-      
+
       navigate(`webspaces/${id}`);
    };
 
-
    function checkStatus(){
       if(statusLoad) return <Skeleton width="100px" height="27px" />
-      if(checkPlan.lastSub?.status === planStatus.ACTIVE){
-         return <Tag icon={<FaRegCircleCheck />} color="success">Идэвхтэй</Tag>
-      }
-      if(checkPlan?.pendingSub){
-         return <Tag icon={<AiOutlineReload className='loading' />} color="processing">Хүлээгдэж байна...</Tag> 
-      }
-      if(checkPlan.lastSub?.status === planStatus.INACTIVE){
-         return <Tag icon={<PiWarningCircleBold />} color="warning">Хугацаа дууссан</Tag>
+
+      if(checkPlan){
+         return <><Tag icon={<MdWorkspacePremium />} color='geekblue' >{checkPlan.name}</Tag><FaArrowRightLong /><Tag icon={<FaRegCircleCheck />} color="green">Идэвхтэй</Tag></>
       }
 
-      return <Tag icon={<MdOutlineDangerous />} color="error">Идэвхгүй</Tag>
-      
+      return <Tag icon={<MdOutlineDangerous />} color="orange">Хугацаа дууссан</Tag>
+
    }
 
    return (
-      <StoreCardStyle className={`store_item`} {...animprop}>
+      <StoreCardStyle {...animprop}>
 
          {add 
          ?  <AddCard action={() => setModalOpen(true)} loading={loading} />
@@ -234,7 +217,7 @@ const StoreCardStyle = styled.div`
       flex-direction: column;
       justify-content: space-between;
       .title {
-         font-size: ${(props) => props.theme.fs3};
+         font-size: ${(props) => props.theme.fs4};
          font-weight: 600;
          color: ${(props) => props.theme.textColor};
          padding-bottom: 5px;
@@ -243,7 +226,7 @@ const StoreCardStyle = styled.div`
          color: ${(props) => props.theme.lightTextColor};
       }
       .img_par {
-         height: 40px;
+         height: 33px;
          img {
             height: 100%;
             width: auto;
@@ -261,13 +244,15 @@ const StoreCardStyle = styled.div`
          .status{
             display:flex;
             align-items:center;
-            gap:10px;
+            gap:8px;
             .ant-tag{
                display:flex;
                align-items:center;
                gap:5px;
+               margin-inline-end: 0px;
                line-height: 24px;
-               font-size: ${(props) => props.theme.fs};
+               font-weight:500;
+               // font-size: ${(props) => props.theme.fs};
                .loading{
                   animation: ${rotate} 1.2s linear infinite;
                }

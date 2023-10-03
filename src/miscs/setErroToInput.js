@@ -1,7 +1,6 @@
 import messageAlert from "./MessageAlert"
 
 const SetErrorToInput = (data, setError) =>{
-    console.log(data?.message, "------123")
     if(Array.isArray(data?.message)){
         data.message.forEach((item, index) => setError(item.field, { type: 'manual', message: item.message}, { shouldFocus: index === 0 } ))
     }else{

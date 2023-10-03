@@ -169,7 +169,7 @@ const Container = styled.nav`
         padding:11.5px 12px;
         cursor:pointer;
         svg{
-          font-size:18px;
+          font-size:19px;
           color: ${props => props.theme.lightTextColor};
         }
         .text{

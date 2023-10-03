@@ -33,7 +33,7 @@ const PlanComponent = ({ data, setSearch, search }) => {
                     <span><span className='count'>1</span>өдрийн</span> 
                     <h5> / {data.price} ₮</h5>
                 </div>
-                <ButtonStyle onClick={()=>setSearch({ ...search, detail:data.id })} secondary full>Сонгох</ButtonStyle>
+                <ButtonStyle onClick={()=>setSearch({ ...search, plan:data.id })} secondary full>Сонгох</ButtonStyle>
             </div>
         </Container>
     )
@@ -42,7 +42,7 @@ const PlanComponent = ({ data, setSearch, search }) => {
 export default PlanComponent
 
 const Container = styled.div`
-    width: 33%;
+    flex:2;
     border: 1px solid ${props => props.theme.sectionBorderColor};
     border-radius: 16px;
     height: 100%;

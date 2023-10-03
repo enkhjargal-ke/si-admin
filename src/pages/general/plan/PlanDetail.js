@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-
 import SubscriptionActivate from './SubscriptionActivate';
 import ModalComp from 'components/library/Modal';
 import { WrapperBox, ButtonStyle } from 'miscs/elements/Styles';
+import messageAlert from 'miscs/MessageAlert';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { IoIosCheckmarkCircle } from 'react-icons/io';
 import { BiTimeFive } from 'react-icons/bi';
@@ -10,14 +10,13 @@ import useSearchParams from 'miscs/CustomSearchParams';
 import Skeleton from 'components/custom/Skeleton';
 import { getThemeSettings } from 'miscs/themeSettings';
 import ButtonComponent from 'components/library/Button';
-import { BsArrowLeft } from 'react-icons/bs';
 import request from 'miscs/request';
 import { Slider, ConfigProvider } from 'antd';
 import styled from 'styled-components';
 
 const initialDay = 30;
 
-const PlanDetail = ({ data, setSearch }) => {
+const PlanDetail = ({ data }) => {
    const [ activate, setActivate ] = useState({ open:false, data:{} })
    const [ search ] = useSearchParams({});
    const [ price, setPrice ] = useState({ price:0, loading:false });
@@ -57,11 +56,11 @@ const PlanDetail = ({ data, setSearch }) => {
       },initial?0:1000)
    };
 
-   useEffect(()=>{
-      if(search.subid){
-         setActivate({ open:true, data: { id:search.subid, webId:search.webid } })
-      }
-   },[])
+   // useEffect(()=>{
+   //    if(search.subid){
+   //       setActivate({ open:true, data: { id:search.subid, webId:search.webid } })
+   //    }
+   // },[])
 
    useEffect(() =>{
       if(!price.loading && data?.id){
@@ -76,14 +75,19 @@ const PlanDetail = ({ data, setSearch }) => {
    }, [isSuccess]);
 
    function Subscription(){
+      if(parseFloat(price.price?.replace?.(/,/g, '')??price.price) < 0){
+         messageAlert('Хасах дүнгээр багц сонгох боломжгүй байна', 'error')
+         return
+      }
+      
       finalSubmit({ planId: data?.id, webId:search.webid, duration: day, })
    }
 
    return (
       <Container>
-         <div className="header">
+         {/* <div className="header">
             <BsArrowLeft className="svg" onClick={() => setSearch({})} />
-         </div>
+         </div> */}
          <ModalComp title="Төлбөр баталгаажуулах" open={activate.open} maskClosable={false} onCancel={()=>setActivate({open:false})}>
             <SubscriptionActivate {...activate} />
          </ModalComp>
@@ -141,7 +145,7 @@ const PlanDetail = ({ data, setSearch }) => {
                            className={item.duration === day ? `active_button` : 'custom_btn'}
                         >
                            <div className="one_line">
-                              {item.duration}өдөр / {Comma(item.price)} ₮
+                              {item.duration}-өдөр / {Comma(item.price)} ₮
                            </div>
                            <div className="check">
                               <IoIosCheckmarkCircle />
@@ -171,7 +175,6 @@ const Container = styled.div`
   }
    .header {
       width: 100%;
-      max-width: 50dvw;
       .svg {
          max-width: 50dvw;
          color: ${(props) => props.theme.lightTextColor};
@@ -185,7 +188,6 @@ const Container = styled.div`
    }
    .wrapper_box {
       width: 100%;
-      max-width: 50dvw;
       padding: 40px;
       .body_sector {
          display: flex;

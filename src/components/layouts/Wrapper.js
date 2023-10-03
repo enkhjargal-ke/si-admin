@@ -1,8 +1,10 @@
 import React, { Suspense, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
 import { Outlet } from 'react-router-dom';
 import { setDate } from "hooks/useAuth"
 import { useCookies } from 'react-cookie';
+import messageAlert from 'miscs/MessageAlert';
+import { useCheckPlan } from 'pages/general/components/useQueryFn';
 import Loading from 'miscs/Loading';
 import LeftMenu from 'components/layouts/LeftMenu';
 import { AppWrapperStyle } from 'miscs/elements/Styles'
@@ -10,6 +12,7 @@ import { AppWrapperStyle } from 'miscs/elements/Styles'
 const Wrapper = ({ child, data, store }) => {
     const { storeid } = useParams()
     const [ , setCookie, removeCookie ] = useCookies(['webid']);
+    const { checkPlan, statusLoad } = useCheckPlan({ id:storeid });
 
     useEffect(() =>{
         if(storeid){
@@ -18,6 +21,12 @@ const Wrapper = ({ child, data, store }) => {
             removeCookie('webid', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
         }
     },[storeid])
+    
+    // console.log("still checking...")
+    if(!checkPlan && !!storeid && !statusLoad){
+        messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error')
+        return <Navigate to={`/plan?webid=${storeid}&type=redirect`} />
+    }
 
     return (
         <AppWrapperStyle child={child}>
@@ -26,10 +35,11 @@ const Wrapper = ({ child, data, store }) => {
                 <div className='main_parent'>
                     <LeftMenu child={child} menuData={data} store={store} />
                     <div className="main_sector">
-                        <Suspense fallback={<Loading load={true} inside={true} />}>
+                        {statusLoad && !!storeid
+                        ?<Loading load={true} inside={true} />
+                        : <Suspense fallback={<Loading load={true} inside={true} />}>
                             <Outlet />
-                        </Suspense> 
-                        {/* <Navigate to="/signin" /> */}
+                        </Suspense>}
                     </div>
                 </div>
             </div>
