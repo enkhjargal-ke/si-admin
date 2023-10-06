@@ -4,7 +4,8 @@ import { Outlet } from 'react-router-dom';
 import { setDate } from "hooks/useAuth"
 import { useCookies } from 'react-cookie';
 import messageAlert from 'miscs/MessageAlert';
-import { useCheckPlan } from 'pages/general/components/useQueryFn';
+// import { useCheckPlan } from 'pages/general/components/useQueryFn';
+import { getWeb } from 'pages/general/components/useQueryFn';
 import Loading from 'miscs/Loading';
 import LeftMenu from 'components/layouts/LeftMenu';
 import { AppWrapperStyle } from 'miscs/elements/Styles'
@@ -12,7 +13,8 @@ import { AppWrapperStyle } from 'miscs/elements/Styles'
 const Wrapper = ({ child, data, store }) => {
     const { storeid } = useParams()
     const [ , setCookie, removeCookie ] = useCookies(['webid']);
-    const { checkPlan, statusLoad } = useCheckPlan({ id:storeid });
+    const { webData, isLoading:statusLoad } = getWeb({ storeid })
+    // const { checkPlan, statusLoad, isError } = useCheckPlan({ id:storeid });
 
     useEffect(() =>{
         if(storeid){
@@ -23,7 +25,7 @@ const Wrapper = ({ child, data, store }) => {
     },[storeid])
     
     // console.log("still checking...")
-    if(!checkPlan && !!storeid && !statusLoad){
+    if(!webData?.plan?.id && !!storeid && !statusLoad){
         messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error')
         return <Navigate to={`/plan?webid=${storeid}&type=redirect`} />
     }

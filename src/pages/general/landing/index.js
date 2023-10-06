@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import request from 'miscs/request';
-import { FaRegCircleCheck, FaArrowRightLong } from "react-icons/fa6"
-import { MdOutlineDangerous, MdWorkspacePremium } from "react-icons/md"
+import { FaRegCircleCheck, FaArrowRightLong } from 'react-icons/fa6';
+import { MdOutlineDangerous, MdWorkspacePremium } from 'react-icons/md';
 import { QueueAnimate } from 'miscs/Animated';
 import Skeleton from 'components/custom/Skeleton';
 import { rotate } from 'miscs/Loading';
@@ -10,9 +10,8 @@ import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import Modal from 'components/library/Modal';
-import { useCheckPlan } from 'pages/general/components/useQueryFn';
 import { Tag } from 'antd';
-import WebHandle from 'pages/general/landing/Handle';
+import WebHandle from 'pages/general/landing/Action';
 import AddCard from 'components/AddCard';
 
 let arr = [];
@@ -24,12 +23,10 @@ const LandingPage = ({ onlyList, setSearch }) => {
    const { isLoading, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }) });
    const [modalOpen, setModalOpen] = useState(false);
 
-   if(onlyList){
-      return(
-         isLoading
-            ? arr?.map((ind) => <Skeleton key={ind} width="270px" height="270px" />)
-            : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />)
-      )
+   if (onlyList) {
+      return isLoading
+         ? arr?.map((ind) => <Skeleton key={ind} width="270px" height="270px" />)
+         : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />);
    }
 
    return (
@@ -60,40 +57,49 @@ const Container = styled.div`
 `;
 
 const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) => {
+   const navigate = useNavigate();
+
    const { data: Users = [], isLoading } = useQuery({
       queryKey: ['user', data?.id],
       enabled: !add,
       queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { webid: data.id } }),
    });
 
-   const { checkPlan, statusLoad } = useCheckPlan({ id:data?.id });
-
-   const navigate = useNavigate();
-
    const asLinkTag = (id) => {
       // zowhon plan baigaa ued tsaashaa yvna baihgui bol shalga
-      if(setSearch) return setSearch({ webid: id })
+      if (setSearch) return setSearch({ webid: id });
 
       navigate(`webspaces/${id}`);
    };
 
-   function checkStatus(){
-      if(statusLoad) return <Skeleton width="100px" height="27px" />
+   // console.log(data, "---------->")
 
-      if(checkPlan){
-         return <><Tag icon={<MdWorkspacePremium />} color='geekblue' >{checkPlan.name}</Tag><FaArrowRightLong /><Tag icon={<FaRegCircleCheck />} color="green">Идэвхтэй</Tag></>
+   function checkStatus() {
+      // if(statusLoad) return <Skeleton width="100px" height="27px" />
+
+      if (data?.plan?.id) {
+         return (
+            <>
+               <Tag icon={<MdWorkspacePremium />} color='geekblue' >{data?.plan?.name}</Tag><FaArrowRightLong />
+               <Tag icon={<FaRegCircleCheck />} color="green">
+                  Идэвхтэй
+               </Tag>
+            </>
+         );
       }
 
-      return <Tag icon={<MdOutlineDangerous />} color="orange">Хугацаа дууссан</Tag>
-
+      return (
+         <Tag icon={<MdOutlineDangerous />} color="orange">
+            Хугацаа дууссан
+         </Tag>
+      );
    }
 
    return (
       <StoreCardStyle {...animprop}>
-
-         {add 
-         ?  <AddCard action={() => setModalOpen(true)} loading={loading} />
-         : (
+         {add ? (
+            <AddCard action={() => setModalOpen(true)} loading={loading} />
+         ) : (
             <div onClick={() => asLinkTag(data?.id)} className="card_parent">
                <div>
                   <div className="title">{data?.name}</div>
@@ -105,18 +111,16 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
                </div>
                <div className="bottom">
                   {/* <p>Үүсгэсэн: {data.createdAt?.slice(0, 10)}</p> */}
-                  <div className='status'>
-                     {checkStatus()}
-                  </div>
+                  <div className="status">{checkStatus()}</div>
 
                   <div className="wrap">
                      <QueueAnimate className="users" type="zoomIn">
-                        {isLoading? 
-                        <>
-                           <Skeleton width="27px" height="27px" />
-                           <Skeleton width="27px" height="27px" />
-                        </>
-                        :
+                        {isLoading ? (
+                           <>
+                              <Skeleton width="27px" height="27px" />
+                              <Skeleton width="27px" height="27px" />
+                           </>
+                        ) : (
                            Users?.slice(0, 5)?.map((el, ind) => {
                               return (
                                  <NameLetterStyle key={ind} Ids={ind}>
@@ -126,11 +130,15 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
                                     </div>
                                  </NameLetterStyle>
                               );
-                           })}
+                           })
+                        )}
                      </QueueAnimate>
-                     {/* <div className="more">
-                        <FiMoreHorizontal />
-                     </div> */}
+                     {/* {data.deploymentStatus !== 'SUCCESS' && (
+                        <div className="more one_line">
+                           <FiMoreHorizontal />
+                           {data.deploymentStatus}
+                        </div>
+                     )} */}
                   </div>
                </div>
             </div>
@@ -201,7 +209,7 @@ const StoreCardStyle = styled.div`
    // height: 30.474040632054177dvh;
    opacity: 1;
    user-select: none;
-   transition:all 0.3s ease;
+   transition: all 0.3s ease;
    &:hover {
       transform: scale(1.01);
       box-shadow: 0px 0px 20px -13px black;
@@ -241,19 +249,19 @@ const StoreCardStyle = styled.div`
             font-weight: 500;
             color: ${(props) => props.theme.lightTextColor};
          }
-         .status{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            .ant-tag{
-               display:flex;
-               align-items:center;
-               gap:5px;
+         .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            .ant-tag {
+               display: flex;
+               align-items: center;
+               gap: 5px;
                margin-inline-end: 0px;
                line-height: 24px;
-               font-weight:500;
+               font-weight: 500;
                // font-size: ${(props) => props.theme.fs};
-               .loading{
+               .loading {
                   animation: ${rotate} 1.2s linear infinite;
                }
             }
@@ -269,16 +277,12 @@ const StoreCardStyle = styled.div`
             .more {
                border-radius: ${(props) => props.theme.halfBorderRadius};
                border: 1px solid ${(props) => props.theme.mainColor};
-               width: 28px;
+               width: 80px;
                height: 28px;
                display: flex;
                align-items: center;
                justify-content: center;
-               svg {
-                  color: ${(props) => props.theme.mainColor};
-                  width: 17px;
-                  height: 17px;
-               }
+               font-size: 10px;
             }
          }
       }

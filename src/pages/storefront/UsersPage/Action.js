@@ -3,7 +3,7 @@ import React, { useEffect } from 'react'
 import { useForm } from "react-hook-form"
 import { SendOutlined } from '@ant-design/icons';
 import { useMutation } from "@tanstack/react-query"
-import request, { afterSuccess } from "miscs/request"
+import request, { useReFetch } from "miscs/request"
 import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import DeleteContent from 'components/DeleteContent';
@@ -16,8 +16,17 @@ import { actionTypes as type } from 'miscs/enums';
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
 
 const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
-  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, url: `user${type[selected.type]?.method !== "post" ? `/${selected.data.id}` : ""}`, method: type[selected.type]?.method, body: body }) })
-  const { handleSubmit, control, setError, formState: { errors }, watch, reset } = useForm({
+  const { mutate, isLoading } = useMutation({ 
+    mutationFn: (body) => request({ 
+    mainUrl: window.urls.auth, 
+    url: `user${type[selected.type]?.method !== "post" ? `/${selected.data.id}` : ""}`, method: type[selected.type]?.method, body: body }),
+    onSuccess: () => {
+      useReFetch('user')
+      handle(false)
+    },
+    onError: (err) => SetErrorToInput(err, setError)
+  })
+  const { handleSubmit, control, setError, reset } = useForm({
     defaultValues: initial
   })
 
@@ -29,27 +38,9 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
     }
   }, [selected.data?.id, selected.type])
 
-  const userInfo = watch();
-  
-  const submitHandle = (data) => {
-    mutate(data,
-      {
-        onSuccess: (resdata) => {
-          afterSuccess({ id: 'user', resdata: resdata, type: selected.type, dataid: selected?.id })
-          handle(false)
-          reset(initial)
-        },
-        onError: (err) => SetErrorToInput(err, setError)
-      })
-  }
+  const submitHandle = (data) => { mutate(data) }
 
-  const DeleteHandle = () =>{
-    mutate({},{ onSuccess: () => {
-      afterSuccess({ id: 'user', type: selected.type, dataid: selected?.id })
-      handle(false)
-      reset(initial)
-    },})
-  }
+  const DeleteHandle = () => { mutate({})}
 
   if(selected.type === "delete") return <DeleteContent handle={DeleteHandle} isLoading={isLoading} />
 
@@ -66,8 +57,6 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             }}
             control={control}
             label="Нэр"
-            value={userInfo?.firstName}
-            error={errors.firstName}
             placeholder="Нэр..."
           />
 
@@ -80,8 +69,6 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             }}
             control={control}
             label="Овог"
-            value={userInfo?.lastName}
-            error={errors.lastName}
             placeholder="Овог..."
           />
         </div>
@@ -89,14 +76,12 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
         <div className='rows'>
           <InputComp
             name="email"
+            control={control}
             rules={{ 
                 required: "Е-мэйл хаяг аа оруулна уу",
                 ...validEmail
             }}
-            control={control}
             label="И-мэйл хаяг"
-            value={userInfo?.email}
-            error={errors.email}
             placeholder="И-мэйл хаяг..."
             type="email"
           />
@@ -109,8 +94,6 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             }}
             control={control}
             label="Утасны дугаар"
-            value={userInfo?.phoneNumber}
-            error={errors.phoneNumber}
             placeholder="Утасны дугаар..."
           />
         </div>
@@ -120,12 +103,10 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             rules={{ required: "Хэрэглэгчийн эрх сонгонуу" }}
             control={control}
             label="Хэрэглэгчийн эрх"
-            value={userInfo.roleIds}
             mode="multiple"
             style={{ width: `100%` }}
             placeholder="Хэрэглэгчийн эрх"
             maxTagCount="responsive"
-            error={errors.roleIds}
           >
             {rolesData.map((el, ind) => {
               return (
@@ -136,12 +117,11 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
           {selected.type === "add"&&<PasswordInput
             name="password"
             rules={{
-                required: true,
+                required: "Нууц үг оруулна уу",
                 pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
             }}
             control={control}
             // disabled={selected.type !== "add"}
-            error={errors.password}
             label="Нууц үг"
             placeholder="Нууц үг..."
           />}

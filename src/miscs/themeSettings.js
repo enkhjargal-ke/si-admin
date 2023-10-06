@@ -6,12 +6,12 @@ export const getThemeSettings = (darkMode) => {
     const config = {
         // background: darkMode ? '#212134' : '#fcfcfc',
         status: darkMode ? 'dark' : "light",
-        bodyBackground: darkMode ? '#303a45' : '#f0f2f5',
+        bodyBackground: darkMode ? '#303a45' : '#f0f2f5', //#f6fafe
         boxBackground: darkMode ? "#192430" : "#fff",
         maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.45)",
         // textColor: darkMode ? '#E4E4E5' : "#4A5360",
-        textColor: darkMode ? '#FFFFFF' : "#32324d",
-        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#666687',
+        textColor: darkMode ? '#FFFFFF' : "#1d1b84",
+        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#344b80',
         // mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
@@ -19,7 +19,7 @@ export const getThemeSettings = (darkMode) => {
         LayoutGap: 13,
         mainPadding: 56,
         borderRadius: "16px",
-        halfBorderRadius: '8px',
+        halfBorderRadius: '10px',
         inputBackground: darkMode ? "rgba(233, 236, 239, 0.05)" : "#E9ECEFA6",
         sectionBorderColor: darkMode
             ? 'rgba(112, 112, 112, 0.3)'
@@ -43,18 +43,14 @@ export const getThemeSettings = (darkMode) => {
 // rgba(255, 255, 255, 0.12)
 
 export const getToastSettings = () => {
-    const settings = {
-        position: 'top-right',
-        toastOptions: {
-            duration: 5000,
-            success: {
-                iconTheme: {
-                    primary: '#0A9D5B'
-                }
-            }
-        }
+    return { 
+        duration:4000,
+        richColors:true,
+        offset:20,
+        visibleToasts:4,
+        style:{ '--width': '280px'},
+        position:"top-right",
     }
-    return settings
 }
 
 export const GlobalStyles = createGlobalStyle`

@@ -16,6 +16,9 @@ import styled from 'styled-components';
 
 const initialDay = 30;
 
+//daraa ashiglana
+// const delay = t => new Promise(resolve => setTimeout(resolve, t));
+
 const PlanDetail = ({ data }) => {
    const [ activate, setActivate ] = useState({ open:false, data:{} })
    const [ search ] = useSearchParams({});
@@ -25,13 +28,13 @@ const PlanDetail = ({ data }) => {
    const { data: variantData = [], isSuccess } = useQuery({
       enabled: !!data?.id,
       queryKey: ['variant'],
-      queryFn: () => request({ mainUrl: window.urls.plan, url: `plan-variant?plan_id=${data?.id}` }),
+      queryFn: () => request({ mainUrl: window.urls.web, url: `plan-variant?plan_id=${data?.id}` }),
    });
 
    const { mutate, isLoading } = useMutation({
       enabled: !price.loading,
       mutationKey: ['check_calculate'],
-      mutationFn: (body) => request({ mainUrl: window.urls.plan, body:body, method:'post', url: `subscription/calculate` }),
+      mutationFn: (body) => request({ mainUrl: window.urls.web, body:body, method:'post', url: `subscription/calculate` }),
       onSuccess:(resdata) => {
          setPrice({ price:Comma(resdata?.newSubscription?.price), loading:false });
       }
@@ -40,7 +43,7 @@ const PlanDetail = ({ data }) => {
    const { mutate:finalSubmit, isLoading:finalLoad } = useMutation({
       enabled: !price.loading,
       mutationKey: ['subscription'],
-      mutationFn: (body) => request({ mainUrl: window.urls.plan, body:body, method:'post', url: `subscription` }),
+      mutationFn: (body) => request({ mainUrl: window.urls.web, body:body, method:'post', url: `subscription` }),
       onSuccess:(resdata) => {
          setActivate({ open:true, data:{...resdata.subscription} })
       }
@@ -51,6 +54,9 @@ const PlanDetail = ({ data }) => {
    const onDayChange = (event, initial) => {
       setDay(event);
       setPrice(prev=>({ price:prev.price, loading:true }));
+
+      // delay(1000).then(() => console.log("delays"))
+
       setTimeout(() =>{
          setPrice(prev=>({ price:prev.price, loading:false }));
       },initial?0:1000)

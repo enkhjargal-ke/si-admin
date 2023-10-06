@@ -3,9 +3,10 @@ import styled from 'styled-components'
 import { MdLogout } from "react-icons/md"
 import { useParams, useNavigate, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
-import { useQuery } from '@tanstack/react-query'
-import request from 'miscs/request'
+// import { useQuery } from '@tanstack/react-query'
+// import request from 'miscs/request'
 import { IoHome } from 'react-icons/io5'
+import { getWeb } from 'pages/general/components/useQueryFn'
 import { Popover } from 'antd'
 import { FiSettings } from "react-icons/fi"
 import { BsArrowLeft } from "react-icons/bs"
@@ -16,7 +17,8 @@ import groupBy from 'miscs/GroupBy'
 
 const LeftMenu = ({ menuData, store }) => {
   const { storeid } = useParams()
-  const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
+  const { webData } = getWeb({ storeid })
+  // const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
   const [data, setData] = useState({});
   const { user } = useAuth()
   const [popover, setPopover] = useState(false)

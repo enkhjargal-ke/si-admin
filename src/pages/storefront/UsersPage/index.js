@@ -5,7 +5,7 @@ import { Tag } from "antd"
 import request from 'miscs/request';
 import { useQuery } from '@tanstack/react-query';
 import TableComponent from 'components/Table'
-import HandleUsers from './handleUsers'
+import HandleUsers from './Action'
 import InviteUser from './InviteUser'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }

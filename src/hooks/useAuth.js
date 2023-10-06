@@ -1,7 +1,7 @@
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'config/auth';
 import { useCookies } from 'react-cookie';
-import messageAlert from 'miscs/MessageAlert';
+// import messageAlert from 'miscs/MessageAlert';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { getJwt } from 'miscs/request';
 import axios from 'axios';
@@ -27,10 +27,10 @@ export const ProvideAuth = ({ children }) => {
 
     const fetchMe = () =>{
         axios.get(window.urls.auth + 'user/me', { headers: { Authorization: `Bearer ${getJwt()}` } }).then(resMe=>{
-            if(resMe?.data?.data.type === "SUPER"){
-                messageAlert('Нэвтрэх боломжгүй хэрэглэгч байна!', 'error')
-                signOut()
-            }
+            // if(resMe?.data?.data.type === "SUPER"){
+            //     messageAlert('Нэвтрэх боломжгүй хэрэглэгч байна!', 'error')
+            //     signOut()
+            // }
             setUser(resMe?.data?.data??null)
         }).finally(()=>setIsLoading(false))
     }
@@ -53,8 +53,8 @@ export const ProvideAuth = ({ children }) => {
         .then((res) => {
             AfterSign(res)
         }).catch(() => {
-            // initialFunc()
-            signOut()
+            initialFunc()
+            // signOut()
         })
     }, []);
 

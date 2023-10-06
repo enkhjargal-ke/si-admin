@@ -12,7 +12,7 @@ const SubscriptionActivate = ({ data }) => {
    const navigate = useNavigate();
    const { mutate, isLoading } = useMutation({
       mutationKey: ['subscription_active', data?.id],
-      mutationFn: (body) => request({ mainUrl: window.urls.plan, body: body, method: 'post', url: `subscription/${data?.id}/activate` }),
+      mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, method: 'post', url: `subscription/${data?.id}/activate` }),
       onSuccess: () => {
          messageAlert('Хүсэлт амжилттай');
          navigate('/');
@@ -22,7 +22,7 @@ const SubscriptionActivate = ({ data }) => {
 //    const { mutate: deleteSubmit, isLoading: finalLoad } = useMutation({
 //       // enabled: !price.loading,
 //       mutationKey: ['subscription'],
-//       mutationFn: (body) => request({ mainUrl: window.urls.plan, body: body, method: 'delete', url: `subscription/${data.webId}` }),
+//       mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, method: 'delete', url: `subscription/${data.webId}` }),
 //       onSuccess: () => {
 //          navigate('/plan');
 //       },
@@ -40,7 +40,7 @@ const SubscriptionActivate = ({ data }) => {
 
          <div className="footer">
             {/* <ButtonComponent loading={finalLoad} icon={<AiOutlineCloseCircle />} onClick={() =>deleteSubmit({})} type="default" danger>Болиулах</ButtonComponent> */}
-            <ButtonComponent loading={isLoading} onClick={() => mutate({})}>
+            <ButtonComponent loading={isLoading} onClick={() => mutate(null)}>
                Баталгаажуулах
             </ButtonComponent>
          </div>

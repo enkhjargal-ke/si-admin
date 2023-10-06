@@ -7,7 +7,7 @@ import 'dayjs/locale/mn';
 import mnMN from 'antd/lib/locale/mn_MN';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from 'sonner'
 import styled from 'styled-components';
 
 const { darkAlgorithm, defaultAlgorithm } = theme;
@@ -60,6 +60,7 @@ export const CustomThemeContextProvider = (props) => {
                   colorBgMask: getThemeSettings(lTh.dark).maskBackground,
                   colorTextBase: getThemeSettings(lTh.dark).textColor,
                   fontSize:13,
+                  borderRadius: getThemeSettings(lTh.dark).halfBorderRadius,
                   // motion:false
                },
             }}
@@ -68,7 +69,13 @@ export const CustomThemeContextProvider = (props) => {
                <ThemeProvider theme={getThemeSettings(lTh.dark)}>
                   <GlobalStyles />
                   <Body>{props.children}</Body>
-                  <Toaster {...toastSettings} />
+                  <Toaster 
+                    {...toastSettings}
+                     toastOptions={{
+                        style: { background: `${lTh.dark ?`${getThemeSettings(lTh.dark).boxBackground}`:`#fff`}` },
+                     }}
+                     theme={lTh.dark?`dark`:`light`}
+                  />
                   {/* <ThemeFloatButtons state={lTh} setState={setLTh} /> */}
                </ThemeProvider>
          </ConfigProvider>

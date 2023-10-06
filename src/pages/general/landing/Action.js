@@ -13,7 +13,7 @@ import { useMutation } from '@tanstack/react-query';
 
 const initial = { name: '', key: '', description: '' };
 
-const WebHandle = ({ setModalOpen }) => {
+const WebAction = ({ setModalOpen }) => {
    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: 'web', method: 'post', body: body }) });
    const { useLoading } = useLoad();
    const {
@@ -25,6 +25,7 @@ const WebHandle = ({ setModalOpen }) => {
       reset,
    } = useForm({
       defaultValues: initial,
+      mode:'all'
    });
 
    const createWeb = watch();
@@ -35,7 +36,25 @@ const WebHandle = ({ setModalOpen }) => {
       });
       if (res.data.data) {
          mutate(
-            { ...data, domain: `${data.key}.siro.mn` },
+            {
+               ...data,
+               domain: `${data.key}.siro.mn`,
+               renderData: {
+                  font: [
+                     {
+                        key: 'inter',
+                        url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+                        value: 'inter',
+                     },
+                  ],
+                  color: [
+                     {
+                        key: 'Үндсэн өнгө',
+                        value: '#4945ff',
+                     },
+                  ],
+               },
+            },
             {
                onSuccess: (data) => {
                   afterSuccess({ id: 'web', resdata: data, type: 'add' });
@@ -70,13 +89,13 @@ const WebHandle = ({ setModalOpen }) => {
             control={control}
             rules={{
                required: 'Домайн нэр ээ оруулна уу',
-               maxLength:{
-                  value:15,
-                  message:'Үсэгний урт 15-аас ихгүй байх'
+               maxLength: {
+                  value: 15,
+                  message: 'Үсэгний урт 15-аас ихгүй байх',
                },
-               minLength:{
-                  value:3,
-                  message:'Үсэгний урт 3-аас багагүй байх'
+               minLength: {
+                  value: 3,
+                  message: 'Үсэгний урт 3-аас багагүй байх',
                },
                pattern: {
                   value: /^[a-z0-9]+$/,
@@ -106,7 +125,7 @@ const WebHandle = ({ setModalOpen }) => {
    );
 };
 
-export default WebHandle;
+export default WebAction;
 
 const FormContainer = styled.form`
    padding-top: 30px;

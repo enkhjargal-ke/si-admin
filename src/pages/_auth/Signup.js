@@ -22,9 +22,9 @@ const Signup = () => {
    const [userData, setUser] = useState({});
    const [openModal, setOpenModal] = useState(false);
    const navigate = useNavigate();
-   const { handleSubmit,  control, formState: { errors }, watch, setError } = useForm({
+   const { handleSubmit,  control, watch, setError } = useForm({
       defaultValues: initial,
-      mode:'onBlur'
+      mode:'all'
    });
    // ene heregtsee  baihgui arilga
    const userInfo = watch();
@@ -74,8 +74,6 @@ const Signup = () => {
                            validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
                            ...olyMnText
                         }}
-                        value={userInfo?.firstName}
-                        error={errors.firstName}
                         placeholder="Нэр"
                      />
                      <TextInput
@@ -87,8 +85,6 @@ const Signup = () => {
                            validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
                            ...olyMnText
                         }}
-                        value={userInfo?.lastName}
-                        error={errors.lastName}
                         placeholder="Овог"
                      />
                   </div>
@@ -100,8 +96,6 @@ const Signup = () => {
                            required: "Е-мэйл хаяг аа оруулна уу",
                            ...validEmail
                         }}
-                        value={userInfo?.email}
-                        error={errors.email}
                         placeholder="И-мэйл хаяг"
                         // type="email"
                      />
@@ -114,8 +108,6 @@ const Signup = () => {
                            ...validPhoneNum
                         }}
                         type="number"
-                        value={userInfo?.phoneNumber}
-                        error={errors.phoneNumber}
                         placeholder="Утасны дугаар"
                      />
                   </div>
@@ -127,7 +119,6 @@ const Signup = () => {
                            required: true,
                            pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
                         }}
-                        error={errors.password}
                         placeholder="Нууц үг"
                      />
                      
@@ -138,7 +129,6 @@ const Signup = () => {
                            required: 'Нууц үгээ давтаж оруулна уу',
                            validate: (value, { password }) => (value !== password ? 'Нууц үг адил биш байна' : null),
                         }}
-                        error={errors.passwordrepeat}
                         placeholder="Нууц үг давтах"
                      />
                   </div>
