@@ -64,6 +64,7 @@ const Container = styled.div`
          // max-width: 60dvw;
          // width:60dvw;
          width:92%;
+         margin-bottom:100px;
          .active_header{
             display:flex;
             padding: 20px 0px;
@@ -88,7 +89,11 @@ const Container = styled.div`
          .container_list{
             display: flex;
             flex-wrap: wrap;
+            justify-content:center;
             gap: 30px;
+            // display:grid;
+            // grid-template-columns: repeat(3, 1fr);
+            // grid-gap:30px;
          }
       }
    }

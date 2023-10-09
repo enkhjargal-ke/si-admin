@@ -36,8 +36,8 @@ const PlanCards = ({ data = [], loading, setSearch, search }) => {
                   <StyledCard className="card_item" key={i} selected={i} baseColor={findColor}>
                      <p className="head_text">{item.name}</p>
                      <div className="basic_content">
-                        <div className="price">₮ {item.price}</div>
-                        <div className="description">1 / өдөрт</div>
+                        <div className="price">{item.name === "Enterprise"? item.name :  `₮ ${item.price}`}</div>
+                        <div className="description"> {item.name === "Enterprise"? `---`:  `1 / өдөрт`}</div>
                         <div className="btn_section">
                            <ButtonComponent
                               disabled={!item.id}
@@ -166,7 +166,7 @@ const Container = styled.div`
    .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-gap: 40px;
+      grid-gap: 30px;
    }
 `;
 
@@ -185,9 +185,10 @@ const StyledCard = styled.div`
       props.selected === 1
          ? `
    filter: drop-shadow(0px 10px 10px rgba(0, 0, 0, 0.1));
-   scale:1.09;
+   scale:1.08;
    `
          : ``}
+
    .features {
       text-align: left;
       margin-top: 32px;

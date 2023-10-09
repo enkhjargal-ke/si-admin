@@ -16,13 +16,10 @@ import styled from 'styled-components';
 
 const initialDay = 30;
 
-//daraa ashiglana
-// const delay = t => new Promise(resolve => setTimeout(resolve, t));
-
 const PlanDetail = ({ data }) => {
    const [ activate, setActivate ] = useState({ open:false, data:{} })
    const [ search ] = useSearchParams({});
-   const [ price, setPrice ] = useState({ price:0, loading:false });
+   const [ price, setPrice ] = useState({ price:0, loading:false, refetch:false });
    const [ day, setDay ] = useState(initialDay);
 
    const { data: variantData = [], isSuccess } = useQuery({
@@ -51,32 +48,20 @@ const PlanDetail = ({ data }) => {
 
    const filtered = variantData?.filter((item) => item.duration !== 1);
 
-   const onDayChange = (event, initial) => {
+   const onDayChange = (event) => {
       setDay(event);
-      setPrice(prev=>({ price:prev.price, loading:true }));
-
-      // delay(1000).then(() => console.log("delays"))
-
-      setTimeout(() =>{
-         setPrice(prev=>({ price:prev.price, loading:false }));
-      },initial?0:1000)
+      setPrice(prev=>({ price:prev.price, loading:true}));
    };
 
-   // useEffect(()=>{
-   //    if(search.subid){
-   //       setActivate({ open:true, data: { id:search.subid, webId:search.webid } })
-   //    }
-   // },[])
-
-   useEffect(() =>{
-      if(!price.loading && data?.id){
-         mutate({ planId: data?.id, webId:search.webid, duration: day, })
-      }
-   },[price.loading, data?.id])
+   const onAfterChange = (event) =>{
+      setDay(event);
+      mutate({ planId: data?.id, webId:search.webid, duration: event })
+   }
 
    useEffect(() => {
       if(isSuccess){
-         onDayChange(initialDay, true);
+         setDay(initialDay);
+         mutate({ planId: data?.id, webId:search.webid, duration: initialDay })
       }
    }, [isSuccess]);
 
@@ -111,7 +96,7 @@ const PlanDetail = ({ data }) => {
                   { (price.loading || isLoading) ? <Skeleton width="125px" /> : price.price} ₮
                </div>
                <div className="slider">
-                  <ButtonComponent disabled={day <= 14} onClick={()=> onDayChange(day - 1, true)} type="default" className='countbtn'>-</ButtonComponent>
+                  <ButtonComponent disabled={day <= 14} onClick={()=> onAfterChange(day - 1, true)} type="default" className='countbtn'>-</ButtonComponent>
                   <div className='slider_item'>
                      <ConfigProvider
                      theme={{
@@ -131,6 +116,7 @@ const PlanDetail = ({ data }) => {
                            onChange={e=>onDayChange(e)}
                            value={day}
                            draggableTrack
+                           onAfterChange={(e) => onAfterChange(e)}
                            min={14}
                            max={365}
                            defaultValue={30}
@@ -139,13 +125,13 @@ const PlanDetail = ({ data }) => {
                      </ConfigProvider>
                   </div>
                   
-                  <ButtonComponent disabled={day >= 365} onClick={()=> onDayChange(day + 1, true)} type="default" className='countbtn'>+</ButtonComponent>
+                  <ButtonComponent disabled={day >= 365} onClick={()=> onAfterChange(day + 1, true)} type="default" className='countbtn'>+</ButtonComponent>
                </div>
                <div className="filter_buttons">
                   {filtered.map((item, i) => {
                      return (
                         <ButtonStyle
-                           onClick={() => onDayChange(item.duration, true)}
+                           onClick={() => onAfterChange(item.duration, true)}
                            key={i}
                            secondary
                            className={item.duration === day ? `active_button` : 'custom_btn'}
