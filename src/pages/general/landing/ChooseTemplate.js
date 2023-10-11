@@ -5,7 +5,7 @@ import styled from 'styled-components';
 
 const templates = [
    { title: 'Танилцуулга', url: 'https://wp.ditsolution.net/techno-preview/assets/images/demo/startup1.jpg' },
-   { title: 'Бизнес', url: 'https://wp.ditsolution.net/techno-preview/assets/images/demo/it2.jpg' },
+   { title: 'Блог', url: 'https://wp.ditsolution.net/techno-preview/assets/images/demo/it2.jpg' },
    { title: 'Онлайн дэлгүүр', url: 'https://wp.ditsolution.net/techno-preview/assets/images/demo/new02.jpg' },
 ];
 // { webdata, setModalOpen, mutate }
@@ -102,7 +102,7 @@ const StyledTemplate = styled.div`
             }
             &:hover {
                .ghost {
-                  background-color: rgba(0, 0, 0, 0.4);
+                  background-color: ${props=>props.theme.maskBackground};
                }
 
                .btns {

@@ -33,7 +33,7 @@ const Wrapper = ({ child, data, store }) => {
 
     if(!checkPlan?.id && !!store && !isError){
         messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error')
-        return <Navigate to={`/plan?webid=${storeid}&type=redirect`} />
+        return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />
     }
 
     return (

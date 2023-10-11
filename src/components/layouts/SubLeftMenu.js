@@ -1,274 +1,253 @@
-import React, { useEffect, useState } from 'react'
-import styled from 'styled-components'
+import React, { useEffect, useState } from 'react';
+import styled from 'styled-components';
 // import { PopoverStyle } from "components/layouts/LeftMenu"
-import { BsDot } from "react-icons/bs"
+import { BsDot } from 'react-icons/bs';
 // import { Popover } from 'antd'
-import { RiAddLine } from "react-icons/ri"
-import { AiFillThunderbolt } from "react-icons/ai"
-import { RxExternalLink } from "react-icons/rx"
+import { RiAddLine } from 'react-icons/ri';
+import { AiFillThunderbolt } from 'react-icons/ai';
+import { RxExternalLink } from 'react-icons/rx';
 // import { FaExternalLinkAlt } from "react-icons/fa"
-import { useParams, NavLink, useLocation } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
-import { coretypes } from 'miscs/enums'
-import request from 'miscs/request'
-import Skeleton from 'components/custom/Skeleton'
+import WebStatus from './WebStatus';
+import { useParams, NavLink, useLocation } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { coretypes } from 'miscs/enums';
+import request from 'miscs/request';
+import Skeleton from 'components/custom/Skeleton';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
 const SubLeftMenu = ({ data }) => {
-  const { storeid } = useParams();
-  const [menuData, setMenuData] = useState({});
-  
-  const { isLoading } = useQuery(
-    {
+   const { storeid } = useParams();
+   const [menuData, setMenuData] = useState({});
+
+   const { isLoading } = useQuery({
       queryKey: [data.mainpath],
-      enabled:!!data.mainpath,
-      queryFn: () => request({ 
-        mainUrl: window.urls.mainservice, url: data.fetchpath, method: "post",
-        body: { pagination: { size: 50, number: 0 } },
-     }),
-      onSuccess:(resdata) =>{
-        setMenuData(() => ({ ...data, subMenu: [ ...data.subMenu, ...resdata] }) )
-      }
-    }
-  )
+      enabled: !!data.mainpath,
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: data.fetchpath,
+            method: 'post',
+            body: { pagination: { size: 50, number: 0 } },
+         }),
+      onSuccess: (resdata) => {
+         setMenuData(() => ({ ...data, subMenu: [...data.subMenu, ...resdata] }));
+      },
+   });
 
-  useEffect(() => {
-    if(!data.mainpath) return setMenuData(data)
-  }, [data.path])
+   useEffect(() => {
+      if (!data.mainpath) return setMenuData(data);
+   }, [data.path]);
 
-  return (
-    <Container >
-      <div className='header one_line'>{menuData?.name}</div>
-      {/* <h1 onClick={()=>useReFetch('formtype')}>hehehehe</h1> */}
-      <div className='menu'>
-        <ul className='menu_parent'>
-          { (!isLoading || !data.mainpath) && menuData.subMenu?.map((El, ind) => <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />)}
-          {isLoading && !!data.mainpath && <div className='loader'>
-            {[1,2,3,4,5,6].map((_,index)=>{
-              return <Skeleton key={index} />
-            })}
-          </div> }
-        </ul>
-      </div>
-    </Container>
-  )
-}
+   return (
+      <Container>
+         <div className="header one_line">{menuData?.name}</div>
+         {/* <h1 onClick={()=>useReFetch('formtype')}>hehehehe</h1> */}
+         {/* <div className="menu"> */}
+         <ul className="menu_parent">
+            {(!isLoading || !data.mainpath) &&
+               menuData.subMenu?.map((El, ind) => (
+                  <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
+               ))}
+            {isLoading && !!data.mainpath && (
+               <div className="loader">
+                  {[1, 2, 3, 4, 5, 6].map((_, index) => {
+                     return <Skeleton key={index} />;
+                  })}
+               </div>
+            )}
+         </ul>
+         {/* </div> */}
+      </Container>
+   );
+};
 
-export default SubLeftMenu
+export default SubLeftMenu;
 
 const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
-  const { typeid } = useParams();
-  const location = useLocation()
+   const { typeid } = useParams();
+   const location = useLocation();
+   // const [popover, setPopover] = useState(false)
 
-  // const [popover, setPopover] = useState(false)
+   if (Data?._id) {
+      const activeCollection = location.pathname.includes('collectiondata') && parentPath === 'collectiontype' && Data._id === typeid;
+      const activeForm = location.pathname.includes('formdata') && parentPath === 'formtype' && Data._id === typeid;
+      return (
+         <NavLink
+            // ?name=${Data.name}
+            to={`/webspaces/${storeid}/${parentPath}/${Data._id}`}
+            className={({ isActive }) => `menu_item ${isActive || activeCollection || activeForm ? 'active_item' : ''}`}
+         >
+            <BsDot />
+            <span className="text one_line">{parentdata.key === coretypes.ct ? Data?._source?.name : Data?._source?.title}</span>
+         </NavLink>
+      );
+   }
 
-  if (Data?._id) {
-    const activeCollection = location.pathname.includes('collectiondata') && parentPath === 'collectiontype' && Data._id === typeid
-    const activeForm = location.pathname.includes('formdata') && parentPath === 'formtype' && Data._id === typeid
-    return (
+   if (Data.name === '#') {
+      return <div />;
+   }
+
+   if (parentdata.dynamicmenu) {
+      return (
+         <NavLink
+            to={`/webspaces/${storeid}/${parentdata.mainpath}/${parentdata.key === coretypes.ct ? `fromMenu=true` : `new`}`}
+            className="addbtn"
+         >
+            <RiAddLine />
+            <span className="text">{Data.name}</span>
+         </NavLink>
+      );
+   }
+
+   if (Data.push) {
+      return (
+         <WebStatus>
+            <div className="menu_item menu_item_uniq" onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
+               <div className="item">
+                  <AiFillThunderbolt />
+                  <span className="text">{Data.name}</span>
+               </div>
+               <RxExternalLink />
+            </div>
+         </WebStatus>
+      );
+   }
+
+   return (
       <NavLink
-        // ?name=${Data.name}
-        to={`/webspaces/${storeid}/${parentPath}/${Data._id}`}
-        className={({ isActive }) => `menu_item ${isActive || activeCollection || activeForm ? "active_item" : ""}`}
+         to={`/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`}
+         className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
+         end={Data.path === '' ? true : false}
       >
-        <BsDot />
-        <span className='text one_line'>{parentdata.key === coretypes.ct ? Data?._source?.name:Data?._source?.title}</span>
+         <BsDot />
+         <span className="text">{Data.name}</span>
       </NavLink>
-    )
-  }
-
-  if (Data.name === "#") {
-    return <div />
-  }
-
-  if (parentdata.dynamicmenu) {
-    return (
-      <NavLink
-        to={`/webspaces/${storeid}/${parentdata.mainpath}/${parentdata.key === coretypes.ct?`fromMenu=true`:`new`}`}
-        className="addbtn"
-      >
-        <RiAddLine /><span className='text'>{Data.name}</span>
-      </NavLink>
-    )
-  }
-
-  if (Data.push) {
-    return (
-      <div className='menu_item menu_item_uniq' onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
-        <div className='item'><AiFillThunderbolt /><span className='text'>{Data.name}</span></div>
-        <RxExternalLink />
-      </div>
-      // <Popover
-      //   open={popover}
-      //   onOpenChange={e => setPopover(e)}
-      //   placement="bottomRight"
-      //   content={() => Content(setPopover, `${Data.pushLink}/${storeid}?slug=/`, `/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`)}
-      //   trigger="click"
-      // >
-      //   <div className='menu_item' >
-      //     <BsDot /><span className='text'>{Data.name}</span>
-      //   </div>
-      // </Popover>
-    )
-  }
-
-  return (
-    <NavLink
-      to={`/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`}
-      className={({ isActive }) => `menu_item ${isActive ? "active_item" : ""}`} end={Data.path === "" ? true : false}
-    >
-      <BsDot /><span className='text'>{Data.name}</span>
-    </NavLink>
-  )
-}
-
-// const Content = (setPopover, link, path) => {
-//   const navigate = useNavigate()
-
-//   const linkHandle = (push) => {
-//     if (push) {
-//       window.open(link, '_blank')
-//     } else {
-//       navigate(path)
-//     }
-//     setPopover(false)
-//   }
-
-//   return (
-//     <PopoverStyle>
-//       <div onClick={() => linkHandle(false)}>
-//         <div className='list'><p>Ашиглах</p></div>
-//       </div>
-//       <div onClick={() => linkHandle(true)}>
-//         <div className='list'><p>Үсрэх</p><FaExternalLinkAlt /></div>
-//       </div>
-//     </PopoverStyle>
-//   )
-// }
+   );
+};
 
 const Container = styled.nav`
-  width:${props => props.theme.leftMenuWidth}px;
-  background-color: ${props => props.theme.bodyBackround};
-  border-right: 1px solid ${props => props.theme.sectionBorderColor};
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height:100vh;
-  max-height:100vh;
-  overlfow-y:hidden;
-  .header{
-    padding:0px 24px;
-    display:flex;
-    align-items:center;
-    font-size:16px;
-    font-weight:700;
-    border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
-    text-overflow: ellipsis; 
-    white-space: nowrap;
-    overflow: hidden;
-    color: ${props => props.theme.textColor};
-    min-height:64px;
-  }
-  .menu{
-    padding:20px 0px;
-    flex: 1;
-    max-height:calc(100% - 64px);
-    overflow-y:scroll;
-    .menu_parent{
-      a{
-        text-decoration:none;
+   width: ${(props) => props.theme.leftMenuWidth}px;
+   background-color: ${(props) => props.theme.bodyBackround};
+   border-right: 1px solid ${(props) => props.theme.sectionBorderColor};
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   height: 100vh;
+   max-height: 100vh;
+   overlfow-y: hidden;
+   .header {
+      padding: 0px 24px;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      color: ${(props) => props.theme.textColor};
+      min-height: 64px;
+   }
+   .menu_parent {
+      padding-top: 20px;
+      height: calc(100dvh - 64px);
+      max-height: calc(100dvh - 64px);
+      overflow-y: scroll;
+      display: flex;
+      flex-direction: column;
+      a {
+         text-decoration: none;
       }
-      .loader{
-        padding:6px 25px 6px 25px;
-        display:flex;
-        flex-direction:column;
-        margin-top:18px;
-        gap:18px;
+      .loader {
+         padding: 6px 25px 6px 25px;
+         display: flex;
+         flex-direction: column;
+         margin-top: 18px;
+         gap: 18px;
       }
-    }
-  
-    .menu_item{
-      display:flex;
-      align-items:center;
-      padding:10px 15px 10px 20px;
-      cursor:pointer;
-      gap:3px;
-      position:relative;
-      margin:8px 0px;
-      border-right:0px solid ${props => props.theme.mainColor};
-      transition:all 0.2s ease;
-      .items{
-        display:flex;
-        align-items:center;
+   }
+   .menu_item {
+      display: flex;
+      align-items: center;
+      padding: 10px 15px 10px 20px;
+      cursor: pointer;
+      gap: 3px;
+      position: relative;
+      margin: 8px 0px;
+      border-right: 0px solid ${(props) => props.theme.mainColor};
+      transition: all 0.2s ease;
+      .items {
+         display: flex;
+         align-items: center;
       }
-      .text{
-        font-size:${props => props.theme.fs2};
-        color: ${props => props.theme.textColor};
-        font-weight:500;
-        line-height: normal;
+      .text {
+         font-size: ${(props) => props.theme.fs2};
+         color: ${(props) => props.theme.textColor};
+         font-weight: 500;
+         line-height: normal;
       }
-      svg{
-        font-size:20px;
+      svg {
+         font-size: 20px;
       }
-      &:hover{
-        background-color:${props => props.theme.lightMainColor};
+      &:hover {
+         background-color: ${(props) => props.theme.lightMainColor};
       }
-    }
-    .menu_item_uniq{
-      margin-bottom:25px;
-      background-color:${props => props.theme.mainColor};
-      color:#fff;
-      justify-content:space-between;
-      .item{
-        display:flex;
-        align-items:center;
-        gap:10px;
-        svg{
-          font-size: 17px;
-        }
-        .text{
-          // font-size:${props => props.theme.fs2};
-          font-weight:500;
-          color:#fff;
-        }
+   }
+   .menu_item_uniq {
+      margin-top: 25px;
+      margin-bottom: 0px;
+      border: 1px solid ${(props) => props.theme.mainColor};
+      border-right: none;
+      border-left: none;
+      background-color: ${(props) => props.theme.lightMainColor};
+      color: ${(props) => props.theme.mainColor};
+      justify-content: space-between;
+      .item {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         svg {
+            font-size: 17px;
+         }
+         .text {
+            font-weight: 500;
+            color: ${(props) => props.theme.mainColor};
+         }
       }
-      svg{
-        font-size: 17px;
+      svg {
+         font-size: 17px;
       }
-      &:hover{
-        background-color:${props => props.theme.mainColor};
-        opacity:0.9;
+      &:hover {
+         opacity: 0.7;
       }
-    }
-    .addbtn{
-      padding:6px 10px 6px 20px;
-      color:${props => props.theme.mainColor};
-      display:flex;
-      align-items:center;
-      gap:6px;
-      font-weight:500;
-      font-size:${props => props.theme.fs2};
-      cursor:pointer;
-      background:none;
-      &:hover{
-        opacity:0.8;
+   }
+   .addbtn {
+      padding: 6px 10px 6px 20px;
+      color: ${(props) => props.theme.mainColor};
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      font-size: ${(props) => props.theme.fs2};
+      cursor: pointer;
+      background: none;
+      &:hover {
+         opacity: 0.8;
       }
-      svg{
-        font-size:22px;
+      svg {
+         font-size: 22px;
       }
-    }
+   }
 
-    .active_item{
-      background-color:${props => props.theme.lightMainColor};
-      border-right:3px solid ${props => props.theme.mainColor};
-      .text{
-        font-weight:600;
-        color:${props => props.theme.mainColor};
+   .active_item {
+      background-color: ${(props) => props.theme.lightMainColor};
+      border-right: 3px solid ${(props) => props.theme.mainColor};
+      .text {
+         font-weight: 600;
+         color: ${(props) => props.theme.mainColor};
       }
-      svg{
-        color:${props => props.theme.mainColor};
+      svg {
+         color: ${(props) => props.theme.mainColor};
       }
-    }
-  }
- 
-`
+   }
+`;

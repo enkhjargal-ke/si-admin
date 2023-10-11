@@ -28,11 +28,10 @@ export default [
     { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
     { name: 'Вэб сайт', path: 'webbuilder', icon: RiDragDropFill, group: "", // webbuilder
         subMenu: [
-            { name: 'builder.siro.mn', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn` },
-
             { name: 'Үндсэн тохиргоо', path: '', Component:Websettings },
             { name: 'Хуудас удирдах',  path: 'pages',  Component:Pages },
             { name: 'Мэдэгдэл илгээх', path: 'inapp', Component:InApp },
+            { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn` },
         ]
     },
     // text uudiig enum bolgo

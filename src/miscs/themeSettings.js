@@ -8,10 +8,10 @@ export const getThemeSettings = (darkMode) => {
         status: darkMode ? 'dark' : "light",
         bodyBackground: darkMode ? '#303a45' : '#f0f2f5', //#f6fafe
         boxBackground: darkMode ? "#192430" : "#fff",
-        maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.45)",
+        maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.4)",
         // textColor: darkMode ? '#E4E4E5' : "#4A5360",
         textColor: darkMode ? '#FFFFFF' : "#1d1b84",
-        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#344b80',
+        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#666687', //344b80
         // mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,

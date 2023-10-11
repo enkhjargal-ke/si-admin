@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import request from 'miscs/request';
 import { FaRegCircleCheck } from 'react-icons/fa6';
-import { MdOutlineDangerous, MdWorkspacePremium } from 'react-icons/md';
-import { BiWorld } from 'react-icons/bi';
+import { RxExternalLink } from 'react-icons/rx';
+import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
 import { QueueAnimate } from 'miscs/Animated';
 import Skeleton from 'components/custom/Skeleton';
 import { rotate } from 'miscs/Loading';
+import ButtonComponent from 'components/library/Button';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import Modal from 'components/library/Modal';
 import { Tag } from 'antd';
+import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import AddCard from 'components/AddCard';
 
@@ -58,8 +60,6 @@ export default LandingPage;
 const Container = styled.div`
    padding-bottom: 60px;
    .store_list_parent {
-      // display: flex;
-      // flex-wrap: wrap;
       display:grid;
       grid-template-columns:repeat(4, 1fr);
       grid-gap: 25px;
@@ -69,23 +69,19 @@ const Container = styled.div`
 const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) => {
    const navigate = useNavigate();
 
-   // const { data: Users = [], isLoading } = useQuery({
-   //    queryKey: ['user', data?.id],
-   //    enabled: !add,
-   //    queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, headerBody: { webid: data.id } }),
-   // });
+   const asLinkTag = (id, type) => {
+      function link() {
+         if(type === "admin" || !data?.plan?.id) return navigate(`webspaces/${id}`);
 
-   const asLinkTag = (id) => {
-      if (setSearch) return setSearch({ webid: id });
+         window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')
+      }
 
-      if (data.renderData?.initials) {
-         if (!data.renderData?.initials?.chooseTemplate) {
-            setModalOpen({ open: true, type: 'edit', data: data });
-         } else {
-            navigate(`webspaces/${id}`);
-         }
+      if(!data.renderData?.initials) return link()
+
+      if (!data.renderData.initials.chooseTemplate) {
+         setModalOpen({ open: true, type: 'edit', data: data });
       } else {
-         navigate(`webspaces/${id}`);
+         link()
       }
    };
 
@@ -119,7 +115,8 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
          {add ? (
             <AddCard action={() => setModalOpen({ open: true, type: 'add' })} loading={loading} />
          ) : (
-            <div onClick={() => asLinkTag(data?.id)} className="card_parent">
+            // <div onClick={() => asLinkTag(data?.id)} className="card_parent">
+            <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch?``:`cp_active_hover`}`}>
                <div>
                   <div className="title">{data?.name}</div>
                </div>
@@ -129,9 +126,9 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
                </div>
                <div className="bottom">
                   {/* <p>Үүсгэсэн: {data.createdAt?.slice(0, 10)}</p> */}
-                  <div className="statusline">{checkStatus()}</div>
+                  <StyledStatus >{checkStatus()}</StyledStatus>
 
-                  <div className="statusline">
+                  <StyledStatus >
                      <div className="fieldtext">
                         <BiWorld /> {data?.domain} :
                      </div>
@@ -144,109 +141,80 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
                            {data.deploymentStatus}
                         </Tag>
                      </div>
-                  </div>
-
-                  {/* <div className="wrap">
-                     <QueueAnimate className="users" type="zoomIn">
-                        {isLoading ? (
-                           <>
-                              <Skeleton width="27px" height="27px" />
-                              <Skeleton width="27px" height="27px" />
-                           </>
-                        ) : (
-                           Users?.slice(0, 5)?.map((el, ind) => {
-                              return (
-                                 <NameLetterStyle key={ind} Ids={ind}>
-                                    <div className="letter">{el.firstName?.slice(0, 1)}</div>
-                                    <div className="more_detail">
-                                       <div className="one_line">{el.firstName}</div>
-                                    </div>
-                                 </NameLetterStyle>
-                              );
-                           })
-                        )}
-                     </QueueAnimate>
-                     {data.deploymentStatus !== 'SUCCESS' && (
-                        <div className="more one_line">
-                           <FiMoreHorizontal />
-                           {data.deploymentStatus}
-                        </div>
-                     )}
-                  </div> */}
+                  </StyledStatus>
                </div>
+
+               {!setSearch && <div className='hover_sector'>
+                  <QueueAnimate className='btns'>
+                     <ButtonComponent onClick={() => asLinkTag(data?.id, 'builder')}><RxExternalLink />Web Builder</ButtonComponent>
+                     <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}><MdAdminPanelSettings /> Admin</ButtonComponent>
+                  </QueueAnimate>
+               </div>}
             </div>
          )}
       </StoreCardStyle>
    );
 };
 
-// const NameLetterStyle = styled.div`
-//    display: flex;
-//    align-items: center;
-//    justify-content: center;
-//    posititon: relative;
-//    .letter {
-//       text-transform: uppercase;
-//       background-color: ${(props) => props.theme.lightMainColor};
-//       width: 27px;
-//       height: 27px;
-//       font-size: ${(props) => props.theme.fs};
-//       display: flex;
-//       align-items: center;
-//       justify-content: center;
-//       border-radius: ${(props) => props.theme.halfBorderRadius};
-//       color: ${(props) => props.theme.textColor};
-//       font-weight: 700;
-//    }
-//    .more_detail {
-//       border-radius: ${(props) => props.theme.halfBorderRadius};
-//       transition: all 0.2s ease;
-//       width: 60px;
-//       box-shadow: 0px 0px 20px -13px black;
-//       height: 60px;
-//       position: absolute;
-//       background-color: ${(props) => props.theme.boxBackground};
-//       top: 0%;
-//       left: 50%;
-//       transform: translate(-50%, -100%) scale(0);
-//       z-index: 1000;
-//       opacity: 1;
-//       display: flex;
-//       align-items: center;
-//       justify-content: center;
-//       font-weight: 500;
-//       font-size: 14px;
-//    }
-//    .letter {
-//       &:hover {
-//          background-color: ${(props) => props.theme.mainColor};
-//          color: #fff;
-//       }
-//       &:hover ~ .more_detail {
-//          padding: 10px 15px;
-//          width: 120px;
-//          height: 60px;
-//          z-index: 1000;
-//          transform: translate(-50%, -110%) scale(1);
-//          opacity: 1;
-//       }
-//    }
-// `;
-
 const StoreCardStyle = styled.div`
-   cursor: pointer;
+   // cursor: pointer;
    position: relative;
    // width: calc((100% - 90px) / 4);
    aspect-ratio: 16 / 13.85;
    width:100%;
-   // height: 270px;
-   // height: 30.474040632054177dvh;
    opacity: 1;
    user-select: none;
    transition: all 0.3s ease;
    &:hover {
       transform: scale(1.01);
       box-shadow: 0px 0px 20px -13px black;
+   }
+   .cp_active_hover{
+      position:relative;
+      overflow:hidden;
+      .hover_sector{
+         position:absolute;
+         top:0;
+         left:0;
+         width:100%;
+         height:100%;
+         background-color:transparent;
+         z-index: 1;
+         transition: all 0.2s ease;
+         display:flex;
+         align-items:center;
+         justify-content:center;
+         .btns{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            button{
+               font-weight:500;
+               display:flex;
+               align-items:center;
+               gap:8px;
+               transform:translate(0%, 60%);
+               scale:0.9;
+               opacity:0;
+               transition: all 0.3 ease;
+               svg{
+                  font-size:16px;
+               }
+            }
+         }
+      }
+      &:hover{
+         .hover_sector{
+            background-color:${props=>props.theme.maskBackground}; 
+            .btns{
+               button{
+                  transform:translate(0%, 0%);
+                  scale:1;
+                  opacity:1;
+               }
+            }
+         }
+      }
    }
    .card_parent {
       width: 100%;
@@ -278,42 +246,42 @@ const StoreCardStyle = styled.div`
          display: flex;
          flex-direction: column;
          gap: 15px;
-         // p {
-         //    font-size: ${(props) => props.theme.fs};
-         //    font-weight: 500;
-         //    color: ${(props) => props.theme.lightTextColor};
-         // }
-         .statusline {
-            display: flex;
-            align-items: center;
-            // justify-content:space-between;
-            gap: 8px;
-
-            .fieldtext {
-               color: ${(props) => props.theme.lightTextColor};
-               display: flex;
-               align-items: center;
-               gap: 5px;
-               font-weight: 500;
-            }
-            .status {
-               display: flex;
-               align-items: center;
-               gap: 8px;
-               .ant-tag {
-                  display: flex;
-                  align-items: center;
-                  gap: 5px;
-                  margin-inline-end: 0px;
-                  line-height: 20px;
-                  font-weight: 500;
-                  // font-size: ${(props) => props.theme.fs};
-                  .loading {
-                     animation: ${rotate} 1.2s linear infinite;
-                  }
-               }
-            }
-         }
+        
       }
    }
 `;
+
+export const StyledStatus = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   .fieldtext {
+      color: ${(props) => props.theme.lightTextColor};
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+   }
+   .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      .ant-tag {
+         display: flex;
+         align-items: center;
+         gap: 5px;
+         margin-inline-end: 0px;
+         line-height: 20px;
+         font-weight: 500;
+         text-transform:lowercase;
+         span{
+            ::first-letter {
+               text-transform: uppercase;
+            }
+         }
+         .loading {
+            animation: ${rotate} 1.2s linear infinite;
+         }
+      }
+   }
+`

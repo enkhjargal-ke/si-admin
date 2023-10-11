@@ -11,13 +11,14 @@ import { useMutation } from '@tanstack/react-query';
 import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
 
 const initial = { title: '', description: '', thumbnail: '', thumbnail_sm: '' };
-const MainConfig = ({ parentData, isSuccess }) => {
+const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams();
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
       onSuccess: (data) => {
          messageAlert('Хүсэлт амжилттай');
          afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
+         setCurrent('color')
       },
    });
    const {

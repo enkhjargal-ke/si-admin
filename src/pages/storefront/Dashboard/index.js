@@ -11,7 +11,7 @@ import { Navigate } from 'react-router-dom';
 const Dashboard = () => {
     // const [isFileShow, setIsFileShow] = useState(false);
     return(
-        <Navigate to="webbuilder" />
+        <Navigate replace={true} to="webbuilder" />
     )
 
     // const data = {

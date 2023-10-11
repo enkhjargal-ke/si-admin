@@ -72,7 +72,7 @@ const WebAction = ({ mutate, isLoading, setSteps }) => {
                   domain: `${data.key}.siro.mn`,
                   renderData: {
                      initials: {
-                        chooseTemplate: true, // -- false bolgo
+                        chooseTemplate: true, // -- false bolgo #####
                      },
                      font: [
                         {

@@ -169,7 +169,13 @@ const Container = styled.div`
       grid-gap: 30px;
    }
 `;
-
+// ${(props) =>
+//    props.selected === 1
+//       ? `
+// filter: drop-shadow(0px 10px 10px rgba(0, 0, 0, 0.1));
+// scale:1.08;
+// `
+//       : ``}
 const StyledCard = styled.div`
    display: flex;
    flex-direction: column;
@@ -181,14 +187,6 @@ const StyledCard = styled.div`
    box-sizing: border-box;
    text-align: center;
    width: 100%;
-   ${(props) =>
-      props.selected === 1
-         ? `
-   filter: drop-shadow(0px 10px 10px rgba(0, 0, 0, 0.1));
-   scale:1.08;
-   `
-         : ``}
-
    .features {
       text-align: left;
       margin-top: 32px;

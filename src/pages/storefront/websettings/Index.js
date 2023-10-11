@@ -39,7 +39,7 @@ const Index = (props) => {
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
       <Tabs size="small" activeKey={current} items={items} onChange={e=>setCurrent(e)} />
       {current === "mainconfig" 
-      ? <MainConfig parentData={data} isSuccess={isSuccess} /> 
+      ? <MainConfig parentData={data} isSuccess={isSuccess} setCurrent={setCurrent} /> 
       : current === "others"? <OtherService />
       : <>
           <Table
@@ -206,16 +206,16 @@ const items = [
     key: 'mainconfig',
   },
   {
-    label: 'Вэбийн нэмэлт сан',
-    key: 'resource',
-  },
-  {
     label: 'Үндсэн өнгөнүүд',
     key: 'color',
   },
   {
     label: 'Үсэгний фонт',
     key: 'font',
+  },
+  {
+    label: 'Вэбийн нэмэлт сан',
+    key: 'resource',
   },
   {
     label: 'Бусад',

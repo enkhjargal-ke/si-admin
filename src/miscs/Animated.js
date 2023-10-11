@@ -1,11 +1,18 @@
-import React, { Children, cloneElement, isValidElement } from 'react';
+import React, { Children, cloneElement, isValidElement, useEffect, useState } from 'react';
 import PropTypes from "prop-types";
 import './Animated.css';
 
 const types = [ 'fadeInUp', 'fadeInDown', 'fadeInLeft', 'fadeInRight', 'zoomIn', 'zoomOut' ]
 
-export const QueueAnimate = ({ children, className, ...props }) => {
+export const QueueAnimate = ({ children, className, renderDelay, ...props }) => {
+   const [ render, setRender ] = useState(false)
    const arrayChildren = Children.toArray(children);
+
+   useEffect(() =>{
+      setTimeout(() => setRender(true), renderDelay)
+   },[])
+
+   if(!render && renderDelay) return null
 
    return (
       <div className={className}>
