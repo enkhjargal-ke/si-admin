@@ -33,7 +33,7 @@ const OtherService = () => {
    },[])
 
    const switchPreview = (e) =>{
-        webMutate({ ...webData, previewModeOn:e })
+      webMutate({ ...webData, previewModeOn:e })
    }
 
    return (

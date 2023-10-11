@@ -33,15 +33,11 @@ const Index = (props) => {
     setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
   }
 
-  const onChange = (event) =>{
-    setCurrent(event)
-  }
-
   return (
     <Container>
       <HeadTitle><div className='text'>{props.name}</div></HeadTitle>
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
-      <Tabs size="small" activeKey={current} items={items} onChange={onChange} />
+      <Tabs size="small" activeKey={current} items={items} onChange={e=>setCurrent(e)} />
       {current === "mainconfig" 
       ? <MainConfig parentData={data} isSuccess={isSuccess} /> 
       : current === "others"? <OtherService />

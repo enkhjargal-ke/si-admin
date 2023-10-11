@@ -21,6 +21,7 @@ export const getThemeSettings = (darkMode) => {
         borderRadius: "16px",
         halfBorderRadius: '10px',
         inputBackground: darkMode ? "rgba(233, 236, 239, 0.05)" : "#E9ECEFA6",
+        bgHover: darkMode ? "#192430" : "#f6fafe",
         sectionBorderColor: darkMode
             ? 'rgba(112, 112, 112, 0.3)'
             : '#dcdce4',

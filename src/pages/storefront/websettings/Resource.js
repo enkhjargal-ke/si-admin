@@ -21,7 +21,14 @@ const initial = { type: '', url: '' }
 
 const Resource = ({ parentData, handle, selected }) => {
     const { storeid } = useParams()
-    const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }) })
+    const { mutate, isLoading } = useMutation({ 
+        mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }),
+        onSuccess: (data) => {
+            messageAlert("Хүсэлт амжилттай")
+            afterSuccess({ isOne:true, key:'web', id:data.id, data:data })
+            handle(false)
+        }
+    })
 
     const { handleSubmit, control, setError, reset } = useForm({
         defaultValues: initial
@@ -29,7 +36,6 @@ const Resource = ({ parentData, handle, selected }) => {
     // const info = watch()
 
     useEffect(() => {
-        if(selected.type === "add") return reset(initial)
         reset(selected.data)
     }, [])
 
@@ -37,14 +43,7 @@ const Resource = ({ parentData, handle, selected }) => {
         const { success, data:bodyData } = CheckSubmit({ parentData, selected, data, mainKey: 'resource' })
         if(!success) return setError('url', { message:'Утга давхцаж байна' })
              
-        mutate(bodyData,
-            {
-                onSuccess: (data) => {
-                    messageAlert("Хүсэлт амжилттай")
-                    afterSuccess({ isOne:true, key:'web', id:data.id, data:data })
-                    handle(false)
-                }
-            })
+        mutate(bodyData)
     }
 
     if(selected.type === "delete"){

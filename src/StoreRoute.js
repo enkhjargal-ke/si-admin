@@ -23,30 +23,27 @@ const StoreRoute = () => {
                <Route path="/plan" element={<Plan />} />
                <Route path="/profile" element={<ProfilePage />} />
             </Route>
-            <Route path="/webspaces/:storeid" element={<Wrapper store={true} data={RoutesStore} child={true} />}>
+            <Route path="/webspaces/:storeid" element={<Wrapper store data={RoutesStore} child={true} />}>
                {RoutesStore.map((El, ind) => {
                   return El.subMenu ? (
                      <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
                         {El.subMenu?.map((Item, ind) => {
-                           if(Item.push) return
-                           return(
-                              El.dynamicmenu ? (
-                                 <Route key={ind} path="" element={<CollectionTabHeader data={El} />}>
-                                    <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
-                                 </Route>
-                              ) : (
+                           if (Item.push) return;
+                           return El.dynamicmenu ? (
+                              <Route key={ind} path="" element={<CollectionTabHeader data={El} />}>
                                  <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
-                              )
-                           )
+                              </Route>
+                           ) : (
+                              <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
+                           );
                         })}
                      </Route>
                   ) : (
                      <Route key={ind} path="" element={<ChildWrap />}>
                         <Route path={El.path} key={ind} element={El.Component ? <El.Component {...El} /> : null} />
                      </Route>
-                  );
+                  )
                })}
-
                <Route path="profile" element={<ProfilePage />} />
             </Route>
          </Route>

@@ -13,12 +13,18 @@ import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
 const initial = { title: '', description: '', thumbnail: '', thumbnail_sm: '' };
 const MainConfig = ({ parentData, isSuccess }) => {
    const { storeid } = useParams();
-   const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }) });
+   const { mutate, isLoading } = useMutation({
+      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
+      onSuccess: (data) => {
+         messageAlert('Хүсэлт амжилттай');
+         afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
+      },
+   });
    const {
       handleSubmit,
       control,
       reset,
-      formState: { errors },
+      // formState: { errors },
       setValue,
       watch,
    } = useForm({
@@ -35,13 +41,7 @@ const MainConfig = ({ parentData, isSuccess }) => {
 
    const submitHandle = (data) => {
       let bodyData = { renderData: { ...parentData.renderData, mainconfig: data } };
-
-      mutate(bodyData, {
-         onSuccess: (data) => {
-            messageAlert('Хүсэлт амжилттай');
-            afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
-         },
-      });
+      mutate(bodyData);
    };
 
    const onChange = (name, data) => {
@@ -54,19 +54,19 @@ const MainConfig = ({ parentData, isSuccess }) => {
             <TextInput
                label="Вэбийн гарчиг"
                name="title"
-               rules={{ required: true }}
+               rules={{ required: 'Вэбийн гарчиг' }}
                control={control}
                placeholder="example.com"
-               value={info?.title}
-               error={errors.title}
+               // value={info?.title}
+               // error={errors.title}
             />
             <TextInput
                label="Вэбийн тайлбар"
                name="description"
-               rules={{ required: true }}
+               rules={{ required: 'Вэбийн тайлбар' }}
                control={control}
-               value={info?.description}
-               error={errors.description}
+               // value={info?.description}
+               // error={errors.description}
             />
          </form>
          <div className="handle_body">

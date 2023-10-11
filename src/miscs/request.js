@@ -27,7 +27,7 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
                 res = await Axios({ url:urlPath, method:method, data:body??{}, headers: token.headers })
             }
 
-            return resolve?resolve(res.data.data):res.data.data
+            return resolve?resolve(res?.data?.data):res?.data?.data??{}
 
         }catch(e){
             if(!Array.isArray(e.response?.data?.message)){

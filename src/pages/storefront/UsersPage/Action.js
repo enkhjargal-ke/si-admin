@@ -8,7 +8,7 @@ import SetErrorToInput from 'miscs/setErroToInput';
 import Button from 'components/library/Button';
 import DeleteContent from 'components/DeleteContent';
 import SelectComp, { Option } from "components/Inputs/SelectInput"
-import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
+import { validEmail, validPhoneNum } from 'miscs/setErroToInput';
 import PasswordInput from 'components/Inputs/InputPassword'
 import InputComp from "components/Inputs/TextInput"
 import { actionTypes as type } from 'miscs/enums';
@@ -53,7 +53,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             rules={{
                 required: "Өөрийн нэр ээ оруулна уу",
                 validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
-                ...olyMnText
+                // ...olyMnText
             }}
             control={control}
             label="Нэр"
@@ -65,7 +65,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             rules={{
                 required: "Өөрийн овог оо оруулна уу",
                 validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
-                ...olyMnText
+                // ...olyMnText
             }}
             control={control}
             label="Овог"

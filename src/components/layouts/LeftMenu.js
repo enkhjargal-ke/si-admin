@@ -35,7 +35,7 @@ const LeftMenu = ({ menuData, store }) => {
           <>
             <div className='profile'>
               {storeid
-                ? <div className='img_par'><img className='store_logo' src="/img/siro.svg" alt='logo' /> </div>
+                ? <div className='img_par'><img className='store_logo' src={webData.renderData?.mainconfig?.thumbnail??"/img/siro.svg"} alt='logo' /> </div>
                 : <NameLetter data={user} sm />
               }
               <div className='name-wrap'>
@@ -122,6 +122,8 @@ const MenuItems = ({ Data, storeid, store }) => {
     return Data.path
   }
 
+  if(Data.name === "Хянах самбар") return
+
   return (
     <NavLink
       to={useLink()}
@@ -204,7 +206,7 @@ const Container = styled.nav`
       }
     }
     .profile_sector{
-      padding: 15px 12px;
+      padding: 15px 10px;
       border-bottom: 1px solid ${props => props.theme.sectionBorderColor};
       display: flex;
       align-items: center;
@@ -212,23 +214,26 @@ const Container = styled.nav`
       .profile{
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
         .img_par{
-            height: 33px;
-            max-width:100px;
+            width: calc(${props => props.theme.leftMenuWidth / 2}px - 20px);
+            aspect-ratio: 16 / 6.8;
+            overflow:hidden;
             img{
-                height: 100%;
-                width: auto;
+                width: 100%;
+                height:auto;
+                object-fit:cover;
             }
         }
         .name-wrap{
-          max-width:110px;
           .name{
+            width: calc(${props => props.theme.leftMenuWidth / 2}px - 20px);
             font-size: ${props => props.theme.fs};
             font-weight: 500;
             color: ${props => props.theme.textColor};
           }
           .role{
+            width: calc(${props => props.theme.leftMenuWidth / 2}px - 20px);
             font-size: 11px;
             color: ${props => props.theme.lightTextColor};
           }

@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import { useAuth } from 'hooks/useAuth';
 import ThemeSettings from './ThemeSettings';
 // import { usePrompt } from 'miscs/useBlocker'
-import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
+import { validEmail, validPhoneNum } from 'miscs/setErroToInput';
 // import InputPassword from 'components/Inputs/InputPassword';
 import { useForm } from 'react-hook-form';
 
@@ -55,7 +55,7 @@ const ProfilePage = () => {
                                     rules={{
                                         required: "Өөрийн нэр ээ оруулна уу",
                                         validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
-                                        ...olyMnText
+                                        // ...olyMnText
                                     }}
                                     value={userInfo?.firstName}
                                     label="Нэр"
@@ -71,7 +71,7 @@ const ProfilePage = () => {
                                     rules={{
                                         required: "Өөрийн овог оо оруулна уу",
                                         validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
-                                        ...olyMnText
+                                        // ...olyMnText
                                     }}
                                     value={userInfo?.lastName}
                                     label="Овог"

@@ -10,7 +10,7 @@ import messageAlert from 'miscs/MessageAlert';
 import { useNavigate } from 'react-router-dom';
 import Confirm from './Confirm';
 import styled from 'styled-components';
-import { olyMnText, validEmail, validPhoneNum } from 'miscs/setErroToInput';
+import { validEmail, validPhoneNum } from 'miscs/setErroToInput';
 import axios from 'axios';
 import { confirmHandle } from './Signin';
 
@@ -72,7 +72,7 @@ const Signup = () => {
                         rules={{
                            required: "Өөрийн нэр ээ оруулна уу",
                            validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
-                           ...olyMnText
+                           // ...olyMnText
                         }}
                         placeholder="Нэр"
                      />
@@ -83,7 +83,7 @@ const Signup = () => {
                         rules={{
                            required: "Өөрийн овог оо оруулна уу",
                            validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
-                           ...olyMnText
+                           // ...olyMnText
                         }}
                         placeholder="Овог"
                      />

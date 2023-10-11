@@ -89,7 +89,7 @@ const PlanCards = ({ data = [], loading, setSearch, search }) => {
 
 export default PlanCards;
 
-const bgColor = '#f6fafe';
+// const bgColor = '#f6fafe';
 
 function isEven(n) {
    return n % 2 == 0;
@@ -118,7 +118,7 @@ const StyledItems = styled.div`
 
 const Container = styled.div`
    .features_detail {
-      background-color: ${bgColor};
+      background-color: ${props=>props.theme.bgHover};
       margin: 80px 0px;
       padding: 50px 0px;
       border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -173,7 +173,7 @@ const Container = styled.div`
 const StyledCard = styled.div`
    display: flex;
    flex-direction: column;
-   background-color: ${bgColor};
+   background-color: ${props=>props.theme.bgHover};
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    padding: 20px 10px;

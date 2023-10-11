@@ -4,6 +4,7 @@ import styled from 'styled-components'
 import { BsDot } from "react-icons/bs"
 // import { Popover } from 'antd'
 import { RiAddLine } from "react-icons/ri"
+import { AiFillThunderbolt } from "react-icons/ai"
 import { RxExternalLink } from "react-icons/rx"
 // import { FaExternalLinkAlt } from "react-icons/fa"
 import { useParams, NavLink, useLocation } from 'react-router-dom'
@@ -94,7 +95,7 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
   if (Data.push) {
     return (
       <div className='menu_item menu_item_uniq' onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
-        <div className='item'><BsDot /><span className='text'>{Data.name}</span></div>
+        <div className='item'><AiFillThunderbolt /><span className='text'>{Data.name}</span></div>
         <RxExternalLink />
       </div>
       // <Popover
@@ -214,11 +215,29 @@ const Container = styled.nav`
       }
     }
     .menu_item_uniq{
+      margin-bottom:25px;
+      background-color:${props => props.theme.mainColor};
+      color:#fff;
       justify-content:space-between;
       .item{
         display:flex;
         align-items:center;
-        gap:3px;
+        gap:10px;
+        svg{
+          font-size: 17px;
+        }
+        .text{
+          // font-size:${props => props.theme.fs2};
+          font-weight:500;
+          color:#fff;
+        }
+      }
+      svg{
+        font-size: 17px;
+      }
+      &:hover{
+        background-color:${props => props.theme.mainColor};
+        opacity:0.9;
       }
     }
     .addbtn{

@@ -1,2 +1,9 @@
 useQuery - davhtsaj baigaa hook --ig 1 bolgo
 # controller ashiglasan uedee error uudiig damjuulhaa boli bas value uudiig ( buh damjuulj baigaa gazariin code iig boliulah )
+
+
+
+
+##########
+
+1. mainConfig - deer refresh hiij butsaad baigaa error iig shalga

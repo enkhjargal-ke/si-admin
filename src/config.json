@@ -6,6 +6,5 @@
     "mainservice":"https://content-service.siro.mn",
 
     "_mainservice":"http://192.168.230.160:3003",
-
     "_plan":"https://plan-service.siro.mn/"
 }
