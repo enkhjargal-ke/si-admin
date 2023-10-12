@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import request from 'miscs/request';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
-import { QueueAnimate } from 'miscs/Animated';
+import { QueueAnimate } from 'components/custom/miscs/Animated';
 import Skeleton from 'components/custom/Skeleton';
 import { rotate } from 'miscs/Loading';
+import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 import ButtonComponent from 'components/library/Button';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
@@ -22,9 +23,22 @@ for (let i = 0; i < 6; i++) {
    arr.push(i);
 }
 
+const Status = Object.freeze({
+   ACTIVE: 'ACTIVE',
+   INACTIVE: 'INACTIVE'
+})
+
 const LandingPage = ({ onlyList, setSearch }) => {
-   const { isLoading, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }) });
-   const [select, setSelect] = useState({ open: false, type: 'add', data: undefined });
+   const { isLoading, isSuccess, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }) });
+   const [ select, setSelect ] = useState({ open: false, type: 'add', data: undefined });
+
+   useEffect(() =>{
+      if(isSuccess){
+         if(data.length === 0){
+            setSelect({ open:true, type:'add', data:undefined })
+         }
+      }
+   },[isSuccess])
 
    if (onlyList) {
       return isLoading
@@ -43,6 +57,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
          </QueueAnimate>
          <Modal
             maskClosable={false}
+            // closable={false}
             width={800}
             title=""
             onCancel={() => setSelect({ open: false, type: 'add' })}
@@ -72,17 +87,23 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
    const asLinkTag = (id, type) => {
       function link() {
          if(type === "admin" || !data?.plan?.id) return navigate(`webspaces/${id}`);
+         if(type === "builder" || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')
 
-         window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')
+         window.open(`https://${id}`, '_blank')
       }
 
-      if(!data.renderData?.initials) return link()
-
-      if (!data.renderData.initials.chooseTemplate) {
+      if(Status.INACTIVE === data.status){
          setModalOpen({ open: true, type: 'edit', data: data });
-      } else {
-         link()
+         return
       }
+      link()
+
+      // if(!data.renderData?.initials) return link()
+      // if (!data.renderData.initials.chooseTemplate) {
+      //    setModalOpen({ open: true, type: 'edit', data: data });
+      // } else {
+      //    link()
+      // }
    };
 
    function checkStatus() {
@@ -90,7 +111,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
          return (
             <>
                <div className="fieldtext">
-                  <MdWorkspacePremium /> {data?.plan?.name} :
+                  <MdWorkspacePremium /> {data?.plan?.name}:
                </div>
                <div className="status">
                   <Tag icon={<FaRegCircleCheck />} color="green">
@@ -130,15 +151,16 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
 
                   <StyledStatus >
                      <div className="fieldtext">
-                        <BiWorld /> {data?.domain} :
+                        {data.status === Status.INACTIVE ? <AiOutlineLoading3Quarters className='loading' /> : <BiWorld />}
+                        {data.domain?.length > 30? data.domain?.slice(-14)?.replace('.siro', '...siro'):data.domain}
                      </div>
 
                      <div className="status">
                         <Tag
-                           icon={data.deploymentStatus === 'SUCCESS' ? <FaRegCircleCheck /> : false}
-                           color={data.deploymentStatus === 'SUCCESS' ? `green` : `geekblue`}
+                           icon={data.status === Status.ACTIVE ? <FaRegCircleCheck  /> : false}
+                           color={data.status === Status.ACTIVE ? `green` : `geekblue`}
                         >
-                           {data.deploymentStatus}
+                           {data.status}
                         </Tag>
                      </div>
                   </StyledStatus>
@@ -149,6 +171,9 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
                      <ButtonComponent onClick={() => asLinkTag(data?.id, 'builder')}><RxExternalLink />Web Builder</ButtonComponent>
                      <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}><MdAdminPanelSettings /> Admin</ButtonComponent>
                   </QueueAnimate>
+                  {data.status !== Status.INACTIVE && <QueueAnimate className='btns'>
+                     <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}><BiWorld />{data.domain?.length > 30?data.domain?.slice(-14)?.replace('.siro', '...siro'):data.domain}</ButtonComponent>
+                  </QueueAnimate>}
                </div>}
             </div>
          )}
@@ -184,6 +209,8 @@ const StoreCardStyle = styled.div`
          display:flex;
          align-items:center;
          justify-content:center;
+         flex-direction:column;
+         gap:15px;
          .btns{
             display:flex;
             align-items:center;
@@ -233,7 +260,7 @@ const StoreCardStyle = styled.div`
          padding-bottom: 5px;
       }
       .img_par {
-         width: 140px;
+         width: 130px;
          aspect-ratio: 16 / 6.8;
          overflow: hidden;
          img {
@@ -259,8 +286,14 @@ export const StyledStatus = styled.div`
       color: ${(props) => props.theme.lightTextColor};
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-weight: 500;
+      .loading {
+         animation: ${rotate} 1.2s linear infinite;
+      }
+      svg{
+         font-size:13px;
+      }
    }
    .status {
       display: flex;
@@ -279,9 +312,7 @@ export const StyledStatus = styled.div`
                text-transform: uppercase;
             }
          }
-         .loading {
-            animation: ${rotate} 1.2s linear infinite;
-         }
+        
       }
    }
 `

@@ -5,6 +5,7 @@ import { useParams, useNavigate, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from 'hooks/useAuth'
 // import { useQuery } from '@tanstack/react-query'
 // import request from 'miscs/request'
+import Ripple from 'components/custom/miscs/Ripple'
 import { IoHome } from 'react-icons/io5'
 import { getWeb } from 'pages/general/components/useQueryFn'
 import { Popover } from 'antd'
@@ -130,6 +131,7 @@ const MenuItems = ({ Data, storeid, store }) => {
       className={({ isActive }) => `menu_item ${isActive || activeCollection || activeForm ? "active_item" : ""}`} end={Data.path === "" ? true : false}
     >
       <Data.icon /><span className='text'>{Data.name}</span>
+      <Ripple />
     </NavLink>
   )
 }
@@ -166,6 +168,8 @@ const Container = styled.nav`
         }
       }
       .menu_item{
+        position: relative;
+        overflow: hidden;
         border-radius: ${props => props.theme.halfBorderRadius};
         display:flex;
         align-items:center;

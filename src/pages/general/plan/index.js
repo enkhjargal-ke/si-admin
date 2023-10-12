@@ -80,7 +80,6 @@ const Plan = () => {
                <div className="step_header">
                   <Steps onChange={stepOnchange} current={checkStep()} items={items} />
                </div>
-
                {/* <div className="active_header">
                   <div
                      onClick={() => setSearch(search.type === 'redirect' ? { type: search.type, webid: search.webid } : {})}
@@ -93,7 +92,6 @@ const Plan = () => {
                      {webData?.name}
                   </div>
                </div> */}
-
                {!search.plan ? (
                   <PlanCards data={data ?? []} setSearch={setSearch} search={search} loading={isLoading} />
                ) : !search.webid ? (

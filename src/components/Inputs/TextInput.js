@@ -2,15 +2,18 @@ import React from 'react';
 import { InputStyle } from 'miscs/elements/Styles';
 import InputComponent, { TooltipComp } from 'components/library/Input';
 import { Controller } from 'react-hook-form';
+// import Tooltip from 'components/custom/Tooltip';
 
 export const TextInput = React.forwardRef(function Search(props, ref) {
-  
    return (
       <InputStyle>
          {props.label && (
             <div className="label">
-               {props.label}
-               {props?.rules?.required ? <span className="req">*</span> : ``}
+               <div>
+                  {props.label}
+                  {props?.rules?.required ? <span className="req">*</span> : ``}
+               </div>
+               {/* <Tooltip title="heeeeeeeeey" /> */}
             </div>
          )}
 

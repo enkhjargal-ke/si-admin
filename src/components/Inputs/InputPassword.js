@@ -35,7 +35,7 @@ const InputPassword = React.forwardRef(function Search(props) {
             )}
          />
 
-         <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
+         {props.error&&<div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>}
       </InputStyle>
    );
 });

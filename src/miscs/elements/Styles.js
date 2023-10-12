@@ -181,6 +181,9 @@ export const InputStyle = styled.div`
       font-weight: 500;
       font-size:${(props) => props.theme.fs};
       margin-bottom: 8px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
       .req {
          color: red;
       }

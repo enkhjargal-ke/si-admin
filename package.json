@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@ckeditor/ckeditor5-react": "^6.1.0",
+    "@radix-ui/react-popover": "^1.0.7",
     "@radix-ui/react-select": "^1.2.2",
     "@tanstack/react-query": "^4.29.12",
     "@tanstack/react-query-devtools": "^4.29.12",
@@ -21,7 +22,7 @@
     "react-icons": "^4.9.0",
     "react-router-dom": "^6.11.2",
     "react-scripts": "5.0.1",
-    "siro-media-library": "^0.2.93",
+    "siro-media-library": "^0.2.94",
     "sonner": "^1.0.3",
     "styled-components": "^5.3.11",
     "webpack": "^5.88.2"

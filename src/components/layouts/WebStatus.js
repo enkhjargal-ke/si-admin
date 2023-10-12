@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import styled from 'styled-components';
 import { rotate } from 'miscs/Loading';
-import { QueueAnimate } from 'miscs/Animated';
+import { QueueAnimate } from 'components/custom/miscs/Animated';
 // import { useCheckPlan } from 'pages/general/components/useQueryFn';
 import { Tag } from 'antd';
 import { FaRegCircleCheck } from 'react-icons/fa6';
@@ -13,14 +13,13 @@ const WebStatus = ({ children }) => {
    const { storeid } = useParams();
    const { webData } = getWeb({ storeid });
 
-
    return (
       <StyledWebStatus>
          {children}
          <QueueAnimate className="info_parent" renderDelay={1000}>
             <QueueAnimate className="sector">
                <div className="headerofsector">
-                  <span className="text">{webData?.domain}</span>
+                  <span onClick={() => window.open(`https://${webData?.domain}`, '_blank')} className="text">{webData?.domain}</span>
                </div>
                <div className="items_info">
                   <span className="field one_line">Веб нэр:</span>

@@ -6,6 +6,7 @@ import { BsDot } from 'react-icons/bs';
 import { RiAddLine } from 'react-icons/ri';
 import { AiFillThunderbolt } from 'react-icons/ai';
 import { RxExternalLink } from 'react-icons/rx';
+import Ripple from 'components/custom/miscs/Ripple'
 // import { FaExternalLinkAlt } from "react-icons/fa"
 import WebStatus from './WebStatus';
 import { useParams, NavLink, useLocation } from 'react-router-dom';
@@ -79,6 +80,7 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
          >
             <BsDot />
             <span className="text one_line">{parentdata.key === coretypes.ct ? Data?._source?.name : Data?._source?.title}</span>
+            <Ripple />
          </NavLink>
       );
    }
@@ -95,6 +97,7 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
          >
             <RiAddLine />
             <span className="text">{Data.name}</span>
+            <Ripple />
          </NavLink>
       );
    }
@@ -121,6 +124,7 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
       >
          <BsDot />
          <span className="text">{Data.name}</span>
+         <Ripple />
       </NavLink>
    );
 };
@@ -167,6 +171,8 @@ const Container = styled.nav`
       }
    }
    .menu_item {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       padding: 10px 15px 10px 20px;
@@ -222,6 +228,8 @@ const Container = styled.nav`
       }
    }
    .addbtn {
+      position: relative;
+      overflow: hidden;
       padding: 6px 10px 6px 20px;
       color: ${(props) => props.theme.mainColor};
       display: flex;

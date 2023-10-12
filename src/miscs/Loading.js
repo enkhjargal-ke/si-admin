@@ -40,8 +40,8 @@ const MainLoadStyle = styled.div`
     z-index:10000;
     top:0;
     left:0;
-    width: ${props=>props.inside ? `100%`: `100vw`};
-    height: 100vh;
+    width: ${props=>props.inside ? `100%`: `100dvw`};
+    height:  ${props=>props.inside ? `100%`: `100vh`};
     background-color:${props=>props.theme.status === "dark"?props.theme.maskBackground:`rgba(255,255,255, 0.4)`};
     display:flex;
     flex-direction:column;

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
+import Ripple from './miscs/Ripple';
 
 const Tabs = ({ items, activeKey, onChange, className, fill }) => {
    const [activeBorder, setActiveBorder] = useState({ width: 0, offsetLeft: 0 });
@@ -34,6 +35,7 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) => {
          <div ref={elementRef} className="text_item">
             {/* {items.label} */}
             {items?.labelRender ?? items.label}
+            <Ripple />
          </div>
       </button>
    );
@@ -56,8 +58,9 @@ const StyledTabs = styled.div`
       justify-content: center;
       flex-grow: ${(props) => (props.fill ? `1` : `0`)};
       border-radius: 6px 6px 0px 0px;
-     
       .text_item {
+         position:relative;
+         overflow:hidden;
          padding: 0px 8px;
       }
       &:hover {

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import request, { getJwt } from 'miscs/request';
+import request from 'miscs/request';
 import { afterSuccess } from 'miscs/request';
 import CheckboxComponent from 'components/library/Checkbox';
-import axios from 'axios';
+// import axios from 'axios';
 import ChooseTemplate from './ChooseTemplate';
 import ButtonComponent from 'components/library/Button';
 import TextInput from 'components/Inputs/TextInput';
@@ -12,7 +12,8 @@ import { Steps } from 'antd';
 import { useMutation } from '@tanstack/react-query';
 // import { message } from 'antd';
 
-const initial = { name: '', key: '', description: '', freetrial: true };
+const initial = { name: '', description: '', freetrial: true };
+// [ LANDING, BLOG, STORE ]
 
 const WebCreateAction = ({ setModalOpen, select }) => {
    const [steps, setSteps] = useState(1);
@@ -22,7 +23,8 @@ const WebCreateAction = ({ setModalOpen, select }) => {
    }, [select.type]);
 
    const { mutate, isLoading, data } = useMutation({
-      mutationFn: (data) => request({ url: `web${data.method === "put"?`/${data.body?.id}`:``}`, method: data.method, body: data.body }),
+      mutationFn: (data) =>
+         request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
       onSuccess: (data) => {
          afterSuccess({ id: 'web', resdata: data, type: 'add' });
          // reset(initial);
@@ -38,7 +40,12 @@ const WebCreateAction = ({ setModalOpen, select }) => {
          {steps === 1 ? (
             <WebAction mutate={mutate} isLoading={isLoading} setSteps={setSteps} />
          ) : (
-            <ChooseTemplate mutate={mutate} setModalOpen={setModalOpen} webdata={select.type === 'edit' ? select.data : data} />
+            <ChooseTemplate
+               //  mutate={mutate}
+               setSteps={setSteps}
+               setModalOpen={setModalOpen}
+               webdata={select.type === 'edit' ? select.data : data}
+            />
          )}
       </>
    );
@@ -54,60 +61,60 @@ const StepHeader = styled.div`
 const WebAction = ({ mutate, isLoading, setSteps }) => {
    // const [ steps, setSteps ] = useState(1)
 
-   const { handleSubmit, control, setError } = useForm({
+   const { handleSubmit, control } = useForm({
       defaultValues: initial,
       mode: 'all',
    });
 
    const submitHandle = async (data) => {
-      const res = await axios.get(`${window.urls.web}check_domain_name?domain=${data.key}.siro.mn`, {
-         headers: { Authorization: `Bearer ${getJwt()}` },
-      });
-      if (res.data.data) {
-         mutate(
-            {
-               method:'post',
-               body: {
-                  ...data,
-                  domain: `${data.key}.siro.mn`,
-                  renderData: {
-                     initials: {
-                        chooseTemplate: true, // -- false bolgo #####
+      // const res = await axios.get(`${window.urls.web}check_domain_name?domain=${data.key}.siro.mn`, {
+      //    headers: { Authorization: `Bearer ${getJwt()}` },
+      // });
+      // if (res.data.data) {
+      mutate(
+         {
+            method: 'post',
+            body: {
+               ...data,
+               // domain: `${data.key}.siro.mn`,
+               renderData: {
+                  // initials: {
+                  //    chooseTemplate: false, // -- false bolgo #####
+                  // },
+                  font: [
+                     {
+                        key: 'inter',
+                        url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+                        value: 'inter',
                      },
-                     font: [
-                        {
-                           key: 'inter',
-                           url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
-                           value: 'inter',
-                        },
-                     ],
-                     color: [
-                        {
-                           key: 'Үндсэн өнгө',
-                           value: '#4945ff',
-                        },
-                     ],
-                     mainconfig: {
-                        title: data.name,
-                        description: data.description,
-                        thumbnail: 'https://www.admin.siro.mn/img/siro.svg',
-                        thumbnail_sm: 'https://www.admin.siro.mn/img/siro.svg',
+                  ],
+                  color: [
+                     {
+                        key: 'Үндсэн өнгө',
+                        value: '#4945ff',
                      },
+                  ],
+                  mainconfig: {
+                     title: data.name,
+                     description: data.description,
+                     thumbnail: 'https://www.admin.siro.mn/img/siro.svg',
+                     thumbnail_sm: 'https://www.admin.siro.mn/img/siro.svg',
                   },
                },
             },
-            {
-               onSuccess: (data) => {
-                  afterSuccess({ id: 'web', resdata: data, type: 'add' });
-                  setSteps(2);
-                  // reset(initial);
-                  // setModalOpen(false);
-               },
-            }
-         );
-      } else {
-         setError('key', { message: 'Энэ нэрийг ашиглах боломжгүй байна..' });
-      }
+         },
+         {
+            onSuccess: (data) => {
+               afterSuccess({ id: 'web', resdata: data, type: 'add' });
+               setSteps(2);
+               // reset(initial);
+               // setModalOpen(false);
+            },
+         }
+      );
+      // } else {
+      //    setError('key', { message: 'Энэ нэрийг ашиглах боломжгүй байна..' });
+      // }
    };
 
    return (
@@ -117,11 +124,21 @@ const WebAction = ({ mutate, isLoading, setSteps }) => {
                label="Сайтын нэр"
                name="name"
                control={control}
-               rules={{ required: 'Сайтын нэрийг оруулна уу' }}
+               rules={{
+                  required: 'Сайтын нэрийг оруулна уу',
+                  maxLength: {
+                     value: 15,
+                     message: 'Үсэгний урт 15-аас ихгүй байх',
+                  },
+                  minLength: {
+                     value: 3,
+                     message: 'Үсэгний урт 3-аас багагүй байх',
+                  },
+               }}
                placeholder="Сайтын нэр оруулах"
             />
-
-            <TextInput
+            <TextInput label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
+            {/* <TextInput
                addonBefore="http://"
                addonAfter=".siro.mn"
                label="Домайн нэр оруулах"
@@ -143,11 +160,10 @@ const WebAction = ({ mutate, isLoading, setSteps }) => {
                   },
                }}
                placeholder="Домайн нэр оруулах. Жнь: "
-            />
+            /> */}
          </div>
-         <div className="row">
-            <TextInput label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
 
+         <div className="row">
             <label className={`checkbtn active`}>
                <CheckboxComponent checked={true} />
                {/* id="trial" checked={freeTrial} onChange={(e) => setFreeTrial(e.target.checked)} */}
