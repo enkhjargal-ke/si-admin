@@ -97,8 +97,8 @@ const WebAction = ({ mutate, isLoading, setSteps }) => {
                   mainconfig: {
                      title: data.name,
                      description: data.description,
-                     thumbnail: 'https://www.admin.siro.mn/img/siro.svg',
-                     thumbnail_sm: 'https://www.admin.siro.mn/img/siro.svg',
+                     // thumbnail: 'https://www.admin.siro.mn/img/siro.svg',
+                     // thumbnail_sm: 'https://www.admin.siro.mn/img/siro.svg',
                   },
                },
             },

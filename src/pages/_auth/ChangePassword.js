@@ -44,7 +44,7 @@ const EnterNewPassword = ({ current }) => {
    const {
       handleSubmit,
       control,
-      formState: { errors },
+      // formState: { errors },
       reset,
    } = useForm({
       defaultValues: initial,
@@ -86,7 +86,7 @@ const EnterNewPassword = ({ current }) => {
             }}
             type="number"
             // value={userInfo?.phoneNumber}
-            error={errors.phoneNumber}
+            // error={errors.phoneNumber}
             placeholder="Утасны дугаар"
          />
          
@@ -98,7 +98,6 @@ const EnterNewPassword = ({ current }) => {
                required: true,
                pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
             }}
-            error={errors.password}
             placeholder="Нууц үг"
          />
 
@@ -110,7 +109,6 @@ const EnterNewPassword = ({ current }) => {
                required: 'Нууц үгээ давтаж оруулна уу',
                validate: (value, { password }) => (value !== password ? 'Нууц үг адил биш байна' : null),
             }}
-            error={errors.passwordrepeat}
             placeholder="Нууц үг давтах"
          />
          <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">

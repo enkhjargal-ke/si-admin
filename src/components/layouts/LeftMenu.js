@@ -12,7 +12,6 @@ import { Popover } from 'antd'
 import { FiSettings } from "react-icons/fi"
 import { BsArrowLeft } from "react-icons/bs"
 import groupBy from 'miscs/GroupBy'
-
 // lib/button/style/index.less
 // import 'antd/styles'
 
@@ -31,7 +30,6 @@ const LeftMenu = ({ menuData, store }) => {
   return (
     <Container store={store} >
       <div className='top'>
-
         <div className='profile_sector' >
           <>
             <div className='profile'>
@@ -41,7 +39,8 @@ const LeftMenu = ({ menuData, store }) => {
               }
               <div className='name-wrap'>
                 <div className='name one_line'>{storeid ? webData?.name : user?.firstName}</div>
-                <div className='role one_line'>{webData?.domain}</div>
+                {/* <div className='role one_line'></div> */}
+                {/* <div className='role one_line'>{webData?.domain}</div> */}
               </div>
             </div>
             {!storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="bottomRight" content={() => Content(setPopover)} trigger="click">
@@ -232,7 +231,7 @@ const Container = styled.nav`
         .name-wrap{
           .name{
             width: calc(${props => props.theme.leftMenuWidth / 2}px - 20px);
-            font-size: ${props => props.theme.fs};
+            font-size: ${props => props.theme.fs2};
             font-weight: 500;
             color: ${props => props.theme.textColor};
           }

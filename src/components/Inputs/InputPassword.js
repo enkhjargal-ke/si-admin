@@ -3,7 +3,8 @@ import React from 'react';
 import { InputStyle } from 'miscs/elements/Styles';
 import { Controller } from 'react-hook-form';
 
-const InputPassword = React.forwardRef(function Search(props) {
+// ({ options, disabled, trigger, isGroup, ...props }, forwardRef)
+const InputPassword = React.forwardRef(function Search(props, ref) {
    return (
       <InputStyle>
          {/* {props.label && <div className="label">{props.label}</div>} */}
@@ -14,28 +15,31 @@ const InputPassword = React.forwardRef(function Search(props) {
             </div>
          )}
          <Controller
-            {...props}
+            control={props.control}
+            name={props.name}
+            rules={props.rules}
+            ref={ref}
             render={({ field, fieldState }) => (
                <>
                   <PasswordInput
-                     status={props.error||fieldState.error ? `error` : ``}
+                     status={fieldState.error ? `error` : ``}
                      placeholder={props.placeholder ?? ''}
                      {...field}
                      disabled={props.disabled}
                      ref={field.ref}
-                     onChange={(e) => {
-                        if (props.onChange) {
-                           props.onChange(e);
-                        }
-                        field.onChange(e);
-                     }}
+                     // onChange={(e) => {
+                     //    if (props.onChange) {
+                     //       props.onChange(e);
+                     //    }
+                     //    field.onChange(e);
+                     // }}
                   />
                   <div className={`error_message ${fieldState.error?.message ? `err_active` : ``}`}>{fieldState.error?.message}</div>
                </>
             )}
          />
 
-         {props.error&&<div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>}
+         {/* {props.error&&<div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>} */}
       </InputStyle>
    );
 });
