@@ -1,10 +1,6 @@
 import React from "react"
 import { BsFillBarChartLineFill } from "react-icons/bs"
 import { CoreDynamic, coretypes } from "miscs/enums"  
-import { MdPermMedia } from "react-icons/md"
-import { IoMdSettings } from "react-icons/io"
-import { FaListAlt } from "react-icons/fa"
-import { RiLayoutFill, RiDragDropFill } from "react-icons/ri"
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
 const CollectionData = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/index"));
@@ -19,6 +15,8 @@ const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Inde
 const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/HandleContent"));
 const InApp = React.lazy(() => import("pages/storefront/inapp/Index"));
 
+import { Design, Media, Settings, Storage, Form } from 'components/svgs'
+
 const groups = {
     general: "Ерөнхий",
     plugin: "Хэрэглүүрүүд"
@@ -26,7 +24,7 @@ const groups = {
 
 export default [
     { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
-    { name: 'Вэб сайт', path: 'webbuilder', icon: RiDragDropFill, group: "", // webbuilder
+    { name: 'Вэб сайт', path: 'webbuilder', icon: Design, group: "", // webbuilder
         subMenu: [
             { name: 'Үндсэн тохиргоо', path: '', Component:Websettings },
             { name: 'Хуудас удирдах',  path: 'pages',  Component:Pages },
@@ -44,7 +42,7 @@ export default [
         ]
     },
     {
-        name: 'Контент удирдах', path: 'collectiontype',  icon: RiLayoutFill, group:groups.plugin,
+        name: 'Контент удирдах', path: 'collectiontype', icon:Storage, group:groups.plugin,
         ...CoreDynamic[coretypes.ct],
         subMenu: [
             {...CoreDynamic[coretypes.ct].sub},
@@ -52,7 +50,7 @@ export default [
         ]
     },
     {
-        name: 'Форм удирдах', path: 'formtype', icon: FaListAlt, group:groups.plugin,
+        name: 'Форм удирдах', path: 'formtype', icon: Form, group:groups.plugin,
          ...CoreDynamic[coretypes.ft],
         subMenu: [
             {...CoreDynamic[coretypes.ft].sub},
@@ -68,12 +66,12 @@ export default [
         ]
     },
    
-    { name: 'Media Library', path: 'media', icon: MdPermMedia, Component:MediaLibrary, group:groups.plugin },
+    { name: 'Media Library', path: 'media', icon: Media, Component:MediaLibrary, group:groups.plugin },
 
     // { name: 'formbuild', path: 'mediatest', icon: MdPermMedia, Component:TestPage, group:groups.plugin },
    
     {
-        name: 'Тохиргоо', path: 'settings', icon: IoMdSettings, group: groups.general,
+        name: 'Тохиргоо', path: 'settings', icon: Settings, group: groups.general,
         subMenu: [
             { name: 'Хэрэглэгчийн эрх', path: '', Component:RolesPage },
             { name: 'Хэрэглэгчид', path: 'users', Component:Users },

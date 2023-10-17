@@ -135,7 +135,7 @@ const SelectOptionStyle = styled.div`
     justify-content: space-between;
     .count{
         font-size:11px;
-        font-weight:500;
+        font-weight: ${props=>props.theme.fontSemiBold};
         color:${props=>props.theme.lightTextColor};
     }
 `;

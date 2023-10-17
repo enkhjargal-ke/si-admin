@@ -206,7 +206,7 @@ const Container = styled.div`
          }
          .price_holder {
             font-size: ${(props) => props.theme.fs6};
-            font-weight: 600;
+            font-weight:  ${props=>props.theme.fontBold};
             color: ${(props) => props.theme.textColor};
             display: flex;
             gap: 12px;
@@ -256,7 +256,7 @@ const Container = styled.div`
          margin-bottom: 30px;
          .title {
             font-size: ${(props) => props.theme.fs6};
-            font-weight: 700;
+            font-weight:  ${props=>props.theme.fontBold};
             margin-bottom: 5px;
             color: ${(props) => props.theme.textColor};
          }
@@ -289,7 +289,7 @@ export const Comma = (el) => {
 
 const SLabel = styled.div`
    color: ${(props) => (props.active ? `green` : props.theme.lightTextColor)};
-   font-weight: ${(props) => (props.active ? `600` : `normal`)};
+   font-weight: ${(props) => (props.active ? `${props=>props.theme.fontBold}` : `normal`)};
 `;
 
 const marks = {

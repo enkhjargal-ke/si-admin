@@ -86,7 +86,7 @@ const Container = styled.div`
         display:flex;
         align-items:center;
         justify-content:space-between;
-        font-weight:500;
+        font-weight: ${props=>props.theme.fontSemiBold};
         .text{
           font-size: ${(props) => props.theme.fs6};
         }
@@ -95,7 +95,7 @@ const Container = styled.div`
           color: ${(props) => props.theme.lightTextColor};
           font-size: ${(props) => props.theme.fs2};
           .bold{
-            font-weight:500;
+            font-weight: ${props=>props.theme.fontSemiBold};
             color: ${(props) => props.theme.textColor};
           }
         }

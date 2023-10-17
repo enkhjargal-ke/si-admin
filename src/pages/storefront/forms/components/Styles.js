@@ -31,7 +31,7 @@ export const StyledSelectBody = styled.div`
       }
       .ant-btn {
          padding: 0px;
-         font-weight: 500;
+         font-weight:  ${props=>props.theme.fontSemiBold};
       }
       .close_button {
          all:unset;

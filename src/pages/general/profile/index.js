@@ -154,7 +154,7 @@ const Container = styled.div`
         justify-content: space-between;
         margin-bottom: 30px;
         .text{
-            font-weight: 600;
+            font-weight:  ${props=>props.theme.fontBold};
             font-size: ${props => props.theme.fs4};
         }
     }

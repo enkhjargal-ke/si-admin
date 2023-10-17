@@ -153,7 +153,7 @@ const SignupStyle = styled.div`
          span {
             color: ${(props) => props.theme.mainColor};
             margin-left: 5px;
-            font-weight: 700;
+            font-weight:  ${props=>props.theme.fontBold};
             cursor: pointer;
          }
       }

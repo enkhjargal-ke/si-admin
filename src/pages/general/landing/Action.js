@@ -27,6 +27,7 @@ const WebCreateAction = ({ setModalOpen, select }) => {
          request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
       onSuccess: (data) => {
          afterSuccess({ id: 'web', resdata: data, type: 'add' });
+         setSteps(2);
          // reset(initial);
          // setModalOpen(false);
       },
@@ -103,14 +104,14 @@ const WebAction = ({ mutate, isLoading, setSteps }) => {
                },
             },
          },
-         {
-            onSuccess: (data) => {
-               afterSuccess({ id: 'web', resdata: data, type: 'add' });
-               setSteps(2);
-               // reset(initial);
-               // setModalOpen(false);
-            },
-         }
+         // {
+         //    onSuccess: (data) => {
+         //       // afterSuccess({ id: 'web', resdata: data, type: 'add' });
+         //       // setSteps(2);
+         //       // reset(initial);
+         //       // setModalOpen(false);
+         //    },
+         // }
       );
       // } else {
       //    setError('key', { message: 'Энэ нэрийг ашиглах боломжгүй байна..' });

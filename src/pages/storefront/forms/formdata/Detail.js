@@ -62,7 +62,7 @@ const Container = styled.div`
             }
             .select_items_active{
                color:${props=>props.theme.textColor};
-               font-weight:500;
+               font-weight: ${props=>props.theme.fontSemiBold};
                svg{
                   opacity:1;
                   color:${props=>props.theme.mainColor};
@@ -73,7 +73,7 @@ const Container = styled.div`
       .title{
          color:${props=>props.theme.textColor};
          font-size:${props=>props.theme.fs2};
-         font-weight:500;
+         font-weight: ${props=>props.theme.fontSemiBold};
          margin-bottom:10px;
          .req{
             color:#d93025;

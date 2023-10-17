@@ -379,7 +379,7 @@ const TableHeader = styled.div`
          color:${(props) => props.theme.mainColor};
          border: 1px solid ${(props) => props.theme.sectionBorderColor};
          border-radius:5px;
-         font-weight:600;
+         font-weight: ${props=>props.theme.fontBold};
          user-select:none;
          font-size:11px;
          padding:6px 10px;
@@ -408,7 +408,7 @@ const TableHeader = styled.div`
          color:${(props) => props.theme.lightTextColor}
          cursor:pointer;
          padding: 5px 15px;
-         font-weight:600;
+         font-weight: ${props=>props.theme.fontBold};
          display:flex;
          align-items:center;
          gap:10px;
@@ -466,7 +466,7 @@ const TableHeader = styled.div`
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
             border-radius: 4px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight:  ${props=>props.theme.fontBold};
             cursor: pointer;
             svg {
                font-size: 15px;
@@ -492,7 +492,7 @@ const TableHeader = styled.div`
                display: flex;
                align-items: center;
                gap: 15px;
-               font-weight: 600;
+               font-weight:  ${props=>props.theme.fontBold};
                .ant-checkbox-inner,
                .ant-checkbox-input {
                   transform: scale(1.2);

@@ -33,5 +33,5 @@ export const StyleStatus = styled.span`
    border: 1px solid ${(props) => props.border};
    color: ${(props) => props.font};
    font-size: 10px;
-   font-weight: 500;
+   font-weight:  ${props=>props.theme.fontSemiBold};
 `;

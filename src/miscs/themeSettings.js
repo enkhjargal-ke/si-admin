@@ -2,29 +2,33 @@ import { createGlobalStyle } from 'styled-components';
 
 
 export const getThemeSettings = (darkMode) => {
-    const config_main = { mainColor: darkMode ? '#0496ff' : '#0496ff' } //#4945ff
+    const config_main = { mainColor: darkMode ? '#0496ff' : '#0f62e6' } //#4945ff  #0496ff
+    // const config_main = { mainColor: darkMode ? '#0496ff' : '#4945ff' } //#4945ff  #0496ff
     const config = {
         // background: darkMode ? '#212134' : '#fcfcfc',
         status: darkMode ? 'dark' : "light",
-        bodyBackground: darkMode ? '#18191a' : '#f0f2f5', //#f6fafe
+        bodyBackground: darkMode ? '#18191a' : '#eceff3', //#f6fafe
         boxBackground: darkMode ? "#242526" : "#fff",
         maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.4)",
         // textColor: darkMode ? '#E4E4E5' : "#4A5360",
-        textColor: darkMode ? '#FFFFFF' : "#1d1b84",
-        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#666687', //344b80
-        // mainColor: darkMode ? '#4DB9AA' : '#4DB9AA',
+        textColor: darkMode ? '#FFFFFF' : "#162D3D",
+        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#5c6975', //344b80
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-        lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
+        // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
+        lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
+        sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dcdce4',
+        inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
+        bgHover: darkMode ? "#192430" : "#f6fafe",
+
         leftMenuWidth: 228,
         LayoutGap: 13,
         mainPadding: 56,
         borderRadius: "16px",
         halfBorderRadius: '10px',
-        inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
-        bgHover: darkMode ? "#192430" : "#f6fafe",
-        sectionBorderColor: darkMode
-            ? 'rgba(112, 112, 112, 0.3)'
-            : '#dcdce4',
+        fontFamily: "'Manrope', sans-serif",
+        fontNormal:"500",
+        fontSemiBold:"600",
+        fontBold:"700",
     }
 
     return {
@@ -37,20 +41,20 @@ export const getThemeSettings = (darkMode) => {
         fs5: '20px',
         fs6: '24px',
         xl: '30px',
-        oneLineText:"",
+        oneLineText: "",
     };
 };
 
 // rgba(255, 255, 255, 0.12)
 
 export const getToastSettings = () => {
-    return { 
-        duration:4000,
-        richColors:true,
-        offset:20,
-        visibleToasts:4,
-        style:{ '--width': '280px'},
-        position:"top-right",
+    return {
+        duration: 4000,
+        richColors: true,
+        offset: 20,
+        visibleToasts: 4,
+        style: { '--width': '280px' },
+        position: "top-right",
     }
 }
 
@@ -62,7 +66,8 @@ export const GlobalStyles = createGlobalStyle`
     }
     html, body {
         font-size: ${props => props.theme.fs};
-        font-family: 'Manrope', sans-serif;
+        font-family: ${props => props.theme.fontFamily};
+        font-weight:${props=>props.theme.fontNormal};
     }
     // .ant-select-dropdown{
     //     z-index:999;
@@ -90,7 +95,7 @@ export const GlobalStyles = createGlobalStyle`
     .styled_select{
         height: 40px !important;
         .ant-select-selector{
-            // border:1px solid ${props=>props.theme.sectionBorderColor} !important;
+            // border:1px solid ${props => props.theme.sectionBorderColor} !important;
             padding: 5px 15px !important;
         }
     }
@@ -176,6 +181,14 @@ export const GlobalStyles = createGlobalStyle`
             inset-inline-end: 15px;
         }
     }
+    .ant-table-content{
+        .ant-table-thead{
+            th{
+                font-weight:800 !important;
+            }
+        }
+    }
+   
     .styled_select:not(.ant-select-customize-input) .ant-select-selector{
         border-radius: ${props => props.theme.borderRadius};
         background: ${props => props.theme.inputBackground};

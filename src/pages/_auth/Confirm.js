@@ -44,7 +44,7 @@ const Container = styled.div`
             margin-bottom:30px;
             span{
                 padding-left:5px;
-                font-weight:500;
+                font-weight: ${props=>props.theme.fontSemiBold};
             }
         }
     }

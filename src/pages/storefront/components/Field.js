@@ -18,12 +18,12 @@ const Field = ({ data }) => {
 export default Field
 
 const Container = styled.div`
-    width: 100%;
+    height:100%;
     border: 1px solid ${props => props.theme.sectionBorderColor};
     border-radius: 4px;
     display: flex;
     gap: ${props => props.theme.LayoutGap}px;
-    align-items: center;
+    // align-items: center;
     padding: 16px;
     cursor: pointer;
     &:hover{
@@ -39,8 +39,9 @@ const Container = styled.div`
         width: calc(100% - 55px);
         p{
             font-size: ${props => props.theme.fs2};
-            font-weight: 600;
+            font-weight:  ${props=>props.theme.fontBold};
             line-height: 1;
+            margin-bottom:5px;
         }
         span{
             font-size: 12px;

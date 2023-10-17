@@ -111,7 +111,7 @@ const StyledItems = styled.div`
    height: 100%;
    text-align: center;
    padding: 5px;
-   font-weight: 500;
+   font-weight:  ${props=>props.theme.fontSemiBold};
    box-sizing: border-box;
    color: ${(props) => props.baseColor};
 `;
@@ -139,7 +139,7 @@ const Container = styled.div`
             left: 0;
          }
          .columns {
-            font-weight: 500;
+            font-weight:  ${props=>props.theme.fontSemiBold};
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -154,10 +154,10 @@ const Container = styled.div`
       .first {
          font-size: ${(props) => props.theme.fs2};
          .items {
-            font-weight: 700;
+            font-weight:  ${props=>props.theme.fontBold};
          }
          .columns {
-            font-weight: 700;
+            font-weight:  ${props=>props.theme.fontBold};
             font-size: ${(props) => props.theme.fs3};
          }
       }
@@ -216,7 +216,7 @@ const StyledCard = styled.div`
             text-underline-offset: 6px;
             text-decoration-thickness: 1px;
             margin-left: 16px;
-            font-weight: 500;
+            font-weight:  ${props=>props.theme.fontSemiBold};
             font-size: ${(props) => props.theme.fs2};
          }
       }
@@ -231,11 +231,11 @@ const StyledCard = styled.div`
       justify-content: flex-end;
       .price {
          font-size: ${(props) => props.theme.xl};
-         font-weight: 700;
+         font-weight:  ${props=>props.theme.fontBold};
          margin-bottom: 17px;
       }
       .description {
-         font-weight: 500;
+         font-weight:  ${props=>props.theme.fontSemiBold};
          color: ${(props) => props.theme.lightTextColor};
       }
       .btn_section {
@@ -256,7 +256,7 @@ const StyledCard = styled.div`
       color: ${(props) => props.baseColor};
       letter-spacing: 0.5px;
       font-size: ${(props) => props.theme.fs4};
-      font-weight: 600;
+      font-weight:  ${props=>props.theme.fontBold};
       margin-bottom: 17px;
    }
 `;

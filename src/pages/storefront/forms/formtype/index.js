@@ -537,7 +537,7 @@ const Container = styled.div`
                justify-content: space-between;
                .title {
                   font-size: ${(props) => props.theme.fs3};
-                  font-weight: 500;
+                  font-weight:  ${props=>props.theme.fontSemiBold};
                   width:55%;
                   margin-bottom:14px;
                }
@@ -571,7 +571,7 @@ const Container = styled.div`
                   border-left: 1px solid ${(props) => props.theme.sectionBorderColor};
                   padding-left: 12px;
                   .label {
-                     font-weight: 500;
+                     font-weight:  ${props=>props.theme.fontSemiBold};
                      user-select: none;
                      color: ${(props) => props.theme.lightTextColor};
                   }
@@ -591,7 +591,7 @@ const StyledInput = styled.div`
          all: unset;
          width: calc(100% - 20px);
          height: 100%;
-         font-weight:500;
+         font-weight: ${props=>props.theme.fontSemiBold};
          border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
          padding: 10px 10px;
          transition: all 0.3s ease;
@@ -634,7 +634,7 @@ const StyledInput = styled.div`
    }
    .error_message {
       font-size: 12px;
-      font-weight:500;
+      font-weight: ${props=>props.theme.fontSemiBold};
       color: #dc3c1e;
       text-align: right;
       padding-top: 5px;

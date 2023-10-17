@@ -105,7 +105,7 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    gap: 8px;
    background-color: white;
    color: ${(props) => props.theme.lightTextColor};
-   font-weight: 500;
+   font-weight: ${props=>props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
    width: fit-content;
    max-width: 250px;

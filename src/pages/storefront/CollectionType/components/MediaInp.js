@@ -120,7 +120,7 @@ const Container = styled.div`
             }
          }
          .text {
-            font-weight: 500;
+            font-weight:  ${props=>props.theme.fontSemiBold};
             padding: 4px 0px;
             text-align: center;
          }
@@ -135,7 +135,7 @@ const Container = styled.div`
          font-size: 30px;
       }
       .desc {
-         font-weight: 500;
+         font-weight:  ${props=>props.theme.fontSemiBold};
          color: ${(props) => props.theme.lightTextColor};
          font-size:12px;
       }

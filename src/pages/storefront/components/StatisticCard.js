@@ -70,14 +70,13 @@ const Container = styled.div`
             flex-direction: column;
             gap: ${props => props.theme.LayoutGap}px;
             p{
-                font-weight: 400;
                 text-transform: uppercase;
                 color: ${props => props.theme.textColor};
                 line-height: 140%;
             }
             h5{
                 font-size: ${props => props.theme.fs5};
-                font-weight: 700;
+                font-weight:  ${props=>props.theme.fontBold};
                 color: ${props => props.theme.textColor};
             }
         }

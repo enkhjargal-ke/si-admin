@@ -51,7 +51,6 @@ width: 100%;
         cursor: pointer;
         background: ${props => props.theme.boxBackground};
         p{
-            font-weight: 400;
             text-transform: uppercase;
             color: ${props => props.theme.textColor};
             line-height: 140%;
@@ -63,7 +62,7 @@ width: 100%;
             justify-content: space-between;
             h5{
                 font-size: ${props => props.theme.fs5};
-                font-weight: 700;
+                font-weight:  ${props=>props.theme.fontBold};
                 color: ${props => props.theme.textColor};
             }
             .percent{

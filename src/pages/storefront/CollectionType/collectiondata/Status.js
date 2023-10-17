@@ -146,13 +146,13 @@ const Container = styled.div`
             color: ${(props) => props.theme.lightTextColor};
             .field {
                color: ${(props) => props.theme.textColor};
-               font-weight: 500;
+               font-weight:  ${props=>props.theme.fontSemiBold};
             }
          }
          .title {
             text-transform: uppercase;
             font-size: 11px;
-            font-weight: 700;
+            font-weight:  ${props=>props.theme.fontBold};
             color: ${(props) => props.theme.lightTextColor};
             margin-bottom: 16px;
             padding-bottom: 16px;
@@ -166,7 +166,7 @@ const Container = styled.div`
          border: 1px solid ${(props) => props.theme.sectionBorderColor};
          color: ${(props) => props.theme.mainColor};
          font-size: 12.3px;
-         font-weight: 600;
+         font-weight:  ${props=>props.theme.fontBold};
          width: 100%;
          display: flex;
          align-items: center;
@@ -190,7 +190,7 @@ const StyleStatus = styled.span`
    border: 1px solid ${(props) => props.border};
    color: ${(props) => props.fontColor};
    font-size: 12.3px;
-   font-weight: 600;
+   font-weight:  ${props=>props.theme.fontBold};
    width: 100%;
    display: flex;
    align-items: center;

@@ -8,7 +8,7 @@ import Skeleton from 'components/custom/Skeleton';
 import { rotate } from 'miscs/Loading';
 import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 import ButtonComponent from 'components/library/Button';
-import Header from 'components/layouts/Header';
+import { HeaderWithItem } from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
@@ -30,15 +30,15 @@ const Status = Object.freeze({
 
 const LandingPage = ({ onlyList, setSearch }) => {
    const { isLoading, isSuccess, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }) });
-   const [ select, setSelect ] = useState({ open: false, type: 'add', data: undefined });
+   const [select, setSelect] = useState({ open: false, type: 'add', data: undefined });
 
-   useEffect(() =>{
-      if(isSuccess){
-         if(data.length === 0){
-            setSelect({ open:true, type:'add', data:undefined })
+   useEffect(() => {
+      if (isSuccess) {
+         if (data.length === 0) {
+            setSelect({ open: true, type: 'add', data: undefined })
          }
       }
-   },[isSuccess])
+   }, [isSuccess])
 
    if (onlyList) {
       return isLoading
@@ -48,7 +48,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
    return (
       <Container>
-         <Header onClick={() => setSelect({ open: true, type: 'add' })} title="Сайтууд" />
+         <HeaderWithItem onClick={() => setSelect({ open: true, type: 'add' })} title="Сайтууд" />
          <QueueAnimate className="store_list_parent" type="fadeInUp">
             <StoreCard setModalOpen={setSelect} add />
             {isLoading
@@ -86,16 +86,17 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
 
    const asLinkTag = (id, type) => {
       function link() {
-         if(type === "admin" || !data?.plan?.id) return navigate(`webspaces/${id}`);
-         if(type === "builder" || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')
+         if (type === "admin" || !data?.plan?.id) return navigate(`webspaces/${id}`);
+         if (type === "builder" || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')
 
          window.open(`https://${id}`, '_blank')
       }
 
-      if(Status.INACTIVE === data.status){
+      if (Status.INACTIVE === data.status) {
          setModalOpen({ open: true, type: 'edit', data: data });
          return
       }
+      
       link()
 
       // if(!data.renderData?.initials) return link()
@@ -137,13 +138,12 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
             <AddCard action={() => setModalOpen({ open: true, type: 'add' })} loading={loading} />
          ) : (
             // <div onClick={() => asLinkTag(data?.id)} className="card_parent">
-            <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch?``:`cp_active_hover`}`}>
-               <div>
-                  <div className="title">{data?.name}</div>
-               </div>
-
+            <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
                <div className="img_par">
                   <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" />
+               </div>
+               <div>
+                  <div className="title">{data?.name}</div>
                </div>
                <div className="bottom">
                   {/* <p>Үүсгэсэн: {data.createdAt?.slice(0, 10)}</p> */}
@@ -152,12 +152,12 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
                   <StyledStatus >
                      <div className="fieldtext">
                         {data.status === Status.INACTIVE ? <AiOutlineLoading3Quarters className='loading' /> : <BiWorld />}
-                        {data.domain?.length > 30? data.domain?.slice(-14)?.replace('.siro', '...siro'):data.domain}
+                        {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
                      </div>
 
                      <div className="status">
                         <Tag
-                           icon={data.status === Status.ACTIVE ? <FaRegCircleCheck  /> : false}
+                           icon={data.status === Status.ACTIVE ? <FaRegCircleCheck /> : false}
                            color={data.status === Status.ACTIVE ? `green` : `geekblue`}
                         >
                            {data.status}
@@ -172,9 +172,10 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
                      <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}><MdAdminPanelSettings /> Admin</ButtonComponent>
                   </QueueAnimate>
                   {data.status !== Status.INACTIVE && <QueueAnimate className='btns'>
-                     <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}><BiWorld />{data.domain?.length > 30?data.domain?.slice(-14)?.replace('.siro', '...siro'):data.domain}</ButtonComponent>
+                     <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}><BiWorld />{data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}</ButtonComponent>
                   </QueueAnimate>}
-               </div>}
+               </div>
+               }
             </div>
          )}
       </StoreCardStyle>
@@ -185,7 +186,7 @@ const StoreCardStyle = styled.div`
    // cursor: pointer;
    position: relative;
    // width: calc((100% - 90px) / 4);
-   aspect-ratio: 16 / 13.85;
+   aspect-ratio: 16 / 12;
    width:100%;
    opacity: 1;
    user-select: none;
@@ -204,7 +205,7 @@ const StoreCardStyle = styled.div`
          width:100%;
          height:100%;
          background-color:transparent;
-         z-index: 1;
+         z-index: 2;
          transition: all 0.2s ease;
          display:flex;
          align-items:center;
@@ -216,7 +217,7 @@ const StoreCardStyle = styled.div`
             align-items:center;
             gap:15px;
             button{
-               font-weight:500;
+               font-weight: ${props => props.theme.fontSemiBold};
                display:flex;
                align-items:center;
                gap:8px;
@@ -230,9 +231,12 @@ const StoreCardStyle = styled.div`
             }
          }
       }
+      
       &:hover{
+         
          .hover_sector{
-            background-color:${props=>props.theme.maskBackground}; 
+            backdrop-filter: blur(3px);
+            // background-color:${props => props.theme.maskBackground}; 
             .btns{
                button{
                   transform:translate(0%, 0%);
@@ -254,13 +258,13 @@ const StoreCardStyle = styled.div`
       flex-direction: column;
       justify-content: space-between;
       .title {
-         font-size: ${(props) => props.theme.fs4};
-         font-weight: 600;
+         font-size: ${(props) => props.theme.fs6};
+         font-weight:  ${props => props.theme.fontBold};
          color: ${(props) => props.theme.textColor};
          padding-bottom: 5px;
       }
       .img_par {
-         width: 130px;
+         width: 90px;
          aspect-ratio: 16 / 6.8;
          overflow: hidden;
          img {
@@ -287,7 +291,7 @@ export const StyledStatus = styled.div`
       display: flex;
       align-items: center;
       gap: 6px;
-      font-weight: 500;
+      font-weight:  ${props => props.theme.fontSemiBold};
       .loading {
          animation: ${rotate} 1.2s linear infinite;
       }
@@ -305,7 +309,7 @@ export const StyledStatus = styled.div`
          gap: 5px;
          margin-inline-end: 0px;
          line-height: 20px;
-         font-weight: 500;
+         font-weight:  ${props => props.theme.fontSemiBold};
          text-transform:lowercase;
          span{
             ::first-letter {

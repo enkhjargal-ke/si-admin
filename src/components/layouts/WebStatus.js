@@ -80,7 +80,7 @@ const StyledWebStatus = styled.div`
             margin-bottom: 16px;
             .text {
                color: ${(props) => props.theme.textColor};
-               font-weight: 500;
+               font-weight:  ${props=>props.theme.fontSemiBold};
                cursor: pointer;
                &:hover {
                   opacity: 0.8;
@@ -94,10 +94,10 @@ const StyledWebStatus = styled.div`
             gap: 12px;
             margin-bottom: 17px;
             .value {
-               font-weight: 500;
+               font-weight:  ${props=>props.theme.fontSemiBold};
             }
             .field {
-               font-weight: 500;
+               font-weight:  ${props=>props.theme.fontSemiBold};
             }
             .ant-tag {
                display: flex;
@@ -105,7 +105,7 @@ const StyledWebStatus = styled.div`
                gap: 7px;
                margin-inline-end: 0px;
                line-height: 20px;
-               font-weight: 500;
+               font-weight:  ${props=>props.theme.fontSemiBold};
                text-transform: lowercase;
                width: 90px;
                min-width: 90px;

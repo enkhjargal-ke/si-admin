@@ -144,7 +144,7 @@ const Container = styled.nav`
       display: flex;
       align-items: center;
       font-size: 16px;
-      font-weight: 700;
+      font-weight:  ${props=>props.theme.fontBold};
       border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -159,6 +159,10 @@ const Container = styled.nav`
       overflow-y: scroll;
       display: flex;
       flex-direction: column;
+      ::-webkit-scrollbar {
+         display: none;
+       }
+       
       a {
          text-decoration: none;
       }
@@ -188,8 +192,8 @@ const Container = styled.nav`
       }
       .text {
          font-size: ${(props) => props.theme.fs2};
-         color: ${(props) => props.theme.textColor};
-         font-weight: 500;
+         color: ${(props) => props.theme.lightTextColor};
+         font-weight:  ${props=>props.theme.fontSemiBold};
          line-height: normal;
       }
       svg {
@@ -216,7 +220,7 @@ const Container = styled.nav`
             font-size: 17px;
          }
          .text {
-            font-weight: 500;
+            font-weight:  ${props=>props.theme.fontSemiBold};
             color: ${(props) => props.theme.mainColor};
          }
       }
@@ -235,7 +239,7 @@ const Container = styled.nav`
       display: flex;
       align-items: center;
       gap: 6px;
-      font-weight: 500;
+      font-weight:  ${props=>props.theme.fontSemiBold};
       font-size: ${(props) => props.theme.fs2};
       cursor: pointer;
       background: none;
@@ -251,7 +255,7 @@ const Container = styled.nav`
       background-color: ${(props) => props.theme.lightMainColor};
       border-right: 3px solid ${(props) => props.theme.mainColor};
       .text {
-         font-weight: 600;
+         font-weight:  ${props=>props.theme.fontBold};
          color: ${(props) => props.theme.mainColor};
       }
       svg {

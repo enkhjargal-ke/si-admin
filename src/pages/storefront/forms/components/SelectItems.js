@@ -27,7 +27,7 @@ export const StyledItem = styled.div`
    .text {
       font-size: ${(props) => props.theme.fs2};
       max-width: calc(100% - 48px);
-      font-weight: 600;
+      font-weight:  ${props=>props.theme.fontBold};
    }
    svg {
       width: 48px;
@@ -115,7 +115,7 @@ const StyleStatus = styled.span`
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
    color: ${(props) => props.theme.mainColor};
    font-size: 10px;
-   font-weight: 500;
+   font-weight:  ${props=>props.theme.fontSemiBold};
 `;
 
 const cellCheck = (item) =>{

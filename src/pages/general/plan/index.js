@@ -119,7 +119,7 @@ const StyledTag = styled.div`
       gap: 8px;
       margin-inline-end: 0px;
       line-height: 23px;
-      font-weight: 500;
+      font-weight:  ${props=>props.theme.fontSemiBold};
       text-transform: lowercase;
       svg{
          font-size:15px;
@@ -154,7 +154,7 @@ const Container = styled.div`
          //    display: flex;
          //    padding: 20px 0px;
          //    gap: 15px;
-         //    font-weight: 600;
+         //    font-weight:  ${props=>props.theme.fontBold};
          //    font-size: ${(props) => props.theme.fs2};
          //    .item_text {
          //       cursor: pointer;

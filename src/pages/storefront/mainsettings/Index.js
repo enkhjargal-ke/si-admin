@@ -61,7 +61,7 @@ const Container = styled.div`
    .label {
       font-size: 14px;
       margin-bottom: 16px;
-      font-weight: 500;
+      font-weight:  ${props=>props.theme.fontSemiBold};
    }
    .delete_par {
       button {

@@ -155,7 +155,7 @@ const CopyStyle = styled.div`
    border-radius: 5px;
    width: fit-content;
    font-size: 11px;
-   font-weight: 600;
+   font-weight:  ${props=>props.theme.fontBold};
    svg {
       font-size: 16px;
    }
@@ -177,7 +177,7 @@ const SettingComp = styled.div`
          padding: 2px 12px;
          border-radius: 10px;
          font-size: 12px;
-         font-weight: 500;
+         font-weight:  ${props=>props.theme.fontSemiBold};
       }
       .row {
          display: flex;

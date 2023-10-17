@@ -19,7 +19,7 @@ const Container = styled.div`
     display:flex;
     align-items:center;
     justify-content:center;
-    font-weight:600;
+    font-weight: ${props=>props.theme.fontBold};
     background-color:${props => props.theme.mainColor};
     border-radius:100px;
     // ${props=>props.fitItem?``:`

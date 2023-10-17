@@ -128,7 +128,7 @@ const ChooseButtons = styled.div`
       gap: 20px;
       button {
          width:160px;
-         font-weight: 500;
+         font-weight:  ${props=>props.theme.fontSemiBold};
          display: flex;
          align-items: center;
          gap: 8px;
@@ -231,13 +231,12 @@ const StyledTemplate = styled.div`
                opacity: 0;
                left: 45%;
                transform: translate(-50%, 0%);
-               transition: all 0.35s ease;
+               transition: all 0.25s ease;
             }
             &:hover {
                .ghost {
-                  background-color: ${(props) => props.theme.maskBackground};
+                  backdrop-filter: blur(3px);
                }
-
                .btns {
                   transform: translate(-50%, -50%);
                   top: 50%;
@@ -249,7 +248,7 @@ const StyledTemplate = styled.div`
          }
          .title {
             text-align: center;
-            font-weight: 500;
+            font-weight:  ${props=>props.theme.fontBold};
             font-size: ${(props) => props.theme.fs4};
             margin-top: 18px;
          }

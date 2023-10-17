@@ -29,12 +29,11 @@ export default SelectComponent;
 const Container = styled.div`
    padding: 15px 0;
    .component-wrap {
-      display: flex;
-      gap: ${(props) => props.theme.LayoutGap}px;
-      width: 100%;
-      flex-wrap: wrap;
-      .component {
-         width: calc((100% - ${(props) => props.theme.LayoutGap}px) / 2);
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      grid-gap:${(props) => props.theme.LayoutGap}px;
+      .component{
+         height:100%;
       }
    }
 `;

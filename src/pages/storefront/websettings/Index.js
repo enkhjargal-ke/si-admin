@@ -72,7 +72,7 @@ const Container = styled.div`
       .title{
         color:${props => props.theme.textColor};
         font-size:15px;
-        font-weight:500;
+        font-weight: ${props=>props.theme.fontSemiBold};
         padding-bottom:15px;
       }
       .menu_par{
@@ -102,7 +102,7 @@ const Container = styled.div`
           height: 40px;
           line-height: 40px;
           font-size:16px;
-          font-weight:600;
+          font-weight: ${props=>props.theme.fontBold};
           color:${props => props.theme.mainColor};
           // color:#007eff;
           &:hover{

@@ -2,17 +2,17 @@ import React from 'react';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 // import Loading from 'miscs/Loading';
 // import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import Editor from "ckeditor5-custom-build"
+import CustomEditor from "ckeditor5-custom-build"
 // const Editor = React.lazy(() => import('ckeditor5-custom-build'));
 // import { Paragraph } from '@ckeditor/ckeditor5-paragraph';
 import styled from 'styled-components';
 
-const CkEditor = ({ setChange, name, value }) => {
+const CkEditorComponent = ({ setChange, name, value }) => {
    return (
       // <Suspense fallback={<Loading load={true} />}>
          <CkEditorStyle>
             <CKEditor
-               editor={Editor}
+               editor={CustomEditor}
                data={value}
                // onReady={(editor) => {
                //    // editor.ui.view.editable.element.style.minHeight = '500px';
@@ -36,7 +36,7 @@ const CkEditor = ({ setChange, name, value }) => {
    );
 };
 
-export default CkEditor;
+export default CkEditorComponent;
 
 const CkEditorStyle = styled.div`
    padding-bottom: 20px;

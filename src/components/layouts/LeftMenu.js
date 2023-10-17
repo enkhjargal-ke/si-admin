@@ -6,12 +6,14 @@ import { useAuth } from 'hooks/useAuth'
 // import { useQuery } from '@tanstack/react-query'
 // import request from 'miscs/request'
 import Ripple from 'components/custom/miscs/Ripple'
-import { IoHome } from 'react-icons/io5'
+import { AiOutlineHome } from 'react-icons/ai'
 import { getWeb } from 'pages/general/components/useQueryFn'
 import { Popover } from 'antd'
 import { FiSettings } from "react-icons/fi"
 import { BsArrowLeft } from "react-icons/bs"
 import groupBy from 'miscs/GroupBy'
+
+import { Settings } from 'components/svgs'
 // lib/button/style/index.less
 // import 'antd/styles'
 
@@ -49,7 +51,7 @@ const LeftMenu = ({ menuData, store }) => {
           </>
         </div>
 
-        {storeid && <NavLink to="/" className='back_btn'><IoHome /><span className='text'>Нүүр хуудас</span><BsArrowLeft /></NavLink> }
+        {storeid && <NavLink to="/" className='back_btn'><AiOutlineHome /><span className='text'>Нүүр хуудас</span><BsArrowLeft /></NavLink> }
 
         <div className='menu'>
           <div className='menu_parent' >
@@ -71,7 +73,7 @@ const LeftMenu = ({ menuData, store }) => {
           <div className='bottom_profile'>
             <NameLetter data={user} sm />
             <span className='one_line'>{user?.firstName}</span> 
-            <FiSettings className="profile_svg" />
+            <Settings className="profile_svg" />
           </div>
         </Popover>}
     </Container>
@@ -153,13 +155,14 @@ const Container = styled.nav`
         .sub_parent{
           display:flex;
           flex-direction:column;
-          gap:7px;
+          gap:14px;
           .sub_title{
             text-transform:uppercase;
-            padding:4px 12px;
-            font-size:11px;
-            font-weight:bold;
+            padding:0px 12px;
+            font-size:9px;
+            font-weight: 800;
             color: ${props => props.theme.lightTextColor};
+            letter-spacing:0.2px;
           }
         }
         a{
@@ -172,16 +175,20 @@ const Container = styled.nav`
         border-radius: ${props => props.theme.halfBorderRadius};
         display:flex;
         align-items:center;
-        gap:12px;
-        padding:11.5px 12px;
+        gap:13px;
+        padding:7px 12px;
         cursor:pointer;
         svg{
-          font-size:19px;
+          font-size:24px;
+          width:26px;
+          height:26px;
           color: ${props => props.theme.lightTextColor};
+          fill: ${props => props.theme.lightTextColor};
+          stroke-width: 10px;
         }
         .text{
-          font-weight:500;
-          font-size:${props => props.theme.fs2};
+          font-size:${props => props.theme.fs};
+          font-weight: ${props => props.theme.fontSemiBold};
           color: ${props => props.theme.lightTextColor};
         }
         &:hover{
@@ -191,7 +198,6 @@ const Container = styled.nav`
             color:${props => props.theme.mainColor};
           }
           .text{
-            // font-weight:600;
             color:${props => props.theme.mainColor};
           }
         }
@@ -201,9 +207,10 @@ const Container = styled.nav`
         border-radius: ${props => props.theme.halfBorderRadius};
         svg{
           color:${props => props.theme.mainColor};
+          fill:${props => props.theme.mainColor};
         }
         .text{
-          font-weight:600;
+          font-weight: ${props=>props.theme.fontSemiBold};
           color:${props => props.theme.mainColor};
         }
       }
@@ -232,7 +239,7 @@ const Container = styled.nav`
           .name{
             width: calc(${props => props.theme.leftMenuWidth / 2}px - 20px);
             font-size: ${props => props.theme.fs2};
-            font-weight: 500;
+            font-weight:  ${props=>props.theme.fontSemiBold};
             color: ${props => props.theme.textColor};
           }
           .role{
@@ -258,10 +265,10 @@ const Container = styled.nav`
     align-items:center;
     gap:10px;
     cursor:pointer;
-    font-weight:500;
+    font-weight: ${props=>props.theme.fontSemiBold};
     .profile_svg{
-      font-size:28px;
-      color: ${props => props.theme.lightTextColor};
+      width:34px;
+      fill: ${props => props.theme.lightTextColor};
     }
   }
   .back_btn{
@@ -275,7 +282,7 @@ const Container = styled.nav`
     .text{
       font-size:11px;
       flex:1;
-      font-weight:500;
+      font-weight: ${props=>props.theme.fontSemiBold};
     }
     svg{
       font-size:14px;
@@ -335,6 +342,6 @@ const NameLetterStyle = styled.div`
     justify-content:center;
     border-radius: ${props => props.theme.halfBorderRadius};
     color:white;
-    font-weight:500;
+    font-weight: ${props=>props.theme.fontSemiBold};
   }
 `

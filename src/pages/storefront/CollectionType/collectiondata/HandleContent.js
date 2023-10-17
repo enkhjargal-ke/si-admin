@@ -307,6 +307,6 @@ const Container = styled.div`
          font-size: 25px;
       }
       font-size: 15px;
-      font-weight: 500;
+      font-weight:  ${props=>props.theme.fontSemiBold};
    }
 `;

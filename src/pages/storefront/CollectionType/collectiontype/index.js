@@ -107,7 +107,7 @@ const CollectionType = () => {
       useLoading(true);
       const newObj = {
          name: dataSource.name,
-         fields: dataSource.fields.map((item, index) => ({ required: false, order: index + 1, label: item.label, type: item.type })), // order - iig daraa zasna index + 1 iig
+         fields: dataSource.fields.map((item, index) => ({ required: item.required, order: index + 1, label: item.label, type: item.type })), // order - iig daraa zasna index + 1 iig
       };
       mutate(newObj);
    };
@@ -269,7 +269,7 @@ const Container = styled.div`
       .text {
          color: ${(props) => props.theme.mainColor};
          font-size: ${(props) => props.theme.fs2};
-         font-weight: 600;
+         font-weight:  ${props=>props.theme.fontBold};
       }
       .svg {
          height: 2rem;
@@ -305,6 +305,18 @@ const columns = [
       title: 'Төрөл',
       dataIndex: 'type',
       key: 'type',
+   },
+   {
+      title: 'Заавал бөглөх',
+      dataIndex: 'required',
+      key: 'required',
+      render: (item) => {
+         return (
+            <Render>
+               {item?`Тийм`:`Үгүй`}
+            </Render>
+         );
+      },
    },
 ];
 

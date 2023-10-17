@@ -12,7 +12,7 @@ export const ButtonStyle = styled.button`
    letter-spacing: 0.15px;
    width: ${(props) => (props.full ? `100%` : props.width ? `${props.width}px` : `fit-content`)};
    padding: 10px 20px;
-   font-weight: 500;
+   font-weight:  ${props=>props.theme.fontSemiBold};
    max-height: 100%;
    cursor: pointer;
    position: relative;
@@ -64,11 +64,14 @@ export const HeadTitle = styled.div`
       display: flex;
       gap: 20px;
    }
+  
    .ant-btn {
       display: flex;
       align-items: center;
-      font-weight: 500;
+      font-weight:  ${props=>props.theme.fontSemiBold};
       font-size: 13px;
+      padding-left:18px;
+      padding-right:18px;
       .ant-btn-icon {
          font-size: 16px;
          // color:#fff;
@@ -77,8 +80,7 @@ export const HeadTitle = styled.div`
 
    .btn_text {
       display: flex;
-      font-weight: 700;
-      font-weight: 700;
+      font-weight:  ${props=>props.theme.fontBold};
       svg {
          font-size: 20px;
       }
@@ -89,7 +91,7 @@ export const HeadTitle = styled.div`
       font-size: 32px;
       line-height: 1.25;
       color: ${(props) => props.theme.textColor};
-      font-weight: 700;
+      font-weight:  ${props=>props.theme.fontBold};
    }
 `;
 
@@ -168,7 +170,7 @@ export const WrapperBox = styled.div`
          background-color: ${(props) => props.theme.boxBackground};
          font-size: 0.9rem;
          text-transform: uppercase;
-         font-weight: bold;
+         font-weight:  ${props=>props.theme.fontBold};
       }
    }
 `;
@@ -178,7 +180,7 @@ export const InputStyle = styled.div`
    margin-bottom: 24px;
    .label {
       color: ${(props) => props.theme.lightTextColor};
-      font-weight: 500;
+      font-weight:  ${props=>props.theme.fontSemiBold};
       font-size:${(props) => props.theme.fs};
       margin-bottom: 8px;
       display:flex;

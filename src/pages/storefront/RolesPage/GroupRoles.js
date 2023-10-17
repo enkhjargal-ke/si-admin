@@ -87,7 +87,7 @@ const Container = styled.div`
       align-items:center;
       .text_sector{
         .title{
-          font-weight:500;
+          font-weight: ${props=>props.theme.fontSemiBold};
           font-size:${props => props.theme.fs4};
           color:${props => props.theme.textColor};
         }
