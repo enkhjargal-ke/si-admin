@@ -131,7 +131,7 @@ const StoreCard = ({ data, add, setModalOpen, loading, animprop, setSearch }) =>
          </div>
       );
    }
-
+    
    return (
       <StoreCardStyle {...animprop}>
          {add ? (
