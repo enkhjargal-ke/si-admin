@@ -21,7 +21,9 @@ export const getThemeSettings = (darkMode) => {
         bgHover: darkMode ? "#192430" : "#f6fafe",
 
         leftMenuWidth: 228,
+        topNavHeight: 48,
         LayoutGap: 13,
+        containerPadding: 20,
         mainPadding: 56,
         borderRadius: "16px",
         halfBorderRadius: '10px',

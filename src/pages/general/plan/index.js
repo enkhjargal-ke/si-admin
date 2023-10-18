@@ -72,26 +72,12 @@ const Plan = () => {
 
    return (
       <Container>
-         <HeadTitle>
-            <div className="text">Багц сонгох</div>
-         </HeadTitle>
+         <HeadTitle className='custom_header'><div className="text">Багц сонгох</div></HeadTitle>
          <div className="section_parent">
             <div className="middle_body">
                <div className="step_header">
                   <Steps onChange={stepOnchange} current={checkStep()} items={items} />
                </div>
-               {/* <div className="active_header">
-                  <div
-                     onClick={() => setSearch(search.type === 'redirect' ? { type: search.type, webid: search.webid } : {})}
-                     className="item_text"
-                  >
-                     {selectedPlan?.name}
-                  </div>
-                  {selectedPlan?.name && webData?.name ? <span className="slash">/</span> : null}
-                  <div onClick={() => (search.type === 'redirect' ? null : setSearch({ plan: selectedPlan.id }))} className="item_text">
-                     {webData?.name}
-                  </div>
-               </div> */}
                {!search.plan ? (
                   <PlanCards data={data ?? []} setSearch={setSearch} search={search} loading={isLoading} />
                ) : !search.webid ? (

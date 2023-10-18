@@ -4,9 +4,9 @@ import InputComponent, { TooltipComp } from 'components/library/Input';
 import { Controller } from 'react-hook-form';
 // import Tooltip from 'components/custom/Tooltip';
 
-export const TextInput = React.forwardRef(function Search(props, ref) {
+export const TextInput = React.forwardRef(function Search({onlyInp, width, ...props}, ref) {
    return (
-      <InputStyle>
+      <InputStyle onlyInp={onlyInp??``} width={width} className={props.className??``}>
          {props.label && (
             <div className="label">
                <div>
@@ -51,7 +51,7 @@ export const TextInput = React.forwardRef(function Search(props, ref) {
                   status={props.error ? `error` : ``}
                   ref={ref}
                />
-               <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>
+               {props.error?.message && <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>}
             </TooltipComp>
          )}
       </InputStyle>

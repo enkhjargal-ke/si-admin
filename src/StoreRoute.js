@@ -23,7 +23,7 @@ const StoreRoute = () => {
                <Route path="/plan" element={<Plan />} />
                <Route path="/profile" element={<ProfilePage />} />
             </Route>
-            <Route path="/webspaces/:storeid" element={<Wrapper store data={RoutesStore} child={true} />}>
+            <Route path="/webspaces/:storeid" element={<Wrapper store data={RoutesStore} leftmenu />}>
                {RoutesStore.map((El, ind) => {
                   return El.subMenu ? (
                      <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
@@ -35,7 +35,7 @@ const StoreRoute = () => {
                               </Route>
                            ) : (
                               <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
-                           );
+                           )
                         })}
                      </Route>
                   ) : (

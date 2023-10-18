@@ -136,9 +136,7 @@ const Container = styled.nav`
    display: flex;
    flex-direction: column;
    justify-content: space-between;
-   height: 100vh;
-   max-height: 100vh;
-   overlfow-y: hidden;
+   height: calc(100dvh - ${props=>props.theme.topNavHeight}px);
    .header {
       padding: 0px 24px;
       display: flex;

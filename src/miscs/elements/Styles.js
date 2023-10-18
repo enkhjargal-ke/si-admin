@@ -60,6 +60,7 @@ export const HeadTitle = styled.div`
    align-items: center;
    gap:20px;
    padding: 34px 0px 40px 0px;
+   transition: all 0.3s ease;
    .addition {
       display: flex;
       gap: 20px;
@@ -92,43 +93,13 @@ export const HeadTitle = styled.div`
       line-height: 1.25;
       color: ${(props) => props.theme.textColor};
       font-weight:  ${props=>props.theme.fontBold};
+      transition:all 0.3s ease;
    }
 `;
 
 // const HeadHeight = 50
 
-export const AppWrapperStyle = styled.div`
-   display: flex;
-   justify-content: center;
-   .container_main {
-      width: 100%;
-      max-height: 100%;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      .main_parent {
-         display: flex;
-         height: 100%;
-         max-height: 100%;
-         .main_sector {
-            position: relative;
-            padding: 0px ${(props) => (props.child ? `0` : props.theme.mainPadding)}px;
-            width: calc(100% - ${(props) => props.theme.leftMenuWidth}px);
-            max-height: 100%;
-            overflow-y: scroll;
-            // ::-webkit-scrollbar {
-            //    display: none;
-            // }
-            #section2{
-               scroll-margin-top: 150px;
-            }
-            #section1{
-               scroll-margin-top: 100px;
-            }
-         }
-      }
-   }
-`;
+
 
 export const ContentParent = styled.div`
    max-height: 100%;
@@ -176,8 +147,8 @@ export const WrapperBox = styled.div`
 `;
 
 export const InputStyle = styled.div`
-   width: 100%;
-   margin-bottom: 24px;
+   width: ${props=>props.width??`100%`};
+   margin-bottom: ${props=>props.onlyInp?`0px`:`24px`};
    .label {
       color: ${(props) => props.theme.lightTextColor};
       font-weight:  ${props=>props.theme.fontSemiBold};

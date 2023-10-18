@@ -20,3 +20,8 @@ export const getWeb = ({ storeid }) => {
    });
    return { webData, isLoading };
 };
+
+export const getWebList = () => {
+   const { isLoading, isSuccess, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }), refetchOnWindowFocus: true });
+   return { isLoading, isSuccess, data };
+};

@@ -194,6 +194,9 @@ const Items = {
           title: 'Холбоос (url)',
           dataIndex: 'url',
           key: 'url',
+          render:(item) => {
+            return item.length > 30 ? `${item?.slice(0, 30)}...`: item
+          }
         },
       ]
     }

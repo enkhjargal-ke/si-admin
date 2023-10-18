@@ -6,11 +6,10 @@ import { useAuth } from 'hooks/useAuth'
 // import { useQuery } from '@tanstack/react-query'
 // import request from 'miscs/request'
 import Ripple from 'components/custom/miscs/Ripple'
-import { AiOutlineHome } from 'react-icons/ai'
-import { getWeb } from 'pages/general/components/useQueryFn'
+// import { AiOutlineHome } from 'react-icons/ai'
 import { Popover } from 'antd'
-import { FiSettings } from "react-icons/fi"
-import { BsArrowLeft } from "react-icons/bs"
+// import { FiSettings } from "react-icons/fi"
+// import { BsArrowLeft } from "react-icons/bs"
 import groupBy from 'miscs/GroupBy'
 
 import { Settings } from 'components/svgs'
@@ -19,7 +18,7 @@ import { Settings } from 'components/svgs'
 
 const LeftMenu = ({ menuData, store }) => {
   const { storeid } = useParams()
-  const { webData } = getWeb({ storeid })
+  // const { webData } = getWeb({ storeid })
   // const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
   const [data, setData] = useState({});
   const { user } = useAuth()
@@ -32,7 +31,7 @@ const LeftMenu = ({ menuData, store }) => {
   return (
     <Container store={store} >
       <div className='top'>
-        <div className='profile_sector' >
+        {/* <div className='profile_sector' >
           <>
             <div className='profile'>
               {storeid
@@ -41,17 +40,16 @@ const LeftMenu = ({ menuData, store }) => {
               }
               <div className='name-wrap'>
                 <div className='name one_line'>{storeid ? webData?.name : user?.firstName}</div>
-                {/* <div className='role one_line'></div> */}
-                {/* <div className='role one_line'>{webData?.domain}</div> */}
+                <div className='role one_line'>{webData?.domain}</div>
               </div>
             </div>
             {!storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="bottomRight" content={() => Content(setPopover)} trigger="click">
               <FiSettings />
             </Popover>}
           </>
-        </div>
+        </div> */}
 
-        {storeid && <NavLink to="/" className='back_btn'><AiOutlineHome /><span className='text'>Нүүр хуудас</span><BsArrowLeft /></NavLink> }
+        {/* {storeid && <NavLink to="/" className='back_btn'><AiOutlineHome /><span className='text'>Нүүр хуудас</span><BsArrowLeft /></NavLink> } */}
 
         <div className='menu'>
           <div className='menu_parent' >
@@ -144,7 +142,11 @@ const Container = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height:calc(100dvh - ${props=>props.theme.topNavHeight}px);
   .top{
+    max-height:100%;
+    overflow-y:scroll;
+    padding-top:10px;
     .menu{
       padding:20px 12px;
       height: 100%;

@@ -1,13 +1,13 @@
 import React from 'react';
 import { AiOutlineQuestionCircle } from 'react-icons/ai';
-import Popover from './Popover';
+import PopoverComponent from './Popover';
 import styled from 'styled-components';
 
 const Tooltip = ({ title, children }) => {
    return (
-      <Popover content={title ?? ''}>
+      <PopoverComponent content={title ?? ''}>
          <StyledTooltip>{children ?? <AiOutlineQuestionCircle />}</StyledTooltip>
-      </Popover>
+      </PopoverComponent>
    );
 };
 
