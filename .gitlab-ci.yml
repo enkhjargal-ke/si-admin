@@ -24,9 +24,8 @@ build:
   script: |
     echo "Start build"
     npm i && npm run build
-    cp -a dist/. public/
     echo "Creating zip file"
-    cd public && zip -r ${APP_NAME}.zip .
+    cd build && zip -r ${APP_NAME}.zip .
     AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
     S3_KEY="$AWS_VERSION_LABEL.zip"
     echo "Uploading to S3"

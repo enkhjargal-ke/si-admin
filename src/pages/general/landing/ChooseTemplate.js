@@ -12,6 +12,7 @@ import { MdAdminPanelSettings } from 'react-icons/md';
 import { Result } from 'antd';
 
 const templates = [
+   { title: 'Хоосон үүсгэх', type: 'BLANK' },
    { title: 'Танилцуулга', type: 'LANDING' },
    { title: 'Блог', type: 'BLOG' },
    { title: 'Онлайн дэлгүүр', type: 'STORE' },
@@ -67,8 +68,10 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                <div className="personal">
                   <div className="btns template">
                      <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/temp/BLOG.png`} alt="zurag" />
-                     <ButtonComponent size="large" onClick={() => window.open(`https://${data?.domain}`, '_blank')} style={{ width:'180px' }}>
-                        <BiWorld />{data?.domain?.slice(-10)?.replace('.siro', '...siro')}
+                     <ButtonComponent size="large" onClick={() => window.open(`https://${data?.domain}.siro.com`, '_blank')} style={{ width:'180px' }}>
+                        <BiWorld />
+                        {/* {data?.domain?.slice(-10)?.replace('.siro', '...siro')} */}
+                        {data?.domain}.siro.com
                      </ButtonComponent>
                   </div>
                </div>
@@ -79,7 +82,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   return (
                      <div key={i} className="items">
                         <div className="img_par">
-                           <img src={`/temp/${item.type}.png`} alt="zurag" />
+                           <img src={item.type ==="BLANK"?`/placeholder.jpg`:`/temp/${item.type}.png`} alt="zurag" />
                            <div className="btns">
                               <ButtonComponent loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
                                  Сонгох
@@ -199,15 +202,17 @@ const StyledTemplate = styled.div`
    padding-bottom: 45px;
    .templates {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 25px;
       .items {
          .img_par {
+            aspect-ratio: 9 / 12;
             position: relative;
             overflow: hidden;
             border-radius: 8px;
             box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
             transition: all 0.4s ease;
+            display:flex;
             img {
                width: 100%;
                heigh: auto;
@@ -248,8 +253,8 @@ const StyledTemplate = styled.div`
          }
          .title {
             text-align: center;
-            font-weight:  ${props=>props.theme.fontBold};
-            font-size: ${(props) => props.theme.fs4};
+            font-weight:  ${props=>props.theme.fontSemiBold};
+            font-size: ${(props) => props.theme.fs3};
             margin-top: 18px;
          }
       }

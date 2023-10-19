@@ -12,7 +12,7 @@ import { Steps } from 'antd';
 import { useMutation } from '@tanstack/react-query';
 // import { message } from 'antd';
 
-const initial = { name: '', description: '', freetrial: true };
+const initial = { name: '', description: '', freetrial: true, domain:'' };
 // [ LANDING, BLOG, STORE ]
 
 const WebCreateAction = ({ setModalOpen, select }) => {
@@ -58,6 +58,7 @@ const StepHeader = styled.div`
    padding: 15px 0px;
    padding-bottom: 65px;
 `;
+
 
 const WebAction = ({ mutate, isLoading, 
    // setSteps 
@@ -140,12 +141,11 @@ const WebAction = ({ mutate, isLoading,
                }}
                placeholder="Сайтын нэр оруулах"
             />
-            <TextInput label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
-            {/* <TextInput
+            <TextInput
                addonBefore="http://"
                addonAfter=".siro.mn"
                label="Домайн нэр оруулах"
-               name="key"
+               name="domain"
                control={control}
                rules={{
                   required: 'Домайн нэр ээ оруулна уу',
@@ -163,7 +163,7 @@ const WebAction = ({ mutate, isLoading,
                   },
                }}
                placeholder="Домайн нэр оруулах. Жнь: "
-            /> */}
+            />
          </div>
 
          <div className="row">
@@ -172,6 +172,8 @@ const WebAction = ({ mutate, isLoading,
                {/* id="trial" checked={freeTrial} onChange={(e) => setFreeTrial(e.target.checked)} */}
                <div className="one_line">Үнэгүй 7 / өдөр ашиглах</div>
             </label>
+            <TextInput label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
+
          </div>
 
          <div className="buttons_par">
