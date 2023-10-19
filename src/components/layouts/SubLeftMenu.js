@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-// import { PopoverStyle } from "components/layouts/LeftMenu"
 import { BsDot } from 'react-icons/bs';
-// import { Popover } from 'antd'
 import { RiAddLine } from 'react-icons/ri';
 import { AiFillThunderbolt } from 'react-icons/ai';
 import { RxExternalLink } from 'react-icons/rx';
 import Ripple from 'components/custom/miscs/Ripple'
-// import { FaExternalLinkAlt } from "react-icons/fa"
 import WebStatus from './WebStatus';
 import { useParams, NavLink, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -42,8 +39,6 @@ const SubLeftMenu = ({ data }) => {
    return (
       <Container>
          <div className="header one_line">{menuData?.name}</div>
-         {/* <h1 onClick={()=>useReFetch('formtype')}>hehehehe</h1> */}
-         {/* <div className="menu"> */}
          <ul className="menu_parent">
             {(!isLoading || !data.mainpath) &&
                menuData.subMenu?.map((El, ind) => (
@@ -57,7 +52,6 @@ const SubLeftMenu = ({ data }) => {
                </div>
             )}
          </ul>
-         {/* </div> */}
       </Container>
    );
 };
@@ -67,7 +61,6 @@ export default SubLeftMenu;
 const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
    const { typeid } = useParams();
    const location = useLocation();
-   // const [popover, setPopover] = useState(false)
 
    if (Data?._id) {
       const activeCollection = location.pathname.includes('collectiondata') && parentPath === 'collectiontype' && Data._id === typeid;

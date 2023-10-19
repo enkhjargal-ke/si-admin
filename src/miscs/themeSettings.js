@@ -125,7 +125,6 @@ export const GlobalStyles = createGlobalStyle`
     padding: 0;
     margin: 0;
     }
-    /* Chrome, Safari, Edge, Opera */
     input::-webkit-outer-spin-button,
     input::-webkit-inner-spin-button {
         -webkit-appearance: none;
@@ -164,6 +163,14 @@ export const GlobalStyles = createGlobalStyle`
         animation: ripple 600ms linear;
         background-color: rgba(255, 255, 255, 0.7);
     }
+
+    .container{
+        padding-left: 15px;
+        padding-right: 15px;
+        max-width:1200px;
+        width:100%;
+    }
+
     [data-scrollable]{
         &::-webkit-scrollbar {
             width: 2px;

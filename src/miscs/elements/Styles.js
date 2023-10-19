@@ -59,7 +59,8 @@ export const HeadTitle = styled.div`
    justify-content: space-between;
    align-items: center;
    gap:20px;
-   padding: 34px 0px 40px 0px;
+   padding-top:34px;
+   padding-bottom:40px;
    transition: all 0.3s ease;
    .addition {
       display: flex;

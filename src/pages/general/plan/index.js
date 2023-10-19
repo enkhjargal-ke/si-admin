@@ -1,5 +1,6 @@
 import React from 'react';
-import { HeadTitle } from 'miscs/elements/Styles';
+// import { HeadTitle } from 'miscs/elements/Styles';
+import { StickyHeader } from 'components/layouts/Header';
 import styled from 'styled-components';
 import { useQuery } from '@tanstack/react-query';
 import request from 'miscs/request';
@@ -72,9 +73,10 @@ const Plan = () => {
 
    return (
       <Container>
-         <HeadTitle className='custom_header'><div className="text">Багц сонгох</div></HeadTitle>
+         {/* <HeadTitle className='custom_header'><div className="text">Багц сонгох</div></HeadTitle> */}
+         <StickyHeader title="Багц сонгох" className="container" />
          <div className="section_parent">
-            <div className="middle_body">
+            <div className="middle_body container">
                <div className="step_header">
                   <Steps onChange={stepOnchange} current={checkStep()} items={items} />
                </div>
@@ -124,9 +126,6 @@ const Container = styled.div`
       justify-content: center;
       width: 100%;
       .middle_body {
-         // max-width: 60dvw;
-         // width:60dvw;
-         width: 92%;
          margin-bottom: 100px;
          .step_header {
             margin-bottom: 50px;
@@ -136,20 +135,6 @@ const Container = styled.div`
                }
             }
          }
-         // .active_header {
-         //    display: flex;
-         //    padding: 20px 0px;
-         //    gap: 15px;
-         //    font-weight:  ${props=>props.theme.fontBold};
-         //    font-size: ${(props) => props.theme.fs2};
-         //    .item_text {
-         //       cursor: pointer;
-         //       &:hover {
-         //          opacity: 0.8;
-         //          background-color: ${(props) => props.theme.inputBackground};
-         //       }
-         //    }
-         // }
          .container_list {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
