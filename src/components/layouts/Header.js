@@ -49,21 +49,6 @@ const Container = styled(HeadTitle)`
     display:flex;
     align-items:center;
     gap:35px;
-    .switch_theme{
-      border-radius:${props=>props.theme.halfBorderRadius};  
-      border:2px solid ${props=>props.theme.sectionBorderColor};
-      color:${props=>props.theme.lightTextColor};
-      .switchbtn{
-        background-color:transparent;
-        line-height:100%;
-        height:100%;
-        cursor:pointer;
-      }
-      .active{
-        background-color:${props=>props.theme.boxBackground};
-        cursor:initial;
-      }
-    }
     .ant-btn{
       svg{
         font-size:19px;

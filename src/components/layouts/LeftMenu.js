@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
-import { MdLogout } from "react-icons/md"
-import { useParams, useNavigate, NavLink, useLocation } from 'react-router-dom'
-import { useAuth } from 'hooks/useAuth'
+// import { MdLogout } from "react-icons/md"
+import { useParams,  NavLink, useLocation } from 'react-router-dom'
+// import { useAuth } from 'hooks/useAuth'
 // import { useQuery } from '@tanstack/react-query'
 // import request from 'miscs/request'
 import Ripple from 'components/custom/miscs/Ripple'
 // import { AiOutlineHome } from 'react-icons/ai'
-import { Popover } from 'antd'
+// import { Popover } from 'antd'
 // import { FiSettings } from "react-icons/fi"
 // import { BsArrowLeft } from "react-icons/bs"
 import groupBy from 'miscs/GroupBy'
 
-import { Settings } from 'components/svgs'
+// import { Settings } from 'components/svgs'
 // lib/button/style/index.less
 // import 'antd/styles'
 
@@ -21,8 +21,8 @@ const LeftMenu = ({ menuData, store }) => {
   // const { webData } = getWeb({ storeid })
   // const { data: webData = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }), enabled: !!storeid })
   const [data, setData] = useState({});
-  const { user } = useAuth()
-  const [popover, setPopover] = useState(false)
+  // const { user } = useAuth()
+  // const [popover, setPopover] = useState(false)
 
   useEffect(() => {
     setData(groupBy(menuData.filter(item=>!item.hide), "group"))
@@ -65,49 +65,50 @@ const LeftMenu = ({ menuData, store }) => {
           </div>
         </div>
       </div>
+      {/* <div className='bottom'>bottom</div> */}
         {/* <NavLink to="/" className='help helpback'><IoHome /> Нүүр хуудас </NavLink> */}
         {/* <div className='help' onClick={() => setOpen(true)}><HiOutlineInformationCircle />Хэрэглэх заавар</div> */}
-        {storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="topRight" content={() => Content(setPopover)} trigger="click">
+
+        {/* {storeid && <Popover open={popover} onOpenChange={e => setPopover(e)} placement="topRight" content={() => Content(setPopover)} trigger="click">
           <div className='bottom_profile'>
             <NameLetter data={user} sm />
             <span className='one_line'>{user?.firstName}</span> 
             <Settings className="profile_svg" />
           </div>
-        </Popover>}
+        </Popover>} */}
     </Container>
   )
 }
 
 export default LeftMenu
 
-const Content = (setPopover) => {
-  let navigate = useNavigate()
-  const { signOut } = useAuth()
+// const Content = (setPopover) => {
+//   let navigate = useNavigate()
+//   const { signOut } = useAuth()
 
-  const linkHandle = async ({ out }) => {
-    if (!out) {
-      navigate('profile')
-      setPopover(false)
-    } else {
-      const { success } = await signOut()
-      if (success) {
-        navigate('/', { replace: true })
-        // window.location.reload();
-      }
-    }
-  }
+//   const linkHandle = async ({ out }) => {
+//     if (!out) {
+//       navigate('profile')
+//       setPopover(false)
+//     } else {
+//       const { success } = await signOut()
+//       if (success) {
+//         navigate('/', { replace: true })
+//       }
+//     }
+//   }
 
-  return (
-    <PopoverStyle>
-      <div onClick={linkHandle}>
-        <div className='list'><p>Профайл</p></div>
-      </div>
-      <div onClick={() => linkHandle({ out: true })}>
-        <div className='list'><p>Гарах</p><MdLogout /></div>
-      </div>
-    </PopoverStyle>
-  )
-}
+//   return (
+//     <PopoverStyle>
+//       <div onClick={linkHandle}>
+//         <div className='list'><p>Профайл</p></div>
+//       </div>
+//       <div onClick={() => linkHandle({ out: true })}>
+//         <div className='list'><p>Гарах</p><MdLogout /></div>
+//       </div>
+//     </PopoverStyle>
+//   )
+// }
 
 const MenuItems = ({ Data, storeid, store }) => {
   const location = useLocation()
@@ -182,15 +183,15 @@ const Container = styled.nav`
         cursor:pointer;
         svg{
           font-size:24px;
-          width:26px;
-          height:26px;
+          width:24px;
+          height:24px;
           color: ${props => props.theme.lightTextColor};
           fill: ${props => props.theme.lightTextColor};
           stroke-width: 10px;
         }
         .text{
           font-size:${props => props.theme.fs};
-          font-weight: ${props => props.theme.fontSemiBold};
+          // font-weight: ${props => props.theme.fontSemiBold};
           color: ${props => props.theme.lightTextColor};
         }
         &:hover{
@@ -318,32 +319,5 @@ export const PopoverStyle = styled.div`
     svg{
       color:${props => props.theme.mainColor};
     }
-  }
-`
-
-export const NameLetter = ({ data, sm }) => {
-  return (
-    <NameLetterStyle sm={sm} className='profile'>
-      <div className='letter'>{data?.firstName?.slice(0, 1).toUpperCase()}</div>
-    </NameLetterStyle>
-  )
-}
-
-const NameLetterStyle = styled.div`
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding-bottom:${props => props.sm ? `0px` : `15px`};
-  .letter{
-    background-color:${props => props.theme.mainColor};;
-    width:28px;
-    height:28px;
-    font-size:${props => props.sm ? `14px` : `30px`};
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius: ${props => props.theme.halfBorderRadius};
-    color:white;
-    font-weight: ${props=>props.theme.fontSemiBold};
   }
 `

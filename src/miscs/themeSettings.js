@@ -19,15 +19,16 @@ export const getThemeSettings = (darkMode) => {
         sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dcdce4',
         inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
         bgHover: darkMode ? "#192430" : "#f6fafe",
-
+        isDark:darkMode,
         leftMenuWidth: 228,
-        topNavHeight: 48,
+        topNavHeight: 42,
         LayoutGap: 13,
         containerPadding: 20,
         mainPadding: 56,
         borderRadius: "16px",
         halfBorderRadius: '10px',
         fontFamily: "'Manrope', sans-serif",
+        fontLight:"400",
         fontNormal:"500",
         fontSemiBold:"600",
         fontBold:"700",
@@ -69,7 +70,9 @@ export const GlobalStyles = createGlobalStyle`
     html, body {
         font-size: ${props => props.theme.fs};
         font-family: ${props => props.theme.fontFamily};
-        font-weight:${props=>props.theme.fontNormal};
+        font-weight:${props=>props.theme.fontLight};
+        color:${props=>props.theme.textColor};
+        background-color: ${(props) => props.theme.bodyBackground};
     }
     // .ant-select-dropdown{
     //     z-index:999;

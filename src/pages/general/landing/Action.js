@@ -59,7 +59,9 @@ const StepHeader = styled.div`
    padding-bottom: 65px;
 `;
 
-const WebAction = ({ mutate, isLoading, setSteps }) => {
+const WebAction = ({ mutate, isLoading, 
+   // setSteps 
+}) => {
    // const [ steps, setSteps ] = useState(1)
 
    const { handleSubmit, control } = useForm({

@@ -81,7 +81,7 @@ export const HeadTitle = styled.div`
 
    .btn_text {
       display: flex;
-      font-weight:  ${props=>props.theme.fontBold};
+      font-weight:  ${props=>props.theme.fontSemiBold};
       svg {
          font-size: 20px;
       }
@@ -92,7 +92,7 @@ export const HeadTitle = styled.div`
       font-size: 32px;
       line-height: 1.25;
       color: ${(props) => props.theme.textColor};
-      font-weight:  ${props=>props.theme.fontBold};
+      font-weight:  ${props=>props.theme.fontSemiBold};
       transition:all 0.3s ease;
    }
 `;

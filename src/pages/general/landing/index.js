@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import request from 'miscs/request';
+// import request from 'miscs/request';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
 // import { BiSearchAlt } from 'react-icons/bi';
@@ -13,9 +13,10 @@ import { getWebList } from 'pages/general/components/useQueryFn';
 import ButtonComponent from 'components/library/Button';
 import { HeaderWithItem } from 'components/layouts/Header';
 import Sticky from 'components/custom/miscs/Sticky';
-import { useQuery } from '@tanstack/react-query';
+// import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
+import useCustomSearchParams from 'miscs/CustomSearchParams';
 import Modal from 'components/library/Modal';
 import { Tag } from 'antd';
 import { BiWorld } from 'react-icons/bi';
@@ -35,14 +36,16 @@ const Status = Object.freeze({
 });
 
 const LandingPage = ({ onlyList, setSearch }) => {
+   const [ param, setParams ] = useCustomSearchParams()
    const [ searchWeb, setSearchWeb ] = useState('');
    const { isLoading, isSuccess, data = [] } = getWebList();
    const [ select, setSelect ] = useState({ open: false, type: 'add', data: undefined });
 
    useEffect(() => {
       if (isSuccess) {
-         if (data.length === 0) {
+         if (data.length === 0 || param.create) {
             setSelect({ open: true, type: 'add', data: undefined });
+            setParams({})
          }
       }
    }, [isSuccess]);
@@ -223,14 +226,17 @@ const StoreCardStyle = styled.div`
    opacity: 1;
    user-select: none;
    transition: all 0.3s ease;
+   background: ${(props) => props.theme.boxBackground};
+   overflow: hidden;
+   border-radius: ${(props) => props.theme.halfBorderRadius};
+   box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.09);
    &:hover {
-      transform: scale(1.01);
-      box-shadow: 0px 0px 20px -13px black;
+      box-shadow: 0px 0px 20px -7px ${(props) => props.theme.textColor};
+      translate: 0px -8px;
    }
    .cp_active_hover {
       transition: transform 0.3s ease;
       position: relative;
-      overflow: hidden;
       .hover_sector {
          position: absolute;
          top: 0;
@@ -265,7 +271,6 @@ const StoreCardStyle = styled.div`
          }
       }
       &:hover {
-         transform: translateY(-5px);
          .hover_sector {
             backdrop-filter: blur(3px);
             background-color: ${(props) => props.theme.maskBackground};
@@ -281,9 +286,6 @@ const StoreCardStyle = styled.div`
    }
    .card_parent {
       height: 100%;
-      box-shadow: 0 0 25px 0 rgba(0, 0, 0, 0.09);
-      border-radius: ${(props) => props.theme.halfBorderRadius};
-      background: ${(props) => props.theme.boxBackground};
       display: flex;
       flex-direction: column;
       justify-content: space-between;

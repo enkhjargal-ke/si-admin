@@ -8,9 +8,8 @@ import mnMN from 'antd/lib/locale/mn_MN';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
 import { Toaster } from 'sonner'
-import styled from 'styled-components';
 
-const { darkAlgorithm, defaultAlgorithm, getDesignToken  } = theme;
+const { darkAlgorithm, defaultAlgorithm  } = theme;
 // compactAlgorithm // bugdiin jijig bolgono
 const getCustomThemeContext = React.createContext();
 
@@ -51,20 +50,20 @@ export const CustomThemeContextProvider = (props) => {
       localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(lTh.dark)));
    }, [lTh.dark]);
 
-   const config = getDesignToken({
-      algorithm: lTh.dark ? [darkAlgorithm] : [defaultAlgorithm],
-      token: {
-         colorPrimary: getThemeSettings(lTh.dark).mainColor,
-         colorBgContainer: getThemeSettings(lTh.dark).boxBackground,
-         colorBgElevated: getThemeSettings(lTh.dark).boxBackground,
-         colorBgMask: getThemeSettings(lTh.dark).maskBackground,
-         colorTextBase: getThemeSettings(lTh.dark).textColor,
-         fontSize:13,
-         fontFamily:getThemeSettings(lTh.dark).fontFamily,
-         borderRadius: getThemeSettings(lTh.dark).halfBorderRadius,
-         // motion:false
-      },
-   })
+   // const config = getDesignToken({
+   //    algorithm: lTh.dark ? [darkAlgorithm] : [defaultAlgorithm],
+   //    token: {
+   //       colorPrimary: getThemeSettings(lTh.dark).mainColor,
+   //       colorBgContainer: getThemeSettings(lTh.dark).boxBackground,
+   //       colorBgElevated: getThemeSettings(lTh.dark).boxBackground,
+   //       colorBgMask: getThemeSettings(lTh.dark).maskBackground,
+   //       colorTextBase: getThemeSettings(lTh.dark).textColor,
+   //       fontSize:13,
+   //       fontFamily:getThemeSettings(lTh.dark).fontFamily,
+   //       borderRadius: getThemeSettings(lTh.dark).halfBorderRadius,
+   //       // motion:false
+   //    },
+   // })
 
    return (
       <getCustomThemeContext.Provider value={{ theme: getThemeSettings(lTh.dark), setDarkMode, darkMode:lTh.dark, loading: loading, useLoading: mainLoadH }}>
@@ -80,7 +79,7 @@ export const CustomThemeContextProvider = (props) => {
                   colorTextBase: getThemeSettings(lTh.dark).textColor,
                   fontSize:13,
                   fontFamily:"'Manrope', sans-serif",
-                  fontFamilyCode:"'Manrope', sans-serif",
+                  // fontFamilyCode:"'Manrope', sans-serif",
                   borderRadius: getThemeSettings(lTh.dark).halfBorderRadius,
                   // motion:false
                },
@@ -89,7 +88,7 @@ export const CustomThemeContextProvider = (props) => {
          >
                <ThemeProvider theme={getThemeSettings(lTh.dark)}>
                   <GlobalStyles />
-                  <Body>{props.children}</Body>
+                  {props.children}
                   <Toaster 
                     {...toastSettings}
                      toastOptions={{
@@ -106,11 +105,6 @@ export const CustomThemeContextProvider = (props) => {
 
 export default getCustomThemeContext;
 
-const Body = styled.div`
-   color: ${(props) => props.theme.lightTextColor};
-   background-color: ${(props) => props.theme.bodyBackground};
-   
-`;
 
 CustomThemeContextProvider.propTypes = {
    children: PropTypes.any,

@@ -147,7 +147,7 @@ const ProfilePage = () => {
 export default ProfilePage;
 
 const Container = styled.div`
-    ${props=>props.padding? `padding:0px 56px;`: ``}
+    ${props=>props.padding? `padding:0px 56px;`: `padding:0px 100px;`}
     .top-title{
         display: flex;
         align-items: center;

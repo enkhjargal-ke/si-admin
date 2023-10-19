@@ -70,7 +70,9 @@ const AppWrapperStyle = styled.div`
       height: 100dvh;
       display: flex;
       flex-direction: column;
+
       .main_parent {
+        
          display: flex;
          height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
          .main_sector {
