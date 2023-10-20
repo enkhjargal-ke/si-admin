@@ -1,27 +1,30 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useParams, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Ripple from 'components/custom/miscs/Ripple';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-import groupBy from 'miscs/GroupBy';
+// import groupBy from 'miscs/GroupBy';
 import ButtonComponent from 'components/library/Button';
 import { Star } from 'components/svgs';
+import SubMenu from './SubMenu';
 
 const LeftMenu = ({ menuData, store }) => {
-  const navigate = useNavigate()
+   const navigate = useNavigate();
    const { storeid } = useParams();
    const { webData } = getWeb({ storeid });
-   const [ data, setData ] = useState({});
+   // const [data, setData] = useState({});
 
-   useEffect(() => {
-      setData(
-         groupBy(
-            menuData.filter((item) => !item.hide),
-            'group'
-         )
-      );
-   }, [menuData]);
+   // useEffect(() => {
+   //    setData(
+   //       groupBy(
+   //          menuData.filter((item) => !item.hide),
+   //          'group'
+   //       )
+   //    );
+   // }, [menuData]);
+
+   // console.log(menuData, "------>menuData")
 
    return (
       <Container store={store}>
@@ -29,15 +32,10 @@ const LeftMenu = ({ menuData, store }) => {
             <div className="top">
                <div className="menu">
                   <div className="menu_parent">
-                     {data?.keys?.map((el, ind) => {
+                     {menuData?.filter(item=>!item.hide).map((El, ind) => {
                         return (
-                           <div key={ind} className="sub_parent">
-                              {el !== '' && el !== 'undefined' ? <div className="sub_title">{el}</div> : null}
-                              {data?.group[el]?.map((El, ind) => (
-                                 <MenuItems Data={El} key={ind} storeid={storeid} store={store} />
-                              ))}
-                           </div>
-                        );
+                           <MenuItems Data={El} key={ind} storeid={storeid} store={store} />
+                        )
                      })}
                   </div>
                </div>
@@ -46,9 +44,11 @@ const LeftMenu = ({ menuData, store }) => {
                <div className="plans">
                   <div className="info">
                      <Star />
-                     <span className='one_line'>{webData?.plan?.name}</span> 
+                     <span className="one_line">{webData?.plan?.name}</span>
                   </div>
-                  <ButtonComponent onClick={() => navigate(`/plan?webid=${storeid}&type=redirect`)} size="small">Багц</ButtonComponent>
+                  <ButtonComponent onClick={() => navigate(`/plan?webid=${storeid}&type=redirect`)} size="small">
+                     Багц
+                  </ButtonComponent>
                </div>
             </div>
          </div>
@@ -59,6 +59,7 @@ const LeftMenu = ({ menuData, store }) => {
 export default LeftMenu;
 
 const MenuItems = ({ Data, storeid, store }) => {
+   const [ isActive, setIsActive ] = useState(false)
    const location = useLocation();
    const activeCollection = location.pathname.includes('collectiondata') && Data.path === 'collectiontype';
    const activeForm = location.pathname.includes('formdata') && Data.path === 'formtype';
@@ -68,23 +69,113 @@ const MenuItems = ({ Data, storeid, store }) => {
       return Data.path;
    };
 
+   const activeAction = (active) => {
+      console.log(active)
+      // setIsActive(active)
+      return `menu_item ${active || activeCollection || activeForm ? 'active_item' : ''}`
+   }
+
    if (Data.name === 'Хянах самбар') return;
 
    return (
-      <NavLink
-         to={useLink()}
-         className={({ isActive }) => `menu_item ${isActive || activeCollection || activeForm ? 'active_item' : ''}`}
-         end={Data.path === '' ? true : false}
-      >
-         <Data.icon className="basic_icon" />
-         <span className="text">{Data.name}</span>
-         {Data.subMenu && <div className="arrow_icon">
-            <MdOutlineKeyboardArrowRight />
+      <StyledMenu isActive={isActive && !!Data.subMenu}>
+         <NavLink
+            to={useLink()}
+            className={({ isActive }) => activeAction(isActive)}
+            end={Data.path === '' ? true : false}
+         >
+            <Data.icon className="basic_icon" />
+            <span className="text">{Data.name}</span>
+            {Data.subMenu && (
+               <div className="arrow_icon">
+                  <MdOutlineKeyboardArrowRight />
+               </div>
+            )}
+            <Ripple />
+         </NavLink>
+         {Data.subMenu && <div className='submenu_parent'>
+            {isActive && <SubMenu data={Data} />}
          </div>}
-         <Ripple />
-      </NavLink>
+      </StyledMenu>
    );
 };
+
+const StyledMenu = styled.div`
+   padding:4px;
+   border-radius: ${(props) => props.theme.halfBorderRadius};
+   background-color:${props=>props.isActive?props.theme.inputBackground:``};
+   .submenu_parent{
+      transition:all 0.25s ease;
+      padding:${props=>props.isActive?`8px 12px;`:``};
+   }
+   .menu_item {
+      position: relative;
+      overflow: hidden;
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      svg {
+         fill: ${(props) => props.theme.lightTextColor};
+      }
+      .basic_icon {
+         width: 24px;
+         height: 24px;
+      }
+      .text {
+         font-size: ${(props) => props.theme.fs};
+         color: ${(props) => props.theme.lightTextColor};
+      }
+      .arrow_icon {
+         position: absolute;
+         top: 22%;
+         right: 8px;
+         transition: all 0.2s ease;
+         transform-origin: center;
+         svg {
+            font-size: 20px;
+            color: ${(props) => props.theme.lightTextColor};
+         }
+      }
+      &:hover {
+         background-color: ${(props) => props.theme.lightMainColor};
+         border-radius: ${(props) => props.theme.halfBorderRadius};
+         svg {
+            fill: ${(props) => props.theme.mainColor};
+         }
+         .text {
+            color: ${(props) => props.theme.mainColor};
+         }
+      }
+   }
+   .active_item {
+      background-color: ${(props) => props.theme.mainColor};
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      svg {
+         fill: #fff;
+      }
+      .text {
+         font-weight: ${(props) => props.theme.fontSemiBold};
+         color: #fff;
+      }
+      .arrow_icon {
+         transform: rotate(90deg);
+      }
+      &:hover {
+         background-color: ${(props) => props.theme.mainColor};
+         border-radius: ${(props) => props.theme.halfBorderRadius};
+         svg {
+            fill: #fff;
+         }
+         .text {
+            font-weight: ${(props) => props.theme.fontSemiBold};
+            color: #fff;
+         }
+      }
+   }
+`;
 
 const Container = styled.nav`
    height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
@@ -117,112 +208,36 @@ const Container = styled.nav`
                letter-spacing: 0.5px;
             }
             .info {
-              display: flex;
-              align-items: center;
-              font-weight: ${(props) => props.theme.fontSemiBold};
-              gap: 5px;
-              .one_line{
-                width:70%;
-              }
-              svg{
-                width:24px;
-                height:24px;
-              }
+               display: flex;
+               align-items: center;
+               font-weight: ${(props) => props.theme.fontSemiBold};
+               gap: 5px;
+               .one_line {
+                  width: 70%;
+               }
+               svg {
+                  fill: ${(props) => props.theme.textColor};
+                  width: 24px;
+                  height: 24px;
+               }
             }
          }
       }
       .top {
          max-height: 100%;
          overflow-y: scroll;
+         ::-webkit-scrollbar {
+            display: none;
+         }
          .menu {
-            padding: 20px 12px;
+            padding: 20px 10px;
             height: 100%;
             .menu_parent {
                display: flex;
                flex-direction: column;
-               gap: 26px;
-               .sub_parent {
-                  display: flex;
-                  flex-direction: column;
-                  gap: 14px;
-                  .sub_title {
-                     text-transform: uppercase;
-                     padding: 0px 12px;
-                     font-size: 9px;
-                     font-weight: 800;
-                     color: ${(props) => props.theme.lightTextColor};
-                     letter-spacing: 0.2px;
-                  }
-               }
+               gap: 8px;
                a {
                   text-decoration: none;
-               }
-            }
-            .menu_item {
-               position: relative;
-               overflow: hidden;
-               border-radius: ${(props) => props.theme.halfBorderRadius};
-               display: flex;
-               align-items: center;
-               gap: 13px;
-               padding: 7px 12px;
-               cursor: pointer;
-               svg {
-                  fill: ${(props) => props.theme.lightTextColor};
-               }
-               .basic_icon {
-                  width: 24px;
-                  height: 24px;
-               }
-               .text {
-                  font-size: ${(props) => props.theme.fs};
-                  color: ${(props) => props.theme.lightTextColor};
-               }
-               .arrow_icon {
-                  position: absolute;
-                  top: 25%;
-                  right: 8px;
-                  transition: all 0.2s ease;
-                  transform-origin: center;
-                  svg {
-                     font-size: 20px;
-                     color: ${(props) => props.theme.lightTextColor};
-                  }
-               }
-               &:hover {
-                  background-color: ${(props) => props.theme.lightMainColor};
-                  border-radius: ${(props) => props.theme.halfBorderRadius};
-                  svg {
-                     fill: ${(props) => props.theme.mainColor};
-                  }
-                  .text {
-                     color: ${(props) => props.theme.mainColor};
-                  }
-               }
-            }
-            .active_item {
-               background-color: ${(props) => props.theme.mainColor};
-               border-radius: ${(props) => props.theme.halfBorderRadius};
-               svg {
-                  fill: #fff;
-               }
-               .text {
-                  font-weight: ${(props) => props.theme.fontSemiBold};
-                  color: #fff;
-               }
-               .arrow_icon {
-                  transform: rotate(90deg);
-               }
-               &:hover {
-                  background-color: ${(props) => props.theme.mainColor};
-                  border-radius: ${(props) => props.theme.halfBorderRadius};
-                  svg {
-                     fill: #fff;
-                  }
-                  .text {
-                     font-weight: ${(props) => props.theme.fontSemiBold};
-                     color: #fff;
-                  }
                }
             }
          }

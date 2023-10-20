@@ -40,6 +40,7 @@ export default [
             { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
+    
     {
         name: 'Контент удирдах', path: 'collectiontype', icon:Storage, group:groups.plugin,
         ...CoreDynamic[coretypes.ct],
