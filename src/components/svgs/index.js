@@ -1,6 +1,6 @@
 // export { ReactComponent as Signin } from "./Signin.svg"
 export { ReactComponent as Siro } from "./siro.svg"
-export { ReactComponent as Dashboard } from "./dashboard.svg"
+export { ReactComponent as Dashboard } from "./dashb.svg"
 export { ReactComponent as Premium } from "./premium.svg"
 export { ReactComponent as Design } from "./design.svg"
 export { ReactComponent as Media } from "./media.svg"

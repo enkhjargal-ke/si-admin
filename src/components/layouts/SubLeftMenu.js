@@ -42,7 +42,7 @@ const SubLeftMenu = ({ data }) => {
          <ul className="menu_parent">
             {(!isLoading || !data.mainpath) &&
                menuData.subMenu?.map((El, ind) => (
-                  <MenuItems parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
+                  <SubMenu parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
                ))}
             {isLoading && !!data.mainpath && (
                <div className="loader">
@@ -58,7 +58,7 @@ const SubLeftMenu = ({ data }) => {
 
 export default SubLeftMenu;
 
-const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
+export const SubMenu = ({ Data, parentPath, storeid, parentdata }) => {
    const { typeid } = useParams();
    const location = useLocation();
 

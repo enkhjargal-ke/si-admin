@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import request from 'miscs/request';
-import { afterSuccess } from 'miscs/request';
+import request, { afterSuccess, getJwt } from 'miscs/request';
 import CheckboxComponent from 'components/library/Checkbox';
-// import axios from 'axios';
+import axios from 'axios';
 import ChooseTemplate from './ChooseTemplate';
 import ButtonComponent from 'components/library/Button';
 import TextInput from 'components/Inputs/TextInput';
@@ -12,7 +11,7 @@ import { Steps } from 'antd';
 import { useMutation } from '@tanstack/react-query';
 // import { message } from 'antd';
 
-const initial = { name: '', description: '', freetrial: true, domain:'' };
+const initial = { name: '', description: '', freetrial: true, domain: '' };
 // [ LANDING, BLOG, STORE ]
 
 const WebCreateAction = ({ setModalOpen, select }) => {
@@ -24,7 +23,7 @@ const WebCreateAction = ({ setModalOpen, select }) => {
 
    const { mutate, isLoading, data } = useMutation({
       mutationFn: (data) =>
-         request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
+      request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
       onSuccess: (data) => {
          afterSuccess({ id: 'web', resdata: data, type: 'add' });
          setSteps(2);
@@ -59,28 +58,28 @@ const StepHeader = styled.div`
    padding-bottom: 65px;
 `;
 
+const WebAction = ({ mutate, isLoading }) => {
+   const [loading, setLoading] = useState(false);
 
-const WebAction = ({ mutate, isLoading, 
-   // setSteps 
-}) => {
-   // const [ steps, setSteps ] = useState(1)
-
-   const { handleSubmit, control } = useForm({
+   const { handleSubmit, control, setError } = useForm({
       defaultValues: initial,
       mode: 'all',
    });
 
    const submitHandle = async (data) => {
-      // const res = await axios.get(`${window.urls.web}check_domain_name?domain=${data.key}.siro.mn`, {
-      //    headers: { Authorization: `Bearer ${getJwt()}` },
-      // });
-      // if (res.data.data) {
-      mutate(
-         {
+      setLoading(true);
+      const res = await axios.post(
+         `${window.urls.web}domain/check`,
+         { domain: `${data.domain}.siro.mn` },
+         { headers: { Authorization: `Bearer ${getJwt()}` } }
+      );
+      setLoading(false);
+      if (res.data.data.isAvailable) {
+         mutate({
             method: 'post',
             body: {
                ...data,
-               // domain: `${data.key}.siro.mn`,
+               // domain: `${data.domain}.siro.mn`,
                renderData: {
                   // initials: {
                   //    chooseTemplate: false, // -- false bolgo #####
@@ -101,24 +100,13 @@ const WebAction = ({ mutate, isLoading,
                   mainconfig: {
                      title: data.name,
                      description: data.description,
-                     // thumbnail: 'https://www.admin.siro.mn/img/siro.svg',
-                     // thumbnail_sm: 'https://www.admin.siro.mn/img/siro.svg',
                   },
                },
             },
-         },
-         // {
-         //    onSuccess: (data) => {
-         //       // afterSuccess({ id: 'web', resdata: data, type: 'add' });
-         //       // setSteps(2);
-         //       // reset(initial);
-         //       // setModalOpen(false);
-         //    },
-         // }
-      );
-      // } else {
-      //    setError('key', { message: 'Энэ нэрийг ашиглах боломжгүй байна..' });
-      // }
+         });
+      } else {
+         setError('domain', { message: 'Энэ нэрийг ашиглах боломжгүй байна..' });
+      }
    };
 
    return (
@@ -173,11 +161,10 @@ const WebAction = ({ mutate, isLoading,
                <div className="one_line">Үнэгүй 7 / өдөр ашиглах</div>
             </label>
             <TextInput label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
-
          </div>
 
          <div className="buttons_par">
-            <ButtonComponent loading={isLoading} htmlType="submit" style={{ minWidth: `160px` }}>
+            <ButtonComponent loading={isLoading || loading} htmlType="submit" style={{ minWidth: `160px` }}>
                Сайт үүсгэх
             </ButtonComponent>
          </div>
