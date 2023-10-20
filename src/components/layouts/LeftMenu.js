@@ -1,40 +1,29 @@
-import React, { useRef,  } from 'react';
+import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useParams, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import Ripple from 'components/custom/miscs/Ripple';
+// import Ripple from 'components/custom/miscs/Ripple';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 // import groupBy from 'miscs/GroupBy';
 import ButtonComponent from 'components/library/Button';
 import { Star } from 'components/svgs';
-// import SubMenu from './SubMenu';
+import SubMenu from './SubMenu';
 
-const LeftMenu = ({ menuData, store }) => {
+
+const LeftMenu = ({ menuData }) => {
    const navigate = useNavigate();
    const { storeid } = useParams();
    const { webData } = getWeb({ storeid });
-   // const [data, setData] = useState({});
-
-   // useEffect(() => {
-   //    setData(
-   //       groupBy(
-   //          menuData.filter((item) => !item.hide),
-   //          'group'
-   //       )
-   //    );
-   // }, [menuData]);
-
-   // console.log(menuData, "------>menuData")
 
    return (
-      <Container store={store}>
+      <Container >
          <div className="left_menu">
             <div className="top">
                <div className="menu">
                   <div className="menu_parent">
                      {menuData?.filter(item=>!item.hide).map((El, ind) => {
                         return (
-                           <MenuItems Data={El} key={ind} storeid={storeid} store={store} />
+                           <MenuItems Data={El} key={ind} storeid={storeid} />
                         )
                      })}
                   </div>
@@ -58,37 +47,26 @@ const LeftMenu = ({ menuData, store }) => {
 
 export default LeftMenu;
 
-const MenuItems = ({ Data, storeid, store }) => {
-   // const [ isActive, setIsActive ] = useState(false)
-   const navRef = useRef()
+const MenuItems = ({ Data, storeid }) => {
+   const subRef = useRef()
+   const [ isActive, setIsActive ] = useState(false)
    const location = useLocation();
    const activeCollection = location.pathname.includes('collectiondata') && Data.path === 'collectiontype';
    const activeForm = location.pathname.includes('formdata') && Data.path === 'formtype';
 
-   const useLink = () => {
-      if (store) return `/webspaces/${storeid}${Data.path ? `/${Data.path}` : ``}`;
-      return Data.path;
-   };
-
    const activeAction = (active) => {
-      // setIsActive(active)
+      setIsActive(active || activeCollection || activeForm)
       return `menu_item ${active || activeCollection || activeForm ? 'active_item' : ''}`
    }
 
-   // let isActive = useMemo(() =>{
-   //    return navRef.current?.className?.includes('active_item') ?? false
-   // },[navRef.current?.className])
-
    if (Data.name === 'Хянах самбар') return;
 
-
    return (
-      <StyledMenu isActive={!!Data.subMenu}>
+      <StyledMenu isActive={isActive && !!Data.subMenu}>
          <NavLink
-            to={useLink()}
-            ref={navRef}
-            className={({ isActive }) => activeAction(isActive)}
-            end={Data.path === '' ? true : false}
+            to={`/webspaces/${storeid}/${Data.path}`}
+            className={({ isActive }) => activeAction(isActive) }
+            // end={Data.path === '' ? true : false}
          >
             <Data.icon className="basic_icon" />
             <span className="text">{Data.name}</span>
@@ -97,23 +75,32 @@ const MenuItems = ({ Data, storeid, store }) => {
                   <MdOutlineKeyboardArrowRight />
                </div>
             )}
-            <Ripple />
+            {/* <Ripple /> */}
          </NavLink>
-         {/* {Data.subMenu && <div className='submenu_parent'>
-            {isActive && <SubMenu data={Data} />}
-         </div>} */}
+         {Data.subMenu && <StyledSub active={isActive} height={subRef?.current?.offsetHeight}>
+            <div className="collapse">
+               <SubMenu subRef={subRef} data={Data} />
+            </div>
+         </StyledSub>}
       </StyledMenu>
    );
 };
 
+const StyledSub = styled.div`
+   transition:height 0.3s ease;
+   overflow:hidden;
+   padding: ${props=>props.active?`6px 10px`:`0`};
+   height: ${props=>props.active?`calc(${props.height}px + 16px)`:`0px` };
+   .collapse{
+      transition:opacity 0.4s ease;
+      opacity:${props=>props.active?`1`:`0`};
+   }
+`
+
 const StyledMenu = styled.div`
    padding:4px;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   background-color:${props=>props.isActive?props.theme.inputBackground:``};
-   .submenu_parent{
-      transition:all 0.25s ease;
-      padding:${props=>props.isActive?`8px 12px;`:``};
-   }
+   background-color:${props=>props.isActive?props.theme.bgHover2:``};
    .menu_item {
       position: relative;
       overflow: hidden;
@@ -121,17 +108,17 @@ const StyledMenu = styled.div`
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 10px;
+      padding: 10px 10px;
       cursor: pointer;
       svg {
          fill: ${(props) => props.theme.lightTextColor};
       }
       .basic_icon {
-         width: 24px;
-         height: 24px;
+         width: 27px;
+         height: 27px;
       }
       .text {
-         font-size: ${(props) => props.theme.fs};
+         font-size: ${(props) => props.theme.fs2};
          color: ${(props) => props.theme.lightTextColor};
       }
       .arrow_icon {
@@ -236,7 +223,7 @@ const Container = styled.nav`
             display: none;
          }
          .menu {
-            padding: 20px 10px;
+            padding: 16px 16px;
             height: 100%;
             .menu_parent {
                display: flex;

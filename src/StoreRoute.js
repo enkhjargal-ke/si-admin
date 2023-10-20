@@ -23,10 +23,10 @@ const StoreRoute = () => {
                <Route path="/plan" element={<Plan />} />
                <Route path="/profile" element={<ProfilePage />} />
             </Route>
-            <Route path="/webspaces/:storeid" element={<Wrapper store data={RoutesStore} leftmenu />}>
+            <Route path="/webspaces/:storeid" element={<Wrapper isStore data={RoutesStore} />}>
                {RoutesStore.map((El, ind) => {
                   return El.subMenu ? (
-                     <Route key={ind} path={El.path} element={<ChildWrap data={El} child={true} sub={true} />}>
+                     <Route key={ind} path={El.path} element={<ChildWrap sub={true} />}>
                         {El.subMenu?.map((Item, ind) => {
                            if (Item.push) return;
                            return El.dynamicmenu ? (
