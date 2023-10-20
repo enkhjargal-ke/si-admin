@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { BsDot } from 'react-icons/bs';
 import { RiAddLine } from 'react-icons/ri';
 import Ripple from 'components/custom/miscs/Ripple';
-// import WebStatus from './WebStatus';
+// import WebStatus from './WebStatus'; // oor gazar ahigla
 import { useParams, NavLink, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { coretypes } from 'miscs/enums';
@@ -12,7 +12,7 @@ import Skeleton from 'components/custom/Skeleton';
 import { Design } from 'components/svgs';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
-const SubLeftMenu = ({ data }) => {
+const SubLeftMenu = ({ data, subRef }) => {
    const { storeid } = useParams();
    const [menuData, setMenuData] = useState({});
 
@@ -20,14 +20,14 @@ const SubLeftMenu = ({ data }) => {
       queryKey: [data.mainpath],
       enabled: !!data.mainpath,
       queryFn: () =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: data.fetchpath,
-            method: 'post',
-            body: { pagination: { size: 50, number: 0 } },
-         }),
+        request({
+        mainUrl: window.urls.mainservice,
+        url: data.fetchpath,
+        method: 'post',
+        body: { pagination: { size: 50, number: 0 } },
+        }),
       onSuccess: (resdata) => {
-         setMenuData(() => ({ ...data, subMenu: [...data.subMenu, ...resdata] }));
+        setMenuData(() => ({ ...data, subMenu: [...data.subMenu, ...resdata] }));
       },
    });
 
@@ -36,12 +36,14 @@ const SubLeftMenu = ({ data }) => {
    }, [data.path]);
 
    return (
-      <Container>
+      <Container ref={subRef}>
          <ul className="sub_parent">
             {(!isLoading || !data.mainpath) &&
-               menuData.subMenu?.map((El, ind) => (
-                  <SubMenu parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
-               ))}
+                menuData.subMenu?.map((El, ind) => {
+                    return(
+                        <SubMenu parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
+                    )
+                })}
             {isLoading && !!data.mainpath && (
                <div className="loader">
                   {[1, 2].map((_, index) => {
@@ -138,41 +140,39 @@ const Container = styled.nav`
       overflow: hidden;
       display: flex;
       align-items: center;
-      padding: 8px 0px;
+      padding: 12px 6px;
       cursor: pointer;
       gap: 3px;
       position: relative;
       margin: 5px 0px;
       border-right: 0px solid ${(props) => props.theme.mainColor};
       transition: all 0.2s ease;
+      border-radius: ${(props) => props.theme.halfBorderRadius};
       .items {
          display: flex;
          align-items: center;
       }
       .text {
-         font-size: ${(props) => props.theme.fs};
+         font-size: ${(props) => props.theme.fs2};
          color: ${(props) => props.theme.lightTextColor};
-         font-weight: ${(props) => props.theme.fontSemiBold};
       }
       svg {
-         font-size: 20px;
+         font-size: 16px;
       }
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};
       }
    }
    .sub_menu_uniq {
-      margin-top: 10px;
       margin-bottom: 0px;
-      background-color: ${(props) => props.theme.lightMainColor};
       color: ${(props) => props.theme.mainColor};
       gap:10px;
       .text {
-         font-weight: ${(props) => props.theme.fontSemiBold};
-         color: ${(props) => props.theme.mainColor};
+        font-weight: ${(props) => props.theme.fontSemiBold};
+        color: ${(props) => props.theme.mainColor};
       }
       svg {
-         fill: ${(props) => props.theme.mainColor};
+         fill: ${(props) => props.theme.lightTextColor};
       }
       &:hover {
         opacity: 0.7;
@@ -200,7 +200,7 @@ const Container = styled.nav`
 
    .active_sub {
       background-color: ${(props) => props.theme.lightMainColor};
-      border-right: 3px solid ${(props) => props.theme.mainColor};
+    //   border-right: 2px solid ${(props) => props.theme.mainColor};
       .text {
          font-weight: ${(props) => props.theme.fontBold};
          color: ${(props) => props.theme.mainColor};

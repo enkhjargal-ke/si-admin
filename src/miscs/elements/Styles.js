@@ -59,8 +59,8 @@ export const HeadTitle = styled.div`
    justify-content: space-between;
    align-items: center;
    gap:20px;
-   padding-top:34px;
-   padding-bottom:40px;
+   padding-top:24px;
+   padding-bottom:30px;
    transition: all 0.3s ease;
    .addition {
       display: flex;
@@ -90,7 +90,7 @@ export const HeadTitle = styled.div`
    .text {
       position: relative;
       font-size: 2rem;
-      font-size: 32px;
+      font-size: 28px;
       line-height: 1.25;
       color: ${(props) => props.theme.textColor};
       font-weight:  ${props=>props.theme.fontSemiBold};

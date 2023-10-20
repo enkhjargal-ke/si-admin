@@ -12,7 +12,7 @@ import LeftMenu from 'components/layouts/LeftMenu';
 import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'
 
-const Wrapper = ({ leftmenu, data, store }) => {
+const Wrapper = ({ data, isStore }) => {
    const { storeid } = useParams();
    const [, setCookie, removeCookie] = useCookies(['webid']);
    // const { webData, isLoading:statusLoad } = getWeb({ storeid })
@@ -36,20 +36,20 @@ const Wrapper = ({ leftmenu, data, store }) => {
    //     return <Navigate to={`/plan?webid=${storeid}&type=redirect`} />
    // }
 
-   if (statusLoad && store) return <Loading load={true} inside={true} />;
+   if (statusLoad && isStore) return <Loading load={true} inside={true} />;
 
-   if (!checkPlan?.id && !!store && !isError) {
+   if (!checkPlan?.id && !!isStore && !isError) {
       messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error');
       return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />;
    }
 
    return (
-      <AppWrapperStyle leftmenu={leftmenu}>
+      <AppWrapperStyle isStore={isStore}>
          <div className="container_main">
             <TopNav />
             <div className="main_parent">
-               {leftmenu && <LeftMenu menuData={data} store={store} />}
-               <div className={`main_sector ${leftmenu?``:``}`}>
+               {isStore && <LeftMenu menuData={data} />}
+               <div className={`main_sector`}>
                   <Suspense fallback={<Loading load={true} inside={true} />}>
                      <Outlet />
                   </Suspense>
@@ -77,7 +77,7 @@ const AppWrapperStyle = styled.div`
          height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
          .main_sector {
             position: relative;
-            width: ${(props) => (props.leftmenu ? `calc(100% - ${props.theme.leftMenuWidth}px)` : `100%`)};
+            width: ${(props) => (props.isStore ? `calc(100% - ${props.theme.leftMenuWidth}px)` : `100%`)};
             height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
             overflow-y: scroll;
             #section2 {
