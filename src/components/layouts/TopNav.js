@@ -11,7 +11,7 @@ import Ripple from 'components/custom/miscs/Ripple';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 import WebList from './components/WebList';
 import { IoIosArrowDown } from 'react-icons/io';
-import { Notification } from 'components/svgs';
+// import { Notification } from 'components/svgs';
 import Skeleton from 'components/custom/Skeleton';
 import NameLetter from './components/NameLetter';
 
@@ -41,12 +41,7 @@ const TopNav = () => {
             )}
 
             {!storeid && (
-               <div className="menu_item plan">
-                  Багц
-                  {/* <Tag icon={webData.deploymentStatus === 'SUCCESS' ? <MdWorkspacePremium /> : false} color="geekblue">
-                  {webData.plan?.name}
-               </Tag> */}
-               </div>
+               <div className="menu_item plan" onClick={()=>navigate('/plan')}>Багц сонгох</div>
             )}
          </div>
          <div className="sector right">
@@ -58,7 +53,8 @@ const TopNav = () => {
                   <HiMoon /><Ripple />
                </button>
             </div>
-            <div className='notif'><Notification /></div>
+
+            {/* <div className='notif'><Notification /></div> */}
             
             <PopoverComponent align="end" content={<UserPopUp data={user} />}>
                <div className="profile">
@@ -76,7 +72,6 @@ const TopNav = () => {
 export default TopNav;
 
 const StyledTopNav = styled.div`
-   // border-bottom: 1px solid green;
    position: relative;
    z-index: 2;
    background-color: ${(props) => props.theme.boxBackground};
@@ -172,12 +167,13 @@ const StyledTopNav = styled.div`
          }
       }
       .menu_item {
+         font-weight: ${(props) => props.theme.fontSemiBold};
          padding: 0px 20px;
          display: flex;
          align-items: center;
          height: ${(props) => props.theme.topNavHeight}px;
          border-left: 1px solid ${(props) => props.theme.sectionBorderColor};
-         font-size: ${(props) => props.theme.fs2};
+         font-size: ${(props) => props.theme.fs};
          cursor: pointer;
       }
    }

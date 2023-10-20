@@ -52,7 +52,7 @@ export const ProvideAuth = ({ children }) => {
         Auth.currentAuthenticatedUser()
         .then((res) => {
             AfterSign(res)
-        }).catch(() => {
+        }).catch((err) => {
             initialFunc()
             // signOut()
         })

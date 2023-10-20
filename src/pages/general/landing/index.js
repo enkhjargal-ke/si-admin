@@ -11,8 +11,7 @@ import { rotate } from 'miscs/Loading';
 // import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 import { getWebList } from 'pages/general/components/useQueryFn';
 import ButtonComponent from 'components/library/Button';
-import { HeaderWithItem } from 'components/layouts/Header';
-import Sticky from 'components/custom/miscs/Sticky';
+import { StickyHeader } from 'components/layouts/Header';
 // import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
@@ -59,17 +58,15 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
    return (
       <Container>
-         <Sticky className="header_parent" stuckClasses="inscroll">
-            <HeaderWithItem
-               headAction={<WebSearch searchWeb={searchWeb} setSearchWeb={setSearchWeb} />}
-               btntext="Шинээр сайт үүсгэх"
-               className="header"
-               onClick={() => setSelect({ open: true, type: 'add' })}
-               title="Сайтууд"
-            />
-         </Sticky>
+         <StickyHeader
+            headAction={<WebSearch searchWeb={searchWeb} setSearchWeb={setSearchWeb} />}
+            btntext="Шинээр сайт үүсгэх"
+            className="container"
+            onClick={() => setSelect({ open: true, type: 'add' })}
+            title="Сайтууд"
+         />
 
-         <QueueAnimate className="store_list_parent" type="fadeInUp">
+         <QueueAnimate className="container store_list_parent" type="fadeInUp">
             {isLoading
                ? arr?.map((ind) => <Skeleton key={ind} width="370px" height="320px" />)
                : Array.isArray(data)
@@ -101,39 +98,11 @@ const Container = styled.div`
    display: flex;
    flex-direction: column;
    align-items: center;
-   .header_parent {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      position: sticky;
-      top: 0;
-      left: 0;
-      z-index: 1;
-      background-color: ${(props) => props.theme.boxBackground};
-      margin-bottom: 40px;
-      .header {
-         padding: 30px 0px 30px;
-         max-width: 1200px;
-         width: 1200px;
-         align-self: flex-start;
-      }
-   }
-   .inscroll {
-      box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
-      .header {
-         padding: 10px 0px 10px;
-         .text {
-            transition: all 0.3s ease;
-            font-size: ${(props) => props.theme.fs3};
-         }
-      }
-   }
    .store_list_parent {
       width:100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-gap: 40px;
-      max-width: 1200px;
    }
 `;
 
@@ -184,7 +153,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
    return (
       <StoreCardStyle {...animprop}>
             <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
-               <div className="img_par">
+               <div className={`img_par ${data.renderData?.mainconfig?.thumbnail?`img_par_padding`:``}`}>
                   {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
                   <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/placeholder.jpg'} alt="logo" />
                   {!setSearch && (
@@ -229,9 +198,9 @@ const StoreCardStyle = styled.div`
    background: ${(props) => props.theme.boxBackground};
    overflow: hidden;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.09);
+   box-shadow: 0px 0px 20px -10px ${(props) => props.theme.lightTextColor};
    &:hover {
-      box-shadow: 0px 0px 20px -7px ${(props) => props.theme.textColor};
+      box-shadow: 0px 0px 20px -7px ${(props) => props.theme.lightTextColor};
       translate: 0px -8px;
    }
    .cp_active_hover {
@@ -299,6 +268,9 @@ const StoreCardStyle = styled.div`
             height: auto;
             object-fit: cover;
          }
+      }
+      .img_par_padding{
+         padding:50px;
       }
       .bottom {
          display: flex;
