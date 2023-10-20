@@ -12,7 +12,7 @@ const LeftMenu = ({ menuData, store }) => {
   const navigate = useNavigate()
    const { storeid } = useParams();
    const { webData } = getWeb({ storeid });
-   const [data, setData] = useState({});
+   const [ data, setData ] = useState({});
 
    useEffect(() => {
       setData(
@@ -22,8 +22,6 @@ const LeftMenu = ({ menuData, store }) => {
          )
       );
    }, [menuData]);
-
-   console.log(menuData, "----------->")
 
    return (
       <Container store={store}>
@@ -142,7 +140,7 @@ const Container = styled.nav`
             .menu_parent {
                display: flex;
                flex-direction: column;
-               gap: 30px;
+               gap: 26px;
                .sub_parent {
                   display: flex;
                   flex-direction: column;
