@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef,  } from 'react';
 import styled from 'styled-components';
 import { useParams, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Ripple from 'components/custom/miscs/Ripple';
@@ -7,7 +7,7 @@ import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 // import groupBy from 'miscs/GroupBy';
 import ButtonComponent from 'components/library/Button';
 import { Star } from 'components/svgs';
-import SubMenu from './SubMenu';
+// import SubMenu from './SubMenu';
 
 const LeftMenu = ({ menuData, store }) => {
    const navigate = useNavigate();
@@ -59,7 +59,8 @@ const LeftMenu = ({ menuData, store }) => {
 export default LeftMenu;
 
 const MenuItems = ({ Data, storeid, store }) => {
-   const [ isActive, setIsActive ] = useState(false)
+   // const [ isActive, setIsActive ] = useState(false)
+   const navRef = useRef()
    const location = useLocation();
    const activeCollection = location.pathname.includes('collectiondata') && Data.path === 'collectiontype';
    const activeForm = location.pathname.includes('formdata') && Data.path === 'formtype';
@@ -70,17 +71,22 @@ const MenuItems = ({ Data, storeid, store }) => {
    };
 
    const activeAction = (active) => {
-      console.log(active)
       // setIsActive(active)
       return `menu_item ${active || activeCollection || activeForm ? 'active_item' : ''}`
    }
 
+   // let isActive = useMemo(() =>{
+   //    return navRef.current?.className?.includes('active_item') ?? false
+   // },[navRef.current?.className])
+
    if (Data.name === 'Хянах самбар') return;
 
+
    return (
-      <StyledMenu isActive={isActive && !!Data.subMenu}>
+      <StyledMenu isActive={!!Data.subMenu}>
          <NavLink
             to={useLink()}
+            ref={navRef}
             className={({ isActive }) => activeAction(isActive)}
             end={Data.path === '' ? true : false}
          >
@@ -93,9 +99,9 @@ const MenuItems = ({ Data, storeid, store }) => {
             )}
             <Ripple />
          </NavLink>
-         {Data.subMenu && <div className='submenu_parent'>
+         {/* {Data.subMenu && <div className='submenu_parent'>
             {isActive && <SubMenu data={Data} />}
-         </div>}
+         </div>} */}
       </StyledMenu>
    );
 };
