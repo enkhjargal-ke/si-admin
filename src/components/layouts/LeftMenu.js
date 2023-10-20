@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { useParams, NavLink, useLocation } from 'react-router-dom';
+import { useParams, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Ripple from 'components/custom/miscs/Ripple';
+import { getWeb } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import groupBy from 'miscs/GroupBy';
+import ButtonComponent from 'components/library/Button';
+import { Star } from 'components/svgs';
 
 const LeftMenu = ({ menuData, store }) => {
+  const navigate = useNavigate()
    const { storeid } = useParams();
+   const { webData } = getWeb({ storeid });
    const [data, setData] = useState({});
 
    useEffect(() => {
@@ -17,6 +22,8 @@ const LeftMenu = ({ menuData, store }) => {
          )
       );
    }, [menuData]);
+
+   console.log(menuData, "----------->")
 
    return (
       <Container store={store}>
@@ -37,7 +44,15 @@ const LeftMenu = ({ menuData, store }) => {
                   </div>
                </div>
             </div>
-            {/* <div className='bottom'>bottom</div> */}
+            <div className="bottom">
+               <div className="plans">
+                  <div className="info">
+                     <Star />
+                     <span className='one_line'>{webData?.plan?.name}</span> 
+                  </div>
+                  <ButtonComponent onClick={() => navigate(`/plan?webid=${storeid}&type=redirect`)} size="small">Багц</ButtonComponent>
+               </div>
+            </div>
          </div>
       </Container>
    );
@@ -65,7 +80,9 @@ const MenuItems = ({ Data, storeid, store }) => {
       >
          <Data.icon className="basic_icon" />
          <span className="text">{Data.name}</span>
-         <div className='arrow_icon'><MdOutlineKeyboardArrowRight /></div>
+         {Data.subMenu && <div className="arrow_icon">
+            <MdOutlineKeyboardArrowRight />
+         </div>}
          <Ripple />
       </NavLink>
    );
@@ -85,6 +102,37 @@ const Container = styled.nav`
       height: 100%;
       border-radius: ${(props) => props.theme.halfBorderRadius};
       box-shadow: 0px 0px 12px -8px ${(props) => props.theme.lightTextColor};
+      .bottom {
+         padding: 12px 12px;
+         .plans {
+            padding: 10px;
+            border-radius: ${(props) => props.theme.halfBorderRadius};
+            border: 1px solid ${(props) => props.theme.sectionBorderColor};
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            .ant-btn {
+               padding: 0px 12px;
+               height: 30px;
+               font-size: ${(props) => props.theme.fs};
+               font-weight: ${(props) => props.theme.fontSemiBold};
+               letter-spacing: 0.5px;
+            }
+            .info {
+              display: flex;
+              align-items: center;
+              font-weight: ${(props) => props.theme.fontSemiBold};
+              gap: 5px;
+              .one_line{
+                width:70%;
+              }
+              svg{
+                width:24px;
+                height:24px;
+              }
+            }
+         }
+      }
       .top {
          max-height: 100%;
          overflow-y: scroll;
@@ -133,14 +181,14 @@ const Container = styled.nav`
                   color: ${(props) => props.theme.lightTextColor};
                }
                .arrow_icon {
-                  position:absolute;
-                  top:25%;
-                  right:8px;
-                  transition:all 0.2s ease;
+                  position: absolute;
+                  top: 25%;
+                  right: 8px;
+                  transition: all 0.2s ease;
                   transform-origin: center;
-                  svg{
-                    font-size: 20px;
-                    color: ${(props) => props.theme.lightTextColor};
+                  svg {
+                     font-size: 20px;
+                     color: ${(props) => props.theme.lightTextColor};
                   }
                }
                &:hover {
@@ -164,7 +212,7 @@ const Container = styled.nav`
                   font-weight: ${(props) => props.theme.fontSemiBold};
                   color: #fff;
                }
-               .arrow_icon{
+               .arrow_icon {
                   transform: rotate(90deg);
                }
                &:hover {

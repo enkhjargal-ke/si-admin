@@ -26,7 +26,7 @@ export const getThemeSettings = (darkMode) => {
         containerPadding: 20,
         mainPadding: 56,
         borderRadius: "16px",
-        halfBorderRadius: '10px',
+        halfBorderRadius: '8px',
         fontFamily: "'Manrope', sans-serif",
         fontLight:"400",
         fontNormal:"500",
