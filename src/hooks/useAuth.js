@@ -53,7 +53,6 @@ export const ProvideAuth = ({ children }) => {
         .then((res) => {
             AfterSign(res)
         }).catch((err) => {
-            console.log(err, "----------->")
             initialFunc()
             // signOut()
         })
