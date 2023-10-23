@@ -1,5 +1,4 @@
 import React from "react"
-import { BsFillBarChartLineFill } from "react-icons/bs"
 import { CoreDynamic, coretypes } from "miscs/enums"  
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 const CollectionType = React.lazy(() => import("pages/storefront/CollectionType/collectiontype/index"));
@@ -10,12 +9,12 @@ const MediaLibrary = React.lazy(() => import("pages/storefront/MediaLibrary"));
 const Users = React.lazy(() => import("pages/storefront/UsersPage/index"));
 const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
-const Dashboard = React.lazy(() => import("pages/storefront/Dashboard"));
+const DashboardComp = React.lazy(() => import("pages/storefront/Dashboard"));
 const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
 const HandleContent = React.lazy(() => import("pages/storefront/CollectionType/collectiondata/HandleContent"));
 const InApp = React.lazy(() => import("pages/storefront/inapp/Index"));
 
-import { Design, Media, Settings, Storage, Form } from 'components/svgs'
+import {  Media, Settings, Storage, Form, Dashboard } from 'components/svgs'
 
 const groups = {
     general: "Ерөнхий",
@@ -23,8 +22,8 @@ const groups = {
 }
 
 export default [
-    { name: 'Хянах самбар', path: '', icon: BsFillBarChartLineFill, Component:Dashboard, group:"" },
-    { name: 'Вэб сайт', path: 'webbuilder', icon: Design, group: "", // webbuilder
+    { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
+    { name: 'Вэб сайт', path: 'webbuilder', icon: Dashboard, group: "", // webbuilder
         subMenu: [
             { name: 'Үндсэн тохиргоо', path: '', Component:Websettings },
             { name: 'Хуудас удирдах',  path: 'pages',  Component:Pages },
@@ -41,6 +40,7 @@ export default [
             { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
+    
     {
         name: 'Контент удирдах', path: 'collectiontype', icon:Storage, group:groups.plugin,
         ...CoreDynamic[coretypes.ct],

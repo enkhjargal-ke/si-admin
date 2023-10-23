@@ -18,15 +18,16 @@ export const getThemeSettings = (darkMode) => {
         lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
         sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dcdce4',
         inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
-        bgHover: darkMode ? "#192430" : "#f6fafe",
+        bgHover: darkMode ? "#192430" : "#f6fafe", //#e3e7ed - left menu bg
+        bgHover2: darkMode ? "#3a3b3c" : "#e3e7ed", //#e3e7ed - left menu bg
         isDark:darkMode,
-        leftMenuWidth: 228,
+        leftMenuWidth: 270,
         topNavHeight: 42,
         LayoutGap: 13,
         containerPadding: 20,
         mainPadding: 56,
         borderRadius: "16px",
-        halfBorderRadius: '10px',
+        halfBorderRadius: '8px',
         fontFamily: "'Manrope', sans-serif",
         fontLight:"400",
         fontNormal:"500",
@@ -125,7 +126,6 @@ export const GlobalStyles = createGlobalStyle`
     padding: 0;
     margin: 0;
     }
-    /* Chrome, Safari, Edge, Opera */
     input::-webkit-outer-spin-button,
     input::-webkit-inner-spin-button {
         -webkit-appearance: none;
@@ -164,6 +164,14 @@ export const GlobalStyles = createGlobalStyle`
         animation: ripple 600ms linear;
         background-color: rgba(255, 255, 255, 0.7);
     }
+
+    .container{
+        padding-left: 15px;
+        padding-right: 15px;
+        max-width:1200px;
+        width:100%;
+    }
+
     [data-scrollable]{
         &::-webkit-scrollbar {
             width: 2px;

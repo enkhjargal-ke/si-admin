@@ -10,8 +10,8 @@ const WebList = ({ data, selected, navigate }) => {
 
    return (
       <StyledWebList>
-         <div className="header" onClick={() => Actions(`/?create=true`)}>
-            <IoAdd /> Шинээр үүсгэх
+         <div className="header" >
+            <span className='new' onClick={() => Actions(`/?create=true`)}><IoAdd /> Шинээр үүсгэх</span> 
          </div>
          <div className="weblist">
             {data?.map((item, i) => {
@@ -39,8 +39,8 @@ const WebList = ({ data, selected, navigate }) => {
                );
             })}
          </div>
-         <div className="footer" onClick={() => Actions('/')}>
-            Нүүр хуудас
+         <div className="footer" >
+            <span onClick={() => Actions('/')} className='item'>Нүүр хуудас</span>
          </div>
       </StyledWebList>
    );
@@ -51,30 +51,36 @@ export default WebList;
 const StyledWebList = styled.div`
    width: 400px;
    .header {
-      cursor: pointer;
       padding: 15px 20px;
       border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
       color: ${(props) => props.theme.mainColor};
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
-      svg {
-         font-size: 18px;
-      }
-      &:hover {
-         opacity: 0.7;
+      .new{
+         cursor: pointer;
+         display: flex;
+         gap: 10px;
+         align-items: center;
+         svg {
+            font-size: 18px;
+         }
+         &:hover {
+            opacity: 0.7;
+         }
       }
    }
    .footer {
-      cursor: pointer;
       color: ${(props) => props.theme.mainColor};
       font-weight: ${(props) => props.theme.fontSemiBold};
       text-align: center;
       padding: 15px 20px;
       border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
-      &:hover {
-         opacity: 0.7;
+      .item{
+         cursor: pointer;
+         &:hover {
+            opacity: 0.7;
+         }
       }
    }
    .weblist {
@@ -88,7 +94,6 @@ const StyledWebList = styled.div`
          align-items: center;
          gap: 15px;
          .last {
-            // width:30px;
             display: flex;
             justify-content: center;
             svg {
@@ -101,6 +106,7 @@ const StyledWebList = styled.div`
             .title {
                margin-bottom: 8px;
                font-size: ${(props) => props.theme.fs2};
+               font-weight: ${(props) => props.theme.fontSemiBold};
             }
             .desc {
                color: ${(props) => props.theme.lightTextColor};
