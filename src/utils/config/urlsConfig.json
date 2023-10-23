@@ -1,7 +1,7 @@
 {
     "builder": "https://www.builder.siro.mn",
     "web": "https://config-service.siro.mn/",
-    "auth": "https://dev.admin-auth-service.siro.mn/",
+    "auth": "https://admin-auth-service.siro.mn/",
     "notification":"https://notification-service1.siro.mn/",
     "mainservice":"https://content-service.siro.mn",
 
