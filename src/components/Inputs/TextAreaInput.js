@@ -1,6 +1,6 @@
 import React from "react";
 import { TextAreaInputComponent } from 'components/library/Input';
-import { InputStyle } from 'miscs/elements/Styles';
+import { InputStyle } from 'utils/elements/Styles';
 import { Controller } from "react-hook-form";
 
 const TextAreaInput = React.forwardRef(function Search(props, ref) {

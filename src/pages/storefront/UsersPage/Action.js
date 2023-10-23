@@ -3,15 +3,15 @@ import React, { useEffect } from 'react'
 import { useForm } from "react-hook-form"
 import { SendOutlined } from '@ant-design/icons';
 import { useMutation } from "@tanstack/react-query"
-import request, { useReFetch } from "miscs/request"
-import SetErrorToInput from 'miscs/setErroToInput';
+import request, { useReFetch } from "utils/request"
+import SetErrorToInput from 'utils/setErroToInput';
 import Button from 'components/library/Button';
 import DeleteContent from 'components/DeleteContent';
 import SelectComp, { Option } from "components/Inputs/SelectInput"
-import { validEmail, validPhoneNum } from 'miscs/setErroToInput';
+import { validEmail, validPhoneNum } from 'utils/setErroToInput';
 import PasswordInput from 'components/Inputs/InputPassword'
 import InputComp from "components/Inputs/TextInput"
-import { actionTypes as type } from 'miscs/enums';
+import { actionTypes as type } from 'utils/config/enums';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
 

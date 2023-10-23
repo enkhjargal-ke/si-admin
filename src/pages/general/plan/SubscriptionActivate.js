@@ -1,10 +1,10 @@
 import React from 'react';
 import { useMutation } from '@tanstack/react-query';
 // import { AiOutlineCloseCircle } from 'react-icons/ai';
-import request from 'miscs/request';
+import request from 'utils/request';
 import ButtonComponent from 'components/library/Button';
 import { useNavigate } from 'react-router-dom';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import { QRCode } from 'antd';
 import styled from 'styled-components';
 

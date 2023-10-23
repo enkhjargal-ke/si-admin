@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import request, { afterSuccess, getJwt } from 'miscs/request';
+import request, { afterSuccess, getJwt } from 'utils/request';
 import CheckboxComponent from 'components/library/Checkbox';
 import axios from 'axios';
 import ChooseTemplate from './ChooseTemplate';

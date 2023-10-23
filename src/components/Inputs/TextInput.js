@@ -1,5 +1,5 @@
 import React from 'react';
-import { InputStyle } from 'miscs/elements/Styles';
+import { InputStyle } from 'utils/elements/Styles';
 import InputComponent, { TooltipComp } from 'components/library/Input';
 import { Controller } from 'react-hook-form';
 // import Tooltip from 'components/custom/Tooltip';

@@ -1,6 +1,6 @@
 import NumberComponent from "components/library/Number";
 import React from "react";
-import { InputStyle } from 'miscs/elements/Styles';
+import { InputStyle } from 'utils/elements/Styles';
 import { Controller } from "react-hook-form";
 
 const NumberInput = React.forwardRef(function Search(props, ref) {

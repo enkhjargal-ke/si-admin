@@ -2,9 +2,9 @@ import React from 'react'
 import styled from 'styled-components'
 import { useForm } from "react-hook-form"
 import { useMutation } from "@tanstack/react-query"
-import request, { afterSuccess } from "miscs/request"
-import SetErrorToInput from 'miscs/setErroToInput';
-import { validPhoneNum } from 'miscs/setErroToInput';
+import request, { afterSuccess } from "utils/request"
+import SetErrorToInput from 'utils/setErroToInput';
+import { validPhoneNum } from 'utils/setErroToInput';
 import Button from 'components/library/Button';
 import InputComp from "components/Inputs/TextInput"
 import SelectComp, { Option } from "components/Inputs/SelectInput"

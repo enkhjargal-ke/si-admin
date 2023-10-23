@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Header from 'components/layouts/Header';
-import request from 'miscs/request';
+import request from 'utils/request';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';

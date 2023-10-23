@@ -3,11 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
 // import { BiSearchAlt } from 'react-icons/bi';
-import { InputStyle } from 'miscs/elements/Styles';
+import { InputStyle } from 'utils/elements/Styles';
 import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
-import { QueueAnimate } from 'components/custom/miscs/Animated';
+import { QueueAnimate } from 'components/custom/utils/Animated';
 import Skeleton from 'components/custom/Skeleton';
-import { rotate } from 'miscs/Loading';
+import { rotate } from 'components/custom/Loading';
 // import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 import { getWebList } from 'pages/general/components/useQueryFn';
 import ButtonComponent from 'components/library/Button';
@@ -15,7 +15,7 @@ import { StickyHeader } from 'components/layouts/Header';
 // import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import useCustomSearchParams from 'miscs/CustomSearchParams';
+import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 import Modal from 'components/library/Modal';
 import { Tag } from 'antd';
 import { BiWorld } from 'react-icons/bi';
@@ -111,7 +111,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
    const asLinkTag = (id, type) => {
       function link() {
-         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}`);
+         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}/mainsetting`);
          if (type === 'builder' || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank');
 
          window.open(`https://${id}`, '_blank');

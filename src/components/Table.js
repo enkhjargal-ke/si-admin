@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react'
 import { SearchOutlined, CloseOutlined } from '@ant-design/icons';
-import { WrapperBox } from "miscs/elements/Styles"
+import { WrapperBox } from "utils/elements/Styles"
 import Table from "components/library/Table"
 import { ActionButtons } from 'components/TableActions';
 import ButtonComp from 'components/library/Button';

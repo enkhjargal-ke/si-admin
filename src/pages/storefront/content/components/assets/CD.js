@@ -1,0 +1,69 @@
+import TextInput from 'components/Inputs/TextInput';
+import DateInput from 'components/Inputs/DateInput';
+import SwitchComponent from 'components/Inputs/SwitchInput';
+import { RenderImage } from 'pages/storefront/content/components/RenderColumns';
+// import TextArea from 'components/Inputs/TextAreaInput'
+import MediaInp from 'pages/storefront/content/components/MediaInp';
+import NumberInput from 'components/Inputs/NumberInput';
+import RichText from 'pages/storefront/content/components/RichText';
+import SelectInp from 'pages/storefront/content/components/SelectInp';
+import Status from 'pages/storefront/content/components/Status';
+import { HtmlToText, DateRender, Comma } from 'utils/CellRenders';
+
+// 35000.2455.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2,style: 'currency', currency: 'USD' })
+
+export const tableAddition = {
+   createdAt: { title: 'Үүсгэсэн огноо', key: 'createdAt', type:'date', render: (item) => item?.slice(0, 10), ellipsis: true },
+   updatedAt: { title: 'Өөрчилсөн огноо', key: 'updatedAt', type:'date', render: (item) => item?.slice(0, 10), ellipsis: true },
+   status: { title: 'Төлөв', key: 'status', type:'text', render: (item) => Status({ status:item, rendertype:'status' }), width: `100px`, },
+};
+
+export default {
+   text: {
+      Component: TextInput,
+      defaultValue: '',
+      ellipsis: true,
+      className:"min_width_text",
+      // width: `200px`,
+      // render: (item) => RenderText(item)
+   },
+   richtext: {
+      Component: RichText,
+      defaultValue: '<p><br></p>',
+      // defaultValue: null,
+      ellipsis: true,
+      render: (item) => HtmlToText(item),
+   },
+   float: {
+      Component: NumberInput,
+      defaultValue: null,
+      ellipsis: true,
+      className: 'flex_right',
+      render: (item) => Comma(item)
+   },
+   date: {
+      Component: DateInput,
+      defaultValue: null,
+      render: (item) => DateRender(item),
+      // width: `120px`,
+      ellipsis: true,
+   },
+   media: {
+      className: 'flex_center',
+      Component: MediaInp,
+      render: (item) => RenderImage(item),
+      width: `100px`,
+      ellipsis: true,
+   },
+   category: {
+      Component: SelectInp,
+      defaultValue: undefined,
+      ellipsis: true,
+   },
+   //zas ajillahgui bga
+   boolean: {
+      Component: SwitchComponent,
+      render: (item) => Status({ status:item, rendertype:'boolean' }),
+      defaultValue: false,
+   },
+};

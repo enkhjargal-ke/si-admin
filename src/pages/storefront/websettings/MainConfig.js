@@ -1,14 +1,14 @@
 import styled from 'styled-components';
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import request, { afterSuccess } from 'miscs/request';
+import request, { afterSuccess } from 'utils/request';
 import Button from 'components/library/Button';
 import { useForm } from 'react-hook-form';
 import TextInput from 'components/Inputs/TextInput';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import { PlusOutlined } from '@ant-design/icons';
 import { useMutation } from '@tanstack/react-query';
-import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
+import MediaInp from 'pages/storefront/content/components/MediaInp';
 
 const initial = { title: '', description: '', thumbnail: '', thumbnail_sm: '' };
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {

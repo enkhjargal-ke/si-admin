@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { HeadTitle } from 'miscs/elements/Styles'
+import { HeadTitle } from 'utils/elements/Styles'
 import { useParams } from 'react-router-dom'
-import request from 'miscs/request'
+import request from 'utils/request'
 import Modal from "components/library/Modal"
 import { useQuery } from '@tanstack/react-query'
 import styled from 'styled-components'

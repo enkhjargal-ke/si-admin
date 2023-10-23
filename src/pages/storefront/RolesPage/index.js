@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Modal from "components/library/Modal"
 import Header from 'components/layouts/Header'
-import request from 'miscs/request'
+import request from 'utils/request'
 import { Tag } from "antd"
 import { useQuery } from '@tanstack/react-query'
 import TableComponent from 'components/Table'

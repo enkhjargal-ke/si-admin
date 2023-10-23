@@ -1,5 +1,5 @@
 import SwitchComponent from "components/library/Switch";
-import { InputStyle } from "miscs/elements/Styles";
+import { InputStyle } from "utils/elements/Styles";
 import React from "react";
 
 const SwitchInput = React.forwardRef(function Search(props, ref) {

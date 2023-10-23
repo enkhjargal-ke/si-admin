@@ -1,15 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
-import request, { afterSuccess } from 'miscs/request';
+import request, { afterSuccess } from 'utils/request';
 import React from 'react';
 import DeleteContent from 'components/DeleteContent';
 import { useForm } from 'react-hook-form';
-import SetErrorToInput from 'miscs/setErroToInput';
+import SetErrorToInput from 'utils/setErroToInput';
 import styled from 'styled-components';
 import ButtonComponent from 'components/library/Button';
 import { BiDuplicate } from 'react-icons/bi';
 import TextInput from 'components/Inputs/TextInput';
-import { actionTypes } from 'miscs/enums';
-import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
+import { actionTypes } from 'utils/config/enums';
+import MediaInp from 'pages/storefront/content/components/MediaInp';
 
 const type = {
    ...actionTypes,

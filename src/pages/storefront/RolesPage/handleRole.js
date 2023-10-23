@@ -4,10 +4,10 @@ import { useForm } from "react-hook-form"
 import GroupRoles from './GroupRoles';
 import Button from 'components/library/Button';
 import DeleteContent from 'components/DeleteContent';
-import SetErrorToInput from 'miscs/setErroToInput';
+import SetErrorToInput from 'utils/setErroToInput';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import request, { afterSuccess } from 'miscs/request';
-import { actionTypes as type } from 'miscs/enums';
+import request, { afterSuccess } from 'utils/request';
+import { actionTypes as type } from 'utils/config/enums';
 import TextAreaInput from 'components/Inputs/TextAreaInput';
 import TextInput from 'components/Inputs/TextInput';
 

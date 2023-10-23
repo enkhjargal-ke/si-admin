@@ -1,56 +1,60 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import { BsDot } from 'react-icons/bs';
-import { RiAddLine } from 'react-icons/ri';
-import Ripple from 'components/custom/miscs/Ripple';
+// import { RiAddLine } from 'react-icons/ri';
+import Ripple from 'components/custom/utils/Ripple';
 // import WebStatus from './WebStatus'; // oor gazar ahigla
 import { useParams, NavLink, useLocation } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import { coretypes } from 'miscs/enums';
-import request from 'miscs/request';
-import Skeleton from 'components/custom/Skeleton';
+// import { useQuery } from '@tanstack/react-query';
+import { coretypes } from 'utils/config/enums';
+// import request from 'utils/request';
+// import Skeleton from 'components/custom/Skeleton';
 import { Design } from 'components/svgs';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
 const SubLeftMenu = ({ data, subRef }) => {
    const { storeid } = useParams();
-   const [menuData, setMenuData] = useState({});
+   // const [menuData, setMenuData] = useState({});
 
-   const { isLoading } = useQuery({
-      queryKey: [data.mainpath],
-      enabled: !!data.mainpath,
-      queryFn: () =>
-        request({
-        mainUrl: window.urls.mainservice,
-        url: data.fetchpath,
-        method: 'post',
-        body: { pagination: { size: 50, number: 0 } },
-        }),
-      onSuccess: (resdata) => {
-        setMenuData(() => ({ ...data, subMenu: [...data.subMenu, ...resdata] }));
-      },
-   });
+   // const { isLoading } = useQuery({
+   //    queryKey: [data.mainpath],
+   //    enabled: !!data.mainpath,
+   //    queryFn: () =>
+   //      request({
+   //      mainUrl: window.urls.mainservice,
+   //      url: data.fetchpath,
+   //      method: 'post',
+   //      body: { pagination: { size: 50, number: 0 } },
+   //      }),
+   //    onSuccess: (resdata) => {
+   //      setMenuData(() => ({ ...data, subMenu: [...data.subMenu, ...resdata] }));
+   //    },
+   // });
 
-   useEffect(() => {
-      if (!data.mainpath) return setMenuData(data);
-   }, [data.path]);
+   // useEffect(() => {
+   //    if (!data.mainpath) return setMenuData(data);
+   // }, [data.path]);
 
    return (
       <Container ref={subRef}>
          <ul className="sub_parent">
-            {(!isLoading || !data.mainpath) &&
-                menuData.subMenu?.map((El, ind) => {
-                    return(
-                        <SubMenu parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
-                    )
-                })}
-            {isLoading && !!data.mainpath && (
+            {data.subMenu?.map((El, ind) => {
+               return <SubMenu parentdata={data} parentPath={data.path} storeid={storeid} Data={El} key={ind} />;
+            })}
+            {/* {(!isLoading || !data.mainpath) &&
+               menuData.subMenu?.map((El, ind) => {
+                  return(
+                     <SubMenu parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
+                  )
+            })} */}
+
+            {/* {isLoading && !!data.mainpath && (
                <div className="loader">
                   {[1, 2].map((_, index) => {
                      return <Skeleton key={index} />;
                   })}
                </div>
-            )}
+            )} */}
          </ul>
       </Container>
    );
@@ -81,18 +85,18 @@ export const SubMenu = ({ Data, parentPath, storeid, parentdata }) => {
       return <div />;
    }
 
-   if (parentdata.dynamicmenu) {
-      return (
-         <NavLink
-            to={`/webspaces/${storeid}/${parentdata.mainpath}/${parentdata.key === coretypes.ct ? `fromMenu=true` : `new`}`}
-            className="addbtn"
-         >
-            <RiAddLine />
-            <span className="text">{Data.name}</span>
-            <Ripple />
-         </NavLink>
-      );
-   }
+   // if (parentdata.dynamicmenu) {
+   //    return (
+   //       <NavLink
+   //          to={`/webspaces/${storeid}/${parentdata.mainpath}/${parentdata.key === coretypes.ct ? `fromMenu=true` : `new`}`}
+   //          className="addbtn"
+   //       >
+   //          <RiAddLine />
+   //          <span className="text">{Data.name}</span>
+   //          <Ripple />
+   //       </NavLink>
+   //    );
+   // }
 
    if (Data.push) {
       return (
@@ -166,16 +170,16 @@ const Container = styled.nav`
    .sub_menu_uniq {
       margin-bottom: 0px;
       color: ${(props) => props.theme.mainColor};
-      gap:10px;
+      gap: 10px;
       .text {
-        font-weight: ${(props) => props.theme.fontSemiBold};
-        color: ${(props) => props.theme.mainColor};
+         font-weight: ${(props) => props.theme.fontSemiBold};
+         color: ${(props) => props.theme.mainColor};
       }
       svg {
          fill: ${(props) => props.theme.lightTextColor};
       }
       &:hover {
-        opacity: 0.7;
+         opacity: 0.7;
       }
    }
    .addbtn {
@@ -200,7 +204,7 @@ const Container = styled.nav`
 
    .active_sub {
       background-color: ${(props) => props.theme.lightMainColor};
-    //   border-right: 2px solid ${(props) => props.theme.mainColor};
+      //   border-right: 2px solid ${(props) => props.theme.mainColor};
       .text {
          font-weight: ${(props) => props.theme.fontBold};
          color: ${(props) => props.theme.mainColor};

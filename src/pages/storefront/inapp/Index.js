@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import Header from 'components/layouts/Header';
 import ModalComp from 'components/library/Modal';
 import Action from './Action';
-import { StyleStatus } from '../CollectionType/components/Status';
+import { StyleStatus } from '../content/components/Status';
 import { useQuery } from '@tanstack/react-query';
 import TableComponent from 'components/Table';
-import request from 'miscs/request';
+import request from 'utils/request';
 import styled from 'styled-components';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };

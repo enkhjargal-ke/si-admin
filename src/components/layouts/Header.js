@@ -1,5 +1,5 @@
 import React from 'react';
-import { HeadTitle } from 'miscs/elements/Styles';
+import { HeadTitle } from 'utils/elements/Styles';
 import { RiAddLine } from 'react-icons/ri';
 import styled from 'styled-components';
 // import theme from "contexts/theme"
@@ -80,7 +80,7 @@ const Container = styled(HeadTitle)`
    }
 `;
 
-import Sticky from 'components/custom/miscs/Sticky';
+import Sticky from 'components/custom/utils/Sticky';
 
 export const StickyHeader = (props) => {
    return (

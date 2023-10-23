@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import request from 'miscs/request';
+import request from 'utils/request';
 
 export const useCheckPlan = ({ id }) => {
    const { data: checkPlan, isLoading: statusLoad, isError } = useQuery({
@@ -16,12 +16,12 @@ export const getWeb = ({ storeid }) => {
       queryKey: ['web', storeid],
       queryFn: () => request({ url: `web/${storeid}` }),
       enabled: !!storeid,
-      refetchOnWindowFocus: true,
+      // refetchOnWindowFocus: true,
    });
    return { webData, isLoading };
 };
 
 export const getWebList = () => {
-   const { isLoading, isSuccess, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }), refetchOnWindowFocus: true });
+   const { isLoading, isSuccess, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }) });
    return { isLoading, isSuccess, data };
 };

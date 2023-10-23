@@ -1,13 +1,13 @@
 import React, { Suspense, useEffect } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Outlet } from 'react-router-dom';
-import { setDate } from 'hooks/useAuth';
+import { setDate } from 'contexts/useAuth';
 import { useCookies } from 'react-cookie';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import { useCheckPlan } from 'pages/general/components/useQueryFn';
 import TopNav from './TopNav';
 // import { getWeb } from 'pages/general/components/useQueryFn';
-import Loading from 'miscs/Loading';
+import Loading from 'components/custom/Loading';
 import LeftMenu from 'components/layouts/LeftMenu';
 import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'
@@ -70,15 +70,15 @@ const AppWrapperStyle = styled.div`
       height: 100dvh;
       display: flex;
       flex-direction: column;
-
       .main_parent {
-        
          display: flex;
          height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
          .main_sector {
             position: relative;
-            width: ${(props) => (props.isStore ? `calc(100% - ${props.theme.leftMenuWidth}px)` : `100%`)};
-            height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+            width: ${(props) => (props.isStore ? `calc(100dvw - ${props.theme.leftMenuWidth}px)` : `100%`)};
+            padding: 0px ${(props) => props.isStore?props.theme.mainPadding:0}px;
+            height:fit-content;
+            max-height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
             overflow-y: scroll;
             #section2 {
                scroll-margin-top: 150px;
