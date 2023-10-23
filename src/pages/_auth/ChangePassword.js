@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { InputStyle } from 'miscs/elements/Styles';
+import { InputStyle } from 'utils/elements/Styles';
 import { Container } from './Style';
-import SetErrorToInput, { validPhoneNum } from 'miscs/setErroToInput';
+import SetErrorToInput, { validPhoneNum } from 'utils/setErroToInput';
 import InputPassword from 'components/Inputs/InputPassword';
 import TextInput from 'components/Inputs/TextInput';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import Input from 'components/library/Input';
 import Button from 'components/library/Button';
 import styled from 'styled-components';

@@ -1,10 +1,10 @@
 import ButtonComponent from 'components/library/Button';
 import SwitchComponent from 'components/library/Switch';
 import React, { useEffect, useState } from 'react';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import { useMutation } from '@tanstack/react-query';
 import styled from 'styled-components';
-import request, { queryData }  from 'miscs/request';
+import request, { queryData }  from 'utils/request';
 import { useParams } from 'react-router-dom';
 
 const OtherService = () => {

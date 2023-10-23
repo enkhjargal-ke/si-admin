@@ -1,0 +1,328 @@
+import Modal from 'components/library/Modal';
+import Header from 'components/layouts/Header';
+import { WrapperBox } from 'utils/elements/Styles';
+import React, { useEffect, useState } from 'react';
+import HandleCollection from 'pages/storefront/content/collectiontype/HandleCollection';
+// import { VscAdd } from 'react-icons/vsc';
+import { IoMdAdd } from 'react-icons/io';
+import SelectComponent from 'pages/storefront/content/collectiontype/SelectComponent';
+import styled from 'styled-components';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import request, { useReFetch } from 'utils/request';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useLoad } from 'contexts/theme';
+import HandleContent from './HandleInputs';
+import Table from 'components/library/Table';
+import { ActionButtons } from 'components/TableActions';
+import { HeadTitle } from 'utils/elements/Styles';
+import { RiAddLine } from 'react-icons/ri';
+import { MdEdit } from 'react-icons/md';
+import { IoMdCheckmark } from 'react-icons/io';
+import Button from 'components/library/Button';
+import CT from 'pages/storefront/content/components/assets/CT';
+import AddCard from 'components/AddCard';
+
+const initial = { name: null, fields: [] };
+
+// bugdiin refetch hiiguigeer response body goo butsaah ***
+const CollectionType = () => {
+   const { useLoading } = useLoad();
+   const { typeid, storeid } = useParams();
+
+   const {
+      isLoading: loading,
+      isRefetching,
+      isSuccess,
+      data = {},
+   } = useQuery({
+      queryKey: ['collectiontype', typeid],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/collection/ct/getCt`,
+            method: 'post',
+            body: { _id: typeid },
+         }),
+      enabled: typeid !== 'new' && typeid !== 'fromMenu=true',
+   });
+
+   const navigate = useNavigate();
+
+   const resets = () => {
+      navigate(`/webspaces/${storeid}/content/collectiontype/new`);
+      setDataSource(initial);
+      setSelectedInp({ isOpen: false });
+   };
+
+   const { isLoading, mutate } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/collection/ct/createCt`,
+            method: 'post',
+            body: body,
+         }),
+      onSuccess: () => {
+         useReFetch('collectiontype');
+         resets();
+      },
+      onSettled: () => useLoading(false),
+   });
+
+   const [dataSource, setDataSource] = useState(initial);
+   const [modalOpen, setModalOpen] = useState(false);
+   const [selectedInp, setSelectedInp] = useState({ isOpen: false });
+   const [typeModal, setTypeModal] = useState(false);
+
+   useEffect(() => {
+      setDataSource({ _id: data?._id, ...data?._source });
+   }, [typeid, isSuccess, isRefetching]);
+
+   useEffect(() => {
+      if (typeid === 'fromMenu=true') {
+         resets();
+         setModalOpen(true);
+      }
+   }, [typeid]);
+
+   const selectName = (data, edit) => {
+      setDataSource((prev) => ({ name: data.name, fields: prev?.fields || [] }));
+      setModalOpen(false);
+      if (edit) return;
+      setSelectedInp({ isOpen: true, type: 'add' });
+   };
+
+   const handle = (cond, type, data) => {
+      if (type === 'delete' && !data.key) {
+         setDataSource((prev) => ({ ...prev, fields: [...prev.fields.filter((item) => item.order !== data.order)] }));
+      } else if (type === 'edit' || type === 'delete') {
+         setSelectedInp({ isOpen: false, type: type, data: data });
+         setTypeModal(true);
+      } else {
+         setSelectedInp({ isOpen: cond, type: type, data: data });
+      }
+   };
+
+   const SubmitHandle = () => {
+      useLoading(true);
+      const newObj = {
+         name: dataSource.name,
+         fields: dataSource.fields.map((item, index) => ({
+            required: item.required,
+            order: index + 1,
+            label: item.label,
+            type: item.type,
+         })), // order - iig daraa zasna index + 1 iig
+      };
+      mutate(newObj);
+   };
+
+   if (typeid !== 'new' && loading) return <Header initialLoad />;
+
+   return (
+      <Container>
+         {dataSource.name ? (
+            <ExistParent setModalOpen={setModalOpen} typeid={typeid} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
+         ) : (
+            <BlankComponent isLoading={isLoading} setModalOpen={setModalOpen} />
+         )}
+
+         <Modal
+            destroyOnClose={true}
+            title="Контент удирдах"
+            width={500}
+            open={modalOpen}
+            onCancel={() => setModalOpen(false)}
+            footer={null}
+         >
+            <HandleCollection storeid={storeid} selected={dataSource} selectName={selectName} />
+         </Modal>
+
+         <Modal
+            title={dataSource.name}
+            width={800}
+            open={selectedInp.isOpen}
+            onCancel={() => setSelectedInp({ isOpen: false })}
+            footer={null}
+         >
+            <SelectComponent setSelectedInp={setSelectedInp} setTypeModal={setTypeModal} />
+         </Modal>
+
+         <Modal
+            title={
+               <ModalHeader>
+                  <img src={CT[selectedInp?.data?.type]?.icon} alt="svgs" className="mdl_img" />
+                  {CT[selectedInp?.data?.type]?.title}
+               </ModalHeader>
+            }
+            width={500}
+            open={typeModal}
+            onCancel={() => setTypeModal(false)}
+            footer={null}
+         >
+            <HandleContent dataSource={dataSource} setDataSource={setDataSource} selected={selectedInp} setModalOpen={setTypeModal} />
+         </Modal>
+      </Container>
+   );
+};
+
+export default CollectionType;
+
+const ModalHeader = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 15px;
+   .mdl_img {
+      width: 30px;
+   }
+`;
+
+const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen, typeid }) => {
+   return (
+      <ExistComponent>
+         <HeadTitle className="header_v2">
+            <div className="left">
+               <div className="text">{dataSource.name}</div>
+               <Button type="default" icon={<MdEdit />} onClick={() => setModalOpen(true)}>
+                  {' '}
+                  Засах
+               </Button>
+            </div>
+
+            <div className="right">
+               <Button className="add_field" type="default" icon={<RiAddLine />} onClick={() => handle(true, 'add', {})}>
+                  Шинэ талбар Нэмэх
+               </Button>
+               {typeid === 'new' && (
+                  <Button type="primary" icon={<IoMdCheckmark />} onClick={SubmitHandle}>
+                     {' '}
+                     Хадгалах
+                  </Button>
+               )}
+            </div>
+         </HeadTitle>
+
+         <WrapperBox>
+            <Table
+               dataSource={dataSource.fields}
+               columns={[...columns, { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }]}
+               pagination={false}
+               rowKey={(record) => record.key}
+            />
+         </WrapperBox>
+
+         <div onClick={() => handle(true, 'add', {})} className="add_btn">
+            <div className="svg">
+               <IoMdAdd />
+            </div>
+            <span className="text">Шинээр нэмэх</span>
+         </div>
+      </ExistComponent>
+   );
+};
+
+const ExistComponent = styled.div`
+   .header_v2 {
+      padding: 5px 0px 34px 0px;
+      .left,
+      .right {
+         display: flex;
+         align-items: center;
+         gap: 15px;
+      }
+      .left {
+         button {
+            color: ${(props) => props.theme.lightTextColor};
+            svg {
+               color: ${(props) => props.theme.lightTextColor};
+            }
+         }
+      }
+      .right {
+         .add_field {
+            background-color: ${(props) => props.theme.lightMainColor};
+            color: ${(props) => props.theme.mainColor};
+            svg {
+               color: ${(props) => props.theme.mainColor};
+            }
+         }
+      }
+   }
+`;
+
+const BlankComponent = ({ setModalOpen, isLoading }) => {
+   return (
+      <>
+         <Header isLoading={isLoading} onClick={() => setModalOpen(true)} title="Шинээр үүсгэх" />
+         <AddCard action={() => setModalOpen(true)} height="270px" width="300px" />
+      </>
+   );
+};
+
+const Container = styled.div`
+   .add_btn {
+      border-radius: 0px 0px ${(props) => props.theme.halfBorderRadius} ${(props) => props.theme.halfBorderRadius};
+      background-color: ${(props) => props.theme.lightMainColor};
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      .text {
+         color: ${(props) => props.theme.mainColor};
+         font-size: ${(props) => props.theme.fs2};
+         font-weight: ${(props) => props.theme.fontBold};
+      }
+      .svg {
+         height: 2rem;
+         width: 2rem;
+         border-radius: 50%;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         background-color: ${(props) => props.theme.lightMainColor};
+         svg {
+            font-size: 20px;
+            color: ${(props) => props.theme.mainColor};
+         }
+      }
+   }
+`;
+
+const columns = [
+   {
+      title: 'Нэр',
+      dataIndex: 'label',
+      key: 'label',
+      render: (item, data) => {
+         return (
+            <Render>
+               <img src={CT[data.type]?.icon} alt="icon" />
+               {item}
+            </Render>
+         );
+      },
+   },
+   {
+      title: 'Төрөл',
+      dataIndex: 'type',
+      key: 'type',
+   },
+   {
+      title: 'Заавал бөглөх',
+      dataIndex: 'required',
+      key: 'required',
+      render: (item) => {
+         return <Render>{item ? `Тийм` : `Үгүй`}</Render>;
+      },
+   },
+];
+
+const Render = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 15px;
+   img {
+      width: 33px;
+   }
+`;

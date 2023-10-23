@@ -9,10 +9,10 @@ import { CookiesProvider } from 'react-cookie';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import ReactDOM from 'react-dom/client';
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
-import { ProvideAuth } from 'hooks/useAuth';
-import Loading from 'miscs/Loading';
-import StoreRoute from './StoreRoute';
-import configJson from './config.json';
+import { ProvideAuth } from 'contexts/useAuth';
+import Loading from 'components/custom/Loading';
+import StoreRoute from './utils/routes/components/MainRoutes';
+import configJson from './utils/config/urlsConfig.json';
 
 window.urls = { ...configJson };
 

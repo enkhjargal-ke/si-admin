@@ -1,0 +1,82 @@
+// import { Auth } from 'aws-amplify';
+import { queryClient } from "index"
+import messageAlert from './MessageAlert';
+import Axios from "axios"
+
+const getWebId = () =>{
+    return document.cookie?.split('; ')?.find(row => row.startsWith('webid='))?.split('=')[1]
+}
+
+export const getJwt = () =>{
+    return document.cookie?.split('; ')?.find(row => row.startsWith('jwt='))?.split('=')[1]
+}
+
+export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={} }) => {
+    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
+    const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), ...headerBody } }
+
+    const fetch = async (resolve, reject) =>{
+        try{
+            const urlPath = `${mainUrl||window.urls.web}${base}${url}`
+            let res = null
+            
+            if(mainUrl===window.urls.mainservice && method==="delete"){
+                // zowhon elastic iin delete method deer ingej ajillaj baigaa
+                res = await Axios({ url:urlPath, method:'delete', data:body??{}, headers: token.headers })
+            }else{
+                res = await Axios({ url:urlPath, method:method, data:body??{}, headers: token.headers })
+            }
+
+            return resolve?resolve(res?.data?.data):res?.data?.data??{}
+
+        }catch(e){
+            
+
+            if(Array.isArray(e.response?.data?.message)){
+                messageAlert(e.response?.data?.message?.at(0)?.message, 'error')
+            }else if(e.response?.data?.message){
+                messageAlert(e.response?.data?.message, 'error')
+            }else{
+                messageAlert(e.message, 'error')
+            }
+
+            if(!reject){ 
+                // throw e 
+                return // only get request
+            }
+
+            return reject(e.response?.data)
+        }
+    }
+    
+    if(method === "get") return fetch()
+    
+    return new Promise((resolve, reject) => fetch(resolve, reject))
+}
+
+export const afterSuccess = (props) =>{
+    if(props.isOne){
+        queryClient.setQueryData([props.key, props.data?.id], props.data)
+        return
+    }
+
+    if (props.type === 'add') {
+        queryClient.setQueryData([props.id], old => [props.resdata , ...old])
+        messageAlert("Амжилттай хадгалагдлаа");
+    } else if (props.type === 'edit') {
+        queryClient.setQueryData([props.id], old => [props.resdata, ...old.filter(item => item.id !== props.resdata?.id)])
+        messageAlert("Амжилттай хадгалагдлаа");
+    } else if (props.type === "delete") {
+        queryClient.setQueryData([props.id], old => [ ...old.filter(item => item.id !== props.dataid)])
+        messageAlert("Амжилттай устгагдлаа");
+    }
+}
+
+export const useReFetch = (querykey, spec) =>{
+    queryClient.refetchQueries({ queryKey: [querykey, spec??undefined] },)
+    // messageAlert('Хүсэлт амжилттай')
+}
+
+export const queryData =(key, id) =>{
+    return queryClient.getQueryData([key, id??undefined])
+} 

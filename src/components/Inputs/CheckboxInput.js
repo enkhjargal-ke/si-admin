@@ -1,5 +1,5 @@
 import CheckboxComponent from "components/library/Checkbox";
-import { InputStyle } from "miscs/elements/Styles";
+import { InputStyle } from "utils/elements/Styles";
 import React from "react";
 import { Controller } from "react-hook-form";
 

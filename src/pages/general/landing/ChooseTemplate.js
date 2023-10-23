@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import ButtonComponent from 'components/library/Button';
-import { QueueAnimate } from 'components/custom/miscs/Animated';
+import { QueueAnimate } from 'components/custom/utils/Animated';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import request, { useReFetch } from 'miscs/request';
+import request, { useReFetch } from 'utils/request';
 import styled from 'styled-components';
-import Loading from 'miscs/Loading';
+import Loading from 'components/custom/Loading';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
@@ -60,7 +60,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                         <RxExternalLink />
                         Web Builder
                      </ButtonComponent>
-                     <ButtonComponent size="large" onClick={() => navigate(`webspaces/${data.id}`)} >
+                     <ButtonComponent size="large" onClick={() => navigate(`webspaces/${data.id}/mainsetting`)} >
                         <MdAdminPanelSettings /> Admin
                      </ButtonComponent>
                   </div>

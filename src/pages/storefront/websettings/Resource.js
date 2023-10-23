@@ -3,10 +3,10 @@ import { useParams } from "react-router-dom"
 import { PlusOutlined } from "@ant-design/icons"
 import TextInput from "components/Inputs/TextInput"
 import SelectInput from "components/Inputs/SelectInput"
-import request, { afterSuccess } from "miscs/request"
+import request, { afterSuccess } from "utils/request"
 import { CheckSubmit } from "./Index"
 import DeleteContent from "components/DeleteContent"
-import messageAlert from "miscs/MessageAlert";
+import messageAlert from "utils/MessageAlert";
 import { useMutation } from "@tanstack/react-query"
 import Button from "components/library/Button"
 import { useForm } from 'react-hook-form'

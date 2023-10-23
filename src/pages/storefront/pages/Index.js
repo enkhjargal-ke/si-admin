@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import request from 'miscs/request';
+import request from 'utils/request';
 import Header from 'components/layouts/Header';
 import TableComponent from 'components/Table';
 import ModalComp from 'components/library/Modal';

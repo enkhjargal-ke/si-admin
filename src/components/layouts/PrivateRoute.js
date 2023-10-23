@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import React from 'react';
-import { useAuth } from 'hooks/useAuth';
-import Loading from 'miscs/Loading';
+import { useAuth } from 'contexts/useAuth';
+import Loading from 'components/custom/Loading';
 
 const PrivateRoute = ({ toSign }) => {
     const { isAuthenticated, isLoading } = useAuth();

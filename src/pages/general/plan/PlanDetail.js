@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import SubscriptionActivate from './SubscriptionActivate';
 import ModalComp from 'components/library/Modal';
-import { WrapperBox, ButtonStyle } from 'miscs/elements/Styles';
-import messageAlert from 'miscs/MessageAlert';
+import { WrapperBox, ButtonStyle } from 'utils/elements/Styles';
+import messageAlert from 'utils/MessageAlert';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { IoIosCheckmarkCircle } from 'react-icons/io';
 import { BiTimeFive } from 'react-icons/bi';
-import useSearchParams from 'miscs/CustomSearchParams';
+import useSearchParams from 'utils/hooks/CustomSearchParams';
 import Skeleton from 'components/custom/Skeleton';
-import { getThemeSettings } from 'miscs/themeSettings';
+import { getThemeSettings } from 'utils/config/themeSettings';
 import ButtonComponent from 'components/library/Button';
-import request from 'miscs/request';
+import request from 'utils/request';
 import { Slider, ConfigProvider } from 'antd';
 import styled from 'styled-components';
 

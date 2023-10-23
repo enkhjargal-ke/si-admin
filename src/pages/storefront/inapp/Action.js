@@ -3,14 +3,14 @@ import { useForm } from 'react-hook-form';
 import TextInput from 'components/Inputs/TextInput';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
-import { actionTypes } from 'miscs/enums';
+import { actionTypes } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
-import SetErrorToInput from 'miscs/setErroToInput';
+import SetErrorToInput from 'utils/setErroToInput';
 import SelectComp, { Option } from 'components/Inputs/SelectInput';
 import ButtonComponent from 'components/library/Button';
 import DateInput from 'components/Inputs/DateInput';
 import { usePages } from '../pages/Index';
-import request, { afterSuccess } from 'miscs/request';
+import request, { afterSuccess } from 'utils/request';
 
 const initial = { name: '', status: 'inactive', pages: ['*'], startDate: null, endDate: null };
 const selectOptions = [

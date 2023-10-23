@@ -1,5 +1,5 @@
 import React from "react";
-import { useAuth } from "hooks/useAuth";
+import { useAuth } from "contexts/useAuth";
 import { useNavigate } from "react-router-dom";
 import NameLetter from "./NameLetter";
 import { CgProfile } from "react-icons/cg";

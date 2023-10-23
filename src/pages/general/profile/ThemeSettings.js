@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import theme from 'contexts/theme';
 import styled from 'styled-components';
-import { InputStyle } from 'miscs/elements/Styles';
+import { InputStyle } from 'utils/elements/Styles';
 import SwitchComponent from 'components/library/Switch';
 import { FaSun, FaMoon } from 'react-icons/fa';
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import Ripple from './miscs/Ripple';
+import Ripple from './utils/Ripple';
 
 const Tabs = ({ items, activeKey, onChange, className, fill }) => {
    const [activeBorder, setActiveBorder] = useState({ width: 0, offsetLeft: 0 });
@@ -51,8 +51,8 @@ const StyledTabs = styled.div`
       cursor: pointer;
       line-height: 46px;
       font-weight:  ${props=>props.theme.fontSemiBold};
-      font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.theme.lightTextColor};
+      font-size: ${(props) => props.theme.fs};
+      color: ${(props) => props.theme.textColor};
       user-select: none;
       display: flex;
       justify-content: center;
@@ -82,6 +82,6 @@ const ActiveBorder = styled.div`
    background-color: ${(props) => props.theme.mainColor};
    width: ${(props) => props.width}px;
    left: ${(props) => props.offsetLeft}px;
-   transition: all 0.2s ease;
+   transition: all 0.3s ease;
    border-radius: 3px 3px 0px 0px;
 `;

@@ -17,7 +17,7 @@ const WebList = ({ data, selected, navigate }) => {
             {data?.map((item, i) => {
                return (
                   <div
-                     onClick={() => Actions(`/webspaces/${item.id}`)}
+                     onClick={() => Actions(`/webspaces/${item.id}/mainsetting`)}
                      key={i}
                      className={`items ${item.id === selected.id ? `active` : ``}`}
                   >

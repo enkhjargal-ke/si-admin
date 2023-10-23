@@ -1,10 +1,9 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
-import { useParams, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useParams, NavLink, useNavigate } from 'react-router-dom';
 // import Ripple from 'components/custom/miscs/Ripple';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-// import groupBy from 'miscs/GroupBy';
 import ButtonComponent from 'components/library/Button';
 import { Star } from 'components/svgs';
 import SubMenu from './SubMenu';
@@ -49,21 +48,18 @@ export default LeftMenu;
 const MenuItems = ({ Data, storeid }) => {
    const subRef = useRef()
    const [ isActive, setIsActive ] = useState(false)
-   const location = useLocation();
-   const activeCollection = location.pathname.includes('collectiondata') && Data.path === 'collectiontype';
-   const activeForm = location.pathname.includes('formdata') && Data.path === 'formtype';
 
    const activeAction = (active) => {
-      setIsActive(active || activeCollection || activeForm)
-      return `menu_item ${active || activeCollection || activeForm ? 'active_item' : ''}`
+      setIsActive(active)
+      return `menu_item ${active ? 'active_item' : ''}`
    }
 
-   if (Data.name === 'Хянах самбар') return;
+   // if (Data.name === 'Хянах самбар') return;
 
    return (
       <StyledMenu isActive={isActive && !!Data.subMenu}>
          <NavLink
-            to={`/webspaces/${storeid}/${Data.path}`}
+            to={`/webspaces/${storeid}/${Data.path.replace("/*", "")}`}
             className={({ isActive }) => activeAction(isActive) }
             // end={Data.path === '' ? true : false}
          >

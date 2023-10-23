@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import * as Select from '@radix-ui/react-select';
 import styled, { keyframes } from 'styled-components';
 import { DownArrow } from './assets/svgs';
-import groupBy from 'miscs/GroupBy';
+import groupBy from 'utils/GroupBy';
 // import { styled } from '@stitches/react';
 // import { violet, mauve, blackA } from '@radix-ui/colors';
 // import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@radix-ui/react-icons';

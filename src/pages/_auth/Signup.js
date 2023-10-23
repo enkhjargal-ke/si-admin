@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { Container } from './Style';
-import { useAuth } from 'hooks/useAuth';
+import { useAuth } from 'contexts/useAuth';
 import { useForm } from 'react-hook-form';
-import SetErrorToInput from 'miscs/setErroToInput';
+import SetErrorToInput from 'utils/setErroToInput';
 import Button from 'components/library/Button';
 import InputPassword from 'components/Inputs/InputPassword';
 import TextInput from 'components/Inputs/TextInput';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import { useNavigate } from 'react-router-dom';
 import Confirm from './Confirm';
 import styled from 'styled-components';
-import { validEmail, validPhoneNum } from 'miscs/setErroToInput';
+import { validEmail, validPhoneNum } from 'utils/setErroToInput';
 import axios from 'axios';
 import { confirmHandle } from './Signin';
 

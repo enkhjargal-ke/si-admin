@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import GroupBy from 'miscs/GroupBy'
+import GroupBy from 'utils/GroupBy'
 import CheckboxInput from 'components/Inputs/CheckboxInput'
 // import CheckboxInput from 'components/library/Checkbox'
 import { IoMdArrowDropdown } from "react-icons/io"

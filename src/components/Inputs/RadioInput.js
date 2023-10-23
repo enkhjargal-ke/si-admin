@@ -1,7 +1,7 @@
 import React from "react";
 import { Radio, Space } from 'antd';
 import RadioComponent from "components/library/Radio";
-import { InputStyle } from "miscs/elements/Styles";
+import { InputStyle } from "utils/elements/Styles";
 
 const RadioInput = React.forwardRef(function Search(props, ref) {
     const [value, setValue] = React.useState(0);
