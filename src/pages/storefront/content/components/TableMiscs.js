@@ -44,8 +44,6 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
    const [search, setSearch] = useState({ active: false, value: '' });
    const [open, setOpen] = useState(false);
 
-   // console.log(columns, "-------->")
-
    const { data: categoryData = [], isFetching, refetch } = useQuery({
       queryKey: ['cdcategory', typeid],
       enabled: filterBody.type === ctypes.category,
@@ -362,6 +360,7 @@ const FActionStyle = styled.div`
 `;
 
 const TableHeader = styled.div`
+   flex-grow:1;
    display: flex;
    align-items: center;
    justify-content: space-between;
@@ -378,7 +377,7 @@ const TableHeader = styled.div`
          background-color:${(props) => props.theme.lightMainColor};
          color:${(props) => props.theme.mainColor};
          border: 1px solid ${(props) => props.theme.sectionBorderColor};
-         border-radius:5px;
+         border-radius:${(props) => props.theme.halfBorderRadius};
          font-weight: ${props=>props.theme.fontBold};
          user-select:none;
          font-size:11px;
@@ -402,7 +401,7 @@ const TableHeader = styled.div`
       // }
       .filter{
          border: none;
-         border-radius: 5px;
+         border-radius: ${(props) => props.theme.halfBorderRadius};
          box-shadow: 0px 0px 10px -8px;
          background-color:${(props) => props.theme.boxBackground};
          color:${(props) => props.theme.lightTextColor}
@@ -427,12 +426,12 @@ const TableHeader = styled.div`
          cursor:pointer;
          transition:all 0.3s ease;
          padding:15px;
-         border-radius: 5px;
+         border-radius: ${(props) => props.theme.halfBorderRadius};
          .input_search {
             width: 100%;
             transition:all 0.3s ease;
             border: none;
-            border-radius: 5px;
+            border-radius: ${(props) => props.theme.halfBorderRadius};
             box-shadow: 0px 0px 10px -8px;
             background-color:${(props) => props.theme.boxBackground};
             color:${(props) => props.theme.lightTextColor};
@@ -480,7 +479,7 @@ const TableHeader = styled.div`
             top: 100%;
             left: 0;
             width: 100%;
-            border-radius: 5px;
+            border-radius: ${(props) => props.theme.halfBorderRadius};
             padding: 5px;
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
             background: ${(props) => props.theme.boxBackground};

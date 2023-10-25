@@ -1,0 +1,4 @@
+export const qKey = Object.freeze({
+    ct:'collectiontype',
+    cd:'collectiondata'
+})

@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react'
 import ModalComp from 'components/library/Modal';
 import { useParams, useNavigate } from 'react-router-dom'
 import TableComponent from 'pages/storefront/content/components/Table';
+import { qKey } from 'utils/config/queryKeys';
 import DeleteContent from 'components/DeleteContent';
+import { ButtonStyle } from 'utils/elements/Styles';
 import request, { queryData } from 'utils/request';
 import TableMiscs from 'pages/storefront/content/components/TableMiscs';
 import CD, { tableAddition } from 'pages/storefront/content/components/assets/CD';
@@ -17,7 +19,7 @@ const initialSort = { fields: [{ field:'createdAt', order:'desc'}] }
 const initial = { data:[], isLoading:true, filters:[], isRefetch:false, pagination:{ size: 8, number: 1 }, sort: initialSort }
 
 // ** pagenation ajillahgui bgaa
-const index = () => {
+const CollectionData = ({ setCTActive }) => {
   const navigate = useNavigate()
   const { typeid, storeid } = useParams()
   const webData = queryData('web', storeid)
@@ -37,7 +39,7 @@ const index = () => {
 
   const { isSuccess, data = {} } = useQuery(
     {
-      queryKey: ['collectiontype', typeid],
+      queryKey: [qKey.ct, typeid],
       queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/collection/ct/getCt`, method: "post", body: {  _id: typeid } }),
       onSuccess: (data) =>{
         const exists = data?._source?.fields?.map((item, index) => ({
@@ -48,7 +50,7 @@ const index = () => {
     
         const addition = Object.keys(tableAddition).map((el)=>({
           ...tableAddition[el], 
-          dataIndex: tableAddition[el].key, visible:true, 
+          dataIndex: tableAddition[el].key, visible:false, 
           render: item => tableAddition[el].render?.(item) ?? item,
         }))
         
@@ -60,7 +62,7 @@ const index = () => {
 
   const { refetch, isRefetching, data: cddatas = [] } = useQuery(
     {
-      queryKey: ["collectiondata", typeid],
+      queryKey: [qKey.cd, typeid],
       enabled: isSuccess,
       onSuccess:(data) =>{
         handleCollectionData(data, false)
@@ -73,8 +75,6 @@ const index = () => {
         url: `/collection/cd/listCd`, 
         method: "post",  
         body: { ctId: typeid, ...tableData }, 
-          // filter -- values zowhon category deer ajillana
-          //** sort ni ajillahgui baina field uud deer */
       })
   })
 
@@ -97,7 +97,7 @@ const index = () => {
     if(tableData.isRefetch) refetch()
   },[tableData.isRefetch])
 
-  const handle = (cond, type, cddata) =>{
+  const handle = (cond, type, cddata) => {
 
     if(type === "to_builder"){
       window.open(`${window.urls.builder}/${storeid}?slug=/${data?._source?.name?.toLowerCase()}&type=page&collectionId=${cddata._id}`, '_blank')
@@ -129,18 +129,23 @@ const index = () => {
   return (
     <Container>
       <Header className="head_v2" initialLoad={!data?._source?.name && true} title={data?._source?.name ?? `...`} onClick={() =>handle(true, 'add')} btntext="Шинэ мэдээлэл оруулах" />
-
+      
       <div>
-          <TableMiscs 
-            typeid={typeid} 
-            columns={columns} 
-            setColumns={setColumns} 
-            childData={cddatas} 
-            handleCollectionData={handleCollectionData}
-            setTableData={setTableData}
-            tableData={tableData}
-            cdtable
-          />
+          <div className='table_header'>
+            <TableMiscs
+              typeid={typeid} 
+              columns={columns} 
+              setColumns={setColumns} 
+              childData={cddatas} 
+              handleCollectionData={handleCollectionData}
+              setTableData={setTableData}
+              tableData={tableData}
+              cdtable
+            />
+            {/* <h1 onClick={()=>setCTActive(prev=>!prev)}>collction</h1> */}
+            <ButtonStyle secondary className='v2' onClick={()=>setCTActive(prev=>!prev)}>Контент удирдах</ButtonStyle>
+          </div>
+         
 
           <TableComponent
             initialSort={initialSort}
@@ -170,11 +175,21 @@ const index = () => {
   )
 }
 
-export default index
+export default CollectionData
 
 const Container = styled.div`
+  .table_header{
+    display:flex;
+    // align-items:center;
+    gap:15px;
+    .v2{
+      padding:7px 20px;
+      border:1px solid ${props=>props.theme.sectionBorderColor};
+      border-radius:${(props) => props.theme.halfBorderRadius};
+    }
+  }
   .head_v2{
-    padding:5px 0px 34px 0px;
+    padding:5px 0px 30px 0px;
   }
 `
 

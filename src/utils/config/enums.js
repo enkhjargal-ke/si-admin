@@ -49,7 +49,7 @@ export const coretypes = Object.freeze({
 })
 
 import React, { lazy } from "react"
-const PushRoute = lazy(() => import("pages/storefront/content/collectiontype/PushRoute"));
+const PushRoute = lazy(() => import("pages/storefront/content/collectiondata/PushRoute"));
 
 //daraa hasaad tsegtsel
 export const CoreDynamic = Object.freeze({
@@ -58,6 +58,8 @@ export const CoreDynamic = Object.freeze({
       // mainpath: 'collectiontype',
       // fetchpath: '/collection/ct/listCt',
       // dynamicmenu: true,
+
+      // tabs hereggui // sub ch bas
       tabs: [
          { label: 'Контент удирдах', key: 'collectiontype' },
          { label: 'Контент оруулах', key: 'collectiondata' },

@@ -21,8 +21,9 @@ export const getThemeSettings = (darkMode) => {
         bgHover: darkMode ? "#192430" : "#f6fafe", //#e3e7ed - left menu bg
         bgHover2: darkMode ? "#3a3b3c" : "#e3e7ed", //#e3e7ed - left menu bg
         isDark:darkMode,
-        leftMenuWidth: 270,
+        leftMenuWidth: 285,
         topNavHeight: 42,
+        routeHeader: 60,
         LayoutGap: 13,
         containerPadding: 20,
         mainPadding: 56,
@@ -41,7 +42,7 @@ export const getThemeSettings = (darkMode) => {
         fs: '12px',
         fs2: '13px',
         fs3: '14px',
-        fs4: '18px',
+        fs4: '16px',
         fs5: '20px',
         fs6: '24px',
         xl: '30px',
@@ -192,6 +193,7 @@ export const GlobalStyles = createGlobalStyle`
     .ant-modal .ant-modal-content{
         border-radius: ${props => props.theme.halfBorderRadius};
         padding: 30px;
+        padding-top:20px;
         button.ant-modal-close{
             top: 15px;
             inset-inline-end: 15px;

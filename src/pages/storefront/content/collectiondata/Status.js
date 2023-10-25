@@ -1,14 +1,14 @@
 import React, { useMemo, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+// import { useNavigate, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 import { ctypes as cts } from 'utils/config/enums';
 import { BsDot } from 'react-icons/bs';
 import SelectInput, { Option } from 'components/library/Select';
-import { MdModeEditOutline } from 'react-icons/md';
+// import { MdModeEditOutline } from 'react-icons/md';
 // import { SiGooglesearchconsole } from 'react-icons/si';
 import { saveTypeAsset } from 'utils/config/enums';
 
-// type davhtsaj bolohgui 
+// type davhtsaj bolohgui
 const seoSetup = {
    title: {
       title: 'Гарчиг',
@@ -26,15 +26,15 @@ const seoSetup = {
 
 // const initialSeo = Object.keys(seoSetup).reduce((a,v)=>({ ...a, [v]:'' }), {})
 
-const Status = ({ data, handle, seo, setSeo, ct }) => {
-   const loc = useLocation();
-   const navigate = useNavigate();
+const Status = ({ data, seo, setSeo, ct }) => {
+   // const loc = useLocation();
+   // const navigate = useNavigate();
 
-   const pushModel = () => {
-      navigate(loc.pathname.replace(`/${handle}`, '').replace('collectiondata', 'collectiontype'));
-   };
+   // const pushModel = () => {
+   //    navigate(loc.pathname.replace(`/${handle}`, '').replace('collectiondata', 'collectiontype'));
+   // };
 
-   const SetupSeo = useMemo(() =>{
+   const SetupSeo = useMemo(() => {
       let newobject = {};
       Object.keys(seoSetup).forEach((item) => {
          let localarr = [];
@@ -46,26 +46,30 @@ const Status = ({ data, handle, seo, setSeo, ct }) => {
          //daraa collection collcectionData - oruulj ireed set leh
          newobject[item] = { ...seoSetup[item], options: localarr, value: localarr?.at(0)?.key };
       });
-      return newobject
-   },[ct?._id])
+      return newobject;
+   }, [ct?._id]);
 
    useEffect(() => {
-      let setState = {}
-      Object.keys(SetupSeo).forEach((item) => setState[item] = SetupSeo[item].value)
-      setSeo(setState)
+      let setState = {};
+      Object.keys(SetupSeo).forEach((item) => (setState[item] = SetupSeo[item].value));
+      setSeo(setState);
    }, [SetupSeo]);
 
    const onChange = (name, value) => {
-      setSeo(prev=>({...prev, [name]: value}))
-   }
+      setSeo((prev) => ({ ...prev, [name]: value }));
+   };
 
    return (
       <Container>
          <div className="contents">
+            {/* <div onClick={pushModel} className="edit_model">
+               <MdModeEditOutline /> Контент засварлах
+            </div> */}
             <StyleStatus {...saveTypeAsset[data?._source?.status ?? 'draft']}>
                <BsDot /> {saveTypeAsset[data?._source?.status ?? 'draft']?.statusText}
             </StyleStatus>
-            <div className="general_info">
+
+             <div className="general_info">
                <div className="title">Мэдээлэл</div>
                <div className="info">
                   <span className="field">Оруулсан</span>
@@ -76,6 +80,7 @@ const Status = ({ data, handle, seo, setSeo, ct }) => {
                   <span className="value">{data?._source?.updatedAt?.slice(0, 10) ?? 'Одоо'}</span>
                </div>
             </div>
+            
             <div className="general_info select_parent">
                <div className="title"> Google - SEO</div>
                {Object.keys(SetupSeo)?.map((item, ind) => {
@@ -83,12 +88,12 @@ const Status = ({ data, handle, seo, setSeo, ct }) => {
                      <div key={ind} className="item_list">
                         <div className="field">{SetupSeo[item].title}</div>
                         <SelectInput
-                           defaultstyle={true.toString()} 
+                           defaultstyle={true.toString()}
                            value={seo[item]}
-                           onChange={e=>onChange(item, e)}
-                           style={{ width: `60%`}}
+                           onChange={(e) => onChange(item, e)}
+                           style={{ width: `60%` }}
                            size="small"
-                         >
+                        >
                            {SetupSeo[item].options?.map((el, ind) => {
                               return (
                                  <Option key={ind} name={el.label} value={el.key}>
@@ -101,10 +106,6 @@ const Status = ({ data, handle, seo, setSeo, ct }) => {
                   );
                })}
             </div>
-
-            <div onClick={pushModel} className="edit_model">
-               <MdModeEditOutline /> Контент засварлах
-            </div>
          </div>
       </Container>
    );
@@ -114,9 +115,9 @@ export default Status;
 
 const Container = styled.div`
    grid-column: span 3 / auto;
-   .ant-select{
-      .ant-select-selector{
-         font-size:12px;
+   .ant-select {
+      .ant-select-selector {
+         font-size: 12px;
       }
    }
    max-width: 100%;
@@ -124,8 +125,8 @@ const Container = styled.div`
       display: flex;
       flex-direction: column;
       gap: 10px;
-      position:sticky;
-      top:80px;
+      position: sticky;
+      top: 80px;
       .select_parent {
          .item_list {
             padding-bottom: 16px;
@@ -146,13 +147,13 @@ const Container = styled.div`
             color: ${(props) => props.theme.lightTextColor};
             .field {
                color: ${(props) => props.theme.textColor};
-               font-weight:  ${props=>props.theme.fontSemiBold};
+               font-weight: ${(props) => props.theme.fontSemiBold};
             }
          }
          .title {
             text-transform: uppercase;
             font-size: 11px;
-            font-weight:  ${props=>props.theme.fontBold};
+            font-weight: ${(props) => props.theme.fontBold};
             color: ${(props) => props.theme.lightTextColor};
             margin-bottom: 16px;
             padding-bottom: 16px;
@@ -166,7 +167,7 @@ const Container = styled.div`
          border: 1px solid ${(props) => props.theme.sectionBorderColor};
          color: ${(props) => props.theme.mainColor};
          font-size: 12.3px;
-         font-weight:  ${props=>props.theme.fontBold};
+         font-weight: ${(props) => props.theme.fontBold};
          width: 100%;
          display: flex;
          align-items: center;
@@ -190,7 +191,7 @@ const StyleStatus = styled.span`
    border: 1px solid ${(props) => props.border};
    color: ${(props) => props.fontColor};
    font-size: 12.3px;
-   font-weight:  ${props=>props.theme.fontBold};
+   font-weight: ${(props) => props.theme.fontBold};
    width: 100%;
    display: flex;
    align-items: center;

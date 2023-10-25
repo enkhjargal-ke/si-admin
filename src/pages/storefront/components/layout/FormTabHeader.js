@@ -23,7 +23,7 @@ const StyledLabel = styled.div`
    gap:10px;
 `
 
-const CollectionTabHeader = ({ data }) => {
+const FormTabHeader = ({ data }) => {
    const { storeid, typeid, handle } = useParams();
    const navigate = useNavigate();
    const [current, setCurrent] = useState(data.path);
@@ -52,15 +52,14 @@ const CollectionTabHeader = ({ data }) => {
 
    return (
       <Container>
-         {typeid !== 'new' && !handle && <Tabs activeKey={current} 
-         items={data?.tabs.map(item=>({ ...item, labelRender: (item.key === "formdata") ? <CustomLabel count={countData} label={item.label} /> : undefined }))} 
-         onChange={onChange} />}
+         {typeid !== 'new' && !handle 
+         && <Tabs activeKey={current} items={data?.tabs.map(item=>({ ...item, labelRender: (item.key === "formdata") ? <CustomLabel count={countData} label={item.label} /> : undefined }))} onChange={onChange} />}
          <Outlet />
       </Container>
    );
 };
 
-export default CollectionTabHeader;
+export default FormTabHeader;
 
 const Container = styled.div`
    padding-top: 10px;

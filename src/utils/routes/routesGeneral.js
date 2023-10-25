@@ -1,4 +1,4 @@
-import { Dashboard, Premium } from 'components/svgs'
+import { Dashboard, Premium } from 'components/svgs/menu'
 
 export default [
     { name: 'Сайтууд', path: '', icon: Dashboard },

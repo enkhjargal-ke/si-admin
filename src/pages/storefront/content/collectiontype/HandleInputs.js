@@ -3,7 +3,7 @@ import TextInput from 'components/Inputs/TextInput'
 import { useForm } from "react-hook-form"
 import Button from 'components/library/Button';
 import { useMutation } from '@tanstack/react-query';
-import SwitchInput from 'components/Inputs/SwitchInput';
+// import SwitchInput from 'components/Inputs/SwitchInput';
 import request, { useReFetch } from 'utils/request';
 import React, { useEffect } from 'react'
 
@@ -28,7 +28,8 @@ const type = {
 };
 
 const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected }) => {
-   const { handleSubmit, control, setError, setValue, watch, reset } = useForm({ defaultValues: initial })
+   const { handleSubmit, control, setError,  reset } = useForm({ defaultValues: initial })
+   // setValue, watch,
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
@@ -44,7 +45,7 @@ const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected })
       reset(initial)
    }, [selected?.data?.label])
 
-   const state = watch()
+   // const state = watch()
 
    const selectName = (data) => {
       const filtered = dataSource.fields?.filter((item) => item.label !== selected?.data?.label);
@@ -111,10 +112,10 @@ const HandleCollection = ({ setModalOpen, dataSource, setDataSource, selected })
                placeholder="Талбарын нэр"
             />
 
-            <div className='required'>
+            {/* <div className='required'>
                <label htmlFor="req one_line">Зайлшгүй бөглөх талбар</label>
                <SwitchInput id="req" value={state.required} register={{ name: "required" }} onChange={setValue} />
-            </div>
+            </div> */}
 
             <div className='button_par'>
                <Button danger={selected.type === "delete"} loading={isLoading} htmlType="submit" type="primary">{selected.type === "delete" ? `Устгах` : `Хадгалах`}</Button>

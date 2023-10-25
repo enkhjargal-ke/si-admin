@@ -9,7 +9,7 @@ import { useParams, NavLink, useLocation } from 'react-router-dom';
 import { coretypes } from 'utils/config/enums';
 // import request from 'utils/request';
 // import Skeleton from 'components/custom/Skeleton';
-import { Design } from 'components/svgs';
+import { Design } from 'components/svgs/menu';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
 const SubLeftMenu = ({ data, subRef }) => {

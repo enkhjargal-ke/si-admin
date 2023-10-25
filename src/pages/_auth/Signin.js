@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { useAuth } from 'contexts/useAuth';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Siro } from '../../components/svgs'; //Signins
+import { Siro } from 'components/svgs/menu'; //Signins
 import { Container, Addition } from './Style';
 import { useForm } from 'react-hook-form';
 import Button from 'components/library/Button';
