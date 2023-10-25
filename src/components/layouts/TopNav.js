@@ -3,16 +3,17 @@ import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import PopoverComponent from 'components/custom/Popover';
 import { useAuth } from 'contexts/useAuth';
-import { getWebList, getWeb } from 'pages/general/components/useQueryFn';
+// import { getWebList, getWeb } from 'pages/general/components/useQueryFn';
 import { useThemeCtx } from 'contexts/theme';
 import { HiSun, HiMoon } from 'react-icons/hi2';
 import UserPopUp from './components/UserPopup';
 import Ripple from 'components/custom/utils/Ripple';
-import { MdKeyboardArrowDown } from 'react-icons/md';
-import WebList from './components/WebList';
+// import { MdKeyboardArrowDown } from 'react-icons/md';
+// import WebList from './components/WebList';
+// import Skeleton from 'components/custom/Skeleton';
+
 import { IoIosArrowDown } from 'react-icons/io';
 // import { Notification } from 'components/svgs';
-import Skeleton from 'components/custom/Skeleton';
 import NameLetter from './components/NameLetter';
 
 const TopNav = () => {
@@ -20,8 +21,8 @@ const TopNav = () => {
    const { darkMode, setDarkMode } = useThemeCtx();
    const { user } = useAuth();
    const { storeid } = useParams();
-   const { webData, isLoading } = getWeb({ storeid });
-   const { data: webs = [] } = getWebList();
+   // const { webData, isLoading } = getWeb({ storeid });
+   // const { data: webs = [] } = getWebList();
 
    return (
       <StyledTopNav>
@@ -31,14 +32,14 @@ const TopNav = () => {
                <img src="/img/siro.svg" />
             </div>
 
-            {storeid && (
+            {/* {storeid && (
                <PopoverComponent align="start" content={<WebList navigate={navigate} data={webs} selected={webData} />}>
                   <div className="menu_item webselect">
                      {isLoading ? <Skeleton width="70px" height="30px" /> : webData.name}
                      <MdKeyboardArrowDown />
                   </div>
                </PopoverComponent>
-            )}
+            )} */}
 
             {!storeid && (
                <div className="menu_item plan" onClick={()=>navigate('/plan')}>Багц сонгох</div>
@@ -56,7 +57,7 @@ const TopNav = () => {
 
             {/* <div className='notif'><Notification /></div> */}
             
-            <PopoverComponent align="end" content={<UserPopUp data={user} />}>
+            <PopoverComponent content={<UserPopUp data={user} />}>
                <div className="profile">
                   <NameLetter data={user} sm />
                   <div className="arrow">
@@ -154,18 +155,7 @@ const StyledTopNav = styled.div`
             object-fit: contain;
          }
       }
-      .webselect {
-         gap: 14px;
-         font-weight: ${(props) => props.theme.fontSemiBold};
-         color: ${(props) => props.theme.textColor};
-         &:hover {
-            background-color: ${(props) => props.theme.inputBackground};
-         }
-         svg {
-            color: ${(props) => props.theme.lightTextColor};
-            font-size: 18px;
-         }
-      }
+     
       .menu_item {
          font-weight: ${(props) => props.theme.fontSemiBold};
          padding: 0px 20px;

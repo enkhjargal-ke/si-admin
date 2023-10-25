@@ -3,15 +3,15 @@ import { Root, Trigger, Portal, Content, Arrow } from '@radix-ui/react-popover';
 import styled, { keyframes } from 'styled-components';
 
 const PopoverComponent = ({ content, children, ...props }) => {
-   const [value, setValue] = React.useState("");
+   // const [value, setValue] = React.useState("");
 
    return (
-      <Root open={value} onOpenChange={setValue}>
-         <Trigger asChild >
-            <div>{children ?? <button sizes="sm">Сонгох</button>}</div>
+      <Root >
+         <Trigger asChild>
+            {children ?? <button sizes="sm">Сонгох</button>}
          </Trigger>
          <Portal >
-            <PopoverContentStyle className={props.className} side="bottom" sideOffset={10} align={props.align??'left'}>
+            <PopoverContentStyle className={props.className} side={props.side??"bottom"} sideOffset={props.sideOffset??5} align={props.align??'end'}>
                <>{content} 
                <StyledArrow /></>
             </PopoverContentStyle>
@@ -43,7 +43,9 @@ const PopoverContentStyle = styled(Content)`
    background-color: ${props=>props.theme.boxBackground};
    // box-shadow: hsl(206 22% 7% / 35%) 0px 10px 38px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
    animation-duration: 250ms;
-   box-shadow: 0 2px 12px ${props=>props.theme.isDark?`rgba(255, 255, 255, 0.2)`:`rgba(0, 0, 0, 0.3)`} ;
+   // box-shadow: 0 2px 12px ${props=>props.theme.isDark?`rgba(255, 255, 255, 0.2)`:`rgba(0, 0, 0, 0.3)`} ;
+
+   box-shadow: var(--wsr-shadow30, 0 6px 6px 0 rgba(22, 45, 61, 0.06), 0 0 18px 0 rgba(22, 45, 61, 0.12));
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
    border:1px solid ${props=>props.theme.boxBackground} !important;
    border:none;

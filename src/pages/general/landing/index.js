@@ -24,11 +24,6 @@ import WebCreateAction from 'pages/general/landing/Action';
 import InputComponent from 'components/library/Input';
 // import InputComponent from "components/Inputs/TextInput"
 
-let arr = [];
-for (let i = 0; i < 6; i++) {
-   arr.push(i);
-}
-
 const Status = Object.freeze({
    ACTIVE: 'ACTIVE',
    INACTIVE: 'INACTIVE',
@@ -52,7 +47,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
    if (onlyList) {
       // return <div>Please update</div>
       return isLoading
-         ? arr?.map((ind) => <Skeleton key={ind} width="270px" height="270px" />)
+         ? <Skeleton range={6} width="100%" height="270px" />
          : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />);
    }
 
@@ -68,7 +63,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
          <QueueAnimate className="container store_list_parent" type="fadeInUp">
             {isLoading
-               ? arr?.map((ind) => <Skeleton key={ind} width="370px" height="320px" />)
+               ? <Skeleton range={6} width="100%" height="320px" />
                : Array.isArray(data)
                &&  searchWeb
                ? data?.filter(item=>item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
@@ -155,7 +150,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
             <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
                <div className={`img_par ${data.renderData?.mainconfig?.thumbnail?`img_par_padding`:``}`}>
                   {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-                  <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/placeholder.jpg'} alt="logo" />
+                  <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/assets/core/placeholder.jpg'} alt="logo" />
                   {!setSearch && (
                      <div className="hover_sector">
                         <QueueAnimate className="btns">

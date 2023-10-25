@@ -12,7 +12,7 @@ import LeftMenu from 'components/layouts/LeftMenu';
 import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'
 
-const Wrapper = ({ data, isStore }) => {
+const Wrapper = ({ data, main }) => {
    const { storeid } = useParams();
    const [, setCookie, removeCookie] = useCookies(['webid']);
    // const { webData, isLoading:statusLoad } = getWeb({ storeid })
@@ -36,19 +36,19 @@ const Wrapper = ({ data, isStore }) => {
    //     return <Navigate to={`/plan?webid=${storeid}&type=redirect`} />
    // }
 
-   if (statusLoad && isStore) return <Loading load={true} inside={true} />;
+   if (statusLoad && storeid) return <Loading load={true} inside={true} />;
 
-   if (!checkPlan?.id && !!isStore && !isError) {
+   if (!checkPlan?.id && !!storeid && !isError) {
       messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error');
       return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />;
    }
 
    return (
-      <AppWrapperStyle isStore={isStore}>
+      <AppWrapperStyle storeid={storeid} main={main}>
          <div className="container_main">
-            <TopNav />
+            { !storeid && <TopNav />}
             <div className="main_parent">
-               {isStore && <LeftMenu menuData={data} />}
+               {storeid && main && <LeftMenu menuData={data} />}
                <div className={`main_sector`}>
                   <Suspense fallback={<Loading load={true} inside={true} />}>
                      <Outlet />
@@ -67,18 +67,21 @@ const AppWrapperStyle = styled.div`
    justify-content: center;
    .container_main {
       width: 100%;
-      height: 100dvh;
+      height: ${props=>props.main?`100dvh`:`100%`};
       display: flex;
       flex-direction: column;
       .main_parent {
          display: flex;
-         height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+         height: calc(100dvh - ${(props) => props.storeid?0:props.theme.topNavHeight}px);
          .main_sector {
             position: relative;
-            width: ${(props) => (props.isStore ? `calc(100dvw - ${props.theme.leftMenuWidth}px)` : `100%`)};
-            padding: 0px ${(props) => props.isStore?props.theme.mainPadding:0}px;
-            height:fit-content;
-            max-height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+            width: ${(props) => (props.storeid && props.main ? `calc(100dvw - ${props.theme.leftMenuWidth}px)` : `100%`)};
+            padding: 0px ${(props) => props.storeid?props.theme.mainPadding:0}px;
+            // height:100dvh;
+            // max-height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+            // max-height:100dvh;
+            max-height:100%;
+            height:100%;
             overflow-y: scroll;
             #section2 {
                scroll-margin-top: 150px;
@@ -86,6 +89,9 @@ const AppWrapperStyle = styled.div`
             #section1 {
                scroll-margin-top: 100px;
             }
+         }
+         .main_embed{
+            width:100%;
          }
       }
    }

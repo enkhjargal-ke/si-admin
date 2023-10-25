@@ -11,7 +11,8 @@ export const LineText = styled.div`
 export const ButtonStyle = styled.button`
    letter-spacing: 0.15px;
    width: ${(props) => (props.full ? `100%` : props.width ? `${props.width}px` : `fit-content`)};
-   padding: 10px 20px;
+   padding: 10px 17px;
+   height:fit-content;
    font-weight:  ${props=>props.theme.fontSemiBold};
    max-height: 100%;
    cursor: pointer;
@@ -20,9 +21,14 @@ export const ButtonStyle = styled.button`
    text-transform: ${(props) => (props.uppercase ? 'uppercase' : '')};
    color: ${(props) => (props.secondary ? props.theme.mainColor : "#FFF")};
    border-radius: ${(props) => props.theme.borderRadius};
+   border-radius: 30px;
    border: 1px solid ${(props) => props.theme.mainColor};
    background: ${(props) => (props.secondary ? props.theme.boxBackground : props.theme.mainColor)};
    font-size: ${(props) => props.theme.fs2};
+   display:flex;
+   align-items:center;
+   justify-content:center;
+   gap:8px;
    svg {
       font-size: 20px;
    }
@@ -59,24 +65,24 @@ export const HeadTitle = styled.div`
    justify-content: space-between;
    align-items: center;
    gap:20px;
-   padding-top:24px;
-   padding-bottom:30px;
+   padding-top:30px;
+   padding-bottom:35px;
    transition: all 0.3s ease;
    .addition {
       display: flex;
       gap: 20px;
    }
-  
    .ant-btn {
       display: flex;
       align-items: center;
       font-weight:  ${props=>props.theme.fontSemiBold};
-      font-size: 13px;
-      padding-left:18px;
-      padding-right:18px;
+      letter-spacing:0.3px;
+      padding-top:16px !important;
+      padding-bottom:16px !important;
+      padding-left:17px;
+      padding-right:17px;
       .ant-btn-icon {
-         font-size: 16px;
-         // color:#fff;
+         font-size: 18px;
       }
    }
 
@@ -109,11 +115,13 @@ export const ContentParent = styled.div`
 
 export const WrapperBox = styled.div`
    padding: 5px 25px;
+   padding-bottom:20px;
    ${(props) => (props.padding ? `padding:${props.padding};` : ``)};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
    background: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   // overflow: hidden;
+   overflow: hidden;
+   margin-bottom:20px;
    .ant-table-row {
       cursor: pointer;
    }
@@ -134,6 +142,10 @@ export const WrapperBox = styled.div`
    }
    .center {
       text-align center;
+   }
+
+   .ant-pagination{
+      gap:8px;
    }
 
    .ant-table-thead {

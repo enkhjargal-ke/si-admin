@@ -13,6 +13,7 @@ const PaginationComp = ({ tableData, setTableData }) => {
    return (
       <Container>
          <Pagination
+            hideOnSinglePage
             pageSize={tableData?.pagination?.size}
             current={tableData?.pagination?.number}
             total={tableData?.pagination?.total}

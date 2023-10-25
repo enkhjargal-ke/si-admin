@@ -1,7 +1,22 @@
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 
-const Skeleton = ({ width, height }) => <StyledSkeleton width={width} height={height} />
+export const placeholder = (length) => {
+  let arr = [];
+  for (let i = 0; i < length??1; i++) {
+     arr.push(i);
+  }
+  return arr
+}
+
+const Skeleton = ({ range, width, height }) => {
+  if(range){
+    return placeholder(range).map(item=> <StyledSkeleton key={item} width={width} height={height} />)
+  }
+  return(
+    <StyledSkeleton width={width} height={height} />
+  )
+}
 
 export default Skeleton
 
@@ -19,4 +34,3 @@ const StyledSkeleton = styled.div`
     width:${props=>props.width??`100%`};
     height:${props=>props.height??`24px`};
 `
-

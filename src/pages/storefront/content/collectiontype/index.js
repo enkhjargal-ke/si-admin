@@ -1,41 +1,27 @@
 import Modal from 'components/library/Modal';
-import Header from 'components/layouts/Header';
-import { WrapperBox } from 'utils/elements/Styles';
 import React, { useEffect, useState } from 'react';
-import HandleCollection from 'pages/storefront/content/collectiontype/HandleCollection';
-// import { VscAdd } from 'react-icons/vsc';
+import { qKey } from 'utils/config/queryKeys';
 import { IoMdAdd } from 'react-icons/io';
+import { BiDotsHorizontalRounded } from 'react-icons/bi';
+import { ButtonStyle } from 'utils/elements/Styles';
 import SelectComponent from 'pages/storefront/content/collectiontype/SelectComponent';
 import styled from 'styled-components';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import request, { useReFetch } from 'utils/request';
-import { useParams, useNavigate } from 'react-router-dom';
-import { useLoad } from 'contexts/theme';
+import { useQuery } from '@tanstack/react-query';
+import { GoTrash } from 'react-icons/go';
+import { LuSettings } from 'react-icons/lu';
+import request from 'utils/request';
+import PopoverComponent from 'components/custom/Popover';
 import HandleContent from './HandleInputs';
-import Table from 'components/library/Table';
-import { ActionButtons } from 'components/TableActions';
-import { HeadTitle } from 'utils/elements/Styles';
-import { RiAddLine } from 'react-icons/ri';
-import { MdEdit } from 'react-icons/md';
-import { IoMdCheckmark } from 'react-icons/io';
-import Button from 'components/library/Button';
+import { useParams } from 'react-router-dom';
 import CT from 'pages/storefront/content/components/assets/CT';
-import AddCard from 'components/AddCard';
 
 const initial = { name: null, fields: [] };
 
-// bugdiin refetch hiiguigeer response body goo butsaah ***
 const CollectionType = () => {
-   const { useLoading } = useLoad();
-   const { typeid, storeid } = useParams();
+   const { typeid } = useParams();
 
-   const {
-      isLoading: loading,
-      isRefetching,
-      isSuccess,
-      data = {},
-   } = useQuery({
-      queryKey: ['collectiontype', typeid],
+   const { isRefetching, isSuccess, data } = useQuery({
+      queryKey: [qKey.ct, typeid],
       queryFn: () =>
          request({
             mainUrl: window.urls.mainservice,
@@ -43,54 +29,15 @@ const CollectionType = () => {
             method: 'post',
             body: { _id: typeid },
          }),
-      enabled: typeid !== 'new' && typeid !== 'fromMenu=true',
-   });
-
-   const navigate = useNavigate();
-
-   const resets = () => {
-      navigate(`/webspaces/${storeid}/content/collectiontype/new`);
-      setDataSource(initial);
-      setSelectedInp({ isOpen: false });
-   };
-
-   const { isLoading, mutate } = useMutation({
-      mutationFn: (body) =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: `/collection/ct/createCt`,
-            method: 'post',
-            body: body,
-         }),
-      onSuccess: () => {
-         useReFetch('collectiontype');
-         resets();
-      },
-      onSettled: () => useLoading(false),
    });
 
    const [dataSource, setDataSource] = useState(initial);
-   const [modalOpen, setModalOpen] = useState(false);
    const [selectedInp, setSelectedInp] = useState({ isOpen: false });
    const [typeModal, setTypeModal] = useState(false);
 
    useEffect(() => {
       setDataSource({ _id: data?._id, ...data?._source });
    }, [typeid, isSuccess, isRefetching]);
-
-   useEffect(() => {
-      if (typeid === 'fromMenu=true') {
-         resets();
-         setModalOpen(true);
-      }
-   }, [typeid]);
-
-   const selectName = (data, edit) => {
-      setDataSource((prev) => ({ name: data.name, fields: prev?.fields || [] }));
-      setModalOpen(false);
-      if (edit) return;
-      setSelectedInp({ isOpen: true, type: 'add' });
-   };
 
    const handle = (cond, type, data) => {
       if (type === 'delete' && !data.key) {
@@ -103,40 +50,34 @@ const CollectionType = () => {
       }
    };
 
-   const SubmitHandle = () => {
-      useLoading(true);
-      const newObj = {
-         name: dataSource.name,
-         fields: dataSource.fields.map((item, index) => ({
-            required: item.required,
-            order: index + 1,
-            label: item.label,
-            type: item.type,
-         })), // order - iig daraa zasna index + 1 iig
-      };
-      mutate(newObj);
-   };
-
-   if (typeid !== 'new' && loading) return <Header initialLoad />;
-
    return (
       <Container>
-         {dataSource.name ? (
-            <ExistParent setModalOpen={setModalOpen} typeid={typeid} SubmitHandle={SubmitHandle} dataSource={dataSource} handle={handle} />
-         ) : (
-            <BlankComponent isLoading={isLoading} setModalOpen={setModalOpen} />
-         )}
+         <div className="items_parent">
+            {dataSource?.fields?.map((item, ind) => {
+               return (
+                  <div key={ind} className="list_items">
+                     <div onClick={() => handle(true, 'edit', item)} className="item">
+                        <div className="icon_image">
+                           <img src={CT[item.type]?.icon} alt="icon" />
+                        </div>
+                        <div className="one_line name">{item.label} </div>
+                     </div>
+                     <PopoverComponent side="left" align="center" content={<Actions data={item} action={handle} />}>
+                        <div className="action">
+                           <BiDotsHorizontalRounded />
+                        </div>
+                     </PopoverComponent>
+                  </div>
+               );
+            })}
+         </div>
 
-         <Modal
-            destroyOnClose={true}
-            title="Контент удирдах"
-            width={500}
-            open={modalOpen}
-            onCancel={() => setModalOpen(false)}
-            footer={null}
-         >
-            <HandleCollection storeid={storeid} selected={dataSource} selectName={selectName} />
-         </Modal>
+         <div className="footer">
+            <ButtonStyle onClick={() => handle(true, 'add')} className="v2">
+               <IoMdAdd />
+               Төрөл нэмэх
+            </ButtonStyle>
+         </div>
 
          <Modal
             title={dataSource.name}
@@ -168,6 +109,83 @@ const CollectionType = () => {
 
 export default CollectionType;
 
+const Container = styled.div`
+   height: calc(100% - ${(props) => props.theme.routeHeader}px);
+   .items_parent {
+      height: calc(100% - ${(props) => props.theme.routeHeader + 20}px);
+      overflow-y: scroll;
+      .list_items {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 15px;
+         padding: 15px 25px;
+         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+         cursor: pointer;
+         .item {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            max-width: 80%;
+            gap: 15px;
+            .icon_image {
+               img {
+                  width: 30px;
+               }
+            }
+            .name {
+               width: 80%;
+               max-width: 80%;
+               font-size: ${(props) => props.theme.fs2};
+            }
+         }
+         .action {
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 2;
+            height: 30px;
+            width: 30px;
+            display: flex;
+            color: ${(props) => props.theme.lightTextColor};
+            align-items: center;
+            justify-content: center;
+            svg {
+               font-size: 18px;
+            }
+         }
+         &:hover {
+            background-color: ${(props) => props.theme.lightMainColor};
+            .action {
+               background-color: ${(props) => props.theme.boxBackground};
+               &:hover {
+                  background-color: ${(props) => props.theme.mainColor};
+                  svg {
+                     color: #fff;
+                  }
+               }
+            }
+         }
+      }
+   }
+   .footer {
+      border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0px 20px;
+      height: ${(props) => props.theme.routeHeader + 10}px;
+      .v2 {
+         padding-top: 8px;
+         padding-bottom: 8px;
+         svg {
+            font-size: 18px;
+         }
+      }
+   }
+`;
+
 const ModalHeader = styled.div`
    display: flex;
    align-items: center;
@@ -177,152 +195,40 @@ const ModalHeader = styled.div`
    }
 `;
 
-const ExistParent = ({ handle, dataSource, SubmitHandle, setModalOpen, typeid }) => {
+const Actions = ({ data, action }) => {
    return (
-      <ExistComponent>
-         <HeadTitle className="header_v2">
-            <div className="left">
-               <div className="text">{dataSource.name}</div>
-               <Button type="default" icon={<MdEdit />} onClick={() => setModalOpen(true)}>
-                  {' '}
-                  Засах
-               </Button>
-            </div>
-
-            <div className="right">
-               <Button className="add_field" type="default" icon={<RiAddLine />} onClick={() => handle(true, 'add', {})}>
-                  Шинэ талбар Нэмэх
-               </Button>
-               {typeid === 'new' && (
-                  <Button type="primary" icon={<IoMdCheckmark />} onClick={SubmitHandle}>
-                     {' '}
-                     Хадгалах
-                  </Button>
-               )}
-            </div>
-         </HeadTitle>
-
-         <WrapperBox>
-            <Table
-               dataSource={dataSource.fields}
-               columns={[...columns, { title: '', key: 'action', render: (data) => <ActionButtons data={data} handle={handle} /> }]}
-               pagination={false}
-               rowKey={(record) => record.key}
-            />
-         </WrapperBox>
-
-         <div onClick={() => handle(true, 'add', {})} className="add_btn">
-            <div className="svg">
-               <IoMdAdd />
-            </div>
-            <span className="text">Шинээр нэмэх</span>
+      <StyledAction>
+         <div className="items" onClick={() => action(true, 'edit', data)}>
+            <LuSettings />
+            Төрөл засах
          </div>
-      </ExistComponent>
+         <div className="items" onClick={() => action(true, 'delete', data)}>
+            <GoTrash />
+            Төрөл устгах
+         </div>
+      </StyledAction>
    );
 };
 
-const ExistComponent = styled.div`
-   .header_v2 {
-      padding: 5px 0px 34px 0px;
-      .left,
-      .right {
-         display: flex;
-         align-items: center;
-         gap: 15px;
-      }
-      .left {
-         button {
-            color: ${(props) => props.theme.lightTextColor};
-            svg {
-               color: ${(props) => props.theme.lightTextColor};
-            }
-         }
-      }
-      .right {
-         .add_field {
-            background-color: ${(props) => props.theme.lightMainColor};
-            color: ${(props) => props.theme.mainColor};
-            svg {
-               color: ${(props) => props.theme.mainColor};
-            }
-         }
-      }
-   }
-`;
-
-const BlankComponent = ({ setModalOpen, isLoading }) => {
-   return (
-      <>
-         <Header isLoading={isLoading} onClick={() => setModalOpen(true)} title="Шинээр үүсгэх" />
-         <AddCard action={() => setModalOpen(true)} height="270px" width="300px" />
-      </>
-   );
-};
-
-const Container = styled.div`
-   .add_btn {
-      border-radius: 0px 0px ${(props) => props.theme.halfBorderRadius} ${(props) => props.theme.halfBorderRadius};
-      background-color: ${(props) => props.theme.lightMainColor};
-      padding: 20px 30px;
+const StyledAction = styled.div`
+   padding: 14px 0px;
+   .items {
+      padding: 10px 24px;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 15px;
-      cursor: pointer;
-      .text {
-         color: ${(props) => props.theme.mainColor};
-         font-size: ${(props) => props.theme.fs2};
-         font-weight: ${(props) => props.theme.fontBold};
+      gap: 12px;
+      font-size: ${(props) => props.theme.fs2};
+      svg {
+         color: ${(props) => props.theme.lightTextColor};
+         font-size: 17px;
       }
-      .svg {
-         height: 2rem;
-         width: 2rem;
-         border-radius: 50%;
-         display: flex;
-         justify-content: center;
-         align-items: center;
+      &:hover {
+         color: ${(props) => props.theme.mainColor};
          background-color: ${(props) => props.theme.lightMainColor};
          svg {
-            font-size: 20px;
             color: ${(props) => props.theme.mainColor};
          }
       }
-   }
-`;
-
-const columns = [
-   {
-      title: 'Нэр',
-      dataIndex: 'label',
-      key: 'label',
-      render: (item, data) => {
-         return (
-            <Render>
-               <img src={CT[data.type]?.icon} alt="icon" />
-               {item}
-            </Render>
-         );
-      },
-   },
-   {
-      title: 'Төрөл',
-      dataIndex: 'type',
-      key: 'type',
-   },
-   {
-      title: 'Заавал бөглөх',
-      dataIndex: 'required',
-      key: 'required',
-      render: (item) => {
-         return <Render>{item ? `Тийм` : `Үгүй`}</Render>;
-      },
-   },
-];
-
-const Render = styled.div`
-   display: flex;
-   align-items: center;
-   gap: 15px;
-   img {
-      width: 33px;
    }
 `;

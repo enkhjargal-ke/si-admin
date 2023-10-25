@@ -1,114 +1,97 @@
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import TextInput from 'components/Inputs/TextInput';
 import { useForm } from 'react-hook-form';
 import Button from 'components/library/Button';
-import React, { useEffect, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
+import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import { useNavigate } from 'react-router-dom';
-import ModalComp from 'components/library/Modal';
 import DeleteContent from 'components/DeleteContent';
+import { actionTypes } from 'utils/config/enums';
 
 const initial = { name: '' };
 
-const HandleCollection = ({ selectName, selected, storeid }) => {
+export const atype = {
+   add: {
+      url: 'createCt',
+   },
+   edit: {
+      url: 'updateCt',
+   },
+   delete: {
+      url: 'deleteCt',
+   },
+};
+
+const HandleCollection = ({ selected, setSelected }) => {
    const navigate = useNavigate();
-   const {
-      handleSubmit,
-      control,
-      formState: { errors },
-      watch,
-      reset,
-   } = useForm({
+
+   const { handleSubmit, control, reset } = useForm({
       defaultValues: initial,
+      mode: 'all',
    });
+
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.mainservice,
-            url: `/collection/ct/${body.url}`,
-            method: body.method,
-            body: body.data,
+            url: `/collection/ct/${atype[selected.type]?.url}`,
+            method: actionTypes[selected.type].method,
+            body: { ...body, _id: selected?.data?._id },
          }),
+      onSuccess: (resdata) => {
+         useReFetch(qKey.ct);
+         setSelected({ isOpen: false });
+         if (selected.type === 'add') {
+            navigate(`collectiondata/${resdata._id}`);
+            return;
+         }
+      },
    });
 
-   const state = watch();
-
    useEffect(() => {
-      if (selected.name) return reset({ name: selected.name });
-   }, [selected.name]);
-
-   const subhandle = (passData) => {
-      if (selected._id) {
-         mutate(
-            { ...passData, data: { ...passData.data, _id: selected._id } },
-            {
-               onSuccess: () => {
-                  useReFetch('collectiontype');
-                  setConfirm(false);
-                  selectName(passData.data, true);
-                  navigate(`/webspaces/${storeid}/content/collectiontype/new`);
-               },
-            }
-         );
-      } else {
-         selectName(passData.data, selected?.name);
+      if (selected.type === 'edit') {
+         reset({ name: selected?.data?._source?.name });
       }
+   }, []);
+
+   const subhandle = (inputdata) => {
+      mutate({ ...inputdata });
    };
 
-   const [confirm, setConfirm] = useState(false);
-
-   const handle = () => {
-      subhandle({ url: 'deleteCt', method: 'delete', data: {} });
-   };
+   if (selected.type === 'delete') return <DeleteContent handle={()=>subhandle({})} modal={(e) => setSelected({ isOpen: e })} isLoading={isLoading} />;
 
    return (
       <Container>
-         <form onSubmit={handleSubmit((e) => subhandle({ url: 'updateCt', method: 'put', data: e }))}>
+         <form onSubmit={handleSubmit(subhandle)}>
             <TextInput
                name="name"
                label="Контентийн нэр"
                control={control}
-               // rules={{
-               //    required: 'Контентийн нэр',
-               //    pattern: { value: /^[a-z]{3,15}$/, 
-               //    message: 'Зөвхөн жижиг энгийн англи текст ашиглана зай авалгүйгээр мөн үсэгний урт 3-15ийн хооронд байх' 
-               //    },
-               // }}
                rules={{
                   required: 'Контентийн нэр ээ оруулна уу',
-                  maxLength:{
-                     value:15,
-                     message:'Үсэгний урт 15-аас ихгүй байх'
+                  maxLength: {
+                     value: 15,
+                     message: 'Үсэгний урт 15-аас ихгүй байх',
                   },
-                  minLength:{
-                     value:3,
-                     message:'Үсэгний урт 3-аас багагүй байх'
+                  minLength: {
+                     value: 3,
+                     message: 'Үсэгний урт 3-аас багагүй байх',
                   },
                   pattern: {
                      value: /^[a-z0-9]+$/,
                      message: 'Зөвхөн жижиг энгийн англи текст болон тоо ашиглана зай авалгүйгээр мөн үсэгний урт 3-15ийн хооронд байх',
                   },
                }}
-               value={state?.name}
-               error={errors.name}
+               // value={state?.name}
+               // error={errors.name}
                placeholder="Контентийн нэр"
             />
 
-            <ModalComp title="Мэдээлэл устгах" open={confirm} onCancel={() => setConfirm(false)}>
-               <DeleteContent handle={handle} modal={setConfirm} isLoading={isLoading} />
-            </ModalComp>
-
             <div className="button_par">
-               {selected._id ? (
-                  <Button onClick={() => setConfirm(true)} loading={isLoading} htmlType="button" danger>
-                     Устгах
-                  </Button>
-               ) : (
-                  <div />
-               )}
                <Button loading={isLoading} htmlType="submit">
-                  Хадгалах
+                  {actionTypes[selected.type].button_text}
                </Button>
             </div>
          </form>
@@ -123,6 +106,6 @@ const Container = styled.div`
    .button_par {
       padding-top: 20px;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
    }
 `;

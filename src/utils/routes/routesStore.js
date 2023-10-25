@@ -1,9 +1,8 @@
 import React from "react"
 import { CoreDynamic, coretypes } from "utils/config/enums"  
-import {  Media, Settings, Storage, Form, Dashboard } from 'components/svgs'
+import {  Media, Settings, Storage, Form, Dashboard } from 'components/svgs/menu'
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
-const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index"));
-const CollectionData = React.lazy(() => import("pages/storefront/content/collectiondata/index"));
+// const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan 
 const FormType = React.lazy(() => import("pages/storefront/form/formtype"));
 const FormData = React.lazy(() => import("pages/storefront/form/formdata"));
 const MediaLibrary = React.lazy(() => import("pages/storefront/MediaLibrary"));
@@ -45,6 +44,10 @@ export default [
     },
 ]
 
+
+// const CollectionData = React.lazy(() => import("pages/storefront/content/collectiondata/index"));
+const CollectionData = React.lazy(() => import("pages/storefront/content/ActionHome"));
+
 export const content = [
     { name: 'Контент', path: '', Component:Content },
     {  name: 'Контент бэлдэх', hide:true, path: 'collectiondata',
@@ -55,14 +58,14 @@ export const content = [
         { name: '#', path: ':typeid/:handle',  Component:HandleContent },
     ]
     },
-    {
-        name: 'Контент удирдах', path: 'collectiontype', icon:Storage,
-        ...CoreDynamic[coretypes.ct],
-        subMenu: [
-            {...CoreDynamic[coretypes.ct].sub},
-            { name: '#', path: ':typeid', Component:CollectionType },
-        ]
-    },
+    // {
+    //     name: 'Контент удирдах', path: 'collectiontype', icon:Storage,
+    //     ...CoreDynamic[coretypes.ct],
+    //     subMenu: [
+    //         {...CoreDynamic[coretypes.ct].sub},
+    //         { name: '#', path: ':typeid', Component:CollectionType },
+    //     ]
+    // },
 ]
 
 export const forms = [

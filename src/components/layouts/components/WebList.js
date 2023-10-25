@@ -22,7 +22,7 @@ const WebList = ({ data, selected, navigate }) => {
                      className={`items ${item.id === selected.id ? `active` : ``}`}
                   >
                      <div className="image">
-                        <img src={item.renderData?.mainconfig?.thumbnail ?? '/placeholder.jpg'} alt="logo" />
+                        <img src={item.renderData?.mainconfig?.thumbnail ?? '/assets/core/placeholder.jpg'} alt="logo" />
                      </div>
                      <div className="mainsector">
                         <div className="title">{item.name}</div>

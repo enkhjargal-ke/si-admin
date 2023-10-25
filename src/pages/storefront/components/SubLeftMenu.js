@@ -2,16 +2,18 @@ import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { BsDot } from 'react-icons/bs';
 import { RiAddLine } from 'react-icons/ri';
-import Ripple from 'components/custom/utils/Ripple'
-// import WebStatus from './WebStatus';
+import { AiFillThunderbolt } from 'react-icons/ai';
+import { RxExternalLink } from 'react-icons/rx';
+import Ripple from 'components/custom/miscs/Ripple'
+import WebStatus from './WebStatus';
 import { useParams, NavLink, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { coretypes } from 'utils/config/enums';
-import request from 'utils/request';
+import { coretypes } from 'miscs/enums';
+import request from 'miscs/request';
 import Skeleton from 'components/custom/Skeleton';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
-const MenuList = ({ data }) => {
+const SubLeftMenu = ({ data }) => {
    const { storeid } = useParams();
    const [menuData, setMenuData] = useState({});
 
@@ -54,7 +56,7 @@ const MenuList = ({ data }) => {
    );
 };
 
-export default MenuList;
+export default SubLeftMenu;
 
 const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
    const { typeid } = useParams();
@@ -93,19 +95,19 @@ const MenuItems = ({ Data, parentPath, storeid, parentdata }) => {
       );
    }
 
-   // if (Data.push) {
-   //    return (
-   //       <WebStatus>
-   //          <div className="menu_item menu_item_uniq" onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
-   //             <div className="item">
-   //                <AiFillThunderbolt />
-   //                <span className="text">{Data.name}</span>
-   //             </div>
-   //             <RxExternalLink />
-   //          </div>
-   //       </WebStatus>
-   //    );
-   // }
+   if (Data.push) {
+      return (
+         <WebStatus>
+            <div className="menu_item menu_item_uniq" onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
+               <div className="item">
+                  <AiFillThunderbolt />
+                  <span className="text">{Data.name}</span>
+               </div>
+               <RxExternalLink />
+            </div>
+         </WebStatus>
+      );
+   }
 
    return (
       <NavLink

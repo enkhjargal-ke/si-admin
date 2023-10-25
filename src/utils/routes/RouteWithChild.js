@@ -1,20 +1,20 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
-import MenuList from 'pages/storefront/components/MenuList';
-import CollectionTabHeader from 'pages/storefront/content/components/CollectionTabHeader';
+import FormTabHeader from 'pages/storefront/components/layout/FormTabHeader';
+import ContentWrapper from 'pages/storefront/components/layout/ContentWrapper';
 // import styled from 'styled-components';
 
-const RouteWithChild = ({ data }) => {
+const RouteWithChild = ({ data, isContent }) => {
    return (
       <Routes>
          {/* <Route path="" element={<ContentComponent />}> */}
             {data.map((El, ind) => {
                if (El.subMenu) {
                   return (
-                     <Route key={ind} path={El.path} element={<CollectionTabHeader data={El} />}>
+                     <Route key={ind} path={El.path} element={isContent ? <ContentWrapper /> : <FormTabHeader data={El} isContent={isContent} />}>
                         {El.subMenu?.map((Item, ind) => {
                            return (
-                              // <Route key={ind} path="" element={<CollectionTabHeader data={El}  />}>
+                              // <Route key={ind} path="" element={<FormTabHeader data={El}  />}>
                                  <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />
                               // </Route>
                            );
@@ -34,30 +34,3 @@ const RouteWithChild = ({ data }) => {
 };
 
 export default RouteWithChild;
-
-// const ContentComponent = ({ data }) => {
-//    // if(hideHead){
-//       // return <Outlet />
-//    // }
-//    return <CollectionTabHeader data={data} />
-// };
-
-
-// const ContentComponent = ({ data }) => {
-//    return(
-//       <StyledComponent>
-//          <MenuList data={data} />
-//          <div className='child_sector'>
-//             <Outlet />
-//          </div>
-//       </StyledComponent>
-//    )
-// };
-
-// const StyledComponent = styled.div`
-//    display:flex;
-//    .child_sector{
-//       flex-grow:1;
-//       padding:0px 30px;
-//    }
-// `

@@ -4,7 +4,8 @@ import styled from 'styled-components';
 import messageAlert from 'utils/MessageAlert';
 // import { useLoad } from 'contexts/theme';
 import { WrapperBox, HeadTitle } from 'utils/elements/Styles';
-import { MdOutlineKeyboardBackspace } from 'react-icons/md';
+import { qKey } from 'utils/config/queryKeys';
+// import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
@@ -72,7 +73,7 @@ const HandleContent = () => {
    });
 
    const { data, isFetched } = useQuery({
-      queryKey: ['collectiontype', typeid],
+      queryKey: [qKey.ct, typeid],
       queryFn: () =>
          request({
             mainUrl: window.urls.mainservice,
@@ -88,7 +89,7 @@ const HandleContent = () => {
       isSuccess,
       refetch
    } = useQuery({
-      queryKey: ['collectiondata', handle],
+      queryKey: [qKey.cd, handle],
       enabled: handle !== 'create' && isFetched,
       queryFn: () =>
          request({
@@ -108,7 +109,6 @@ const HandleContent = () => {
          Object.keys(seoObj).forEach(item=> seoObj[item] === '' || !seoObj[item] ? delete seoObj[item] : item)
          setSeo(prev=>({ ...prev, ...seoObj }))
       }
-      // ustgagdsan type deerh data irj biagaa
       let object = final;
       collectiondata?._source?.data?.filter(items=>!!Object.keys(final).find(item=>item === items.key))?.forEach((el) => (object[el.key] = el.value[el.type]));
       reset(object);
@@ -141,7 +141,7 @@ const HandleContent = () => {
          }
          mutate(body, {
             onSuccess: () => {
-               useReFetch('collectiondata', typeid);
+               useReFetch(qKey.cd, typeid);
                useReFetch('cdcategory', typeid);
                // navigate(-1)
                // navigate(`/webspaces/${storeid}/collectiondata/${typeid}/${res._id}`);
@@ -167,9 +167,9 @@ const HandleContent = () => {
    return (
       <Container>
          <FixedHead fixed={false}>
-            <div onClick={() => navigate(-1)} className="back_head">
+            {/* <div onClick={() => navigate(-1)} className="back_head">
                <MdOutlineKeyboardBackspace /> Буцах
-            </div>
+            </div> */}
 
             <HeadTitle className='main_head'>
                <div className="text">Мэдээлэл</div>
@@ -233,7 +233,7 @@ const HandleContent = () => {
                   );
                })}
             </WrapperBox>
-            <Status data={collectiondata} handle={handle} seo={seo} setSeo={setSeo} ct={data} />
+            <Status data={collectiondata} seo={seo} setSeo={setSeo} ct={data} />
          </div>
       </Container>
    );

@@ -13,6 +13,26 @@ import routesGeneral from 'utils/routes/routesGeneral';
 import RoutesStore from 'utils/routes/routesStore';
 import NotFound from 'components/custom/404';
 
+const StoreRoute = ({ path, main }) => {
+   return (
+      <Route path={path} element={<Wrapper data={RoutesStore} main={main} />}>
+         {RoutesStore.map((El, ind) => {
+            return El.subMenu ? (
+               <Route key={ind} path={El.path} element={<ChildWrap />}>
+                  {El.subMenu?.map((Item, ind) => {
+                     if (Item.push) return;
+                     return <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />;
+                  })}
+               </Route>
+            ) : (
+               <Route path={El.path} key={ind} element={El.Component ? <El.Component {...El} /> : null} />
+            );
+         })}
+         <Route path="profile" element={<ProfilePage />} />
+      </Route>
+   );
+};
+
 const MainRoutes = () => {
    return (
       <Routes>
@@ -22,21 +42,6 @@ const MainRoutes = () => {
                <Route path="/plan" element={<Plan />} />
                <Route path="/profile" element={<ProfilePage />} />
             </Route>
-            <Route path="/webspaces/:storeid" element={<Wrapper isStore data={RoutesStore} />}>
-               {RoutesStore.map((El, ind) => {
-                  return El.subMenu ? (
-                     <Route key={ind} path={El.path} element={<ChildWrap />}>
-                        {El.subMenu?.map((Item, ind) => {
-                           if (Item.push) return;
-                           return <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />;
-                        })}
-                     </Route>
-                  ) : (
-                     <Route path={El.path} key={ind} element={El.Component ? <El.Component {...El} /> : null} />
-                  )
-               })}
-               <Route path="profile" element={<ProfilePage />} />
-            </Route>
          </Route>
 
          <Route path="/" element={<PrivateRoute />}>
@@ -44,6 +49,10 @@ const MainRoutes = () => {
             <Route path="/Signup" element={<Signup />} />
             <Route path="/changepassword" element={<ChangePasswordPage />} />
          </Route>
+         {StoreRoute({ path: '/webspaces/:storeid', main: true })}
+         {StoreRoute({ path: '/store/:storeid' })}
+         {/* <StoreRoute path="/webspaces/:storeid" /> */}
+         {/* <StoreRoute path="/webss/:storeid" /> */}
 
          <Route path="*" element={<NotFound />} />
       </Routes>

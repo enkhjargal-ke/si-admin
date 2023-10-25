@@ -35,7 +35,7 @@ const SubscriptionActivate = ({ data }) => {
             errorLevel="M"
             value="https://www.admin.siro.mn/plan"
             iconSize={50}
-            icon="https://www.admin.siro.mn/img/siro.svg"
+            // icon="https://www.admin.siro.mn/img/siro.svg"
          />
 
          <div className="footer">
