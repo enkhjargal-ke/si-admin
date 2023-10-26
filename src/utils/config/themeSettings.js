@@ -68,6 +68,7 @@ export const GlobalStyles = createGlobalStyle`
     *::before,
     *::after {
         box-sizing: border-box;
+        scroll-behavior: smooth;
     }
     html, body {
         font-size: ${props => props.theme.fs};

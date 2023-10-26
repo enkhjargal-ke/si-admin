@@ -57,6 +57,10 @@ const HandleCollection = ({ selected, setSelected }) => {
    }, []);
 
    const subhandle = (inputdata) => {
+      if(selected.type === "add"){
+         mutate({ ...inputdata, fields:[]});
+         return
+      }
       mutate({ ...inputdata });
    };
 

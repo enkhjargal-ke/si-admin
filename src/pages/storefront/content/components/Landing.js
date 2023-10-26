@@ -21,7 +21,7 @@ const CardHome = ({ resdata, isLoading, setSelected, render }) => {
          {!isLoading && !resdata?.length && (
             <div className="empty">
                <CollectionAdd />
-               <div className="message">
+               <div onClick={()=>setSelected({ isOpen:true, type:'add' })} className="message">
                   <IoAddOutline />
                   Анхны {render?.title.toLowerCase()} үүсгэх
                </div>
@@ -59,12 +59,14 @@ const Actions = ({ data, setSelected, render }) => {
 
    return (
       <StyledAction>
-         {render?.type !== "form" && <div className="items" onClick={() => navigate(`collectiondata/${data._id}`)}>
-            <HiArrowsPointingOut /> Контент нээх
-         </div>}
+         <div className="items" onClick={() => navigate(`${render.navUrl}/${data._id}`)}>
+            <HiArrowsPointingOut /> {render?.title} нээх
+         </div>
+
          <div className="items" onClick={() => setSelected({ isOpen: true, type: 'edit', data: data })}>
             <LuSettings /> {render?.title} засах
          </div>
+         
          <div className="items" onClick={() => setSelected({ isOpen: true, type: 'delete', data: data })}>
             <GoTrash />
             {render?.title} устгах

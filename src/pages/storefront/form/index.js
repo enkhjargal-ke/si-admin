@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Header from 'components/layouts/Header';
+import { qKey } from 'utils/config/queryKeys';
 import Landing from "pages/storefront/content/components/Landing"
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
+import ModalComp from 'components/library/Modal';
 import request from 'utils/request';
+import HandleForm from './formtype/HandleForm';
 import { StyledContent } from '../content';
 
 // import request from 'utils/request';
@@ -15,9 +18,10 @@ const render = {
 }
 
 const DynamicForms = ({ name }) => {
-   const navigate = useNavigate();
+   // const navigate = useNavigate();
+   const [ selected, setSelected ] = useState({ isOpen: false, type: 'add', data: undefined });
    const {  data: resdata, isLoading } = useQuery({
-      queryKey: ['formtype'],
+      queryKey: [qKey.ft],
       // enabled: !!'formtype',
       queryFn: () =>
          request({
@@ -28,15 +32,13 @@ const DynamicForms = ({ name }) => {
          }),
    });
 
-   const setSelected = () =>{
-      // console.log("hehe")
-      return null
-   }
-
    return (
       <StyledContent>
-         <Header onClick={() => navigate('formtype/new')} title={name} />
+         <Header onClick={() => setSelected({ isOpen:true, type:'add' })} title={name} />
          <Landing render={render} resdata={resdata} isLoading={isLoading} setSelected={setSelected} />
+         <ModalComp title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
+            <HandleForm selected={selected} setSelected={setSelected}/>
+         </ModalComp>
       </StyledContent>
    );
 };
