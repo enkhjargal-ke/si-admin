@@ -18,12 +18,11 @@ const ActionHome = () => {
                <span className="title">Контент удирдах</span>
                <span onClick={() => setCTActive(false)} className="close"><AiOutlineClose /></span>
             </div>
-            <CollectionType />
+            <CollectionType setCTActive={setCTActive} />
          </div>
-         
       </StyledAction>
    );
-};
+}
 
 export default ActionHome;
 

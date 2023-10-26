@@ -1,4 +1,5 @@
 export const qKey = Object.freeze({
     ct:'collectiontype',
-    cd:'collectiondata'
+    cd:'collectiondata',
+    ft:'formtype',
 })

@@ -1,42 +1,66 @@
 import React from 'react';
-import { Outlet, useNavigate, useParams } from 'react-router-dom';
+import { Outlet, useNavigate, useParams, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
-import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
+import { Form } from 'components/svgs/menu';
+import { BsArrowLeft } from 'react-icons/bs';
+import ButtonComponent from 'components/library/Button';
+import { useGetCT, useGetFT } from 'utils/hooks/useQueries';
 import { SlArrowRight } from 'react-icons/sl';
 
-const ContentWrapper = () => {
+const ContentWrapper = ({ assets }) => {
+   const { pathname } = useLocation()
+   const isForm = assets.mainUrl === 'form'
    const { storeid, typeid, handle } = useParams();
    const navigate = useNavigate();
-
-   const { data = {} } = useQuery({
-      queryKey: [qKey.ct, typeid],
-      queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/collection/ct/getCt`, method: 'post', body: { _id: typeid } }),
-   });
+   const { data = {} } = isForm ? useGetFT({ qId: typeid }) : useGetCT({ qId: typeid });
 
    return (
       <StyledContent>
          <div className="route_header">
-            <span onClick={() => navigate(`/webspaces/${storeid}/content`)} className="item">
-               Контент
+            <span onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}`)} className="item">
+               {assets.title}
             </span>
             <span className="line">
                <SlArrowRight />
             </span>
-            <span onClick={()=>navigate(`/webspaces/${storeid}/content/collectiondata/${typeid}`)} data-state={typeid && !handle} className="item">{data?._source?.name}</span>
+            <span
+               onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
+               data-state={ isForm ? typeid : typeid && !handle}
+               className="item"
+            >
+               {isForm ? data?._source?.title: data?._source?.name}
+            </span>
+            
             {handle ? (
                <>
                   <span className="line">
-                     {' '}
                      <SlArrowRight />
                   </span>
-
                   <span data-state={!!handle} className="item">
-                     Контент оруулах
+                     {assets.title} оруулах
                   </span>
                </>
             ) : null}
+
+            {isForm && pathname.includes('formdata') ? (
+               <>
+                  <span className="line">
+                     <SlArrowRight />
+                  </span>
+                  <span data-state={true} className="item">
+                     Мэдээлэл харах
+                  </span>
+               </>
+            ) : null}
+
+            {isForm ? 
+             <div className='form_menu'>
+               {pathname.includes('formdata')
+               ? <ButtonComponent onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)} type="default" className="action_item"><BsArrowLeft /> Форм удирдах</ButtonComponent>
+               : <ButtonComponent onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/formdata/${typeid}`)} type="default" className="action_item"><Form />Мэдээлэл харах</ButtonComponent>
+               }
+            </div> : null
+            }
          </div>
          <Outlet />
       </StyledContent>
@@ -46,11 +70,12 @@ const ContentWrapper = () => {
 export default ContentWrapper;
 
 const StyledContent = styled.div`
-   height:calc(100% - ${props=>props.theme.routeHeader}px);
+   height: calc(100% - ${(props) => props.theme.routeHeader}px);
    .route_header {
       // padding-top: 24px;
       // padding-bottom: 20px;
-      height:${props=>props.theme.routeHeader}px;
+      width:100%;
+      height: ${(props) => props.theme.routeHeader}px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -70,6 +95,22 @@ const StyledContent = styled.div`
       .line {
          svg {
             font-size: 10px;
+         }
+      }
+      .form_menu{
+         margin-left:auto;
+         .action_item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap:10px;
+            color: ${(props) => props.theme.mainColor};
+            border:1px solid ${(props) => props.theme.lightMainColor};
+            svg{
+               fill:${(props) => props.theme.mainColor};
+               width:21px;
+               color:${(props) => props.theme.mainColor};
+            }
          }
       }
    }

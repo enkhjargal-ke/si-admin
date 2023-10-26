@@ -46,7 +46,7 @@ export default [
 
 
 // const CollectionData = React.lazy(() => import("pages/storefront/content/collectiondata/index"));
-const CollectionData = React.lazy(() => import("pages/storefront/content/ActionHome"));
+const CollectionData = React.lazy(() => import("pages/storefront/content/ContentAction"));
 
 export const content = [
     { name: 'Контент', path: '', Component:Content },

@@ -60,7 +60,7 @@ const FormData = () => {
 
 export default FormData
 
-export const width = 900
+export const width = 700
 
 const Container = styled.div`
   padding-top:10px;

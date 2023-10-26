@@ -10,6 +10,7 @@ import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { HiCheck, HiOutlineLockClosed } from 'react-icons/hi';
+import { useGetCT } from 'utils/hooks/useQueries';
 import { HtmlToText } from 'utils/CellRenders';
 import CD from 'pages/storefront/content/components/assets/CD';
 import Button from 'components/library/Button';
@@ -57,6 +58,7 @@ const HandleContent = () => {
    const navigate = useNavigate();
    const { handle, typeid } = useParams();
    const [ seo, setSeo ] = useState({ title:null, description:null, media:null })
+   
    // const [ fxHead, setFxHead ] = useState(false)
    const { register, watch, formState: { errors }, setValue, reset } = useForm();
 
@@ -72,16 +74,7 @@ const HandleContent = () => {
          }),
    });
 
-   const { data, isFetched } = useQuery({
-      queryKey: [qKey.ct, typeid],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: `/collection/ct/getCt`,
-            method: 'post',
-            body: { _id: typeid },
-         }),
-   });
+   const { data, isFetched } = useGetCT({ qId:typeid })
 
    const {
       data: collectiondata,

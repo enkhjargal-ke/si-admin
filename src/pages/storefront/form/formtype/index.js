@@ -4,23 +4,23 @@ import Header from 'components/layouts/Header';
 import { width } from '../formdata';
 import styled from 'styled-components';
 import  { Skeleton, zoomOut, fadeInUp, StyledSelectBody, StyledCard, BorderLeft, TopBorder } from "../components/Styles"
-import { BsDatabaseUp } from 'react-icons/bs';
+import { BsDatabase } from 'react-icons/bs';
 import { IoCopyOutline, IoClose } from 'react-icons/io5';
-import { MdAddCircleOutline } from 'react-icons/md';
+import { RxPlus } from 'react-icons/rx';
+import { qKey } from 'utils/config/queryKeys';
 import SwitchComponent from 'components/library/Switch';
 import ButtonComponent from 'components/library/Button';
 import request, { useReFetch } from 'utils/request';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { coretypes } from 'utils/config/enums';
-import { AiOutlineDelete } from 'react-icons/ai';
+import { useMutation } from '@tanstack/react-query';
+import { useGetFT } from 'utils/hooks/useQueries';
+import { BsTrash3 } from 'react-icons/bs';
 import { Tooltip } from 'antd';
 import SelectComponent from 'components/custom/Select';
 import { columns, StyledItem, selectTypes } from '../components/SelectItems';
 import ModalComp from 'components/library/Modal';
 import DeleteContent from 'components/DeleteContent';
 
-const title = [ "Г",'а',"р","ч",'и','г', '.','.','.' ]
 const initialchoice = { value: 'Сонголт 1', label:'Сонголт 1', focus:true };
 const initial = { title: '', description: '' };
 const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice:[initialchoice] };
@@ -32,54 +32,27 @@ const chAction = (length) => {
 const Forms = () => {
    const navigate = useNavigate();
    const { typeid, storeid } = useParams();
-   const isNew = typeid === 'new'
+   // const isNew = typeid === 'new'
    const [ confirm, setConfirm ] = useState({ isOpen:false });
    const [cardlist, setCardlist] = useState([initalcard]);
    const {  watch, register, formState: { errors }, setValue, handleSubmit, reset, setError, clearErrors } = useForm({ defaultValues: initial });
 
-   const resets = () => {
-      navigate(`/webspaces/${storeid}/form/formtype/new`);
-      setCardlist([])
-      setValue('description', '')
-
+   const setdata = (title, result) => {
       title.forEach((_, index)=>{
          let str = title.slice(0, index + 1)
          setTimeout(() => {
             setValue('title', str.join(''))
          }, index * 70)
-         setTimeout(() =>{
-            setCardlist([initalcard])
-         },100)
       })
+      setCardlist((result?._source?.fields ?? []).map((item,index)=> index === 0 ? { ...item, focus:true } : item))
    };
 
-   const {
-      isLoading: loading,
-      // formData = {},
-   } = useQuery({
-      queryKey: [coretypes.ft, typeid],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: `/form?id=${typeid}`,
-            method: 'get',
-            restype: 'elastic',
-         }),
-      enabled: !isNew,
-      onSuccess:(result) =>{
-         reset({ _id: result._id, title:result?._source?.title, description: result?._source?.description, })
-         setCardlist((result?._source?.fields ?? []).map((item,index)=> index === 0 ? { ...item, focus:true } : item))
-      },
-   });
-   
+   const { isLoading: loading } = useGetFT({ qId:typeid, options: { onSuccess:(result) =>{
+      reset({ _id: result._id, description: result?._source?.description, })
+      setdata(result?._source?.title?.split(''), result)
+   }} })
 
    const mainState = watch();
-
-   useEffect(() =>{
-      if(isNew){
-         resets()
-      }
-   },[typeid])
 
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
@@ -88,13 +61,11 @@ const Forms = () => {
             url: `/form${body.url}`,
             body: body.data,
             method: body.method,
-            restype: 'elastic',
          }),
       onSuccess:() => {
-         resets();
-         useReFetch('formtype');
+         useReFetch(qKey.ft);
+         navigate(`/webspaces/${storeid}/form`);
       }, 
-      // onSettled:() => useLoading(false) 
    });
 
    const saveAction = (data) => {
@@ -118,12 +89,8 @@ const Forms = () => {
       }
 
       const bodyData = { ...data, onlyAuth:false, status:'active', fields: withError }
+      mutate({ url:'/full', method:'patch', data: bodyData })
 
-      if(isNew){
-         mutate({ url:'/create', method:'post', data: bodyData })
-      }else{
-         mutate({ url:'/full', method:'patch', data: bodyData })
-      }
    };
 
    const rowDelete = (key) =>{
@@ -197,18 +164,22 @@ const Forms = () => {
       if (e.key === 'Enter') e.preventDefault();
    };
 
-   // if (!isNew && loading) return <Header initialLoad />;
+   const Buttons = () =>{
+      return(
+         <>
+            <ButtonComponent type="default" loading={isLoading} onClick={() => setConfirm({ isOpen:true })} icon={<BsTrash3 />} htmlType="button" className="action_items delete" />
+            <ButtonComponent type="default" onClick={() => Actions('add')} icon={<RxPlus />} htmlType="button" className="action_items" >Талбар нэмэх</ButtonComponent>
+         </>
+      )
+   }
 
    return (
-      <Container isNew={isNew}>
+      <Container >
          <form form="submit" onSubmit={handleSubmit(saveAction)} onKeyDown={(e) => checkKeyDown(e)} className='form_container'>
-            {isNew && <Header className={!isNew ?`header_v2`:``} isLoading={isLoading} Icon={BsDatabaseUp} title="Форм үүсгэх" btntext="Хадгалах" htmlType="submit" />}
-            {/* <Header isLoading={isLoading} onClick={() => setModalOpen(true)} title="Форм үүсгэх" /> */}
-            {/* {!isNew && isLoading && <Loading load />} */}
-
+            <Header className="header_v2" isLoading={isLoading} headAction={<Buttons />} Icon={BsDatabase} title="Форм" btntext="Хадгалах" htmlType="submit" />
             <div className="form_parent">
                <div className="card_sector">
-                  {!isNew && loading ? <Skeleton />:
+                  {loading ? <Skeleton />:
                   <>
                      <StyledCard className="form_header">
                      <TopBorder />
@@ -229,7 +200,7 @@ const Forms = () => {
                                  )}
                                  onChange={(e) => onChange(e.target.name, e.target.value)}
                                  autoFocus={!mainState?.title || mainState?.title === ''}
-                                 onFocus={isNew ? e=> e.target.select() : null}
+                                 // onFocus={isNew ? e=> e.target.select() : null}
                                  value={mainState?.title}
                                  placeholder="Гарчиг"
                               />
@@ -363,7 +334,7 @@ const Forms = () => {
                                     <Tooltip title="Устгах">
                                        <ButtonComponent
                                           onClick={() => item.key ? setConfirm({ isOpen:true, index:index }) : onChangeContent('delete', null, index)}
-                                          icon={<AiOutlineDelete />}
+                                          icon={<BsTrash3 />}
                                           type="default"
                                           className="action_button"
                                        />
@@ -388,19 +359,6 @@ const Forms = () => {
                   })}
                   </>
                   }
-               </div>
-               <div className="action_parent">
-                  {!isNew && <Tooltip title="Хадгалах" placement='right'>
-                     <ButtonComponent icon={<BsDatabaseUp />} loading={isLoading || loading} htmlType="submit" className="action_items submit_btn" />
-                  </Tooltip> }
-
-                  <Tooltip title="Нэмэх" placement='right'>
-                     <ButtonComponent onClick={() => Actions('add')} icon={<MdAddCircleOutline />} htmlType="button" className="action_items" />
-                  </Tooltip>
-                  
-                  {!isNew &&<Tooltip title="Устгах" placement='right'>
-                     <ButtonComponent loading={isLoading} onClick={() => setConfirm({ isOpen:true })} icon={<AiOutlineDelete />} htmlType="button" className="action_items" />
-                  </Tooltip> }
                </div>
             </div>
          </form>
@@ -444,62 +402,30 @@ const InputComponent = ({ item, onChangeContent, index }) =>{
 const Container = styled.div`
    display:flex;
    justify-content:center;
-   ${props=>props.isNew ? `` : `padding-top:30px;`}
+   // padding-top:30px;
    .header_v2{
       padding:5px 0px 34px 0px;
    }
    .form_container{
-      // width:800px;
       width:100%;
       max-width:${width}px;
+   }
+   .action_items {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: ${(props) => props.theme.mainColor};
+      border:1px solid ${(props) => props.theme.lightMainColor};
+   }
+   .delete{
+      border-radius:50%;
    }
    .form_parent {
       display: flex;
       justify-content: center;
       gap: 15px;
       margin-bottom: 50px;
-      .action_parent {
-         background-color: ${(props) => props.theme.boxBackground};
-         box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.141), 0 1px 3px 0 rgba(0, 0, 0, 0.122);
-         padding: 10px;
-         border-radius: 8px;
-         height: 100%;
-         position: sticky;
-         top: 50px;
-         display:flex;
-         flex-direction:column;
-         gap:12px;
-         .action_items {
-            all: unset;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50px;
-            padding:4px;
-            svg {
-               font-size: 24px;
-            }
-            &:hover {
-               background-color:${(props) => props.theme.inputBackground};
-            }
-         }
-         .submit_btn{
-            border:1px solid ${(props) => props.theme.sectionBorderColor};
-            background-color:${(props) => props.theme.mainColor};
-            padding:6px;
-            border-radius:6px;
-            svg{
-               font-size: 26px;
-               color:${(props) => props.theme.mainColor};
-               color:#fff;
-            }
-            &:hover {
-               background-color:${(props) => props.theme.mainColor};
-               opacity:0.8;
-            }
-         }
-      }
+
       .card_sector {
          display: flex;
          flex-direction: column;
@@ -658,4 +584,3 @@ const StyledContent = styled(StyledItem)`
    border-bottom: 1px dashed ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 18px;
 `;
-

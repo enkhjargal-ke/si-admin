@@ -1,48 +1,29 @@
 import Modal from 'components/library/Modal';
-import React, { useEffect, useState } from 'react';
-import { qKey } from 'utils/config/queryKeys';
+import React, { useState } from 'react';
 import { IoMdAdd } from 'react-icons/io';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { ButtonStyle } from 'utils/elements/Styles';
 import SelectComponent from 'pages/storefront/content/collectiontype/SelectComponent';
 import styled from 'styled-components';
-import { useQuery } from '@tanstack/react-query';
 import { GoTrash } from 'react-icons/go';
 import { LuSettings } from 'react-icons/lu';
-import request from 'utils/request';
+import { useGetCT } from 'utils/hooks/useQueries';
 import PopoverComponent from 'components/custom/Popover';
 import HandleContent from './HandleInputs';
 import { useParams } from 'react-router-dom';
 import CT from 'pages/storefront/content/components/assets/CT';
+import Skeleton from 'components/custom/Skeleton';
 
 const initial = { name: null, fields: [] };
 
-const CollectionType = () => {
+const CollectionType = ({ setCTActive }) => {
    const { typeid } = useParams();
-
-   const { isRefetching, isSuccess, data } = useQuery({
-      queryKey: [qKey.ct, typeid],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: `/collection/ct/getCt`,
-            method: 'post',
-            body: { _id: typeid },
-         }),
-   });
-
    const [dataSource, setDataSource] = useState(initial);
    const [selectedInp, setSelectedInp] = useState({ isOpen: false });
    const [typeModal, setTypeModal] = useState(false);
 
-   useEffect(() => {
-      setDataSource({ _id: data?._id, ...data?._source });
-   }, [typeid, isSuccess, isRefetching]);
-
    const handle = (cond, type, data) => {
-      if (type === 'delete' && !data.key) {
-         setDataSource((prev) => ({ ...prev, fields: [...prev.fields.filter((item) => item.order !== data.order)] }));
-      } else if (type === 'edit' || type === 'delete') {
+      if (type === 'edit' || type === 'delete') {
          setSelectedInp({ isOpen: false, type: type, data: data });
          setTypeModal(true);
       } else {
@@ -50,26 +31,41 @@ const CollectionType = () => {
       }
    };
 
+   const { isLoading } = useGetCT({
+      qId:typeid,
+      options:{ onSuccess: (resdata) => {
+         if (resdata?._source?.fields?.length === 0) {
+            setCTActive(true)
+            handle(true, 'add');
+         }
+         setDataSource({ _id: resdata?._id, ...resdata?._source });
+      }}
+   })
+
    return (
       <Container>
          <div className="items_parent">
-            {dataSource?.fields?.map((item, ind) => {
-               return (
-                  <div key={ind} className="list_items">
-                     <div onClick={() => handle(true, 'edit', item)} className="item">
-                        <div className="icon_image">
-                           <img src={CT[item.type]?.icon} alt="icon" />
+            {isLoading ? (
+              <Loading><Skeleton range={6} height="44px" width="100%" /></Loading> 
+            ) : (
+               dataSource?.fields?.map((item, ind) => {
+                  return (
+                     <div key={ind} className="list_items">
+                        <div onClick={() => handle(true, 'edit', item)} className="item">
+                           <div className="icon_image">
+                              <img src={CT[item.type]?.icon} alt="icon" />
+                           </div>
+                           <div className="one_line name">{item.label} </div>
                         </div>
-                        <div className="one_line name">{item.label} </div>
+                        <PopoverComponent side="left" align="center" content={<Actions data={item} action={handle} />}>
+                           <div className="action">
+                              <BiDotsHorizontalRounded />
+                           </div>
+                        </PopoverComponent>
                      </div>
-                     <PopoverComponent side="left" align="center" content={<Actions data={item} action={handle} />}>
-                        <div className="action">
-                           <BiDotsHorizontalRounded />
-                        </div>
-                     </PopoverComponent>
-                  </div>
-               );
-            })}
+                  );
+               })
+            )}
          </div>
 
          <div className="footer">
@@ -99,9 +95,8 @@ const CollectionType = () => {
             width={500}
             open={typeModal}
             onCancel={() => setTypeModal(false)}
-            footer={null}
          >
-            <HandleContent dataSource={dataSource} setDataSource={setDataSource} selected={selectedInp} setModalOpen={setTypeModal} />
+            <HandleContent dataSource={dataSource} selected={selectedInp} setModalOpen={setTypeModal} />
          </Modal>
       </Container>
    );
@@ -109,8 +104,15 @@ const CollectionType = () => {
 
 export default CollectionType;
 
+const Loading = styled.div`
+   margin-top:20px;
+   display:flex;
+   flex-direction:column;
+   gap:14px;
+`
+
 const Container = styled.div`
-   height: calc(100% - ${(props) => props.theme.routeHeader}px);
+   height: calc(100% - ${(props) => props.theme.routeHeader + 10}px);
    .items_parent {
       height: calc(100% - ${(props) => props.theme.routeHeader + 20}px);
       overflow-y: scroll;

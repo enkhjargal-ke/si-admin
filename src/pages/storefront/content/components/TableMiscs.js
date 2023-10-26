@@ -396,9 +396,6 @@ const TableHeader = styled.div`
             }
          }
       }
-      // .f_active{
-      //    padding:6px 10px;
-      // }
       .filter{
          border: none;
          border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -463,7 +460,7 @@ const TableHeader = styled.div`
             background-color: ${(props) => props.theme.boxBackground};
             padding: 7px 15px;
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
-            border-radius: 4px;
+            border-radius: ${(props) => props.theme.halfBorderRadius};
             font-size: 12px;
             font-weight:  ${props=>props.theme.fontBold};
             cursor: pointer;

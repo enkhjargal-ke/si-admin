@@ -22,7 +22,7 @@ const StyledLabel = styled.div`
    align-items:center;
    gap:10px;
 `
-
+// delete hii avahaa avchaad
 const FormTabHeader = ({ data }) => {
    const { storeid, typeid, handle } = useParams();
    const navigate = useNavigate();
