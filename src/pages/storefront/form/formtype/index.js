@@ -34,7 +34,7 @@ const Forms = () => {
    const { typeid, storeid } = useParams();
    // const isNew = typeid === 'new'
    const [ confirm, setConfirm ] = useState({ isOpen:false });
-   const [cardlist, setCardlist] = useState([initalcard]);
+   const [cardlist, setCardlist] = useState([]);
    const {  watch, register, formState: { errors }, setValue, handleSubmit, reset, setError, clearErrors } = useForm({ defaultValues: initial });
 
    const setdata = (title, result) => {
@@ -44,7 +44,12 @@ const Forms = () => {
             setValue('title', str.join(''))
          }, index * 70)
       })
-      setCardlist((result?._source?.fields ?? []).map((item,index)=> index === 0 ? { ...item, focus:true } : item))
+      if(result?._source?.fields?.length > 0){
+         setCardlist(result?._source?.fields.map((item,index)=> index === 0 ? { ...item, focus:true } : item))
+         return
+      }
+      //only when fields length zero
+      setTimeout(() =>  setCardlist([initalcard]),500)
    };
 
    const { isLoading: loading } = useGetFT({ qId:typeid, options: { onSuccess:(result) =>{
@@ -69,7 +74,7 @@ const Forms = () => {
    });
 
    const saveAction = (data) => {
-      const withError = cardlist.map(item=> {
+      const withError = cardlist?.map(item=> {
          if(!item.label || item.label === ""){
             if(selectTypes.includes(item.type) || item.key || cardlist.length === 1){
                return { ...item, focus:true, error:true } // only work on selecttype && with key
@@ -223,7 +228,7 @@ const Forms = () => {
                         </StyledInput>
                      </div>
                   </StyledCard>
-                  {cardlist.map((item, index) => {
+                  {cardlist?.map((item, index) => {
                      const findedCol = columns.find((el) => el.value === item.type);
                      const isFocus = item.focus && cardlist.length > 1;
                      return (
@@ -402,7 +407,7 @@ const InputComponent = ({ item, onChangeContent, index }) =>{
 const Container = styled.div`
    display:flex;
    justify-content:center;
-   // padding-top:30px;
+   padding-top:30px;
    .header_v2{
       padding:5px 0px 34px 0px;
    }

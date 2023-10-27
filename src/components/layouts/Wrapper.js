@@ -12,7 +12,8 @@ import LeftMenu from 'components/layouts/LeftMenu';
 import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'
 
-const Wrapper = ({ data, main }) => {
+const Wrapper = ({ data, mainPath }) => {
+   const isMain = mainPath === "webspaces"
    const { storeid } = useParams();
    const [, setCookie, removeCookie] = useCookies(['webid']);
    // const { webData, isLoading:statusLoad } = getWeb({ storeid })
@@ -44,14 +45,14 @@ const Wrapper = ({ data, main }) => {
    }
 
    return (
-      <AppWrapperStyle storeid={storeid} main={main}>
+      <AppWrapperStyle storeid={storeid} main={isMain}>
          <div className="container_main">
             { !storeid && <TopNav />}
             <div className="main_parent">
-               {storeid && main && <LeftMenu menuData={data} />}
+               {storeid && isMain && <LeftMenu menuData={data} />}
                <div className={`main_sector`}>
                   <Suspense fallback={<Loading load={true} inside={true} />}>
-                     <Outlet />
+                     <Outlet context={{ mainPath: mainPath }} />
                   </Suspense>
                </div>
             </div>

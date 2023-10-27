@@ -17,10 +17,10 @@ const FormData = () => {
   const [selected, setSelected] = useState({});
   const [ currentTab, setCurrentTab ] = useState('list');
 
-  // const query = useQuery({
-  //     queryKey: ['formdata_count', typeid],
-  //     queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
-  // })
+  const query = useQuery({
+      queryKey: ['formdata_count', typeid],
+      queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
+  })
 
   const { isError, isSuccess, data:formData } = useQuery({
     queryKey: [coretypes.ft, typeid],
@@ -44,10 +44,10 @@ const FormData = () => {
       <div className='card_sector'>
         <StyledCard className='card_parent'>
           <TopBorder className='top_border' />
-          {/* <div className='title'>
+          <div className='title'>
             <div className='text'>{formData?._source?.title}</div>
-            <div className='count'>Нийт - <div className='bold'>{query.data}</div></div>
-          </div> */}
+            <div className='count'>Оруулсан мэдээлэл / <div className='bold'> {query.data}</div></div>
+          </div>
           <Tabs className="custom_tabs" activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
         </StyledCard>
         <div className='body_sector'>
@@ -63,7 +63,7 @@ export default FormData
 export const width = 700
 
 const Container = styled.div`
-  padding-top:10px;
+  padding-top:30px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -78,7 +78,7 @@ const Container = styled.div`
     .card_parent{
       width:100%;
       padding-bottom:0px;
-      padding-top:0px;
+      padding-top:15px;
       .custom_tabs{
         .tab_item{
           line-height: 54px;
@@ -89,7 +89,7 @@ const Container = styled.div`
       }
       .title{
         color: ${(props) => props.theme.textColor};
-        margin-bottom:18px;
+        margin-bottom:4px;
         display:flex;
         align-items:center;
         justify-content:space-between;
@@ -99,9 +99,11 @@ const Container = styled.div`
         }
         .count{
           display:flex;
+          gap:4px;
           color: ${(props) => props.theme.lightTextColor};
           font-size: ${(props) => props.theme.fs2};
           .bold{
+            font-size: ${(props) => props.theme.fs4};
             font-weight: ${props=>props.theme.fontSemiBold};
             color: ${(props) => props.theme.textColor};
           }

@@ -75,6 +75,7 @@ const CollectionData = ({ setCTActive }) => {
 
    const {
       refetch,
+      isLoading:cdLoading,
       isRefetching,
       data: cddatas = [],
    } = useQuery({
@@ -154,7 +155,7 @@ const CollectionData = ({ setCTActive }) => {
             onClick={columns?.length !== 0 ? () => handle(true, 'add') : null}
             btntext="Шинэ мэдээлэл оруулах"
          />
-         {!isLoading && columns?.length === 0 ? (
+         {!isLoading && !cdLoading && columns?.length === 0 ? (
             <div className="empty_component">
                <CollectionList />
                <div className="title">Контент дээрээ шинэ талбар нэмэх</div>

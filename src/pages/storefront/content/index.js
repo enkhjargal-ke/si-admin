@@ -117,14 +117,15 @@ export const StyledContent = styled.div`
             right: 5px;
             border-radius: 50%;
             z-index: 2;
-            height: 24px;
-            width: 24px;
+            height: 25px;
+            width: 25px;
             display: flex;
             color: ${(props) => props.theme.lightTextColor};
             align-items: center;
             justify-content: center;
             svg {
-               font-size: 15px;
+               color: ${(props) => props.theme.mainColor};
+               font-size: 17px;
             }
             &:hover {
                background-color: ${(props) => props.theme.lightMainColor};

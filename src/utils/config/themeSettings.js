@@ -19,9 +19,9 @@ export const getThemeSettings = (darkMode) => {
         sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dcdce4',
         inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
         bgHover: darkMode ? "#192430" : "#f6fafe", //#e3e7ed - left menu bg
-        bgHover2: darkMode ? "#3a3b3c" : "#e3e7ed", //#e3e7ed - left menu bg
+        bgHover2: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg
         isDark:darkMode,
-        leftMenuWidth: 285,
+        leftMenuWidth: 295,
         topNavHeight: 42,
         routeHeader: 60,
         LayoutGap: 13,

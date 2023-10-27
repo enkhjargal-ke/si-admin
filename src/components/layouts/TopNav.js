@@ -5,6 +5,7 @@ import PopoverComponent from 'components/custom/Popover';
 import { useAuth } from 'contexts/useAuth';
 // import { getWebList, getWeb } from 'pages/general/components/useQueryFn';
 import { useThemeCtx } from 'contexts/theme';
+import { Star } from 'components/svgs/menu';
 import { HiSun, HiMoon } from 'react-icons/hi2';
 import UserPopUp from './components/UserPopup';
 import Ripple from 'components/custom/utils/Ripple';
@@ -42,7 +43,7 @@ const TopNav = () => {
             )} */}
 
             {!storeid && (
-               <div className="menu_item plan" onClick={()=>navigate('/plan')}>Багц сонгох</div>
+               <div className="menu_item plan" onClick={()=>navigate('/plan')}><Star /> Багц сонгох</div>
             )}
          </div>
          <div className="sector right">
@@ -165,6 +166,13 @@ const StyledTopNav = styled.div`
          border-left: 1px solid ${(props) => props.theme.sectionBorderColor};
          font-size: ${(props) => props.theme.fs};
          cursor: pointer;
+      }
+      .plan{
+         gap:5px;
+         svg{
+            width:20px;
+            height:20px;
+         }
       }
    }
 `;
