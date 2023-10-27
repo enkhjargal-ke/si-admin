@@ -13,9 +13,9 @@ import routesGeneral from 'utils/routes/routesGeneral';
 import RoutesStore from 'utils/routes/routesStore';
 import NotFound from 'components/custom/404';
 
-const StoreRoute = ({ path, main }) => {
+const StoreRoute = ({ path }) => {
    return (
-      <Route path={path} element={<Wrapper data={RoutesStore} main={main} />}>
+      <Route path={`/${path}/:storeid`} element={<Wrapper data={RoutesStore} mainPath={path} />}>
          {RoutesStore.map((El, ind) => {
             return El.subMenu ? (
                <Route key={ind} path={El.path} element={<ChildWrap />}>
@@ -49,11 +49,8 @@ const MainRoutes = () => {
             <Route path="/Signup" element={<Signup />} />
             <Route path="/changepassword" element={<ChangePasswordPage />} />
          </Route>
-         {StoreRoute({ path: '/webspaces/:storeid', main: true })}
-         {StoreRoute({ path: '/store/:storeid' })}
-         {/* <StoreRoute path="/webspaces/:storeid" /> */}
-         {/* <StoreRoute path="/webss/:storeid" /> */}
-
+         {StoreRoute({ path: 'webspaces' })}
+         {StoreRoute({ path: 'frame' })}
          <Route path="*" element={<NotFound />} />
       </Routes>
    );

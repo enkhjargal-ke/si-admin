@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom';
 // import Ripple from 'components/custom/miscs/Ripple';
@@ -17,15 +17,12 @@ import PopoverComponent from 'components/custom/Popover';
 import NameLetter from './components/NameLetter';
 
 const LeftMenu = ({ menuData }) => {
-   // const [ query ] = useSearchParams()
    const { pathname } = useLocation()
    const navigate = useNavigate();
    const { user } = useAuth();
    const { storeid } = useParams();
    const { webData, isLoading } = getWeb({ storeid });
    const { data: webs = [] } = getWebList();
-
-   // console.log(query.hideMenu)
 
    return (
       <Container>
@@ -48,11 +45,12 @@ const LeftMenu = ({ menuData }) => {
                      {menuData
                         ?.filter((item) => !item.hide)
                         .map((El, ind) => {
-                           return <MenuItems Data={El} key={ind} storeid={storeid} />;
+                           return <MenuItems Data={El} key={ind} storeid={storeid} pathname={pathname} />;
                         })}
                   </div>
                </div>
             </div>
+
             <div className="bottom">
                <PopoverComponent sideOffset={25} side="right" content={<UserPopUp data={user} />}>
                   <div data-state={pathname.includes('profile')} className="bottom_items user_parent">
@@ -81,22 +79,28 @@ const LeftMenu = ({ menuData }) => {
 
 export default LeftMenu;
 
-const MenuItems = ({ Data, storeid }) => {
+const MenuItems = ({ Data, storeid, pathname }) => {
    const subRef = useRef();
+   const navRef = useRef()
    const [isActive, setIsActive] = useState(false);
 
-   const activeAction = (active) => {
-      setIsActive(active);
-      return `menu_item ${active ? 'active_item' : ''}`;
-   };
-
-   // if (Data.name === 'Хянах самбар') return;
+   useEffect(() =>{
+      if(!navRef?.current?.className.includes('active_item')){
+         setIsActive(false)
+      }
+   },[pathname])
+   
+   const navClick = () => {
+      setIsActive(prev=>Data.subMenu?!prev:true)
+   }
 
    return (
       <StyledMenu isActive={isActive && !!Data.subMenu}>
          <NavLink
             to={`/webspaces/${storeid}/${Data.path.replace('/*', '')}`}
-            className={({ isActive }) => activeAction(isActive)}
+            className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
+            ref={navRef}
+            onClick={()=>navClick()}
             // end={Data.path === '' ? true : false}
          >
             <Data.icon className="basic_icon" />
@@ -141,18 +145,19 @@ const StyledMenu = styled.div`
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 10px;
+      padding: 9px 10px;
       cursor: pointer;
       svg {
          fill: ${(props) => props.theme.lightTextColor};
       }
       .basic_icon {
-         width: 26px;
-         height: 26px;
+         width: 25px;
+         height: 25px;
       }
       .text {
-         font-size: ${(props) => props.theme.fs2};
+         font-size: ${(props) => props.theme.fs};
          color: ${(props) => props.theme.lightTextColor};
+         font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .arrow_icon {
          position: absolute;
@@ -160,6 +165,7 @@ const StyledMenu = styled.div`
          right: 8px;
          transition: all 0.2s ease;
          transform-origin: center;
+         transform: rotate(${props=>props.isActive?`90`:`0`}deg);
          svg {
             font-size: 20px;
             color: ${(props) => props.theme.lightTextColor};
@@ -179,9 +185,6 @@ const StyledMenu = styled.div`
       .text {
          font-weight: ${(props) => props.theme.fontSemiBold};
          color: #fff;
-      }
-      .arrow_icon {
-         transform: rotate(90deg);
       }
       &:hover {
          background-color: ${(props) => props.theme.mainColor};

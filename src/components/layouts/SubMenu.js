@@ -1,60 +1,24 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { BsDot } from 'react-icons/bs';
-// import { RiAddLine } from 'react-icons/ri';
 import Ripple from 'components/custom/utils/Ripple';
-// import WebStatus from './WebStatus'; // oor gazar ahigla
+import { DownToRight, DownOnly } from 'components/svgs/menu';
 import { useParams, NavLink, useLocation } from 'react-router-dom';
-// import { useQuery } from '@tanstack/react-query';
-import { coretypes } from 'utils/config/enums';
-// import request from 'utils/request';
-// import Skeleton from 'components/custom/Skeleton';
+
+// import { coretypes } from 'utils/config/enums';
 import { Design } from 'components/svgs/menu';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
 const SubLeftMenu = ({ data, subRef }) => {
+   const { pathname } = useLocation();
    const { storeid } = useParams();
-   // const [menuData, setMenuData] = useState({});
-
-   // const { isLoading } = useQuery({
-   //    queryKey: [data.mainpath],
-   //    enabled: !!data.mainpath,
-   //    queryFn: () =>
-   //      request({
-   //      mainUrl: window.urls.mainservice,
-   //      url: data.fetchpath,
-   //      method: 'post',
-   //      body: { pagination: { size: 50, number: 0 } },
-   //      }),
-   //    onSuccess: (resdata) => {
-   //      setMenuData(() => ({ ...data, subMenu: [...data.subMenu, ...resdata] }));
-   //    },
-   // });
-
-   // useEffect(() => {
-   //    if (!data.mainpath) return setMenuData(data);
-   // }, [data.path]);
+   const [ aIndex, setAIndex ] = useState(0)
 
    return (
       <Container ref={subRef}>
          <ul className="sub_parent">
             {data.subMenu?.map((El, ind) => {
-               return <SubMenu parentdata={data} parentPath={data.path} storeid={storeid} Data={El} key={ind} />;
+               return <SubMenu parentPath={data.path} storeid={storeid} pathname={pathname} Data={El} key={ind} index={ind} aIndex={aIndex} setAIndex={setAIndex} />;
             })}
-            {/* {(!isLoading || !data.mainpath) &&
-               menuData.subMenu?.map((El, ind) => {
-                  return(
-                     <SubMenu parentdata={data} parentPath={menuData.path} storeid={storeid} Data={El} key={ind} />
-                  )
-            })} */}
-
-            {/* {isLoading && !!data.mainpath && (
-               <div className="loader">
-                  {[1, 2].map((_, index) => {
-                     return <Skeleton key={index} />;
-                  })}
-               </div>
-            )} */}
          </ul>
       </Container>
    );
@@ -62,46 +26,27 @@ const SubLeftMenu = ({ data, subRef }) => {
 
 export default SubLeftMenu;
 
-export const SubMenu = ({ Data, parentPath, storeid, parentdata }) => {
-   const { typeid } = useParams();
-   const location = useLocation();
-
-   if (Data?._id) {
-      const activeCollection = location.pathname.includes('collectiondata') && parentPath === 'collectiontype' && Data._id === typeid;
-      const activeForm = location.pathname.includes('formdata') && parentPath === 'formtype' && Data._id === typeid;
-      return (
-         <NavLink
-            to={`/webspaces/${storeid}/${parentPath}/${Data._id}`}
-            className={({ isActive }) => `sub_menu ${isActive || activeCollection || activeForm ? 'active_sub' : ''}`}
-         >
-            <BsDot />
-            <span className="text one_line">{parentdata.key === coretypes.ct ? Data?._source?.name : Data?._source?.title}</span>
-            <Ripple />
-         </NavLink>
-      );
-   }
+export const SubMenu = ({ Data, parentPath, storeid, index, pathname, aIndex, setAIndex }) => {
+   const navRef = useRef();
+   const [active, setActive] = useState({ isActive: false, type: 'blank' });
 
    if (Data.name === '#') {
       return <div />;
    }
 
-   // if (parentdata.dynamicmenu) {
-   //    return (
-   //       <NavLink
-   //          to={`/webspaces/${storeid}/${parentdata.mainpath}/${parentdata.key === coretypes.ct ? `fromMenu=true` : `new`}`}
-   //          className="addbtn"
-   //       >
-   //          <RiAddLine />
-   //          <span className="text">{Data.name}</span>
-   //          <Ripple />
-   //       </NavLink>
-   //    );
-   // }
+   useEffect(() => {
+      if (navRef?.current?.className?.includes('active_sub')) {
+         setActive({ isActive: true, type: 'blank' });
+         setAIndex(index)
+      }else{
+         setActive({ isActive: false, type: 'blank'});
+         // setAIndex(index)
+      }
+   }, [pathname]);
 
    if (Data.push) {
       return (
          <div className="sub_menu sub_menu_uniq" onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
-            {/* <AiFillThunderbolt /> */}
             <Design />
             <span className="text">{Data.name}</span>
          </div>
@@ -113,8 +58,14 @@ export const SubMenu = ({ Data, parentPath, storeid, parentdata }) => {
          to={`/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`}
          className={({ isActive }) => `sub_menu ${isActive ? 'active_sub' : ''}`}
          end={Data.path === '' ? true : false}
+         ref={navRef}
       >
-         <BsDot />
+         <div className={`arrow`}>
+            {active.isActive ? <DownToRight /> : aIndex > index ? <DownOnly className='only_bot' /> :null}
+         </div>
+         {/* <BsDot /> */}
+         {/* <DownOnly /> */}
+         {/* <DownToRight /> */}
          <span className="text">{Data.name}</span>
          <Ripple />
       </NavLink>
@@ -144,30 +95,36 @@ const Container = styled.nav`
       overflow: hidden;
       display: flex;
       align-items: center;
-      padding: 12px 6px;
       cursor: pointer;
-      gap: 3px;
       position: relative;
-      margin: 5px 0px;
       border-right: 0px solid ${(props) => props.theme.mainColor};
       transition: all 0.2s ease;
       border-radius: ${(props) => props.theme.halfBorderRadius};
+      gap:10px;
       .items {
          display: flex;
          align-items: center;
       }
       .text {
-         font-size: ${(props) => props.theme.fs2};
+         font-size: ${(props) => props.theme.fs};
          color: ${(props) => props.theme.lightTextColor};
       }
-      svg {
-         font-size: 16px;
+      .arrow{
+         width:20px;
+         height:45px;
+         display:flex;
+         align-items:center;
+         justify-content:center;
       }
+      // .line{
+      //    transform:translateY(20px);
+      // }
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};
       }
    }
    .sub_menu_uniq {
+      padding: 12px 6px;
       margin-bottom: 0px;
       color: ${(props) => props.theme.mainColor};
       gap: 10px;
@@ -176,34 +133,15 @@ const Container = styled.nav`
          color: ${(props) => props.theme.mainColor};
       }
       svg {
-         fill: ${(props) => props.theme.lightTextColor};
+         fill: ${(props) => props.theme.mainColor};
       }
       &:hover {
          opacity: 0.7;
       }
    }
-   .addbtn {
-      position: relative;
-      overflow: hidden;
-      padding: 8px 0px;
-      color: ${(props) => props.theme.mainColor};
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: ${(props) => props.theme.fontSemiBold};
-      font-size: ${(props) => props.theme.fs};
-      cursor: pointer;
-      background: none;
-      &:hover {
-         opacity: 0.8;
-      }
-      svg {
-         font-size: 22px;
-      }
-   }
 
    .active_sub {
-      background-color: ${(props) => props.theme.lightMainColor};
+      // background-color: ${(props) => props.theme.lightMainColor};
       //   border-right: 2px solid ${(props) => props.theme.mainColor};
       .text {
          font-weight: ${(props) => props.theme.fontBold};

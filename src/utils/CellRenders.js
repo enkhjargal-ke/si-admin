@@ -1,6 +1,7 @@
 export const HtmlToText = (html) => {
-    var text = html?.replace(/(<([^>]+)>)/g, '');
-    if (text?.replace(/\s/g, '').length === 0) {
+    var text = html?.replaceAll(/(<([^>]+)>)/g, ' ').replaceAll('&nbsp;', ' ')
+
+    if (text?.replaceAll(/\s/g, '').length === 0) {
        return null;
     } else {
        return text;

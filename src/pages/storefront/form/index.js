@@ -34,7 +34,7 @@ const DynamicForms = ({ name }) => {
 
    return (
       <StyledContent>
-         <Header onClick={() => setSelected({ isOpen:true, type:'add' })} title={name} />
+         <Header onClick={() => setSelected({ isOpen:true, type:'add' })} title={name} btntext="Форм үүсгэх" />
          <Landing render={render} resdata={resdata} isLoading={isLoading} setSelected={setSelected} />
          <ModalComp title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <HandleForm selected={selected} setSelected={setSelected}/>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet, useNavigate, useParams, useLocation } from 'react-router-dom';
+import { Outlet, useNavigate, useParams, useLocation, useOutletContext } from 'react-router-dom';
 import styled from 'styled-components';
 import { Form } from 'components/svgs/menu';
 import { BsArrowLeft } from 'react-icons/bs';
@@ -8,23 +8,33 @@ import { useGetCT, useGetFT } from 'utils/hooks/useQueries';
 import { SlArrowRight } from 'react-icons/sl';
 
 const ContentWrapper = ({ assets }) => {
+   const { mainPath } = useOutletContext()
    const { pathname } = useLocation()
    const isForm = assets.mainUrl === 'form'
    const { storeid, typeid, handle } = useParams();
    const navigate = useNavigate();
    const { data = {} } = isForm ? useGetFT({ qId: typeid }) : useGetCT({ qId: typeid });
 
+   // const query = useQuery({
+   //    enabled:coretypes.ft === data.path && typeid !== 'new',
+   //    queryKey: ['formdata_count', typeid],
+   //    queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
+   //    // onSuccess:(resdata) => setCountData(resdata),
+   //    refetchOnWindowFocus:true,
+   //    refetchInterval:5000, //10sec
+   // })
+
    return (
       <StyledContent>
          <div className="route_header">
-            <span onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}`)} className="item">
+            <span onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}`)} className="item">
                {assets.title}
             </span>
             <span className="line">
                <SlArrowRight />
             </span>
             <span
-               onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
+               onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
                data-state={ isForm ? typeid : typeid && !handle}
                className="item"
             >
@@ -56,8 +66,8 @@ const ContentWrapper = ({ assets }) => {
             {isForm ? 
              <div className='form_menu'>
                {pathname.includes('formdata')
-               ? <ButtonComponent onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)} type="default" className="action_item"><BsArrowLeft /> Форм удирдах</ButtonComponent>
-               : <ButtonComponent onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/formdata/${typeid}`)} type="default" className="action_item"><Form />Мэдээлэл харах</ButtonComponent>
+               ? <ButtonComponent onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)} type="default" className="action_item"><BsArrowLeft /> Форм удирдах</ButtonComponent>
+               : <ButtonComponent onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/formdata/${typeid}`)} type="default" className="action_item"><Form />Мэдээлэл харах</ButtonComponent>
                }
             </div> : null
             }

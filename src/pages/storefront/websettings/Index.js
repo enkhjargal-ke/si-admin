@@ -35,7 +35,7 @@ const Index = (props) => {
 
   return (
     <Container>
-      <HeadTitle><div className='text'>{props.name}</div></HeadTitle>
+      <HeadTitle className='v2'><div className='text'>{props.name}</div></HeadTitle>
       {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
       <Tabs size="small" activeKey={current} items={items} onChange={e=>setCurrent(e)} />
       {current === "mainconfig" 
@@ -67,6 +67,12 @@ const Index = (props) => {
 export default Index
 // ant-menu-item ant-menu-item-selected ant-menu-item-only-child
 const Container = styled.div`
+  .v2{
+    padding:20px 0px;
+    .text{
+      font-size:${props => props.theme.fs5};
+    }
+  }
   .setting_parent{
     .resource_parent{
       .title{

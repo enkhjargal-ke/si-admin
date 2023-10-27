@@ -35,25 +35,6 @@ const addType = (data, field, state) => {
    return { ...found, value: { [found?.type]: state[field], ...obj } };
 };
 
-// const filterArr = (item) => {
-//    if (item.type !== 'richtext') return item;
-//    if (HtmlToText(item.value[item.type]) !== null) {
-//       return item;
-//    } else {
-//       return null;
-//    }
-// };
-
-// const changed = (defaults, load) => {
-//    if (load) return false;
-//    if (!defaults.__default) return false;
-//    if (JSON.stringify({ ...defaults.__default, __default: defaults.__default }) === JSON.stringify(defaults)) {
-//       return false;
-//    } else {
-//       return true;
-//    }
-// };
-
 const HandleContent = () => {
    const navigate = useNavigate();
    const { handle, typeid } = useParams();
@@ -120,10 +101,10 @@ const HandleContent = () => {
 
    const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
-         // .filter((item) => item !== '__default')
          .map((item) => addType(data, item, state))
-         // .filter((item) => filterArr(item)) // rich text only image deer ajillahgui baisan
          .filter((item) => !_blank.includes(item.value[item.type]));
+         // .filter((item) => item !== '__default')
+         // .filter((item) => filterArr(item)) // rich text only image deer ajillahgui baisan
 
       if (bodyData?.length > 0) {
          // useLoading(true);

@@ -8,10 +8,12 @@ import CustomEditor from "ckeditor5-custom-build"
 import styled from 'styled-components';
 
 const CkEditorComponent = ({ setChange, name, value }) => {
+   
    return (
       // <Suspense fallback={<Loading load={true} />}>
          <CkEditorStyle>
             <CKEditor
+               id="hehe"
                editor={CustomEditor}
                data={value}
                // onReady={(editor) => {
