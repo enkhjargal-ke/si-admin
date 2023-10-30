@@ -35,9 +35,10 @@ const addType = (data, field, state) => {
    return { ...found, value: { [found?.type]: state[field], ...obj } };
 };
 
-const HandleContent = () => {
+const CDAction = () => {
    const navigate = useNavigate();
    const { handle, typeid } = useParams();
+   const isNew = handle === 'new'
    const [ seo, setSeo ] = useState({ title:null, description:null, media:null })
    
    // const [ fxHead, setFxHead ] = useState(false)
@@ -49,9 +50,9 @@ const HandleContent = () => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.mainservice,
-            url: `/collection/cd/${handle !== 'create' ? `updateCd` : `createCd`}`,
+            url: `/collection/cd/${!isNew ? `updateCd` : `createCd`}`,
             body: body,
-            method: handle !== 'create' ? 'put' : 'post',
+            method: !isNew ? 'put' : 'post',
          }),
    });
 
@@ -64,7 +65,7 @@ const HandleContent = () => {
       refetch
    } = useQuery({
       queryKey: [qKey.cd, handle],
-      enabled: handle !== 'create' && isFetched,
+      enabled: !isNew && isFetched,
       queryFn: () =>
          request({
             mainUrl: window.urls.mainservice,
@@ -76,7 +77,7 @@ const HandleContent = () => {
 
    useEffect(() =>{
       const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
-      if(handle === 'create') return reset(final);
+      if(isNew) return reset(final);
       let seoObj = collectiondata?._source?.seo
 
       if(seoObj){
@@ -109,7 +110,7 @@ const HandleContent = () => {
       if (bodyData?.length > 0) {
          // useLoading(true);
          let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData, seo:seo }; // when create
-         if (handle !== 'create') {
+         if (!isNew) {
             // when update
             body = { _id: collectiondata?._id, status: body.status, cd: body };
          }
@@ -140,7 +141,7 @@ const HandleContent = () => {
 
    return (
       <Container>
-         <FixedHead fixed={false}>
+         {/* <FixedHead fixed={false}> */}
             {/* <div onClick={() => navigate(-1)} className="back_head">
                <MdOutlineKeyboardBackspace /> Буцах
             </div> */}
@@ -172,7 +173,7 @@ const HandleContent = () => {
                   {/* disabled={!change} */}
                </div>
             </HeadTitle>
-         </FixedHead>
+         {/* </FixedHead> */}
         
          
          <div className="parents">
@@ -213,43 +214,51 @@ const HandleContent = () => {
    );
 };
 
-export default HandleContent;
+export default CDAction;
 
-const FixedHead = styled.div`
-   transition:all 0.3s ease;
-   ${props=>props.fixed?`
-      display:flex;
-      align-items:center;
-      gap:30px;
-      position:sticky;
-      top:2px;
-      z-index:100;
-      background-color:${props.theme.boxBackground};
-      box-shadow: 0 2px 12px -4px ${props.theme.lightTextColor};
-      padding:12px 20px;
-      border-radius:8px;
-      .back_head{
-         padding-top:0 !important;
-      }
-      .main_head{
-         padding:0px;
-         width:100%;
-         .text {
-            font-size: 1.4rem;
-         }
-      }
-   `:``}
-`
+// const FixedHead = styled.div`
+//    transition:all 0.3s ease;
+//    ${props=>props.fixed?`
+//       display:flex;
+//       align-items:center;
+//       gap:30px;
+//       position:sticky;
+//       top:2px;
+//       z-index:100;
+//       background-color:${props.theme.boxBackground};
+//       box-shadow: 0 2px 12px -4px ${props.theme.lightTextColor};
+//       padding:12px 20px;
+//       border-radius:8px;
+//       .back_head{
+//          padding-top:0 !important;
+//       }
+//       .main_head{
+//          padding:0px;
+//          width:100%;
+//          .text {
+//             font-size: 1.4rem;
+//          }
+//       }
+//    `:``}
+// `
 
 const Container = styled.div`
-   margin-bottom: 500px;
+   margin-bottom: 200px;
    .ant-btn-background-ghost {
       background-color: ${(props) => props.theme.lightMainColor};
+   }
+   .main_head{
+         padding:10px 0px;
+         padding-bottom:30px;
+         .text {
+            font-size: 2rem;
+         }
+      }
    }
    .parents{
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
+      gap: 25px;
       .wrap_box {
          grid-column: span 9 / auto;
          max-width: 100%;
@@ -267,20 +276,20 @@ const Container = styled.div`
       }
    }
    
-   .back_head {
-      padding-top: 15px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: ${(props) => props.theme.mainColor};
-      cursor: pointer;
-      &:hover {
-         opacity: 0.8;
-      }
-      svg {
-         font-size: 25px;
-      }
-      font-size: 15px;
-      font-weight:  ${props=>props.theme.fontSemiBold};
-   }
+   // .back_head {
+   //    padding-top: 15px;
+   //    display: flex;
+   //    align-items: center;
+   //    gap: 10px;
+   //    color: ${(props) => props.theme.mainColor};
+   //    cursor: pointer;
+   //    &:hover {
+   //       opacity: 0.8;
+   //    }
+   //    svg {
+   //       font-size: 25px;
+   //    }
+   //    font-size: 15px;
+   //    font-weight:  ${props=>props.theme.fontSemiBold};
+   // }
 `;

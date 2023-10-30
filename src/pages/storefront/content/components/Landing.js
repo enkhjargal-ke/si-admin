@@ -1,8 +1,8 @@
 import React from 'react';
-import { IoAddOutline } from 'react-icons/io5';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { HiArrowsPointingOut } from 'react-icons/hi2';
+import EmptyState from 'components/EmptyState';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { GoTrash } from 'react-icons/go';
 import { LuSettings } from 'react-icons/lu';
@@ -19,13 +19,12 @@ const CardHome = ({ resdata, isLoading, setSelected, render }) => {
             Нийт {render?.title.toLowerCase()} <span className="count">{resdata?.length ?? 0}</span>
          </div>
          {!isLoading && !resdata?.length && (
-            <div className="empty">
-               <CollectionAdd />
-               <div onClick={()=>setSelected({ isOpen:true, type:'add' })} className="message">
-                  <IoAddOutline />
-                  Анхны {render?.title.toLowerCase()} үүсгэх
-               </div>
-            </div>
+            <EmptyState
+               icon={<CollectionAdd />}
+               action={() => setSelected({ isOpen: true, type: 'add' })}
+               title={`Анхны ${render?.title.toLowerCase()} үүсгэх`}
+               actionTitle={`Шинэ ${render?.title.toLowerCase()}`}
+            />
          )}
          <div className="card_parent">
             {isLoading ? (
@@ -35,10 +34,14 @@ const CardHome = ({ resdata, isLoading, setSelected, render }) => {
                   return (
                      <div key={ind} className="card_item">
                         <div className="item_parent" onClick={() => navigate(`${render.navUrl}/${item._id}`)}>
-                           <div className="title">{render.type==="form"?item._source?.title:item._source?.name}</div>
+                           <div className="title">{render.type === 'form' ? item._source?.title : item._source?.name}</div>
                            <div className="createdat">Үүсгэсэн: {item._source?.createdAt?.slice(0, 10)}</div>
                         </div>
-                        <PopoverComponent side="top" align="center" content={<Actions render={render} data={item} setSelected={setSelected} />}>
+                        <PopoverComponent
+                           side="top"
+                           align="center"
+                           content={<Actions render={render} data={item} setSelected={setSelected} />}
+                        >
                            <div className="action">
                               <BiDotsHorizontalRounded />
                            </div>
@@ -66,7 +69,7 @@ const Actions = ({ data, setSelected, render }) => {
          <div className="items" onClick={() => setSelected({ isOpen: true, type: 'edit', data: data })}>
             <LuSettings /> {render?.title} засах
          </div>
-         
+
          <div className="items" onClick={() => setSelected({ isOpen: true, type: 'delete', data: data })}>
             <GoTrash />
             {render?.title} устгах

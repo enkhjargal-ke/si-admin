@@ -7,7 +7,7 @@ import Detail from './Detail'
 // import { PieChart } from 'react-minimal-pie-chart';
 import Tabs from "components/custom/Tabs"
 import { useParams } from 'react-router-dom';
-import { coretypes } from 'utils/config/enums';
+import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 
@@ -23,7 +23,7 @@ const FormData = () => {
   })
 
   const { isError, isSuccess, data:formData } = useQuery({
-    queryKey: [coretypes.ft, typeid],
+    queryKey: [qKey.ft, typeid],
     queryFn: () =>
        request({
           mainUrl: window.urls.mainservice,

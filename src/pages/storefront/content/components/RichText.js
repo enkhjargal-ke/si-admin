@@ -47,7 +47,7 @@ export default RichText;
 export const LabelStyle = styled.div`
    color: ${(props) => props.theme.lightTextColor};
    font-weight:  ${props=>props.theme.fontSemiBold};
-   margin-bottom: 8px;
+   margin-bottom: 10px;
    display: flex;
    align-items: center;
    justify-content: space-between;

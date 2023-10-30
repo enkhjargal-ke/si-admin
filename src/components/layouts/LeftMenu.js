@@ -43,7 +43,7 @@ const LeftMenu = ({ menuData }) => {
                <div className="menu">
                   <div className="menu_parent">
                      {menuData
-                        ?.filter((item) => !item.hide)
+                        // ?.filter((item) => !item.hide)
                         .map((El, ind) => {
                            return <MenuItems Data={El} key={ind} storeid={storeid} pathname={pathname} />;
                         })}
@@ -81,8 +81,9 @@ export default LeftMenu;
 
 const MenuItems = ({ Data, storeid, pathname }) => {
    const subRef = useRef();
-   const navRef = useRef()
+   const navRef = useRef();
    const [isActive, setIsActive] = useState(false);
+   const withChild = Data.subMenu && !Data.subHide
 
    useEffect(() =>{
       if(!navRef?.current?.className.includes('active_item')){
@@ -91,11 +92,11 @@ const MenuItems = ({ Data, storeid, pathname }) => {
    },[pathname])
    
    const navClick = () => {
-      setIsActive(prev=>Data.subMenu?!prev:true)
+      setIsActive(prev=>withChild?!prev:true)
    }
 
    return (
-      <StyledMenu isActive={isActive && !!Data.subMenu}>
+      <StyledMenu isActive={isActive && !!withChild}>
          <NavLink
             to={`/webspaces/${storeid}/${Data.path.replace('/*', '')}`}
             className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
@@ -105,14 +106,14 @@ const MenuItems = ({ Data, storeid, pathname }) => {
          >
             <Data.icon className="basic_icon" />
             <span className="text">{Data.name}</span>
-            {Data.subMenu && (
+            {withChild && (
                <div className="arrow_icon">
                   <MdOutlineKeyboardArrowRight />
                </div>
             )}
             {/* <Ripple /> */}
          </NavLink>
-         {Data.subMenu && (
+         {withChild && (
             <StyledSub active={isActive} height={subRef?.current?.offsetHeight}>
                <div className="collapse">
                   <SubMenu subRef={subRef} data={Data} />
@@ -151,8 +152,8 @@ const StyledMenu = styled.div`
          fill: ${(props) => props.theme.lightTextColor};
       }
       .basic_icon {
-         width: 25px;
-         height: 25px;
+         width: 24px;
+         height: 24px;
       }
       .text {
          font-size: ${(props) => props.theme.fs};

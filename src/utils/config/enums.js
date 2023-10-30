@@ -1,3 +1,7 @@
+import React from "react"
+import { MdEdit } from 'react-icons/md';
+import { PlusOutlined } from '@ant-design/icons';
+
 export const saveType = Object.freeze({
    published: 'published',
    draft: 'draft',
@@ -43,45 +47,12 @@ export const booleanType = Object.freeze({
    },
 });
 
-export const coretypes = Object.freeze({
-   ct:'collection',
-   ft:'formtype'
-})
+// export const coretypes = Object.freeze({
+//    ct:'collection',
+//    ft:'formtype'
+// })
 
-import React, { lazy } from "react"
-const PushRoute = lazy(() => import("pages/storefront/content/collectiondata/PushRoute"));
-
-//daraa hasaad tsegtsel
-export const CoreDynamic = Object.freeze({
-   [coretypes.ct]: {
-      key: coretypes.ct,
-      // mainpath: 'collectiontype',
-      // fetchpath: '/collection/ct/listCt',
-      // dynamicmenu: true,
-
-      // tabs hereggui // sub ch bas
-      tabs: [
-         { label: 'Контент удирдах', key: 'collectiontype' },
-         { label: 'Контент оруулах', key: 'collectiondata' },
-      ],
-      sub: { name: 'Контент үүсгэх', path: '', Component:PushRoute },
-   },
-
-   [coretypes.ft]: {
-      key: coretypes.ft,
-      // mainpath: coretypes.ft,
-      // fetchpath: '/form',
-      // dynamicmenu: true,
-      tabs: [
-         { label: 'Форм удирдах', key: coretypes.ft },
-         { label: 'Форм дата', key: 'formdata' },
-      ],
-      sub: { name: 'Форм үүсгэх', path: '', Component:PushRoute },
-   },
-});
-
-import { MdEdit } from 'react-icons/md';
-import { PlusOutlined } from '@ant-design/icons';
+// const PushRoute = lazy(() => import("pages/storefront/content/collectiondata/PushRoute"));
 
 export const actionTypes = {
    add: {

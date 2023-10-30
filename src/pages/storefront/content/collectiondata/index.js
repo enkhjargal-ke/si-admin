@@ -3,6 +3,7 @@ import ModalComp from 'components/library/Modal';
 import { useParams, useNavigate } from 'react-router-dom';
 import TableComponent from 'pages/storefront/content/components/Table';
 import { qKey } from 'utils/config/queryKeys';
+import EmptyState from 'components/EmptyState';
 import { CollectionList } from 'components/svgs/advanced';
 import DeleteContent from 'components/DeleteContent';
 import { ButtonStyle } from 'utils/elements/Styles';
@@ -130,7 +131,7 @@ const CollectionData = ({ setCTActive }) => {
       }
 
       if (type === 'add') {
-         navigate('create');
+         navigate('new');
          return;
       }
       if (type === 'delete') {
@@ -156,13 +157,8 @@ const CollectionData = ({ setCTActive }) => {
             btntext="Шинэ мэдээлэл оруулах"
          />
          {!isLoading && !cdLoading && columns?.length === 0 ? (
-            <div className="empty_component">
-               <CollectionList />
-               <div className="title">Контент дээрээ шинэ талбар нэмэх</div>
-               <ButtonStyle secondary className="v2" onClick={() => setCTActive((prev) => !prev)}>
-                  Контент удирдах
-               </ButtonStyle>
-            </div>
+            <EmptyState icon={<CollectionList />} action={() => setCTActive((prev) => !prev)} actionTitle={`Контент удирдах`} title="Контент дээрээ шинэ талбар нэмэх" />
+           
          ) : (
             <div>
                <div className="table_header">
@@ -206,18 +202,6 @@ const CollectionData = ({ setCTActive }) => {
 export default CollectionData;
 
 const Container = styled.div`
-   .empty_component {
-      padding: 20px 0px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 20px;
-      .title {
-         font-size: ${(props) => props.theme.fs4};
-         font-weight: ${(props) => props.theme.fontSemiBold};
-      }
-   }
    .table_header {
       display: flex;
       // align-items:center;

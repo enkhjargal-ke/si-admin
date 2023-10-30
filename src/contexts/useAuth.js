@@ -54,7 +54,7 @@ export const ProvideAuth = ({ children }) => {
             AfterSign(res)
         }).catch(() => {
             initialFunc()
-            // signOut()
+            signOut()
         })
     }, []);
 

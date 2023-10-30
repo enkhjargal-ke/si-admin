@@ -16,12 +16,13 @@ export const getThemeSettings = (darkMode) => {
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
         lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
+        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#d6e6fe',
         sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dcdce4',
         inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
         bgHover: darkMode ? "#192430" : "#f6fafe", //#e3e7ed - left menu bg
         bgHover2: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg
         isDark:darkMode,
-        leftMenuWidth: 295,
+        leftMenuWidth: 285,
         topNavHeight: 42,
         routeHeader: 60,
         LayoutGap: 13,
