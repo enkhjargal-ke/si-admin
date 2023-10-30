@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import messageAlert from 'utils/MessageAlert';
 import { LabelStyle } from "./RichText"
-import { RiImageAddLine } from 'react-icons/ri';
+import { Media } from 'components/svgs/menu';
 import { AiFillDelete } from 'react-icons/ai';
 import { MdEdit } from 'react-icons/md';
 import { BiLink } from 'react-icons/bi';
@@ -47,7 +47,7 @@ const MediaInp = (props) => {
               </div>
             ) : (
                <div onClick={() => setMediaOpen(true)} className='image_par'>
-                  <RiImageAddLine />
+                  <Media className='holder' />
                   <div className="desc">Шинээр зураг оруулах</div>
                </div>
             )}
@@ -75,7 +75,8 @@ const Container = styled.div`
       align-items: center;
       justify-content: center;
       gap: 12px;
-      border-radius: ${(props) => props.theme.halfBorderRadius};
+      border-radius: ${(props) => props.theme.borderRadius};
+      
       cursor: ${(props) => props.bgurl?`inheret`:`pointer`};
       .image_parent {
          padding: 8px;
@@ -125,19 +126,16 @@ const Container = styled.div`
             text-align: center;
          }
       }
-
-      // &:hover {
-      //    box-shadow: 0px 0px 12px -7px;
-      //    transform: scale(1.027);
-      // }
-      svg {
-         color: ${(props) => props.theme.mainColor};
-         font-size: 30px;
+      .holder{
+         fill: ${(props) => props.theme.mainColor};
+         width: 34px;
+         height:34px;
       }
+     
       .desc {
          font-weight:  ${props=>props.theme.fontSemiBold};
          color: ${(props) => props.theme.lightTextColor};
-         font-size:12px;
+         font-size:${props=>props.theme.fs2};
       }
    }
 `;

@@ -24,7 +24,7 @@ export const atype = {
    },
 };
 
-const HandleCollection = ({ selected, setSelected }) => {
+const CTAction = ({ selected, setSelected }) => {
    const navigate = useNavigate();
 
    const { handleSubmit, control, reset } = useForm({
@@ -103,7 +103,7 @@ const HandleCollection = ({ selected, setSelected }) => {
    );
 };
 
-export default HandleCollection;
+export default CTAction;
 
 const Container = styled.div`
    padding-top: 20px;

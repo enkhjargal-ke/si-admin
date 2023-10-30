@@ -6,7 +6,7 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Landing from './components/Landing';
 import styled from 'styled-components';
-import HandleCollection from 'pages/storefront/content/collectiontype/HandleCollection';
+import HandleCollection from 'pages/storefront/content/collectiontype/CTAction';
 import ModalComp from 'components/library/Modal';
 
 const render = {
@@ -32,7 +32,6 @@ const Content = ({ name }) => {
 
    return (
       <StyledContent>
-         {/* <Header onClick={() => navigate('collectiontype/new')} title={name} btntext="Контент үүсгэх" /> */}
          <Header onClick={() => setSelected({ isOpen: true, type: 'add' })} title={name} btntext="Контент үүсгэх" />
          <Landing resdata={resdata} isLoading={isLoading} setSelected={setSelected} render={render} />
          <ModalComp title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
@@ -45,29 +44,6 @@ const Content = ({ name }) => {
 export default Content;
 
 export const StyledContent = styled.div`
-   .empty {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      // justify-content:center;
-      align-items: center;
-      gap: 15px;
-      .message {
-         display: flex;
-         align-items: center;
-         cursor: pointer;
-         color: ${(props) => props.theme.mainColor};
-         font-size: ${(props) => props.theme.fs4};
-         font-weight: ${(props) => props.theme.fontSemiBold};
-         gap: 10px;
-         &:hover {
-            opacity: 0.8;
-         }
-         svg {
-            font-size: 20px;
-         }
-      }
-   }
    .header_text {
       font-size: ${(props) => props.theme.fs4};
       font-weight: ${(props) => props.theme.fontBold};

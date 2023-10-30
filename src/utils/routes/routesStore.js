@@ -1,6 +1,6 @@
 import React from "react"
-import { CoreDynamic, coretypes } from "utils/config/enums"  
-import {  Media, Settings, Storage, Form, Dashboard } from 'components/svgs/menu'
+// import { qKey } from "utils/config/queryKeys";
+import {  Media, Settings, Storage, Form, Dashboard, Products as ProductIcon } from 'components/svgs/menu'
 const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan 
 const FormType = React.lazy(() => import("pages/storefront/form/formtype"));
@@ -11,12 +11,15 @@ const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"
 const RolesPage = React.lazy(() => import("pages/storefront/RolesPage/index"));
 // const DashboardComp = React.lazy(() => import("pages/storefront/Dashboard"));
 // const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
-const HandleContent = React.lazy(() => import("pages/storefront/content/collectiondata/HandleContent"));
+const HandleContent = React.lazy(() => import("pages/storefront/content/collectiondata/CDAction"));
 const InApp = React.lazy(() => import("pages/storefront/inapp/Index"));
 const ContentRoute = React.lazy(() => import("utils/routes/components/ContentRoutes"));
 const Content = React.lazy(() => import("pages/storefront/content"));
 const FormRoutes = React.lazy(() => import("utils/routes/components/FormRoutes"));
 const DynamicForms = React.lazy(() => import("pages/storefront/form"));
+
+const Products = React.lazy(() => import("pages/storefront/products"));
+const ProductAction = React.lazy(() => import("pages/storefront/products/ProductAction"));
 
 export default [
     // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -29,6 +32,12 @@ export default [
         ]
     },
 
+    { name: 'Бүтээгдэхүүн', path: 'products', icon:ProductIcon, subHide:true,
+        subMenu: [
+            {  name: 'Бүтээгдэхүүн',  path: '', Component:Products },
+            {  name: '#',  path: ':typeid', Component:ProductAction },
+        ]
+    },
     { name: 'Контент удирдах', path: 'content/*', icon:Storage, Component:ContentRoute },
     { name: 'Форм удирдах', path: 'form/*', icon:Form, Component:FormRoutes },
     { name: 'Media Library', path: 'media', icon: Media, Component:MediaLibrary },
@@ -39,54 +48,36 @@ export default [
             { name: 'Хэрэглэгчийн эрх', path: '', Component:RolesPage },
             { name: 'Хэрэглэгчид', path: 'users', Component:Users },
             // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
-
         ]
     },
 ]
 
-
-// const CollectionData = React.lazy(() => import("pages/storefront/content/collectiondata/index"));
 const CollectionData = React.lazy(() => import("pages/storefront/content/ContentAction"));
 
 export const content = [
     { name: 'Контент', path: '', Component:Content },
-    {  name: 'Контент бэлдэх', hide:true, path: 'collectiondata',
-     ...CoreDynamic[coretypes.ct],
-     subMenu: [
-        {...CoreDynamic[coretypes.ct].sub},
-        { name: '#',  path: ':typeid', Component:CollectionData },
-        { name: '#', path: ':typeid/:handle',  Component:HandleContent },
-    ]
+    {   name: 'Контент бэлдэх', path: 'collectiondata', 
+    // key:qKey.ct,
+        subMenu: [
+            { name: '#',  path: ':typeid', Component:CollectionData },
+            { name: '#', path: ':typeid/:handle',  Component:HandleContent },
+        ]
     },
-    // {
-    //     name: 'Контент удирдах', path: 'collectiontype', icon:Storage,
-    //     ...CoreDynamic[coretypes.ct],
-    //     subMenu: [
-    //         {...CoreDynamic[coretypes.ct].sub},
-    //         { name: '#', path: ':typeid', Component:CollectionType },
-    //     ]
-    // },
 ]
 
 export const forms = [
     { name: 'Форм', path: '', Component:DynamicForms },
     {
-        name: 'Форм удирдах', path: 'formtype', icon: Form,
-         ...CoreDynamic[coretypes.ft],
+        name: 'Форм удирдах', path: 'formtype', icon: Form, 
+        // key:qKey.ft,
         subMenu: [
-            {...CoreDynamic[coretypes.ft].sub},
             { name: '#', path: ':typeid', Component:FormType },
         ]
     },
-    
-    {  name: 'Форм дата', hide:true, path: 'formdata',
-         ...CoreDynamic[coretypes.ft],
+    {  name: 'Форм дата', path: 'formdata', 
+    // key:qKey.ft,
         subMenu: [
-            {...CoreDynamic[coretypes.ft].sub},
             { name: '#',  path: ':typeid', Component:FormData },
-            // { name: '#', path: ':typeid/:handle',  Component:HandleContent },
         ]
     },
 ]
-// { name: 'Контент удирдах', path: 'collection',  icon: RiLayoutFill, ...CoreDynamic[coretypes.ct]},
-// { name: 'Форм удирдах', path: 'formtype', icon: FaListAlt, ...CoreDynamic[coretypes.ft]},

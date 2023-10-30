@@ -1,10 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import Ripple from 'components/custom/utils/Ripple';
-import { DownToRight, DownOnly } from 'components/svgs/menu';
+// import Ripple from 'components/custom/utils/Ripple';
+import { DownToRight, DownOnly, SmArrow } from 'components/svgs/menu';
 import { useParams, NavLink, useLocation } from 'react-router-dom';
-
-// import { coretypes } from 'utils/config/enums';
 import { Design } from 'components/svgs/menu';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
@@ -60,14 +58,12 @@ export const SubMenu = ({ Data, parentPath, storeid, index, pathname, aIndex, se
          end={Data.path === '' ? true : false}
          ref={navRef}
       >
-         <div className={`arrow`}>
-            {active.isActive ? <DownToRight /> : aIndex > index ? <DownOnly className='only_bot' /> :null}
+         <div className={`arrow ${active.isActive?`actives`:``}`}>
+            {active.isActive ? <DownToRight /> : aIndex > index ? <DownOnly /> :null}
+            <div className='active_arrow'><SmArrow /></div>
          </div>
-         {/* <BsDot /> */}
-         {/* <DownOnly /> */}
-         {/* <DownToRight /> */}
          <span className="text">{Data.name}</span>
-         <Ripple />
+         {/* <Ripple /> */}
       </NavLink>
    );
 };
@@ -110,15 +106,26 @@ const Container = styled.nav`
          color: ${(props) => props.theme.lightTextColor};
       }
       .arrow{
-         width:20px;
+         width:21px;
          height:45px;
          display:flex;
          align-items:center;
          justify-content:center;
+         position:relative;
+         .active_arrow{
+            display:none;
+            position:absolute;
+            top:-8px;
+            right:0%;
+         }
       }
-      // .line{
-      //    transform:translateY(20px);
-      // }
+      .actives{
+         transform:translateY(8px);
+         display:block;
+         .active_arrow{
+            display:block;
+         }
+      }
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};
       }
@@ -145,7 +152,8 @@ const Container = styled.nav`
       //   border-right: 2px solid ${(props) => props.theme.mainColor};
       .text {
          font-weight: ${(props) => props.theme.fontBold};
-         color: ${(props) => props.theme.mainColor};
+         // font-weight: ${(props) => props.theme.fontBold};
+         color: ${(props) => props.theme.textColor};
       }
       svg {
          color: ${(props) => props.theme.mainColor};
