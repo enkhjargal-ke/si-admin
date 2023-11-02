@@ -35,36 +35,34 @@
 #       - dev
 #       - main
 
-# dev_deploy:
-#   stage: dev
-#   allow_failure: false
-#   needs: [build]
-#   script: |
-#     AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
-#     S3_KEY="$AWS_VERSION_LABEL.zip"
-#     aws amplify start-deployment \
-#       --app-id $APP_ID \
-#       --branch-name dev \
-#       --source-url https://${S3_BUCKET}.s3.ap-southeast-1.amazonaws.com/${APP_NAME}/${S3_KEY} \
-#       --version AWS_VERSION_LABEL
+dev_deploy:
+  stage: dev
+  allow_failure: false
+  needs: [build]
+  script: |
+    AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
+    S3_KEY="$AWS_VERSION_LABEL.zip"
+    aws amplify start-deployment \
+      --app-id $APP_ID \
+      --branch-name dev \
+      --source-url https://${S3_BUCKET}.s3.ap-southeast-1.amazonaws.com/${APP_NAME}/${S3_KEY} \
       
 #   only:
 #     refs:
 #       - dev
 
-# main_deploy:
-#   stage: prod
-#   allow_failure: false
-#   when: manual
-#   needs: [build]
-#   script: |
-#     AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
-#     S3_KEY="$AWS_VERSION_LABEL.zip"
-#     aws amplify start-deployment \
-#       --app-id $APP_ID \
-#       --branch-name main \
-#       --source-url https://${S3_BUCKET}.s3.ap-southeast-1.amazonaws.com/${APP_NAME}/${S3_KEY} \
-#       --version AWS_VERSION_LABEL
-#   only:
-#     refs:
-#       - main
+main_deploy:
+  stage: prod
+  allow_failure: false
+  when: manual
+  needs: [build]
+  script: |
+    AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
+    S3_KEY="$AWS_VERSION_LABEL.zip"
+    aws amplify start-deployment \
+      --app-id $APP_ID \
+      --branch-name main \
+      --source-url https://${S3_BUCKET}.s3.ap-southeast-1.amazonaws.com/${APP_NAME}/${S3_KEY} \
+  only:
+    refs:
+      - main
