@@ -47,7 +47,6 @@ const Users = (props) => {
                 title="Хэрэглэгч"
                 open={selectData.isOpen}
                 width={700}
-                footer={null}
                 onCancel={() => setSelectData({ isOpen: false })}
             >
                 <HandleUsers rolesData={rolesData} selected={selectData} handle={handle} handleInvite={handleInvite} />

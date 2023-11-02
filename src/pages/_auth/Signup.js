@@ -101,7 +101,7 @@ const Signup = () => {
                      />
                      <TextInput
                         control={control}
-                        tooltip="Оруулсан утасны дугаараар нэвтэрнэ"
+                        // tooltip="Оруулсан утасны дугаараар нэвтэрнэ"
                         name="phoneNumber"
                         rules={{
                            required: 'Утасны дугаараа оруулна уу',

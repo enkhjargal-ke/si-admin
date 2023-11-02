@@ -34,7 +34,7 @@ const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
                       onChange={() => setValue("permission_ids",  selected?.includes(item.id) ? [...selected.filter(s=>s !== item.id)] : [...selected, item.id]  )}
                       // onChange={handleChange}
                       checked={selected?.includes(item.id)??false}
-                      customStyle="display:flex; flex-direction:row-reverse; justify-content:flex-end; align-items:center; gap:10px; margin-bottom:8px; .label{ margin-bottom:0px;}"
+                      customStyle="display:flex; flex-direction:row-reverse; justify-content:flex-end; align-items:center; gap:10px; margin-bottom:10px; .label{ margin-bottom:0px;}"
                     />
                   </div>
                 )

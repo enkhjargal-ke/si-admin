@@ -8,12 +8,12 @@ import Button from 'components/library/Button';
 import Skeleton from 'components/custom/Skeleton';
 // import { FaSun, FaMoon } from 'react-icons/fa';
 
-const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, headAction = null, }) => {
+const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, }) => {
    return (
       <HeadTitle className={className}>
-         {initialLoad ? <Skeleton height="40px" /> : <div className="text">{title}</div>}
+         {initialLoad ? <Skeleton height="40px" /> : <div className="text">{backAction} {title}</div>}
          <div className="addition">
-            {headAction}
+            {headAction??null}
             {(onClick || htmlType) && (
                <Button
                   loading={isLoading}

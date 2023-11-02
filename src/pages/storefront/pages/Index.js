@@ -26,7 +26,7 @@ const Index = (props) => {
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
          <TableComponent isLoading={isLoading} data={data} TableData={Items} handle={handle} additionbtn={({data}) => <div onClick={() => handle(true, 'copy', data)} className='action'><BiDuplicate /></div>} />
-         <ModalComp title={props.name} open={selectData.isOpen} footer={null} onCancel={() => setSelectData({ isOpen: false })}>
+         <ModalComp title={props.name} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
             <PagesList handle={handle} selected={selectData} />
          </ModalComp>
       </>

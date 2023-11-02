@@ -16,8 +16,8 @@ import { useMutation } from '@tanstack/react-query';
 import { useGetFT } from 'utils/hooks/useQueries';
 import { BsTrash3 } from 'react-icons/bs';
 import { Tooltip } from 'antd';
-import SelectComponent from 'components/custom/Select';
-import { columns, StyledItem, selectTypes } from '../components/SelectItems';
+import SelectWithIcon from 'components/SelectWithIcon';
+import { columns, StyledItem, selectTypes, ftAssets } from '../components/SelectItems';
 import ModalComp from 'components/library/Modal';
 import DeleteContent from 'components/DeleteContent';
 
@@ -203,10 +203,10 @@ const Forms = () => {
                                        message:'Үсэгний урт 3-аас багагүй байх'
                                     }}
                                  )}
+                                 value={mainState?.title??''}
                                  onChange={(e) => onChange(e.target.name, e.target.value)}
                                  autoFocus={!mainState?.title || mainState?.title === ''}
                                  // onFocus={isNew ? e=> e.target.select() : null}
-                                 value={mainState?.title}
                                  placeholder="Гарчиг"
                               />
                               <div className="line" />
@@ -229,7 +229,7 @@ const Forms = () => {
                      </div>
                   </StyledCard>
                   {cardlist?.map((item, index) => {
-                     const findedCol = columns.find((el) => el.value === item.type);
+                     const findedCol = columns(ftAssets)?.find((el) => el.value === item.type);
                      const isFocus = item.focus && cardlist.length > 1;
                      return (
                         // <QueueAnimate key={index}>
@@ -250,13 +250,13 @@ const Forms = () => {
                               </div>
                               <div className="action">
                                  {item.focus && (
-                                    <SelectComponent
+                                    <SelectWithIcon
                                        onValueChange={(value) => onChangeContent('type', value, index)}
                                        isGroup
                                        defaultValues={item.type}
                                        value={item.type}
                                        disabled={!!item.key}
-                                       options={columns}
+                                       options={columns(ftAssets)}
                                     />
                                  )}
                               </div>

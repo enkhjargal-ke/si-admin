@@ -3,7 +3,6 @@ import React from 'react';
 import { InputStyle } from 'utils/elements/Styles';
 import { Controller } from 'react-hook-form';
 
-// ({ options, disabled, trigger, isGroup, ...props }, forwardRef)
 const InputPassword = React.forwardRef(function Search(props, ref) {
    return (
       <InputStyle>

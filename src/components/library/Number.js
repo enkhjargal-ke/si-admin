@@ -7,7 +7,6 @@ import { InputNumber } from "antd"
 
 // export default NumberComponent
 
-
 const NumberComponent = React.forwardRef(function Search(props, ref) {
   return (
       <InputNumber {...props} ref={ref} />

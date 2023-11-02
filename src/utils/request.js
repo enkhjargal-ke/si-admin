@@ -11,7 +11,7 @@ export const getJwt = () =>{
     return document.cookie?.split('; ')?.find(row => row.startsWith('jwt='))?.split('=')[1]
 }
 
-export default async ({ mainUrl, method = 'get', base = '', url, body, headerBody={} }) => {
+export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody={} }) => {
     // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
     const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), ...headerBody } }
 
@@ -27,10 +27,9 @@ export default async ({ mainUrl, method = 'get', base = '', url, body, headerBod
                 res = await Axios({ url:urlPath, method:method, data:body??{}, headers: token.headers })
             }
 
-            return resolve?resolve(res?.data?.data):res?.data?.data??{}
+            return resolve?resolve(res?.data?.data):res?.data?.data??res?.data
 
         }catch(e){
-            
 
             if(Array.isArray(e.response?.data?.message)){
                 messageAlert(e.response?.data?.message?.at(0)?.message, 'error')

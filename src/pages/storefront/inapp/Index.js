@@ -44,24 +44,20 @@ const Items = {
       {
          title: 'Мэдэгдэлийн нэр',
          dataIndex: 'name',
-         key: 'name',
       },
       {
          title: 'Эхлэх огноо',
          dataIndex: 'startDate',
-         key: 'startDate',
          render: (item) => item?.slice(0, 10),
       },
       {
          title: 'Дуусах огноо',
          dataIndex: 'endDate',
-         key: 'endDate',
          render: (item) => item?.slice(0, 10),
       },
       {
          title: 'Төлөв',
          dataIndex: 'pages',
-         key: 'pages',
          columnWidth:20,
          render: (item) => {
             if (!item) return;
@@ -99,7 +95,6 @@ const Items = {
       {
          title: 'Төлөв',
          dataIndex: 'status',
-         key: 'status',
          render: (item) => StatusComponent({ item }),
       },
    ],

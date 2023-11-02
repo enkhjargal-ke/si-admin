@@ -11,14 +11,15 @@ export const getThemeSettings = (darkMode) => {
         boxBackground: darkMode ? "#1a1a1a" : "#fff",
         maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.4)",
         // textColor: darkMode ? '#E4E4E5' : "#4A5360",
-        textColor: darkMode ? '#FFFFFF' : "#162D3D",
-        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#5c6975', //344b80
+        textColor: darkMode ? '#FFFFFF' : "#162d3d",
+        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#577083', //344b80
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
         lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
-        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#d6e6fe',
-        sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dcdce4',
+        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe',
+        sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
         inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
+        dangerColor: darkMode ? '#dc3c1e' : '#dc3c1e',
         bgHover: darkMode ? "#192430" : "#f6fafe", //#e3e7ed - left menu bg
         bgHover2: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg
         isDark:darkMode,
@@ -26,6 +27,7 @@ export const getThemeSettings = (darkMode) => {
         topNavHeight: 42,
         routeHeader: 60,
         LayoutGap: 13,
+        cardsGap: 25,
         containerPadding: 20,
         mainPadding: 56,
         borderRadius: "16px",
@@ -77,6 +79,7 @@ export const GlobalStyles = createGlobalStyle`
         font-weight:${props=>props.theme.fontLight};
         color:${props=>props.theme.textColor};
         background-color: ${(props) => props.theme.bodyBackground};
+        letter-spacing:0.2px;
     }
     // .ant-select-dropdown{
     //     z-index:999;

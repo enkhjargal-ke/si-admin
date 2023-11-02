@@ -1,6 +1,6 @@
 import React from 'react';
 import { InputStyle } from 'utils/elements/Styles';
-import InputComponent, { TooltipComp } from 'components/library/Input';
+import InputComponent from 'components/library/Input';
 import { Controller } from 'react-hook-form';
 // import Tooltip from 'components/custom/Tooltip';
 
@@ -13,7 +13,6 @@ export const TextInput = React.forwardRef(function Search({onlyInp, width, ...pr
                   {props.label}
                   {props?.rules?.required ? <span className="req">*</span> : ``}
                </div>
-               {/* <Tooltip title="heeeeeeeeey" /> */}
             </div>
          )}
 
@@ -24,7 +23,7 @@ export const TextInput = React.forwardRef(function Search({onlyInp, width, ...pr
                name={props.name}
                render={({ field, fieldState }) => {
                   return (
-                     <TooltipComp tooltip={props.tooltip}>
+                     < >
                         <InputComponent
                            status={fieldState.error ? `error` : ``}
                            {...props}
@@ -38,12 +37,12 @@ export const TextInput = React.forwardRef(function Search({onlyInp, width, ...pr
                            ref={field.ref}
                         />
                         <div className={`error_message ${fieldState.error?.message ? `err_active` : ``}`}>{fieldState.error?.message}</div>
-                     </TooltipComp>
+                     </>
                   );
                }}
             />
          ) : (
-            <TooltipComp>
+            <>
                <InputComponent
                   {...props.register}
                   {...props}
@@ -52,7 +51,7 @@ export const TextInput = React.forwardRef(function Search({onlyInp, width, ...pr
                   ref={ref}
                />
                {props.error?.message && <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>}
-            </TooltipComp>
+            </>
          )}
       </InputStyle>
    );

@@ -156,9 +156,9 @@ const StyledMenu = styled.div`
          height: 24px;
       }
       .text {
-         font-size: ${(props) => props.theme.fs};
+         font-size: ${(props) => props.theme.fs2};
          color: ${(props) => props.theme.lightTextColor};
-         font-weight: ${(props) => props.theme.fontSemiBold};
+         // font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .arrow_icon {
          position: absolute;
@@ -324,7 +324,7 @@ const Container = styled.nav`
             .menu_parent {
                display: flex;
                flex-direction: column;
-               gap: 8px;
+               gap: 0px;
                a {
                   text-decoration: none;
                }

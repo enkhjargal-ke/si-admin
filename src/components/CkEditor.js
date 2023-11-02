@@ -7,11 +7,11 @@ import CustomEditor from "ckeditor5-custom-build"
 // import { Paragraph } from '@ckeditor/ckeditor5-paragraph';
 import styled from 'styled-components';
 
-const CkEditorComponent = ({ setChange, name, value }) => {
+const CkEditorComponent = ({ setChange, name, value, width = "" }) => {
    
    return (
       // <Suspense fallback={<Loading load={true} />}>
-         <CkEditorStyle>
+         <CkEditorStyle width={width}>
             <CKEditor
                id="hehe"
                editor={CustomEditor}
@@ -42,11 +42,19 @@ export default CkEditorComponent;
 
 const CkEditorStyle = styled.div`
    padding-bottom: 20px;
-   color: #4a5360;
+   .ck-reset{
+      background-color:${props=>props.theme.mainColor} !important;
+   }
+   .ck{
+      background-color:red;
+      background-color:red;
+      color:${props=>props.theme.lightTextColor} !important;
+   }
+
    .ck-editor {
       .ck-editor__main {
          .ck-content {
-            height: 500px;
+            height: ${props=>props.width??`300px`};
          }
       }
    }
