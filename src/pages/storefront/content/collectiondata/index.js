@@ -17,7 +17,7 @@ import styled from 'styled-components';
 import Pagination from 'pages/storefront/content/components/Pagination';
 
 const initialSort = { fields: [{ field: 'createdAt', order: 'desc' }] };
-const initial = { data: [], isLoading: true, filters: [], isRefetch: false, pagination: { size: 8, number: 1 }, sort: initialSort };
+const initial = { data: [], isLoading: true, filters: [], isRefetch: false, pagination: { size: 7, number: 1 }, sort: initialSort };
 
 // ** pagenation ajillahgui bgaa
 const CollectionData = ({ setCTActive }) => {
@@ -63,7 +63,7 @@ const CollectionData = ({ setCTActive }) => {
                type: item.type,
                title: item.label,
                dataIndex: item.key,
-               key: item.key,
+               // key: item.key,
                visible: index < 5 ? true : false,
                render: (rowItem) => CD[item.type]?.render?.(rowItem) ?? rowItem,
             }));

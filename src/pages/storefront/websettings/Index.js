@@ -52,7 +52,6 @@ const Index = (props) => {
           <Modal
             title={items.find(item => item.key === current)?.label}
             open={modalOpen.isOpen}
-            footer={null}
             onCancel={() => setModalOpen({ isOpen: false })}
           >
             {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}

@@ -101,6 +101,9 @@ export const HeadTitle = styled.div`
       color: ${(props) => props.theme.textColor};
       font-weight:  ${props=>props.theme.fontBold};
       transition:all 0.3s ease;
+      display:flex;
+      align-items:center;
+      gap:20px;
    }
 `;
 
@@ -128,6 +131,14 @@ export const WrapperBox = styled.div`
    .ant-table-column-sorter {
       ${props=>props.custom_icon?`display: none`:``};
    }
+   .no_padding{
+      padding:10px !important;
+   }
+   // .center_item{
+   //    dispaly:flex
+   //    align-items:center;
+   //    jsutify-content:center;
+   // }
    tbody {
       .flex_center {
          text-align: center;
@@ -143,11 +154,9 @@ export const WrapperBox = styled.div`
    .center {
       text-align center;
    }
-
    .ant-pagination{
       gap:8px;
    }
-
    .ant-table-thead {
       .ant-table-cell {
          color: ${(props) => props.theme.lightTextColor};
@@ -166,7 +175,7 @@ export const InputStyle = styled.div`
       color: ${(props) => props.theme.lightTextColor};
       font-weight:  ${props=>props.theme.fontSemiBold};
       font-size:${(props) => props.theme.fs};
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display:flex;
       align-items:center;
       justify-content:space-between;
@@ -187,19 +196,45 @@ export const InputStyle = styled.div`
       }
    }
    input,
+   .ant-input-number-affix-wrapper,
+  
    .ant-input-affix-wrapper,
    .ant-input-number {
+      width:100%;
       border-radius: ${(props) => props.theme.borderRadius};
       background: ${(props) => props.theme.inputBackground};
       border: 1px solid ${(props) => props.theme.inputBackground};
       &:focus {
          background: none;
       }
+      .ant-input-number-prefix{
+         color: ${(props) => props.theme.lightTextColor};
+         font-size:${(props) => props.theme.fs4};
+         padding:0px 2px;
+      }
       input {
          background: none;
          &:focus {
             background: none;
+            
          }
+      }
+   }
+   .ant-input-number-group-wrapper{
+      width:100%;
+   }
+   .ant-input-number-group-addon{
+      font-size:${(props) => props.theme.fs4};
+      border-radius: ${(props) => props.theme.borderRadius};
+      background: ${(props) => props.theme.inputBackground};
+      border: 1px solid ${(props) => props.theme.inputBackground};
+   }
+   .ant-input-number-affix-wrapper{
+      .ant-input-number{
+         background-color:transparent;
+         border-radius: 0;
+         border:none;
+         padding: 8px 10px;
       }
    }
    .ant-select {

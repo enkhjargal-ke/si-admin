@@ -73,7 +73,7 @@ const SigninPage = () => {
 
                   <TextInput
                      control={control}
-                     tooltip="Бүртгэлтэй утасны дугаараар нэвтэрнэ"
+                     // tooltip="Бүртгэлтэй утасны дугаараар нэвтэрнэ"
                      name="username"
                      rules={{
                         required: 'Нэвтрэх нэр',

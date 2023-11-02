@@ -159,7 +159,6 @@ const SendCode = ({ setCurrent }) => {
                })}
                value={userInfo?.phoneNumber}
                status={errors.phoneNumber ? `error` : ``}
-               // status={errors.phoneNumber ? `error` : ``}
                onChange={(el) => setValue(el.target.name, el.target.value)}
                size="middle"
                placeholder="Утасны дугаар"

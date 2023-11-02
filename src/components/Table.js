@@ -91,7 +91,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
     // }
 
     return (
-        <WrapperBox>
+        <WrapperBox padding="10px">
             <Table
                 loading={isLoading}
                 title={btn

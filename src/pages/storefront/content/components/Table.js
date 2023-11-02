@@ -39,7 +39,7 @@ const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, i
    };
 
    return (
-      <WrapperBox custom_icon={true}>
+      <WrapperBox padding="10px" custom_icon={true}>
          <Table
             loading={isLoading}
             columns={[
@@ -75,8 +75,8 @@ const TableComponent = ({ data, columns = {}, handle, isLoading, setTableData, i
             }}
             onChange={handleChange}
             rowKey={(record) => record.id ?? record._id}
-            // size='middle'
-            size="large"
+            // size='small'
+            // size="large"
             pagination={false}
             // sorter={(items) => console.log(items)}
             // bordered

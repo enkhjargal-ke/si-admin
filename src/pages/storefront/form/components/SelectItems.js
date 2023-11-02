@@ -6,10 +6,10 @@ import { BiCheckSquare } from 'react-icons/bi';
 import { PiListNumbers } from 'react-icons/pi';
 import { DateRender, Comma } from 'utils/CellRenders';
 
-const SelectItems = ({ value, label }) => {
+const SelectItems = ({ value, label, data }) => {
    return (
       <StyledItem>
-         {ftAssets[value]?.icon}
+         {data[value]?.icon}
          <span className="text one_line">{label}</span>
       </StyledItem>
    );
@@ -35,11 +35,19 @@ export const StyledItem = styled.div`
    }
 `;
 
+export const columns = (column) => Object.keys(column).map(item=> {
+   return { 
+      label: <SelectItems value={item} data={column} label={column[item].label} />,
+      value:item,
+      group: column[item]?.group,
+      icon:column[item].icon
+   }
+})
+
 export const ftAssets = {
    stringInput: {
       ellipsis: true,
       className:"min_width_text",
-
       label:"Богино текст",
       icon: <MdShortText />,
       group: 'write',
@@ -90,15 +98,6 @@ export const ftAssets = {
       label:"Огноо"
    },
 };
-
-export const columns = Object.keys(ftAssets).map(item=> {
-   return { 
-      label: <SelectItems value={item} label={ftAssets[item].label} />,
-      value:item,
-      group: ftAssets[item].group,
-      icon:ftAssets[item].icon
-   }
-})
 
 // [ stringInput, textArea, number, numberRange, point, date, dateRange, time, timeRange, dropdownSelect, dropdownSelectWithOption, radio, radioWithOption, checkbox, checkboxWithOption ]
 

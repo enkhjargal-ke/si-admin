@@ -1,18 +1,6 @@
 import React from "react"
 import Input  from "antd/es/input";
-import { Tooltip } from 'antd';
-
-
-export const TooltipComp = ({ children, tooltip }) => {
-  return tooltip ? (
-     <Tooltip trigger={['focus']} title={tooltip} placement="topLeft" overlayClassName="numeric-input">
-        {children}
-     </Tooltip>
-  ) : (
-     children
-  );
-};
-
+// import { Tooltip } from 'antd';
 const InputComponent = React.forwardRef(function Search(props, ref) {
   return (
     <Input {...props} ref={ref} />

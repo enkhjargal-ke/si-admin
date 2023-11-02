@@ -271,7 +271,6 @@ const Container = styled.div`
             .ant-select{
                width:100% !important;
             }
-           
          }
       }
    }

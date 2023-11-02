@@ -9,7 +9,7 @@ import ButtonComponent from 'components/library/Button';
 import { BsImage } from 'react-icons/bs';
 // import { Drawer } from 'antd';
 
-const RichText = ({ setChange, name, label, value }) => {
+const RichText = ({ setChange, name, label, value, width = null }) => {
    const [mediaOpen, setMediaOpen] = useState(false);
 
    const selectImage = (data) => {
@@ -36,7 +36,7 @@ const RichText = ({ setChange, name, label, value }) => {
             </div>
          </LabelStyle>
        
-         <CkEditor value={value} setChange={setChange} name={name} />
+         <CkEditor value={value} setChange={setChange} name={name} width={width} />
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </Container>
    );

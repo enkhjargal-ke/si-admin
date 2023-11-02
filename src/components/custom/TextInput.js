@@ -1,0 +1,186 @@
+import React, { forwardRef } from 'react';
+import { useId, useState } from 'react';
+import styled from 'styled-components';
+import { Controller } from 'react-hook-form';
+import TooltipWithTrigger from './Tooltip';
+import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+// import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
+
+const TextInput = forwardRef(function withRef({ sizes = 'md', width, field = {}, error, ...props }, ref) {
+   return (
+      <>
+         <InputStyle
+            className={`input-default input-${sizes} input-status-${error ? `error` : ``}`}
+            width={width}
+            {...field}
+            {...props}
+            onChange={(e) => {
+               let value = props.type === 'number' ? parseFloat(e.target.value) : e.target.value;
+               if (props.type === 'number' && isNaN(value)) {
+                  value = '';
+               }
+               
+               return field?.onChange?.(value) ?? props.onChange?.(e.target.name, value);
+            }}
+            // value={props.value??''}
+            autoComplete="on"
+            ref={ref}
+         />
+         {error && <div className="error_message">{error?.message}</div>}
+      </>
+   );
+});
+
+const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, tooltip, addonBefore, addonAfter, label, className, controller, error, ...props }, ref) {
+   const [toggleType, setToggleType] = useState(props.type);
+   const id = useId();
+
+   const addonPadding= addonAfter ? 'right' : addonBefore ? 'left' : null
+   const inputprops = { id, width, sizes,  type:toggleType };
+
+   return (
+      <TextInputStyle withError={!!controller} className={className} addonPadding={addonPadding}>
+         {label && (
+            <label htmlFor={id} className="label">
+               {label}
+               {controller?.rules?.required ? <span className="req">*</span> : ``}
+               { tooltip && <TooltipWithTrigger content={tooltip} className="toooltipv2" />}
+            </label>
+         )}
+         <StyledInputParent>
+            {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
+            {controller ? (
+               <Controller
+                  {...controller}
+                  render={({ field, fieldState }) => {
+                     return (
+                        <TextInput {...inputprops} field={field} {...props} error={fieldState?.error} ref={field.ref} />
+                     );
+                  }}
+               />
+            ) : (
+               <TextInput {...inputprops} value={props.register?.name} {...props} error={error} ref={ref} />
+            )}
+            {props.type === 'password' ? (
+               <div onClick={() => setToggleType((prev) => (prev === 'password' ? 'text' : 'password'))} className="password_inp">
+                  {toggleType !== 'password' ? <PiEyeLight /> : <PiEyeSlashLight />}
+               </div>
+            ) : null}
+            {addonAfter ? <div className="addon addonAfter">{addonAfter}</div> : null}
+         </StyledInputParent>
+      </TextInputStyle>
+   );
+})
+
+export default TextInputCustom;
+
+const StyledInputParent = styled.div`
+   position: relative;
+   .addon {
+      position: absolute;
+      top: 50%;
+      transform: translate(0%, -50%);
+      height: 100%;
+      width: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+   }
+   .addonAfter {
+      right: 0px;
+   }
+   .addonBefore {
+      left: 0px;
+   }
+   .password_inp {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translate(0%, -50%);
+      display: flex;
+      padding: 5px;
+      border-radius: 50px;
+      cursor: pointer;
+      z-index: 2;
+      svg {
+         color: ${(props) => props.theme.lightTextColor};
+         width: 18px;
+         height: 18px;
+      }
+      &:hover {
+         background-color: ${(props) => props.theme.inputBackground};
+      }
+   }
+`;
+
+const TextInputStyle = styled.div`
+   position: relative;
+   margin-bottom: ${(props) => (props.withError ? `25px` : `0px`)};
+   display: flex;
+   flex-direction: column;
+   .label {
+      font-size: ${(props) => props.theme.fs};
+      color: ${(props) => props.theme.lightTextColor};
+      font-weight: 500;
+      margin-bottom: 12px;
+      .toooltipv2{
+         margin-left:10px;
+      }
+      .req {
+         color: red;
+      }
+   }
+   .error_message {
+      position: absolute;
+      top: 104%;
+      right: 0;
+      font-size: 12px;
+      color: ${(props) => props.theme.dangerColor};
+      text-align: right;
+   }
+   .input-default {
+      color:${(props) => props.theme.textColor};
+      background-color: ${(props) => props.theme.boxBackground};
+      padding: 8px 14px;
+      ${(props) => (props.addonPadding ? `padding-${props.addonPadding}:38px;` : ``)}
+   }
+   .input-sm {
+      font-size: ${(props) => props.theme.fs};
+      height: 30px;
+   }
+   .input-md {
+      font-size: ${(props) => props.theme.fs2};
+      height: 36px;
+   }
+   .input-lg {
+      font-size: ${(props) => props.theme.fs3};
+      height: 40px;
+   }
+   .input-status-error {
+      border: 1px solid ${(props) => props.theme.dangerColor} !important;
+      &:focus {
+         outline: 1px solid ${(props) => props.theme.dangerColor} !important;
+      }
+   }
+`;
+
+const InputStyle = styled.input`
+   border-radius: ${(props) => props.theme.halfBorderRadius};
+   border: 1px solid ${(props) => props.theme.borderColor};
+   transition: all 0.1s ease;
+   background-color: ${(props) => props.theme.boxBackground};
+   width: ${(props) => props.width ?? `100%`};
+   height: 100%;
+   &:hover {
+      background-color: ${(props) => props.theme.lightMainColor};
+   }
+   &:focus {
+      background-color: ${(props) => props.theme.boxBackground};
+      outline: 1px solid ${(props) => props.theme.mainColor};
+   }
+   ::placeholder {
+      text-overflow: ellipsis;
+      color: ${(props) => (props.theme.dark ? `rgba(255,255,255,0.3)` : `rgba(0,0,0,0.3)`)};
+   }
+`;

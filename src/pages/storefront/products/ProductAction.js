@@ -1,22 +1,156 @@
 import React from 'react';
+import { useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import Header from 'components/layouts/Header';
+// import TextInput from 'components/Inputs/TextInput';
+import RichText from '../content/components/RichText';
+import { useQuery } from '@tanstack/react-query';
+import request from 'utils/request';
+import SelectWithIcon from 'components/SelectWithIcon';
+import SelectCategory from './components/SelectCategory';
+import Variants from './components/Variants';
+import { columns } from '../form/components/SelectItems';
+import TextInputCustom from 'components/custom/TextInput';
+import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+import ShowUnit from './components/ShowUnit';
+import { SlArrowDown } from 'react-icons/sl';
+import TooltipWithTrigger from 'components/custom/Tooltip';
+import MediaInp from '../content/components/MediaInp';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
 
+const initial = { title: '', ribbon:'', image: null, description: '', price: '', discount: '', vtype: 'publish', category: '' };
+
 const ProductAction = () => {
-   const ProductAction = () => {
+   const { typeid } = useParams();
+   const isNew = typeid === 'new';
+   const { setValue, watch, control, reset } = useForm({ mode: 'all', defaultValues: initial });
+   useQuery({
+      enabled: !!typeid && !isNew,
+      queryKey: ['products', typeid],
+      queryFn: () => request({ mainUrl: `https://fakestoreapi.com/products/${typeid}` }),
+      onSuccess: (resdata) => {
+         reset({ ...resdata, image: { url: resdata.image }, vtype: 'publish' });
+      },
+   });
+
+   const product = watch();
+
+   const Actions = () => {
       return null;
+   };
+
+   const onChange = (name, value) => {
+      setValue(name, value);
    };
 
    return (
       <StyledAction>
-         <Header className="header_v2" title="Бүтээгдэхүүн" onClick={() => ProductAction()} btntext="Хадгалах" />
+         <Header
+            // backAction={()=>Actions()}
+            className="header_v2"
+            title="Бүтээгдэхүүн үүсгэх"
+            onClick={() => Actions()}
+            btntext="Хадгалах"
+         />
          <div className="parent">
-            <WrapperBox className='wrap_box'>
-               <h1>coming soon...</h1>
-            </WrapperBox>
-            <div className='right_sector'>
-              <WrapperBox>soon2</WrapperBox>
+            <div className="main_sectors">
+               <WrapperBox padding="25px" className="wrap_box">
+                  <div className='row'>
+                     <TextInputCustom
+                        controller={{
+                           control: control,
+                           name: 'title',
+                           rules: { required: 'Бүтээгдэхүүний нэр' },
+                        }}
+                        label="Бүтээгдэхүүний нэр"
+                        placeholder="Нэр нэмэх"
+                     />
+                     <TextInputCustom
+                        controller={{
+                           control: control,
+                           name: 'ribbon',
+                           rules: { required: false },
+                        }}
+                        label="Туузан чимэглэл"
+                        placeholder="Шинэ"
+                     />
+                  </div>
+                  
+                  <RichText
+                     width="200px"
+                     value={product.description}
+                     name="description"
+                     setChange={onChange}
+                     label="Бүтээгдэхүүний тайлбар"
+                  />
+               </WrapperBox>
+               <WrapperBox padding="0px" className="wrap_box">
+                  <CardTitle>Зураг</CardTitle>
+                  <div className="wrappers">
+                     <div className="rows">
+                        <MediaInp
+                           width="100%"
+                           onChange={onChange}
+                           value={product.image}
+                           register={{ name: 'image' }}
+                           label="Үндсэн зураг"
+                        />
+                        <MediaInp
+                           width="100%"
+                           onChange={onChange}
+                           value={product.image}
+                           register={{ name: 'image' }}
+                           label="Нэмэлт зураг"
+                        />
+                     </div>
+                  </div>
+               </WrapperBox>
+               <WrapperBox padding="0px" className="wrap_box">
+                  <CardTitle>Үнийн мэдээлэл</CardTitle>
+                  <div className="wrappers">
+                     <div className="rows">
+                        <TextInputCustom
+                           controller={{
+                              control: control,
+                              name: 'price',
+                              rules: { required: 'Үндсэн үнэ оруулна уу',  valueAsNumber: true },
+                           }}
+                           type="number"
+                           label="Үндсэн үнэ"
+                           placeholder="0.00"
+                           addonBefore="₮"
+                        />
+                     </div>
+                     <ShowUnit price={product.price} />
+                  </div>
+               </WrapperBox>
+               <WrapperBox padding="25px" className="wrap_box">
+                  <Variants />
+               </WrapperBox>
+            </div>
+
+            <div className="right_sector">
+               <WrapperBox padding="0px">
+                  <CardTitle>
+                     Бүтээгдэхүүний харагдац <TooltipWithTrigger content="Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй" />
+                  </CardTitle>
+                  <div className="wrappers">
+                     <SelectWithIcon
+                        defaultValues={product.vtype}
+                        value={product.vtype}
+                        trigger={<VTypeButton type={product.vtype} />}
+                        onValueChange={(value) => onChange('vtype', value)}
+                        options={columns(vtype)}
+                     />
+                  </div>
+               </WrapperBox>
+               <WrapperBox padding="0px">
+                  <CardTitle>Бүтээгдэхүүн</CardTitle>
+                  <div className="wrappers">
+                     <SelectCategory value={product.category} onChange={onChange} />
+                  </div>
+               </WrapperBox>
             </div>
          </div>
       </StyledAction>
@@ -26,24 +160,93 @@ const ProductAction = () => {
 export default ProductAction;
 
 const StyledAction = styled.div`
+   margin-bottom: 50px;
    .parent {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-      .wrap_box {
+      gap: ${(props) => props.theme.cardsGap}px;
+      .main_sectors {
          grid-column: span 8 / auto;
-         max-width: 100%;
          display: flex;
-         flex-wrap: wrap;
-         gap: 25px;
-         .rows {
-            .ant-select {
-               width: 100% !important;
+         flex-direction: column;
+         gap: ${(props) => props.theme.cardsGap}px;
+         .row{
+            display:grid;
+            grid-template-columns: 65% 1fr;
+            grid-gap:25px;
+         }
+         .wrap_box {
+            margin-bottom: 0px;
+            .wrappers {
+               padding: 25px;
+               .rows {
+                  display: grid;
+                  grid-template-columns: repeat(2, 1fr);
+                  gap: 25px;
+               }
             }
          }
       }
-      .right_sector{
-        grid-column: span 4 / auto;
+      .right_sector {
+         grid-column: span 4 / auto;
+         .wrappers {
+            padding: 25px;
+         }
       }
+   }
+`;
+
+const CardTitle = styled.div`
+   padding: 18px 25px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   font-size: ${(props) => props.theme.fs3};
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+`;
+
+const vtype = {
+   publish: {
+      label: 'Нээлттэй',
+      icon: <PiEyeLight />,
+   },
+   draft: {
+      icon: <PiEyeSlashLight />,
+      label: 'Хаалттай',
+   },
+};
+
+const VTypeButton = ({ type }) => {
+   return (
+      <StyledTrigger>
+         <span className="svgs">{vtype[type]?.icon}</span> <span className="text">{vtype[type]?.label}</span> <SlArrowDown />
+      </StyledTrigger>
+   );
+};
+
+export const StyledTrigger = styled.button`
+   width: 100%;
+   background-color: ${(props) => props.theme.boxBackground};
+   border: 1px solid ${(props) => props.theme.borderColor};
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 13px;
+   padding: 10px 20px;
+   .svgs {
+      display: flex;
+      svg {
+         font-size: 16px;
+      }
+   }
+   svg {
+      color: ${(props) => props.theme.lightTextColor};
+   }
+   .text {
+      margin-right: auto;
+      font-size: ${(props) => props.theme.fs2};
+      color: ${(props) => props.theme.textColor};
    }
 `;

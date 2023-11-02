@@ -20,7 +20,7 @@ const PaginationComp = ({ tableData, setTableData }) => {
             showSizeChanger
             responsive
             showLessItems
-            pageSizeOptions={[8, 20, 50, 100]}
+            pageSizeOptions={[7, 12, 20,50, 100]}
             // size="small"
             locale={{ items_per_page: "хуудас"}}
             // showQuickJumper
