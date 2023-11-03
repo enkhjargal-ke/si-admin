@@ -112,8 +112,8 @@ const Action = ({ selected, handle }) => {
             </div>
 
             <div className="button_par">
-               <ButtonComponent loading={submitLoad} htmlType="submit" type="primary" icon={actionTypes[selected.type].icon}>
-                  {actionTypes[selected.type].button_text}
+               <ButtonComponent loading={submitLoad} htmlType="submit" type="primary" icon={actionTypes[selected.type]?.icon}>
+                  {actionTypes[selected.type]?.button_text}
                </ButtonComponent>
             </div>
          </form>

@@ -12,9 +12,6 @@ const Products = ({ name }) => {
    const { data, isLoading } = useQuery({ queryKey:['products'], queryFn:() => request({ mainUrl:'https://fakestoreapi.com/products' }) })
    const navigate = useNavigate()
 
-   // console.log(data, "-------->")
-   // console.log(handle, "-----")
-
    const handle = (_, __, data) => {
       navigate(`${data.id}`)
    }

@@ -61,7 +61,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
                         name="value"
                         control={control}
                         render={({ field }) => {
-                           return <input className="color_inp" type="color" {...field} />;
+                           return <input className="color_inp" type="color" {...field} />
                         }}
                      />
                      <Input

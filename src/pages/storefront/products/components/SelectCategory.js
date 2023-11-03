@@ -29,20 +29,20 @@ const SelectCategory = ({ value, onChange }) => {
          </PopoverComponent>
          <div className="add_category">
             {addAction.isOpen && (
-               <div className="add_action">
+               <StyledAction className="add_action">
                   <TextInput
                      sizes="sm"
                      value={addAction.value}
-                     onChange={(e) => setAddAction({ isOpen: true, value: e.target.value })}
+                     onChange={(_, value) => setAddAction({ isOpen: true, value: value })}
                      className="myinp"
                   />
-                  <button className="actions" onClick={() => setAddAction(initial)}>
+                  <button className='actions' onClick={() => setAddAction(initial)}>
                      <IoCloseOutline />
                   </button>
                   <button disabled={!addAction.value} className="actions v2">
                      <BsCheck2 />
                   </button>
-               </div>
+               </StyledAction>
             )}
             <div onClick={() => setAddAction({ isOpen: true, value: '' })} className="add_btn">
                <IoAdd /> Ангилал нэмэх
@@ -54,41 +54,55 @@ const SelectCategory = ({ value, onChange }) => {
 
 export default SelectCategory;
 
+export const StyledAction = styled.div`
+   .actions{
+      position:relative;
+      overflow:hidden;
+      border-radius: 500px;
+      width: 29px;
+      height: 29px;
+      padding: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.boxBackground};
+      color: ${(props) => props.theme.mainColor};
+      svg {
+         font-size: 16px;
+      }
+      &:hover{
+         opacity:0.8;
+      }
+   }
+   .v2 {
+      background-color: ${(props) => props.theme.lightMainColor};
+      &:disabled{
+         cursor:not-allowed;
+         background-color: ${(props) => props.theme.inputBackground};
+         color:${(props) => props.theme.lightTextColor};
+      }
+   }
+`
+
 const SelectWithSearch = styled.div`
    .label {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: ${(props) => props.theme.fontSemiBold};
    }
    .select_input {
-      margin-bottom: 15px;
+      margin-bottom: 10px;
    }
    .add_category {
       .add_action {
-         margin-bottom: 12px;
+         margin-bottom: 10px;
          display: flex;
          align-items: center;
          gap: 12px;
          .myinp {
             flex-grow: 1;
          }
-         .actions {
-            border-radius: 500px;
-            width: 29px;
-            height: 29px;
-            padding: 0px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid ${(props) => props.theme.borderColor};
-            background-color: ${(props) => props.theme.boxBackground};
-            color: ${(props) => props.theme.mainColor};
-            svg {
-               font-size: 16px;
-            }
-         }
-         .v2 {
-            background-color: ${(props) => props.theme.lightMainColor};
-         }
+         
       }
       .add_btn {
          display: flex;

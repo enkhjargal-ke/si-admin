@@ -95,7 +95,7 @@ const CTAction = ({ selected, setSelected }) => {
 
             <div className="button_par">
                <Button loading={isLoading} htmlType="submit">
-                  {actionTypes[selected.type].button_text}
+                  {actionTypes[selected.type]?.button_text}
                </Button>
             </div>
          </form>

@@ -24,7 +24,7 @@ const HandleRole = ({ handle, selected }) => {
   // console.log(selected)
 
   useEffect(() => {
-    if(selected.data.id){
+    if(selected?.data?.id){
       reset({ ...selected.data, permission_ids: selected.data.permissions?.map(item=>item.id) })
     }else{
       reset(initial)
@@ -76,7 +76,7 @@ const HandleRole = ({ handle, selected }) => {
         {/* selected={userInfo.permission_ids} */}
         <GroupRoles setValue={setValue} control={control} data={data} selected={userInfo.permission_ids} />
         <div className='button_par'>
-          <Button loading={isLoading} size="large" htmlType="submit" icon={type[selected.type].icon} type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
+          <Button loading={isLoading} size="large" htmlType="submit" icon={type[selected.type]?.icon} type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>
       </form>
     </Container>

@@ -9,7 +9,7 @@ export const getThemeSettings = (darkMode) => {
         status: darkMode ? 'dark' : "light",
         bodyBackground: darkMode ? '#252525' : '#eceff3', //#f6fafe
         boxBackground: darkMode ? "#1a1a1a" : "#fff",
-        maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "rgba(0, 0, 0, 0.4)",
+        maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "#162d3d7a",
         // textColor: darkMode ? '#E4E4E5' : "#4A5360",
         textColor: darkMode ? '#FFFFFF' : "#162d3d",
         lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#577083', //344b80
@@ -20,10 +20,10 @@ export const getThemeSettings = (darkMode) => {
         sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
         inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
         dangerColor: darkMode ? '#dc3c1e' : '#dc3c1e',
-        bgHover: darkMode ? "#192430" : "#f6fafe", //#e3e7ed - left menu bg
-        bgHover2: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg
+        bgHover: darkMode ? "#192430" : "#f4f7ff", //#e3e7ed - left menu bg
+        // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
         isDark:darkMode,
-        leftMenuWidth: 285,
+        leftMenuWidth: 280,
         topNavHeight: 42,
         routeHeader: 60,
         LayoutGap: 13,
@@ -195,15 +195,15 @@ export const GlobalStyles = createGlobalStyle`
             outline: 1px solid slategrey;
         }
     }
-    .ant-modal .ant-modal-content{
-        border-radius: ${props => props.theme.halfBorderRadius};
-        padding: 30px;
-        padding-top:20px;
-        button.ant-modal-close{
-            top: 15px;
-            inset-inline-end: 15px;
-        }
-    }
+    // .ant-modal .ant-modal-content{
+    //     border-radius: ${props => props.theme.halfBorderRadius};
+    //     padding: 30px;
+    //     padding-top:20px;
+    //     button.ant-modal-close{
+    //         top: 15px;
+    //         inset-inline-end: 15px;
+    //     }
+    // }
     .ant-table-content{
         .ant-table-thead{
             th{

@@ -1,18 +1,8 @@
 import React from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import styled, { keyframes } from 'styled-components';
-// import "./dialog.css"
 
-// interface DialogProps {
-//    children:ReactNode
-//    title?:string
-//    width?:number
-//    open?:boolean
-//    onOpenChange?:(open: boolean) => void
-//    defaultOpen?:boolean
-// }
-
-const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 300 }) => {
+const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500 }) => {
    return (
       <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen}>
          <Dialog.Portal>
@@ -57,9 +47,9 @@ const contentShow2 = keyframes`
 `;
 
 const DialogOverlay = styled(Dialog.Overlay)`
-   background-color: rgba(0, 0, 0, 0.4);
+   background-color: ${(props) => props.theme.maskBackground}; 
    position: fixed;
-   // filter: blur(4px);
+   z-index:1000;
    inset: 0;
    animation: ${overlayShow} 150ms cubic-bezier(0.16, 1, 0.3, 1);
 `;
@@ -71,29 +61,31 @@ const DialogContent = styled(Dialog.Content)`
    position: fixed;
    top: 50%;
    left: 50%;
+   z-index:1001;
    transform: translate(-50%, -50%);
-   min-width: 200px;
+   min-width: 400px;
    width: ${(props) => `${props.width}px`};
    overflow: hidden;
    &[data-state='open'] {
-      animation: ${contentShow} 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${contentShow} 160ms cubic-bezier(0.16, 1, 0.3, 1);
    }
    &[data-state='closed'] {
-      animation: ${contentShow2} 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${contentShow2} 160ms cubic-bezier(0.16, 1, 0.3, 1);
    }
    &:focus {
       outline: none;
    }
    .body_content {
+      width:100%;
       padding: 25px;
       max-height: 80dvh;
-      max-width: 90dvh;
+      max-width: 90dwh;
       overflow-y: scroll;
       overflow-x: hidden;
    }
    .dialog_head {
       padding: 25px;
-      padding: 18px 30px 25px 25px;
+      padding: 18px 30px 10px 25px;
       display: flex;
       justify-content: space-between;
       align-items: center;

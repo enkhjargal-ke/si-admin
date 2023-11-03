@@ -7,9 +7,9 @@ import TextInputCustom from 'components/custom/TextInput';
 import { useForm } from 'react-hook-form';
 
 const unitColumns = [
-   { label: 'мгл', value: 'mg', group: 'Хүндийн жин', ratio: 0.000001 },
-   { label: 'гр', value: 'g', group: 'Хүндийн жин', ratio: 0.001 },
-   { label: 'кг', value: 'kg', group: 'Хүндийн жин', ratio: 1 },
+   { label: 'мгл', value: 'mg', group: 'Жин', ratio: 0.000001 },
+   { label: 'гр', value: 'g', group: 'Жин', ratio: 0.001 },
+   { label: 'кг', value: 'kg', group: 'Жин', ratio: 1 },
 
    { label: 'мм', value: 'mm', group: 'Урт', ratio: 0.001 },
    { label: 'см', value: 'cm', group: 'Урт', ratio: 0.01 },
@@ -27,7 +27,7 @@ const ShowUnit = ({ price }) => {
    const [show, setShow] = useState(false);
 
    const onChange = (name, value) => {
-      setValue(name, value);
+      setValue(name, value)
    };
 
    const columns = useMemo(() => {

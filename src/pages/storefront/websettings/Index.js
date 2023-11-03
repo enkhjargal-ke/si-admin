@@ -50,6 +50,7 @@ const Index = (props) => {
             btn={true}
           />
           <Modal
+            width={500}
             title={items.find(item => item.key === current)?.label}
             open={modalOpen.isOpen}
             onCancel={() => setModalOpen({ isOpen: false })}

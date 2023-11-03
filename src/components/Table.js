@@ -95,7 +95,7 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
             <Table
                 loading={isLoading}
                 title={btn
-                    ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >нэмэх</ButtonComp></ActionStyle>
+                    ? () => <ActionStyle><ButtonComp onClick={() => handle(true, 'add', {})} type="primary" icon={<PlusOutlined />} >Нэмэх</ButtonComp></ActionStyle>
                     : () => <div >
                         {/* {(data?.length > 0 && (changed.sort || changed.filter)) && <ButtonComp style={{ fontSize: "12px", fontWeight: "500" }} size="small" icon={<CloseOutlined />} type="default" onClick={() => resetFilters()}> Цэвэрлэх</ButtonComp>} */}
                         </div>}

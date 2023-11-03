@@ -133,8 +133,8 @@ const PagesList = ({ handle, selected }) => {
                </div>
             </div>
             <div className="button_par">
-               <ButtonComponent form="form-id" loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type].icon}>
-                  {type[selected.type].button_text}
+               <ButtonComponent form="form-id" loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type]?.icon}>
+                  {type[selected.type]?.button_text}
                </ButtonComponent>
             </div>
          </SettingComp>

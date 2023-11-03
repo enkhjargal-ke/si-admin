@@ -150,7 +150,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
             <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
                <div className={`img_par ${data.renderData?.mainconfig?.thumbnail?`img_par_padding`:``}`}>
                   {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-                  <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/assets/core/placeholder.jpg'} alt="logo" />
+                  <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/assets/images/placeholder_web.png'} alt="logo" />
                   {!setSearch && (
                      <div className="hover_sector">
                         <QueueAnimate className="btns">
@@ -273,7 +273,8 @@ const StoreCardStyle = styled.div`
          gap: 5px;
          padding: 20px 25px;
          .title {
-            font-size: ${(props) => props.theme.fs5};
+            font-size: ${(props) => props.theme.fs4};
+            font-weight: ${(props) => props.theme.fontSemiBold};
             color: ${(props) => props.theme.textColor};
             padding-bottom: 5px;
          }
