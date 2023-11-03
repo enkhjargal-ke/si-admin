@@ -44,7 +44,7 @@ const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, toolt
             <label htmlFor={id} className="label">
                {label}
                {controller?.rules?.required ? <span className="req">*</span> : ``}
-               { tooltip && <TooltipWithTrigger content={tooltip} className="toooltipv2" />}
+               { tooltip && <TooltipWithTrigger insideInp content={tooltip} className="toooltipv2" />}
             </label>
          )}
          <StyledInputParent>
@@ -120,10 +120,10 @@ const TextInputStyle = styled.div`
    display: flex;
    flex-direction: column;
    .label {
-      font-size: ${(props) => props.theme.fs};
+      font-size: ${(props) => props.theme.fs2};
       color: ${(props) => props.theme.lightTextColor};
-      font-weight: 500;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      display:flex;
       .toooltipv2{
          margin-left:10px;
       }

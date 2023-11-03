@@ -58,16 +58,12 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                rules={{ required: 'Вэбийн гарчиг' }}
                control={control}
                placeholder="example.com"
-               // value={info?.title}
-               // error={errors.title}
             />
             <TextInput
                label="Вэбийн тайлбар"
                name="description"
                rules={{ required: 'Вэбийн тайлбар' }}
                control={control}
-               // value={info?.description}
-               // error={errors.description}
             />
          </form>
          <div className="handle_body">

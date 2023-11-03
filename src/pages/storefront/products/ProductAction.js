@@ -15,9 +15,12 @@ import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import ShowUnit from './components/ShowUnit';
 import { SlArrowDown } from 'react-icons/sl';
 import TooltipWithTrigger from 'components/custom/Tooltip';
+import Collection from './components/Collection';
 import MediaInp from '../content/components/MediaInp';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
+import SEO from './components/SEO';
+import Tags from './components/Tags';
 
 const initial = { title: '', ribbon:'', image: null, description: '', price: '', discount: '', vtype: 'publish', category: '' };
 
@@ -25,6 +28,7 @@ const ProductAction = () => {
    const { typeid } = useParams();
    const isNew = typeid === 'new';
    const { setValue, watch, control, reset } = useForm({ mode: 'all', defaultValues: initial });
+
    useQuery({
       enabled: !!typeid && !isNew,
       queryKey: ['products', typeid],
@@ -41,7 +45,7 @@ const ProductAction = () => {
    };
 
    const onChange = (name, value) => {
-      setValue(name, value);
+      setValue(name, value)
    };
 
    return (
@@ -74,9 +78,9 @@ const ProductAction = () => {
                         }}
                         label="Туузан чимэглэл"
                         placeholder="Шинэ"
+                        tooltip={<div> <img src="/assets/images/ribbon.png" alt='place'/> </div>}
                      />
                   </div>
-                  
                   <RichText
                      width="200px"
                      value={product.description}
@@ -128,6 +132,13 @@ const ProductAction = () => {
                <WrapperBox padding="25px" className="wrap_box">
                   <Variants />
                </WrapperBox>
+
+               <WrapperBox padding="0px" className="wrap_box">
+                  <CardTitle>Хайлтын төлөв</CardTitle>
+                  <div className="wrappers">
+                     <SEO product={product} />     
+                  </div>
+               </WrapperBox>
             </div>
 
             <div className="right_sector">
@@ -146,9 +157,16 @@ const ProductAction = () => {
                   </div>
                </WrapperBox>
                <WrapperBox padding="0px">
-                  <CardTitle>Бүтээгдэхүүн</CardTitle>
+                  <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
                   <div className="wrappers">
                      <SelectCategory value={product.category} onChange={onChange} />
+                     <Collection value={product.category} onChange={onChange} />
+                  </div>
+               </WrapperBox>
+               <WrapperBox padding="0px">
+                  <CardTitle>Tags</CardTitle>
+                  <div className="wrappers">
+                     <Tags />
                   </div>
                </WrapperBox>
             </div>
@@ -192,6 +210,9 @@ const StyledAction = styled.div`
          grid-column: span 4 / auto;
          .wrappers {
             padding: 25px;
+            display:flex;
+            flex-direction:column;
+            gap:32px;
          }
       }
    }
@@ -233,20 +254,22 @@ export const StyledTrigger = styled.button`
    display: flex;
    align-items: center;
    justify-content: space-between;
-   gap: 13px;
-   padding: 10px 20px;
+   gap: 10px;
+   padding: 10px 14px;
    .svgs {
       display: flex;
       svg {
-         font-size: 16px;
+         font-size: 17px;
       }
    }
    svg {
-      color: ${(props) => props.theme.lightTextColor};
+      color: ${(props) => props.theme.mainColor};
+      font-size: 9px;
    }
    .text {
       margin-right: auto;
-      font-size: ${(props) => props.theme.fs2};
+      font-size: ${(props) => props.theme.fs};
       color: ${(props) => props.theme.textColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
    }
 `;

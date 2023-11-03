@@ -173,12 +173,12 @@ export const InputStyle = styled.div`
    margin-bottom: ${props=>props.onlyInp?`0px`:`24px`};
    .label {
       color: ${(props) => props.theme.lightTextColor};
-      font-weight:  ${props=>props.theme.fontSemiBold};
-      font-size:${(props) => props.theme.fs};
+      // font-weight:  ${props=>props.theme.fontSemiBold};
+      font-size:${(props) => props.theme.fs2};
       margin-bottom: 10px;
       display:flex;
       align-items:center;
-      justify-content:space-between;
+      gap:2px;
       .req {
          color: red;
       }

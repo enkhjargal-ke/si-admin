@@ -6,6 +6,7 @@ import { LabelStyle } from "./RichText"
 import { Media } from 'components/svgs/menu';
 import { AiFillDelete } from 'react-icons/ai';
 import { MdEdit } from 'react-icons/md';
+import { IoAdd } from 'react-icons/io5';
 import { BiLink } from 'react-icons/bi';
 // import MediaIndex from 'pages/media/MediaIndex';
 import MediaIndex from 'siro-media-library'
@@ -48,7 +49,7 @@ const MediaInp = (props) => {
             ) : (
                <div onClick={() => setMediaOpen(true)} className='image_par'>
                   <Media className='holder' />
-                  <div className="desc">Шинээр зураг оруулах</div>
+                  <div className="desc"><IoAdd /> Зураг нэмэх</div>
                </div>
             )}
 
@@ -67,6 +68,7 @@ export default MediaInp;
 const Container = styled.div`
    .image_par {
       background-color: ${(props) => props.theme.inputBackground};
+      background-color: #f4f7ff;
       width: ${props=>props.width??`386px`};
       height: 170px;
       border: 1px solid ${(props) => props.theme.sectionBorderColor};
@@ -136,6 +138,12 @@ const Container = styled.div`
          font-weight:  ${props=>props.theme.fontSemiBold};
          color: ${(props) => props.theme.lightTextColor};
          font-size:${props=>props.theme.fs2};
+         display:flex;
+         align-items:center;
+         gap:6px;
+         svg{
+            font-size:16px;
+         }
       }
    }
 `;

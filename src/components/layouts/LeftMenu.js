@@ -138,7 +138,7 @@ const StyledSub = styled.div`
 const StyledMenu = styled.div`
    padding: 4px;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   background-color: ${(props) => (props.isActive ? props.theme.bgHover2 : ``)};
+   background-color: ${(props) => (props.isActive ? props.theme.bgHover: ``)};
    .menu_item {
       position: relative;
       overflow: hidden;
@@ -207,7 +207,7 @@ const Container = styled.nav`
    // height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
    height: 100dvh;
    width: ${(props) => props.theme.leftMenuWidth}px;
-   padding: 10px;
+   // padding: 10px;
    padding-right: 0px;
    .left_menu {
       background-color: ${(props) => props.theme.boxBackground};
@@ -216,7 +216,7 @@ const Container = styled.nav`
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      border-radius: ${(props) => props.theme.halfBorderRadius};
+      // border-radius: ${(props) => props.theme.halfBorderRadius};
       box-shadow: 0px 0px 12px -8px ${(props) => props.theme.lightTextColor};
       .menu_header {
          padding: 20px 10px;
@@ -278,10 +278,10 @@ const Container = styled.nav`
                }
             }
             &:hover{
-               background-color: ${(props) => props.theme.bgHover2};
+               background-color: ${(props) => props.theme.bgHover};
             }
             &[data-state='true'] {
-               background-color: ${(props) => props.theme.bgHover2};
+               background-color: ${(props) => props.theme.bgHover};
             }
          }
         

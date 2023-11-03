@@ -43,11 +43,9 @@ export default CkEditorComponent;
 const CkEditorStyle = styled.div`
    padding-bottom: 20px;
    .ck-reset{
-      background-color:${props=>props.theme.mainColor} !important;
+      // background-color:${props=>props.theme.mainColor} !important;
    }
    .ck{
-      background-color:red;
-      background-color:red;
       color:${props=>props.theme.lightTextColor} !important;
    }
 

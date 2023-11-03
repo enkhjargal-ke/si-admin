@@ -3,10 +3,10 @@ import * as Tooltip from '@radix-ui/react-tooltip';
 import styled, { keyframes } from 'styled-components';
 import { TooltipIcon } from 'components/svgs/menu';
 
-const TooltipWithTrigger = ({ content, children, className }) => {
+const TooltipWithTrigger = ({ content, children, className, insideInp }) => {
    return (
       <TooltipComponent sideOffset={5} side="top" align="center" content={content ?? ''}>
-         <StyledTrigger className={className}>{children ?? <TooltipIcon />}</StyledTrigger>
+         <StyledTrigger insideInp={insideInp} className={className}>{children ?? <TooltipIcon />}</StyledTrigger>
       </TooltipComponent>
    );
 };
@@ -17,10 +17,13 @@ const StyledTrigger = styled.div`
    position: relative;
    cursor: pointer;
    display: inline-block;
+   margin-top:${props=>props.insideInp?`-2px`:`0px`};
    svg {
-      width: 20px;
-      height: 20px;
+      width: ${props=>props.insideInp?`17px`:`20px`};
+      height: ${props=>props.insideInp?`17px`:`20px`};
       color: ${(props) => props.theme.lightTextColor};
+      fill: ${(props) => props.theme.lightTextColor};
+      opacity:0.8;
    }
 `;
 
@@ -99,6 +102,7 @@ const TooltipContent = styled(Tooltip.Content)`
    animation-duration: 400ms;
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
    will-change: transform, opacity;
+   z-index:1002;
    max-width: 220px;
    &[data-state='closed'] {
       animation-name: ${slideClosed};
