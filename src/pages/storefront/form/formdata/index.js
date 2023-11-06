@@ -5,7 +5,7 @@ import List from "pages/storefront/form/formdata/ListFormdata"
 // import Summary from './Summary'
 import Detail from './Detail'
 // import { PieChart } from 'react-minimal-pie-chart';
-import Tabs from "components/custom/Tabs"
+import { Tabs } from "components/custom"
 import { useParams } from 'react-router-dom';
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request';

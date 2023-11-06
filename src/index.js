@@ -10,7 +10,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import ReactDOM from 'react-dom/client';
 import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'contexts/useAuth';
-import Loading from 'components/custom/Loading';
+import { Loading } from 'components/custom';
 import StoreRoute from './utils/routes/components/MainRoutes';
 import configJson from './utils/config/urlsConfig.json';
 

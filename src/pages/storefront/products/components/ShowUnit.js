@@ -1,9 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import Switch from 'components/custom/Switch';
-import SelectInput from 'components/custom/Select';
+import { Switch, Select, TextInput } from 'components/custom';
 import styled, { keyframes } from 'styled-components';
 import { Comma } from 'pages/general/plan/PlanDetail';
-import TextInputCustom from 'components/custom/TextInput';
 import { useForm } from 'react-hook-form';
 
 const unitColumns = [
@@ -52,7 +50,7 @@ const ShowUnit = ({ price }) => {
             <div className="actions">
                <div className="unit_parents">
                   <div className="row">
-                     <TextInputCustom
+                     <TextInput
                         label="Нийт хэмжээ"
                         name="totalunit"
                         type="number"
@@ -61,7 +59,7 @@ const ShowUnit = ({ price }) => {
                         value={units.totalunit ?? ''}
                         onChange={(name, value) => onChange(name, value)}
                      />
-                     <SelectInput
+                     <Select
                         triggerClassName="triggerv2"
                         onValueChange={(value) => onChange('totaltype', value)}
                         isGroup
@@ -70,7 +68,7 @@ const ShowUnit = ({ price }) => {
                      />
                   </div>
                   <div className="row">
-                     <TextInputCustom
+                     <TextInput
                         label="Ширхэгийн хэмжээ"
                         name="perunit"
                         type="number"
@@ -78,7 +76,7 @@ const ShowUnit = ({ price }) => {
                         value={units.perunit ?? ''}
                         onChange={(name, value) => onChange(name, value)}
                      />
-                     <SelectInput
+                     <Select
                         triggerClassName="triggerv2"
                         onValueChange={(value) => onChange('pertype', value)}
                         isGroup

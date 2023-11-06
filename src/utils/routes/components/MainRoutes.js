@@ -11,7 +11,7 @@ const ChangePasswordPage = React.lazy(() => import('pages/_auth/ChangePassword')
 const Wrapper = React.lazy(() => import('components/layouts/Wrapper'));
 import routesGeneral from 'utils/routes/routesGeneral';
 import RoutesStore from 'utils/routes/routesStore';
-import NotFound from 'components/custom/404';
+import { NotFound } from 'components/custom';
 
 const StoreRoute = ({ path }) => {
    return (

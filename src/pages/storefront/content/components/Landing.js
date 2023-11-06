@@ -6,9 +6,8 @@ import EmptyState from 'components/EmptyState';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { GoTrash } from 'react-icons/go';
 import { LuSettings } from 'react-icons/lu';
-import PopoverComponent from 'components/custom/Popover';
+import { Popover, Skeleton } from 'components/custom';
 import { CollectionAdd } from 'components/svgs/advanced';
-import Skeleton from 'components/custom/Skeleton';
 
 const CardHome = ({ resdata, isLoading, setSelected, render }) => {
    const navigate = useNavigate();
@@ -37,15 +36,11 @@ const CardHome = ({ resdata, isLoading, setSelected, render }) => {
                            <div className="title">{render.type === 'form' ? item._source?.title : item._source?.name}</div>
                            <div className="createdat">Үүсгэсэн: {item._source?.createdAt?.slice(0, 10)}</div>
                         </div>
-                        <PopoverComponent
-                           side="top"
-                           align="center"
-                           content={<Actions render={render} data={item} setSelected={setSelected} />}
-                        >
+                        <Popover side="top" align="center" content={<Actions render={render} data={item} setSelected={setSelected} />}>
                            <div className="action">
                               <BiDotsHorizontalRounded />
                            </div>
-                        </PopoverComponent>
+                        </Popover>
                      </div>
                   );
                })

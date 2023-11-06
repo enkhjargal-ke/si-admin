@@ -4,12 +4,7 @@ import styled from 'styled-components';
 
 const Switch = ({ label, ...props }) => {
    return (
-      <StyledSwitch >
-         {label && (
-            <label htmlFor="mode" className="label">
-               {label ?? ``}
-            </label>
-         )}
+      <StyledSwitch reverse={props.reverse??''}>
          <SwitchRoot {...props} onCheckedChange={(e)=>props?.onChange?.(e)} >
             <SwitchThumb id="mode">
                <span className='icons unchecked'>
@@ -24,6 +19,11 @@ const Switch = ({ label, ...props }) => {
                </span>
             </SwitchThumb>
          </SwitchRoot>
+         {label && (
+            <label htmlFor="mode" className="label">
+               {label ?? ``}
+            </label>
+         )}
       </StyledSwitch>
    );
 };
@@ -33,7 +33,9 @@ export default Switch;
 const StyledSwitch = styled.div`
    display: flex;
    align-items: center;
-   gap: 10px;
+   justify-content:start;
+   flex-direction: row${props=>props.reverse?`-reverse`:``};
+   gap: 14px;
    .label{
       font-size:${(props) => props.theme.fs2};
       color:${(props) => props.theme.lightTextColor};

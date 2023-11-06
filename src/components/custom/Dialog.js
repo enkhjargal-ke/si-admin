@@ -37,13 +37,13 @@ const overlayShow = keyframes`
     100% { opacity: 1; scale(1);}
 `;
 const contentShow = keyframes`
-    0% { opacity: 0; transform: translate(-50%, -47%) scale(0.94); }
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(1.035); }
     100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 `;
 
 const contentShow2 = keyframes`
     0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -47%) scale(0.94); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.020); }
 `;
 
 const DialogOverlay = styled(Dialog.Overlay)`
@@ -51,7 +51,7 @@ const DialogOverlay = styled(Dialog.Overlay)`
    position: fixed;
    z-index:1000;
    inset: 0;
-   animation: ${overlayShow} 150ms cubic-bezier(0.16, 1, 0.3, 1);
+   // animation: ${overlayShow} 150ms cubic-bezier(0.16, 1, 0.3, 1);
 `;
 
 const DialogContent = styled(Dialog.Content)`
@@ -67,10 +67,10 @@ const DialogContent = styled(Dialog.Content)`
    width: ${(props) => `${props.width}px`};
    overflow: hidden;
    &[data-state='open'] {
-      animation: ${contentShow} 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${contentShow} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
    &[data-state='closed'] {
-      animation: ${contentShow2} 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${contentShow2} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
    &:focus {
       outline: none;

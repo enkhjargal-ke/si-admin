@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
-import PopoverComponent from 'components/custom/Popover';
+import { Popover } from 'components/custom';
 import { StyledTrigger } from '../ProductAction';
 import { SlArrowDown } from 'react-icons/sl';
 
@@ -11,7 +11,7 @@ const Collection = ({ value, onChange }) => {
    return (
       <SelectWithSearch>
          <div className="label">Багц</div>
-         <PopoverComponent
+         <Popover
             open={popover}
             onOpenChange={setPopover}
             content={<SelectContainer setPopover={setPopover} width={refs?.current?.offsetWidth} onChange={onChange} />}
@@ -20,17 +20,13 @@ const Collection = ({ value, onChange }) => {
                {value ? value : `Багц сонгох..`}
                <SlArrowDown />
             </StyledTrigger>
-         </PopoverComponent>
-         <div className="add_category">
-            
-           
-         </div>
+         </Popover>
+         <div className="add_category"></div>
       </SelectWithSearch>
    );
 };
 
 export default Collection;
-
 
 const SelectWithSearch = styled.div`
    .label {

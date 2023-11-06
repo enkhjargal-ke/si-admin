@@ -7,7 +7,7 @@ import messageAlert from 'utils/MessageAlert';
 import { useCheckPlan } from 'pages/general/components/useQueryFn';
 import TopNav from './TopNav';
 // import { getWeb } from 'pages/general/components/useQueryFn';
-import Loading from 'components/custom/Loading';
+import { Loading } from 'components/custom';
 import LeftMenu from 'components/layouts/LeftMenu';
 import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'

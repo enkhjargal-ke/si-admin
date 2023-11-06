@@ -2,7 +2,6 @@ import React from 'react';
 import { InputStyle } from 'utils/elements/Styles';
 import InputComponent from 'components/library/Input';
 import { Controller } from 'react-hook-form';
-// import Tooltip from 'components/custom/Tooltip';
 
 export const TextInput = React.forwardRef(function Search({onlyInp, width, ...props}, ref) {
    return (

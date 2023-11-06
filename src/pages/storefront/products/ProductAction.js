@@ -7,22 +7,16 @@ import RichText from '../content/components/RichText';
 import { useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
 import SelectWithIcon from 'components/SelectWithIcon';
-import SelectCategory from './components/SelectCategory';
-import Variants from './components/Variants';
+import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, Variants, ShowUnit } from './components';
 import { columns } from '../form/components/SelectItems';
-import TextInputCustom from 'components/custom/TextInput';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
-import ShowUnit from './components/ShowUnit';
 import { SlArrowDown } from 'react-icons/sl';
-import TooltipWithTrigger from 'components/custom/Tooltip';
-import Collection from './components/Collection';
+import { TooltipWithTrigger, TextInput } from 'components/custom';
 import MediaInp from '../content/components/MediaInp';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
-import SEO from './components/SEO';
-import Tags from './components/Tags';
 
-const initial = { title: '', ribbon:'', image: null, description: '', price: '', discount: '', vtype: 'publish', category: '' };
+const initial = { title: '', ribbon: '', image: null, description: '', price: '', discount: '', vtype: 'publish', category: '' };
 
 const ProductAction = () => {
    const { typeid } = useParams();
@@ -45,7 +39,7 @@ const ProductAction = () => {
    };
 
    const onChange = (name, value) => {
-      setValue(name, value)
+      setValue(name, value);
    };
 
    return (
@@ -59,35 +53,43 @@ const ProductAction = () => {
          />
          <div className="parent">
             <div className="main_sectors">
-               <WrapperBox padding="25px" className="wrap_box">
-                  <div className='row'>
-                     <TextInputCustom
-                        controller={{
-                           control: control,
-                           name: 'title',
-                           rules: { required: 'Бүтээгдэхүүний нэр' },
-                        }}
-                        label="Бүтээгдэхүүний нэр"
-                        placeholder="Нэр нэмэх"
-                     />
-                     <TextInputCustom
-                        controller={{
-                           control: control,
-                           name: 'ribbon',
-                           rules: { required: false },
-                        }}
-                        label="Туузан чимэглэл"
-                        placeholder="Шинэ"
-                        tooltip={<div> <img src="/assets/images/ribbon.png" alt='place'/> </div>}
+               <WrapperBox padding="0px" className="wrap_box">
+                  <div className="wrappers bottom_0">
+                     <div className="row">
+                        <TextInput
+                           controller={{
+                              control: control,
+                              name: 'title',
+                              rules: { required: 'Бүтээгдэхүүний нэр' },
+                           }}
+                           label="Бүтээгдэхүүний нэр"
+                           placeholder="Нэр нэмэх"
+                        />
+                        <TextInput
+                           controller={{
+                              control: control,
+                              name: 'ribbon',
+                              rules: { required: false },
+                           }}
+                           label="Туузан чимэглэл"
+                           placeholder="Шинэ"
+                           tooltip={
+                              <div>
+                                 {' '}
+                                 <img src="/assets/images/ribbon.png" alt="place" />{' '}
+                              </div>
+                           }
+                        />
+                     </div>
+                     <RichText
+                        width="200px"
+                        value={product.description}
+                        name="description"
+                        setChange={onChange}
+                        label="Бүтээгдэхүүний тайлбар"
                      />
                   </div>
-                  <RichText
-                     width="200px"
-                     value={product.description}
-                     name="description"
-                     setChange={onChange}
-                     label="Бүтээгдэхүүний тайлбар"
-                  />
+                  <AdditionalInfo />
                </WrapperBox>
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Зураг</CardTitle>
@@ -114,11 +116,11 @@ const ProductAction = () => {
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
                      <div className="rows">
-                        <TextInputCustom
+                        <TextInput
                            controller={{
                               control: control,
                               name: 'price',
-                              rules: { required: 'Үндсэн үнэ оруулна уу',  valueAsNumber: true },
+                              rules: { required: 'Үндсэн үнэ оруулна уу', valueAsNumber: true },
                            }}
                            type="number"
                            label="Үндсэн үнэ"
@@ -129,14 +131,14 @@ const ProductAction = () => {
                      <ShowUnit price={product.price} />
                   </div>
                </WrapperBox>
-               <WrapperBox padding="25px" className="wrap_box">
+               <WrapperBox padding="0px" className="wrap_box">
                   <Variants />
                </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Хайлтын төлөв</CardTitle>
                   <div className="wrappers">
-                     <SEO product={product} />     
+                     <SEO product={product} />
                   </div>
                </WrapperBox>
             </div>
@@ -189,10 +191,10 @@ const StyledAction = styled.div`
          display: flex;
          flex-direction: column;
          gap: ${(props) => props.theme.cardsGap}px;
-         .row{
-            display:grid;
+         .row {
+            display: grid;
             grid-template-columns: 65% 1fr;
-            grid-gap:25px;
+            grid-gap: 25px;
          }
          .wrap_box {
             margin-bottom: 0px;
@@ -204,21 +206,24 @@ const StyledAction = styled.div`
                   gap: 25px;
                }
             }
+            .bottom_0{
+               padding-bottom: 0px;
+            }
          }
       }
       .right_sector {
          grid-column: span 4 / auto;
          .wrappers {
             padding: 25px;
-            display:flex;
-            flex-direction:column;
-            gap:32px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
          }
       }
    }
 `;
 
-const CardTitle = styled.div`
+export const CardTitle = styled.div`
    padding: 18px 25px;
    display: flex;
    align-items: center;

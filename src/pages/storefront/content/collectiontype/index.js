@@ -8,11 +8,10 @@ import styled from 'styled-components';
 import { GoTrash } from 'react-icons/go';
 import { LuSettings } from 'react-icons/lu';
 import { useGetCT } from 'utils/hooks/useQueries';
-import PopoverComponent from 'components/custom/Popover';
+import { Popover, Skeleton } from 'components/custom';
 import HandleContent from './HandleInputs';
 import { useParams } from 'react-router-dom';
 import CT from 'pages/storefront/content/components/assets/CT';
-import Skeleton from 'components/custom/Skeleton';
 
 const initial = { name: null, fields: [] };
 
@@ -32,21 +31,25 @@ const CollectionType = ({ setCTActive }) => {
    };
 
    const { isLoading } = useGetCT({
-      qId:typeid,
-      options:{ onSuccess: (resdata) => {
-         if (resdata?._source?.fields?.length === 0) {
-            setCTActive(true)
-            handle(true, 'add');
-         }
-         setDataSource({ _id: resdata?._id, ...resdata?._source });
-      }}
-   })
+      qId: typeid,
+      options: {
+         onSuccess: (resdata) => {
+            if (resdata?._source?.fields?.length === 0) {
+               setCTActive(true);
+               handle(true, 'add');
+            }
+            setDataSource({ _id: resdata?._id, ...resdata?._source });
+         },
+      },
+   });
 
    return (
       <Container>
          <div className="items_parent">
             {isLoading ? (
-              <Loading><Skeleton range={6} height="44px" width="100%" /></Loading> 
+               <Loading>
+                  <Skeleton range={6} height="44px" width="100%" />
+               </Loading>
             ) : (
                dataSource?.fields?.map((item, ind) => {
                   return (
@@ -57,11 +60,11 @@ const CollectionType = ({ setCTActive }) => {
                            </div>
                            <div className="one_line name">{item.label} </div>
                         </div>
-                        <PopoverComponent side="left" align="center" content={<Actions data={item} action={handle} />}>
+                        <Popover side="left" align="center" content={<Actions data={item} action={handle} />}>
                            <div className="action">
                               <BiDotsHorizontalRounded />
                            </div>
-                        </PopoverComponent>
+                        </Popover>
                      </div>
                   );
                })
@@ -105,11 +108,11 @@ const CollectionType = ({ setCTActive }) => {
 export default CollectionType;
 
 const Loading = styled.div`
-   margin-top:20px;
-   display:flex;
-   flex-direction:column;
-   gap:14px;
-`
+   margin-top: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+`;
 
 const Container = styled.div`
    height: calc(100% - ${(props) => props.theme.routeHeader + 10}px);

@@ -1,9 +1,9 @@
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
-import SkeletonComp from 'components/custom/Skeleton';
+import { Skeleton as Skeletons } from 'components/custom';
 
 export const Skeleton = () => {
-   return <SkeletonComp width="100%" height="80vh" />
+   return <Skeletons width="100%" height="80vh" />;
 };
 
 export const zoomOut = keyframes`
@@ -29,18 +29,18 @@ export const StyledSelectBody = styled.div`
       }
       .ant-btn {
          padding: 0px;
-         font-weight:  ${props=>props.theme.fontSemiBold};
+         font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .close_button {
-         all:unset;
+         all: unset;
          cursor: pointer;
          display: flex;
          align-items: center;
          justify-content: center;
          border: 1px solid transparent;
          border-radius: 50px;
-         height:100%;
-         margin-top:10px;
+         height: 100%;
+         margin-top: 10px;
          &:hover {
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
          }
@@ -49,10 +49,10 @@ export const StyledSelectBody = styled.div`
          opacity: 0;
       }
       .tag_svg {
-         height:100%;
-         display:flex;
-         align-items:center;
-         padding-top:10px;
+         height: 100%;
+         display: flex;
+         align-items: center;
+         padding-top: 10px;
          svg {
             opacity: 0.5;
          }
@@ -60,16 +60,16 @@ export const StyledSelectBody = styled.div`
       .styled_input {
          width: 100%;
          input {
-            padding-top:22px;
+            padding-top: 22px;
             background-color: transparent;
-            font-size:${(props) => props.theme.fs2};
+            font-size: ${(props) => props.theme.fs2};
          }
       }
    }
-   .last_one{
-      padding-top:18px;  
+   .last_one {
+      padding-top: 18px;
       .tag_svg {
-         padding-top:0px;
+         padding-top: 0px;
       }
    }
 `;
@@ -83,9 +83,8 @@ export const StyledCard = styled.div`
    display: flex;
    flex-direction: column;
    gap: 10px;
-   width:100%;
+   width: 100%;
 `;
-
 
 export const TopBorder = styled.div`
    border-top-left-radius: ${(props) => props.theme.halfBorderRadius};

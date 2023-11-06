@@ -20,6 +20,10 @@ const DynamicForms = React.lazy(() => import("pages/storefront/form"));
 
 const Products = React.lazy(() => import("pages/storefront/products"));
 const ProductAction = React.lazy(() => import("pages/storefront/products/ProductAction"));
+const Collections = React.lazy(() => import("pages/storefront/products/collections"));
+const Category = React.lazy(() => import("pages/storefront/products/category"));
+const Discount = React.lazy(() => import("pages/storefront/products/discount"));
+
 
 export default [
     // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -31,11 +35,14 @@ export default [
             { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn` },
         ]
     },
-
-    { name: 'Бүтээгдэхүүн', path: 'products', icon:ProductIcon, subHide:true,
+    { name: 'Дэлгүүр', path: 'products', icon:ProductIcon,
+    //  subHide:true,
         subMenu: [
             {  name: 'Бүтээгдэхүүн',  path: '', Component:Products },
             {  name: '#',  path: ':typeid', Component:ProductAction },
+            {  name: 'Багц',  path: 'collections', Component:Collections },
+            {  name: 'Ангилал',  path: 'category', Component:Category },
+            {  name: 'Хөнгөлөлт',  path: 'discount', Component:Discount },
         ]
     },
     { name: 'Контент удирдах', path: 'content/*', icon:Storage, Component:ContentRoute },

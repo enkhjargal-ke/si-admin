@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import Loading from 'components/custom/Loading';
+import {Loading} from 'components/custom';
 import { Outlet } from 'react-router-dom';
 import styled from 'styled-components';
 

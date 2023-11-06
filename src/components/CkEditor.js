@@ -7,7 +7,7 @@ import CustomEditor from "ckeditor5-custom-build"
 // import { Paragraph } from '@ckeditor/ckeditor5-paragraph';
 import styled from 'styled-components';
 
-const CkEditorComponent = ({ setChange, name, value, width = "" }) => {
+const CkEditorComponent = ({ setChange, name, value, width = "180px" }) => {
    
    return (
       // <Suspense fallback={<Loading load={true} />}>

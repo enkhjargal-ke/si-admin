@@ -76,11 +76,11 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                   onChange={onChange}
                />
             </div>
-            <div className="image_par">
+            <div className="image_par image_par_half">
                <MediaInp
                   register={{ name: 'thumbnail_sm' }}
                   label="Жижиг зураг"
-                  width={'100%'}
+                  width={'60%'}
                   value={{ url: info.thumbnail_sm }}
                   onChange={onChange}
                />
@@ -102,13 +102,11 @@ const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-   padding: 30px 50px;
+   padding: 30px 90px;
    .handle_body {
-      display: flex;
+      display: grid;
+      grid-template-columns:1fr 1fr;
       gap: 40px;
-      .image_par {
-         width: 100%;
-      }
    }
    .button_par {
       padding: 50px 0px 10px 0px;

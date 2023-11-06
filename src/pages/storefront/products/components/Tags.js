@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import TextInputCustom from 'components/custom/TextInput';
+import { TextInput, Popover } from 'components/custom';
 import { IoClose } from 'react-icons/io5';
-import PopoverComponent from 'components/custom/Popover';
 import { GrAddCircle } from 'react-icons/gr';
 import styled from 'styled-components';
 
@@ -12,12 +11,12 @@ const Tags = () => {
 
    const onChange = (value) => {
       setValue(value);
-      setOpen( value.length > 1 ? true : false);
+      setOpen(value.length > 1 ? true : false);
    };
 
    return (
       <StyledTags>
-         <PopoverComponent
+         <Popover
             triggerWidth
             anchor
             open={open}
@@ -27,16 +26,16 @@ const Tags = () => {
             content={<AddTagContent setValue={setValue} setOpen={setOpen} setTags={setTags} value={value} />}
          >
             <div className="tagaction">
-               <TextInputCustom placeholder="Таг оруулах..." value={value} onChange={(_, value) => onChange(value)} />
+               <TextInput placeholder="Таг оруулах..." value={value} onChange={(_, value) => onChange(value)} />
             </div>
-         </PopoverComponent>
+         </Popover>
          <div className="tags_parent">
             {tags.map((item, ind) => {
                return (
                   <div key={ind} className="tag">
-                     {item} <IoClose onClick={()=> setTags(prev=>prev.filter(items=>items !== item))}  />
+                     {item} <IoClose onClick={() => setTags((prev) => prev.filter((items) => items !== item))} />
                   </div>
-               )
+               );
             })}
          </div>
       </StyledTags>
@@ -50,7 +49,7 @@ const AddTagContent = ({ value, setTags, setOpen, setValue }) => {
       <StyledTagContent>
          <div onClick={() => (setTags((prev) => [...prev, value]), setOpen(false), setValue(''))} className="add_item">
             <span className="add">
-              <GrAddCircle /> Нэмэх
+               <GrAddCircle /> Нэмэх
             </span>
             {value}
          </div>
@@ -87,7 +86,7 @@ const StyledTags = styled.div`
       margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap:9px;
+      gap: 9px;
       .tag {
          display: flex;
          align-items: center;
