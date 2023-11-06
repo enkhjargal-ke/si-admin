@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom';
-// import Ripple from 'components/custom/miscs/Ripple';
 import { getWeb, getWebList } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import ButtonComponent from 'components/library/Button';
@@ -11,13 +10,12 @@ import SubMenu from './SubMenu';
 // import useSearchParams from 'utils/hooks/CustomSearchParams';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 import WebList from './components/WebList';
-import Skeleton from 'components/custom/Skeleton';
+import { Skeleton, Popover } from 'components/custom';
 import UserPopUp from './components/UserPopup';
-import PopoverComponent from 'components/custom/Popover';
 import NameLetter from './components/NameLetter';
 
 const LeftMenu = ({ menuData }) => {
-   const { pathname } = useLocation()
+   const { pathname } = useLocation();
    const navigate = useNavigate();
    const { user } = useAuth();
    const { storeid } = useParams();
@@ -31,12 +29,12 @@ const LeftMenu = ({ menuData }) => {
                <div className="logo_parent" onClick={() => navigate('/')}>
                   <img src="/img/siro.svg" />
                </div>
-               <PopoverComponent align="start"  side="right" sideOffset={10} content={<WebList navigate={navigate} data={webs} selected={webData} />}>
+               <Popover align="start" side="right" sideOffset={10} content={<WebList navigate={navigate} data={webs} selected={webData} />}>
                   <div className="webselect">
                      {isLoading ? <Skeleton width="80px" height="18px" /> : webData.name}
                      <MdKeyboardArrowDown />
                   </div>
-               </PopoverComponent>
+               </Popover>
             </div>
 
             <div className="menu_sector">
@@ -52,7 +50,7 @@ const LeftMenu = ({ menuData }) => {
             </div>
 
             <div className="bottom">
-               <PopoverComponent sideOffset={25} side="right" content={<UserPopUp data={user} />}>
+               <Popover sideOffset={25} side="right" content={<UserPopUp data={user} />}>
                   <div data-state={pathname.includes('profile')} className="bottom_items user_parent">
                      <NameLetter data={user} />
                      <div className="more_info">
@@ -60,7 +58,7 @@ const LeftMenu = ({ menuData }) => {
                         <div className="one_line mail">{user?.email}</div>
                      </div>
                   </div>
-               </PopoverComponent>
+               </Popover>
 
                <div className="bottom_items plans">
                   <div className="info">
@@ -83,17 +81,17 @@ const MenuItems = ({ Data, storeid, pathname }) => {
    const subRef = useRef();
    const navRef = useRef();
    const [isActive, setIsActive] = useState(false);
-   const withChild = Data.subMenu && !Data.subHide
+   const withChild = !!Data.subMenu;
 
-   useEffect(() =>{
-      if(!navRef?.current?.className.includes('active_item')){
-         setIsActive(false)
+   useEffect(() => {
+      if (!navRef?.current?.className.includes('active_item')) {
+         setIsActive(false);
       }
-   },[pathname])
-   
+   }, [pathname]);
+
    const navClick = () => {
-      setIsActive(prev=>withChild?!prev:true)
-   }
+      setIsActive((prev) => (withChild ? !prev : true));
+   };
 
    return (
       <StyledMenu isActive={isActive && !!withChild}>
@@ -101,8 +99,9 @@ const MenuItems = ({ Data, storeid, pathname }) => {
             to={`/webspaces/${storeid}/${Data.path.replace('/*', '')}`}
             className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
             ref={navRef}
-            onClick={()=>navClick()}
+            onClick={() => navClick()}
             // end={Data.path === '' ? true : false}
+            end={false}
          >
             <Data.icon className="basic_icon" />
             <span className="text">{Data.name}</span>
@@ -138,7 +137,7 @@ const StyledSub = styled.div`
 const StyledMenu = styled.div`
    padding: 4px;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   background-color: ${(props) => (props.isActive ? props.theme.bgHover: ``)};
+   background-color: ${(props) => (props.isActive ? props.theme.bgHover : ``)};
    .menu_item {
       position: relative;
       overflow: hidden;
@@ -166,7 +165,7 @@ const StyledMenu = styled.div`
          right: 8px;
          transition: all 0.2s ease;
          transform-origin: center;
-         transform: rotate(${props=>props.isActive?`90`:`0`}deg);
+         transform: rotate(${(props) => (props.isActive ? `90` : `0`)}deg);
          svg {
             font-size: 20px;
             color: ${(props) => props.theme.lightTextColor};
@@ -262,8 +261,8 @@ const Container = styled.nav`
             align-items: center;
          }
          .user_parent {
-            user-select:none;
-            cursor:pointer;
+            user-select: none;
+            cursor: pointer;
             gap: 12px;
             margin-bottom: 12px;
             .more_info {
@@ -277,14 +276,14 @@ const Container = styled.nav`
                   color: ${(props) => props.theme.mainColor};
                }
             }
-            &:hover{
+            &:hover {
                background-color: ${(props) => props.theme.bgHover};
             }
             &[data-state='true'] {
                background-color: ${(props) => props.theme.bgHover};
             }
          }
-        
+
          .plans {
             justify-content: space-between;
             .ant-btn {

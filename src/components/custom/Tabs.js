@@ -51,7 +51,7 @@ const StyledTabs = styled.div`
       cursor: pointer;
       line-height: 46px;
       font-weight:  ${props=>props.theme.fontSemiBold};
-      font-size: ${(props) => props.theme.fs};
+      font-size: ${(props) => props.theme.fs2};
       color: ${(props) => props.theme.textColor};
       user-select: none;
       display: flex;

@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 import { ctypes } from 'utils/config/enums';
-import CheckboxComponent from 'components/library/Checkbox';
+// import CheckboxComponent from 'components/library/Checkbox';
+// import { IoIosArrowDown } from 'react-icons/io';
 import { CgClose } from 'react-icons/cg';
-import { IoIosArrowDown } from 'react-icons/io';
 import request from 'utils/request';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { BiSearchAlt, BiFilter } from 'react-icons/bi';
@@ -37,10 +37,12 @@ const initial = { field: null, type: null, condition: null, value: null };
 // boolean filter ni ajillahgui
 
 // createdAt, updatedAt - iig zugeer "key" talbar deeree avah ( sort deer bas tegej ashiglana )
-const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childData, setTableData, tableData, cdtable }) => {
+const TableMiscs = ({ columns,
+   //  setColumns, 
+   typeid, handleCollectionData, childData, setTableData, tableData, cdtable }) => {
    const filterOptions = new filterType
    const [ filterBody, setFilterBody ] = useState(initial);
-   const [showOpen, setShowOpen] = useState(false);
+   // const [showOpen, setShowOpen] = useState(false);
    const [search, setSearch] = useState({ active: false, value: '' });
    const [open, setOpen] = useState(false);
 
@@ -89,26 +91,26 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
       }
    },[filterBody.field])
 
-   const handleClickOutside = (e) => {
-      if (
-         !e.target.classList.contains('select_option') &&
-         !e.target.classList.contains('selected_text') &&
-         !e.target.classList.contains('custom_item') &&
-         !e.target.classList.contains('ant-checkbox-input')
-      ) {
-         setShowOpen(false);
-      }
-   };
+   // const handleClickOutside = (e) => {
+   //    if (
+   //       !e.target.classList.contains('select_option') &&
+   //       !e.target.classList.contains('selected_text') &&
+   //       !e.target.classList.contains('custom_item') &&
+   //       !e.target.classList.contains('ant-checkbox-input')
+   //    ) {
+   //       setShowOpen(false);
+   //    }
+   // };
 
-   useEffect(() => {
-      document.addEventListener('mousedown', handleClickOutside);
-      setShowOpen(false);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
-   }, []);
+   // useEffect(() => {
+   //    document.addEventListener('mousedown', handleClickOutside);
+   //    setShowOpen(false);
+   //    return () => document.removeEventListener('mousedown', handleClickOutside);
+   // }, []);
 
-   const onChange = (event, key) => {
-      setColumns((prev) => prev.map((item) => ({ ...item, visible: key === item.key ? event.target.checked : item.visible })));
-   };
+   // const onChange = (event, key) => {
+   //    setColumns((prev) => prev.map((item) => ({ ...item, visible: key === item.key ? event.target.checked : item.visible })));
+   // };
 
    const searchHandle = (e) => {
       e.preventDefault();
@@ -326,7 +328,7 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
             </div>}
          </div>
          <div className="handle_par">
-            <div className="column_show">
+            {/* <div className="column_show">
                <div onClick={() => setShowOpen((prev) => !prev)} className="input_item">
                   <span>Сонгогдсон {columns.filter((item) => item.visible)?.length}</span> <IoIosArrowDown />
                </div>
@@ -343,7 +345,7 @@ const TableMiscs = ({ columns, setColumns, typeid, handleCollectionData, childDa
                      })}
                   </div>
                )}
-            </div>
+            </div> */}
          </div>
       </TableHeader>
    );

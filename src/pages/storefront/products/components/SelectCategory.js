@@ -1,8 +1,7 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
-import PopoverComponent from 'components/custom/Popover';
+import { Popover, TextInput } from 'components/custom';
 import { StyledTrigger } from '../ProductAction';
-import TextInput from 'components/custom/TextInput';
 import { SlArrowDown } from 'react-icons/sl';
 import { BsCheck2 } from 'react-icons/bs';
 import { IoAdd, IoCloseOutline } from 'react-icons/io5';
@@ -17,7 +16,7 @@ const SelectCategory = ({ value, onChange }) => {
    return (
       <SelectWithSearch>
          <div className="label">Ангилал</div>
-         <PopoverComponent
+         <Popover
             open={popover}
             onOpenChange={setPopover}
             content={<SelectContainer setPopover={setPopover} width={refs?.current?.offsetWidth} onChange={onChange} />}
@@ -26,7 +25,7 @@ const SelectCategory = ({ value, onChange }) => {
                {value ? value : `Ангилал сонгох..`}
                <SlArrowDown />
             </StyledTrigger>
-         </PopoverComponent>
+         </Popover>
          <div className="add_category">
             {addAction.isOpen && (
                <StyledAction className="add_action">
@@ -36,7 +35,7 @@ const SelectCategory = ({ value, onChange }) => {
                      onChange={(_, value) => setAddAction({ isOpen: true, value: value })}
                      className="myinp"
                   />
-                  <button className='actions' onClick={() => setAddAction(initial)}>
+                  <button className="actions" onClick={() => setAddAction(initial)}>
                      <IoCloseOutline />
                   </button>
                   <button disabled={!addAction.value} className="actions v2">
@@ -55,9 +54,9 @@ const SelectCategory = ({ value, onChange }) => {
 export default SelectCategory;
 
 export const StyledAction = styled.div`
-   .actions{
-      position:relative;
-      overflow:hidden;
+   .actions {
+      position: relative;
+      overflow: hidden;
       border-radius: 500px;
       width: 29px;
       height: 29px;
@@ -71,19 +70,19 @@ export const StyledAction = styled.div`
       svg {
          font-size: 16px;
       }
-      &:hover{
-         opacity:0.8;
+      &:hover {
+         opacity: 0.8;
       }
    }
    .v2 {
       background-color: ${(props) => props.theme.lightMainColor};
-      &:disabled{
-         cursor:not-allowed;
+      &:disabled {
+         cursor: not-allowed;
          background-color: ${(props) => props.theme.inputBackground};
-         color:${(props) => props.theme.lightTextColor};
+         color: ${(props) => props.theme.lightTextColor};
       }
    }
-`
+`;
 
 const SelectWithSearch = styled.div`
    .label {
@@ -102,7 +101,6 @@ const SelectWithSearch = styled.div`
          .myinp {
             flex-grow: 1;
          }
-         
       }
       .add_btn {
          display: flex;

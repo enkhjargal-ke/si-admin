@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import ButtonComponent from 'components/library/Button';
-import { QueueAnimate } from 'components/custom/utils/Animated';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import request, { useReFetch } from 'utils/request';
 import styled from 'styled-components';
-import Loading from 'components/custom/Loading';
+import { Loading, QueueAnimate } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';

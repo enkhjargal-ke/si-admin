@@ -30,7 +30,7 @@ const RichText = ({ setChange, name, label, value, width = null }) => {
             {label}
           
             <div className="ck_header">
-               <ButtonComponent size="small" onClick={() => setMediaOpen(true)}>
+               <ButtonComponent type="text" size="small" onClick={() => setMediaOpen(true)}>
                    <div className='button_div'><BsImage /> Зураг оруулах</div> 
                </ButtonComponent>
             </div>
@@ -54,14 +54,17 @@ export const LabelStyle = styled.div`
    justify-content: space-between;
    .ck_header {
         margin-bottom: 4px;
+        button{
+         border:1px solid ${(props) => props.theme.borderColor};
+        }
         .button_div{
+            color: ${(props) => props.theme.mainColor};
             display:flex;
             align-items:center;
             gap:10px;
             font-size:11px;
-        }
+         }
    }
-   
 `;
 
 const Container = styled.div`

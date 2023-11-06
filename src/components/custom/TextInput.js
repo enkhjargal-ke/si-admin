@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { useId, useState } from 'react';
 import styled from 'styled-components';
 import { Controller } from 'react-hook-form';
-import TooltipWithTrigger from './Tooltip';
+import { TooltipWithTrigger } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 // import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
 
@@ -20,7 +20,7 @@ const TextInput = forwardRef(function withRef({ sizes = 'md', width, field = {},
                   value = '';
                }
                
-               return field?.onChange?.(value) ?? props.onChange?.(e.target.name, value);
+               return field?.onChange?.(value) ?? props.onChange?.(e.target?.name, value);
             }}
             // value={props.value??''}
             autoComplete="on"
@@ -59,7 +59,7 @@ const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, toolt
                   }}
                />
             ) : (
-               <TextInput {...inputprops} value={props.register?.name} {...props} error={error} ref={ref} />
+               <TextInput {...inputprops} {...props} error={error} ref={ref} />
             )}
             {props.type === 'password' ? (
                <div onClick={() => setToggleType((prev) => (prev === 'password' ? 'text' : 'password'))} className="password_inp">

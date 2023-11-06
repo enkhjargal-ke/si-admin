@@ -8,14 +8,16 @@ import { Design } from 'components/svgs/menu';
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
 const SubLeftMenu = ({ data, subRef }) => {
    const { pathname } = useLocation();
-   const { storeid } = useParams();
+   const { storeid, typeid } = useParams();
    const [ aIndex, setAIndex ] = useState(0)
 
+   const props = { setAIndex, aIndex, pathname, storeid, typeid }
+   
    return (
       <Container ref={subRef}>
          <ul className="sub_parent">
             {data.subMenu?.map((El, ind) => {
-               return <SubMenu parentPath={data.path} storeid={storeid} pathname={pathname} Data={El} key={ind} index={ind} aIndex={aIndex} setAIndex={setAIndex} />;
+               return <SubMenu parentPath={data.path} Data={El} key={ind} index={ind} {...props} />;
             })}
          </ul>
       </Container>
@@ -24,9 +26,9 @@ const SubLeftMenu = ({ data, subRef }) => {
 
 export default SubLeftMenu;
 
-export const SubMenu = ({ Data, parentPath, storeid, index, pathname, aIndex, setAIndex }) => {
+export const SubMenu = ({ Data, parentPath, storeid, typeid, index, pathname, aIndex, setAIndex }) => {
    const navRef = useRef();
-   const [active, setActive] = useState({ isActive: false, type: 'blank' });
+   const [ active, setActive ] = useState({ isActive: false, type: 'blank' });
 
    if (Data.name === '#') {
       return <div />;
@@ -55,7 +57,7 @@ export const SubMenu = ({ Data, parentPath, storeid, index, pathname, aIndex, se
       <NavLink
          to={`/webspaces/${storeid}/${parentPath}${Data.path ? `/${Data.path}` : ``}`}
          className={({ isActive }) => `sub_menu ${isActive ? 'active_sub' : ''}`}
-         end={Data.path === '' ? true : false}
+         end={Data.path === '' ? typeid ? false : true : false}
          ref={navRef}
       >
          <div className={`arrow ${active.isActive?`actives`:``}`}>

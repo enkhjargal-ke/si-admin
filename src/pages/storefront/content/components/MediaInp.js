@@ -6,7 +6,7 @@ import { LabelStyle } from "./RichText"
 import { Media } from 'components/svgs/menu';
 import { AiFillDelete } from 'react-icons/ai';
 import { MdEdit } from 'react-icons/md';
-import { IoAdd } from 'react-icons/io5';
+// import { IoAdd } from 'react-icons/io5';
 import { BiLink } from 'react-icons/bi';
 // import MediaIndex from 'pages/media/MediaIndex';
 import MediaIndex from 'siro-media-library'
@@ -33,9 +33,9 @@ const MediaInp = (props) => {
    return (
       <Container bgurl={image?.url} width={props.width}>
          <LabelStyle className="label">{props.label}</LabelStyle>
-            {image.url ? (
-              <div className='image_par'>
-                <div className="image_parent">
+         {image.url ? (
+            <div className='image_par'>
+               <div className="image_parent">
                   <div className="my_img">
                      <div className="buttons">
                         <div className='btn_svg' onClick={()=>ClickCopy(image?.url)}><BiLink /></div>
@@ -44,14 +44,16 @@ const MediaInp = (props) => {
                      </div>
                   </div>
                   {image?.title && <div className="text">{image?.title}</div>}
-                 </div>
-              </div>
-            ) : (
-               <div onClick={() => setMediaOpen(true)} className='image_par'>
-                  <Media className='holder' />
-                  <div className="desc"><IoAdd /> Зураг нэмэх</div>
                </div>
-            )}
+            </div>
+         ) : (
+            <div onClick={() => setMediaOpen(true)} className='image_par image_holder'>
+               <Media className='holder' />
+               <div className="desc">
+                  {/* <IoAdd />  */}
+               Зураг нэмэх</div>
+            </div>
+         )}
 
          <MediaIndex
             setImage={selectImage}
@@ -66,22 +68,25 @@ export default MediaInp;
 
 // label iig neg gazar style aa zarlah
 const Container = styled.div`
-   .image_par {
-      background-color: ${(props) => props.theme.inputBackground};
-      background-color: #f4f7ff;
-      width: ${props=>props.width??`386px`};
-      height: 170px;
+   .image_holder{
       border: 1px solid ${(props) => props.theme.sectionBorderColor};
+      border-radius: ${(props) => props.theme.borderRadius};
+      flex-direction: row;
+      &:hover{
+         background-color: ${(props) => props.theme.lightMainColor};
+      }
+   }
+   .image_par {
+      background-color: ${(props) => props.theme.bgHover};
+      width: ${props=>props.width??`386px`};
+      height: 184px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      border-radius: ${(props) => props.theme.borderRadius};
-      
+      gap: 15px;
       cursor: ${(props) => props.bgurl?`inheret`:`pointer`};
       .image_parent {
-         padding: 8px;
+         // padding: 8px;
          width: 100%;
          height: 100%;
          display: flex;
@@ -92,14 +97,33 @@ const Container = styled.div`
             width: 100%;
             background-image: url('${(props) => props.bgurl}');
             background-repeat: no-repeat;
-            background-position: center;
-            background-size: contain;
+            background-position: center center;
+            background-size: cover;
+            border-radius: ${(props) => props.theme.halfBorderRadius};
+            overflow:hidden;
+            &::before{
+               background-color: rgba(0, 0, 0, 0);
+               content: '';
+               display: block;
+               height: 100%;
+               position: absolute;
+               width: 100%;
+            }
+            &:hover{
+               background-color:red;
+               &::before{
+                  background-color: rgba(32, 69, 94, 0.5);
+               }
+               .buttons{
+                  display:flex;
+               }
+            }
             .buttons {
                position: absolute;
-               bottom: 4px;
+               bottom: 12px;
                width: 100%;
-               display:flex;
-               gap:15px;
+               display:none;
+               gap:15px;   
                align-items:center;
                justify-content:center;
                .btn_svg {
@@ -130,20 +154,16 @@ const Container = styled.div`
       }
       .holder{
          fill: ${(props) => props.theme.mainColor};
-         width: 34px;
-         height:34px;
+         width: 32px;
+         height: 32px;
       }
      
       .desc {
-         font-weight:  ${props=>props.theme.fontSemiBold};
          color: ${(props) => props.theme.lightTextColor};
-         font-size:${props=>props.theme.fs2};
+         font-size:${props=>props.theme.fs3};
          display:flex;
          align-items:center;
          gap:6px;
-         svg{
-            font-size:16px;
-         }
       }
    }
 `;

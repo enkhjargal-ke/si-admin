@@ -5,7 +5,7 @@ import styled from 'styled-components';
 // import theme from "contexts/theme"
 // import { useThemeCtx } from 'contexts/theme';
 import Button from 'components/library/Button';
-import Skeleton from 'components/custom/Skeleton';
+import { Skeleton } from 'components/custom';
 // import { FaSun, FaMoon } from 'react-icons/fa';
 
 const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, }) => {

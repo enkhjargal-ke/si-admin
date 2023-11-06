@@ -1,14 +1,13 @@
 import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
-import PopoverComponent from 'components/custom/Popover';
+import { Popover, Ripple } from 'components/custom';
 import { useAuth } from 'contexts/useAuth';
 // import { getWebList, getWeb } from 'pages/general/components/useQueryFn';
 import { useThemeCtx } from 'contexts/theme';
 import { Star } from 'components/svgs/menu';
 import { HiSun, HiMoon } from 'react-icons/hi2';
 import UserPopUp from './components/UserPopup';
-import Ripple from 'components/custom/utils/Ripple';
 // import { MdKeyboardArrowDown } from 'react-icons/md';
 // import WebList from './components/WebList';
 // import Skeleton from 'components/custom/Skeleton';
@@ -34,12 +33,12 @@ const TopNav = () => {
             </div>
 
             {/* {storeid && (
-               <PopoverComponent align="start" content={<WebList navigate={navigate} data={webs} selected={webData} />}>
+               <Popover align="start" content={<WebList navigate={navigate} data={webs} selected={webData} />}>
                   <div className="menu_item webselect">
                      {isLoading ? <Skeleton width="70px" height="30px" /> : webData.name}
                      <MdKeyboardArrowDown />
                   </div>
-               </PopoverComponent>
+               </Popover>
             )} */}
 
             {!storeid && (
@@ -58,14 +57,14 @@ const TopNav = () => {
 
             {/* <div className='notif'><Notification /></div> */}
             
-            <PopoverComponent content={<UserPopUp data={user} />}>
+            <Popover content={<UserPopUp data={user} />}>
                <div className="profile">
                   <NameLetter data={user} sm />
                   <div className="arrow">
                      <IoIosArrowDown />
                   </div>
                </div>
-            </PopoverComponent>
+            </Popover>
          </div>
       </StyledTopNav>
    );

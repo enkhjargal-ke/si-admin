@@ -1,5 +1,4 @@
-import { createGlobalStyle } from 'styled-components';
-
+import { createGlobalStyle, keyframes } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
     const config_main = { mainColor: darkMode ? '#0496ff' : '#0f62e6' } //#4945ff  #0496ff
@@ -37,6 +36,8 @@ export const getThemeSettings = (darkMode) => {
         fontNormal:"500",
         fontSemiBold:"500",
         fontBold:"600",
+
+        
     }
 
     return {
@@ -54,6 +55,11 @@ export const getThemeSettings = (darkMode) => {
 };
 
 // rgba(255, 255, 255, 0.12)
+
+const animate = keyframes`
+    0% { transform:scale(1.06); opacity:1; }
+    100% { transform:scale(1); opacity:1;  }
+`;
 
 export const getToastSettings = () => {
     return {
@@ -81,6 +87,14 @@ export const GlobalStyles = createGlobalStyle`
         background-color: ${(props) => props.theme.bodyBackground};
         letter-spacing:0.2px;
     }
+    .top-open-anim{
+        animation:${animate} .6s ease;
+    }
+
+    .top-close-anim{
+        animation:${animate} .6s ease;
+    }
+
     // .ant-select-dropdown{
     //     z-index:999;
     //  }
