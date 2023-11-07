@@ -88,6 +88,7 @@ const SwitchThumb = styled(Thumb)`
       justify-content: center;
       svg{
          fill:${(props) => props.theme.mainColor};
+         margin:0px;
       }
    }
    &[data-state='checked'] {

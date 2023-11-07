@@ -23,7 +23,7 @@ const WebCreateAction = ({ setModalOpen, select }) => {
 
    const { mutate, isLoading, data } = useMutation({
       mutationFn: (data) =>
-      request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
+         request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
       onSuccess: (data) => {
          afterSuccess({ id: 'web', resdata: data, type: 'add' });
          setSteps(2);
@@ -130,7 +130,8 @@ const WebAction = ({ mutate, isLoading }) => {
                placeholder="Сайтын нэр оруулах"
             />
             <TextInput
-               addonBefore="http://"
+               // className="prefix_inp"
+               // addonBefore="http://"
                addonAfter=".siro.mn"
                label="Домайн нэр оруулах"
                name="domain"
@@ -186,7 +187,6 @@ const FormContainer = styled.form`
       align-items: center;
       height: fit-content;
       gap: 14px;
-      margin-bottom: 12px;
       border: 1px solid ${(props) => props.theme.sectionBorderColor};
       cursor: pointer;
       border-radius: ${(props) => props.theme.borderRadius};

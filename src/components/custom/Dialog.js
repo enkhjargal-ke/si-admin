@@ -32,10 +32,6 @@ const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 50
 
 export default DialogCustom;
 
-const overlayShow = keyframes`
-    0% { opacity: 0; scale(0); }
-    100% { opacity: 1; scale(1);}
-`;
 const contentShow = keyframes`
     0% { opacity: 0; transform: translate(-50%, -50%) scale(1.035); }
     100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
@@ -51,7 +47,6 @@ const DialogOverlay = styled(Dialog.Overlay)`
    position: fixed;
    z-index:1000;
    inset: 0;
-   // animation: ${overlayShow} 150ms cubic-bezier(0.16, 1, 0.3, 1);
 `;
 
 const DialogContent = styled(Dialog.Content)`
@@ -82,6 +77,8 @@ const DialogContent = styled(Dialog.Content)`
       max-width: 90dwh;
       overflow-y: scroll;
       overflow-x: hidden;
+      position:relative;
+      z-index:1002;
    }
    .dialog_head {
       padding: 25px;

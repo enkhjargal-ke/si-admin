@@ -8,7 +8,7 @@ import { BsDatabase } from 'react-icons/bs';
 import { IoCopyOutline, IoClose } from 'react-icons/io5';
 import { RxPlus } from 'react-icons/rx';
 import { qKey } from 'utils/config/queryKeys';
-import SwitchComponent from 'components/library/Switch';
+import { Switch } from 'components/custom';
 import ButtonComponent from 'components/library/Button';
 import request, { useReFetch } from 'utils/request';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -349,8 +349,8 @@ const Forms = () => {
                                     <label htmlFor="req" className="label">
                                        Заавал бөглөх
                                     </label>
-                                    <SwitchComponent
-                                       checked={item.required}
+                                    <Switch
+                                       value={item.required}
                                        onChange={(checked) => onChangeContent('required', checked, index)}
                                        id="req"
                                     />

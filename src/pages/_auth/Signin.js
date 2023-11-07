@@ -12,7 +12,6 @@ import Confirm from './Confirm';
 import { validPhoneNum } from 'utils/setErroToInput';
 import { ButtonStyle } from 'utils/elements/Styles';
 import TextInput from 'components/Inputs/TextInput';
-import InputPassword from 'components/Inputs/InputPassword';
 
 const SigninPage = () => {
    const [openModal, setOpenModal] = useState(false);
@@ -22,14 +21,14 @@ const SigninPage = () => {
 
    const { handleSubmit, control, watch } = useForm({
       defaultValues: { username: '', password: '' },
-      mode: 'all',
+      mode:"onChange"
    });
 
    const userInfo = watch();
 
    const userHandle = async (data) => {
       setLoading(true);
-      const { success, message, type } = await auth.signIn(data.username, data.password);
+      const { success, message, type } = await auth.signIn(data.username?.toString(), data.password);
       if (success) {
          messageAlert('Амжилттай нэвтэрлээ');
          navigate('/');
@@ -79,18 +78,32 @@ const SigninPage = () => {
                         required: 'Нэвтрэх нэр',
                         ...validPhoneNum,
                      }}
+                     sizes="lg"
                      type="number"
+                     // label="Нэврэх нэр"
                      placeholder="Утасны дугаар"
                   />
 
-                  <InputPassword
+                  <TextInput
+                     control={control}
+                     name="password"
+                     sizes="lg"
+                     rules={{
+                        required: 'Нууц үгээ оруулна уу'
+                     }}
+                     type="password"
+                     placeholder="Нууц үг"
+                  />
+
+                  {/* <InputPassword
                      control={control}
                      name="password"
                      rules={{
                         required: 'Нууц үгээ оруулна уу'
                      }}
                      placeholder="Нууц үг"
-                  />
+                  /> */}
+                  
                   <Text><Link to="/changepassword">Нууц үг мартсан</Link></Text>
                   <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">
                      Нэвтрэх

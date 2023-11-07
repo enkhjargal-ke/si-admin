@@ -4,7 +4,6 @@ import { useAuth } from 'contexts/useAuth';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'utils/setErroToInput';
 import Button from 'components/library/Button';
-import InputPassword from 'components/Inputs/InputPassword';
 import TextInput from 'components/Inputs/TextInput';
 import messageAlert from 'utils/MessageAlert';
 import { useNavigate } from 'react-router-dom';
@@ -22,9 +21,9 @@ const Signup = () => {
    const [userData, setUser] = useState({});
    const [openModal, setOpenModal] = useState(false);
    const navigate = useNavigate();
-   const { handleSubmit,  control, watch, setError } = useForm({
+   const { handleSubmit, control, watch, setError } = useForm({
       defaultValues: initial,
-      mode:'all'
+      mode: 'onChange',
    });
    // ene heregtsee  baihgui arilga
    const userInfo = watch();
@@ -32,12 +31,12 @@ const Signup = () => {
    const userHandle = async (data) => {
       setLoading(true);
       try {
-         const res = await axios.post(window.urls.auth + 'auth/signup', data);
-         messageAlert("Амжилттай");
+         const res = await axios.post(window.urls.auth + 'auth/signup', { ...data, phoneNumber:data.phoneNumber?.toString() });
+         messageAlert('Амжилттай');
          setOpenModal(true);
          setUser({ ...res.data.data, username: res.data.data?.phoneNumber, password: userInfo.password });
-        
       } catch (err) {
+         // messageAlert(err.response?.message, 'error');
          SetErrorToInput(err.response?.data, setError);
       } finally {
          setLoading(false);
@@ -70,7 +69,7 @@ const Signup = () => {
                         control={control}
                         name="firstName"
                         rules={{
-                           required: "Өөрийн нэр ээ оруулна уу",
+                           required: 'Өөрийн нэр ээ оруулна уу',
                            validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
                            // ...olyMnText
                         }}
@@ -81,7 +80,7 @@ const Signup = () => {
                         name="lastName"
                         // rules={{ required: "Овог" }}
                         rules={{
-                           required: "Өөрийн овог оо оруулна уу",
+                           required: 'Өөрийн овог оо оруулна уу',
                            validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
                            // ...olyMnText
                         }}
@@ -92,9 +91,9 @@ const Signup = () => {
                      <TextInput
                         control={control}
                         name="email"
-                        rules={{ 
-                           required: "Е-мэйл хаяг аа оруулна уу",
-                           ...validEmail
+                        rules={{
+                           required: 'Е-мэйл хаяг аа оруулна уу',
+                           ...validEmail,
                         }}
                         placeholder="И-мэйл хаяг"
                         // type="email"
@@ -105,26 +104,28 @@ const Signup = () => {
                         name="phoneNumber"
                         rules={{
                            required: 'Утасны дугаараа оруулна уу',
-                           ...validPhoneNum
+                           ...validPhoneNum,
                         }}
                         type="number"
                         placeholder="Утасны дугаар"
                      />
                   </div>
                   <div className="rows">
-                     <InputPassword
+                     <TextInput
                         control={control}
                         name="password"
+                        type="password"
                         rules={{
                            required: true,
                            pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
                         }}
                         placeholder="Нууц үг"
                      />
-                     
-                     <InputPassword
+
+                     <TextInput
                         control={control}
                         name="passwordrepeat"
+                        type="password"
                         rules={{
                            required: 'Нууц үгээ давтаж оруулна уу',
                            validate: (value, { password }) => (value !== password ? 'Нууц үг адил биш байна' : null),
@@ -153,7 +154,7 @@ const SignupStyle = styled.div`
          span {
             color: ${(props) => props.theme.mainColor};
             margin-left: 5px;
-            font-weight:  ${props=>props.theme.fontBold};
+            font-weight: ${(props) => props.theme.fontBold};
             cursor: pointer;
          }
       }

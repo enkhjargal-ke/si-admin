@@ -59,11 +59,14 @@ const AdditionAction = ({ select, setSelect, setItems }) => {
    return (
       <StyledContent onSubmit={handleSubmit(Action)} className="modal">
          <TextInput
-            controller={{
-               control: control,
-               name: 'title',
-               rules: { required: 'Гарчигаа оруулна уу' },
-            }}
+            // controller={{
+            //    control: control,
+            //    name: 'title',
+            //    rules: { required: 'Гарчигаа оруулна уу' },
+            // }}
+            control={control}
+            name='title'
+            rules={{ required: 'Гарчигаа оруулна уу' }}
             label="Нэмэлт мэдээлэллийн гарчиг"
             placeholder="Гарчиг оруулах"
          />

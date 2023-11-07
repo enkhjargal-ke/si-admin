@@ -57,20 +57,16 @@ const ProductAction = () => {
                   <div className="wrappers bottom_0">
                      <div className="row">
                         <TextInput
-                           controller={{
-                              control: control,
-                              name: 'title',
-                              rules: { required: 'Бүтээгдэхүүний нэр' },
-                           }}
+                           control={control}
+                           name='title'
+                           rules={{ required: 'Бүтээгдэхүүний нэр' }}
                            label="Бүтээгдэхүүний нэр"
                            placeholder="Нэр нэмэх"
                         />
                         <TextInput
-                           controller={{
-                              control: control,
-                              name: 'ribbon',
-                              rules: { required: false },
-                           }}
+                           control={control}
+                           name='ribbon'
+                           rules={{ required: false }}
                            label="Туузан чимэглэл"
                            placeholder="Шинэ"
                            tooltip={
@@ -117,11 +113,9 @@ const ProductAction = () => {
                   <div className="wrappers">
                      <div className="rows">
                         <TextInput
-                           controller={{
-                              control: control,
-                              name: 'price',
-                              rules: { required: 'Үндсэн үнэ оруулна уу', valueAsNumber: true },
-                           }}
+                           control={control}
+                           name='price'
+                           rules={{ required: 'Үндсэн үнэ оруулна уу', valueAsNumber: true }}
                            type="number"
                            label="Үндсэн үнэ"
                            placeholder="0.00"

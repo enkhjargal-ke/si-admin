@@ -42,21 +42,25 @@ const TopNav = () => {
             )} */}
 
             {!storeid && (
-               <div className="menu_item plan" onClick={()=>navigate('/plan')}><Star /> Багц сонгох</div>
+               <div className="menu_item plan" onClick={() => navigate('/plan')}>
+                  <Star /> Багц сонгох
+               </div>
             )}
          </div>
          <div className="sector right">
             <div className="switch_theme">
                <button onClick={() => setDarkMode(false)} className={`switchbtn ${darkMode ? `` : `active`}`}>
-                  <HiSun /><Ripple />
+                  <HiSun />
+                  <Ripple />
                </button>
                <button onClick={() => setDarkMode(true)} className={`switchbtn ${darkMode ? `active` : ``}`}>
-                  <HiMoon /><Ripple />
+                  <HiMoon />
+                  <Ripple />
                </button>
             </div>
 
             {/* <div className='notif'><Notification /></div> */}
-            
+
             <Popover content={<UserPopUp data={user} />}>
                <div className="profile">
                   <NameLetter data={user} sm />
@@ -88,9 +92,9 @@ const StyledTopNav = styled.div`
    }
    .right {
       gap: 30px;
-      .notif{
-         cursor:pointer;
-         fill:${(props) => props.theme.lightTextColor};
+      .notif {
+         cursor: pointer;
+         fill: ${(props) => props.theme.lightTextColor};
       }
       .switch_theme {
          border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -98,18 +102,18 @@ const StyledTopNav = styled.div`
          color: ${(props) => props.theme.lightTextColor};
          display: flex;
          .switchbtn {
-            position:relative;
-            overflow:hidden;
+            position: relative;
+            overflow: hidden;
             height: 28px;
             width: 35px;
             display: flex;
-            align-items:center;
-            justify-content:center;
+            align-items: center;
+            justify-content: center;
             background-color: transparent;
             cursor: pointer;
             padding: 0px 0px;
-            svg{
-               font-size:14px;
+            svg {
+               font-size: 14px;
             }
          }
          .active {
@@ -155,7 +159,7 @@ const StyledTopNav = styled.div`
             object-fit: contain;
          }
       }
-     
+
       .menu_item {
          font-weight: ${(props) => props.theme.fontSemiBold};
          padding: 0px 20px;
@@ -166,13 +170,12 @@ const StyledTopNav = styled.div`
          font-size: ${(props) => props.theme.fs};
          cursor: pointer;
       }
-      .plan{
-         gap:5px;
-         svg{
-            width:20px;
-            height:20px;
+      .plan {
+         gap: 5px;
+         svg {
+            width: 20px;
+            height: 20px;
          }
       }
    }
 `;
-

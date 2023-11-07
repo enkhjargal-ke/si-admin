@@ -17,6 +17,7 @@ const ContentRoute = React.lazy(() => import("utils/routes/components/ContentRou
 const Content = React.lazy(() => import("pages/storefront/content"));
 const FormRoutes = React.lazy(() => import("utils/routes/components/FormRoutes"));
 const DynamicForms = React.lazy(() => import("pages/storefront/form"));
+const Language = React.lazy(() => import("pages/storefront/translate"));
 
 const Products = React.lazy(() => import("pages/storefront/products"));
 const ProductAction = React.lazy(() => import("pages/storefront/products/ProductAction"));
@@ -40,20 +41,22 @@ export default [
         subMenu: [
             {  name: 'Бүтээгдэхүүн',  path: '', Component:Products },
             {  name: '#',  path: ':typeid', Component:ProductAction },
-            {  name: 'Багц',  path: 'collections', Component:Collections },
             {  name: 'Ангилал',  path: 'category', Component:Category },
+            {  name: 'Багц',  path: 'collections', Component:Collections },
             {  name: 'Хөнгөлөлт',  path: 'discount', Component:Discount },
         ]
     },
-    { name: 'Контент удирдах', path: 'content/*', icon:Storage, Component:ContentRoute },
-    { name: 'Форм удирдах', path: 'form/*', icon:Form, Component:FormRoutes },
-    { name: 'Media Library', path: 'media', icon: Media, Component:MediaLibrary },
+
+    { name: 'Контент удирдах', path: 'content/*', icon:Storage, Component: ContentRoute },
+    { name: 'Форм удирдах', path: 'form/*', icon:Form, Component: FormRoutes },
+    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },
    
     {
         name: 'Тохиргоо', path: 'settings', icon: Settings,
         subMenu: [
             { name: 'Хэрэглэгчийн эрх', path: '', Component:RolesPage },
             { name: 'Хэрэглэгчид', path: 'users', Component:Users },
+            { name: 'Хэл солих', path: 'translate', Component:Language },
             // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
         ]
     },

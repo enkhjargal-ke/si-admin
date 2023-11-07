@@ -6,7 +6,7 @@ import { TooltipWithTrigger } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 // import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
 
-const TextInput = forwardRef(function withRef({ sizes = 'md', width, field = {}, error, ...props }, ref) {
+const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, error, ...props }, ref) {
    return (
       <>
          <InputStyle
@@ -19,10 +19,8 @@ const TextInput = forwardRef(function withRef({ sizes = 'md', width, field = {},
                if (props.type === 'number' && isNaN(value)) {
                   value = '';
                }
-               
                return field?.onChange?.(value) ?? props.onChange?.(e.target?.name, value);
             }}
-            // value={props.value??''}
             autoComplete="on"
             ref={ref}
          />
@@ -31,36 +29,40 @@ const TextInput = forwardRef(function withRef({ sizes = 'md', width, field = {},
    );
 });
 
-const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, tooltip, addonBefore, addonAfter, label, className, controller, error, ...props }, ref) {
+const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, tooltip, addonBefore, addonAfter, label, className, onlyInp, error, ...props }, ref) {
    const [toggleType, setToggleType] = useState(props.type);
    const id = useId();
 
    const addonPadding= addonAfter ? 'right' : addonBefore ? 'left' : null
-   const inputprops = { id, width, sizes,  type:toggleType };
+   const inputprops = { id, width, sizes, type:toggleType };
 
    return (
-      <TextInputStyle withError={!!controller} className={className} addonPadding={addonPadding}>
+      <TextInputStyle onlyInp={onlyInp??``} className={className} addonPadding={addonPadding}>
          {label && (
             <label htmlFor={id} className="label">
                {label}
-               {controller?.rules?.required ? <span className="req">*</span> : ``}
+               {props?.rules?.required ? <span className="req">*</span> : ``}
                { tooltip && <TooltipWithTrigger insideInp content={tooltip} className="toooltipv2" />}
             </label>
          )}
          <StyledInputParent>
             {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
-            {controller ? (
+            {props.control ? (
                <Controller
-                  {...controller}
+                  // {...controller}
+                  control={props.control}
+                  rules={props.rules}
+                  name={props.name}
                   render={({ field, fieldState }) => {
                      return (
-                        <TextInput {...inputprops} field={field} {...props} error={fieldState?.error} ref={field.ref} />
+                        <TextInputComponent field={field} {...props} {...inputprops} error={fieldState?.error} ref={field.ref} />
                      );
                   }}
                />
             ) : (
-               <TextInput {...inputprops} {...props} error={error} ref={ref} />
+               <TextInputComponent name={props.register?.name} {...props} {...inputprops} error={error} ref={ref} />
             )}
+            
             {props.type === 'password' ? (
                <div onClick={() => setToggleType((prev) => (prev === 'password' ? 'text' : 'password'))} className="password_inp">
                   {toggleType !== 'password' ? <PiEyeLight /> : <PiEyeSlashLight />}
@@ -81,17 +83,18 @@ const StyledInputParent = styled.div`
       top: 50%;
       transform: translate(0%, -50%);
       height: 100%;
-      width: 35px;
+      // width: 35px;
+      min-width:35px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
    }
    .addonAfter {
-      right: 0px;
+      right: 5px;
    }
    .addonBefore {
-      left: 0px;
+      left: 5px;
    }
    .password_inp {
       position: absolute;
@@ -116,8 +119,9 @@ const StyledInputParent = styled.div`
 
 const TextInputStyle = styled.div`
    position: relative;
-   margin-bottom: ${(props) => (props.withError ? `25px` : `0px`)};
+   margin-bottom: ${(props) => (props.onlyInp ? `0px` : `24px`)};
    display: flex;
+   width:100%;
    flex-direction: column;
    .label {
       font-size: ${(props) => props.theme.fs2};
@@ -133,9 +137,9 @@ const TextInputStyle = styled.div`
    }
    .error_message {
       position: absolute;
-      top: 104%;
+      top: 106%;
       right: 0;
-      font-size: 12px;
+      font-size: 11px;
       color: ${(props) => props.theme.dangerColor};
       text-align: right;
    }
@@ -143,7 +147,7 @@ const TextInputStyle = styled.div`
       color:${(props) => props.theme.textColor};
       background-color: ${(props) => props.theme.boxBackground};
       padding: 8px 14px;
-      ${(props) => (props.addonPadding ? `padding-${props.addonPadding}:38px;` : ``)}
+      ${(props) => (props.addonPadding ? `padding-${props.addonPadding}:40px;` : ``)}
    }
    .input-sm {
       font-size: ${(props) => props.theme.fs};
@@ -166,7 +170,7 @@ const TextInputStyle = styled.div`
 `;
 
 const InputStyle = styled.input`
-   border-radius: ${(props) => props.theme.halfBorderRadius};
+   border-radius: ${(props) => props.radiusFull?props.theme.borderRadius:props.theme.halfBorderRadius};
    border: 1px solid ${(props) => props.theme.borderColor};
    transition: all 0.1s ease;
    background-color: ${(props) => props.theme.boxBackground};
@@ -181,6 +185,6 @@ const InputStyle = styled.input`
    }
    ::placeholder {
       text-overflow: ellipsis;
-      color: ${(props) => (props.theme.dark ? `rgba(255,255,255,0.3)` : `rgba(0,0,0,0.3)`)};
+      color: ${(props) => (props.theme.isDark ? `rgba(255,255,255,0.3)` : `rgba(0,0,0,0.3)`)};
    }
 `;
