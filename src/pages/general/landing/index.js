@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
 // import { BiSearchAlt } from 'react-icons/bi';
-import { InputStyle } from 'utils/elements/Styles';
+// import { InputStyle } from 'utils/elements/Styles';
 import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
 import { Skeleton, QueueAnimate } from 'components/custom';
 import { rotate } from 'components/custom/Loading';
@@ -20,8 +20,7 @@ import { Tag } from 'antd';
 import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 // import AddCard from 'components/AddCard';
-import InputComponent from 'components/library/Input';
-// import InputComponent from "components/Inputs/TextInput"
+import { TextInput } from 'components/custom';
 
 const Status = Object.freeze({
    ACTIVE: 'ACTIVE',
@@ -29,31 +28,42 @@ const Status = Object.freeze({
 });
 
 const LandingPage = ({ onlyList, setSearch }) => {
-   const [ param, setParams ] = useCustomSearchParams()
-   const [ searchWeb, setSearchWeb ] = useState('');
+   const [param, setParams] = useCustomSearchParams();
+   const [searchWeb, setSearchWeb] = useState('');
    const { isLoading, isSuccess, data = [] } = getWebList();
-   const [ select, setSelect ] = useState({ open: false, type: 'add', data: undefined });
+   const [select, setSelect] = useState({ open: false, type: 'add', data: undefined });
 
    useEffect(() => {
       if (isSuccess) {
          if (data.length === 0 || param.create) {
             setSelect({ open: true, type: 'add', data: undefined });
-            setParams({})
+            setParams({});
          }
       }
    }, [isSuccess]);
 
    if (onlyList) {
       // return <div>Please update</div>
-      return isLoading
-         ? <Skeleton range={6} width="100%" height="270px" />
-         : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />);
+      return isLoading ? (
+         <Skeleton range={6} width="100%" height="270px" />
+      ) : (
+         Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />)
+      );
    }
 
    return (
       <Container>
          <StickyHeader
-            headAction={<WebSearch searchWeb={searchWeb} setSearchWeb={setSearchWeb} />}
+            headAction={
+               <TextInput
+                  className="custom_inp"
+                  radiusFull
+                  onlyInp
+                  value={searchWeb}
+                  onChange={(_, value) => setSearchWeb(value)}
+                  placeholder="Хайх..."
+               />
+            }
             btntext="Шинээр сайт үүсгэх"
             className="container"
             onClick={() => setSelect({ open: true, type: 'add' })}
@@ -61,13 +71,15 @@ const LandingPage = ({ onlyList, setSearch }) => {
          />
 
          <QueueAnimate className="container store_list_parent" type="fadeInUp">
-            {isLoading
-               ? <Skeleton range={6} width="100%" height="320px" />
-               : Array.isArray(data)
-               &&  searchWeb
-               ? data?.filter(item=>item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
-               : data?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
-            }
+            {isLoading ? (
+               <Skeleton range={6} width="100%" height="320px" />
+            ) : Array.isArray(data) && searchWeb ? (
+               data
+                  ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))
+                  ?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
+            ) : (
+               data?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
+            )}
          </QueueAnimate>
 
          <Modal maskClosable={false} width={800} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
@@ -79,21 +91,16 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
 export default LandingPage;
 
-const WebSearch = ({ searchWeb, setSearchWeb }) => {
-   return (
-      <InputStyle onlyInp width="300px">
-         <InputComponent value={searchWeb} onChange={(e) => setSearchWeb(e.target.value)} placeholder="Хайх..." />
-      </InputStyle>
-   );
-};
-
 const Container = styled.div`
    padding-bottom: 60px;
    display: flex;
    flex-direction: column;
    align-items: center;
+   .custom_inp{
+      width:300px;
+   }
    .store_list_parent {
-      width:100%;
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-gap: 40px;
@@ -146,39 +153,42 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
    return (
       <StoreCardStyle {...animprop}>
-            <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
-               <div className={`img_par ${data.renderData?.mainconfig?.thumbnail?`img_par_padding`:``}`}>
-                  {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-                  <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/assets/images/placeholder_web.png'} alt="logo" />
-                  {!setSearch && (
-                     <div className="hover_sector">
+         <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
+            <div className={`img_par ${data.renderData?.mainconfig?.thumbnail ? `img_par_padding` : ``}`}>
+               {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
+               <img
+                  className="store_logo"
+                  src={data.renderData?.mainconfig?.thumbnail ?? '/assets/images/placeholder_web.png'}
+                  alt="logo"
+               />
+               {!setSearch && (
+                  <div className="hover_sector">
+                     <QueueAnimate className="btns">
+                        <ButtonComponent onClick={() => asLinkTag(data?.id, 'builder')}>
+                           <RxExternalLink />
+                           Web Builder
+                        </ButtonComponent>
+                        <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}>
+                           <MdAdminPanelSettings /> Admin
+                        </ButtonComponent>
+                     </QueueAnimate>
+                     {data.status !== Status.INACTIVE && (
                         <QueueAnimate className="btns">
-                           <ButtonComponent onClick={() => asLinkTag(data?.id, 'builder')}>
-                              <RxExternalLink />
-                              Web Builder
-                           </ButtonComponent>
-                           <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}>
-                              <MdAdminPanelSettings /> Admin
+                           <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}>
+                              <BiWorld />
+                              {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
                            </ButtonComponent>
                         </QueueAnimate>
-                        {data.status !== Status.INACTIVE && (
-                           <QueueAnimate className="btns">
-                              <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}>
-                                 <BiWorld />
-                                 {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
-                              </ButtonComponent>
-                           </QueueAnimate>
-                        )}
-                     </div>
-                  )}
-               </div>
-
-               <div className="bottom">
-                  <div className="title">{data?.name}</div>
-                  <StyledStatus>{checkStatus()}</StyledStatus>
-               </div>
+                     )}
+                  </div>
+               )}
             </div>
-       
+
+            <div className="bottom">
+               <div className="title">{data?.name}</div>
+               <StyledStatus>{checkStatus()}</StyledStatus>
+            </div>
+         </div>
       </StoreCardStyle>
    );
 };
@@ -263,8 +273,8 @@ const StoreCardStyle = styled.div`
             object-fit: cover;
          }
       }
-      .img_par_padding{
-         padding:50px;
+      .img_par_padding {
+         padding: 50px;
       }
       .bottom {
          display: flex;

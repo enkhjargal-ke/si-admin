@@ -43,7 +43,7 @@ const MediaInp = (props) => {
                         <div onClick={() => props.onChange( props.register.name, null)}  className='btn_svg'><AiFillDelete /></div>
                      </div>
                   </div>
-                  {image?.title && <div className="text">{image?.title}</div>}
+                  {/* {image?.title && <div className="text">{image?.title}</div>} */}
                </div>
             </div>
          ) : (
@@ -78,6 +78,7 @@ const Container = styled.div`
    }
    .image_par {
       background-color: ${(props) => props.theme.bgHover};
+      border-radius: ${(props) => props.theme.halfBorderRadius};
       width: ${props=>props.width??`386px`};
       height: 184px;
       display: flex;
@@ -86,7 +87,6 @@ const Container = styled.div`
       gap: 15px;
       cursor: ${(props) => props.bgurl?`inheret`:`pointer`};
       .image_parent {
-         // padding: 8px;
          width: 100%;
          height: 100%;
          display: flex;
@@ -110,7 +110,6 @@ const Container = styled.div`
                width: 100%;
             }
             &:hover{
-               background-color:red;
                &::before{
                   background-color: rgba(32, 69, 94, 0.5);
                }
@@ -146,11 +145,11 @@ const Container = styled.div`
                }
             }
          }
-         .text {
-            font-weight:  ${props=>props.theme.fontSemiBold};
-            padding: 4px 0px;
-            text-align: center;
-         }
+         // .text {
+         //    font-weight:  ${props=>props.theme.fontSemiBold};
+         //    padding: 4px 0px;
+         //    text-align: center;
+         // }
       }
       .holder{
          fill: ${(props) => props.theme.mainColor};

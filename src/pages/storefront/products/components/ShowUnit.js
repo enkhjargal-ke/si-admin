@@ -53,6 +53,7 @@ const ShowUnit = ({ price }) => {
                      <TextInput
                         label="Нийт хэмжээ"
                         name="totalunit"
+                        onlyInp
                         type="number"
                         autoFocus={true}
                         placeholder="0"
@@ -71,6 +72,7 @@ const ShowUnit = ({ price }) => {
                      <TextInput
                         label="Ширхэгийн хэмжээ"
                         name="perunit"
+                        onlyInp
                         type="number"
                         placeholder="0"
                         value={units.perunit ?? ''}

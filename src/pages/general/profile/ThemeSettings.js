@@ -2,8 +2,7 @@ import React, { useContext } from 'react';
 import theme from 'contexts/theme';
 import styled from 'styled-components';
 import { InputStyle } from 'utils/elements/Styles';
-import SwitchComponent from 'components/library/Switch';
-import { FaSun, FaMoon } from 'react-icons/fa';
+import { Switch } from 'components/custom';
 
 const ThemeSettings = () => {
    const { darkMode, setDarkMode } = useContext(theme);
@@ -13,21 +12,10 @@ const ThemeSettings = () => {
          <h3 className="title">Үндсэн тохиргоо</h3>
          <div className="input_style">
             <InputStyle>
-               <div className="label">Өдөр шөнийн тохиргоо</div>
-               <SwitchComponent
+               <div className="label">Шөнийн горим</div>
+               <Switch
                   checked={darkMode}
-                  size="large"
                   onChange={(e) => setDarkMode(e)}
-                  checkedChildren={
-                     <div className="contain">
-                        <FaSun className="sun" /> Өдрийн горим
-                     </div>
-                  }
-                  unCheckedChildren={
-                     <div className="contain contain2">
-                        <FaMoon className="moon" /> Шөнийн горим
-                     </div>
-                  }
                />
             </InputStyle>
          </div>

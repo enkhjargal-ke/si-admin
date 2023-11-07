@@ -1,5 +1,5 @@
 import ButtonComponent from 'components/library/Button';
-import SwitchComponent from 'components/library/Switch';
+import { Switch } from 'components/custom';
 import React, { useEffect, useState } from 'react';
 import messageAlert from 'utils/MessageAlert';
 import { useMutation } from '@tanstack/react-query';
@@ -19,7 +19,7 @@ const OtherService = () => {
       }
    });
 
-   const { isLoading:webLoad, mutate:webMutate } = useMutation({
+   const { mutate:webMutate } = useMutation({
       mutationKey: ['web'],
       mutationFn: (body) => request({ mainUrl: window.urls.web, body:body, url: `web/${storeid}`, method:"put" }),
       onSuccess: (resdata) =>{
@@ -47,7 +47,7 @@ const OtherService = () => {
          <div className="btn_par">
             <div className="label">Preview mode</div>
             <div>
-               <SwitchComponent loading={webLoad} checked={webData.previewModeOn} onChange={switchPreview} />
+               <Switch checked={webData.previewModeOn} onChange={switchPreview} />
             </div>
          </div>
       </Container>

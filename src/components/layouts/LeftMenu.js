@@ -86,6 +86,7 @@ const MenuItems = ({ Data, storeid, pathname }) => {
    useEffect(() => {
       if (!navRef?.current?.className.includes('active_item')) {
          setIsActive(false);
+         return
       }
    }, [pathname]);
 

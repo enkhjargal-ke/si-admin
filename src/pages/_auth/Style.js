@@ -40,7 +40,7 @@ export const Container = styled.div`
     align-items:center;
     justify-content:center;
     .middle_body{
-        animation: ${animate} .6s ease;
+        animation: ${animate} .4s ease;
         width:440px;
         height:auto;
         border-radius: ${props => props.theme.borderRadius};

@@ -185,21 +185,17 @@ export const InputStyle = styled.div`
    }
    .ant-picker {
       border-radius: ${(props) => props.theme.borderRadius};
-      background: ${(props) => props.theme.inputBackground};
-      border: 1px solid ${(props) => props.theme.inputBackground};
+      background: ${(props) => props.theme.boxBackground};
+      border: 1px solid ${(props) => props.theme.borderColor};
       width: 100%;
       .ant-picker-input {
-         padding: 5px 8px;
+         padding: 5px 5px;
       }
       svg {
          color: ${(props) => props.theme.mainColor};
       }
    }
-   input,
-   .ant-input-number-affix-wrapper,
-  
-   .ant-input-affix-wrapper,
-   .ant-input-number {
+   input, .ant-input-number {
       width:100%;
       border-radius: ${(props) => props.theme.borderRadius};
       background: ${(props) => props.theme.inputBackground};
@@ -220,39 +216,11 @@ export const InputStyle = styled.div`
          }
       }
    }
-   .ant-input-number-group-wrapper{
-      width:100%;
-   }
-   .ant-input-number-group-addon{
-      font-size:${(props) => props.theme.fs4};
-      border-radius: ${(props) => props.theme.borderRadius};
-      background: ${(props) => props.theme.inputBackground};
-      border: 1px solid ${(props) => props.theme.inputBackground};
-   }
-   .ant-input-number-affix-wrapper{
-      .ant-input-number{
-         background-color:transparent;
-         border-radius: 0;
-         border:none;
-         padding: 8px 10px;
-      }
-   }
+
    .ant-select {
       width: 100%;
    }
-   .ant-input-number {
-      width: 100%;
-      .ant-input-number-input-wrap {
-         padding: 0;
-         input {
-            padding: 0;
-            height: auto;
-         }
-      }
-      .ant-input-number-handler-wrap {
-         display: none;
-      }
-   }
+  
    svg {
       margin-right: 4px;
       color: ${(props) => props.theme.textColor};

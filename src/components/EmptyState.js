@@ -3,9 +3,9 @@ import styled from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import { IoAddOutline } from 'react-icons/io5';
 
-const EmptyState = ({ icon, title, actionTitle, action }) => {
+const EmptyState = ({ icon, title, actionTitle, action, className }) => {
    return (
-      <WrapperBox>
+      <WrapperBox className={className??``}>
          <StyledEmpty>
             {icon}
             {title ? <div className="title">{title}</div> : null}
@@ -28,7 +28,7 @@ const StyledEmpty = styled.div`
    align-items: center;
    gap: 18px;
    .title {
-      font-size: ${(props) => props.theme.fs4};
+      font-size: ${(props) => props.theme.fs5};
       font-weight: ${(props) => props.theme.fontSemiBold};
    }
    .message {

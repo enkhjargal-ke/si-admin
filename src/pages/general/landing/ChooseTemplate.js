@@ -81,7 +81,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   return (
                      <div key={i} className="items">
                         <div className="img_par">
-                           <img src={item.type ==="BLANK"?`/assets/core/placeholder.jpg`:`/temp/${item.type}.png`} alt="zurag" />
+                           <img src={item.type ==="BLANK"?`/assets/images/placeholder_web.png`:`/temp/${item.type}.png`} alt="zurag" />
                            <div className="btns">
                               <ButtonComponent loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
                                  Сонгох

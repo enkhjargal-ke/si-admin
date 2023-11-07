@@ -9,8 +9,7 @@ import Button from 'components/library/Button';
 import DeleteContent from 'components/DeleteContent';
 import SelectComp, { Option } from "components/Inputs/SelectInput"
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
-import PasswordInput from 'components/Inputs/InputPassword'
-import InputComp from "components/Inputs/TextInput"
+import TextInput from "components/Inputs/TextInput"
 import { actionTypes as type } from 'utils/config/enums';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: "", roleIds: [], }
@@ -48,7 +47,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
     <Container>
       <form onSubmit={handleSubmit(submitHandle)}>
         <div className='rows'>
-          <InputComp
+          <TextInput
             name="firstName"
             rules={{
                 required: "Өөрийн нэр ээ оруулна уу",
@@ -60,7 +59,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             placeholder="Нэр..."
           />
 
-          <InputComp
+          <TextInput
             name="lastName"
             rules={{
                 required: "Өөрийн овог оо оруулна уу",
@@ -74,7 +73,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
         </div>
 
         <div className='rows'>
-          <InputComp
+          <TextInput
             name="email"
             control={control}
             rules={{ 
@@ -86,7 +85,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             type="email"
           />
 
-          <InputComp
+          <TextInput
             name="phoneNumber"
             rules={{
               required: 'Утасны дугаараа оруулна уу',
@@ -114,8 +113,9 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
               )
             })}
           </SelectComp>
-          {selected.type === "add"&&<PasswordInput
+          {selected.type === "add"&&<TextInput
             name="password"
+            type="password"
             rules={{
                 required: "Нууц үг оруулна уу",
                 pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },

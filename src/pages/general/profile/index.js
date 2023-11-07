@@ -8,7 +8,6 @@ import { useAuth } from 'contexts/useAuth';
 import ThemeSettings from './ThemeSettings';
 // import { usePrompt } from 'miscs/useBlocker'
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
-// import InputPassword from 'components/Inputs/InputPassword';
 import { useForm } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }

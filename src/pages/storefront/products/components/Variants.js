@@ -250,8 +250,6 @@ const VariantAction = ({ setVariants, setAction, select }) => {
       // setAction({ isOpen: false });
    };
 
-   // console.log(choices, "choices----------->")
-
    return (
       <StyledVariantAction onSubmit={handleSubmit(onSubmit)}>
          <div className="row">
@@ -260,6 +258,7 @@ const VariantAction = ({ setVariants, setAction, select }) => {
                error={errors.name}
                onChange={setValue}
                sizes="lg"
+               onlyInp
                autoFocus={!variant?.name}
                label="Бүтээгдэхүүний төрөл"
                placeholder="Жин, Хэмжээ.., гэх мэт"
@@ -329,6 +328,7 @@ const VariantAction = ({ setVariants, setAction, select }) => {
                      {...register('choicesname', { required: false })}
                      error={errors.choicesname}
                      onChange={setValue}
+                     onlyInp
                      placeholder="грамм, кг, мг.., гэх мэт"
                      className="values"
                      sizes="sm"

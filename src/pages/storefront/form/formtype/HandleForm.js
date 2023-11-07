@@ -89,7 +89,7 @@ const HandleForm = ({ selected, setSelected }) => {
                placeholder="Форм нэр"
             />
 
-            <TextInput name="description" label="Тайлбар" control={control} rules={{ required: false }} placeholder="Форм нэр" disabled={selected.type === "delete"} />
+            <TextInput name="description" label="Тайлбар" control={control} rules={{ required: false }} placeholder="Тайлбар" disabled={selected.type === "delete"} />
 
             <div className="button_par">
                <Button loading={isLoading} htmlType="submit">

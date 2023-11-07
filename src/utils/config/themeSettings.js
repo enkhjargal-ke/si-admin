@@ -15,7 +15,7 @@ export const getThemeSettings = (darkMode) => {
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
         lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
-        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe',
+        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#b6c9e8', // '#c1e4fe',
         sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
         inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
         dangerColor: darkMode ? '#dc3c1e' : '#dc3c1e',
@@ -36,10 +36,7 @@ export const getThemeSettings = (darkMode) => {
         fontNormal:"500",
         fontSemiBold:"500",
         fontBold:"600",
-
-        
     }
-
     return {
         ...config,
         ...config_main,
@@ -95,9 +92,6 @@ export const GlobalStyles = createGlobalStyle`
         animation:${animate} .6s ease;
     }
 
-    // .ant-select-dropdown{
-    //     z-index:999;
-    //  }
     .ant-input, .ant-input-number{
         padding: 8px 20px;
         &:focus{
@@ -124,7 +118,7 @@ export const GlobalStyles = createGlobalStyle`
     .styled_select{
         height: 40px !important;
         .ant-select-selector{
-            // border:1px solid ${props => props.theme.sectionBorderColor} !important;
+            border:1px solid ${props => props.theme.borderColor} !important;
             padding: 5px 15px !important;
         }
     }
@@ -209,15 +203,7 @@ export const GlobalStyles = createGlobalStyle`
             outline: 1px solid slategrey;
         }
     }
-    // .ant-modal .ant-modal-content{
-    //     border-radius: ${props => props.theme.halfBorderRadius};
-    //     padding: 30px;
-    //     padding-top:20px;
-    //     button.ant-modal-close{
-    //         top: 15px;
-    //         inset-inline-end: 15px;
-    //     }
-    // }
+   
     .ant-table-content{
         .ant-table-thead{
             th{
@@ -225,10 +211,9 @@ export const GlobalStyles = createGlobalStyle`
             }
         }
     }
-   
     .styled_select:not(.ant-select-customize-input) .ant-select-selector{
-        border-radius: ${props => props.theme.borderRadius};
-        background: ${props => props.theme.inputBackground};
+        border-radius: ${props => props.theme.halfBorderRadius};
+        background-color:${props=>props.theme.boxBackground};
     }
     @keyframes ripple {
         to {

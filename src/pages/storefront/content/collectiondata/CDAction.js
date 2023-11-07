@@ -2,10 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'utils/MessageAlert';
-// import { useLoad } from 'contexts/theme';
 import { WrapperBox, HeadTitle } from 'utils/elements/Styles';
 import { qKey } from 'utils/config/queryKeys';
-// import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
@@ -89,17 +87,6 @@ const CDAction = () => {
       reset(object);
    },[isSuccess])
 
-   // useEffect(() => {
-   //    const scrollable = document.getElementById("scrollable")
-   //    scrollable.addEventListener('scroll', (e) => {
-   //       if(e.target.scrollTop > 1){
-   //          setFxHead(true)
-   //       }else{
-   //          setFxHead(false)
-   //       }
-   //    });
-   // }, []);
-
    const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
          .map((item) => addType(data, item, state))
@@ -137,8 +124,8 @@ const CDAction = () => {
       setValue(name, type === 'date' ? data?.$d : data);
    };
 
+   // console.log(state, "------>")
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
-
    return (
       <Container>
          {/* <FixedHead fixed={false}> */}
@@ -198,7 +185,7 @@ const CDAction = () => {
                                  onChange={setChange}
                                  label={el.label}
                                  error={errors[el.key]}
-                                 value={state[el.key]}
+                                 value={state[el.key]??''}
                                  type={el.type}
                                  // defaultValue={el.type === "date"  ? state[el.label]}
                               />
