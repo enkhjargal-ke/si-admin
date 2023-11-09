@@ -41,7 +41,7 @@ const CkEditorComponent = ({ setChange, name, value, width = "180px" }) => {
 export default CkEditorComponent;
 
 const CkEditorStyle = styled.div`
-   padding-bottom: 20px;
+   // padding-bottom: 20px;
    .ck-reset{
       // background-color:${props=>props.theme.mainColor} !important;
    }

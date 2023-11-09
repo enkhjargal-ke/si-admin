@@ -19,7 +19,7 @@ const SigninPage = () => {
    const auth = useAuth();
    const navigate = useNavigate();
 
-   const { handleSubmit, control, watch } = useForm({
+   const { handleSubmit, control, watch, setError } = useForm({
       defaultValues: { username: '', password: '' },
       mode:"onChange"
    });
@@ -43,8 +43,12 @@ const SigninPage = () => {
             messageAlert(message, 'error');
             setOpenModal(true);
          } else {
-            // reset({ username: userInfo.username, password: '' })
-            messageAlert(message, 'error');
+            if(message === "User does not exist."){
+               messageAlert("Бүртгэлгүй хэрэглэгч байна!", 'error');
+               setError('username', { message:'Дугаар дээр бүртгэл олдсонгүй' })
+            }else{
+               messageAlert(message, 'error');
+            }
          }
       }
       setLoading(false);
