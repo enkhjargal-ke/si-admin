@@ -41,13 +41,14 @@ dev_deploy:
   needs: [build]
   script: |
     REACT_APP_URL_CONFIG=https://dev.config-service.siro.mn
+    REACT_APP_URL_AUTH=https://dev.admin-auth-service.siro.mn
     AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
     S3_KEY="$AWS_VERSION_LABEL.zip"
     aws amplify start-deployment \
       --app-id $APP_ID \
       --branch-name dev \
       --source-url https://${S3_BUCKET}.s3.ap-southeast-1.amazonaws.com/${APP_NAME}/${S3_KEY} \
-      --version AWS_VERSION_LABEL
+      --version AWS_VERSION_LABEL \
       --environment-variables "REACT_APP_URL_CONFIG=$REACT_APP_URL_CONFIG"
       
   only:
