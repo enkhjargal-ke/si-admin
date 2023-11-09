@@ -85,7 +85,7 @@ const StyledWebList = styled.div`
    }
    .weblist {
       max-height: 50dvh;
-      overflow-y: scroll;
+      overflow-y: auto;
       .items {
          cursor: pointer;
          padding: 10px 20px;

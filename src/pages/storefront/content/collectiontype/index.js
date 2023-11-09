@@ -118,7 +118,7 @@ const Container = styled.div`
    height: calc(100% - ${(props) => props.theme.routeHeader + 10}px);
    .items_parent {
       height: calc(100% - ${(props) => props.theme.routeHeader + 20}px);
-      overflow-y: scroll;
+      overflow-y: auto;
       .list_items {
          display: flex;
          align-items: center;

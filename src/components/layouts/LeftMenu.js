@@ -14,7 +14,7 @@ import { Skeleton, Popover } from 'components/custom';
 import UserPopUp from './components/UserPopup';
 import NameLetter from './components/NameLetter';
 
-const LeftMenu = ({ menuData }) => {
+const LeftMenu = ({ menuData, hideMenu }) => {
    const { pathname } = useLocation();
    const navigate = useNavigate();
    const { user } = useAuth();
@@ -23,7 +23,7 @@ const LeftMenu = ({ menuData }) => {
    const { data: webs = [] } = getWebList();
 
    return (
-      <Container>
+      <Container hidden={hideMenu}>
          <div className="left_menu">
             <div className="menu_header">
                <div className="logo_parent" onClick={() => navigate('/')}>
@@ -205,9 +205,11 @@ const mainpadding = 22;
 
 const Container = styled.nav`
    // height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+   // padding: 10px;
    height: 100dvh;
    width: ${(props) => props.theme.leftMenuWidth}px;
-   // padding: 10px;
+   transition:all 0.3s ease;
+   ${props=>props.hidden?`margin-right: -${props.theme.leftMenuWidth}px;`:``}
    padding-right: 0px;
    .left_menu {
       background-color: ${(props) => props.theme.boxBackground};
@@ -313,7 +315,7 @@ const Container = styled.nav`
       .menu_sector {
          flex-grow: 1;
          max-height: 100%;
-         overflow-y: scroll;
+         overflow-y: auto;
          ::-webkit-scrollbar {
             display: none;
          }

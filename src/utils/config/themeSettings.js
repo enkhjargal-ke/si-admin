@@ -6,8 +6,8 @@ export const getThemeSettings = (darkMode) => {
     const config = {
         // background: darkMode ? '#212134' : '#fcfcfc',
         status: darkMode ? 'dark' : "light",
-        bodyBackground: darkMode ? '#252525' : '#eceff3', //#f6fafe
-        boxBackground: darkMode ? "#1a1a1a" : "#fff",
+        bodyBackground: darkMode ? '#343541' : '#eceff3', //#f6fafe
+        boxBackground: darkMode ? "rgba(34,35,37,1)" : "#fff",
         maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "#162d3d7a",
         // textColor: darkMode ? '#E4E4E5' : "#4A5360",
         textColor: darkMode ? '#FFFFFF' : "#162d3d",
@@ -15,11 +15,12 @@ export const getThemeSettings = (darkMode) => {
         // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
         // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
         lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
-        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#b6c9e8', // '#c1e4fe',
+        // borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#b6c9e8', // '#c1e4fe',
+        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
         sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
-        inputBackground: darkMode ? "#3a3b3c" : "#E9ECEFA6",
+        inputBackground: darkMode ? "#343541" : "#E9ECEFA6",
         dangerColor: darkMode ? '#dc3c1e' : '#dc3c1e',
-        bgHover: darkMode ? "#192430" : "#f4f7ff", //#e3e7ed - left menu bg
+        bgHover: darkMode ? "#343541" : "#f4f7ff", //#e3e7ed - left menu bg
         // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
         isDark:darkMode,
         leftMenuWidth: 280,

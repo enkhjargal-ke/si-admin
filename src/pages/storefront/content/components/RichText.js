@@ -9,7 +9,7 @@ import ButtonComponent from 'components/library/Button';
 import { BsImage } from 'react-icons/bs';
 // import { Drawer } from 'antd';
 
-const RichText = ({ setChange, name, label, value, width = null }) => {
+const RichText = ({ setChange, name, label, value, width = null, labelClassName }) => {
    const [mediaOpen, setMediaOpen] = useState(false);
 
    const selectImage = (data) => {
@@ -26,9 +26,8 @@ const RichText = ({ setChange, name, label, value, width = null }) => {
 
    return (
       <Container>
-         <LabelStyle >
-            {label}
-          
+         <LabelStyle className={labelClassName}>
+            {label??<div />}
             <div className="ck_header">
                <ButtonComponent type="text" size="small" onClick={() => setMediaOpen(true)}>
                    <div className='button_div'><BsImage /> Зураг оруулах</div> 
@@ -68,6 +67,7 @@ export const LabelStyle = styled.div`
 `;
 
 const Container = styled.div`
+   position:relative;
    width: 100%;
    .ql-container {
       border-bottom-left-radius: 0.5em;
