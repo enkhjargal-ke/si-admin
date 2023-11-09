@@ -40,6 +40,12 @@ dev_deploy:
   allow_failure: false
   needs: [build]
   script: |
+    if [ "$CI_COMMIT_BRANCH" == "main" ]; then
+      REACT_APP_URL_CONFIG=https://config-service.siro.mn
+    else
+      REACT_APP_URL_CONFIG=https://dev.config-service.siro.mn
+    fi
+    
     AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
     S3_KEY="$AWS_VERSION_LABEL.zip"
     aws amplify start-deployment \
