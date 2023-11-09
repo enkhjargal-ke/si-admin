@@ -9,7 +9,7 @@ const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 50
             <DialogOverlay />
             <DialogContent width={width}>
                <div className="dialog_head">
-                  <Dialog.Title className="dialog_title">{title ?? 'Гарчиг'}</Dialog.Title>
+                  <Dialog.Title className="dialog_title">{title ?? ''}</Dialog.Title>
                   <Dialog.Close asChild>
                      <button className="IconButton">
                         <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">

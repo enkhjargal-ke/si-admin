@@ -17,7 +17,8 @@ const ContentRoute = React.lazy(() => import("utils/routes/components/ContentRou
 const Content = React.lazy(() => import("pages/storefront/content"));
 const FormRoutes = React.lazy(() => import("utils/routes/components/FormRoutes"));
 const DynamicForms = React.lazy(() => import("pages/storefront/form"));
-const Language = React.lazy(() => import("pages/storefront/translate"));
+const Translate = React.lazy(() => import("pages/storefront/translate"));
+const TranslateDetail = React.lazy(() => import("pages/storefront/translate/detailhome/Detailpage"));
 
 const Products = React.lazy(() => import("pages/storefront/products"));
 const ProductAction = React.lazy(() => import("pages/storefront/products/ProductAction"));
@@ -56,7 +57,8 @@ export default [
         subMenu: [
             { name: 'Хэрэглэгчийн эрх', path: '', Component:RolesPage },
             { name: 'Хэрэглэгчид', path: 'users', Component:Users },
-            { name: 'Хэл солих', path: 'translate', Component:Language },
+            { name: 'Хэл солих', path: 'translate', Component:Translate },
+            { name: '', path: 'translate/:translateid', Component:TranslateDetail },
             // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
         ]
     },

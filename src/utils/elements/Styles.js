@@ -113,7 +113,7 @@ export const HeadTitle = styled.div`
 
 export const ContentParent = styled.div`
    max-height: 100%;
-   overflow-y: scroll;
+   overflow-y: auto;
 `;
 
 export const WrapperBox = styled.div`

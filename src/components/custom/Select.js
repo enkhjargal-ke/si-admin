@@ -2,19 +2,11 @@ import React, { forwardRef } from 'react';
 import * as Select from '@radix-ui/react-select';
 import styled, { keyframes } from 'styled-components';
 import { DownArrow, CheckOnly } from './assets/svgs';
-import groupBy from 'utils/GroupBy';
-// import { styled } from '@stitches/react';
-// import { violet, mauve, blackA } from '@radix-ui/colors';
-// import { CheckIcon} from '@radix-ui/react-icons';
 
-const SelectInput = forwardRef(({ options, disabled, trigger, isGroup, triggerClassName = '', ...props }, forwardRef) => {
-   let isGroped = {};
-   if (isGroup) {
-      isGroped = groupBy(options, 'group');
-   }
-
+const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName = '', ...props }, forwardRef) => {
+ 
    return (
-      <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value} onValueChange={props.onValueChange} >
+      <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value} onValueChange={props.onChange}>
          {trigger ? (
             <Select.SelectTrigger asChild>
                <div>{trigger}</div>
@@ -27,7 +19,6 @@ const SelectInput = forwardRef(({ options, disabled, trigger, isGroup, triggerCl
                </SelectIcon>
             </SelectTrigger>
          )}
-
          <Select.Portal>
             <SelectContent position="popper" sideOffset={6} ref={forwardRef}>
                <Select.ScrollUpButton />
@@ -35,31 +26,13 @@ const SelectInput = forwardRef(({ options, disabled, trigger, isGroup, triggerCl
                   <DownArrow />
                </ScrollButtonStyles>
                <SelectViewport>
-                  {isGroup
-                     ? isGroped.keys?.map((item, index) => {
-                          return (
-                             <React.Fragment key={index}>
-                                <div className='grouptitle'>{item}</div>
-                                {/* <SelectSeparator /> */}
-                                <Select.Group>
-                                   {isGroped?.group[item]?.map((el, ind) => {
-                                      return (
-                                         <SelectItem key={ind} disabled={el.disabled} value={el.value}>
-                                            {el.label}
-                                         </SelectItem>
-                                      );
-                                   })}
-                                </Select.Group>
-                             </React.Fragment>
-                          );
-                       })
-                     : options?.map((el, ind) => {
-                          return (
-                             <SelectItem key={ind} disabled={el.disabled} value={el.value}>
-                                {el.label}
-                             </SelectItem>
-                          );
-                       })}
+                  {options?.map((el, ind) => {
+                     return (
+                        <SelectItem key={ind} disabled={el.disabled} value={el.value}>
+                           {el.label}
+                        </SelectItem>
+                     );
+                  })}
                </SelectViewport>
                <ScrollButtonStyles2>
                   <DownArrow />
@@ -76,7 +49,6 @@ export default SelectInput;
 const SelectItem = ({ children, ...props }) => {
    return (
       <StyledItem {...props}>
-         {/* {children} */}
          <StyledItemIndicator>
             <CheckOnly />
          </StyledItemIndicator>
@@ -144,7 +116,7 @@ const contentClose = keyframes`
 
 const SelectContent = styled(Select.Content)`
    overflow: hidden;
-   background-color:${(props) => props.theme.boxBackground};
+   background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
    animation-duration: 200ms;
@@ -154,12 +126,12 @@ const SelectContent = styled(Select.Content)`
    max-height: var(--radix-select-content-available-height);
    transform: scale(1);
    will-change: transform, opacity;
-   .grouptitle{
-      background-color:${(props) => props.theme.inputBackground};
-      border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
-      border-top:1px solid ${(props) => props.theme.sectionBorderColor};
-      padding:10px;
-      color:${(props) => props.theme.lightTextColor};
+   .grouptitle {
+      background-color: ${(props) => props.theme.inputBackground};
+      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+      border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+      padding: 10px;
+      color: ${(props) => props.theme.lightTextColor};
    }
    &[data-state='open'] {
       animation-name: ${contentShow};
@@ -181,7 +153,7 @@ const StyledItem = styled(Select.Item)`
    display: flex;
    align-items: center;
    padding: 10px 0px;
-   padding-left:30px;
+   padding-left: 30px;
    max-width: 100%;
    position: relative;
    cursor: pointer;

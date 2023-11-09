@@ -6,7 +6,7 @@ export const useCheckPlan = ({ id }) => {
       enabled: !!id,
       queryKey: ['plan', id],
       queryFn: () => request({ mainUrl: window.urls.web, url: `plan?web_id=${id}` }),
-      refetchOnWindowFocus: true,
+      // refetchOnWindowFocus: true,
    });
    return { checkPlan, statusLoad, isError };
 };

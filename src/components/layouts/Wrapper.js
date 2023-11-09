@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Outlet } from 'react-router-dom';
 import { setDate } from 'contexts/useAuth';
@@ -13,11 +13,21 @@ import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'
 
 const Wrapper = ({ data, mainPath }) => {
+   const [ fullpage, setFullpage ] = useState({ menuHide:false, sectorFull:false })
    const isMain = mainPath === "webspaces"
-   const { storeid } = useParams();
+   const { storeid, translateid } = useParams();
    const [, setCookie, removeCookie] = useCookies(['webid']);
    // const { webData, isLoading:statusLoad } = getWeb({ storeid })
    const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid });
+
+   useEffect(() =>{
+      if(translateid){
+         setFullpage({ menuHide:true, sectorFull:true })
+      }else{
+         setFullpage({ menuHide:false, sectorFull:false })
+      }
+      
+   },[translateid])
 
    useEffect(() => {
       if (storeid) {
@@ -45,14 +55,14 @@ const Wrapper = ({ data, mainPath }) => {
    }
 
    return (
-      <AppWrapperStyle storeid={storeid} main={isMain}>
+      <AppWrapperStyle storeid={storeid&&!fullpage.sectorFull} main={isMain}>
          <div className="container_main">
             { !storeid && <TopNav />}
             <div className="main_parent">
-               {storeid && isMain && <LeftMenu menuData={data} />}
+               {storeid && isMain && <LeftMenu menuData={data} hideMenu={fullpage.menuHide} />}
                <div className={`main_sector`}>
                   <Suspense fallback={<Loading load={true} inside={true} />}>
-                     <Outlet context={{ mainPath: mainPath }} />
+                     <Outlet context={{ mainPath: mainPath, setHideMenu:setFullpage /* eniig ashiglaj toggle hii */ }} />
                   </Suspense>
                </div>
             </div>
@@ -73,17 +83,15 @@ const AppWrapperStyle = styled.div`
       flex-direction: column;
       .main_parent {
          display: flex;
-         height: calc(100dvh - ${(props) => props.storeid?0:props.theme.topNavHeight}px);
+         // height: calc(100dvh - ${(props) => props.storeid?0:props.theme.topNavHeight}px);
+         height:100dvh;
          .main_sector {
             position: relative;
             width: ${(props) => (props.storeid && props.main ? `calc(100dvw - ${props.theme.leftMenuWidth}px)` : `100%`)};
             padding: 0px ${(props) => props.storeid?props.theme.mainPadding:0}px;
-            // height:100dvh;
-            // max-height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
-            // max-height:100dvh;
             max-height:100%;
             height:100%;
-            overflow-y: scroll;
+            overflow-y: auto;
             #section2 {
                scroll-margin-top: 150px;
             }

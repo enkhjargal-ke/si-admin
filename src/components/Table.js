@@ -118,8 +118,8 @@ const TableComponent = ({ data, TableData = {}, handle, isLoading, btn, addition
                 pagination={{ hideOnSinglePage:true, defaultPageSize: initalSize, showSizeChanger: true, pageSizeOptions: [initalSize, 10, 20, 30] }}
                 onRow={(record) => {
                     if(handle){
-                        return { onClick: () => handle(true, 'edit', record) };
-                        // return { onDoubleClick: () => handle(true, 'edit', record) };
+                        // return { onClick: () => handle(true, 'edit', record) };
+                        return { onDoubleClick: () => handle(true, 'edit', record) };
                     }
                 }}
                 rowKey={(record) => record.id??record._id }

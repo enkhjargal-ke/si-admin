@@ -21,7 +21,7 @@ const initial = { title: '', ribbon: '', image: null, description: '', price: ''
 const ProductAction = () => {
    const { typeid } = useParams();
    const isNew = typeid === 'new';
-   const { setValue, watch, control, reset } = useForm({ mode: 'all', defaultValues: initial });
+   const { setValue, watch, control, reset } = useForm({ mode: 'onChange', defaultValues: initial });
 
    useQuery({
       enabled: !!typeid && !isNew,
@@ -155,7 +155,7 @@ const ProductAction = () => {
                <WrapperBox padding="0px">
                   <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
                   <div className="wrappers">
-                     <SelectCategory value={product.category} onChange={onChange} />
+                     <SelectCategory value={product.category} onChange={(name, value)=>onChange(name, value.label)} />
                      <Collection value={product.category} onChange={onChange} />
                   </div>
                </WrapperBox>

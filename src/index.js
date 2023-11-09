@@ -12,9 +12,15 @@ import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
 import { ProvideAuth } from 'contexts/useAuth';
 import { Loading } from 'components/custom';
 import StoreRoute from './utils/routes/components/MainRoutes';
-import configJson from './utils/config/urlsConfig.json';
+// import configJson from './utils/config/urlsConfig.json';
 
-window.urls = { ...configJson };
+window.urls = { 
+   builder: process.env.REACT_APP_URL_BUILDER,
+   web: process.env.REACT_APP_URL_CONFIG,
+   auth: process.env.REACT_APP_URL_AUTH,
+   notification:process.env.REACT_APP_URL_NOTIFICATION,
+   mainservice:process.env.REACT_APP_URL_CONTENT,
+};
 
 export const queryClient = new QueryClient({
    defaultOptions: {

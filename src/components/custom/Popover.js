@@ -7,7 +7,7 @@ const PopoverComponent = ({ content, children, anchor, ...props }) => {
    const rootProps = props?.onOpenChange ? { open: props.open, onOpenChange: props.onOpenChange } : {};
 
    return (
-      <StyledRoot {...rootProps}>
+      <Root {...rootProps}>
          {anchor ? (
             <Anchor >
                <div ref={trigger}>{children}</div>
@@ -31,41 +31,35 @@ const PopoverComponent = ({ content, children, anchor, ...props }) => {
                </>
             </PopoverContentStyle>
          </Portal>
-      </StyledRoot>
+      </Root>
    );
 };
 
 export default PopoverComponent;
 
 const StyledArrow = styled(Arrow)`
-   fill: white;
+   fill: ${(props) => props.theme.boxBackground};
    width: 13px;
    height: 6px;
 `;
 
 export const slideOpen = keyframes`
-    0% { opacity: 0; transform: translateY(-7px) scale(0.95); }
+    0% { opacity: 0; transform: translateY(-5px) scale(0.97); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
 `;
 
 export const slideClose = keyframes`
     0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(5px) scale(0.95); }
+    100% { opacity: 0; transform: translateY(5px) scale(0.97); }
 `;
 
-const StyledRoot = styled(Root)`
-   z-index:100000;
-`
-
 const PopoverContentStyle = styled(Content)`
-   border-radius: 6px;
+   border-radius: ${(props) => props.theme.halfBorderRadius};
    background-color: ${(props) => props.theme.boxBackground};
-   // box-shadow: hsl(206 22% 7% / 35%) 0px 10px 38px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
    animation-duration: 250ms;
    box-shadow: 0 1px 6px ${(props) => (props.theme.isDark ? `rgba(255, 255, 255, 0.2)` : `rgba(0, 0, 0, 0.2)`)};
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
    border: 1px solid ${(props) => props.theme.boxBackground} !important;
-   border: none;
    ${(props) => (props.width ? `width:${props.width}px;` : ``)}
    &[data-state='open'] {
       z-index: 1002 !important;
