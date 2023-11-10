@@ -66,7 +66,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                </div>
                <div className="personal">
                   <div className="btns template">
-                     <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/temp/BLOG.png`} alt="zurag" />
+                     <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/assets/images/placeholder_web.png`} alt="zurag" />
                      <ButtonComponent size="large" onClick={() => window.open(`https://${data?.domain}.siro.com`, '_blank')} style={{ width:'180px' }}>
                         <BiWorld />
                         {/* {data?.domain?.slice(-10)?.replace('.siro', '...siro')} */}

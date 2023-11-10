@@ -9,7 +9,7 @@ import ButtonComponent from 'components/library/Button';
 import { BsImage } from 'react-icons/bs';
 // import { Drawer } from 'antd';
 
-const RichText = ({ setChange, name, label, value, width = null, labelClassName }) => {
+const RichText = ({ setChange, name, label, value, width = null, labelClassName, ...props }) => {
    const [mediaOpen, setMediaOpen] = useState(false);
 
    const selectImage = (data) => {
@@ -25,7 +25,7 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName 
    };
 
    return (
-      <Container>
+      <Container {...props}>
          <LabelStyle className={labelClassName}>
             {label??<div />}
             <div className="ck_header">
@@ -74,7 +74,6 @@ const Container = styled.div`
       border-bottom-right-radius: 0.5em;
       background: ${(props) => props.theme.inputBackground};
    }
-  
    .ql-toolbar {
       display: block;
       background: #eaecec;
@@ -88,6 +87,5 @@ const Container = styled.div`
    }
    .ql-editor {
       min-height: 18em;
-     
    }
 `;
