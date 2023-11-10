@@ -1,39 +1,70 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Header from 'components/layouts/Header';
 import EmptyState from 'components/EmptyState';
-import { useNavigate } from 'react-router-dom';
 import { Dialog } from 'components/custom';
 import { TranslateSVG } from 'components/svgs/advanced';
 import Action from './Action';
 import { WrapperBox } from 'utils/elements/Styles';
+import { Skeleton } from 'components/custom';
 import { MNG } from 'components/svgs/flags';
 import styled from 'styled-components';
-import { PiArrowRightBold } from 'react-icons/pi';
-import { MdKeyboardArrowDown } from 'react-icons/md';
+import useCustomSearchParams, { useNavigateSearch } from 'utils/hooks/CustomSearchParams';
+import { useParams } from 'react-router-dom';
+import request from 'utils/request';
+import { useQuery } from '@tanstack/react-query';
 import { IoIosArrowForward } from 'react-icons/io';
-import { Popover } from 'components/custom';
+import SelectedLanguage from './components/SelectedLanguage';
 // import axios from 'axios';
 
 export const localRoutes = {
-   collection:{
-      name:'Контент дата'
+   collection: {
+      name: 'Контент дата',
    },
-   form:{
-      name:'Форм удирдлага'
+   form: {
+      name: 'Форм удирдлага',
    },
-   products:{
-      name:'Бүтээгдэхүүн'
+   products: {
+      name: 'Бүтээгдэхүүн',
    },
-   SEO:{
-      name:'google - SEO'
+   SEO: {
+      name: 'google - SEO',
    },
+};
+
+export const fetchLanguages = ({ storeid }) =>{
+   return useQuery({
+      queryKey: ['storelangs', storeid],
+      queryFn: () => request({ url: `web/${storeid}/language` }),
+   });
 }
 
 // https://rapidapi.com/gatzuma/api/deep-translate1/pricing
 const Translate = ({ name }) => {
-   const navigate = useNavigate()
+   const navigateSearch = useNavigateSearch();
+   const [search, setSearch] = useCustomSearchParams();
+   const { storeid } = useParams();
+   const { data, isSuccess, refetch, isLoading } = fetchLanguages({ storeid:storeid });
    const [select, setSelect] = useState({ isOpen: false, data: null });
 
+   useEffect(() => {
+      if (!isSuccess) return;
+      if (data?.languages?.length > 0) {
+         if (search?.secondaryLanguage) {
+            setSelect({ isOpen: false, data: data?.languages?.find((item) => item.key === search?.secondaryLanguage) });
+            return;
+         }
+         setSelect({ isOpen: false, data: data?.languages?.at(0) });
+      }
+   }, [isSuccess]);
+
+   useEffect(() => {
+      if (select.data?.key) {
+         setSearch({ secondaryLanguage: select.data?.key });
+      }
+   }, [select.data?.key]);
+
+   // console.log(isRefetching)
+   // console.log(data,"heeey")
    // const fetchdata = async () => {
    //    const encodedParams = new URLSearchParams();
    //    encodedParams.set('q', 'hello world');
@@ -64,34 +95,28 @@ const Translate = ({ name }) => {
    return (
       <Container>
          <Header title={name} onClick={() => setSelect((prev) => ({ ...prev, isOpen: true }))} btntext="Хэлний сонголт нэмэх" />
-         {select.data?.name ? (
+         {isLoading ? (
+            <div className="empty_comp">
+               <Skeleton height="300px"  />
+               <Skeleton height="300px" />
+            </div>
+         ) : data?.languages?.length > 0 ? (
             <div className="list_parent">
-               <div className='content_parent'>
+               <div className="content_parent">
                   <WrapperBox padding="0px">
-                     <div className='lists'>
-                        <div className='list_items header'>Орчуулах боломжтой контентууд</div>
-                        {Object.keys(localRoutes).map((item,ind)=>{
-                           return(
-                              <div key={ind} onClick={()=>navigate(item)} className='list_items'>{localRoutes[item]?.name} <IoIosArrowForward /></div>
-                           )
+                     <div className="lists">
+                        <div className="list_items header">Орчуулах боломжтой контентууд</div>
+                        {Object.keys(localRoutes).map((item, ind) => {
+                           return (
+                              <div key={ind} onClick={() => navigateSearch(item, search)} className="list_items">
+                                 {localRoutes[item]?.name} <IoIosArrowForward />
+                              </div>
+                           );
                         })}
                      </div>
                   </WrapperBox>
                   <WrapperBox padding="20px 25px">
-                     <div className="action_parent">
-                        <div className="select_lang">
-                           <img src={`http://www.geognos.com/api/en/countries/flag/MN.png`} alt="" />
-                           Монгол
-                        </div>
-                        <PiArrowRightBold className="arrow" />
-                        <Popover triggerWidth content={<PopoverContent />}>
-                           <div className="select_lang">
-                              <img src={select.data?.flag} alt="" />
-                              {select.data?.name}
-                              <MdKeyboardArrowDown />
-                           </div>
-                        </Popover>
-                     </div>
+                     <SelectedLanguage data={data} value={search.secondaryLanguage} onChange={e=> setSelect({ isOpen:false, data:e })} />
                   </WrapperBox>
                </div>
             </div>
@@ -115,9 +140,8 @@ const Translate = ({ name }) => {
                </WrapperBox>
             </div>
          )}
-
          <Dialog title="Хэл сонгох" width={300} open={select.isOpen} onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}>
-            <Action setSelect={setSelect} />
+            <Action setSelect={setSelect} listdata={data?.languages ?? []} refetch={refetch} />
          </Dialog>
       </Container>
    );
@@ -125,112 +149,38 @@ const Translate = ({ name }) => {
 
 export default Translate;
 
-const PopoverContent = () => {
-   return (
-      <StyledContent>
-         {/* <div className="items">
-            <div className="text">Монгол</div>
-            <CheckOnly />
-         </div> */}
-      </StyledContent>
-   );
-};
-
-const StyledContent = styled.div`
-   width: 100%;
-   padding: 12px 0px;
-
-   .items {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: ${(props) => props.theme.fs3};
-      color: ${(props) => props.theme.textColor};
-      padding: 10px 12px;
-      cursor: pointer;
-      .text {
-         display: flex;
-         align-items: center;
-         gap: 6px;
-      }
-      .active {
-         font-weight: ${(props) => props.theme.fontSemiBold};
-      }
-      &:hover {
-         background-color: ${(props) => props.theme.bgHover};
-      }
-      svg {
-         fill: ${(props) => props.theme.lightTextColor};
-      }
-   }
-`;
 
 const Container = styled.div`
    .list_parent {
-      .content_parent{
-         display:grid;
-         grid-template-columns:65% 1fr;
-         grid-gap:25px;
-         .lists{
-            .list_items{
-               border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
-               padding:16px 25px;
+      .content_parent {
+         display: grid;
+         grid-template-columns: 65% 1fr;
+         grid-gap: 25px;
+         .lists {
+            .list_items {
+               border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+               padding: 16px 25px;
                font-size: ${(props) => props.theme.fs3};
-               cursor:pointer;
-               display:flex;
-               align-items:center;
-               justify-content:space-between;
-               svg{
-                  font-size:17px;
-                  color:${(props) => props.theme.lightTextColor};
+               cursor: pointer;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               svg {
+                  font-size: 17px;
+                  color: ${(props) => props.theme.lightTextColor};
                }
-               &:hover{
+               &:hover {
                   background-color: ${(props) => props.theme.bgHover};
                }
             }
-            .header{
-               background-color:${(props) => props.theme.bgHover};
+            .header {
+               background-color: ${(props) => props.theme.bgHover};
                font-size: ${(props) => props.theme.fs3};
                color: ${(props) => props.theme.textColor};
                font-weight: ${(props) => props.theme.fontBold};
             }
          }
-         .action_parent {
-            display: flex;
-            align-items: center;
-            justify-content:space-between;
-            border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
-            padding-bottom:20px;
-            .arrow {
-               font-size: 14px;
-               color: ${(props) => props.theme.lightTextColor};
-            }
-            .select_lang {
-               border-radius: ${(props) => props.theme.halfBorderRadius};
-               cursor: pointer;
-               padding: 8px 15px;
-               display: flex;
-               align-items: center;
-               gap: 2px;
-               font-size: ${(props) => props.theme.fs3};
-               font-weight: ${(props) => props.theme.fontSemiBold};
-               color: ${(props) => props.theme.lightTextColor};
-               background-color: ${(props) => props.theme.bgHover};
-               img {
-                  margin-right: 8px;
-                  width: 28px;
-                  height: auto;
-                  object-fit: contain;
-               }
-               &:hover {
-                  background-color: ${(props) => props.theme.inputBackground};
-               }
-               svg {
-                  color: ${(props) => props.theme.lightTextColor};
-                  font-size: 18px;
-               }
-            }
-         }
+         
       }
    }
    .empty_comp {

@@ -1,54 +1,53 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
+import request from 'utils/request';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import SelectWithSearch from 'components/custom/SelectWithSearch';
 import styled from 'styled-components';
 import ButtonComponent from 'components/library/Button';
-import axios from 'axios';
 
-const Action = ({ setSelect }) => {
-   const [countries, setCountries] = useState([]);
-   const { setValue, watch } = useForm({ defaultValues: { name: '', flag: '' } });
+const Action = ({ setSelect, listdata, refetch }) => {
+   const { storeid } = useParams()
+   const { setValue, watch } = useForm({ defaultValues: { name:'', key: '', img: '' } });
    const state = watch();
+   const { data } = useQuery({ queryKey: ['language'], queryFn: () => request({ url: 'web/language/list' }) });
 
-   useEffect(() => {
-      async function fetch() {
-         const options = {
-            method: 'GET',
-            url: 'https://deep-translate1.p.rapidapi.com/language/translate/v2/languages',
-            headers: {
-              'X-RapidAPI-Key': '07eaf9cee6mshce233c759cba485p1505cajsn82379565d005',
-              'X-RapidAPI-Host': 'deep-translate1.p.rapidapi.com'
-            }
-         };
-   
-         const resdata = await axios.request(options);
-         setCountries(resdata.data?.languages);
-      }
-      fetch();
-   }, []);
+   const { mutate } = useMutation({
+      mutationKey: ['language'],
+      mutationFn: (body) => request({ mainUrl: window.urls.web, body: {}, method: 'post', url: `web/language/${body.key}`, headerBody:{ webId: storeid } }),
+      onSuccess: () => {
+         // useReFetch('storelangs', storeid)
+         refetch()
+         setSelect({ isOpen:false, data:state })
+      },
+   });
 
    const selectCounty = async (name, value) => {
-      setValue(name, value.name);
-      setValue('flag', `http://www.geognos.com/api/en/countries/flag/${value.language==="en" ? "US" : value.language?.toUpperCase()}.png`);
+      setValue(name, value.key);
+      setValue('img', value.img);
+      setValue('name', value.name);
    };
 
    const saveAction = () => {
-      setSelect({ data:state, isOpen:false })
-   }
+      mutate(state);
+   };
 
    return (
       <Container>
          <div className="content">
-            {state.name ? <img src={state.flag} alt="" /> : <div />}
+            {state.key ? <img src={state.img} alt="" /> : <div />}
             <SelectWithSearch
-               name="name"
+               name="key"
                onChange={selectCounty}
-               value={state.name}
-               field="name"
-               options={countries.filter(item=>item.language !== "mn")}
+               value={state.key}
+               label="name"
+               options={data?.filter((item) => item.key !== 'mn' && !listdata?.find(el=> el.key === item.key) )}
             />
          </div>
-         <ButtonComponent disabled={!state.name} onClick={saveAction} className="submit_btn">Хадгалах</ButtonComponent>
+         <ButtonComponent disabled={!state.key} onClick={saveAction} className="submit_btn">
+            Хадгалах
+         </ButtonComponent>
       </Container>
    );
 };

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { Popover } from 'components/custom';
 import { SlArrowDown } from 'react-icons/sl';
 
-const SelectWithSearch = ({ value, onChange, options, name, field }) => {
+const SelectWithSearch = ({ value, onChange, options, name, label = 'label' }) => {
    const refs = useRef();
    const [popover, setPopover] = useState(false);
    return (
@@ -12,7 +12,7 @@ const SelectWithSearch = ({ value, onChange, options, name, field }) => {
          onOpenChange={setPopover}
          content={
             <SelectContainer
-               field={field}
+               label={label}
                name={name}
                setPopover={setPopover}
                width={refs?.current?.offsetWidth}
@@ -22,7 +22,7 @@ const SelectWithSearch = ({ value, onChange, options, name, field }) => {
          }
       >
          <StyledTrigger ref={refs} className="select_input">
-            {value ? value : `Сонгох...`}
+            {value ? options.find(item=> item.key === value)?.[label] ?? 'Сонгох...' : `Сонгох...`}
             <SlArrowDown />
          </StyledTrigger>
       </Popover>
@@ -58,7 +58,7 @@ export const StyledTrigger = styled.button`
    }
 `;
 
-const SelectContainer = ({ width, onChange, setPopover, options, name, field }) => {
+const SelectContainer = ({ width, onChange, setPopover, options, name, label }) => {
    const [search, setSearch] = useState('');
    return (
       <StyledSelect width={width}>
@@ -67,7 +67,7 @@ const SelectContainer = ({ width, onChange, setPopover, options, name, field }) 
          </div>
          <div className="items">
             {(search
-               ? options?.filter((item) => (item?.[field??'label'] ?? item.label)?.toLowerCase()?.includes(search.toLowerCase()))
+               ? options?.filter((item) => (item?.[label] ?? item.label)?.toLowerCase()?.includes(search.toLowerCase()))
                : options
             )?.map((item, ind) => {
                return (
@@ -78,7 +78,7 @@ const SelectContainer = ({ width, onChange, setPopover, options, name, field }) 
                      key={ind}
                      className="item"
                   >
-                     {item?.[field??'label']}
+                     {item?.[label]}
                   </div>
                );
             })}

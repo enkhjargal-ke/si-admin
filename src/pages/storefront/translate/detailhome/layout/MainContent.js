@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import Header from 'components/layouts/Header';
 import RichText from 'pages/storefront/content/components/RichText';
 import { WrapperBox } from 'utils/elements/Styles';
+import TranslateInput, { TextInput } from '../../components/TranslateInput';
 
 const MainContent = () => {
    const saveAction = () => {
@@ -33,8 +34,8 @@ const MainContent = () => {
                   <tbody>
                      <tr>
                         <td className='first'>title</td>
-                        <td className='with_content withpadding content_disabled'>first <div className='ghost' /></td>
-                        <td className='with_content'>first</td>
+                        <td className='with_content withpadding content_disabled'><div className='one_line'>firsts</div><div className='ghost' /></td>
+                        <td className='with_content'><TranslateInput Content={TextInput} /></td>
                         <td ><div className='status'>Орчуулаагүй</div></td>
                      </tr>
                      <tr >
@@ -46,7 +47,7 @@ const MainContent = () => {
                      <tr>
                         <td className='first'>title</td>
                         <td className='with_content withpadding content_disabled'>first<div className='ghost' /></td>
-                        <td className='with_content'>first</td>
+                        <td className='with_content'><TranslateInput Content={TextInput} /></td>
                         <td ><div className='status'>Орчуулаагүй</div></td>
                      </tr>
                   </tbody>

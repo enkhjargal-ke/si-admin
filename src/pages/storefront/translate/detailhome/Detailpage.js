@@ -28,12 +28,12 @@ const Detailpage = () => {
 export default Detailpage;
 
 const Container = styled.div`
-   .body_section {
-      display: grid;
-      grid-template-columns: ${(props) => props.theme.leftMenuWidth}px 1fr;
-      height: calc(100dvh - 3.5rem);
-      overflow-y: auto;
-      poisition: relative;
-      z-index: 1;
+  .body_section {
+    display: grid;
+    grid-template-columns: ${(props) => props.theme.leftMenuWidth}px 1fr;
+    height: calc(100dvh - 3.5rem);
+    overflow-y: auto;
+    poisition: relative;
+    z-index: 1;
   }
 `;
