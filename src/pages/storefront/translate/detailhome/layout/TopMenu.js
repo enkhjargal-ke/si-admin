@@ -1,21 +1,22 @@
 import React from 'react';
 import styled from 'styled-components';
-import { useParams } from 'react-router-dom';
+// import { useParams } from 'react-router-dom';
 import useCustomSearchParams, { useNavigateSearch } from 'utils/hooks/CustomSearchParams';
 import { BsBoxArrowLeft } from 'react-icons/bs';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
 import SelectedLanguage from '../../components/SelectedLanguage';
-import { fetchLanguages } from '../..';
+import { fetchLanguages, localRoutes } from '../..';
+// import { localRoutes } from '..';
 import { Select } from 'components/custom';
 
-const TopMenu = ({ localRoutes }) => {
-   const { translateid, storeid } = useParams();
+const TopMenu = ({ translateid, storeid }) => {
+   // const { translateid, storeid } = useParams();
    const { data, isLoading } = fetchLanguages({ storeid:storeid })
    const searchNav = useNavigateSearch()
    const [search, setSearch] = useCustomSearchParams()
 
    const onChangeRoute = (value) => {
-      searchNav(`/webspaces/${storeid}/settings/translate/${value}`, search)
+      searchNav(`/webspaces/${storeid}/settings/translate/${value}`, { secondaryLanguage: search.secondaryLanguage })
    };
 
    return (

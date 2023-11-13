@@ -9,7 +9,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { afterSuccess } from 'utils/request';
 import { actionTypes as type } from 'utils/config/enums';
 import TextAreaInput from 'components/Inputs/TextAreaInput';
-import TextInput from 'components/Inputs/TextInput';
+import { TextInput } from 'components/custom';
 
 const initial = { name: '', description: '', permission_ids: [] }
 
@@ -17,7 +17,7 @@ const HandleRole = ({ handle, selected }) => {
   const { data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission?type=NORMAL`}) })
   const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, method:type[selected.type].method, url: `role/${selected.data.id??``}`, body: body }) })
 
-  const { handleSubmit, control, formState: { errors }, setValue, watch, setError, reset } = useForm({
+  const { handleSubmit, control, setValue, watch, setError, reset } = useForm({
     defaultValues: initial
   })
 
@@ -57,18 +57,14 @@ const HandleRole = ({ handle, selected }) => {
             name="name"
             label="Хэрэглэгчийн эрхийн нэр"
             control={control}
-            rules={{ required: true }}
-            value={userInfo?.name}
-            error={errors.name}
+            rules={{ required: "Хэрэглэгчийн эрхийн нэр" }}
             placeholder="Хэрэглэгчийн эрхийн нэр"
           />
           <TextAreaInput
             name="description"
             label="Хэрэглэгчийн эрхийн тухай"
             control={control}
-            rules={{ required: true }}
-            value={userInfo?.description}
-            error={errors.description}
+            rules={{ required: "Хэрэглэгчийн эрхийн тухай" }}
             placeholder="Хэрэглэгчийн эрхийн тухай"
           />
         </div>

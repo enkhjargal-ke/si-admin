@@ -9,5 +9,4 @@ export { default as Select } from "./Select"
 export { default as Switch } from "./Switch"
 export { default as NotFound } from "./404"
 export { QueueAnimate } from "./utils/Animated"
-
 export { default as Tabs } from "./Tabs"

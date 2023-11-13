@@ -22,9 +22,14 @@ const selectOptions = [
 const Action = ({ selected, handle }) => {
    const { data: pagesData, isLoading } = getData();
    const { handleSubmit, control, setError, reset } = useForm({ defaultValues: initial });
-   const { mutate, isLoading:submitLoad } = useMutation({
+   const { mutate, isLoading: submitLoad } = useMutation({
       mutationFn: (body) =>
-         request({ mainUrl: window.urls.notification, url: `inapp/${selected.data.id??''}`, body: body, method: actionTypes[selected.type].method }),
+         request({
+            mainUrl: window.urls.notification,
+            url: `inapp/${selected.data.id ?? ''}`,
+            body: body,
+            method: actionTypes[selected.type].method,
+         }),
       onSuccess: (resdata) => {
          afterSuccess({
             id: 'inapp',
@@ -35,15 +40,15 @@ const Action = ({ selected, handle }) => {
          handle(false);
       },
       onError: (err) => {
-         SetErrorToInput(err, setError)
+         SetErrorToInput(err, setError);
       },
    });
 
-   useEffect(() =>{
-      if(selected?.type === "edit"){
-         reset(selected?.data)
+   useEffect(() => {
+      if (selected?.type === 'edit') {
+         reset(selected?.data);
       }
-   },[])
+   }, []);
 
    const submitHandle = (data) => {
       mutate({
@@ -63,7 +68,7 @@ const Action = ({ selected, handle }) => {
    };
 
    if (selected.type === 'delete') {
-      return <DeleteContent modal={handle} handle={()=>mutate({})} />;
+      return <DeleteContent modal={handle} handle={() => mutate({})} />;
    }
 
    // console.log(selected.type === "add", "------->")
@@ -79,7 +84,14 @@ const Action = ({ selected, handle }) => {
                   placeholder="Мэдэгдэлийн нэр"
                />
 
-               <SelectComp disabled={selected.type === "add"} name="status" label="Төлөв" control={control} allowClear={false} options={selectOptions} />
+               <SelectComp
+                  disabled={selected.type === 'add'}
+                  name="status"
+                  label="Төлөв"
+                  control={control}
+                  allowClear={false}
+                  options={selectOptions}
+               />
             </div>
 
             <SelectComp

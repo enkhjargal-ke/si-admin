@@ -9,11 +9,11 @@ export const placeholder = (length) => {
    return arr;
 };
 
-const Skeleton = ({ range, width, height }) => {
+const Skeleton = ({ range, width, height, styles }) => {
    if (range) {
-      return placeholder(range).map((item) => <StyledSkeleton key={item} width={width} height={height} />);
+      return placeholder(range).map((item) => <StyledSkeleton key={item} styles={styles} width={width} height={height} />);
    }
-   return <StyledSkeleton width={width} height={height} />;
+   return <StyledSkeleton styles={styles} width={width} height={height} />;
 };
 
 export default Skeleton;
@@ -34,4 +34,5 @@ const StyledSkeleton = styled.div`
    animation: 2.5s ${loading} ease-in-out infinite;
    width: ${(props) => props.width ?? `100%`};
    height: ${(props) => props.height ?? `24px`};
+   ${props=>props.styles??``}
 `;
