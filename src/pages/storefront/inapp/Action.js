@@ -9,7 +9,8 @@ import SetErrorToInput from 'utils/setErroToInput';
 import SelectComp, { Option } from 'components/Inputs/SelectInput';
 import ButtonComponent from 'components/library/Button';
 import DateInput from 'components/Inputs/DateInput';
-import { usePages } from '../pages/Index';
+// import { usePages } from '../pages/Index';
+import { getData } from 'utils/hooks/queriesWithTranlate';
 import request, { afterSuccess } from 'utils/request';
 
 const initial = { name: '', status: 'inactive', pages: ['*'], startDate: null, endDate: null };
@@ -19,7 +20,7 @@ const selectOptions = [
 ];
 
 const Action = ({ selected, handle }) => {
-   const { data: pagesData, isLoading } = usePages();
+   const { data: pagesData, isLoading } = getData();
    const { handleSubmit, control, setError, reset } = useForm({ defaultValues: initial });
    const { mutate, isLoading:submitLoad } = useMutation({
       mutationFn: (body) =>

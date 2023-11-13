@@ -1,34 +1,28 @@
 import styled from 'styled-components';
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import request, { afterSuccess } from 'utils/request';
+import { afterSuccess } from 'utils/request';
 import Button from 'components/library/Button';
 import { useForm } from 'react-hook-form';
 import TextInput from 'components/Inputs/TextInput';
-import messageAlert from 'utils/MessageAlert';
 import { PlusOutlined } from '@ant-design/icons';
-import { useMutation } from '@tanstack/react-query';
+import { webAction } from 'pages/general/components/useQueryFn';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
 const initial = { title: '', description: '', thumbnail: '', thumbnail_sm: '' };
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams();
-   const { mutate, isLoading } = useMutation({
-      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
+
+   const { mutate, isLoading } = webAction({
+      storeid: storeid,
+      method: 'put',
       onSuccess: (data) => {
-         messageAlert('Хүсэлт амжилттай');
          afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
-         setCurrent('color')
+         setCurrent('color');
       },
    });
-   const {
-      handleSubmit,
-      control,
-      reset,
-      // formState: { errors },
-      setValue,
-      watch,
-   } = useForm({
+
+   const { handleSubmit, control, reset, setValue, watch } = useForm({
       defaultValues: initial,
    });
 
@@ -59,12 +53,7 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                control={control}
                placeholder="example.com"
             />
-            <TextInput
-               label="Вэбийн тайлбар"
-               name="description"
-               rules={{ required: 'Вэбийн тайлбар' }}
-               control={control}
-            />
+            <TextInput label="Вэбийн тайлбар" name="description" rules={{ required: 'Вэбийн тайлбар' }} control={control} />
          </form>
          <div className="handle_body">
             <div className="image_par">
@@ -105,7 +94,7 @@ const Container = styled.div`
    padding: 30px 90px;
    .handle_body {
       display: grid;
-      grid-template-columns:1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 40px;
    }
    .button_par {

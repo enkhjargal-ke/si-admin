@@ -1,17 +1,14 @@
 import React, { useState } from 'react';
 import { HeadTitle } from 'utils/elements/Styles';
 import { useParams } from 'react-router-dom';
-import request from 'utils/request';
 import Modal from 'components/library/Modal';
-import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import Resource from './Resource';
 // import ConfigColors from './ConfigColors'
 import Table from 'components/Table';
 import SelectColor from './SelectColor';
-// import { MailOutlined } from '@ant-design/icons';
-// import Menu from "components/library/Menu"
 import { Tabs } from 'components/custom';
+import { getWeb } from 'pages/general/components/useQueryFn';   
 import MainConfig from './MainConfig';
 import SelectFont from './SelectFont';
 import OtherService from './OtherService';
@@ -22,7 +19,7 @@ const initalModal = { isOpen: false, type: 'add', data: {} };
 const Index = (props) => {
    const [modalOpen, setModalOpen] = useState(initalModal);
    const { storeid } = useParams();
-   const { isLoading, isSuccess, data = {} } = useQuery({ queryKey: ['web', storeid], queryFn: () => request({ url: `web/${storeid}` }) });
+   const { isLoading, isSuccess, data = {} } = getWeb({ storeid:storeid })
    const [current, setCurrent] = useState('mainconfig');
 
    // console.log(data)

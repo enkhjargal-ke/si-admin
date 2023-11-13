@@ -2,11 +2,10 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { PlusOutlined } from '@ant-design/icons';
 import Input from 'components/Inputs/TextInput';
-import request, { afterSuccess } from 'utils/request';
+import { afterSuccess } from 'utils/request';
 import DeleteContent from 'components/DeleteContent';
-import messageAlert from 'utils/MessageAlert';
 import { CheckSubmit } from './Index';
-import { useMutation } from '@tanstack/react-query';
+import { webAction } from 'pages/general/components/useQueryFn';
 import Button from 'components/library/Button';
 import { useForm, Controller } from 'react-hook-form';
 import styled from 'styled-components';
@@ -15,12 +14,12 @@ const initial = { key: '', value: '' };
 
 const SelectColor = ({ parentData, handle, selected }) => {
    const { storeid } = useParams();
-   const { mutate, isLoading } = useMutation({
-      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
+   const { mutate, isLoading } = webAction({
+      storeid: storeid,
+      method: 'put',
       onSuccess: (data) => {
-         handle(false);
-         messageAlert('Хүсэлт амжилттай');
          afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
+         handle(false);
       },
    });
 

@@ -1,7 +1,10 @@
 import React from 'react';
 import styled from 'styled-components';
+// import { getData } from 'utils/hooks/queriesWithTranlate';
 
 const MenuList = () => {
+   // const { data } = getData({ qKey:'pages', lang:'en' })
+   // console.log(data, "00123123123")
    return (
       <Container>
          <div className="listitem active">lsit item</div>

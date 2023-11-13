@@ -3,9 +3,8 @@ import { useParams } from 'react-router-dom';
 import { PlusOutlined } from '@ant-design/icons';
 import DeleteContent from 'components/DeleteContent';
 import TextInput from 'components/Inputs/TextInput';
-import { useMutation } from '@tanstack/react-query';
-import request, { afterSuccess } from 'utils/request';
-import messageAlert from 'utils/MessageAlert';
+import { afterSuccess } from 'utils/request';
+import { webAction } from 'pages/general/components/useQueryFn';
 import { CheckSubmit } from './Index';
 import Button from 'components/library/Button';
 import { useForm } from 'react-hook-form';
@@ -15,12 +14,12 @@ const initial = { key: '', value: '' };
 
 const SelectFont = ({ parentData, handle, selected }) => {
    const { storeid } = useParams();
-   const { mutate, isLoading } = useMutation({
-      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
+   const { mutate, isLoading } = webAction({
+      storeid: storeid,
+      method: 'put',
       onSuccess: (data) => {
-         handle(false);
-         messageAlert('Хүсэлт амжилттай');
          afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
+         handle(false);
       },
    });
 
