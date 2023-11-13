@@ -2,7 +2,8 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { PlusOutlined } from '@ant-design/icons';
 import TextInput from 'components/Inputs/TextInput';
-import SelectInput from 'components/Inputs/SelectInput';
+// import SelectInput, { Option } from 'components/Inputs/SelectInput';
+import SelectCustom from 'components/Inputs/SelectCustom';
 import { webAction } from 'pages/general/components/useQueryFn';
 import { afterSuccess } from 'utils/request';
 import { CheckSubmit } from './Index';
@@ -11,7 +12,7 @@ import Button from 'components/library/Button';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 
-const selectdata = [{ value: 'js' }, { value: 'css' }];
+const selectdata = [{ value: 'js', label:'js' }, { value: 'css', label:'css' }];
 
 const initial = { type: '', url: '' };
 
@@ -50,13 +51,34 @@ const Resource = ({ parentData, handle, selected }) => {
       <SettingComp>
          <form onSubmit={handleSubmit(submitHandle)}>
             <div className="handle_body">
-               <SelectInput
+               <SelectCustom
                   label="Төрөл сонгох"
                   name="type"
                   control={control}
                   rules={{ required: 'Төрлөө сонгоно уу' }}
                   options={selectdata}
                />
+               {/* <SelectInput
+                  label="Төрөл сонгох"
+                  name="type"
+                  control={control}
+                  rules={{ required: 'Төрлөө сонгоно уу' }}
+                  virtual={false}
+                  // options={selectdata}
+               >
+                  {selectdata.map((item,ind)=>{
+                     return(
+                        <Option
+                         key={ind} value={item.value}
+                         aria-describedby='radix-:ra:'
+                         aria-labelledby='radix-:r9:'
+                        
+                        >
+                           {item.value}
+                        </Option>
+                     )
+                  })}
+               </SelectInput> */}
                <TextInput
                   label="Холбоос `Link`"
                   name="url"

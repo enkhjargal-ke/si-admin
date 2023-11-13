@@ -99,9 +99,9 @@ const SettingComp = styled.div`
             gap: 5px;
             .color_inp {
                cursor: pointer;
-               // border-radius: ;
-               height: 40px;
-               width: 40px;
+               border-radius: 50%;
+               height: 35px;
+               width: 35px;
                border: none;
                outline: none;
                padding: 0;
@@ -113,7 +113,9 @@ const SettingComp = styled.div`
             }
             .color_inp::-webkit-color-swatch {
                border: none;
-               border-radius: 10px;
+               height: 35px;
+               width: 35px;
+               border-radius: 50%;
             }
          }
       }

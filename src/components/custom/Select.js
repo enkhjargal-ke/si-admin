@@ -4,7 +4,7 @@ import styled, { keyframes } from 'styled-components';
 import { DownArrow, CheckOnly } from './assets/svgs';
 
 const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName = '', ...props }, forwardRef) => {
- 
+   // saijruulaad buh gazar ashigla
    return (
       <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value} onValueChange={props.onChange}>
          {trigger ? (
@@ -12,7 +12,7 @@ const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName =
                <div>{trigger}</div>
             </Select.SelectTrigger>
          ) : (
-            <SelectTrigger asChild={!!trigger} className={triggerClassName}>
+            <SelectTrigger className={triggerClassName}>
                <Select.Value placeholder="Сонго..." />
                <SelectIcon>
                   <DownArrow />
@@ -28,9 +28,9 @@ const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName =
                <SelectViewport>
                   {options?.map((el, ind) => {
                      return (
-                        <SelectItem key={ind} disabled={el.disabled} value={el.value}>
-                           {el.label}
-                        </SelectItem>
+                        <Option key={ind} disabled={el.disabled} value={el.value}>
+                           {el.label??el.value}
+                        </Option>
                      );
                   })}
                </SelectViewport>
@@ -46,7 +46,7 @@ const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName =
 SelectInput.displayName = 'SelectInput';
 export default SelectInput;
 
-const SelectItem = ({ children, ...props }) => {
+export const Option = ({ children, ...props }) => {
    return (
       <StyledItem {...props}>
          <StyledItemIndicator>
@@ -121,7 +121,8 @@ const SelectContent = styled(Select.Content)`
    box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
    animation-duration: 200ms;
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-   opacity: 1;
+   // opacity: 1;
+   z-index:1003;
    width: var(--radix-select-trigger-width);
    max-height: var(--radix-select-content-available-height);
    transform: scale(1);
@@ -163,6 +164,9 @@ const StyledItem = styled(Select.Item)`
       pointer-events: none;
    }
    &[data-state='checked'] {
+      background-color: ${(props) => props.theme.lightMainColor};
+   }
+   &:hover{
       background-color: ${(props) => props.theme.lightMainColor};
    }
    &[data-highlighted] {

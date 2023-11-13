@@ -9,6 +9,7 @@ import ButtonComponent from 'components/library/Button';
 import { BiDuplicate } from 'react-icons/bi';
 import TextInput from 'components/Inputs/TextInput';
 import { actionTypes } from 'utils/config/enums';
+import { mKey } from 'utils/config/queryKeys';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
 const type = {
@@ -58,7 +59,7 @@ const PageActions = ({ handle, selected }) => {
       mutate(body, {
          onSuccess: (resdata) => {
             afterSuccess({
-               id: 'pages',
+               id: mKey.pages,
                resdata: resdata,
                type: selected.type === 'copy' ? `add` : selected.type,
                dataid: selected?.data?.id,

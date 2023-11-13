@@ -116,6 +116,9 @@ export const GlobalStyles = createGlobalStyle`
     .ant-input-affix-wrapper{
         padding: 10px 20px;
     }
+    div[class*="-MenuPortal"] {
+        z-index: 9999 !important;
+    }
     .styled_select{
         height: 40px !important;
         .ant-select-selector{

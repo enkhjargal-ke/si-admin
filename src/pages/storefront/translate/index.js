@@ -20,9 +20,6 @@ export const localRoutes = {
    pages: {
       name: 'Хуудас удирдлага',
    },
-   SEO: {
-      name: 'google - SEO',
-   },
    collection: {
       name: 'Контент дата',
    },
@@ -32,7 +29,6 @@ export const localRoutes = {
    products: {
       name: 'Бүтээгдэхүүн',
    },
- 
 };
 
 export const fetchLanguages = ({ storeid }) =>{

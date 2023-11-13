@@ -10,6 +10,7 @@ const MainContent = () => {
       return null;
    };
 
+   // 3dahid table ee neg bolgo
    return (
       <Container>
          <Header className="header_v2" title="Орчуулга" onClick={saveAction} btntext="Хадгалах" Icon={() => null} />
