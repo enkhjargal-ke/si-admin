@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import request, { afterSuccess } from 'utils/request';
-import React from 'react';
+import React, { useEffect } from 'react';
 import DeleteContent from 'components/DeleteContent';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'utils/setErroToInput';
@@ -20,9 +20,9 @@ const type = {
    },
 };
 
-const initial = { name: '', slug: '', title: null, description: null, media: {} };
+const initial = { name: '', slug: '', title: '', description: '', media: {} };
 
-const PagesList = ({ handle, selected }) => {
+const PageActions = ({ handle, selected }) => {
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -36,13 +36,13 @@ const PagesList = ({ handle, selected }) => {
 
    const info = watch();
 
-   React.useEffect(() => {
+   useEffect(() => {
       // daraa ene seo g zas media ntr tei ni`
       const setReset = { ...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media }}
       if (selected.type === 'copy') {
-         reset({...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
+         reset({ ...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
       } else {
-         reset({...setReset, ...selected.data.seo, media:{ url:selected.data.seo?.media } });
+         reset({ ...setReset, ...selected.data.seo, media:{ url:selected.data.seo?.media }});
       }
    }, []);
 
@@ -58,7 +58,7 @@ const PagesList = ({ handle, selected }) => {
       mutate(body, {
          onSuccess: (resdata) => {
             afterSuccess({
-               id: 'page',
+               id: 'pages',
                resdata: resdata,
                type: selected.type === 'copy' ? `add` : selected.type,
                dataid: selected?.data?.id,
@@ -74,16 +74,17 @@ const PagesList = ({ handle, selected }) => {
       return <DeleteContent modal={handle} handle={submitHandle} />;
    }
 
-   const onChange = (name, data) => {
-      if(name === "media") return  setValue(name, data);
+   // const onChange = (name, data) => {
+   //    if(name === "media") return  setValue(name, data);
+   //    setValue(name, data);
 
-      if (typeof name === 'object' && name.name === 'name') {
-         setValue('slug', `/${name.target.value}`);
-         setValue('title', name.target.value);
-      } else {
-         setValue(name, data);
-      }
-   };
+   //    if (typeof name === 'object' && name.name === 'name') {
+   //       setValue('slug', `/${name.target.value}`);
+   //       setValue('title', name.target.value);
+   //    } else {
+   //       setValue(name, data);
+   //    }
+   // };
 
    return (
       <>
@@ -99,7 +100,7 @@ const PagesList = ({ handle, selected }) => {
                   name="name"
                   control={control}
                   rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
-                  onChange={(e) => onChange({ ...e, name: 'name' })}
+                  // onChange={(e) => onChange({ ...e, name: 'name' })}
                   placeholder="Хуудасны нэр"
                />
                <TextInput
@@ -129,7 +130,7 @@ const PagesList = ({ handle, selected }) => {
                   />
                </div>
                <div className="image_sector">
-                  <MediaInp register={{ name: 'media' }} width={'100%'} value={info.media} onChange={onChange} />
+                  <MediaInp register={{ name: 'media' }} width={'100%'} value={info.media} onChange={(name, data)=>setValue(name, data)} />
                </div>
             </div>
             <div className="button_par">
@@ -142,7 +143,7 @@ const PagesList = ({ handle, selected }) => {
    );
 };
 
-export default PagesList;
+export default PageActions;
 
 const CopyStyle = styled.div`
    display: flex;

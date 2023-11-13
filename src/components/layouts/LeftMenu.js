@@ -19,7 +19,7 @@ const LeftMenu = ({ menuData, hideMenu }) => {
    const navigate = useNavigate();
    const { user } = useAuth();
    const { storeid } = useParams();
-   const { webData, isLoading } = getWeb({ storeid });
+   const { data:webData, isLoading } = getWeb({ storeid });
    const { data: webs = [] } = getWebList();
 
    return (

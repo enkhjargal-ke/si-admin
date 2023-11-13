@@ -3,6 +3,10 @@ import { queryClient } from "index"
 import messageAlert from './MessageAlert';
 import Axios from "axios"
 
+export const getDefaultLang = () =>{
+    return document.cookie?.split('; ')?.find(row => row.startsWith('defaultLang='))?.split('=')[1]
+}
+
 const getWebId = () =>{
     return document.cookie?.split('; ')?.find(row => row.startsWith('webid='))?.split('=')[1]
 }
@@ -11,9 +15,9 @@ export const getJwt = () =>{
     return document.cookie?.split('; ')?.find(row => row.startsWith('jwt='))?.split('=')[1]
 }
 
-export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody={} }) => {
+export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody={}, lang = null }) => {
     // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
-    const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), ...headerBody } }
+    const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), lang:lang ?? getDefaultLang(), ...headerBody } }
 
     const fetch = async (resolve, reject) =>{
         try{

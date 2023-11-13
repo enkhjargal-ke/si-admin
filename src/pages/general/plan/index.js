@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
 import useSearchParams from 'utils/hooks/CustomSearchParams';
 import PlanDetail from './PlanDetail';
+import { getWeb } from '../components/useQueryFn';
 import { BiWorld } from 'react-icons/bi';
 import { Steps, Tag } from 'antd';
 import LandingPage from '../landing';
@@ -14,12 +15,7 @@ import PlanCards from '../components/PlanCards';
 
 const Plan = () => {
    const [search, setSearch] = useSearchParams({});
-   const { data: webData = {} } = useQuery({
-      queryKey: ['web', search.webid],
-      queryFn: () => request({ url: `web/${search.webid}` }),
-      enabled: !!search.webid,
-   });
-
+   const { data: webData = {} } = getWeb({ storeid:search.webid })
    const { data = [], isLoading } = useQuery({ queryKey: ['plan'], queryFn: () => request({ mainUrl: window.urls.web, url: 'plan' }) });
    const selectedPlan = data.find((item) => item.id === search.plan);
 

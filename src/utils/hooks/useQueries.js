@@ -21,5 +21,3 @@ export const useGetFT = ({ qId = null, options }) =>{
 
     return { isLoading, data }
 }
-
-

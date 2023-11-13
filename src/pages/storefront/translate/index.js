@@ -17,6 +17,12 @@ import SelectedLanguage from './components/SelectedLanguage';
 // import axios from 'axios';
 
 export const localRoutes = {
+   pages: {
+      name: 'Хуудас удирдлага',
+   },
+   SEO: {
+      name: 'google - SEO',
+   },
    collection: {
       name: 'Контент дата',
    },
@@ -26,9 +32,7 @@ export const localRoutes = {
    products: {
       name: 'Бүтээгдэхүүн',
    },
-   SEO: {
-      name: 'google - SEO',
-   },
+ 
 };
 
 export const fetchLanguages = ({ storeid }) =>{
