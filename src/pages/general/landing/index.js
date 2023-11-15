@@ -3,11 +3,10 @@ import React, { useEffect, useState } from 'react';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
 // import { BiSearchAlt } from 'react-icons/bi';
-import { InputStyle } from 'miscs/elements/Styles';
+// import { InputStyle } from 'utils/elements/Styles';
 import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
-import { QueueAnimate } from 'components/custom/miscs/Animated';
-import Skeleton from 'components/custom/Skeleton';
-import { rotate } from 'miscs/Loading';
+import { Skeleton, QueueAnimate } from 'components/custom';
+import { rotate } from 'components/custom/Loading';
 // import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 import { getWebList } from 'pages/general/components/useQueryFn';
 import ButtonComponent from 'components/library/Button';
@@ -15,19 +14,13 @@ import { StickyHeader } from 'components/layouts/Header';
 // import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import useCustomSearchParams from 'miscs/CustomSearchParams';
+import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 import Modal from 'components/library/Modal';
 import { Tag } from 'antd';
 import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 // import AddCard from 'components/AddCard';
-import InputComponent from 'components/library/Input';
-// import InputComponent from "components/Inputs/TextInput"
-
-let arr = [];
-for (let i = 0; i < 6; i++) {
-   arr.push(i);
-}
+import { TextInput } from 'components/custom';
 
 const Status = Object.freeze({
    ACTIVE: 'ACTIVE',
@@ -35,31 +28,42 @@ const Status = Object.freeze({
 });
 
 const LandingPage = ({ onlyList, setSearch }) => {
-   const [ param, setParams ] = useCustomSearchParams()
-   const [ searchWeb, setSearchWeb ] = useState('');
+   const [param, setParams] = useCustomSearchParams();
+   const [searchWeb, setSearchWeb] = useState('');
    const { isLoading, isSuccess, data = [] } = getWebList();
-   const [ select, setSelect ] = useState({ open: false, type: 'add', data: undefined });
+   const [select, setSelect] = useState({ open: false, type: 'add', data: undefined });
 
    useEffect(() => {
       if (isSuccess) {
          if (data.length === 0 || param.create) {
             setSelect({ open: true, type: 'add', data: undefined });
-            setParams({})
+            setParams({});
          }
       }
    }, [isSuccess]);
 
    if (onlyList) {
       // return <div>Please update</div>
-      return isLoading
-         ? arr?.map((ind) => <Skeleton key={ind} width="270px" height="270px" />)
-         : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />);
+      return isLoading ? (
+         <Skeleton range={6} width="100%" height="270px" />
+      ) : (
+         Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />)
+      );
    }
 
    return (
       <Container>
          <StickyHeader
-            headAction={<WebSearch searchWeb={searchWeb} setSearchWeb={setSearchWeb} />}
+            headAction={
+               <TextInput
+                  className="custom_inp"
+                  radiusFull
+                  onlyInp
+                  value={searchWeb}
+                  onChange={(_, value) => setSearchWeb(value)}
+                  placeholder="Хайх..."
+               />
+            }
             btntext="Шинээр сайт үүсгэх"
             className="container"
             onClick={() => setSelect({ open: true, type: 'add' })}
@@ -67,13 +71,15 @@ const LandingPage = ({ onlyList, setSearch }) => {
          />
 
          <QueueAnimate className="container store_list_parent" type="fadeInUp">
-            {isLoading
-               ? arr?.map((ind) => <Skeleton key={ind} width="370px" height="320px" />)
-               : Array.isArray(data)
-               &&  searchWeb
-               ? data?.filter(item=>item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
-               : data?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
-            }
+            {isLoading ? (
+               <Skeleton range={6} width="100%" height="320px" />
+            ) : Array.isArray(data) && searchWeb ? (
+               data
+                  ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))
+                  ?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
+            ) : (
+               data?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
+            )}
          </QueueAnimate>
 
          <Modal maskClosable={false} width={800} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
@@ -85,21 +91,16 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
 export default LandingPage;
 
-const WebSearch = ({ searchWeb, setSearchWeb }) => {
-   return (
-      <InputStyle onlyInp width="300px">
-         <InputComponent value={searchWeb} onChange={(e) => setSearchWeb(e.target.value)} placeholder="Хайх..." />
-      </InputStyle>
-   );
-};
-
 const Container = styled.div`
    padding-bottom: 60px;
    display: flex;
    flex-direction: column;
    align-items: center;
+   .custom_inp{
+      width:300px;
+   }
    .store_list_parent {
-      width:100%;
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-gap: 40px;
@@ -111,7 +112,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
    const asLinkTag = (id, type) => {
       function link() {
-         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}`);
+         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}/mainsetting`);
          if (type === 'builder' || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank');
 
          window.open(`https://${id}`, '_blank');
@@ -152,39 +153,42 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
    return (
       <StoreCardStyle {...animprop}>
-            <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
-               <div className={`img_par ${data.renderData?.mainconfig?.thumbnail?`img_par_padding`:``}`}>
-                  {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-                  <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/placeholder.jpg'} alt="logo" />
-                  {!setSearch && (
-                     <div className="hover_sector">
+         <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
+            <div className={`img_par ${data.renderData?.mainconfig?.thumbnail ? `img_par_padding` : ``}`}>
+               {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
+               <img
+                  className="store_logo"
+                  src={data.renderData?.mainconfig?.thumbnail ?? '/assets/images/placeholder_web.png'}
+                  alt="logo"
+               />
+               {!setSearch && (
+                  <div className="hover_sector">
+                     <QueueAnimate className="btns">
+                        <ButtonComponent onClick={() => asLinkTag(data?.id, 'builder')}>
+                           <RxExternalLink />
+                           Web Builder
+                        </ButtonComponent>
+                        <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}>
+                           <MdAdminPanelSettings /> Admin
+                        </ButtonComponent>
+                     </QueueAnimate>
+                     {data.status !== Status.INACTIVE && (
                         <QueueAnimate className="btns">
-                           <ButtonComponent onClick={() => asLinkTag(data?.id, 'builder')}>
-                              <RxExternalLink />
-                              Web Builder
-                           </ButtonComponent>
-                           <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}>
-                              <MdAdminPanelSettings /> Admin
+                           <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}>
+                              <BiWorld />
+                              {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
                            </ButtonComponent>
                         </QueueAnimate>
-                        {data.status !== Status.INACTIVE && (
-                           <QueueAnimate className="btns">
-                              <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}>
-                                 <BiWorld />
-                                 {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
-                              </ButtonComponent>
-                           </QueueAnimate>
-                        )}
-                     </div>
-                  )}
-               </div>
-
-               <div className="bottom">
-                  <div className="title">{data?.name}</div>
-                  <StyledStatus>{checkStatus()}</StyledStatus>
-               </div>
+                     )}
+                  </div>
+               )}
             </div>
-       
+
+            <div className="bottom">
+               <div className="title">{data?.name}</div>
+               <StyledStatus>{checkStatus()}</StyledStatus>
+            </div>
+         </div>
       </StoreCardStyle>
    );
 };
@@ -269,8 +273,8 @@ const StoreCardStyle = styled.div`
             object-fit: cover;
          }
       }
-      .img_par_padding{
-         padding:50px;
+      .img_par_padding {
+         padding: 50px;
       }
       .bottom {
          display: flex;
@@ -278,7 +282,8 @@ const StoreCardStyle = styled.div`
          gap: 5px;
          padding: 20px 25px;
          .title {
-            font-size: ${(props) => props.theme.fs5};
+            font-size: ${(props) => props.theme.fs4};
+            font-weight: ${(props) => props.theme.fontSemiBold};
             color: ${(props) => props.theme.textColor};
             padding-bottom: 5px;
          }

@@ -1,14 +1,13 @@
 import TextInput from 'components/Inputs/TextInput';
 import Button from 'components/library/Button';
-import { HeadTitle } from 'miscs/elements/Styles';
+import { HeadTitle } from 'utils/elements/Styles';
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
-import { useAuth } from 'hooks/useAuth';
+import { useAuth } from 'contexts/useAuth';
 import ThemeSettings from './ThemeSettings';
 // import { usePrompt } from 'miscs/useBlocker'
-import { validEmail, validPhoneNum } from 'miscs/setErroToInput';
-// import InputPassword from 'components/Inputs/InputPassword';
+import { validEmail, validPhoneNum } from 'utils/setErroToInput';
 import { useForm } from 'react-hook-form';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }

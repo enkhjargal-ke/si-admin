@@ -13,7 +13,7 @@ import { BlockQuote } from '@ckeditor/ckeditor5-block-quote';
 // import { TableOfContents } from '@ckeditor/ckeditor5-document-outline';
 import { Essentials } from '@ckeditor/ckeditor5-essentials';
 import { FontColor, FontSize } from '@ckeditor/ckeditor5-font'; //FontFamily , FontBackgroundColor
-import { Heading } from '@ckeditor/ckeditor5-heading';
+// import { Heading } from '@ckeditor/ckeditor5-heading';
 // import { Highlight } from '@ckeditor/ckeditor5-highlight';
 // import { HtmlEmbed } from '@ckeditor/ckeditor5-html-embed';
 import {
@@ -62,7 +62,7 @@ class Editor extends ClassicEditor {
 		FontColor,
 		// FontFamily,
 		FontSize,
-		Heading,
+		// Heading,
 		// Highlight,
 		// HtmlEmbed,
 		Image,
@@ -96,11 +96,11 @@ class Editor extends ClassicEditor {
 	public static override defaultConfig = {
 		toolbar: {
 			items: [
-				'heading',
-				'|',
+				// 'heading',
+				// '|',
 				'fontSize',
-				'fontFamily',
-				'fontBackgroundColor',
+				// 'fontFamily',
+				// 'fontBackgroundColor',
 				'fontColor',
 				'bold',
 				'blockQuote',
@@ -120,8 +120,8 @@ class Editor extends ClassicEditor {
 				// 'imageUpload',
 				'mediaEmbed',
 				'insertTable',
-				'htmlEmbed',
-				'highlight',
+				// 'htmlEmbed',
+				// 'highlight',
 				'removeFormat',
 				'undo',
 				'redo'

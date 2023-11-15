@@ -17,12 +17,12 @@ const WebList = ({ data, selected, navigate }) => {
             {data?.map((item, i) => {
                return (
                   <div
-                     onClick={() => Actions(`/webspaces/${item.id}`)}
+                     onClick={() => Actions(`/webspaces/${item.id}/mainsetting`)}
                      key={i}
                      className={`items ${item.id === selected.id ? `active` : ``}`}
                   >
                      <div className="image">
-                        <img src={item.renderData?.mainconfig?.thumbnail ?? '/placeholder.jpg'} alt="logo" />
+                        <img src={item.renderData?.mainconfig?.thumbnail ?? '/assets/images/placeholder_web.png'} alt="logo" />
                      </div>
                      <div className="mainsector">
                         <div className="title">{item.name}</div>
@@ -85,7 +85,7 @@ const StyledWebList = styled.div`
    }
    .weblist {
       max-height: 50dvh;
-      overflow-y: scroll;
+      overflow-y: auto;
       .items {
          cursor: pointer;
          padding: 10px 20px;

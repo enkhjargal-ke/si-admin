@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { InputStyle } from 'miscs/elements/Styles';
 import { Container } from './Style';
-import SetErrorToInput, { validPhoneNum } from 'miscs/setErroToInput';
-import InputPassword from 'components/Inputs/InputPassword';
-import TextInput from 'components/Inputs/TextInput';
-import messageAlert from 'miscs/MessageAlert';
-import Input from 'components/library/Input';
+import SetErrorToInput, { validPhoneNum } from 'utils/setErroToInput';
+import messageAlert from 'utils/MessageAlert';
+import { TextInput } from 'components/custom';
 import Button from 'components/library/Button';
 import styled from 'styled-components';
 import axios from 'axios';
@@ -78,7 +75,7 @@ const EnterNewPassword = ({ current }) => {
             label="Утасны дугаар"
             rules={{
                required: 'Утасны дугаараа оруулна уу',
-               ...validPhoneNum
+               ...validPhoneNum,
                // pattern: {
                //    value: /^[0-9]{8}$/,
                //    message: 'Утасны дугаар буруу байна!',
@@ -89,11 +86,12 @@ const EnterNewPassword = ({ current }) => {
             // error={errors.phoneNumber}
             placeholder="Утасны дугаар"
          />
-         
-         <InputPassword
+
+         <TextInput
             control={control}
             label="Шинэ нууц үг"
             name="password"
+            type="password"
             rules={{
                required: true,
                pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
@@ -101,10 +99,11 @@ const EnterNewPassword = ({ current }) => {
             placeholder="Нууц үг"
          />
 
-         <InputPassword
+         <TextInput
             control={control}
             name="passwordrepeat"
             label="Шинэ нууц үг давтах"
+            type="password"
             rules={{
                required: 'Нууц үгээ давтаж оруулна уу',
                validate: (value, { password }) => (value !== password ? 'Нууц үг адил биш байна' : null),
@@ -120,20 +119,17 @@ const EnterNewPassword = ({ current }) => {
 
 const SendCode = ({ setCurrent }) => {
    const {
-      register,
       handleSubmit,
-      formState: { errors },
-      setValue,
-      watch,
-      setError
+      control,
+      setError,
    } = useForm({ defaultValues: { phoneNumber: '' } });
    const [loading, setLoading] = useState(false);
 
-   const userInfo = watch();
+   // const userInfo = watch();
 
    const SendCode = async (data) => {
       setLoading(true);
-      let body = { username: data.phoneNumber }
+      let body = { username: data.phoneNumber?.toString() };
       try {
          const res = await axios.post(window.urls.auth + 'auth/start_reset_password', body);
          messageAlert(res.data.data);
@@ -149,24 +145,17 @@ const SendCode = ({ setCurrent }) => {
 
    return (
       <form onSubmit={handleSubmit(SendCode)}>
-         <InputStyle>
-            <div className="label">Утасны дугаараа оруулна уу</div>
-            
-            <Input
-               {...register('phoneNumber', {
-                  required: 'Утасны дугаараа оруулна уу',
-                  ...validPhoneNum
-               })}
-               value={userInfo?.phoneNumber}
-               status={errors.phoneNumber ? `error` : ``}
-               // status={errors.phoneNumber ? `error` : ``}
-               onChange={(el) => setValue(el.target.name, el.target.value)}
-               size="middle"
-               placeholder="Утасны дугаар"
-               type="number"
-            />
-            <div className="error_message">{errors.phoneNumber?.message}</div>
-         </InputStyle>
+         <TextInput
+            control={control}
+            label="Утасны дугаар"
+            name="phoneNumber"
+            type="number"
+            rules={{
+               required: true,
+               ...validPhoneNum,
+            }}
+            placeholder="Утасны дугаар"
+         />
 
          <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">
             Нэг удаагийн код авах

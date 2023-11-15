@@ -2,11 +2,10 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { PlusOutlined } from '@ant-design/icons';
 import Input from 'components/Inputs/TextInput';
-import request, { afterSuccess } from 'miscs/request';
+import { afterSuccess } from 'utils/request';
 import DeleteContent from 'components/DeleteContent';
-import messageAlert from 'miscs/MessageAlert';
 import { CheckSubmit } from './Index';
-import { useMutation } from '@tanstack/react-query';
+import { webAction } from 'pages/general/components/useQueryFn';
 import Button from 'components/library/Button';
 import { useForm, Controller } from 'react-hook-form';
 import styled from 'styled-components';
@@ -15,12 +14,12 @@ const initial = { key: '', value: '' };
 
 const SelectColor = ({ parentData, handle, selected }) => {
    const { storeid } = useParams();
-   const { mutate, isLoading } = useMutation({
-      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
+   const { mutate, isLoading } = webAction({
+      storeid: storeid,
+      method: 'put',
       onSuccess: (data) => {
-         handle(false);
-         messageAlert('Хүсэлт амжилттай');
          afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
+         handle(false);
       },
    });
 
@@ -61,7 +60,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
                         name="value"
                         control={control}
                         render={({ field }) => {
-                           return <input className="color_inp" type="color" {...field} />;
+                           return <input className="color_inp" type="color" {...field} />
                         }}
                      />
                      <Input
@@ -100,9 +99,9 @@ const SettingComp = styled.div`
             gap: 5px;
             .color_inp {
                cursor: pointer;
-               // border-radius: ;
-               height: 40px;
-               width: 40px;
+               border-radius: 50%;
+               height: 35px;
+               width: 35px;
                border: none;
                outline: none;
                padding: 0;
@@ -114,7 +113,9 @@ const SettingComp = styled.div`
             }
             .color_inp::-webkit-color-swatch {
                border: none;
-               border-radius: 10px;
+               height: 35px;
+               width: 35px;
+               border-radius: 50%;
             }
          }
       }

@@ -3,14 +3,15 @@ import { useForm } from 'react-hook-form';
 import TextInput from 'components/Inputs/TextInput';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
-import { actionTypes } from 'miscs/enums';
+import { actionTypes } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
-import SetErrorToInput from 'miscs/setErroToInput';
+import SetErrorToInput from 'utils/setErroToInput';
 import SelectComp, { Option } from 'components/Inputs/SelectInput';
 import ButtonComponent from 'components/library/Button';
 import DateInput from 'components/Inputs/DateInput';
-import { usePages } from '../pages/Index';
-import request, { afterSuccess } from 'miscs/request';
+// import { usePages } from '../pages/Index';
+import { getData } from 'utils/hooks/queriesWithTranlate';
+import request, { afterSuccess } from 'utils/request';
 
 const initial = { name: '', status: 'inactive', pages: ['*'], startDate: null, endDate: null };
 const selectOptions = [
@@ -19,11 +20,16 @@ const selectOptions = [
 ];
 
 const Action = ({ selected, handle }) => {
-   const { data: pagesData, isLoading } = usePages();
+   const { data: pagesData, isLoading } = getData();
    const { handleSubmit, control, setError, reset } = useForm({ defaultValues: initial });
-   const { mutate, isLoading:submitLoad } = useMutation({
+   const { mutate, isLoading: submitLoad } = useMutation({
       mutationFn: (body) =>
-         request({ mainUrl: window.urls.notification, url: `inapp/${selected.data.id??''}`, body: body, method: actionTypes[selected.type].method }),
+         request({
+            mainUrl: window.urls.notification,
+            url: `inapp/${selected.data.id ?? ''}`,
+            body: body,
+            method: actionTypes[selected.type].method,
+         }),
       onSuccess: (resdata) => {
          afterSuccess({
             id: 'inapp',
@@ -34,15 +40,15 @@ const Action = ({ selected, handle }) => {
          handle(false);
       },
       onError: (err) => {
-         SetErrorToInput(err, setError)
+         SetErrorToInput(err, setError);
       },
    });
 
-   useEffect(() =>{
-      if(selected?.type === "edit"){
-         reset(selected?.data)
+   useEffect(() => {
+      if (selected?.type === 'edit') {
+         reset(selected?.data);
       }
-   },[])
+   }, []);
 
    const submitHandle = (data) => {
       mutate({
@@ -62,7 +68,7 @@ const Action = ({ selected, handle }) => {
    };
 
    if (selected.type === 'delete') {
-      return <DeleteContent modal={handle} handle={()=>mutate({})} />;
+      return <DeleteContent modal={handle} handle={() => mutate({})} />;
    }
 
    // console.log(selected.type === "add", "------->")
@@ -78,7 +84,14 @@ const Action = ({ selected, handle }) => {
                   placeholder="Мэдэгдэлийн нэр"
                />
 
-               <SelectComp disabled={selected.type === "add"} name="status" label="Төлөв" control={control} allowClear={false} options={selectOptions} />
+               <SelectComp
+                  disabled={selected.type === 'add'}
+                  name="status"
+                  label="Төлөв"
+                  control={control}
+                  allowClear={false}
+                  options={selectOptions}
+               />
             </div>
 
             <SelectComp
@@ -112,8 +125,8 @@ const Action = ({ selected, handle }) => {
             </div>
 
             <div className="button_par">
-               <ButtonComponent loading={submitLoad} htmlType="submit" type="primary" icon={actionTypes[selected.type].icon}>
-                  {actionTypes[selected.type].button_text}
+               <ButtonComponent loading={submitLoad} htmlType="submit" type="primary" icon={actionTypes[selected.type]?.icon}>
+                  {actionTypes[selected.type]?.button_text}
                </ButtonComponent>
             </div>
          </form>

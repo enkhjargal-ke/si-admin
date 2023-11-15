@@ -7,3 +7,7 @@ useQuery - davhtsaj baigaa hook --ig 1 bolgo
 ##########
 
 1. mainConfig - deer refresh hiij butsaad baigaa error iig shalga
+
+
+### 
+user heseg deer aldaa garch baina

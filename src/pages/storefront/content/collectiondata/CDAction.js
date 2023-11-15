@@ -1,0 +1,281 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
+import messageAlert from 'utils/MessageAlert';
+import { WrapperBox, HeadTitle } from 'utils/elements/Styles';
+import { qKey } from 'utils/config/queryKeys';
+import { BsDatabaseUp } from 'react-icons/bs';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import request, { useReFetch } from 'utils/request';
+import { HiCheck, HiOutlineLockClosed } from 'react-icons/hi';
+import { useGetCT } from 'utils/hooks/useQueries';
+import { HtmlToText } from 'utils/CellRenders';
+import CD from 'pages/storefront/content/components/assets/CD';
+import Button from 'components/library/Button';
+import { saveType, saveTypeAsset } from 'utils/config/enums';
+import { useForm } from 'react-hook-form';
+import Status from './Status';
+
+//** 1. state changes sonsdogoo boliul, 2. 1egneend oruul, 3. medeelel hadgalaad neeltteigeer ni butsdag bol
+
+const _blank = ['', null, 'null', undefined, 'undefined'];
+
+const addType = (data, field, state) => {
+   let obj = {};
+   const found = data?._source?.fields?.find((item) => item.key === field);
+   if (found?.type === 'richtext') {
+      obj['text'] = HtmlToText(state[field]);
+   }
+   if(found?.type === 'float'){
+      obj['text'] = state[field]?.toString()
+   }
+
+   return { ...found, value: { [found?.type]: state[field], ...obj } };
+};
+
+const CDAction = () => {
+   const navigate = useNavigate();
+   const { handle, typeid } = useParams();
+   const isNew = handle === 'new'
+   const [ seo, setSeo ] = useState({ title:null, description:null, media:null })
+   
+   // const [ fxHead, setFxHead ] = useState(false)
+   const { register, watch, formState: { errors }, setValue, reset } = useForm();
+
+   const state = watch();
+
+   const { isLoading, mutate } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/collection/cd/${!isNew ? `updateCd` : `createCd`}`,
+            body: body,
+            method: !isNew ? 'put' : 'post',
+         }),
+   });
+
+   const { data, isFetched } = useGetCT({ qId:typeid })
+
+   const {
+      data: collectiondata,
+      isRefetching,
+      isSuccess,
+      refetch
+   } = useQuery({
+      queryKey: [qKey.cd, handle],
+      enabled: !isNew && isFetched,
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/collection/cd/getCd`,
+            method: 'post',
+            body: { _id: handle },
+         })
+   });
+
+   useEffect(() =>{
+      const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
+      if(isNew) return reset(final);
+      let seoObj = collectiondata?._source?.seo
+
+      if(seoObj){
+         Object.keys(seoObj).forEach(item=> seoObj[item] === '' || !seoObj[item] ? delete seoObj[item] : item)
+         setSeo(prev=>({ ...prev, ...seoObj }))
+      }
+      let object = final;
+      collectiondata?._source?.data?.filter(items=>!!Object.keys(final).find(item=>item === items.key))?.forEach((el) => (object[el.key] = el.value[el.type]));
+      reset(object);
+   },[isSuccess])
+
+   const clickHandle = ({ _status }) => {
+      let bodyData = Object.keys(state)
+         .map((item) => addType(data, item, state))
+         .filter((item) => !_blank.includes(item.value[item.type]));
+         // .filter((item) => item !== '__default')
+         // .filter((item) => filterArr(item)) // rich text only image deer ajillahgui baisan
+
+      if (bodyData?.length > 0) {
+         // useLoading(true);
+         let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData, seo:seo }; // when create
+         if (!isNew) {
+            // when update
+            body = { _id: collectiondata?._id, status: body.status, cd: body };
+         }
+         mutate(body, {
+            onSuccess: () => {
+               useReFetch(qKey.cd, typeid);
+               useReFetch('cdcategory', typeid);
+               // navigate(-1)
+               // navigate(`/webspaces/${storeid}/collectiondata/${typeid}/${res._id}`);
+               if (_status) {
+                  refetch();
+               } else {
+                  navigate(-1);
+               }
+            },
+            // onSettled: () => useLoading(false),
+         });
+      } else {
+         messageAlert('Мэдээлэл оруулаагүй байна', 'error');
+      }
+   };
+
+   const setChange = (name, data, type) => {
+      setValue(name, type === 'date' ? data?.$d : data);
+   };
+
+   // console.log(state, "------>")
+   // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
+   return (
+      <Container>
+         {/* <FixedHead fixed={false}> */}
+            {/* <div onClick={() => navigate(-1)} className="back_head">
+               <MdOutlineKeyboardBackspace /> Буцах
+            </div> */}
+
+            <HeadTitle className='main_head'>
+               <div className="text">Мэдээлэл</div>
+               <div className="addition">
+                  
+                  {collectiondata?._source && (
+                     <Button
+                        icon={collectiondata?._source?.status === saveType.draft ? <HiOutlineLockClosed />  : <HiCheck /> }
+                        onClick={() =>
+                           clickHandle({ _status: collectiondata?._source?.status === saveType.draft ? saveType.published : saveType.draft })
+                        }
+                        style={
+                           collectiondata?._source?.status === saveType.draft ? {} 
+                           :{color:`#328048`, borderColor:`#c6f0c2`, backgroundColor:`#eafbe8`}
+                        }
+                        loading={isLoading}
+                        ghost
+                     >
+                        {saveTypeAsset?.[collectiondata?._source?.status]?.statusText}
+                     </Button>
+                  )}
+
+                  <Button icon={<BsDatabaseUp />} loading={isLoading || isRefetching} onClick={clickHandle}>
+                     Хадгалах
+                  </Button>
+                  {/* disabled={!change} */}
+               </div>
+            </HeadTitle>
+         {/* </FixedHead> */}
+        
+         
+         <div className="parents">
+            <WrapperBox padding="25px" className="wrap_box">
+               {data?._source?.fields.map((el, ind) => {
+                  const Find = Object.keys(CD).find((item) => item === el.type);
+                  if (!Find) return null;
+                  const Final = CD[Find];
+                  return (
+                     <React.Fragment key={ind}>
+                        {el.type === 'richtext' ? (
+                           <Final.Component
+                              value={state?.[el.key]}
+                              setChange={setChange}
+                              label={el.label}
+                              name={el.key}
+                           />
+                        ) : (
+                           <div className="rows">
+                              <Final.Component
+                                 register={register(el.key, { required: false })}
+                                 onChange={setChange}
+                                 label={el.label}
+                                 error={errors[el.key]}
+                                 value={state[el.key]??''}
+                                 type={el.type}
+                                 // defaultValue={el.type === "date"  ? state[el.label]}
+                              />
+                           </div>
+                        )}
+                     </React.Fragment>
+                  );
+               })}
+            </WrapperBox>
+            <Status data={collectiondata} seo={seo} setSeo={setSeo} ct={data} />
+         </div>
+      </Container>
+   );
+};
+
+export default CDAction;
+
+// const FixedHead = styled.div`
+//    transition:all 0.3s ease;
+//    ${props=>props.fixed?`
+//       display:flex;
+//       align-items:center;
+//       gap:30px;
+//       position:sticky;
+//       top:2px;
+//       z-index:100;
+//       background-color:${props.theme.boxBackground};
+//       box-shadow: 0 2px 12px -4px ${props.theme.lightTextColor};
+//       padding:12px 20px;
+//       border-radius:8px;
+//       .back_head{
+//          padding-top:0 !important;
+//       }
+//       .main_head{
+//          padding:0px;
+//          width:100%;
+//          .text {
+//             font-size: 1.4rem;
+//          }
+//       }
+//    `:``}
+// `
+
+const Container = styled.div`
+   margin-bottom: 200px;
+   .ant-btn-background-ghost {
+      background-color: ${(props) => props.theme.lightMainColor};
+   }
+   .main_head{
+         padding:10px 0px;
+         padding-bottom:30px;
+         .text {
+            font-size: 2rem;
+         }
+      }
+   }
+   .parents{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 25px;
+      .wrap_box {
+         grid-column: span 9 / auto;
+         max-width: 100%;
+         display: flex;
+         flex-wrap: wrap;
+         gap: 25px;
+         .rows {
+            // width: calc(50% - 25px);
+            width: 50%;
+            .ant-select{
+               width:100% !important;
+            }
+         }
+      }
+   }
+   
+   // .back_head {
+   //    padding-top: 15px;
+   //    display: flex;
+   //    align-items: center;
+   //    gap: 10px;
+   //    color: ${(props) => props.theme.mainColor};
+   //    cursor: pointer;
+   //    &:hover {
+   //       opacity: 0.8;
+   //    }
+   //    svg {
+   //       font-size: 25px;
+   //    }
+   //    font-size: 15px;
+   //    font-weight:  ${props=>props.theme.fontSemiBold};
+   // }
+`;

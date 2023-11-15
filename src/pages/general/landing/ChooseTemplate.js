@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import ButtonComponent from 'components/library/Button';
-import { QueueAnimate } from 'components/custom/miscs/Animated';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import request, { useReFetch } from 'miscs/request';
+import request, { useReFetch } from 'utils/request';
 import styled from 'styled-components';
-import Loading from 'miscs/Loading';
+import { Loading, QueueAnimate } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
@@ -60,14 +59,14 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                         <RxExternalLink />
                         Web Builder
                      </ButtonComponent>
-                     <ButtonComponent size="large" onClick={() => navigate(`webspaces/${data.id}`)} >
+                     <ButtonComponent size="large" onClick={() => navigate(`webspaces/${data.id}/mainsetting`)} >
                         <MdAdminPanelSettings /> Admin
                      </ButtonComponent>
                   </div>
                </div>
                <div className="personal">
                   <div className="btns template">
-                     <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/temp/BLOG.png`} alt="zurag" />
+                     <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/assets/images/placeholder_web.png`} alt="zurag" />
                      <ButtonComponent size="large" onClick={() => window.open(`https://${data?.domain}.siro.com`, '_blank')} style={{ width:'180px' }}>
                         <BiWorld />
                         {/* {data?.domain?.slice(-10)?.replace('.siro', '...siro')} */}
@@ -82,7 +81,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   return (
                      <div key={i} className="items">
                         <div className="img_par">
-                           <img src={item.type ==="BLANK"?`/placeholder.jpg`:`/temp/${item.type}.png`} alt="zurag" />
+                           <img src={item.type ==="BLANK"?`/assets/images/placeholder_web.png`:`/temp/${item.type}.png`} alt="zurag" />
                            <div className="btns">
                               <ButtonComponent loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
                                  Сонгох

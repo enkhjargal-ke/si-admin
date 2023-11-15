@@ -1,62 +1,38 @@
 import React, { forwardRef } from 'react';
 import * as Select from '@radix-ui/react-select';
 import styled, { keyframes } from 'styled-components';
-import { DownArrow } from './assets/svgs';
-import groupBy from 'miscs/GroupBy';
-// import { styled } from '@stitches/react';
-// import { violet, mauve, blackA } from '@radix-ui/colors';
-// import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@radix-ui/react-icons';
+import { DownArrow, CheckOnly } from './assets/svgs';
 
-const SelectComponent = forwardRef(({ options, disabled, trigger, isGroup, ...props }, forwardRef) => {
-   let isGroped = {};
-   if (isGroup) {
-      isGroped = groupBy(options, 'group');
-   }
-
+const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName = '', ...props }, forwardRef) => {
+   // saijruulaad buh gazar ashigla
    return (
-      <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value} onValueChange={props.onValueChange}>
-         <SelectTrigger aria-label="Food">
-            {trigger ?? (
-               <>
-                  <Select.Value placeholder="Сонго..." />
-                  <SelectIcon>
-                     <DownArrow />
-                  </SelectIcon>
-               </>
-            )}
-         </SelectTrigger>
-
+      <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value} onValueChange={props.onChange}>
+         {trigger ? (
+            <Select.SelectTrigger asChild>
+               <div>{trigger}</div>
+            </Select.SelectTrigger>
+         ) : (
+            <SelectTrigger className={triggerClassName}>
+               <Select.Value placeholder="Сонго..." />
+               <SelectIcon>
+                  <DownArrow />
+               </SelectIcon>
+            </SelectTrigger>
+         )}
          <Select.Portal>
-            <SelectContent position="popper" sideOffset={5} ref={forwardRef}>
+            <SelectContent position="popper" sideOffset={6} ref={forwardRef}>
                <Select.ScrollUpButton />
                <ScrollButtonStyles>
                   <DownArrow />
                </ScrollButtonStyles>
                <SelectViewport>
-                  {isGroup
-                     ? isGroped.keys?.map((item, index) => {
-                          return (
-                             <React.Fragment key={index}>
-                                <SelectSeparator />
-                                <Select.Group>
-                                   {isGroped?.group[item]?.map((el, ind) => {
-                                      return (
-                                         <SelectItem key={ind} disabled={el.disabled} value={el.value}>
-                                            {el.label}
-                                         </SelectItem>
-                                      );
-                                   })}
-                                </Select.Group>
-                             </React.Fragment>
-                          );
-                       })
-                     : options?.map((el, ind) => {
-                          return (
-                             <SelectItem key={ind} disabled={el.disabled} value={el.value}>
-                                {el.label}
-                             </SelectItem>
-                          );
-                       })}
+                  {options?.map((el, ind) => {
+                     return (
+                        <Option key={ind} disabled={el.disabled} value={el.value}>
+                           {el.label??el.value}
+                        </Option>
+                     );
+                  })}
                </SelectViewport>
                <ScrollButtonStyles2>
                   <DownArrow />
@@ -67,17 +43,16 @@ const SelectComponent = forwardRef(({ options, disabled, trigger, isGroup, ...pr
    );
 });
 
-SelectComponent.displayName = 'SelectComponent';
-export default SelectComponent;
+SelectInput.displayName = 'SelectInput';
+export default SelectInput;
 
-const SelectItem = ({ children, ...props }) => {
+export const Option = ({ children, ...props }) => {
    return (
       <StyledItem {...props}>
-         {/* {children} */}
-         <Select.ItemText>{children}</Select.ItemText>
-         {/* <StyledItemIndicator>
+         <StyledItemIndicator>
             <CheckOnly />
-         </StyledItemIndicator> */}
+         </StyledItemIndicator>
+         <Select.ItemText>{children}</Select.ItemText>
       </StyledItem>
    );
 };
@@ -98,26 +73,27 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    display: flex;
    align-items: center;
    justify-content: space-between;
-   border-radius: 5px;
-   padding: 0px 6px 0px 0px;
-   line-height: 1;
-   height: 42px;
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   border-radius: ${(props) => props.theme.halfBorderRadius};
+   padding:8px;
+   height: 36px;
    gap: 8px;
-   background-color: white;
+   background-color: ${(props) => props.theme.boxBackground};
    color: ${(props) => props.theme.lightTextColor};
-   font-weight: ${props=>props.theme.fontSemiBold};
+   font-size:${(props) => props.theme.fs2};
+   font-weight: ${(props) => props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
    width: fit-content;
-   max-width: 250px;
-   width: 250px;
+   width:100%:
    overflow: hidden;
    svg {
       fill: ${(props) => props.theme.lightTextColor};
    }
    &:hover {
-      background-color: ${(props) => props.theme.inputBackground};
+      background-color: ${(props) => props.theme.lightMainColor};
    }
    &:focus {
+      border:none;
       box-shadow: 0 0 0 1px black;
    }
    &[data-placeholder] {
@@ -140,16 +116,24 @@ const contentClose = keyframes`
 
 const SelectContent = styled(Select.Content)`
    overflow: hidden;
-   background-color: white;
-   border-radius: 6px;
+   background-color: ${(props) => props.theme.boxBackground};
+   border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
    animation-duration: 200ms;
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-   opacity: 1;
+   // opacity: 1;
+   z-index:1003;
    width: var(--radix-select-trigger-width);
    max-height: var(--radix-select-content-available-height);
    transform: scale(1);
    will-change: transform, opacity;
+   .grouptitle {
+      background-color: ${(props) => props.theme.inputBackground};
+      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+      border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+      padding: 10px;
+      color: ${(props) => props.theme.lightTextColor};
+   }
    &[data-state='open'] {
       animation-name: ${contentShow};
    }
@@ -165,10 +149,12 @@ const SelectViewport = styled(Select.Viewport)`
 const StyledItem = styled(Select.Item)`
    line-height: 1;
    color: ${(props) => props.theme.textColor};
+   font-size: ${(props) => props.theme.fs2};
    border-radius: 3px;
    display: flex;
    align-items: center;
-   padding: 5px 0px;
+   padding: 10px 0px;
+   padding-left: 30px;
    max-width: 100%;
    position: relative;
    cursor: pointer;
@@ -178,31 +164,34 @@ const StyledItem = styled(Select.Item)`
       pointer-events: none;
    }
    &[data-state='checked'] {
-      background-color: ${(props) => props.theme.inputBackground};
+      background-color: ${(props) => props.theme.lightMainColor};
+   }
+   &:hover{
+      background-color: ${(props) => props.theme.lightMainColor};
    }
    &[data-highlighted] {
       outline: none;
-      background-color: ${(props) => props.theme.inputBackground};
+      background-color: ${(props) => props.theme.lightMainColor};
    }
 `;
 
-const SelectSeparator = styled(Select.Separator)`
-   height: 1px;
-   margin: 6px 0px;
-   background-color: ${(props) => props.theme.sectionBorderColor};
-`;
-
-// const StyledItemIndicator = styled(Select.ItemIndicator)`
-//    position: absolute;
-//    left: 0;
-//    width: 25px;
-//    display: inline-flex;
-//    align-items: center;
-//    justify-content: center;
-//    svg {
-//       color: ${(props) => props.theme.textColor};
-//    }
+// const SelectSeparator = styled(Select.Separator)`
+//    height: 1px;
+//    margin: 6px 0px;
+//    background-color: ${(props) => props.theme.sectionBorderColor};
 // `;
+
+const StyledItemIndicator = styled(Select.ItemIndicator)`
+   position: absolute;
+   left: 0;
+   width: 25px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   svg {
+      fill: ${(props) => props.theme.mainColor};
+   }
+`;
 
 const ScrollButtonStyles = styled(Select.ScrollUpButton)`
    display: flex;

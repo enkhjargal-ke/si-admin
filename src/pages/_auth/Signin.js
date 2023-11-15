@@ -1,18 +1,17 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { useAuth } from 'hooks/useAuth';
+import { useAuth } from 'contexts/useAuth';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Siro } from '../../components/svgs'; //Signins
+import { Siro } from 'components/svgs/menu'; //Signins
 import { Container, Addition } from './Style';
 import { useForm } from 'react-hook-form';
 import Button from 'components/library/Button';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import Confirm from './Confirm';
-import { validPhoneNum } from 'miscs/setErroToInput';
-import { ButtonStyle } from 'miscs/elements/Styles';
+import { validPhoneNum } from 'utils/setErroToInput';
+import { ButtonStyle } from 'utils/elements/Styles';
 import TextInput from 'components/Inputs/TextInput';
-import InputPassword from 'components/Inputs/InputPassword';
 
 const SigninPage = () => {
    const [openModal, setOpenModal] = useState(false);
@@ -20,16 +19,16 @@ const SigninPage = () => {
    const auth = useAuth();
    const navigate = useNavigate();
 
-   const { handleSubmit, control, watch } = useForm({
+   const { handleSubmit, control, watch, setError } = useForm({
       defaultValues: { username: '', password: '' },
-      mode: 'all',
+      mode:"onChange"
    });
 
    const userInfo = watch();
 
    const userHandle = async (data) => {
       setLoading(true);
-      const { success, message, type } = await auth.signIn(data.username, data.password);
+      const { success, message, type } = await auth.signIn(data.username?.toString(), data.password);
       if (success) {
          messageAlert('Амжилттай нэвтэрлээ');
          navigate('/');
@@ -44,8 +43,12 @@ const SigninPage = () => {
             messageAlert(message, 'error');
             setOpenModal(true);
          } else {
-            // reset({ username: userInfo.username, password: '' })
-            messageAlert(message, 'error');
+            if(message === "User does not exist."){
+               messageAlert("Бүртгэлгүй хэрэглэгч байна!", 'error');
+               setError('username', { message:'Дугаар дээр бүртгэл олдсонгүй' })
+            }else{
+               messageAlert(message, 'error');
+            }
          }
       }
       setLoading(false);
@@ -73,24 +76,38 @@ const SigninPage = () => {
 
                   <TextInput
                      control={control}
-                     tooltip="Бүртгэлтэй утасны дугаараар нэвтэрнэ"
+                     // tooltip="Бүртгэлтэй утасны дугаараар нэвтэрнэ"
                      name="username"
                      rules={{
                         required: 'Нэвтрэх нэр',
                         ...validPhoneNum,
                      }}
+                     sizes="lg"
                      type="number"
+                     // label="Нэврэх нэр"
                      placeholder="Утасны дугаар"
                   />
 
-                  <InputPassword
+                  <TextInput
+                     control={control}
+                     name="password"
+                     sizes="lg"
+                     rules={{
+                        required: 'Нууц үгээ оруулна уу'
+                     }}
+                     type="password"
+                     placeholder="Нууц үг"
+                  />
+
+                  {/* <InputPassword
                      control={control}
                      name="password"
                      rules={{
                         required: 'Нууц үгээ оруулна уу'
                      }}
                      placeholder="Нууц үг"
-                  />
+                  /> */}
+                  
                   <Text><Link to="/changepassword">Нууц үг мартсан</Link></Text>
                   <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">
                      Нэвтрэх

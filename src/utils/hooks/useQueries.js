@@ -1,0 +1,23 @@
+import request from "utils/request";
+import { qKey } from "utils/config/queryKeys";
+import { useQuery } from "@tanstack/react-query";
+
+export const useGetCT = ({ qId = null, options }) =>{
+    const { data = {}, isLoading, isFetched, isSuccess } = useQuery({
+        queryKey: [qKey.ct, qId],
+        queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/collection/ct/getCt`, method: 'post', body: { _id: qId } }),
+        ...options
+    });
+
+    return { data, isLoading, isFetched, isSuccess }
+}
+
+export const useGetFT = ({ qId = null, options }) =>{
+    const { isLoading, data } = useQuery({
+        queryKey: [qKey.ft, qId],
+        queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/form?id=${qId}`, }),
+        ...options
+     });
+
+    return { isLoading, data }
+}

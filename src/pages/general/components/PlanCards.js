@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { BiCheck } from 'react-icons/bi';
-import Loading from 'miscs/Loading';
+import { Loading } from 'components/custom';
 import ButtonComponent from 'components/library/Button';
 
 const colors = {

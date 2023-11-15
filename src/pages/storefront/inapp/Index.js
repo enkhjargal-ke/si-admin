@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import Header from 'components/layouts/Header';
 import ModalComp from 'components/library/Modal';
 import Action from './Action';
-import { StyleStatus } from '../CollectionType/components/Status';
+import { StyleStatus } from '../content/components/Status';
 import { useQuery } from '@tanstack/react-query';
 import TableComponent from 'components/Table';
-import request from 'miscs/request';
+import request from 'utils/request';
 import styled from 'styled-components';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
@@ -44,24 +44,20 @@ const Items = {
       {
          title: 'Мэдэгдэлийн нэр',
          dataIndex: 'name',
-         key: 'name',
       },
       {
          title: 'Эхлэх огноо',
          dataIndex: 'startDate',
-         key: 'startDate',
          render: (item) => item?.slice(0, 10),
       },
       {
          title: 'Дуусах огноо',
          dataIndex: 'endDate',
-         key: 'endDate',
          render: (item) => item?.slice(0, 10),
       },
       {
          title: 'Төлөв',
          dataIndex: 'pages',
-         key: 'pages',
          columnWidth:20,
          render: (item) => {
             if (!item) return;
@@ -99,7 +95,6 @@ const Items = {
       {
          title: 'Төлөв',
          dataIndex: 'status',
-         key: 'status',
          render: (item) => StatusComponent({ item }),
       },
    ],

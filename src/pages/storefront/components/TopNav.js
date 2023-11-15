@@ -2,14 +2,14 @@ import React from 'react'
 import styled from 'styled-components'
 // import { useParams } from 'react-router-dom'
 import { BiSearch } from "react-icons/bi"
-import { NameLetter } from "components/layouts/LeftMenu"
-import { useAuth } from 'hooks/useAuth'
+// import { NameLetter } from "components/layouts/LeftMenu"
+// import { useAuth } from 'contexts/useAuth'
 import { IoNotificationsOutline } from "react-icons/io5"
-import { Link } from 'react-router-dom'
+// import { Link } from 'react-router-dom'
 
 const TopNav = () => {
     //   let { storeid } = useParams();
-    const { user } = useAuth();
+    // const { user } = useAuth();
 
     return (
         <Container>

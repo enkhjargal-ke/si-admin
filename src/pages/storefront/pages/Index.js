@@ -1,22 +1,17 @@
 import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import request from 'miscs/request';
+import { getData } from 'utils/hooks/queriesWithTranlate';
 import Header from 'components/layouts/Header';
 import TableComponent from 'components/Table';
+import { mKey } from 'utils/config/queryKeys';
 import ModalComp from 'components/library/Modal';
-import PagesList from './PagesList';
-import { BiDuplicate } from "react-icons/bi"
+import PageActions from './PageActions';
+import { BiDuplicate } from 'react-icons/bi';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
-export const usePages = () =>{
-   const { isLoading, data = [] } = useQuery({ queryKey: ['page'], queryFn: () => request({ url: `page` }) });
-   return { isLoading, data }
-}
-
 const Index = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data = [] } = usePages()
+   const { isLoading, data = [] } = getData({ qKey:mKey.pages });
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
@@ -25,9 +20,19 @@ const Index = (props) => {
    return (
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
-         <TableComponent isLoading={isLoading} data={data} TableData={Items} handle={handle} additionbtn={({data}) => <div onClick={() => handle(true, 'copy', data)} className='action'><BiDuplicate /></div>} />
-         <ModalComp title={props.name} open={selectData.isOpen} footer={null} onCancel={() => setSelectData({ isOpen: false })}>
-            <PagesList handle={handle} selected={selectData} />
+         <TableComponent
+            isLoading={isLoading}
+            data={data}
+            TableData={Items}
+            handle={handle}
+            additionbtn={({ data }) => (
+               <div onClick={() => handle(true, 'copy', data)} className="action">
+                  <BiDuplicate />
+               </div>
+            )}
+         />
+         <ModalComp title={props.name} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
+            <PageActions handle={handle} selected={selectData} />
          </ModalComp>
       </>
    );

@@ -1,34 +1,28 @@
 import styled from 'styled-components';
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import request, { afterSuccess } from 'miscs/request';
+import { afterSuccess } from 'utils/request';
 import Button from 'components/library/Button';
 import { useForm } from 'react-hook-form';
 import TextInput from 'components/Inputs/TextInput';
-import messageAlert from 'miscs/MessageAlert';
 import { PlusOutlined } from '@ant-design/icons';
-import { useMutation } from '@tanstack/react-query';
-import MediaInp from 'pages/storefront/CollectionType/components/MediaInp';
+import { webAction } from 'pages/general/components/useQueryFn';
+import MediaInp from 'pages/storefront/content/components/MediaInp';
 
 const initial = { title: '', description: '', thumbnail: '', thumbnail_sm: '' };
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams();
-   const { mutate, isLoading } = useMutation({
-      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
+
+   const { mutate, isLoading } = webAction({
+      storeid: storeid,
+      method: 'put',
       onSuccess: (data) => {
-         messageAlert('Хүсэлт амжилттай');
          afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
-         setCurrent('color')
+         setCurrent('color');
       },
    });
-   const {
-      handleSubmit,
-      control,
-      reset,
-      // formState: { errors },
-      setValue,
-      watch,
-   } = useForm({
+
+   const { handleSubmit, control, reset, setValue, watch } = useForm({
       defaultValues: initial,
    });
 
@@ -58,17 +52,8 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                rules={{ required: 'Вэбийн гарчиг' }}
                control={control}
                placeholder="example.com"
-               // value={info?.title}
-               // error={errors.title}
             />
-            <TextInput
-               label="Вэбийн тайлбар"
-               name="description"
-               rules={{ required: 'Вэбийн тайлбар' }}
-               control={control}
-               // value={info?.description}
-               // error={errors.description}
-            />
+            <TextInput label="Вэбийн тайлбар" name="description" rules={{ required: 'Вэбийн тайлбар' }} control={control} />
          </form>
          <div className="handle_body">
             <div className="image_par">
@@ -80,11 +65,11 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                   onChange={onChange}
                />
             </div>
-            <div className="image_par">
+            <div className="image_par image_par_half">
                <MediaInp
                   register={{ name: 'thumbnail_sm' }}
                   label="Жижиг зураг"
-                  width={'100%'}
+                  width={'60%'}
                   value={{ url: info.thumbnail_sm }}
                   onChange={onChange}
                />
@@ -106,13 +91,11 @@ const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-   padding: 30px 50px;
+   padding: 30px 90px;
    .handle_body {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 40px;
-      .image_par {
-         width: 100%;
-      }
    }
    .button_par {
       padding: 50px 0px 10px 0px;

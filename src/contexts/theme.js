@@ -6,7 +6,7 @@ import { ConfigProvider, theme } from 'antd';
 import 'dayjs/locale/mn';
 import mnMN from 'antd/lib/locale/mn_MN';
 import { ThemeProvider } from 'styled-components';
-import { getThemeSettings, getToastSettings, GlobalStyles } from 'miscs/themeSettings';
+import { getThemeSettings, getToastSettings, GlobalStyles } from 'utils/config/themeSettings';
 import { Toaster } from 'sonner'
 
 const { darkAlgorithm, defaultAlgorithm  } = theme;

@@ -1,36 +1,66 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { useParams, NavLink, useLocation, useNavigate } from 'react-router-dom';
-// import Ripple from 'components/custom/miscs/Ripple';
-import { getWeb } from 'pages/general/components/useQueryFn';
+import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { getWeb, getWebList } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-// import groupBy from 'miscs/GroupBy';
 import ButtonComponent from 'components/library/Button';
-import { Star } from 'components/svgs';
+import { useAuth } from 'contexts/useAuth';
+import { Star } from 'components/svgs/menu';
 import SubMenu from './SubMenu';
+// import useSearchParams from 'utils/hooks/CustomSearchParams';
+import { MdKeyboardArrowDown } from 'react-icons/md';
+import WebList from './components/WebList';
+import { Skeleton, Popover } from 'components/custom';
+import UserPopUp from './components/UserPopup';
+import NameLetter from './components/NameLetter';
 
-
-const LeftMenu = ({ menuData }) => {
+const LeftMenu = ({ menuData, hideMenu }) => {
+   const { pathname } = useLocation();
    const navigate = useNavigate();
+   const { user } = useAuth();
    const { storeid } = useParams();
-   const { webData } = getWeb({ storeid });
+   const { data:webData, isLoading } = getWeb({ storeid });
+   const { data: webs = [] } = getWebList();
 
    return (
-      <Container >
+      <Container hidden={hideMenu}>
          <div className="left_menu">
-            <div className="top">
+            <div className="menu_header">
+               <div className="logo_parent" onClick={() => navigate('/')}>
+                  <img src="/img/siro.svg" />
+               </div>
+               <Popover align="start" side="right" sideOffset={10} content={<WebList navigate={navigate} data={webs} selected={webData} />}>
+                  <div className="webselect">
+                     {isLoading ? <Skeleton width="80px" height="18px" /> : webData.name}
+                     <MdKeyboardArrowDown />
+                  </div>
+               </Popover>
+            </div>
+
+            <div className="menu_sector">
                <div className="menu">
                   <div className="menu_parent">
-                     {menuData?.filter(item=>!item.hide).map((El, ind) => {
-                        return (
-                           <MenuItems Data={El} key={ind} storeid={storeid} />
-                        )
-                     })}
+                     {menuData
+                        // ?.filter((item) => !item.hide)
+                        .map((El, ind) => {
+                           return <MenuItems Data={El} key={ind} storeid={storeid} pathname={pathname} />;
+                        })}
                   </div>
                </div>
             </div>
+
             <div className="bottom">
-               <div className="plans">
+               <Popover sideOffset={25} side="right" content={<UserPopUp data={user} />}>
+                  <div data-state={pathname.includes('profile')} className="bottom_items user_parent">
+                     <NameLetter data={user} />
+                     <div className="more_info">
+                        <div className="one_line name">{user?.firstName}</div>
+                        <div className="one_line mail">{user?.email}</div>
+                     </div>
+                  </div>
+               </Popover>
+
+               <div className="bottom_items plans">
                   <div className="info">
                      <Star />
                      <span className="one_line">{webData?.plan?.name}</span>
@@ -47,60 +77,68 @@ const LeftMenu = ({ menuData }) => {
 
 export default LeftMenu;
 
-const MenuItems = ({ Data, storeid }) => {
-   const subRef = useRef()
-   const [ isActive, setIsActive ] = useState(false)
-   const location = useLocation();
-   const activeCollection = location.pathname.includes('collectiondata') && Data.path === 'collectiontype';
-   const activeForm = location.pathname.includes('formdata') && Data.path === 'formtype';
+const MenuItems = ({ Data, storeid, pathname }) => {
+   const subRef = useRef();
+   const navRef = useRef();
+   const [isActive, setIsActive] = useState(false);
+   const withChild = !!Data.subMenu;
 
-   const activeAction = (active) => {
-      setIsActive(active || activeCollection || activeForm)
-      return `menu_item ${active || activeCollection || activeForm ? 'active_item' : ''}`
-   }
+   useEffect(() => {
+      if (!navRef?.current?.className.includes('active_item')) {
+         setIsActive(false);
+         return
+      }
+   }, [pathname]);
 
-   if (Data.name === 'Хянах самбар') return;
+   const navClick = () => {
+      setIsActive((prev) => (withChild ? !prev : true));
+   };
 
    return (
-      <StyledMenu isActive={isActive && !!Data.subMenu}>
+      <StyledMenu isActive={isActive && !!withChild}>
          <NavLink
-            to={`/webspaces/${storeid}/${Data.path}`}
-            className={({ isActive }) => activeAction(isActive) }
+            to={`/webspaces/${storeid}/${Data.path.replace('/*', '')}`}
+            className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
+            ref={navRef}
+            onClick={() => navClick()}
             // end={Data.path === '' ? true : false}
+            end={false}
          >
             <Data.icon className="basic_icon" />
             <span className="text">{Data.name}</span>
-            {Data.subMenu && (
+            {withChild && (
                <div className="arrow_icon">
                   <MdOutlineKeyboardArrowRight />
                </div>
             )}
             {/* <Ripple /> */}
          </NavLink>
-         {Data.subMenu && <StyledSub active={isActive} height={subRef?.current?.offsetHeight}>
-            <div className="collapse">
-               <SubMenu subRef={subRef} data={Data} />
-            </div>
-         </StyledSub>}
+         {withChild && (
+            <StyledSub active={isActive} height={subRef?.current?.offsetHeight}>
+               <div className="collapse">
+                  <SubMenu subRef={subRef} data={Data} />
+               </div>
+            </StyledSub>
+         )}
       </StyledMenu>
    );
 };
 
 const StyledSub = styled.div`
-   transition:height 0.3s ease;
-   overflow:hidden;
-   padding: ${props=>props.active?`6px 10px`:`0`};
-   height: ${props=>props.active?`calc(${props.height}px + 16px)`:`0px` };
-   .collapse{
-      transition:opacity 0.4s ease;
-      opacity:${props=>props.active?`1`:`0`};
+   transition: height 0.3s ease;
+   overflow: hidden;
+   padding: ${(props) => (props.active ? `6px 10px` : `0`)};
+   height: ${(props) => (props.active ? `calc(${props.height}px + 16px)` : `0px`)};
+   .collapse {
+      transition: opacity 0.4s ease;
+      opacity: ${(props) => (props.active ? `1` : `0`)};
    }
-`
+`;
 
 const StyledMenu = styled.div`
-   padding:4px;
+   padding: 4px;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   background-color:${props=>props.isActive?props.theme.bgHover2:``};
+   background-color: ${(props) => (props.isActive ? props.theme.bgHover : ``)};
    .menu_item {
       position: relative;
       overflow: hidden;
@@ -108,25 +146,27 @@ const StyledMenu = styled.div`
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 10px;
+      padding: 9px 10px;
       cursor: pointer;
       svg {
          fill: ${(props) => props.theme.lightTextColor};
       }
       .basic_icon {
-         width: 27px;
-         height: 27px;
+         width: 24px;
+         height: 24px;
       }
       .text {
          font-size: ${(props) => props.theme.fs2};
          color: ${(props) => props.theme.lightTextColor};
+         // font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .arrow_icon {
          position: absolute;
-         top: 22%;
+         top: 25%;
          right: 8px;
          transition: all 0.2s ease;
          transform-origin: center;
+         transform: rotate(${(props) => (props.isActive ? `90` : `0`)}deg);
          svg {
             font-size: 20px;
             color: ${(props) => props.theme.lightTextColor};
@@ -135,12 +175,6 @@ const StyledMenu = styled.div`
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};
          border-radius: ${(props) => props.theme.halfBorderRadius};
-         svg {
-            fill: ${(props) => props.theme.mainColor};
-         }
-         .text {
-            color: ${(props) => props.theme.mainColor};
-         }
       }
    }
    .active_item {
@@ -152,9 +186,6 @@ const StyledMenu = styled.div`
       .text {
          font-weight: ${(props) => props.theme.fontSemiBold};
          color: #fff;
-      }
-      .arrow_icon {
-         transform: rotate(90deg);
       }
       &:hover {
          background-color: ${(props) => props.theme.mainColor};
@@ -170,10 +201,15 @@ const StyledMenu = styled.div`
    }
 `;
 
+const mainpadding = 22;
+
 const Container = styled.nav`
-   height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+   // height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+   // padding: 10px;
+   height: 100dvh;
    width: ${(props) => props.theme.leftMenuWidth}px;
-   padding: 10px;
+   transition:all 0.3s ease;
+   ${props=>props.hidden?`margin-right: -${props.theme.leftMenuWidth}px;`:``}
    padding-right: 0px;
    .left_menu {
       background-color: ${(props) => props.theme.boxBackground};
@@ -182,16 +218,76 @@ const Container = styled.nav`
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      border-radius: ${(props) => props.theme.halfBorderRadius};
+      // border-radius: ${(props) => props.theme.halfBorderRadius};
       box-shadow: 0px 0px 12px -8px ${(props) => props.theme.lightTextColor};
+      .menu_header {
+         padding: 20px 10px;
+         padding-left: ${mainpadding}px;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         .logo_parent {
+            cursor: pointer;
+            max-width: 50%;
+            img {
+               width: 100%;
+               height: auto;
+               object-fit: contain;
+            }
+         }
+         .webselect {
+            border-radius: ${(props) => props.theme.halfBorderRadius};
+            cursor: pointer;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: ${(props) => props.theme.fs2};
+            font-weight: ${(props) => props.theme.fontSemiBold};
+            color: ${(props) => props.theme.textColor};
+            &:hover {
+               background-color: ${(props) => props.theme.inputBackground};
+            }
+            svg {
+               color: ${(props) => props.theme.lightTextColor};
+               font-size: 18px;
+            }
+         }
+      }
       .bottom {
-         padding: 12px 12px;
-         .plans {
+         padding: 12px ${mainpadding}px;
+         .bottom_items {
             padding: 10px;
             border-radius: ${(props) => props.theme.halfBorderRadius};
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
             display: flex;
             align-items: center;
+         }
+         .user_parent {
+            user-select: none;
+            cursor: pointer;
+            gap: 12px;
+            margin-bottom: 12px;
+            .more_info {
+               max-width: 70%;
+               .name {
+                  font-size: ${(props) => props.theme.fs};
+                  font-weight: ${(props) => props.theme.fontSemiBold};
+                  margin-bottom: 4px;
+               }
+               .mail {
+                  color: ${(props) => props.theme.mainColor};
+               }
+            }
+            &:hover {
+               background-color: ${(props) => props.theme.bgHover};
+            }
+            &[data-state='true'] {
+               background-color: ${(props) => props.theme.bgHover};
+            }
+         }
+
+         .plans {
             justify-content: space-between;
             .ant-btn {
                padding: 0px 12px;
@@ -206,7 +302,7 @@ const Container = styled.nav`
                font-weight: ${(props) => props.theme.fontSemiBold};
                gap: 5px;
                .one_line {
-                  width: 70%;
+                  width: 75%;
                }
                svg {
                   fill: ${(props) => props.theme.textColor};
@@ -216,19 +312,21 @@ const Container = styled.nav`
             }
          }
       }
-      .top {
+      .menu_sector {
+         flex-grow: 1;
          max-height: 100%;
-         overflow-y: scroll;
+         overflow-y: auto;
          ::-webkit-scrollbar {
             display: none;
          }
          .menu {
-            padding: 16px 16px;
+            padding: 16px ${mainpadding}px;
+            padding-top: 0;
             height: 100%;
             .menu_parent {
                display: flex;
                flex-direction: column;
-               gap: 8px;
+               gap: 0px;
                a {
                   text-decoration: none;
                }

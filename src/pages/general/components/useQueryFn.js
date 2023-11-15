@@ -1,27 +1,48 @@
-import { useQuery } from '@tanstack/react-query';
-import request from 'miscs/request';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import messageAlert from 'utils/MessageAlert';
+import { useCookies } from 'react-cookie';
+import { setDate } from 'contexts/useAuth';
+import request from 'utils/request';
 
 export const useCheckPlan = ({ id }) => {
    const { data: checkPlan, isLoading: statusLoad, isError } = useQuery({
       enabled: !!id,
       queryKey: ['plan', id],
       queryFn: () => request({ mainUrl: window.urls.web, url: `plan?web_id=${id}` }),
-      refetchOnWindowFocus: true,
+      // refetchOnWindowFocus: true,
    });
    return { checkPlan, statusLoad, isError };
 };
 
 export const getWeb = ({ storeid }) => {
-   const { data: webData = {}, isLoading } = useQuery({
+   const [, setCookie] = useCookies(['defaultLang']);
+   return useQuery({
       queryKey: ['web', storeid],
       queryFn: () => request({ url: `web/${storeid}` }),
+      onSuccess:(resdata) =>{
+         setCookie('defaultLang', resdata.defaultLang, {
+            path: '/',
+            expires: setDate(),
+            domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
+            sameSite: 'Lax',
+         });
+      },
       enabled: !!storeid,
-      refetchOnWindowFocus: true,
+      // refetchOnWindowFocus: true,
    });
-   return { webData, isLoading };
+};
+
+export const webAction = ({ storeid, onSuccess }) => {
+   return useMutation({ 
+      mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }),
+      onSuccess: (data) => {
+         messageAlert("Хүсэлт амжилттай")
+         onSuccess(data)
+      }
+  })
 };
 
 export const getWebList = () => {
-   const { isLoading, isSuccess, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }), refetchOnWindowFocus: true });
+   const { isLoading, isSuccess, data = [] } = useQuery({ queryKey: ['web'], queryFn: () => request({ url: 'web' }) });
    return { isLoading, isSuccess, data };
 };

@@ -1,22 +1,33 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Outlet } from 'react-router-dom';
-import { setDate } from 'hooks/useAuth';
+import { setDate } from 'contexts/useAuth';
 import { useCookies } from 'react-cookie';
-import messageAlert from 'miscs/MessageAlert';
+import messageAlert from 'utils/MessageAlert';
 import { useCheckPlan } from 'pages/general/components/useQueryFn';
 import TopNav from './TopNav';
 // import { getWeb } from 'pages/general/components/useQueryFn';
-import Loading from 'miscs/Loading';
+import { Loading } from 'components/custom';
 import LeftMenu from 'components/layouts/LeftMenu';
 import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'
 
-const Wrapper = ({ data, isStore }) => {
-   const { storeid } = useParams();
+const Wrapper = ({ data, mainPath }) => {
+   const [ fullpage, setFullpage ] = useState({ menuHide:false, sectorFull:false })
+   const isMain = mainPath === "webspaces"
+   const { storeid, translateid } = useParams();
    const [, setCookie, removeCookie] = useCookies(['webid']);
    // const { webData, isLoading:statusLoad } = getWeb({ storeid })
    const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid });
+
+   useEffect(() =>{
+      if(translateid){
+         setFullpage({ menuHide:true, sectorFull:true })
+      }else{
+         setFullpage({ menuHide:false, sectorFull:false })
+      }
+      
+   },[translateid])
 
    useEffect(() => {
       if (storeid) {
@@ -36,22 +47,22 @@ const Wrapper = ({ data, isStore }) => {
    //     return <Navigate to={`/plan?webid=${storeid}&type=redirect`} />
    // }
 
-   if (statusLoad && isStore) return <Loading load={true} inside={true} />;
+   if (statusLoad && storeid) return <Loading load={true} inside={true} />;
 
-   if (!checkPlan?.id && !!isStore && !isError) {
+   if (!checkPlan?.id && !!storeid && !isError) {
       messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error');
       return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />;
    }
 
    return (
-      <AppWrapperStyle isStore={isStore}>
+      <AppWrapperStyle storeid={storeid&&!fullpage.sectorFull} main={isMain}>
          <div className="container_main">
-            <TopNav />
+            { !storeid && <TopNav />}
             <div className="main_parent">
-               {isStore && <LeftMenu menuData={data} />}
+               {storeid && isMain && <LeftMenu menuData={data} hideMenu={fullpage.menuHide} />}
                <div className={`main_sector`}>
                   <Suspense fallback={<Loading load={true} inside={true} />}>
-                     <Outlet />
+                     <Outlet context={{ mainPath: mainPath, setHideMenu:setFullpage /* eniig ashiglaj toggle hii */ }} />
                   </Suspense>
                </div>
             </div>
@@ -67,25 +78,29 @@ const AppWrapperStyle = styled.div`
    justify-content: center;
    .container_main {
       width: 100%;
-      height: 100dvh;
+      height: ${props=>props.main?`100dvh`:`100%`};
       display: flex;
       flex-direction: column;
-
       .main_parent {
-        
          display: flex;
-         height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
+         // height: calc(100dvh - ${(props) => props.storeid?0:props.theme.topNavHeight}px);
+         height:100dvh;
          .main_sector {
             position: relative;
-            width: ${(props) => (props.isStore ? `calc(100% - ${props.theme.leftMenuWidth}px)` : `100%`)};
-            height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
-            overflow-y: scroll;
+            width: ${(props) => (props.storeid && props.main ? `calc(100dvw - ${props.theme.leftMenuWidth}px)` : `100%`)};
+            padding: 0px ${(props) => props.storeid?props.theme.mainPadding:0}px;
+            max-height:100%;
+            height:100%;
+            overflow-y: auto;
             #section2 {
                scroll-margin-top: 150px;
             }
             #section1 {
                scroll-margin-top: 100px;
             }
+         }
+         .main_embed{
+            width:100%;
          }
       }
    }

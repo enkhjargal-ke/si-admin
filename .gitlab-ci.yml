@@ -22,6 +22,11 @@ build:
     - curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
     - apt-get install -y nodejs && node -v
   script: |
+    if [ "$CI_COMMIT_BRANCH" == "dev" ]; then
+      mv .env.dev .env
+    else
+      mv .env.prod .env
+    fi
     echo "Start build"
     npm i && npm run build
     echo "Creating zip file"
@@ -46,6 +51,7 @@ dev_deploy:
       --app-id $APP_ID \
       --branch-name dev \
       --source-url https://${S3_BUCKET}.s3.ap-southeast-1.amazonaws.com/${APP_NAME}/${S3_KEY} \
+      --version AWS_VERSION_LABEL
       
   only:
     refs:
@@ -63,6 +69,7 @@ main_deploy:
       --app-id $APP_ID \
       --branch-name main \
       --source-url https://${S3_BUCKET}.s3.ap-southeast-1.amazonaws.com/${APP_NAME}/${S3_KEY} \
+      --version AWS_VERSION_LABEL
   only:
     refs:
       - main

@@ -1,23 +1,122 @@
 import React from 'react';
-import { AiOutlineQuestionCircle } from 'react-icons/ai';
-import PopoverComponent from './Popover';
-import styled from 'styled-components';
+import * as Tooltip from '@radix-ui/react-tooltip';
+import styled, { keyframes } from 'styled-components';
+import { TooltipIcon } from 'components/svgs/menu';
 
-const Tooltip = ({ title, children }) => {
+const TooltipWithTrigger = ({ content, children, className, insideInp }) => {
    return (
-      <PopoverComponent content={title ?? ''}>
-         <StyledTooltip>{children ?? <AiOutlineQuestionCircle />}</StyledTooltip>
-      </PopoverComponent>
+      <TooltipComponent sideOffset={5} side="top" align="center" content={content ?? ''}>
+         <StyledTrigger insideInp={insideInp} className={className}>{children ?? <TooltipIcon />}</StyledTrigger>
+      </TooltipComponent>
    );
 };
 
-export default Tooltip;
+export default TooltipWithTrigger;
 
-const StyledTooltip = styled.div`
+const StyledTrigger = styled.div`
    position: relative;
-   cursor:pointer;
+   cursor: pointer;
+   display: inline-block;
+   margin-top:${props=>props.insideInp?`-2px`:`0px`};
    svg {
-      font-size: 17px;
+      width: ${props=>props.insideInp?`17px`:`20px`};
+      height: ${props=>props.insideInp?`17px`:`20px`};
       color: ${(props) => props.theme.lightTextColor};
+      fill: ${(props) => props.theme.lightTextColor};
+      opacity:0.8;
    }
+`;
+
+export const TooltipComponent = ({ content, children, ...props }) => {
+   return (
+      <Tooltip.Provider delayDuration={200} >
+         <Tooltip.Root>
+            <Tooltip.Trigger asChild>{children ?? <button>!</button>}</Tooltip.Trigger>
+            <Tooltip.Portal>
+               <TooltipContent
+                  className={props.className}
+                  side={props.side ?? 'top'}
+                  sideOffset={props.sideOffset ?? 0}
+                  align={props.align ?? 'center'}
+               >
+                  {content}
+                  <TooltipArrow />
+               </TooltipContent>
+            </Tooltip.Portal>
+         </Tooltip.Root>
+      </Tooltip.Provider>
+   );
+};
+
+const slideClosed = keyframes`
+   from {
+      opacity: 1;
+      transform: translateY(0px) scale(1);;
+   }
+   to {
+      opacity: 0;
+      transform: translateY(10px) scale(0.9);;
+   }
+`;
+const slideDownAndFade = keyframes`
+   from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.9);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+   }
+`;
+
+const slideLeftAndFade = keyframes`
+   from {
+      opacity: 0;
+      transform: translateX(2px);
+   }
+   to {
+      opacity: 1;
+      transform: translateX(0);
+   }
+`;
+const slideUpAndFade = keyframes`
+from {
+   opacity: 0;
+   transform: translateY(2px);
+ }
+ to {
+   opacity: 1;
+   transform: translateY(0);
+ }
+`;
+
+const TooltipContent = styled(Tooltip.Content)`
+   border-radius: ${(props) => props.theme.halfBorderRadius};
+   padding: 12px 24px;
+   line-height: 1.65;
+   color: #fff;
+   background-color: #000624;
+   box-shadow: hsl(206 22% 7% / 35%) 0px 10px 20px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
+   user-select: none;
+   font-size: ${(props) => props.theme.fs2};
+   animation-duration: 400ms;
+   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+   will-change: transform, opacity;
+   z-index:1002;
+   max-width: 220px;
+   &[data-state='closed'] {
+      animation-name: ${slideClosed};
+   }
+   &[data-state='delayed-open'][data-side='top'] {
+      animation-name: ${slideDownAndFade};
+   }
+   &[data-state='delayed-open'][data-side='right'] {
+      animation-name: ${slideLeftAndFade};
+   }
+   &[data-state='delayed-open'][data-side='bottom'] {
+      animation-name: ${slideUpAndFade};
+   }
+`;
+const TooltipArrow = styled(Tooltip.Arrow)`
+   fill: #000624;
 `;

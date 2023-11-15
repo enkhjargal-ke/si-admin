@@ -1,0 +1,95 @@
+import React from "react"
+// import { qKey } from "utils/config/queryKeys";
+import {  Media, Settings, Storage, Form, Dashboard, Products as ProductIcon } from 'components/svgs/menu'
+const Pages = React.lazy(() => import("pages/storefront/pages/Index"));
+// const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan 
+const FormType = React.lazy(() => import("pages/storefront/form/formtype"));
+const FormData = React.lazy(() => import("pages/storefront/form/formdata"));
+const MediaLibrary = React.lazy(() => import("pages/storefront/MediaLibrary"));
+const Users = React.lazy(() => import("pages/storefront/users/index"));
+const Websettings = React.lazy(() => import("pages/storefront/websettings/Index"));
+const RolesPage = React.lazy(() => import("pages/storefront/roles/index"));
+// const DashboardComp = React.lazy(() => import("pages/storefront/Dashboard"));
+// const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
+const HandleContent = React.lazy(() => import("pages/storefront/content/collectiondata/CDAction"));
+const InApp = React.lazy(() => import("pages/storefront/inapp/Index"));
+const ContentRoute = React.lazy(() => import("utils/routes/components/ContentRoutes"));
+const Content = React.lazy(() => import("pages/storefront/content"));
+const FormRoutes = React.lazy(() => import("utils/routes/components/FormRoutes"));
+const DynamicForms = React.lazy(() => import("pages/storefront/form"));
+const Translate = React.lazy(() => import("pages/storefront/translate"));
+const TranslateDetail = React.lazy(() => import("pages/storefront/translate/detailhome/Detailpage"));
+
+const Products = React.lazy(() => import("pages/storefront/products"));
+const ProductAction = React.lazy(() => import("pages/storefront/products/ProductAction"));
+const Collections = React.lazy(() => import("pages/storefront/products/collections"));
+const Category = React.lazy(() => import("pages/storefront/products/category"));
+const Discount = React.lazy(() => import("pages/storefront/products/discount"));
+
+
+export default [
+    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
+    { name: 'Вэб сайт', path: 'mainsetting', icon: Dashboard, // webbuilder
+        subMenu: [
+            { name: 'Үндсэн тохиргоо', path: '', Component:Websettings },
+            { name: 'Хуудас удирдах',  path: 'pages',  Component:Pages },
+            { name: 'Мэдэгдэл илгээх', path: 'inapp', Component:InApp },
+            { name: 'Web Builder', push:true, path: '_playground', pushLink:`https://www.builder.siro.mn` },
+        ]
+    },
+    { name: 'Дэлгүүр', path: 'products', icon:ProductIcon,
+    //  subHide:true,
+        subMenu: [
+            {  name: 'Бүтээгдэхүүн',  path: '', Component:Products },
+            {  name: '#',  path: ':typeid', Component:ProductAction },
+            {  name: 'Ангилал',  path: 'category', Component:Category },
+            {  name: 'Багц',  path: 'collections', Component:Collections },
+            {  name: 'Хөнгөлөлт',  path: 'discount', Component:Discount },
+        ]
+    },
+
+    { name: 'Контент удирдах', path: 'content/*', icon:Storage, Component: ContentRoute },
+    { name: 'Форм удирдах', path: 'form/*', icon:Form, Component: FormRoutes },
+    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },
+   
+    {
+        name: 'Тохиргоо', path: 'settings', icon: Settings,
+        subMenu: [
+            { name: 'Хэрэглэгчийн эрх', path: '', Component:RolesPage },
+            { name: 'Хэрэглэгчид', path: 'users', Component:Users },
+            { name: 'Хэл солих', path: 'translate', Component:Translate },
+            { name: '#', path: 'translate/:translateid', Component:TranslateDetail },
+            // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
+        ]
+    },
+]
+
+const CollectionData = React.lazy(() => import("pages/storefront/content/ContentAction"));
+
+export const content = [
+    { name: 'Контент', path: '', Component:Content },
+    {   name: 'Контент бэлдэх', path: 'collectiondata', 
+    // key:qKey.ct,
+        subMenu: [
+            { name: '#',  path: ':typeid', Component:CollectionData },
+            { name: '#', path: ':typeid/:handle',  Component:HandleContent },
+        ]
+    },
+]
+
+export const forms = [
+    { name: 'Форм', path: '', Component:DynamicForms },
+    {
+        name: 'Форм удирдах', path: 'formtype', icon: Form, 
+        // key:qKey.ft,
+        subMenu: [
+            { name: '#', path: ':typeid', Component:FormType },
+        ]
+    },
+    {  name: 'Форм дата', path: 'formdata', 
+    // key:qKey.ft,
+        subMenu: [
+            { name: '#',  path: ':typeid', Component:FormData },
+        ]
+    },
+]
