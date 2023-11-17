@@ -4,13 +4,15 @@ import TopMenu from './layout/TopMenu';
 import { useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
 import { localRoutes } from '..';
-import MainContent from './layout/MainContent';
+import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
+// import MainContent from './layout/MainContent';
 import styled from 'styled-components';
 import MenuList from './layout/MenuList';
 import { converts } from 'utils/hooks/queriesWithTranlate';
-import { mKey } from 'utils/config/queryKeys';
+import { qKey } from 'utils/config/queryKeys';
 
 const Detailpage = () => {
+   const [search, setSearch] = useCustomSearchParams();
    const navigate = useNavigate();
    const { translateid, storeid } = useParams();
 
@@ -21,20 +23,44 @@ const Detailpage = () => {
 
    const [menuData, setMenuData] = useState({});
 
+   function settle(resdata, formatteddata) {
+      const addition = { isLoading: isLoading, translateid: translateid };
+      if (resdata.at(0) && !search.id) {
+         setSearch({ ...search, id: formatteddata.at(0)?.id });
+      }
+      setMenuData({ ...addition, data: formatteddata });
+   }
+
    const { isLoading } = useQuery({
       queryKey: [translateid],
-      queryFn: () => request({ url: `page` }),
+      queryFn: () => request(localRoutes[translateid]?.fetchBody),
       onSuccess: (resdata) => {
-         setMenuData({ isLoading:isLoading, translateid:translateid, data: converts[mKey.pages](resdata) })
+         if (translateid === qKey.pages) {
+            settle(resdata, converts[qKey.pages](resdata))
+            return;
+         }
+         if (translateid === qKey.ct) {
+            settle(resdata, resdata.map((item) => ({ id: item?._id, name: item._source?.name })))
+            return
+         }
+         if (translateid === qKey.ft) {
+            // resdata?.map((item=> ({ ...item, _source: converts[qKey.ft](item._source) })))
+            resdata.map((item) => ({ id: item?._id, name: item._source?.title }))
+            settle(resdata, resdata?.map((item=> ({ ...item, _source: converts[qKey.ft](item._source) }))).map((item) => ({ id: item?._id, name: item._source?.title }))  )
+            return
+         }
       },
    });
- 
+
+   const Component = localRoutes[translateid]?.Component;
+   
    return (
       <Container>
-         <TopMenu localRoutes={localRoutes} {...{ translateid, storeid }} />
+         <TopMenu {...{ localRoutes, translateid, storeid }} />
          <div className="body_section">
-            <MenuList menuData={menuData} isLoading={isLoading} />
-            <MainContent />
+            <MenuList {...{ menuData, isLoading }} />
+            {/* <MainContent {...{ translateid }} /> */}
+            <Component {...{ translateid }} />
          </div>
       </Container>
    );
@@ -51,4 +77,6 @@ const Container = styled.div`
       poisition: relative;
       z-index: 1;
    }
+
+// background: radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%);
 `;

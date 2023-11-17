@@ -15,19 +15,20 @@ const render = {
    type:'content'
 }
 
+export const getCTBody = {
+   mainUrl: window.urls.mainservice,
+   url: '/collection/ct/listCt',
+   method: 'post',
+   body: { pagination: { size: 50, number: 0 } },
+}
+
 const Content = ({ name }) => {
    // const navigate = useNavigate();
    const [selected, setSelected] = useState({ isOpen: false, type: 'add', data: undefined });
 
    const { data: resdata, isLoading } = useQuery({
       queryKey: [qKey.ct],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: '/collection/ct/listCt',
-            method: 'post',
-            body: { pagination: { size: 50, number: 0 } },
-         }),
+      queryFn: () => request(getCTBody),
    })
 
    return (

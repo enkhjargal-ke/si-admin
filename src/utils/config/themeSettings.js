@@ -6,7 +6,7 @@ export const getThemeSettings = (darkMode) => {
     const config = {
         // background: darkMode ? '#212134' : '#fcfcfc',
         status: darkMode ? 'dark' : "light",
-        bodyBackground: darkMode ? '#343541' : '#eceff3', //#f6fafe
+        bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
         boxBackground: darkMode ? "rgba(34,35,37,1)" : "#fff",
         maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "#162d3d7a",
         // textColor: darkMode ? '#E4E4E5' : "#4A5360",
@@ -82,7 +82,7 @@ export const GlobalStyles = createGlobalStyle`
         font-family: ${props => props.theme.fontFamily};
         font-weight:${props=>props.theme.fontLight};
         color:${props=>props.theme.textColor};
-        background-color: ${(props) => props.theme.bodyBackground};
+        background: ${(props) => props.theme.bodyBackground};
         letter-spacing:0.2px;
     }
     .top-open-anim{
@@ -215,6 +215,9 @@ export const GlobalStyles = createGlobalStyle`
             }
         }
     }
+    // .ant-select{
+    //     width:100%;
+    // }
     .styled_select:not(.ant-select-customize-input) .ant-select-selector{
         border-radius: ${props => props.theme.halfBorderRadius};
         background-color:${props=>props.theme.boxBackground};

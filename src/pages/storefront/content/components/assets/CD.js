@@ -18,6 +18,8 @@ export const tableAddition = {
    status: { title: 'Төлөв', key: 'status', type:'text', render: (item) => Status({ status:item, rendertype:'status' }), width: `100px`, },
 };
 
+export const ttypes = [ 'text', 'richtext', 'media' ]
+
 export default {
    text: {
       Component: TextInput,
@@ -66,4 +68,20 @@ export default {
       render: (item) => Status({ status:item, rendertype:'boolean' }),
       defaultValue: false,
    },
+};
+
+export const _blank = ['', null, 'null', undefined, 'undefined'];
+
+export const addType = (data, field, state) => {
+   let obj = {};
+   const found = data?._source?.fields?.find((item) => item.key === field);
+
+   if (found?.type === 'richtext') {
+      obj['text'] = HtmlToText(state[field]);
+   }
+   if(found?.type === 'float'){
+      obj['text'] = state[field]?.toString()
+   }
+
+   return { ...found, value: { [found?.type]: state[field], ...obj } };
 };

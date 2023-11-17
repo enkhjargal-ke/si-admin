@@ -35,7 +35,7 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName,
             </div>
          </LabelStyle>
        
-         <CkEditor value={value} setChange={setChange} name={name} width={width} />
+         <CkEditor pholder={props.pholder} value={value} setChange={setChange} name={name} width={width} />
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </Container>
    );

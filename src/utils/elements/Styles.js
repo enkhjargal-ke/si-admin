@@ -254,3 +254,123 @@ export const InputStyle = styled.div`
    }
    ${(props) => (props.custom ? props.custom : ``)}
 `;
+
+
+export const StyledContainer = styled.div`
+   padding: 25px;
+   max-height: 100%;
+   overflow-y: auto;
+   .content_wrapper {
+      
+      border: 1px solid ${(props) => props.theme.sectionBorderColor};
+      border-top:2px solid ${(props) => props.theme.mainColor};
+      .title {
+         font-size: ${(props) => props.theme.fs3};
+         color: ${(props) => props.theme.lightTextColor};
+         font-weight: ${(props) => props.theme.fontSemiBold};
+         padding: 24px 16px;
+      }
+      .table_parent {
+         table {
+            font-size: ${(props) => props.theme.fs2};
+            border-collapse: separate;
+            table-layout: fixed;
+            border-spacing: 0px;
+            width: 100%;
+            th {
+               border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+               text-align: start;
+               padding: 1.2rem 0.75rem;
+            }
+            td {
+               padding: 0.75rem;
+               // text-overflow: ellipsis;
+               // white-space: nowrap;
+               // overflow: hidden;
+               // max-width:100%;
+               // width:100%;
+               border-right: 1px solid ${(props) => props.theme.sectionBorderColor};
+               border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+               &:last-child {
+                  border-right: none;
+               }
+               .status {
+                  width: fit-content;
+                  font-size: 10px;
+                  background-color: ${(props) => props.theme.inputBackground};
+                  padding: 5px 10px;
+                  font-weight: ${(props) => props.theme.fontSemiBold};
+                  opacity: 0.8;
+                  border-radius: 3px;
+                  color: ${(props) => props.theme.lightTextColor};
+               }
+               .active {
+                  background-color:  ${(props) => props.theme.isDark?props.theme.bgHover:`#c8e8d6`};
+                  color:${(props) => props.theme.isDark?"limegreen":props.theme.lightTextColor};
+                  opacity: 1;
+               }
+            }
+            // .first{
+            //    display:flex;
+            // }
+            .with_content {
+               padding: 0rem;
+               .custom_label {
+                  display: none;
+               }
+               .custom_l {
+                  position: absolute;
+                  z-index: 2;
+                  bottom: 0px;
+                  right: 1px;
+               }
+               .custom_richtext {
+                  .ck.ck-toolbar {
+                     border: none;
+                  }
+                  .ck,
+                  .ck-editor__main > .ck-editor__editable {
+                     background: ${(props) => props.theme.boxBackground};
+                  }
+                  ck,
+                  .ck-editor__editable_inline {
+                     border: none;
+                  }
+                  .ck,
+                  .ck-icon {
+                     font-size: 0.962em;
+                  }
+                  .ck-blurred {
+                     border: none;
+                     border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+                  }
+                  .ck-focused {
+                     border: 1px solid ${(props) => props.theme.mainColor};
+                  }
+               }
+            }
+            .withpadding {
+               padding: 0.75rem;
+            }
+            .content_disabled {
+               position: relative;
+               .disabled {
+                  opacity: 0.5;
+               }
+               .ghost {
+                  position: absolute;
+                  z-index: 3;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  bottom: 0;
+                  background-color: ${({ theme }) => theme.isDark ? `rgba(255,255,255,0.07)` :theme.inputBackground};
+               }
+            }
+         }
+      }
+   }
+   .header_v2 {
+      padding-top: 0px;
+   }
+`;

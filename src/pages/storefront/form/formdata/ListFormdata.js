@@ -19,7 +19,7 @@ const List = ({ setSelect, formData, isSuccess }) => {
 
    useEffect(() => {
       if (!isSuccess) return;
-      
+
       const exists = formData?._source?.fields?.map((item, index) => ({
          ...ftAssets[item.type],
          type: item.type,

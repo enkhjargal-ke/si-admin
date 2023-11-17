@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { getData } from 'utils/hooks/queriesWithTranlate';
+import { converts } from 'utils/hooks/queriesWithTranlate';
 import Header from 'components/layouts/Header';
+import request from 'utils/request';
+import { useQuery } from '@tanstack/react-query';
 import TableComponent from 'components/Table';
-import { mKey } from 'utils/config/queryKeys';
+import { qKey } from 'utils/config/queryKeys';
 import ModalComp from 'components/library/Modal';
 import PageActions from './PageActions';
 import { BiDuplicate } from 'react-icons/bi';
@@ -11,7 +13,7 @@ const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const Index = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data = [] } = getData({ qKey:mKey.pages });
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) });
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
@@ -22,7 +24,7 @@ const Index = (props) => {
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
          <TableComponent
             isLoading={isLoading}
-            data={data}
+            data={converts[qKey.pages](data)}
             TableData={Items}
             handle={handle}
             additionbtn={({ data }) => (

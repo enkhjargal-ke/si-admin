@@ -1,8 +1,9 @@
 import React, { useId } from 'react'
 import { Root, Indicator } from '@radix-ui/react-checkbox'
-import { CheckAnimated } from './assets/svgs'
+// import { CheckAnimated } from './assets/svgs' // delete hii
 // import { slideOpen } from './styles'
 import styled from 'styled-components'
+import Mysvg from 'pages/storefront/users/mysvg'
 
 const Checkbox = () => {
    const id = useId()
@@ -10,7 +11,8 @@ const Checkbox = () => {
       <StyledCheck>
          <CheckboxRoot defaultChecked id={id}>
             <CheckboxIndicator>
-               <CheckAnimated />
+               {/* <CheckAnimated /> */}
+               <Mysvg />
             </CheckboxIndicator>
          </CheckboxRoot>
          <LabelStyle htmlFor={id}>Accept terms and conditions.</LabelStyle>
@@ -49,7 +51,7 @@ const CheckboxRoot = styled(Root)`
 const CheckboxIndicator = styled(Indicator)`
    height: 100%;
    width: 100%;
-   background-color: ${(props) => props.theme.mainColor};
+   // background-color: ${(props) => props.theme.mainColor};
    border-radius: 4px;
    svg {
       fill: #fff;
