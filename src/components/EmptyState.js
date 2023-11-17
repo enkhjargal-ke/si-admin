@@ -10,7 +10,7 @@ const EmptyState = ({ icon, title, actionTitle, action, className }) => {
             {icon}
             {title ? <div className="title">{title}</div> : null}
             <div onClick={action} className="message">
-               <IoAddOutline />
+               {actionTitle && <IoAddOutline />}
                {actionTitle}
             </div>
          </StyledEmpty>

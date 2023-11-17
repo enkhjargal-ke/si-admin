@@ -17,7 +17,7 @@ export const getJwt = () =>{
 
 export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody={}, lang = null }) => {
     // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
-    const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), lang:lang ?? getDefaultLang(), ...headerBody } }
+    const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), lang:lang , ...headerBody } }
 
     const fetch = async (resolve, reject) =>{
         try{
@@ -81,5 +81,5 @@ export const useReFetch = (querykey, spec) =>{
 }
 
 export const queryData =(key, id) =>{
-    return queryClient.getQueryData([key, id??undefined])
+    return queryClient.getQueryData([key, id??'undefined'])
 } 

@@ -54,8 +54,8 @@ const StyledSelected = styled.div`
       background-color: ${(props) => props.theme.bgHover};
       img {
          margin-right: 8px;
-         width: 20px;
-         height: 20px;
+         width: 17px;
+         height: 17px;
          object-fit: contain;
       }
       &:hover {

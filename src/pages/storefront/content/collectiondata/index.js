@@ -7,17 +7,17 @@ import EmptyState from 'components/EmptyState';
 import { CollectionList } from 'components/svgs/advanced';
 import DeleteContent from 'components/DeleteContent';
 import { ButtonStyle } from 'utils/elements/Styles';
-import request, { queryData } from 'utils/request';
+import request, { queryData, getDefaultLang } from 'utils/request';
 import { useGetCT } from 'utils/hooks/useQueries';
 import TableMiscs from 'pages/storefront/content/components/TableMiscs';
-import CD, { tableAddition } from 'pages/storefront/content/components/assets/CD';
+import CD, { tableAddition, ttypes } from 'pages/storefront/content/components/assets/CD';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import Header from 'components/layouts/Header';
 import styled from 'styled-components';
 import Pagination from 'pages/storefront/content/components/Pagination';
 
 const initialSort = { fields: [{ field: 'createdAt', order: 'desc' }] };
-const initial = { data: [], isLoading: true, filters: [], isRefetch: false, pagination: { size: 7, number: 1 }, sort: initialSort };
+export const initial = { data: [], isLoading: true, filters: [], isRefetch: false, pagination: { size: 7, number: 1 }, sort: initialSort };
 
 // ** pagenation ajillahgui bgaa
 const CollectionData = ({ setCTActive }) => {
@@ -103,7 +103,13 @@ const CollectionData = ({ setCTActive }) => {
          let obj = {};
          if (Array.isArray(item?._source?.data)) {
             Object.keys(tableAddition).forEach((el) => (obj[el] = item?._source[el]));
-            item?._source?.data.forEach((el) => (obj[el.key] = el.value[el.type]));
+            item?._source?.data.forEach((el) => {
+               if(ttypes.includes(el.type)){
+                  obj[el.key] = el.value[el.type]?.[getDefaultLang()]
+               }else{
+                  obj[el.key] = el.value[el.type]
+               }
+            });
             return { ...ids, ...obj };
          }
       });

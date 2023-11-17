@@ -5,18 +5,18 @@ import useCustomSearchParams, { useNavigateSearch } from 'utils/hooks/CustomSear
 import { BsBoxArrowLeft } from 'react-icons/bs';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
 import SelectedLanguage from '../../components/SelectedLanguage';
-import { fetchLanguages, localRoutes } from '../..';
+import { fetchLanguages } from '../..';
 // import { localRoutes } from '..';
 import { Select } from 'components/custom';
 
-const TopMenu = ({ translateid, storeid }) => {
+const TopMenu = ({ localRoutes, translateid, storeid }) => {
    // const { translateid, storeid } = useParams();
-   const { data, isLoading } = fetchLanguages({ storeid:storeid })
-   const searchNav = useNavigateSearch()
-   const [search, setSearch] = useCustomSearchParams()
+   const { data, isLoading } = fetchLanguages({ storeid: storeid });
+   const searchNav = useNavigateSearch();
+   const [search, setSearch] = useCustomSearchParams();
 
    const onChangeRoute = (value) => {
-      searchNav(`/webspaces/${storeid}/settings/translate/${value}`, { secondaryLanguage: search.secondaryLanguage })
+      searchNav(`/webspaces/${storeid}/settings/translate/${value}`, { secLang: search.secLang });
    };
 
    return (
@@ -32,7 +32,15 @@ const TopMenu = ({ translateid, storeid }) => {
                trigger={<Trigger label={localRoutes[translateid]?.name} />}
             />
          </div>
-         {isLoading ? <div /> : <SelectedLanguage data={data} value={search?.secondaryLanguage} onChange={e=> setSearch({ secondaryLanguage:e.key })} />}
+         {isLoading ? (
+            <div />
+         ) : (
+            <SelectedLanguage
+               data={data}
+               value={search?.secLang}
+               onChange={(e) => setSearch({ ...search, secLang: e.key })}
+            />
+         )}
       </Container>
    );
 };
@@ -41,12 +49,13 @@ export default TopMenu;
 
 const Container = styled.div`
    height: 3.5rem;
-   box-shadow: 0 2px 1px rgba(0, 0, 0, 0.05), 0 0 1px rgba(66, 71, 76, 0.45);
+   box-shadow: 0 3px 1px ${(props) => (props.theme.isDark ? `rgba(255, 255, 255, 0.05)` : `rgba(0, 0, 0, 0.05)`)},
+      0 0 1px ${(props) => (props.theme.isDark ? `rgba(255, 255, 255, 0.45)` : `rgba(66, 71, 76, 0.45)`)};
    background-color: ${(props) => props.theme.boxBackground};
    display: flex;
    align-items: center;
    justify-content: space-between;
-   padding: 0px 20px;
+   padding: 0px 15px;
    position: relative;
    z-index: 2;
    .back_btn {
@@ -54,14 +63,14 @@ const Container = styled.div`
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      font-size: ${(props) => props.theme.fs2};
-      padding: 5px 5px;
+      font-size: ${(props) => props.theme.fs};
+      padding: 5px 8px;
       border-radius: ${(props) => props.theme.halfBorderRadius};
       &:hover {
          background-color: ${(props) => props.theme.bgHover};
       }
       svg {
-         font-size: 20px;
+         font-size: 16px;
       }
    }
 `;

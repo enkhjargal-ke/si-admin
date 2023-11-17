@@ -48,7 +48,7 @@ const TableMiscs = ({ columns,
 
    const { data: categoryData = [], isFetching, refetch } = useQuery({
       queryKey: ['cdcategory', typeid],
-      enabled: filterBody.type === ctypes.category,
+      enabled: filterBody.type === ctypes.category && filterBody.field,
       queryFn: () =>
          request({
             mainUrl: window.urls.mainservice,

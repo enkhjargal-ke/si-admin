@@ -13,9 +13,10 @@ import ButtonComponent from 'components/library/Button';
 import request, { useReFetch } from 'utils/request';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
+import { converts } from 'utils/hooks/queriesWithTranlate';
 import { useGetFT } from 'utils/hooks/useQueries';
 import { BsTrash3 } from 'react-icons/bs';
-import { Tooltip } from 'antd';
+// import { Tooltip } from 'antd';
 import SelectWithIcon from 'components/SelectWithIcon';
 import { columns, StyledItem, selectTypes, ftAssets } from '../components/SelectItems';
 import ModalComp from 'components/library/Modal';
@@ -52,10 +53,13 @@ const Forms = () => {
       setTimeout(() =>  setCardlist([initalcard]),500)
    };
 
-   const { isLoading: loading } = useGetFT({ qId:typeid, options: { onSuccess:(result) =>{
+   const { isLoading: loading } = useGetFT({ qId:typeid, options: { onSuccess:(resdata) =>{
+      const result = { ...resdata, _source: converts[qKey.ft](resdata?._source) }
       reset({ _id: result._id, description: result?._source?.description, })
       setdata(result?._source?.title?.split(''), result)
    }} })
+
+   // .[getDefaultLang()]
 
    const mainState = watch();
 
@@ -95,7 +99,6 @@ const Forms = () => {
 
       const bodyData = { ...data, onlyAuth:false, status:'active', fields: withError }
       mutate({ url:'/full', method:'patch', data: bodyData })
-
    };
 
    const rowDelete = (key) =>{
@@ -271,10 +274,10 @@ const Forms = () => {
                                              <StyledInput className="styled_input">
                                                 <div className={`input_par ${item.focus ? `` : `blurred`} `}>
                                                    <input
-                                                      name="value"
+                                                      name="label" // must be label
                                                       autoFocus={item.focus && el.focus}
                                                       onFocus={e=>e.target.select()}
-                                                      value={el.value}
+                                                      value={el.label} // must be label
                                                       onChange={(e) => selectOnChange(e.target.value, ind, index)}
                                                       onBlur={(e) => selectOnChange(e.target.value, ind, index, "blur")}
                                                       placeholder="Гарчиг"
@@ -327,23 +330,23 @@ const Forms = () => {
                            </div>
                            {item.focus && (
                               <div className="content_footer">
-                                 <Tooltip title="Хуулах">
+                                 {/* <Tooltip title="Хуулах"> */}
                                     <ButtonComponent
                                        onClick={() => Actions('copy', item)}
                                        icon={<IoCopyOutline />}
                                        type="default"
                                        className="action_button"
                                     />
-                                 </Tooltip>
+                                 {/* </Tooltip> */}
                                  {(index !== 0 || cardlist.length > 1) && (
-                                    <Tooltip title="Устгах">
+                                    // <Tooltip title="Устгах">
                                        <ButtonComponent
                                           onClick={() => item.key ? setConfirm({ isOpen:true, index:index }) : onChangeContent('delete', null, index)}
                                           icon={<BsTrash3 />}
                                           type="default"
                                           className="action_button"
                                        />
-                                    </Tooltip>
+                                    // {/* </Tooltip> */}
                                  )}
                                  <div className="required">
                                     <label htmlFor="req" className="label">

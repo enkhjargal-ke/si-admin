@@ -10,25 +10,43 @@ import { MNG } from 'components/svgs/flags';
 import styled from 'styled-components';
 import useCustomSearchParams, { useNavigateSearch } from 'utils/hooks/CustomSearchParams';
 import { useParams } from 'react-router-dom';
+import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 import { IoIosArrowForward } from 'react-icons/io';
 import SelectedLanguage from './components/SelectedLanguage';
+import { getCTBody } from '../content';
+import { formBody } from '../form';
+import PageContent from './detailhome/layout/PageContent';
+import CollectionContent from './detailhome/layout/CollectionContent';
+import FormContent from './detailhome/layout/FormContent';
 // import axios from 'axios';
 
 export const localRoutes = {
-   pages: {
+   [qKey.pages]: {
       name: 'Хуудас удирдлага',
+      Component:PageContent,
+      fetchBody:{
+         url:'page'
+      }
    },
-   collection: {
+   [qKey.ct]: {
       name: 'Контент дата',
+      fetchBody:getCTBody,
+      Component:CollectionContent,
+     
    },
-   form: {
+   [qKey.ft]:{
       name: 'Форм удирдлага',
-   },
-   products: {
-      name: 'Бүтээгдэхүүн',
-   },
+      fetchBody:formBody,
+      Component:FormContent,
+   }
+   // form: {
+   //    name: 'Форм удирдлага',
+   // },
+   // products: {
+   //    name: 'Бүтээгдэхүүн',
+   // },
 };
 
 export const fetchLanguages = ({ storeid }) =>{
@@ -49,8 +67,8 @@ const Translate = ({ name }) => {
    useEffect(() => {
       if (!isSuccess) return;
       if (data?.languages?.length > 0) {
-         if (search?.secondaryLanguage) {
-            setSelect({ isOpen: false, data: data?.languages?.find((item) => item.key === search?.secondaryLanguage) });
+         if (search?.secLang) {
+            setSelect({ isOpen: false, data: data?.languages?.find((item) => item.key === search?.secLang) });
             return;
          }
          setSelect({ isOpen: false, data: data?.languages?.at(0) });
@@ -59,7 +77,7 @@ const Translate = ({ name }) => {
 
    useEffect(() => {
       if (select.data?.key) {
-         setSearch({ secondaryLanguage: select.data?.key });
+         setSearch({ ...search, secLang: select.data?.key });
       }
    }, [select.data?.key]);
 
@@ -116,7 +134,7 @@ const Translate = ({ name }) => {
                      </div>
                   </WrapperBox>
                   <WrapperBox padding="20px 25px">
-                     <SelectedLanguage data={data} value={search.secondaryLanguage} onChange={e=> setSelect({ isOpen:false, data:e })} />
+                     <SelectedLanguage data={data} value={search.secLang} onChange={e=> setSelect({ isOpen:false, data:e })} />
                   </WrapperBox>
                </div>
             </div>

@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import request, { afterSuccess } from 'utils/request';
+import request, { afterSuccess, getDefaultLang } from 'utils/request';
 import React, { useEffect } from 'react';
 import DeleteContent from 'components/DeleteContent';
 import { useForm } from 'react-hook-form';
@@ -9,8 +9,9 @@ import ButtonComponent from 'components/library/Button';
 import { BiDuplicate } from 'react-icons/bi';
 import TextInput from 'components/Inputs/TextInput';
 import { actionTypes } from 'utils/config/enums';
-import { mKey } from 'utils/config/queryKeys';
+import { qKey } from 'utils/config/queryKeys';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
+
 
 const type = {
    ...actionTypes,
@@ -27,6 +28,7 @@ const PageActions = ({ handle, selected }) => {
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
+            headerBody: { lang:getDefaultLang() },
             url: `page/${selected.type === 'copy' ? `` : selected.data.id ?? ``}`,
             method: type[selected.type]?.method,
             body: body,
@@ -59,7 +61,7 @@ const PageActions = ({ handle, selected }) => {
       mutate(body, {
          onSuccess: (resdata) => {
             afterSuccess({
-               id: mKey.pages,
+               id: qKey.pages,
                resdata: resdata,
                type: selected.type === 'copy' ? `add` : selected.type,
                dataid: selected?.data?.id,
