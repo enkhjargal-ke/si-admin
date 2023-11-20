@@ -84,6 +84,7 @@ export const GlobalStyles = createGlobalStyle`
         color:${props=>props.theme.textColor};
         background: ${(props) => props.theme.bodyBackground};
         letter-spacing:0.2px;
+        
     }
     .top-open-anim{
         animation:${animate} .6s ease;
@@ -127,6 +128,7 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
     body {
+        pointer-events: auto !important;
         overflow-y:hidden;
         ::-webkit-scrollbar {
             display: none;

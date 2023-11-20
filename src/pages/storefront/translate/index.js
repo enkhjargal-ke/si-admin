@@ -61,17 +61,17 @@ const Translate = ({ name }) => {
    const navigateSearch = useNavigateSearch();
    const [search, setSearch] = useCustomSearchParams();
    const { storeid } = useParams();
-   const { data, isSuccess, refetch, isLoading } = fetchLanguages({ storeid:storeid });
+   const { data:langlist , isSuccess, refetch, isLoading } = fetchLanguages({ storeid:storeid });
    const [select, setSelect] = useState({ isOpen: false, data: null });
 
    useEffect(() => {
       if (!isSuccess) return;
-      if (data?.languages?.length > 0) {
+      if (langlist?.languages?.length > 0) {
          if (search?.secLang) {
-            setSelect({ isOpen: false, data: data?.languages?.find((item) => item.key === search?.secLang) });
+            setSelect({ isOpen: false, data: langlist?.languages?.find((item) => item.key === search?.secLang) });
             return;
          }
-         setSelect({ isOpen: false, data: data?.languages?.at(0) });
+         setSelect({ isOpen: false, data: langlist?.languages?.at(0) });
       }
    }, [isSuccess]);
 
@@ -118,7 +118,7 @@ const Translate = ({ name }) => {
                <Skeleton height="300px"  />
                <Skeleton height="300px" />
             </div>
-         ) : data?.languages?.length > 0 ? (
+         ) : langlist?.languages?.length > 0 ? (
             <div className="list_parent">
                <div className="content_parent">
                   <WrapperBox padding="0px">
@@ -134,7 +134,7 @@ const Translate = ({ name }) => {
                      </div>
                   </WrapperBox>
                   <WrapperBox padding="20px 25px">
-                     <SelectedLanguage data={data} value={search.secLang} onChange={e=> setSelect({ isOpen:false, data:e })} />
+                     <SelectedLanguage langlist={langlist} value={search.secLang} onChange={e=> setSelect({ isOpen:false, data:e })} />
                   </WrapperBox>
                </div>
             </div>
@@ -159,7 +159,7 @@ const Translate = ({ name }) => {
             </div>
          )}
          <Dialog title="Хэл сонгох" width={300} open={select.isOpen} onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}>
-            <Action setSelect={setSelect} listdata={data?.languages ?? []} refetch={refetch} />
+            <Action setSelect={setSelect} listdata={langlist?.languages ?? []} refetch={refetch} />
          </Dialog>
       </Container>
    );

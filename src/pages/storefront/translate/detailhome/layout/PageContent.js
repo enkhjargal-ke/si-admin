@@ -6,6 +6,7 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import styled from 'styled-components';
 import Header from 'components/layouts/Header';
 import { Skeleton } from 'components/custom';
+import { TableHeader } from '../Detailpage';
 import { WrapperBox, StyledContainer } from 'utils/elements/Styles';
 import TranslateInput, { TextInput, autoTranslate, ImageHolder } from '../../components/TranslateInput';
 // import RichText from 'pages/storefront/content/components/RichText';
@@ -84,9 +85,9 @@ const MainContent = ({ translateid }) => {
       mutate(secondLang);
    };
 
-   const saveAction = () => {
-      return null;
-   };
+   // const saveAction = () => {
+   //    return null;
+   // };
 
    // 3dahid table ee neg bolgo
    // return <ContentTable {...{ isLoading, saveAction, data, pageAsset, getDefaultLang(), secondLang, onChange, rowSaveAction, autoLoading }} />;
@@ -95,7 +96,7 @@ const MainContent = ({ translateid }) => {
 
    return (
       <StyledContainer>
-         <Header className="header_v2" title="Орчуулга" onClick={saveAction} btntext="Хадгалах" Icon={() => null} />
+         <Header className="header_v2" title="Орчуулга"  />
          <WrapperBox padding="0px" className="content_wrapper">
             <div className="title">{data?.[pageAsset['name'].key]?.[getDefaultLang()]}</div>
             {isLoading ? (
@@ -180,23 +181,4 @@ const MainContent = ({ translateid }) => {
 
 export default MainContent;
 
-export const TableHeader = () => {
-   return (
-      <>
-         <colgroup>
-            <col width="200px" />
-            <col />
-            <col />
-            <col width="110px" />
-         </colgroup>
-         <thead>
-            <tr>
-               <th></th>
-               <th>Монгол</th>
-               <th>Англи</th>
-               <th></th>
-            </tr>
-         </thead>
-      </>
-   );
-};
+

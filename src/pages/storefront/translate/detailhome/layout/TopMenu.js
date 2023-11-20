@@ -11,7 +11,7 @@ import { Select } from 'components/custom';
 
 const TopMenu = ({ localRoutes, translateid, storeid }) => {
    // const { translateid, storeid } = useParams();
-   const { data, isLoading } = fetchLanguages({ storeid: storeid });
+   const { data:langlist, isLoading } = fetchLanguages({ storeid: storeid });
    const searchNav = useNavigateSearch();
    const [search, setSearch] = useCustomSearchParams();
 
@@ -36,7 +36,7 @@ const TopMenu = ({ localRoutes, translateid, storeid }) => {
             <div />
          ) : (
             <SelectedLanguage
-               data={data}
+               langlist={langlist}
                value={search?.secLang}
                onChange={(e) => setSearch({ ...search, secLang: e.key })}
             />

@@ -2,26 +2,26 @@ import React, { useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 import Header from 'components/layouts/Header';
-import request, { getDefaultLang } from 'utils/request';
-// import { qKey } from 'utils/config/queryKeys';
+import request, { getDefaultLang, queryData } from 'utils/request';
+import { qKey } from 'utils/config/queryKeys';
 import { Skeleton } from 'components/custom';
 import { initial } from 'pages/storefront/content/collectiondata';
 import EmptyState from 'components/EmptyState';
 import { useGetCT } from 'utils/hooks/useQueries';
 import { saveType } from 'utils/config/enums';
 import { WrapperBox, StyledContainer } from 'utils/elements/Styles';
-import { TableHeader } from './PageContent';
+import { TableHeader } from '../Detailpage';
 import TranslateInput, { TextInput, RichTextEditor, autoTranslate, ImageHolder } from '../../components/TranslateInput';
 import { Empty } from 'components/svgs/advanced';
 import { ttypes, addType, _blank } from 'pages/storefront/content/components/assets/CD';
 
 const CollectionContent = ({ translateid }) => {
+   const collectiontype = queryData(qKey.ct);
    const [search] = useCustomSearchParams();
    const [autoLoading, setAutoLoading] = useState(false);
-   // const [secondLang, setSecondLang] = useState({});
    const [defData, setDefData] = useState([]);
-
    const { data } = useGetCT({ qId: search.id });
+   const ctdata = collectiontype?.find((item) => item?._id === search.id);
 
    const { mutate } = useMutation({
       mutationFn: (body) =>
@@ -35,13 +35,13 @@ const CollectionContent = ({ translateid }) => {
       onSuccess: (resdata) => {
          setDefData((prev) =>
             prev?.map((item) => {
-               if(item?._id === resdata?._id){
+               if (item?._id === resdata?._id) {
                   return {
                      ...resdata,
                      data: convert(resdata?._source?.data),
                   };
-               }else{
-                  return item
+               } else {
+                  return item;
                }
             })
          );
@@ -79,9 +79,9 @@ const CollectionContent = ({ translateid }) => {
       },
    });
 
-   const saveAction = () => {
-      return null;
-   };
+   // const saveAction = () => {
+   //    return null;
+   // };
 
    const onChange = (value, id, itemid) => {
       setDefData((prev) =>
@@ -89,7 +89,7 @@ const CollectionContent = ({ translateid }) => {
             if (item?._id === id) {
                let newitem = item.data?.map((el) => {
                   if (el.key === itemid) {
-                     return { ...el, progress:true, [`${el.key}_${search.secLang}`]: value };
+                     return { ...el, progress: true, [`${el.key}_${search.secLang}`]: value };
                   } else {
                      return el;
                   }
@@ -121,9 +121,9 @@ const CollectionContent = ({ translateid }) => {
       if (type === 'auto') {
          const translated = await autoTranslate(defval, search, setAutoLoading);
          setState(elemid, translated);
-      }else if(type === 'image'){
+      } else if (type === 'image') {
          setState(elemid, imgval);
-      }else {
+      } else {
          setState();
       }
 
@@ -141,76 +141,75 @@ const CollectionContent = ({ translateid }) => {
       media: TextInput,
    };
 
-
    // zurag solidog comp hii
    return (
       <StyledContainer>
+         <Header className="header_v2" title={ctdata?._source?.name ?? 'Орчуулга'} />
          {!isLoading && defData.length === 0 ? (
             <EmptyState margin="25px" icon={<Empty />} title={`Орчуулах контент байхгүй байна`} />
+         ) : isLoading ? (
+            <Skeleton height="220px" />
          ) : (
-            <>
-               <Header className="header_v2" title="Орчуулга" onClick={saveAction} btntext="Хадгалах" Icon={() => null} />
-               {isLoading ? (
-                  <Skeleton height="220px" />
-               ) : (
-                  defData.map((item, ind) => {
-                     return (
-                        <WrapperBox key={ind} padding="0px" className="content_wrapper">
-                           <div className="title">{ind + 1}</div>
-                           <div className="table_parent">
-                              <table>
-                                 <TableHeader />
-                                 <tbody>
-                                    {item.data.map((element, index) => {
-                                       return (
-                                          <tr key={index}>
-                                             <td>{element.label}</td>
-                                             <td className="with_content withpadding content_disabled">
-                                                <div className="disabled one_line">
-                                                   {element.type === 'media' ? <ImageHolder url={element[element.key]?.url} /> : element[element.key]}
-                                                </div>
-                                                <div className="ghost" />
-                                             </td>
-                                             <td className="with_content">
-                                                {element.type === 'media'
-                                                ? <ImageHolder
-                                                   padding="0px 20px"
-                                                   mutateLoading={autoLoading}
-                                                   url={element[`${element.key}_${search.secLang}`]?.url}
-                                                   rowSaveAction={(data) => {
-                                                      // onChange(data.url, pageAsset[item].key, pageAsset[item].childKey);
-                                                      // onChange(data, item?._id, element.key)
-                                                      rowSaveAction('image', item?._id, element[element.key], element.key, data)
-                                                   }}
-                                                 />
-                                                : <TranslateInput
-                                                   value={element[`${element.key}_${search.secLang}`]}
-                                                   mutateLoading={autoLoading}
-                                                   onChange={(value) => onChange(value, item?._id, element.key)}
-                                                   rowSaveAction={(type) =>
-                                                      rowSaveAction(type, item?._id, element[element.key], element.key)
-                                                   }
-                                                   pholder={element[element.key]}
-                                                   Content={content[element.type]}
-                                                />}
-                                             </td>
-                                             <td>
-                                                {/* <div className={`status `}>Орчуулаагүй</div> */}
-                                                <div className={`status ${element[element.key] ? `active` : ``}`}>
-                                                   {element[element.key] ? `Орчуулагдсан` : `Орчуулаагүй`}
-                                                </div>
-                                             </td>
-                                          </tr>
-                                       );
-                                    })}
-                                 </tbody>
-                              </table>
-                           </div>
-                        </WrapperBox>
-                     );
-                  })
-               )}
-            </>
+            defData.map((item, ind) => {
+               return (
+                  <WrapperBox key={ind} padding="0px" className="content_wrapper">
+                     {/* <div className="title">{ind + 1}</div> */}
+                     <div className="table_parent">
+                        <table>
+                           <TableHeader />
+                           <tbody>
+                              {item.data.map((element, index) => {
+                                 return (
+                                    <tr key={index}>
+                                       <td>{element.label}</td>
+                                       <td className="with_content withpadding content_disabled">
+                                          <div className="disabled one_line">
+                                             {element.type === 'media' ? (
+                                                <ImageHolder url={element[element.key]?.url} />
+                                             ) : (
+                                                element[element.key]
+                                             )}
+                                          </div>
+                                          <div className="ghost" />
+                                       </td>
+                                       <td className="with_content">
+                                          {element.type === 'media' ? (
+                                             <ImageHolder
+                                                padding="0px 20px"
+                                                mutateLoading={autoLoading}
+                                                url={element[`${element.key}_${search.secLang}`]?.url}
+                                                rowSaveAction={(data) => {
+                                                   // onChange(data.url, pageAsset[item].key, pageAsset[item].childKey);
+                                                   // onChange(data, item?._id, element.key)
+                                                   rowSaveAction('image', item?._id, element[element.key], element.key, data);
+                                                }}
+                                             />
+                                          ) : (
+                                             <TranslateInput
+                                                value={element[`${element.key}_${search.secLang}`]}
+                                                mutateLoading={autoLoading}
+                                                onChange={(value) => onChange(value, item?._id, element.key)}
+                                                rowSaveAction={(type) => rowSaveAction(type, item?._id, element[element.key], element.key)}
+                                                pholder={element[element.key]}
+                                                Content={content[element.type]}
+                                             />
+                                          )}
+                                       </td>
+                                       <td>
+                                          {/* <div className={`status `}>Орчуулаагүй</div> */}
+                                          <div className={`status ${element[`${element.key}_${search.secLang}`] ? `active` : ``}`}>
+                                             {element[`${element.key}_${search.secLang}`] ? `Орчуулагдсан` : `Орчуулаагүй`}
+                                          </div>
+                                       </td>
+                                    </tr>
+                                 );
+                              })}
+                           </tbody>
+                        </table>
+                     </div>
+                  </WrapperBox>
+               );
+            })
          )}
       </StyledContainer>
    );
