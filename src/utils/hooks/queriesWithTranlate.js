@@ -49,7 +49,7 @@ export const convertToLang = (lang, data = undefined, names, nestName, nestField
 
 const ftConvert = (lang, resdata) => {
    return {
-      ...convertToLang(lang, structuredClone(resdata), ['title', 'description']),
+      ...convertToLang(lang, structuredClone(resdata), ['title', 'description'] ),
       fields: convertToLang(lang, structuredClone(resdata.fields), ['label'], 'choice', ['label'] ),
    };
 };

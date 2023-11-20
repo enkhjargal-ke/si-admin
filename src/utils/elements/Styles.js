@@ -315,6 +315,14 @@ export const StyledContainer = styled.div`
             // }
             .with_content {
                padding: 0rem;
+               .withicon{
+                  display:flex;
+                  align-items:center;
+                  gap:10px;
+                  svg{
+                     font-size:20px;
+                  }
+               }
                .custom_label {
                   display: none;
                }

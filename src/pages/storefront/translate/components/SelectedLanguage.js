@@ -5,9 +5,10 @@ import { CheckOnly } from 'components/custom/assets/svgs';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 import { Popover } from 'components/custom';
 
-const SelectedLanguage = ({ data, value, onChange }) => {
+const SelectedLanguage = ({ langlist, value, onChange }) => {
    const [open, setOpen] = useState(false);
-   const find = data?.languages?.find((item) => item.key === value);
+   const find = langlist?.languages?.find((item) => item.key === value);
+
    return (
       <StyledSelected className="action_parent">
          <div className="select_lang">
@@ -15,7 +16,7 @@ const SelectedLanguage = ({ data, value, onChange }) => {
             Монгол
          </div>
          <PiArrowRightBold className="arrow" />
-         <Popover open={open} onOpenChange={setOpen} content={<PopoverContent options={data?.languages} find={find} onChange={onChange} setOpen={setOpen} />}>
+         <Popover open={open} onOpenChange={setOpen} content={<PopoverContent options={langlist?.languages} find={find} onChange={onChange} setOpen={setOpen} />}>
             <div className="select_lang">
                <img src={find?.img} alt="" />
                {find?.name}

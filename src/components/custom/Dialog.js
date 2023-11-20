@@ -5,16 +5,13 @@ import styled, { keyframes } from 'styled-components';
 const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500 }) => {
    return (
       //modal false ued select uud zugeer
-      
-      <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen}>
+
+      <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
             <DialogOverlay />
-            <DialogContent
-             width={width} 
-             asChild
-            >
+            <DialogContent width={width} asChild>
                {/* data-radix-focus-guard */}
-               <div>
+               <div >
                   <div className="dialog_head">
                      <Dialog.Title className="dialog_title">{title ?? ''}</Dialog.Title>
                      <Dialog.Close asChild>
@@ -67,7 +64,7 @@ const DialogContent = styled(Dialog.Content)`
    z-index: 3;
    transform: translate(-50%, -50%);
    min-width: 400px;
-   z-index:1001;
+   z-index: 1001;
    width: ${(props) => `${props.width}px`};
    // overflow: hidden;
    &[data-state='open'] {
@@ -76,6 +73,7 @@ const DialogContent = styled(Dialog.Content)`
    &[data-state='closed'] {
       animation: ${contentShow2} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
+  
    &:focus {
       outline: none;
    }
@@ -87,7 +85,7 @@ const DialogContent = styled(Dialog.Content)`
       overflow-y: auto;
       overflow-x: hidden;
       position: relative;
-      z-index:1002;
+      z-index: 1002;
    }
    .dialog_head {
       padding: 25px;
