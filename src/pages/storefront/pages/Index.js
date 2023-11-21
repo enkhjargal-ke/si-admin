@@ -3,7 +3,8 @@ import { converts } from 'utils/hooks/queriesWithTranlate';
 import Header from 'components/layouts/Header';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
-import TableComponent from 'components/Table';
+// import TableComponent from 'components/Table';
+import TableComponent from 'components/custom/Table';
 import { qKey } from 'utils/config/queryKeys';
 import ModalComp from 'components/library/Modal';
 import PageActions from './PageActions';
@@ -23,17 +24,18 @@ const Index = (props) => {
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
          <TableComponent
-            isLoading={isLoading}
+            loading={isLoading}
+            columns={columnDef}
+            action={handle}
             data={converts[qKey.pages](data)}
-            TableData={Items}
-            handle={handle}
-            additionbtn={({ data }) => (
+            additionalBtn={({ data }) => (
                <div onClick={() => handle(true, 'copy', data)} className="action">
                   <BiDuplicate />
                </div>
             )}
+            // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
          />
-         <ModalComp title={props.name} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
+         <ModalComp title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <PageActions handle={handle} selected={selectData} />
          </ModalComp>
       </>
@@ -42,17 +44,13 @@ const Index = (props) => {
 
 export default Index;
 
-const Items = {
-   columns: [
-      {
-         title: 'Хуудасны нэр',
-         dataIndex: 'name',
-         key: 'name',
-      },
-      {
-         title: 'Холбоос (slug)',
-         dataIndex: 'slug',
-         key: 'slug',
-      },
-   ],
-};
+const columnDef = [
+   {
+      header: 'Хуудасны нэр',
+      accessorKey: 'name',
+   },
+   {
+      header: 'Холбоос (slug)',
+      accessorKey: 'slug',
+   },
+];

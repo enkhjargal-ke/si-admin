@@ -20,7 +20,7 @@ const Index = (props) => {
    function handle(isOpen, type, data) {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
    }
-
+   // do here
    return (
       <div>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />

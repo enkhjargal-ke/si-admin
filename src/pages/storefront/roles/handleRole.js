@@ -15,7 +15,7 @@ const initial = { name: '', description: '', permission_ids: [] }
 
 const HandleRole = ({ handle, selected }) => {
   const { data = [] } = useQuery({ queryKey: ['permission'], queryFn: () => request({ mainUrl:window.urls.auth, url: `permission?type=NORMAL`}) })
-  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, method:type[selected.type].method, url: `role/${selected.data.id??``}`, body: body }) })
+  const { mutate, isLoading } = useMutation({ mutationFn: (body) => request({ mainUrl: window.urls.auth, method:type[selected.type].method, url: selected.data?.id?`role/${selected.data?.id}`:`role`, body: body }) })
 
   const { handleSubmit, control, setValue, watch, setError, reset } = useForm({
     defaultValues: initial
@@ -49,6 +49,11 @@ const HandleRole = ({ handle, selected }) => {
     return <DeleteContent modal={handle} handle={userHandle} />
   }
 
+  const setValues = (name, value) =>{
+    setValue(name, value)
+    // setValue(pernamen, pername)
+  }
+
   return (
     <Container>
       <form onSubmit={handleSubmit(userHandle)}>
@@ -70,7 +75,7 @@ const HandleRole = ({ handle, selected }) => {
         </div>
         {/* <DropDown childComp={GroupRoles} /> */}
         {/* selected={userInfo.permission_ids} */}
-        <GroupRoles setValue={setValue} control={control} data={data} selected={userInfo.permission_ids} />
+        <GroupRoles setValue={setValues} control={control} data={data} selected={userInfo.permission_ids} />
         <div className='button_par'>
           <Button loading={isLoading} size="large" htmlType="submit" icon={type[selected.type]?.icon} type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>
