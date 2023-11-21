@@ -89,6 +89,10 @@ const StyledInputParent = styled.div`
       align-items: center;
       justify-content: center;
       font-size: 15px;
+      svg{
+         font-size:18px;
+         color:${props=>props.theme.mainColor};
+      }
    }
    .addonAfter {
       right: 5px;
@@ -151,7 +155,7 @@ const TextInputStyle = styled.div`
    }
    .input-sm {
       font-size: ${(props) => props.theme.fs};
-      height: 30px;
+      height: 29px;
    }
    .input-md {
       font-size: ${(props) => props.theme.fs2};
@@ -170,7 +174,7 @@ const TextInputStyle = styled.div`
 `;
 
 const InputStyle = styled.input`
-   border-radius: ${(props) => props.radiusFull?props.theme.borderRadius:props.theme.halfBorderRadius};
+   border-radius: ${(props) => props.radiusFull?`50px`:props.theme.halfBorderRadius};
    border: 1px solid ${(props) => props.theme.borderColor};
    transition: all 0.1s ease;
    background-color: ${(props) => props.theme.boxBackground};

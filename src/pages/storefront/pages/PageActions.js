@@ -33,6 +33,17 @@ const PageActions = ({ handle, selected }) => {
             method: type[selected.type]?.method,
             body: body,
          }),
+         onSuccess: (resdata) => {
+            afterSuccess({
+               id: qKey.pages,
+               resdata: resdata,
+               type: selected.type === 'copy' ? `add` : selected.type,
+               dataid: selected?.data?.id,
+            });
+            handle(false);
+            reset(initial);
+         },
+         onError: (err) => SetErrorToInput(err, setError),
    });
 
    const { handleSubmit, control, watch, setError, reset, setValue } = useForm({ defaultValues: initial });
@@ -58,23 +69,11 @@ const PageActions = ({ handle, selected }) => {
          body = { ...selected.data, ...body };
       }
 
-      mutate(body, {
-         onSuccess: (resdata) => {
-            afterSuccess({
-               id: qKey.pages,
-               resdata: resdata,
-               type: selected.type === 'copy' ? `add` : selected.type,
-               dataid: selected?.data?.id,
-            });
-            handle(false);
-            reset(initial);
-         },
-         onError: (err) => SetErrorToInput(err, setError),
-      });
+      mutate(body);
    };
 
    if (selected.type === 'delete') {
-      return <DeleteContent modal={handle} handle={submitHandle} />;
+      return <DeleteContent isLoading={isLoading} modal={handle} handle={submitHandle} />;
    }
 
    // const onChange = (name, data) => {
@@ -96,6 +95,7 @@ const PageActions = ({ handle, selected }) => {
                <BiDuplicate /> {selected.data.name}
             </CopyStyle>
          )}
+         
          <SettingComp>
             <form id="form-id" onSubmit={handleSubmit(submitHandle)} className="handle_body">
                <TextInput

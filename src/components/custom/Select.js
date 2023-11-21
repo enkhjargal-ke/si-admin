@@ -75,8 +75,9 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    justify-content: space-between;
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding:8px;
-   height: 36px;
+   padding-left:14px;
+   padding-right:4px;
+   height: 32px;
    gap: 8px;
    background-color: ${(props) => props.theme.boxBackground};
    color: ${(props) => props.theme.lightTextColor};
@@ -87,6 +88,8 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    width:100%:
    overflow: hidden;
    svg {
+      width:19px;
+      height:19px;
       fill: ${(props) => props.theme.lightTextColor};
    }
    &:hover {
@@ -94,7 +97,6 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    }
    &:focus {
       border:none;
-      box-shadow: 0 0 0 1px black;
    }
    &[data-placeholder] {
       color: ${(props) => props.theme.lightTextColor};

@@ -13,7 +13,7 @@ const DeleteContent = ({ handle, modal, isLoading }) => {
             <div className='text'>Мэдээллийг устгахдаа итгэлтэй байна уу</div>
         </div>
         <div className='buttons'>
-            <ButtonComponent onClick={()=>modal(false)} style={{width:"100%"}} type="default">Болих</ButtonComponent>
+            <ButtonComponent onClick={()=>modal(false, 'delete')} style={{width:"100%"}} type="default">Болих</ButtonComponent>
             <ButtonComponent onClick={handle} loading={isLoading} style={{width:"100%"}} danger type="default">Устгах</ButtonComponent>
         </div>
     </Container>
