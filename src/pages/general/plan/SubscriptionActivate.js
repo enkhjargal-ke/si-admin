@@ -2,7 +2,7 @@ import React from 'react';
 import { useMutation } from '@tanstack/react-query';
 // import { AiOutlineCloseCircle } from 'react-icons/ai';
 import request from 'utils/request';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 import { useNavigate } from 'react-router-dom';
 import messageAlert from 'utils/MessageAlert';
 import { QRCode } from 'antd';
@@ -39,10 +39,9 @@ const SubscriptionActivate = ({ data }) => {
          />
 
          <div className="footer">
-            {/* <ButtonComponent loading={finalLoad} icon={<AiOutlineCloseCircle />} onClick={() =>deleteSubmit({})} type="default" danger>Болиулах</ButtonComponent> */}
-            <ButtonComponent loading={isLoading} onClick={() => mutate(null)}>
+            <Button loading={isLoading} onClick={() => mutate(null)}>
                Баталгаажуулах
-            </ButtonComponent>
+            </Button>
          </div>
       </Container>
    );

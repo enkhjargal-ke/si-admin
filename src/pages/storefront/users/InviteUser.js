@@ -5,8 +5,7 @@ import { useMutation } from "@tanstack/react-query"
 import request, { afterSuccess } from "utils/request"
 import SetErrorToInput from 'utils/setErroToInput';
 import { validPhoneNum } from 'utils/setErroToInput';
-import Button from 'components/library/Button';
-import InputComp from "components/Inputs/TextInput"
+import { Button, TextInput } from 'components/custom'
 import SelectComp, { Option } from "components/Inputs/SelectInput"
 
 const initial = { phoneNumber: "", roleIds: [] }
@@ -38,7 +37,7 @@ const InviteUser = ({ rolesData, handleInvite }) => {
     return (
         <Container>
             <form onSubmit={handleSubmit(submitHandle)}>
-                <InputComp
+                <TextInput
                     name="phoneNumber"
                     rules={{
                         required: 'Утасны дугаараа оруулна уу',
@@ -46,8 +45,8 @@ const InviteUser = ({ rolesData, handleInvite }) => {
                     }}
                     control={control}
                     label="Утасны дугаар"
-                    value={userInfo?.phoneNumber}
-                    error={errors.phoneNumber}
+                    // value={userInfo?.phoneNumber}
+                    // error={errors.phoneNumber}
                     placeholder="Утасны дугаар..."
                 />
 
@@ -70,7 +69,7 @@ const InviteUser = ({ rolesData, handleInvite }) => {
                     })}
                 </SelectComp>
                 <div className='button_par'>
-                    <Button loading={isLoading} size="large" htmlType="submit" type="primary" >{`Урилга илгээх`}</Button>
+                    <Button loading={isLoading} sizes="lg" type="submit" >{`Урилга илгээх`}</Button>
                 </div>
             </form>
 

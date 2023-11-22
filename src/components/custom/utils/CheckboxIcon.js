@@ -1,12 +1,14 @@
 import React from 'react';
 import './svg.css'
+import styled from 'styled-components';
 
-const Mysvg = () => {
+const CheckboxIcon = () => {
    return (
-      <div>
+      <StyledSvg>
          <svg
-            width="115px"
-            height="115px"
+            className='checksvg'
+            width="35px"
+            height="35px"
             viewBox="0 0 133 133"
             version="1.1"
             xmlns="http://www.w3.org/2000/svg"
@@ -20,8 +22,19 @@ const Mysvg = () => {
                <polyline id="check" stroke="#FFFFFF" strokeWidth="9.5" points="41 70 56 85 92 49" />
             </g>
          </svg>
-      </div>
+      </StyledSvg>
    );
 };
 
-export default Mysvg;
+export default CheckboxIcon;
+
+const StyledSvg = styled.div`
+   .checksvg{
+      #filled-circle{
+         fill:${props=>props.theme.mainColor};
+      }
+      #outline{
+         stroke:${props=>props.theme.mainColor};
+      }
+   }
+`

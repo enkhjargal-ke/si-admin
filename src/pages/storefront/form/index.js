@@ -5,7 +5,7 @@ import { qKey } from 'utils/config/queryKeys';
 import { converts } from 'utils/hooks/queriesWithTranlate';
 import Landing from "pages/storefront/content/components/Landing"
 // import { useNavigate } from 'react-router-dom';
-import ModalComp from 'components/library/Modal';
+import { Dialog } from 'components/custom';
 import request from 'utils/request';
 import HandleForm from './formtype/HandleForm';
 import { StyledContent } from '../content';
@@ -40,9 +40,9 @@ const DynamicForms = ({ name }) => {
       <StyledContent>
          <Header onClick={() => setSelected({ isOpen:true, type:'add' })} title={name} btntext="Форм үүсгэх" />
          <Landing render={render} resdata={resdata?.map((item=> ({ ...item, _source: converts[qKey.ft](item._source) })))} isLoading={isLoading} setSelected={setSelected} />
-         <ModalComp title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
+         <Dialog title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <HandleForm selected={selected} setSelected={setSelected}/>
-         </ModalComp>
+         </Dialog>
       </StyledContent>
    );
 };

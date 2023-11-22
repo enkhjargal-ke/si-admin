@@ -8,7 +8,8 @@ import { webAction } from 'pages/general/components/useQueryFn';
 import { afterSuccess } from 'utils/request';
 import { CheckSubmit } from './Index';
 import DeleteContent from 'components/DeleteContent';
-import Button from 'components/library/Button';
+// import Button from 'components/library/Button';
+import { Button } from 'components/custom';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 
@@ -88,7 +89,7 @@ const Resource = ({ parentData, handle, selected }) => {
                />
             </div>
             <div className="button_par">
-               <Button loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>
+               <Button loading={isLoading} type="submit" icon={<PlusOutlined />}>
                   {selected.type === 'delete' ? 'Устгах' : 'Хадгалах'}
                </Button>
             </div>

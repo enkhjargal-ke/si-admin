@@ -111,9 +111,6 @@ export const GlobalStyles = createGlobalStyle`
         max-width:100%;
         width:100%;
     }
-    .ant-btn{
-        font-weight: ${(props) => props.theme.fontSemiBold};
-    }
     .ant-input-affix-wrapper{
         padding: 10px 20px;
     }

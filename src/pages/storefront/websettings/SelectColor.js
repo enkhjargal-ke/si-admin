@@ -1,12 +1,11 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { PlusOutlined } from '@ant-design/icons';
-import Input from 'components/Inputs/TextInput';
 import { afterSuccess } from 'utils/request';
 import DeleteContent from 'components/DeleteContent';
 import { CheckSubmit } from './Index';
 import { webAction } from 'pages/general/components/useQueryFn';
-import Button from 'components/library/Button';
+import { Button, TextInput } from 'components/custom';
 import { useForm, Controller } from 'react-hook-form';
 import styled from 'styled-components';
 
@@ -47,7 +46,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
       <SettingComp>
          <form onSubmit={handleSubmit(submitHandle)}>
             <div className="handle_body">
-               <Input
+               <TextInput
                   name="key"
                   rules={{ required: 'Өнгөний нэр ээ оруулна уу' }}
                   control={control}
@@ -60,10 +59,10 @@ const SelectColor = ({ parentData, handle, selected }) => {
                         name="value"
                         control={control}
                         render={({ field }) => {
-                           return <input className="color_inp" type="color" {...field} />
+                           return <input className="color_inp" type="color" {...field} />;
                         }}
                      />
-                     <Input
+                     <TextInput
                         name="value"
                         label="Өнгөний код"
                         rules={{ required: 'Өнгөний код оо оруулна уу' }}
@@ -74,7 +73,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
                </div>
             </div>
             <div className="button_par">
-               <Button loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>
+               <Button loading={isLoading} type="submit" icon={<PlusOutlined />}>
                   {selected.type === 'delete' ? 'Устгах' : 'Хадгалах'}
                </Button>
             </div>

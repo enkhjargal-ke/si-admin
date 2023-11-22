@@ -2,11 +2,10 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { PlusOutlined } from '@ant-design/icons';
 import DeleteContent from 'components/DeleteContent';
-import TextInput from 'components/Inputs/TextInput';
 import { afterSuccess } from 'utils/request';
 import { webAction } from 'pages/general/components/useQueryFn';
 import { CheckSubmit } from './Index';
-import Button from 'components/library/Button';
+import { Button, TextInput } from 'components/custom';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 
@@ -73,7 +72,7 @@ const SelectFont = ({ parentData, handle, selected }) => {
                />
             </div>
             <div className="button_par">
-               <Button loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>
+               <Button loading={isLoading} type="submit" icon={<PlusOutlined />}>
                   {selected.type === 'delete' ? 'Устгах' : 'Хадгалах'}
                </Button>
             </div>

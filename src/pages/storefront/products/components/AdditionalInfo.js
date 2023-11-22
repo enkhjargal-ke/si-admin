@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { IoAdd } from 'react-icons/io5';
-import { Dialog, TextInput } from 'components/custom';
-import ButtonComponent from 'components/library/Button';
+import { Dialog, TextInput, Button } from 'components/custom';
 import RichText from 'pages/storefront/content/components/RichText';
 import styled from 'styled-components';
 import { HtmlToText } from 'utils/CellRenders';
@@ -79,18 +78,18 @@ const AdditionAction = ({ select, setSelect, setItems }) => {
          />
          {/* <CkEditor /> */}
          <div className="footer">
-            {select.type !== 'add' && (
-               <ButtonComponent
+            {select.type !== 'add' ? (
+               <Button
                   onClick={() => (setItems((prev) => prev.filter((item) => item._id !== select.data?._id)), setSelect({ isOpen: false }))}
-                  type="text"
+                  variant="default"
                   danger
                >
                   Устгах
-               </ButtonComponent>
-            )}
-            <ButtonComponent htmlType="submit" className="main">
-               Хадгалах
-            </ButtonComponent>
+               </Button>
+            ):<div />}
+            <Button type="submit" className="main">
+               Хадгалах123
+            </Button>
          </div>
       </StyledContent>
    );

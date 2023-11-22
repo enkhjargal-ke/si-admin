@@ -1,7 +1,7 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 // import { ConfigProvider, theme } from 'antd';
 // import mnMN from 'antd/lib/locale/mn_MN';
-import {  BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 // import { unstable_HistoryRouter as Router } from 'react-router-dom';
 // import history from './history'; if you want changes listener
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -14,12 +14,12 @@ import { Loading } from 'components/custom';
 import StoreRoute from './utils/routes/components/MainRoutes';
 // import configJson from './utils/config/urlsConfig.json';
 
-window.urls = { 
+window.urls = {
    builder: process.env.REACT_APP_URL_BUILDER,
    web: process.env.REACT_APP_URL_CONFIG,
    auth: process.env.REACT_APP_URL_AUTH,
-   notification:process.env.REACT_APP_URL_NOTIFICATION,
-   mainservice:process.env.REACT_APP_URL_CONTENT,
+   notification: process.env.REACT_APP_URL_NOTIFICATION,
+   mainservice: process.env.REACT_APP_URL_CONTENT,
 };
 
 export const queryClient = new QueryClient({
@@ -45,9 +45,7 @@ root.render(
             <BrowserRouter>
                <ThemeProvider>
                   <Loading />
-                  <Suspense fallback={<Loading load={true} />}>
-                     <StoreRoute />
-                  </Suspense>
+                  <StoreRoute />
                </ThemeProvider>
             </BrowserRouter>
             <ReactQueryDevtools position="bottom-right" initialIsOpen={false} />

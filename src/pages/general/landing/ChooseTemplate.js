@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import ButtonComponent from 'components/library/Button';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import request, { useReFetch } from 'utils/request';
 import styled from 'styled-components';
-import { Loading, QueueAnimate } from 'components/custom';
+import { Loading, QueueAnimate, Button } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
@@ -52,26 +51,26 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                <div className="personal">
                   <Result status="success" title="Вэб хуудас амжилтай үүслээ!" />
                   <div className="btns">
-                     <ButtonComponent
-                        size="large"
+                     <Button
+                        sizes="lg"
                         onClick={() => window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')}
                      >
                         <RxExternalLink />
                         Web Builder
-                     </ButtonComponent>
-                     <ButtonComponent size="large" onClick={() => navigate(`webspaces/${data.id}/mainsetting`)} >
+                     </Button>
+                     <Button sizes="lg" onClick={() => navigate(`webspaces/${data.id}/mainsetting`)} >
                         <MdAdminPanelSettings /> Admin
-                     </ButtonComponent>
+                     </Button>
                   </div>
                </div>
                <div className="personal">
                   <div className="btns template">
-                     <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/assets/images/placeholder_web.png`} alt="zurag" />
-                     <ButtonComponent size="large" onClick={() => window.open(`https://${data?.domain}.siro.com`, '_blank')} style={{ width:'180px' }}>
+                     <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/assets/images/landing_placeholder.jpeg`} alt="zurag" />
+                     <Button sizes="lg" onClick={() => window.open(`https://${data?.domain}.siro.com`, '_blank')} style={{ width:'180px' }}>
                         <BiWorld />
                         {/* {data?.domain?.slice(-10)?.replace('.siro', '...siro')} */}
                         {data?.domain}.siro.com
-                     </ButtonComponent>
+                     </Button>
                   </div>
                </div>
             </ChooseButtons>
@@ -81,11 +80,11 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   return (
                      <div key={i} className="items">
                         <div className="img_par">
-                           <img src={item.type ==="BLANK"?`/assets/images/placeholder_web.png`:`/temp/${item.type}.png`} alt="zurag" />
+                           <img src={item.type ==="BLANK"?`/assets/images/landing_placeholder.jpeg`:`/temp/${item.type}.png`} alt="zurag" />
                            <div className="btns">
-                              <ButtonComponent loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
+                              <Button loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
                                  Сонгох
-                              </ButtonComponent>
+                              </Button>
                            </div>
                            <div className="ghost" />
                         </div>

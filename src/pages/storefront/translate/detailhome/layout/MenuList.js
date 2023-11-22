@@ -9,7 +9,7 @@ const MenuList = ({ menuData, isLoading }) => {
    const navAction = (id) =>{
       setSearch({...search, id:id })
    }
-   
+
    return (
       <Container>
          {isLoading ? (

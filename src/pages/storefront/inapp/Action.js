@@ -7,7 +7,7 @@ import { actionTypes } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'utils/setErroToInput';
 import SelectComp, { Option } from 'components/Inputs/SelectInput';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 import DateInput from 'components/Inputs/DateInput';
 // import { usePages } from '../pages/Index';
 import { qKey } from 'utils/config/queryKeys';
@@ -127,9 +127,9 @@ const Action = ({ selected, handle }) => {
             </div>
 
             <div className="button_par">
-               <ButtonComponent loading={submitLoad} htmlType="submit" type="primary" icon={actionTypes[selected.type]?.icon}>
+               <Button loading={submitLoad} type="submit" icon={actionTypes[selected.type]?.icon}>
                   {actionTypes[selected.type]?.button_text}
-               </ButtonComponent>
+               </Button>
             </div>
          </form>
       </Container>

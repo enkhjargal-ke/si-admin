@@ -5,7 +5,7 @@ import request from 'utils/request';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import SelectWithSearch from 'components/custom/SelectWithSearch';
 import styled from 'styled-components';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 
 const Action = ({ setSelect, listdata, refetch }) => {
    const { storeid } = useParams()
@@ -45,9 +45,9 @@ const Action = ({ setSelect, listdata, refetch }) => {
                options={data?.filter((item) => item.key !== 'mn' && !listdata?.find(el=> el.key === item.key) )}
             />
          </div>
-         <ButtonComponent disabled={!state.key} onClick={saveAction} className="submit_btn">
+         <Button disabled={!state.key} onClick={saveAction} className="submit_btn">
             Хадгалах
-         </ButtonComponent>
+         </Button>
       </Container>
    );
 };

@@ -11,7 +11,7 @@ import { Popover, Select } from 'antd';
 import SelectComponent from 'components/library/Select';
 import NumberInput from 'components/Inputs/NumberInput';
 import DateInput from 'components/Inputs/DateInput';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 
 class filterType {
    date= [ { key: 'lte', label: 'Үүнээс доош', }, { key: 'gte', label: 'Үүнээс дээш' } ]
@@ -300,9 +300,9 @@ const TableMiscs = ({ columns,
 
                      {typeComp[filterBody.type]}
 
-                     <ButtonComponent disabled={filterBody.value===null} onClick={filterSubmit}>
+                     <Button disabled={filterBody.value===null} onClick={filterSubmit}>
                         Шүүх
-                     </ButtonComponent>
+                     </Button>
                   </FActionStyle>
                }
             >

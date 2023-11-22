@@ -6,8 +6,8 @@ import { useQuery } from '@tanstack/react-query';
 // import { queryData } from 'miscs/request';
 // import MediaIndex from 'siro-media-library';
 import request from 'utils/request';
-import ButtonComponent from 'components/library/Button';
 import SelectComponent from 'components/library/Select';
+import { Button } from "components/custom"
 // import InputComponent from 'components/library/Input';
 import { TextInput } from 'components/custom';
 import { Select } from 'antd';
@@ -96,7 +96,7 @@ const SelectInp = (props) => {
                      </div> */}
                      {/* <InputComponent placeholder="Нэрлэх..." ref={inputRef} value={name} onChange={onNameChange} /> */}
                      <TextInput onlyInp placeholder="Нэрлэх..." ref={inputRef} value={name} onChange={onNameChange} />
-                     <ButtonComponent type="default" icon={<PlusOutlined />} onClick={addItem}>Нэмэх</ButtonComponent>
+                     <Button sizes='sm' variant="default" icon={<PlusOutlined />} onClick={addItem}>Нэмэх</Button>
                   </AddCategoryStyle>
                   {menu}
                </>

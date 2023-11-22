@@ -3,9 +3,9 @@ import styled from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import { IoAddOutline } from 'react-icons/io5';
 
-const EmptyState = ({ icon, title, actionTitle, action, className }) => {
+const EmptyState = ({ icon, title, actionTitle, margin, action, className }) => {
    return (
-      <WrapperBox className={className??``}>
+      <WrapperBox className={className??``} margin={margin}>
          <StyledEmpty>
             {icon}
             {title ? <div className="title">{title}</div> : null}

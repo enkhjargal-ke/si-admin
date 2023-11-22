@@ -10,7 +10,7 @@ import request, { useReFetch, getDefaultLang } from 'utils/request';
 import { HiCheck, HiOutlineLockClosed } from 'react-icons/hi';
 import { useGetCT } from 'utils/hooks/useQueries';
 import CD, { ttypes, _blank, addType } from 'pages/storefront/content/components/assets/CD';
-import Button from 'components/library/Button';
+import { Button } from 'components/custom';
 import { saveType, saveTypeAsset } from 'utils/config/enums';
 import { useForm } from 'react-hook-form';
 import Status from './Status';
@@ -140,7 +140,7 @@ const CDAction = () => {
                            :{color:`#328048`, borderColor:`#c6f0c2`, backgroundColor:`#eafbe8`}
                         }
                         loading={isLoading}
-                        ghost
+                        // ghost
                      >
                         {saveTypeAsset?.[collectiondata?._source?.status]?.statusText}
                      </Button>

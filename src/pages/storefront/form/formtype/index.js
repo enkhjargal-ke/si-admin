@@ -3,13 +3,12 @@ import { useForm } from 'react-hook-form';
 import Header from 'components/layouts/Header';
 import { width } from '../formdata';
 import styled from 'styled-components';
-import  { Skeleton, zoomOut, fadeInUp, StyledSelectBody, StyledCard, BorderLeft, TopBorder } from "../components/Styles"
+import { Skeleton, zoomOut, fadeInUp, StyledSelectBody, StyledCard, BorderLeft, TopBorder } from '../components/Styles';
 import { BsDatabase } from 'react-icons/bs';
 import { IoCopyOutline, IoClose } from 'react-icons/io5';
 import { RxPlus } from 'react-icons/rx';
 import { qKey } from 'utils/config/queryKeys';
-import { Switch } from 'components/custom';
-import ButtonComponent from 'components/library/Button';
+import { Switch, Button, Dialog } from 'components/custom';
 import request, { useReFetch } from 'utils/request';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
@@ -19,45 +18,59 @@ import { BsTrash3 } from 'react-icons/bs';
 // import { Tooltip } from 'antd';
 import SelectWithIcon from 'components/SelectWithIcon';
 import { columns, StyledItem, selectTypes, ftAssets } from '../components/SelectItems';
-import ModalComp from 'components/library/Modal';
+
 import DeleteContent from 'components/DeleteContent';
 
-const initialchoice = { value: 'Сонголт 1', label:'Сонголт 1', focus:true };
+const initialchoice = { value: 'Сонголт 1', label: 'Сонголт 1', focus: true };
 const initial = { title: '', description: '' };
-const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice:[initialchoice] };
+const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice: [initialchoice] };
 
 const chAction = (length) => {
-   return { value: `Сонголт ${length + 1}`, label:`Сонголт ${length + 1}`, focus:true }
-}
+   return { value: `Сонголт ${length + 1}`, label: `Сонголт ${length + 1}`, focus: true };
+};
 // custom states = [ 'focus', delete, error, errMessage ]
 const Forms = () => {
    const navigate = useNavigate();
    const { typeid, storeid } = useParams();
    // const isNew = typeid === 'new'
-   const [ confirm, setConfirm ] = useState({ isOpen:false });
+   const [confirm, setConfirm] = useState({ isOpen: false });
    const [cardlist, setCardlist] = useState([]);
-   const {  watch, register, formState: { errors }, setValue, handleSubmit, reset, setError, clearErrors } = useForm({ defaultValues: initial });
+   const {
+      watch,
+      register,
+      formState: { errors },
+      setValue,
+      handleSubmit,
+      reset,
+      setError,
+      clearErrors,
+   } = useForm({ defaultValues: initial });
 
    const setdata = (title, result) => {
-      title.forEach((_, index)=>{
-         let str = title.slice(0, index + 1)
+      title.forEach((_, index) => {
+         let str = title.slice(0, index + 1);
          setTimeout(() => {
-            setValue('title', str.join(''))
-         }, index * 70)
-      })
-      if(result?._source?.fields?.length > 0){
-         setCardlist(result?._source?.fields.map((item,index)=> index === 0 ? { ...item, focus:true } : item))
-         return
+            setValue('title', str.join(''));
+         }, index * 70);
+      });
+      if (result?._source?.fields?.length > 0) {
+         setCardlist(result?._source?.fields.map((item, index) => (index === 0 ? { ...item, focus: true } : item)));
+         return;
       }
       //only when fields length zero
-      setTimeout(() =>  setCardlist([initalcard]),500)
+      setTimeout(() => setCardlist([initalcard]), 500);
    };
 
-   const { isLoading: loading } = useGetFT({ qId:typeid, options: { onSuccess:(resdata) =>{
-      const result = { ...resdata, _source: converts[qKey.ft](resdata?._source) }
-      reset({ _id: result._id, description: result?._source?.description, })
-      setdata(result?._source?.title?.split(''), result)
-   }} })
+   const { isLoading: loading } = useGetFT({
+      qId: typeid,
+      options: {
+         onSuccess: (resdata) => {
+            const result = { ...resdata, _source: converts[qKey.ft](resdata?._source) };
+            reset({ _id: result._id, description: result?._source?.description });
+            setdata(result?._source?.title?.split(''), result);
+         },
+      },
+   });
 
    // .[getDefaultLang()]
 
@@ -71,67 +84,69 @@ const Forms = () => {
             body: body.data,
             method: body.method,
          }),
-      onSuccess:() => {
+      onSuccess: () => {
          useReFetch(qKey.ft);
-         navigate(`/webspaces/${storeid}/form`);
-      }, 
+      },
    });
 
    const saveAction = (data) => {
-      const withError = cardlist?.map(item=> {
-         if(!item.label || item.label === ""){
-            if(selectTypes.includes(item.type) || item.key || cardlist.length === 1){
-               return { ...item, focus:true, error:true } // only work on selecttype && with key
-            }else{
-               return { ...item, delete:true, focus:false, error:false }
+      const withError = cardlist
+         ?.map((item) => {
+            if (!item.label || item.label === '') {
+               if (selectTypes.includes(item.type) || item.key || cardlist.length === 1) {
+                  return { ...item, focus: true, error: true }; // only work on selecttype && with key
+               } else {
+                  return { ...item, delete: true, focus: false, error: false };
+               }
+            } else {
+               return { ...item, focus: false, error: false };
             }
-         }else{
-            return { ...item, focus:false, error:false }
-         }
-      }).filter(item=>!item.delete)
-     
-      const countErr = withError.filter(item => item.error)
+         })
+         .filter((item) => !item.delete);
 
-      if(countErr.length > 0){
+      const countErr = withError.filter((item) => item.error);
+
+      if (countErr.length > 0) {
          setCardlist(withError);
          return;
       }
 
-      const bodyData = { ...data, onlyAuth:false, status:'active', fields: withError }
-      mutate({ url:'/full', method:'patch', data: bodyData })
+      const bodyData = { ...data, onlyAuth: false, status: 'active', fields: withError };
+      mutate({ url: '/full', method: 'patch', data: bodyData }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) });
    };
 
-   const rowDelete = (key) =>{
+   const rowDelete = (key) => {
       setCardlist((prev) =>
          prev.map((item, ind) => (key !== ind ? (prev.length === 2 ? { ...item, focus: true } : item) : { ...item, closed: true }))
       );
       setTimeout(() => setCardlist((prev) => prev.filter((_, ind) => key !== ind)), 290);
-   }
+   };
 
-   const deleteAction = (type, key) =>{
-      if (type === "row"){
-         rowDelete(key)
-         setConfirm({ isOpen:false })
-         return
+   const deleteAction = (type, key) => {
+      if (type === 'row') {
+         rowDelete(key);
+         setConfirm({ isOpen: false });
+         return;
       }
-      mutate({ url:`?id=${typeid}`, method:'delete', data:{} })
-      setConfirm({ isOpen:false })
-   }
+      mutate({ url: `?id=${typeid}`, method: 'delete', data: {} });
+      setConfirm({ isOpen: false });
+   };
 
-   const onChange = (name, value, /* type */) => {
+   const onChange = (name, value /* type */) => {
       // if (type === 'select') {
       //    return;
       // }
       setValue(name, value);
    };
-  
+
    const onChangeContent = (name, value, key) => {
-      if (name === 'delete') return rowDelete(key)
-         
-      setCardlist((prev) =>
-         // prev.map((item, ind) => (key === ind ? { ...item, [name]: value, choice: selectType ? initialchoice : [] } : item))
-         prev.map((item, ind) => (key === ind ? { ...item, [name]: value } : item))
-         // error: value === '' ? true : false, 
+      if (name === 'delete') return rowDelete(key);
+
+      setCardlist(
+         (prev) =>
+            // prev.map((item, ind) => (key === ind ? { ...item, [name]: value, choice: selectType ? initialchoice : [] } : item))
+            prev.map((item, ind) => (key === ind ? { ...item, [name]: value } : item))
+         // error: value === '' ? true : false,
       );
    };
 
@@ -145,11 +160,11 @@ const Forms = () => {
    };
 
    const onFocusCard = (index) => {
-      setCardlist((prev) => prev.map((item, ind) => ({ ...item, error:false, focus: index === ind })));
+      setCardlist((prev) => prev.map((item, ind) => ({ ...item, error: false, focus: index === ind })));
    };
 
    const selectOnChange = (value, index, parentIndex, type) => {
-      const btype = type === "blur"
+      const btype = type === 'blur';
       setCardlist((prev) =>
          prev.map((item, ind) =>
             parentIndex === ind
@@ -157,7 +172,7 @@ const Forms = () => {
                     ...item,
                     choice: item.choice.map((choiceitem, inds) => {
                        if (inds === index) {
-                          return btype && value === "" ? chAction(inds) : { value: value, label:value };
+                          return btype && value === '' ? chAction(inds) : { value: value, label: value };
                        } else {
                           return choiceitem;
                        }
@@ -172,224 +187,254 @@ const Forms = () => {
       if (e.key === 'Enter') e.preventDefault();
    };
 
-   const Buttons = () =>{
-      return(
+   const Buttons = () => {
+      return (
          <>
-            <ButtonComponent type="default" loading={isLoading} onClick={() => setConfirm({ isOpen:true })} icon={<BsTrash3 />} htmlType="button" className="action_items delete" />
-            <ButtonComponent type="default" onClick={() => Actions('add')} icon={<RxPlus />} htmlType="button" className="action_items" >Талбар нэмэх</ButtonComponent>
+            <Button variant="default" loading={isLoading} onClick={() => setConfirm({ isOpen: true })} icon={<BsTrash3 />} />
+            <Button variant="default" onClick={() => Actions('add')} icon={<RxPlus />}>
+               Талбар нэмэх
+            </Button>
          </>
-      )
-   }
+      );
+   };
 
    return (
-      <Container >
-         <form form="submit" onSubmit={handleSubmit(saveAction)} onKeyDown={(e) => checkKeyDown(e)} className='form_container'>
-            <Header className="header_v2" isLoading={isLoading} headAction={<Buttons />} Icon={BsDatabase} title="Форм" btntext="Хадгалах" htmlType="submit" />
+      <Container>
+         <form form="submit" onSubmit={handleSubmit(saveAction)} onKeyDown={(e) => checkKeyDown(e)} className="form_container">
+            <Header
+               className="header_v2"
+               isLoading={isLoading}
+               headAction={<Buttons />}
+               Icon={BsDatabase}
+               title="Форм"
+               btntext="Хадгалах"
+               htmlType="submit"
+            />
             <div className="form_parent">
                <div className="card_sector">
-                  {loading ? <Skeleton />:
-                  <>
-                     <StyledCard className="form_header">
-                     <TopBorder />
-                     <div className="title">
-                        <StyledInput>
-                           <div className={`input_par ${errors?.title?.message ? `error` : ``}`}>
-                              <input
-                                 { ...register('title', {
-                                    required: 'Нэр ээ оруулна уу',
-                                    maxLength:{
-                                       value:20,
-                                       message:'Үсэгний урт 20-аас ихгүй байх'
-                                    },
-                                    minLength:{
-                                       value:3,
-                                       message:'Үсэгний урт 3-аас багагүй байх'
-                                    }}
-                                 )}
-                                 value={mainState?.title??''}
-                                 onChange={(e) => onChange(e.target.name, e.target.value)}
-                                 autoFocus={!mainState?.title || mainState?.title === ''}
-                                 // onFocus={isNew ? e=> e.target.select() : null}
-                                 placeholder="Гарчиг"
-                              />
-                              <div className="line" />
-                           </div>
-                           <div className="error_message">{errors?.title?.message} </div>
-                        </StyledInput>
-                     </div>
-                     <div className="description">
-                        <StyledInput>
-                           <div className="input_par">
-                              <input
-                                 {...register('description', { required: false })}
-                                 value={mainState.description}
-                                 onChange={(e) => onChange(e.target.name, e.target.value)}
-                                 placeholder="Нэмэлт тайлбар"
-                              />
-                              <div className="line" />
-                           </div>
-                        </StyledInput>
-                     </div>
-                  </StyledCard>
-                  {cardlist?.map((item, index) => {
-                     const findedCol = columns(ftAssets)?.find((el) => el.value === item.type);
-                     const isFocus = item.focus && cardlist.length > 1;
-                     return (
-                        // <QueueAnimate key={index}>
-                        <StyledCard
-                           onFocusCapture={() => onFocusCard(index)}
-                           onClick={() => (item.focus ? false : onFocusCard(index))}
-                           key={index}
-                           data-state={item.closed ? 'closed' : 'open'}
-                           data-focused={item.focus ? 'true' : 'false'}
-                           className="content_card"
-                        >
-                           <div className="header_card">
-                              <div className="title">
-                                 {  item.focus
-                                    ? <InputComponent item={item} onChangeContent={onChangeContent} index={index} /> 
-                                    : <div className='text'>{item.label}{item.required&&<span className='req'>*</span>}</div>
-                                 }
-                              </div>
-                              <div className="action">
-                                 {item.focus && (
-                                    <SelectWithIcon
-                                       onValueChange={(value) => onChangeContent('type', value, index)}
-                                       isGroup
-                                       defaultValues={item.type}
-                                       value={item.type}
-                                       disabled={!!item.key}
-                                       options={columns(ftAssets)}
+                  {loading ? (
+                     <Skeleton />
+                  ) : (
+                     <>
+                        <StyledCard className="form_header">
+                           <TopBorder />
+                           <div className="title">
+                              <StyledInput>
+                                 <div className={`input_par ${errors?.title?.message ? `error` : ``}`}>
+                                    <input
+                                       {...register('title', {
+                                          required: 'Нэр ээ оруулна уу',
+                                          maxLength: {
+                                             value: 20,
+                                             message: 'Үсэгний урт 20-аас ихгүй байх',
+                                          },
+                                          minLength: {
+                                             value: 3,
+                                             message: 'Үсэгний урт 3-аас багагүй байх',
+                                          },
+                                       })}
+                                       value={mainState?.title ?? ''}
+                                       onChange={(e) => onChange(e.target.name, e.target.value)}
+                                       autoFocus={!mainState?.title || mainState?.title === ''}
+                                       // onFocus={isNew ? e=> e.target.select() : null}
+                                       placeholder="Гарчиг"
                                     />
-                                 )}
-                              </div>
+                                    <div className="line" />
+                                 </div>
+                                 <div className="error_message">{errors?.title?.message} </div>
+                              </StyledInput>
                            </div>
-                           <div className="content_body">
-                              {findedCol.group === 'select' ? (
-                                 <StyledSelectBody>
-                                    {item.choice.map((el, ind) => {
-                                       return (
-                                          <div className="choice_items" key={ind}>
-                                             <div className="tag_svg">{findedCol?.icon}</div>
-                                             <StyledInput className="styled_input">
-                                                <div className={`input_par ${item.focus ? `` : `blurred`} `}>
-                                                   <input
-                                                      name="label" // must be label
-                                                      autoFocus={item.focus && el.focus}
-                                                      onFocus={e=>e.target.select()}
-                                                      value={el.label} // must be label
-                                                      onChange={(e) => selectOnChange(e.target.value, ind, index)}
-                                                      onBlur={(e) => selectOnChange(e.target.value, ind, index, "blur")}
-                                                      placeholder="Гарчиг"
-                                                   />
-                                                   <div className="line" />
-                                                </div>
-                                             </StyledInput>
-
-                                             {item.focus && <ButtonComponent
-                                                disabled={item.choice?.length < 2}
-                                                onClick={() =>
-                                                   setCardlist((prev) =>
-                                                      prev.map((item, inds) =>
-                                                         inds === index ? { ...item, choice: item.choice.filter((_, keys)=> keys !== ind) } : item
-                                                      )
-                                                   )
-                                                }
-                                                className={`close_button ${item.choice?.length < 2 ? `hide` : ``}`}
-                                                type="default"
-                                             >
-                                                <IoClose />
-                                             </ButtonComponent>}
+                           <div className="description">
+                              <StyledInput>
+                                 <div className="input_par">
+                                    <input
+                                       {...register('description', { required: false })}
+                                       value={mainState.description}
+                                       onChange={(e) => onChange(e.target.name, e.target.value)}
+                                       placeholder="Нэмэлт тайлбар"
+                                    />
+                                    <div className="line" />
+                                 </div>
+                              </StyledInput>
+                           </div>
+                        </StyledCard>
+                        {cardlist?.map((item, index) => {
+                           const findedCol = columns(ftAssets)?.find((el) => el.value === item.type);
+                           const isFocus = item.focus && cardlist.length > 1;
+                           return (
+                              // <QueueAnimate key={index}>
+                              <StyledCard
+                                 onFocusCapture={() => onFocusCard(index)}
+                                 onClick={() => (item.focus ? false : onFocusCard(index))}
+                                 key={index}
+                                 data-state={item.closed ? 'closed' : 'open'}
+                                 data-focused={item.focus ? 'true' : 'false'}
+                                 className="content_card"
+                              >
+                                 <div className="header_card">
+                                    <div className="title">
+                                       {item.focus ? (
+                                          <InputComponent item={item} onChangeContent={onChangeContent} index={index} />
+                                       ) : (
+                                          <div className="text">
+                                             {item.label}
+                                             {item.required && <span className="req">*</span>}
                                           </div>
-                                       );
-                                    })}
-                                    {item.focus && (
-                                       <div className="choice_items last_one">
-                                          <div className="tag_svg">{findedCol?.icon}</div>
-                                          <ButtonComponent
-                                             onClick={() =>
-                                                setCardlist((prev) =>
-                                                   prev.map((item, ind) =>
-                                                      index === ind ? { ...item, choice: [ ...item.choice, chAction(item.choice?.length)] } : item
-                                                   )
-                                                )
-                                             }
-                                             type="link"
-                                          >
-                                             Сонголт нэмэх
-                                          </ButtonComponent>
-                                       </div>
+                                       )}
+                                    </div>
+                                    <div className="action">
+                                       {item.focus && (
+                                          <SelectWithIcon
+                                             onValueChange={(value) => onChangeContent('type', value, index)}
+                                             isGroup
+                                             defaultValues={item.type}
+                                             value={item.type}
+                                             disabled={!!item.key}
+                                             options={columns(ftAssets)}
+                                          />
+                                       )}
+                                    </div>
+                                 </div>
+                                 <div className="content_body">
+                                    {findedCol.group === 'select' ? (
+                                       <StyledSelectBody>
+                                          {item.choice.map((el, ind) => {
+                                             return (
+                                                <div className="choice_items" key={ind}>
+                                                   <div className="tag_svg">{findedCol?.icon}</div>
+                                                   <StyledInput className="styled_input">
+                                                      <div className={`input_par ${item.focus ? `` : `blurred`} `}>
+                                                         <input
+                                                            name="label" // must be label
+                                                            autoFocus={item.focus && el.focus}
+                                                            onFocus={(e) => e.target.select()}
+                                                            value={el.label} // must be label
+                                                            onChange={(e) => selectOnChange(e.target.value, ind, index)}
+                                                            onBlur={(e) => selectOnChange(e.target.value, ind, index, 'blur')}
+                                                            placeholder="Гарчиг"
+                                                         />
+                                                         <div className="line" />
+                                                      </div>
+                                                   </StyledInput>
+
+                                                   {item.focus && (
+                                                      <Button
+                                                         disabled={item.choice?.length < 2}
+                                                         onClick={() =>
+                                                            setCardlist((prev) =>
+                                                               prev.map((item, inds) =>
+                                                                  inds === index
+                                                                     ? { ...item, choice: item.choice.filter((_, keys) => keys !== ind) }
+                                                                     : item
+                                                               )
+                                                            )
+                                                         }
+                                                         className={`close_button ${item.choice?.length < 2 ? `hide` : ``}`}
+                                                         variant="default"
+                                                      >
+                                                         <IoClose />
+                                                      </Button>
+                                                   )}
+                                                </div>
+                                             );
+                                          })}
+                                          {item.focus && (
+                                             <div className="choice_items last_one">
+                                                <div className="tag_svg">{findedCol?.icon}</div>
+                                                <Button
+                                                   sizes="sm"
+                                                   onClick={() =>
+                                                      setCardlist((prev) =>
+                                                         prev.map((item, ind) =>
+                                                            index === ind
+                                                               ? { ...item, choice: [...item.choice, chAction(item.choice?.length)] }
+                                                               : item
+                                                         )
+                                                      )
+                                                   }
+                                                   variant="default"
+                                                >
+                                                   Сонголт нэмэх
+                                                </Button>
+                                             </div>
+                                          )}
+                                       </StyledSelectBody>
+                                    ) : (
+                                       <StyledContent>
+                                          {/* {findedCol?.icon} */}
+                                          <span className="text one_line">{findedCol.label}</span>
+                                       </StyledContent>
                                     )}
-                                 </StyledSelectBody>
-                              ) : (
-                                 <StyledContent>
-                                    {/* {findedCol?.icon} */}
-                                    <span className="text one_line">{findedCol.label}</span>
-                                 </StyledContent>
-                              )}
-                           </div>
-                           {item.focus && (
-                              <div className="content_footer">
-                                 {/* <Tooltip title="Хуулах"> */}
-                                    <ButtonComponent
-                                       onClick={() => Actions('copy', item)}
-                                       icon={<IoCopyOutline />}
-                                       type="default"
-                                       className="action_button"
-                                    />
-                                 {/* </Tooltip> */}
-                                 {(index !== 0 || cardlist.length > 1) && (
-                                    // <Tooltip title="Устгах">
-                                       <ButtonComponent
-                                          onClick={() => item.key ? setConfirm({ isOpen:true, index:index }) : onChangeContent('delete', null, index)}
-                                          icon={<BsTrash3 />}
-                                          type="default"
+                                 </div>
+                                 {item.focus && (
+                                    <div className="content_footer">
+                                       {/* <Tooltip title="Хуулах"> */}
+                                       <Button
+                                          onClick={() => Actions('copy', item)}
+                                          icon={<IoCopyOutline />}
+                                          variant="default"
                                           className="action_button"
                                        />
-                                    // {/* </Tooltip> */}
+                                       {/* </Tooltip> */}
+                                       {(index !== 0 || cardlist.length > 1) && (
+                                          // <Tooltip title="Устгах">
+                                          <Button
+                                             onClick={() =>
+                                                item.key
+                                                   ? setConfirm({ isOpen: true, index: index })
+                                                   : onChangeContent('delete', null, index)
+                                             }
+                                             icon={<BsTrash3 />}
+                                             variant="default"
+                                             className="action_button"
+                                          />
+                                          // {/* </Tooltip> */}
+                                       )}
+                                       <div className="required">
+                                          <label htmlFor="req" className="label">
+                                             Заавал бөглөх
+                                          </label>
+                                          <Switch
+                                             value={item.required}
+                                             onChange={(checked) => onChangeContent('required', checked, index)}
+                                             id="req"
+                                          />
+                                       </div>
+                                    </div>
                                  )}
-                                 <div className="required">
-                                    <label htmlFor="req" className="label">
-                                       Заавал бөглөх
-                                    </label>
-                                    <Switch
-                                       value={item.required}
-                                       onChange={(checked) => onChangeContent('required', checked, index)}
-                                       id="req"
-                                    />
-                                 </div>
-                              </div>
-                           )}
-                           {isFocus && <BorderLeft />}
-                        </StyledCard>
-                        // </QueueAnimate>
-                     );
-                  })}
-                  </>
-                  }
+                                 {isFocus && <BorderLeft />}
+                              </StyledCard>
+                              // </QueueAnimate>
+                           );
+                        })}
+                     </>
+                  )}
                </div>
             </div>
          </form>
-         <ModalComp title="Мэдээлэл устгах" open={confirm.isOpen} onCancel={() => setConfirm({ isOpen:false })}>
-            <DeleteContent handle={()=> confirm.index || confirm.index === 0 ? deleteAction('row', confirm.index) : deleteAction()} modal={e=>setConfirm({ isOpen:e })} isLoading={isLoading} />
-         </ModalComp>
+         <Dialog title="Мэдээлэл устгах" open={confirm.isOpen} onCancel={() => setConfirm({ isOpen: false })}>
+            <DeleteContent
+               handle={() => (confirm.index || confirm.index === 0 ? deleteAction('row', confirm.index) : deleteAction())}
+               modal={(e) => setConfirm({ isOpen: e })}
+               isLoading={isLoading}
+            />
+         </Dialog>
       </Container>
    );
 };
 
 export default Forms;
 
-
-const InputComponent = ({ item, onChangeContent, index }) =>{
-   const refs = React.useRef(null) 
+const InputComponent = ({ item, onChangeContent, index }) => {
+   const refs = React.useRef(null);
 
    useEffect(() => {
-      if(item.error || item.focus){
+      if (item.error || item.focus) {
          refs.current.focus();
       }
    }, [item.error, item.focus]);
 
-   return(
+   return (
       <StyledInput>
          <div className={`input_par ${item.focus ? `` : `blurred`} ${item.error ? `error` : ``}`}>
             <input
@@ -402,32 +447,25 @@ const InputComponent = ({ item, onChangeContent, index }) =>{
             />
             <div className="line" />
          </div>
-         <div className="error_message">{((!item.label || item.label === "") && (item.key || selectTypes.includes(item.type)))?`Гарчигаа оруулна уу`:``}</div>
+         <div className="error_message">
+            {(!item.label || item.label === '') && (item.key || selectTypes.includes(item.type)) ? `Гарчигаа оруулна уу` : ``}
+         </div>
       </StyledInput>
-   )
-}
+   );
+};
 
 const Container = styled.div`
-   display:flex;
-   justify-content:center;
-   padding-top:30px;
-   .header_v2{
-      padding:5px 0px 34px 0px;
+   display: flex;
+   justify-content: center;
+   padding-top: 30px;
+   .header_v2 {
+      padding: 5px 0px 34px 0px;
    }
-   .form_container{
-      width:100%;
-      max-width:${width}px;
+   .form_container {
+      width: 100%;
+      max-width: ${width}px;
    }
-   .action_items {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: ${(props) => props.theme.mainColor};
-      border:1px solid ${(props) => props.theme.lightMainColor};
-   }
-   .delete{
-      border-radius:50%;
-   }
+
    .form_parent {
       display: flex;
       justify-content: center;
@@ -438,7 +476,7 @@ const Container = styled.div`
          display: flex;
          flex-direction: column;
          align-items: center;
-         width:100%;
+         width: 100%;
          gap: 15px;
          transition: all 0.3s ease;
          .form_header {
@@ -448,11 +486,10 @@ const Container = styled.div`
             .description {
                font-size: ${(props) => props.theme.fs2};
             }
-            input{
-               background-color:${(props) => props.theme.boxBackground};
-               border-bottom:none;
+            input {
+               background-color: ${(props) => props.theme.boxBackground};
+               border-bottom: none;
             }
-           
          }
          .content_card {
             transition: all 0.3s ease;
@@ -481,15 +518,15 @@ const Container = styled.div`
                justify-content: space-between;
                .title {
                   font-size: ${(props) => props.theme.fs2};
-                  // font-weight:  ${props=>props.theme.fontSemiBold};
-                  width:55%;
-                  margin-bottom:14px;
+                  // font-weight:  ${(props) => props.theme.fontSemiBold};
+                  width: 55%;
+                  margin-bottom: 14px;
                }
                .action {
-                  height:100%;
+                  height: 100%;
                }
-               .req{
-                  color:#d93025;
+               .req {
+                  color: #d93025;
                }
             }
             .content_body {
@@ -504,9 +541,6 @@ const Container = styled.div`
                gap: 14px;
                .action_button {
                   border: none;
-                  .ant-btn-icon {
-                     font-size: 23px;
-                  }
                }
                .required {
                   display: flex;
@@ -515,7 +549,7 @@ const Container = styled.div`
                   border-left: 1px solid ${(props) => props.theme.sectionBorderColor};
                   padding-left: 12px;
                   .label {
-                     font-weight:  ${props=>props.theme.fontSemiBold};
+                     font-weight: ${(props) => props.theme.fontSemiBold};
                      user-select: none;
                      color: ${(props) => props.theme.lightTextColor};
                   }
@@ -527,7 +561,7 @@ const Container = styled.div`
 `;
 
 const StyledInput = styled.div`
-   position:relative;
+   position: relative;
    .input_par {
       position: relative;
       width: 100%;
@@ -539,7 +573,7 @@ const StyledInput = styled.div`
          padding: 10px 10px;
          transition: all 0.3s ease;
          background-color: ${(props) => props.theme.inputBackground};
-         color:${(props) => props.theme.textColor};
+         color: ${(props) => props.theme.textColor};
          &:focus {
             background-color: ${(props) => props.theme.inputBackground};
             // border-bottom: 2px solid ${(props) => props.theme.mainColor};
@@ -565,7 +599,7 @@ const StyledInput = styled.div`
    .blurred {
       input {
          background-color: transparent;
-         border:none;
+         border: none;
       }
    }
    .error {
@@ -577,13 +611,13 @@ const StyledInput = styled.div`
    }
    .error_message {
       font-size: 12px;
-      font-weight: ${props=>props.theme.fontSemiBold};
+      font-weight: ${(props) => props.theme.fontSemiBold};
       color: #dc3c1e;
       text-align: right;
       padding-top: 5px;
-      position:absolute;
-      right:0;
-      top:100%;
+      position: absolute;
+      right: 0;
+      top: 100%;
    }
 `;
 

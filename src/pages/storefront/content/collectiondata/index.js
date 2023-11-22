@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import ModalComp from 'components/library/Modal';
+import { Dialog } from 'components/custom';
 import { useParams, useNavigate } from 'react-router-dom';
 import TableComponent from 'pages/storefront/content/components/Table';
 import { qKey } from 'utils/config/queryKeys';
@@ -198,9 +198,9 @@ const CollectionData = ({ setCTActive }) => {
             </div>
          )}
 
-         <ModalComp title={data?._source?.name ?? ``} open={selected.isOpen} footer={null} onCancel={() => setSelected({ isOpen: false })}>
+         <Dialog title={data?._source?.name ?? ``} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <DeleteContent isLoading={deleteLoad} modal={(e) => handle(e, 'delete')} handle={deleteHandle} />
-         </ModalComp>
+         </Dialog>
       </Container>
    );
 };

@@ -3,8 +3,8 @@ import { Container } from './Style';
 import { useAuth } from 'contexts/useAuth';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'utils/setErroToInput';
-import Button from 'components/library/Button';
-import TextInput from 'components/Inputs/TextInput';
+// import Button from 'components/library/Button';
+import { TextInput, Button } from 'components/custom';
 import messageAlert from 'utils/MessageAlert';
 import { useNavigate } from 'react-router-dom';
 import Confirm from './Confirm';
@@ -133,7 +133,7 @@ const Signup = () => {
                         placeholder="Нууц үг давтах"
                      />
                   </div>
-                  <Button size="large" loading={loading} htmlType="submit" type="primary" style={{ width: `100%` }}>
+                  <Button fullradius sizes="lg" loading={loading} type="submit" width="100%">
                      Бүртгэл үүсгэх
                   </Button>
                </form>
@@ -160,7 +160,8 @@ const SignupStyle = styled.div`
       }
       .rows {
          display: flex;
-         gap: 15px;
+         gap: 28px;
+         margin-bottom:8px;
       }
    }
 `;

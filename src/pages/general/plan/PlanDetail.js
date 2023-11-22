@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import SubscriptionActivate from './SubscriptionActivate';
-import ModalComp from 'components/library/Modal';
 import { WrapperBox, ButtonStyle } from 'utils/elements/Styles';
 import messageAlert from 'utils/MessageAlert';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { IoIosCheckmarkCircle } from 'react-icons/io';
 import { BiTimeFive } from 'react-icons/bi';
 import useSearchParams from 'utils/hooks/CustomSearchParams';
-import { Skeleton } from 'components/custom';
+import { Skeleton, Button, Dialog } from 'components/custom';
 import { getThemeSettings } from 'utils/config/themeSettings';
-import ButtonComponent from 'components/library/Button';
 import request from 'utils/request';
 import { Slider, ConfigProvider } from 'antd';
 import styled from 'styled-components';
@@ -79,9 +77,9 @@ const PlanDetail = ({ data }) => {
          {/* <div className="header">
             <BsArrowLeft className="svg" onClick={() => setSearch({})} />
          </div> */}
-         <ModalComp title="Төлбөр баталгаажуулах" open={activate.open} maskClosable={false} onCancel={() => setActivate({ open: false })}>
+         <Dialog title="Төлбөр баталгаажуулах" open={activate.open} onCancel={() => setActivate({ open: false })}>
             <SubscriptionActivate {...activate} />
-         </ModalComp>
+         </Dialog>
          <WrapperBox className="wrapper_box">
             <div className="caption">
                <h5 className="title">{data?.name} </h5>
@@ -96,9 +94,9 @@ const PlanDetail = ({ data }) => {
                   {price.loading || isLoading ? <Skeleton width="125px" /> : price.price} ₮
                </div>
                <div className="slider">
-                  <ButtonComponent disabled={day <= 14} onClick={() => onAfterChange(day - 1, true)} type="default" className="countbtn">
+                  <Button disabled={day <= 14} onClick={() => onAfterChange(day - 1, true)} variant="default" className="countbtn">
                      -
-                  </ButtonComponent>
+                  </Button>
                   <div className="slider_item">
                      <ConfigProvider
                         theme={{
@@ -127,9 +125,9 @@ const PlanDetail = ({ data }) => {
                      </ConfigProvider>
                   </div>
 
-                  <ButtonComponent disabled={day >= 365} onClick={() => onAfterChange(day + 1, true)} type="default" className="countbtn">
+                  <Button disabled={day >= 365} onClick={() => onAfterChange(day + 1, true)} variant="default" className="countbtn">
                      +
-                  </ButtonComponent>
+                  </Button>
                </div>
                <div className="filter_buttons">
                   {filtered.map((item, i) => {
@@ -152,9 +150,9 @@ const PlanDetail = ({ data }) => {
                </div>
             </div>
             <div className="footer">
-               <ButtonComponent disabled={price.loading || isLoading} size="large" loading={finalLoad} onClick={Subscription}>
+               <Button disabled={price.loading || isLoading} sizes="lg" loading={finalLoad} onClick={Subscription}>
                   Худалдаж авах
-               </ButtonComponent>
+               </Button>
             </div>
          </WrapperBox>
       </Container>
