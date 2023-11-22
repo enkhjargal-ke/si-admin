@@ -1,8 +1,7 @@
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
-import TextInput from 'components/Inputs/TextInput';
 import { useForm } from 'react-hook-form';
-import Button from 'components/library/Button';
+import { Button, TextInput } from 'components/custom';
 import { useMutation } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
@@ -94,7 +93,7 @@ const CTAction = ({ selected, setSelected }) => {
             />
 
             <div className="button_par">
-               <Button loading={isLoading} htmlType="submit">
+               <Button loading={isLoading} type="submit">
                   {actionTypes[selected.type]?.button_text}
                </Button>
             </div>

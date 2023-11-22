@@ -4,8 +4,7 @@ import { RiAddLine } from 'react-icons/ri';
 import styled from 'styled-components';
 // import theme from "contexts/theme"
 // import { useThemeCtx } from 'contexts/theme';
-import Button from 'components/library/Button';
-import { Skeleton } from 'components/custom';
+import { Skeleton, Button } from 'components/custom';
 // import { FaSun, FaMoon } from 'react-icons/fa';
 
 const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, }) => {
@@ -17,8 +16,8 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
             {(onClick || htmlType) && (
                <Button
                   loading={isLoading}
-                  type="primary"
-                  htmlType={htmlType ?? 'button'}
+                  variant="primary"
+                  type={htmlType ?? 'button'}
                   icon={Icon ? <Icon /> : <RiAddLine />}
                   onClick={onClick}
                >
@@ -47,11 +46,10 @@ export const HeaderWithItem = ({ onClick, btntext, isLoading, headAction = null,
             {(onClick || htmlType) && (
                <Button
                   loading={isLoading}
-                  type="primary"
-                  size="large"
-                  htmlType={htmlType ?? 'button'}
+                  type={htmlType ?? 'button'}
                   icon={Icon ? <Icon /> : <RiAddLine />}
                   onClick={onClick}
+                  fullradius
                >
                   {btntext ?? `Нэмэх`}
                </Button>
@@ -71,7 +69,7 @@ const Container = styled(HeadTitle)`
       display: flex;
       align-items: center;
       gap: 35px;
-      .ant-btn {
+      button {
          svg {
             font-size: 19px;
          }

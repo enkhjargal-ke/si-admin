@@ -2,14 +2,14 @@ import styled from 'styled-components'
 import React, { useEffect } from 'react'
 import { useForm } from "react-hook-form"
 import GroupRoles from './GroupRoles';
-import Button from 'components/library/Button';
+// import Button from 'components/library/Button';
 import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'utils/setErroToInput';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { afterSuccess } from 'utils/request';
 import { actionTypes as type } from 'utils/config/enums';
 import TextAreaInput from 'components/Inputs/TextAreaInput';
-import { TextInput } from 'components/custom';
+import { TextInput, Button } from 'components/custom';
 
 const initial = { name: '', description: '', permission_ids: [] }
 
@@ -75,9 +75,9 @@ const HandleRole = ({ handle, selected }) => {
         </div>
         {/* <DropDown childComp={GroupRoles} /> */}
         {/* selected={userInfo.permission_ids} */}
-        <GroupRoles setValue={setValues} control={control} data={data} selected={userInfo.permission_ids} />
+        <GroupRoles setValue={setValues} data={data} selected={userInfo.permission_ids} />
         <div className='button_par'>
-          <Button loading={isLoading} size="large" htmlType="submit" icon={type[selected.type]?.icon} type="primary">{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
+          <Button loading={isLoading} sizes="lg" type="submit" icon={type[selected.type]?.icon}>{type[selected.type]?.button_text ?? `Хадгалах`}</Button>
         </div>
       </form>
     </Container>

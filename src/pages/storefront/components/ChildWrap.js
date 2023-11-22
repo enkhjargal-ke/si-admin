@@ -1,12 +1,12 @@
 import React, { Suspense } from 'react';
-import {Loading} from 'components/custom';
+import {LoadWithSkeleton} from 'components/custom';
 import { Outlet } from 'react-router-dom';
 import styled from 'styled-components';
 
 const ChildWrap = () => {
    return  (
       <ContainerContent>
-         <Suspense fallback={<Loading load={true} inside={true} />}>
+         <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
             <Outlet />
          </Suspense>
       </ContainerContent>

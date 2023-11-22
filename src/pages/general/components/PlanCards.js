@@ -1,8 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { BiCheck } from 'react-icons/bi';
-import { Loading } from 'components/custom';
-import ButtonComponent from 'components/library/Button';
+import { Loading, Button } from 'components/custom';
 
 const colors = {
    0: '#4945ff',
@@ -39,14 +38,14 @@ const PlanCards = ({ data = [], loading, setSearch, search }) => {
                         <div className="price">{item.name === "Enterprise"? item.name :  `₮ ${item.price}`}</div>
                         <div className="description"> {item.name === "Enterprise"? `---`:  `1 / өдөрт`}</div>
                         <div className="btn_section">
-                           <ButtonComponent
+                           <Button
                               disabled={!item.id}
                               onClick={() => setSearch({ ...search, plan: item.id })}
                               className="custom_btn"
-                              size="large"
+                              sizes="lg"
                            >
                               {item.id ? `Сонгох` : `Холбогдох`}
-                           </ButtonComponent>
+                           </Button>
                         </div>
                      </div>
                      <div className="features">
@@ -241,13 +240,16 @@ const StyledCard = styled.div`
       .btn_section {
          margin-top: 24px;
          .custom_btn {
-            background-color: ${(props) => props.baseColor};
-            width: 100%;
-            &:disabled {
-               color: #fff;
-            }
-            &:hover {
-               opacity: 0.8;
+            button{
+               background-color: ${(props) => props.baseColor};
+               border:1px solid ${(props) => props.baseColor};
+               width: 100%;
+               &:disabled {
+                  color: #fff;
+               }
+               &:hover {
+                  opacity: 0.8;
+               }
             }
          }
       }

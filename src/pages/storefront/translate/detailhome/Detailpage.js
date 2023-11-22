@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import TopMenu from './layout/TopMenu';
 import { useQuery } from '@tanstack/react-query';
 import request, { queryData } from 'utils/request';
+import EmptyState from 'components/EmptyState';
+import { Empty } from 'components/svgs/advanced';
 import { localRoutes } from '..';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import MainContent from './layout/MainContent';
@@ -65,11 +67,14 @@ const Detailpage = () => {
    return (
       <Container>
          <TopMenu {...{ localRoutes, translateid, storeid }} />
-         <div className="body_section">
-            <MenuList {...{ menuData, isLoading }} />
-            {/* <MainContent {...{ translateid }} /> */}
-            <Component {...{ translateid }} />
-         </div>
+         {!isLoading && !menuData?.data || menuData?.data?.length === 0 ? (
+            <EmptyState margin="25px" icon={<Empty />} title={`Орчуулах контент байхгүй байна`} />
+         ) : (
+            <div className="body_section">
+               <MenuList {...{ menuData, isLoading }} />
+               <Component {...{ translateid }} />
+            </div>
+         )}
       </Container>
    );
 };
@@ -94,7 +99,7 @@ export const TableHeader = () => {
    const { storeid } = useParams();
    const langlist = queryData('storelangs', storeid);
    const found = langlist?.languages?.find((item) => item.key === search.secLang);
-   
+
    return (
       <>
          <colgroup>
@@ -114,7 +119,7 @@ export const TableHeader = () => {
                </th>
                <th>
                   <StyledHead>
-                     <img src={found?.img??`https://static-storage.siro.mn/country-flags/mn.svg`} alt={found?.name??`image`} />
+                     <img src={found?.img ?? `https://static-storage.siro.mn/country-flags/mn.svg`} alt={found?.name ?? `image`} />
                      {found?.name}
                   </StyledHead>
                </th>
@@ -127,7 +132,7 @@ export const TableHeader = () => {
 
 const StyledTableHead = styled.thead`
    background-color: ${(props) => props.theme.bgHover};
-`
+`;
 
 const StyledHead = styled.div`
    border-radius: ${(props) => props.theme.halfBorderRadius};

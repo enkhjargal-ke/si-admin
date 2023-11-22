@@ -1,30 +1,29 @@
 import React, { useState } from 'react'
-import Modal from "components/library/Modal"
-import Button from 'components/library/Button'
+// import Button from 'components/library/Button'
+import { Button, Dialog } from 'components/custom'
 import styled from "styled-components"
 
 const Confirm = ({ openModal, setOpenModal, question, phoneNum, confirmHandle }) => {
   const [ askCoconfirmnfig, setAskConfig ] = useState(question)
   return (
-      <Modal
+      <Dialog
             title="Баталгаажуулах"
             open={openModal}
             width={400}
-            footer={null}
             onCancel={() => setOpenModal(false)}
         >
             <Container >
                 {askCoconfirmnfig?<div className='ask'>
                     <div className='text'>Дугаар: <span>{phoneNum}</span> </div>
-                    <Button onClick={() => setAskConfig(false)} type="primary">Баталгаажуулах код авах</Button>
+                    <Button onClick={() => setAskConfig(false)} >Баталгаажуулах код авах</Button>
                 </div>
                 :<div className='ask'>
                     <div className='text'><span>{phoneNum}</span> - дугаарт баталгаажуулах код илгээлээ </div>
-                    <Button style={{ width:`100%` }} onClick={confirmHandle} type="primary">Баталгаажуулах</Button>
+                    <Button fullradius width="100%" onClick={confirmHandle} >Баталгаажуулах</Button>
                 </div>
                 }
             </Container>
-        </Modal>
+        </Dialog>
   )
 }
 

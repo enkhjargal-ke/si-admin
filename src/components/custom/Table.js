@@ -169,7 +169,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                   ))}
                </thead>
                <tbody>
-                  {data.length <= 0 || table.getFilteredRowModel().rows.length <= 0 ? (
+                  {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
                      <tr>
                         <td colSpan={table.getVisibleLeafColumns()?.length}>
                            <div className="empty_table">
@@ -422,7 +422,7 @@ const Container = styled.div`
                margin-block: 32px;
                padding: 32px 0px;
                .text_empty {
-                  color: #4a536040;
+                  color: ${(props) => props.theme.lightTextColor};
                }
             }
             .td_rows {

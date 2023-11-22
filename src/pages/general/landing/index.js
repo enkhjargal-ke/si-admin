@@ -1,26 +1,18 @@
 import React, { useEffect, useState } from 'react';
-// import request from 'miscs/request';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
-// import { BiSearchAlt } from 'react-icons/bi';
-// import { InputStyle } from 'utils/elements/Styles';
 import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
-import { Skeleton, QueueAnimate } from 'components/custom';
+import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/custom';
 import { rotate } from 'components/custom/Loading';
-// import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 import { getWebList } from 'pages/general/components/useQueryFn';
-import ButtonComponent from 'components/library/Button';
 import { StickyHeader } from 'components/layouts/Header';
-// import { useQuery } from '@tanstack/react-query';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
-import Modal from 'components/library/Modal';
 import { Tag } from 'antd';
 import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
-// import AddCard from 'components/AddCard';
-import { TextInput } from 'components/custom';
+import { IoSearchOutline } from 'react-icons/io5';
 
 const Status = Object.freeze({
    ACTIVE: 'ACTIVE',
@@ -56,6 +48,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
          <StickyHeader
             headAction={
                <TextInput
+                  addonBefore={<IoSearchOutline />}
                   className="custom_inp"
                   radiusFull
                   onlyInp
@@ -82,9 +75,9 @@ const LandingPage = ({ onlyList, setSearch }) => {
             )}
          </QueueAnimate>
 
-         <Modal maskClosable={false} width={800} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
+         <Dialog maskClosable={false} width={800} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
             <WebCreateAction setModalOpen={setSelect} select={select} />
-         </Modal>
+         </Dialog>
       </Container>
    );
 };
@@ -96,8 +89,8 @@ const Container = styled.div`
    display: flex;
    flex-direction: column;
    align-items: center;
-   .custom_inp{
-      width:300px;
+   .custom_inp {
+      width: 300px;
    }
    .store_list_parent {
       width: 100%;
@@ -156,28 +149,24 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
          <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
             <div className={`img_par ${data.renderData?.mainconfig?.thumbnail ? `img_par_padding` : ``}`}>
                {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-               <img
-                  className="store_logo"
-                  src={data.renderData?.mainconfig?.thumbnail ?? '/assets/images/placeholder_web.png'}
-                  alt="logo"
-               />
+               <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/assets/images/landing_placeholder.jpeg'} alt="logo" />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
-                        <ButtonComponent onClick={() => asLinkTag(data?.id, 'builder')}>
+                        <Button onClick={() => asLinkTag(data?.id, 'builder')}>
                            <RxExternalLink />
                            Web Builder
-                        </ButtonComponent>
-                        <ButtonComponent onClick={() => asLinkTag(data?.id, 'admin')}>
+                        </Button>
+                        <Button onClick={() => asLinkTag(data?.id, 'admin')}>
                            <MdAdminPanelSettings /> Admin
-                        </ButtonComponent>
+                        </Button>
                      </QueueAnimate>
                      {data.status !== Status.INACTIVE && (
                         <QueueAnimate className="btns">
-                           <ButtonComponent onClick={() => asLinkTag(data.domain, 'domain')}>
+                           <Button onClick={() => asLinkTag(data.domain, 'domain')}>
                               <BiWorld />
                               {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
-                           </ButtonComponent>
+                           </Button>
                         </QueueAnimate>
                      )}
                   </div>

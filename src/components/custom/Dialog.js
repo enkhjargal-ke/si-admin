@@ -2,6 +2,7 @@ import React from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import styled, { keyframes } from 'styled-components';
 
+// maskClosable
 const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500 }) => {
    return (
       //modal false ued select uud zugeer
@@ -50,7 +51,7 @@ const contentShow2 = keyframes`
 const DialogOverlay = styled(Dialog.Overlay)`
    background-color: ${(props) => props.theme.maskBackground};
    position: fixed;
-   // z-index:1000;
+   z-index:10;
    inset: 0;
 `;
 

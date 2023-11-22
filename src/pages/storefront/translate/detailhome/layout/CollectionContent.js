@@ -146,7 +146,7 @@ const CollectionContent = ({ translateid }) => {
       <StyledContainer>
          <Header className="header_v2" title={ctdata?._source?.name ?? 'Орчуулга'} />
          {!isLoading && defData.length === 0 ? (
-            <EmptyState margin="25px" icon={<Empty />} title={`Орчуулах контент байхгүй байна`} />
+            <EmptyState icon={<Empty />} title={`Орчуулах контент байхгүй байна`} />
          ) : isLoading ? (
             <Skeleton height="220px" />
          ) : (

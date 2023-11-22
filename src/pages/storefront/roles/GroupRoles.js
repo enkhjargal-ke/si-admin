@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import GroupBy from 'utils/GroupBy';
-import CheckboxInput from 'components/Inputs/CheckboxInput';
-// import CheckboxInput from 'components/library/Checkbox'
 import { IoMdArrowDropdown } from 'react-icons/io';
+import { Checkbox } from 'components/custom';
 import styled from 'styled-components';
 
-const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
+const GroupRoles = ({ data = [], setValue, selected = [] }) => {
    const [select, setSelect] = useState('');
    let group = GroupBy(data, 'group');
 
@@ -20,7 +19,6 @@ const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
                         <div className="description">Тайлбар...</div>
                      </div>
                      <div className="right_icon">
-                        {' '}
                         <IoMdArrowDropdown />
                      </div>
                   </div>
@@ -30,22 +28,15 @@ const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
                         {group?.group?.[el].map((item, ind) => {
                            return (
                               <div key={ind} className="items">
-                                 <CheckboxInput
-                                    name="permission_ids"
+                                 <Checkbox
                                     label={item.nameMon}
-                                    control={control}
-                                    // condition={selected?.includes(item.id) ? [...selected.filter(s=>s !== item.id)] : [...selected, item.id]}
-                                    onChange={() =>
+                                    checked={selected?.includes(item.id)}
+                                    onChange={() => {
                                        setValue(
                                           'permission_ids',
-                                          selected?.includes(item.id) ? [...selected.filter((s) => s !== item.id)] : [...selected, item.id],
-                                          // 'permission_names',
-                                          // selected?.includes(item.id) ? [...selectedname.filter((s) => s !== item.nameMon)] : [...selectedname, item.nameMon]
-                                       )
-                                    }
-                                    // onChange={handleChange}
-                                    checked={selected?.includes(item.id) ?? false}
-                                    customStyle="display:flex; flex-direction:row-reverse; justify-content:flex-end; align-items:center; gap:10px; margin-bottom:10px; .label{ margin-bottom:0px;}"
+                                          selected?.includes(item.id) ? [...selected.filter((s) => s !== item.id)] : [...selected, item.id]
+                                       );
+                                    }}
                                  />
                               </div>
                            );
@@ -60,15 +51,7 @@ const GroupRoles = ({ data = [], setValue, selected = [], control }) => {
 };
 
 export default GroupRoles;
-// {
-//   "t": "g",
-//   "body"; {
-//     "description": {
-//       ""
-//     }
-//   },
-//   coll: []
-// }
+
 const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
    width: 100%;
@@ -80,6 +63,9 @@ const Container = styled.div`
       .handle_container {
          color: ${(props) => props.theme.textColor};
          padding-top: 20px;
+         display:flex;
+         flex-direction:column;
+         gap:12px;
       }
       &:hover {
          border: 1px solid ${(props) => props.theme.mainColor};
@@ -104,15 +90,16 @@ const Container = styled.div`
             }
          }
          .right_icon {
-            background-color: rgba(0, 0, 0, 0.1);
-            height: 30px;
-            width: 30px;
+            background-color: ${(props) => props.theme.bgHover};
+            height: 26px;
+            width: 26px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 100px;
             svg {
-               font-size: 25px;
+               color: ${(props) => props.theme.lightTextColor};
+               font-size: 22px;
             }
          }
       }
@@ -122,6 +109,13 @@ const Container = styled.div`
       color: ${(props) => props.theme.mainColor};
       .title {
          color: ${(props) => props.theme.mainColor} !important;
+      }
+      .box_countainer {
+         .right_icon {
+            svg {
+               color: ${(props) => props.theme.mainColor};
+            }
+         }
       }
    }
 `;

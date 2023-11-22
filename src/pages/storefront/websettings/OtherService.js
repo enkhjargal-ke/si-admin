@@ -1,5 +1,4 @@
-import ButtonComponent from 'components/library/Button';
-import { Switch } from 'components/custom';
+import { Button, Switch } from "components/custom"
 import React, { useEffect, useState } from 'react';
 import messageAlert from 'utils/MessageAlert';
 import { useMutation } from '@tanstack/react-query';
@@ -41,7 +40,7 @@ const OtherService = () => {
          <div className="btn_par">
             <div className="label">Redeploy</div>
             <div>
-               <ButtonComponent loading={isLoading} onClick={mutate}>Redeploy</ButtonComponent>
+               <Button loading={isLoading} onClick={mutate}>Redeploy</Button>
             </div>
          </div>
          <div className="btn_par">

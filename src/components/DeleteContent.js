@@ -1,6 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
-import ButtonComponent from 'components/library/Button'
+import { Button } from 'components/custom'
 import { CgDanger } from "react-icons/cg"
 // import Modal
 
@@ -13,8 +13,8 @@ const DeleteContent = ({ handle, modal, isLoading }) => {
             <div className='text'>Мэдээллийг устгахдаа итгэлтэй байна уу</div>
         </div>
         <div className='buttons'>
-            <ButtonComponent onClick={()=>modal(false, 'delete')} style={{width:"100%"}} type="default">Болих</ButtonComponent>
-            <ButtonComponent onClick={handle} loading={isLoading} style={{width:"100%"}} danger type="default">Устгах</ButtonComponent>
+            <Button onClick={()=>modal(false, 'delete')} width="100%" variant="default">Болих</Button>
+            <Button onClick={handle} loading={isLoading} width="100%" danger variant="default">Устгах</Button>
         </div>
     </Container>
   )
@@ -43,6 +43,7 @@ const Container = styled.div`
     .buttons{
         width:100%;
         display:flex;
+        justify-content:space-between;
         gap:50px;
     }
 `

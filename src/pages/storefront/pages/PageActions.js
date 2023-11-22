@@ -5,7 +5,7 @@ import DeleteContent from 'components/DeleteContent';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'utils/setErroToInput';
 import styled from 'styled-components';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 import { BiDuplicate } from 'react-icons/bi';
 import TextInput from 'components/Inputs/TextInput';
 import { actionTypes } from 'utils/config/enums';
@@ -137,9 +137,9 @@ const PageActions = ({ handle, selected }) => {
                </div>
             </div>
             <div className="button_par">
-               <ButtonComponent form="form-id" loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type]?.icon}>
+               <Button form="form-id" loading={isLoading} type="submit" icon={type[selected.type]?.icon}>
                   {type[selected.type]?.button_text}
-               </ButtonComponent>
+               </Button>
             </div>
          </SettingComp>
       </>

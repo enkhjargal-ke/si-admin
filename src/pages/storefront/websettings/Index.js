@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { HeadTitle } from 'utils/elements/Styles';
 import { useParams } from 'react-router-dom';
-import Modal from 'components/library/Modal';
 import styled from 'styled-components';
 import Resource from './Resource';
 // import ConfigColors from './ConfigColors'
 // import Table from 'components/Table';
 import SelectColor from './SelectColor';
-import { Tabs, Button } from 'components/custom';
+import { Tabs, Button, Dialog } from 'components/custom';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import MainConfig from './MainConfig';
 import TableComponent from 'components/custom/Table';
@@ -49,23 +48,21 @@ const Index = (props) => {
                   loading={isLoading}
                   columns={Items[current]?.table?.columns}
                   action={handle}
-                  headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
+                  headAction={<Button sizes='md' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />}>Нэмэх</Button>}
                   data={
-                     isLoading
-                        ? []
-                        : data?.renderData
+                     isLoading? [] : data?.renderData
                         ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))]
-                        : null
+                        : []
                   }
                />
-               <Modal
+               <Dialog
                   width={500}
                   title={items.find((item) => item.key === current)?.label}
                   open={modalOpen.isOpen}
                   onCancel={() => setModalOpen({ isOpen: false })}
                >
                   {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}
-               </Modal>
+               </Dialog>
             </>
          )}
       </Container>
@@ -121,7 +118,7 @@ const Items = {
                header: 'Холбоос (url)',
                accessorKey: 'url',
                cell: ({ row }) => {
-                  return row?.original?.url.length > 30 ? `${row?.original?.url?.slice(0, 30)}...` : row?.original?.url;
+                  return row?.original?.url?.length > 30 ? `${row?.original?.url?.slice(0, 30)}...` : row?.original?.url;
                },
             },
          ],

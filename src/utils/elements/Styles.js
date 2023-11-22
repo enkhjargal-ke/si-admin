@@ -72,20 +72,6 @@ export const HeadTitle = styled.div`
       display: flex;
       gap: 20px;
    }
-   .ant-btn {
-      display: flex;
-      align-items: center;
-      font-weight:  ${props=>props.theme.fontSemiBold};
-      letter-spacing:0.3px;
-      padding-top:16px !important;
-      padding-bottom:16px !important;
-      padding-left:17px;
-      padding-right:17px;
-      .ant-btn-icon {
-         font-size: 18px;
-      }
-   }
-
    .btn_text {
       display: flex;
       font-weight:  ${props=>props.theme.fontSemiBold};
@@ -125,6 +111,7 @@ export const WrapperBox = styled.div`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    overflow: hidden;
    margin-bottom:20px;
+   margin:${props=>props.margin??`0px`};
    .ant-table-row {
       cursor: pointer;
    }

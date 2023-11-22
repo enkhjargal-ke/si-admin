@@ -27,10 +27,6 @@ export const StyledSelectBody = styled.div`
          color: ${(props) => props.theme.lightTextColor};
          font-size: 25px;
       }
-      .ant-btn {
-         padding: 0px;
-         font-weight: ${(props) => props.theme.fontSemiBold};
-      }
       .close_button {
          all: unset;
          cursor: pointer;

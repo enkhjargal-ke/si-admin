@@ -1,17 +1,20 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import PrivateRoute from 'components/layouts/PrivateRoute';
-import Signin from 'pages/_auth/Signin';
+import Wrapper from 'components/layouts/Wrapper';
 const ChildWrap = React.lazy(() => import('pages/storefront/components/ChildWrap'));
 const LandingPage = React.lazy(() => import('pages/general/landing'));
 const ProfilePage = React.lazy(() => import('pages/general/profile'));
 const Plan = React.lazy(() => import('pages/general/plan/index'));
+const Signin = React.lazy(() => import('pages/_auth/Signin'));
 const Signup = React.lazy(() => import('pages/_auth/Signup'));
 const ChangePasswordPage = React.lazy(() => import('pages/_auth/ChangePassword'));
-const Wrapper = React.lazy(() => import('components/layouts/Wrapper'));
+// const Wrapper = React.lazy(() => import('components/layouts/Wrapper'));
 import routesGeneral from 'utils/routes/routesGeneral';
 import RoutesStore from 'utils/routes/routesStore';
-import { NotFound } from 'components/custom';
+import NotFound  from 'components/custom/404';
+import { LoadWithSkeleton } from 'components/custom';
+
 
 const StoreRoute = ({ path }) => {
    return (
@@ -37,6 +40,8 @@ const MainRoutes = () => {
    return (
       <Routes>
          <Route path="/" element={<PrivateRoute toSign={true} />}>
+            {StoreRoute({ path: 'webspaces' })}
+            {StoreRoute({ path: 'frame' })}
             <Route path="/" element={<Wrapper data={routesGeneral} />}>
                <Route index element={<LandingPage />} />
                <Route path="/plan" element={<Plan />} />
@@ -45,12 +50,11 @@ const MainRoutes = () => {
          </Route>
 
          <Route path="/" element={<PrivateRoute />}>
-            <Route path="/signin" element={<Signin />} />
+            <Route path="/signin" element={<Suspense fallback={<LoadWithSkeleton type="middlecard" load={true} />}><Signin /></Suspense>} />
             <Route path="/Signup" element={<Signup />} />
             <Route path="/changepassword" element={<ChangePasswordPage />} />
          </Route>
-         {StoreRoute({ path: 'webspaces' })}
-         {StoreRoute({ path: 'frame' })}
+         
          <Route path="*" element={<NotFound />} />
       </Routes>
    );

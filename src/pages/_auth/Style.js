@@ -87,16 +87,7 @@ export const Container = styled.div`
             p{
                 color: ${props => props.theme.lightTextColor};
             }
-            form{
-                button{
-                    height: auto;
-                    text-transform: uppercase;
-                    font-size: ${props => props.theme.fs2};
-                    background: ${props => props.theme.mainColor};
-                    color: #fff;
-                    border-radius: ${props => props.theme.borderRadius};
-                }
-            }
+            
         }
     }
 `

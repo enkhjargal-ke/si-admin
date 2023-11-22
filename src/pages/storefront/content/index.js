@@ -6,8 +6,8 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Landing from './components/Landing';
 import styled from 'styled-components';
+import { Dialog } from 'components/custom';
 import HandleCollection from 'pages/storefront/content/collectiontype/CTAction';
-import ModalComp from 'components/library/Modal';
 
 const render = {
    title:'Контент',
@@ -35,9 +35,9 @@ const Content = ({ name }) => {
       <StyledContent>
          <Header onClick={() => setSelected({ isOpen: true, type: 'add' })} title={name} btntext="Контент үүсгэх" />
          <Landing resdata={resdata} isLoading={isLoading} setSelected={setSelected} render={render} />
-         <ModalComp title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
+         <Dialog title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <HandleCollection selected={selected} setSelected={setSelected} />
-         </ModalComp>
+         </Dialog>
       </StyledContent>
    );
 };

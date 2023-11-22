@@ -7,12 +7,11 @@ import { GoTrash } from 'react-icons/go';
 import { AddTextButton } from './AdditionalInfo';
 import { BsCardList, BsCheck2, BsPencil } from 'react-icons/bs';
 import { useForm } from 'react-hook-form';
-import ButtonComponent from 'components/library/Button';
 import { IoAddSharp, IoCloseOutline, IoAdd } from 'react-icons/io5';
 import styled from 'styled-components';
 import DeleteContent from 'components/DeleteContent';
 import { StyledAction } from './SelectCategory';
-import { Dialog, TooltipWithTrigger, Ripple, TextInput, Switch } from 'components/custom';
+import { Dialog, TooltipWithTrigger, Ripple, TextInput, Switch, Button } from 'components/custom';
 
 const Variants = () => {
    const [variants, setVariants] = useState([]);
@@ -33,9 +32,9 @@ const Variants = () => {
                      Хэрэв таны бүтээгдэхүүн өөр өөр төрөлийн хэмжээ, өнгө болон материалтай бол энд дарж нэмнэ үү
                   </div>
                   <div className="button">
-                     <ButtonComponent onClick={() => setAction({ isOpen: true, type: 'add' })}>
+                     <Button onClick={() => setAction({ isOpen: true, type: 'add' })}>
                         <IoAddSharp /> Сонголт нэмэх
-                     </ButtonComponent>
+                     </Button>
                   </div>
                </div>
                <div className="icons">
@@ -343,7 +342,7 @@ const VariantAction = ({ setVariants, setAction, select }) => {
             </div>
          </div>
          <div className="button_par">
-            <ButtonComponent htmlType="submit">Хадгалах</ButtonComponent>
+            <Button type="submit">Хадгалах</Button>
          </div>
       </StyledVariantAction>
    );

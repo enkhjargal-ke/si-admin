@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import Modal from 'components/library/Modal';
 import Header from 'components/layouts/Header';
-import { Tag } from 'antd';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
-import TableComponent from 'components/Table';
-import HandleUsers from './Action';
+import { Table, Tag, Dialog } from 'components/custom';
+import Action from './Action';
 import InviteUser from './InviteUser';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
@@ -27,53 +25,45 @@ const Users = (props) => {
    return (
       <>
          <Header title={props.name} onClick={() => handle(true, 'add', {})} />
-         <TableComponent isLoading={isLoading} handle={handle} data={data} TableData={Items} />
-         <Modal title="Хэрэглэгч урих" open={inviteUser.isOpen} width={650} footer={null} onCancel={() => setInviteUser({ isOpen: false })}>
+         {/* <TableComponent isLoading={isLoading} handle={handle} data={data} TableData={Items} /> */}
+         <Table loading={isLoading} action={handle} data={data} columns={ColumnDef} />
+         <Dialog title="Хэрэглэгч урих" open={inviteUser.isOpen} width={650} onCancel={() => setInviteUser({ isOpen: false })}>
             <InviteUser rolesData={rolesData} handleInvite={handleInvite} />
-         </Modal>
+         </Dialog>
 
-         <Modal title="Хэрэглэгч" open={selectData.isOpen} width={700} onCancel={() => setSelectData({ isOpen: false })}>
-            <HandleUsers rolesData={rolesData} selected={selectData} handle={handle} handleInvite={handleInvite} />
-         </Modal>
+         <Dialog title="Хэрэглэгч" open={selectData.isOpen} width={700} onCancel={() => setSelectData({ isOpen: false })}>
+            <Action rolesData={rolesData} selected={selectData} handle={handle} handleInvite={handleInvite} />
+         </Dialog>
       </>
    );
 };
 
 export default Users;
 
-const Items = {
-   columns: [
-      {
-         title: 'Нэр',
-         dataIndex: 'firstName',
-         key: 'firstName',
-      },
-      {
-         title: 'И-мэйл хаяг',
-         dataIndex: 'email',
-         key: 'email',
-      },
-      {
-         title: 'Утасны дугаар',
-         dataIndex: 'phoneNumber',
-         key: 'phoneNumber',
-      },
-      {
-         title: 'Хэрэглэгчийн төрөл',
-         dataIndex: 'roles',
-         key: 'roles',
-         render: (roles) => (
-            <span>
-               {roles.map((item, ind) => {
-                  let color = item.name !== 'web-owner' ? 'geekblue' : 'green';
-                  return (
-                     <Tag color={color} key={ind}>
-                        {item.name.toUpperCase()}
-                     </Tag>
-                  );
-               })}
-            </span>
-         ),
-      },
-   ],
-};
+const ColumnDef = [
+   {
+      header: 'Нэр',
+      accessorKey: 'firstName',
+   },
+   {
+      header: 'И-мэйл хаяг',
+      accessorKey: 'email',
+   },
+   {
+      header: 'Утасны дугаар',
+      accessorKey: 'phoneNumber',
+   },
+   {
+      header: 'Хэрэглэгчийн төрөл',
+      accessorKey: 'roles',
+      cell: ({ getValue }) => (
+         <span>
+            {getValue()?.map((item, ind) => (
+               <Tag isActive={item.type === 'GENERATED' ? true : false} key={ind}>
+                  {item.name.toUpperCase()}
+               </Tag>
+            ))}
+         </span>
+      ),
+   },
+];

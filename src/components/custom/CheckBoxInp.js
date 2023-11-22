@@ -1,21 +1,18 @@
 import React, { useId } from 'react'
 import { Root, Indicator } from '@radix-ui/react-checkbox'
-// import { CheckAnimated } from './assets/svgs' // delete hii
-// import { slideOpen } from './styles'
-import styled from 'styled-components'
-import Mysvg from 'pages/storefront/users/mysvg'
+import styled, { keyframes } from 'styled-components'
+import Checksvg from './utils/CheckboxIcon'
 
-const Checkbox = () => {
+const Checkbox = ({ label, checked, onChange }) => {
    const id = useId()
    return (
       <StyledCheck>
-         <CheckboxRoot defaultChecked id={id}>
+         <CheckboxRoot checked={checked??false} onCheckedChange={onChange} id={id} >
             <CheckboxIndicator>
-               {/* <CheckAnimated /> */}
-               <Mysvg />
+               <Checksvg />
             </CheckboxIndicator>
          </CheckboxRoot>
-         <LabelStyle htmlFor={id}>Accept terms and conditions.</LabelStyle>
+         {label && <LabelStyle htmlFor={id}>{label??``}</LabelStyle>}
       </StyledCheck>
    )
 }
@@ -28,40 +25,48 @@ const StyledCheck = styled.div`
    gap: 12px;
 `
 
+const contentShow2 = keyframes`
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+`;
+
 const CheckboxRoot = styled(Root)`
-   button {
-      all: unset;
-   }
    all: unset;
    background-color: ${(props) => props.theme.boxBackground};
    border: 1px solid ${(props) => props.theme.borderColor};
-   width: 23px;
-   height: 23px;
-   border-radius: 4px;
+   width: 22px;
+   height: 22px;
+   border-radius: 50%;
+   // box-shadow: 0 2px 7px rgba(0, 0, 0, 0.087);
    display: flex;
    align-items: center;
    justify-content: center;
-   box-shadow: 0 2px 7px rgba(0, 0, 0, 0.087);
    cursor: pointer;
-   &[data-state='checked'] {
-    
-   }
+   padding:0px;
+   margin:0;
+ 
+   
 `
 
 const CheckboxIndicator = styled(Indicator)`
    height: 100%;
    width: 100%;
-   // background-color: ${(props) => props.theme.mainColor};
-   border-radius: 4px;
+   border-radius: 50px;
+   // &[data-state='checked'] {
+   // }
+   &[data-state='unchecked'] {
+      animation: ${contentShow2} 500ms cubic-bezier(0.16, 1, 0.3, 1);
+   }
    svg {
       fill: #fff;
-      width: 25px;
-      height: 25px;
+      width: 22px;
+      height: 22px;
    }
 `
 
 const LabelStyle = styled.label`
    color: ${(props) => props.theme.lightTextColor};
+   font-weight: ${(props) => props.theme.fontSemiBold};
    user-select: none;
    cursor: pointer;
 `

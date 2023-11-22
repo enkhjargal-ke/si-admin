@@ -2,9 +2,8 @@ import styled from 'styled-components';
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { afterSuccess } from 'utils/request';
-import Button from 'components/library/Button';
+import { Button, TextInput } from 'components/custom';
 import { useForm } from 'react-hook-form';
-import TextInput from 'components/Inputs/TextInput';
 import { PlusOutlined } from '@ant-design/icons';
 import { webAction } from 'pages/general/components/useQueryFn';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
@@ -77,7 +76,7 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
          </div>
 
          <div className="button_par">
-            <Button form="hook-form" loading={isLoading} htmlType="submit" type="primary" icon={<PlusOutlined />}>
+            <Button form="hook-form" loading={isLoading} type="submit" icon={<PlusOutlined />}>
                Хадгалах
             </Button>
          </div>
@@ -91,7 +90,7 @@ const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-   padding: 30px 90px;
+   padding: 30px 30px;
    .handle_body {
       display: grid;
       grid-template-columns: 1fr 1fr;
