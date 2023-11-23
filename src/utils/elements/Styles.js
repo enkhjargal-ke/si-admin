@@ -248,7 +248,6 @@ export const StyledContainer = styled.div`
    max-height: 100%;
    overflow-y: auto;
    .content_wrapper {
-      
       border: 1px solid ${(props) => props.theme.sectionBorderColor};
       border-top:2px solid ${(props) => props.theme.mainColor};
       .title {

@@ -15,7 +15,7 @@ const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => 
    useClickInside(boxref, (e) => setActive(e));
 
    return (
-      <Container ref={boxref} active={active} value={props.value === '' ? null : props.value} pholder={props.pholder}>
+      <Container ref={boxref} active={active} value={(props.value === '' || props.value === "null" || !props.value) ? null : props.value?.slice(0, 60)} pholder={props.pholder}>
          {mutateLoading && active && <Loading load={true} inside />}
          <Content active={active} {...props} />
          <div data-state={active ? `active` : ``} className="action_parent">
@@ -214,6 +214,7 @@ export const RichTextEditor = ({ active, value, onChange }) => {
    if (!active) {
       return <StyledPlaceValue />;
    }
+
    return (
       <StyledRichText>
          <RichText

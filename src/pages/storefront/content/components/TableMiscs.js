@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 import { ctypes } from 'utils/config/enums';
-// import CheckboxComponent from 'components/library/Checkbox';
-// import { IoIosArrowDown } from 'react-icons/io';
 import { CgClose } from 'react-icons/cg';
 import request from 'utils/request';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { BiSearchAlt, BiFilter } from 'react-icons/bi';
 import { Popover, Select } from 'antd';
 import SelectComponent from 'components/library/Select';
@@ -27,7 +25,7 @@ const booleanType = [
    {
       key:false,
       label: 'Үгүй',
-   },
+   }
 ]
 
 // const initial = { field: 'createdAt', type: ctypes.date, condition: 'lte', value: null };
@@ -46,17 +44,17 @@ const TableMiscs = ({ columns,
    const [search, setSearch] = useState({ active: false, value: '' });
    const [open, setOpen] = useState(false);
 
-   const { data: categoryData = [], isFetching, refetch } = useQuery({
-      queryKey: ['cdcategory', typeid],
-      enabled: filterBody.type === ctypes.category && filterBody.field,
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: `/collection/cd/listCategory`,
-            method: 'post',
-            body: { key: filterBody.field, ctId: typeid },
-         }),
-   });
+   // const { data: categoryData = [], isFetching, refetch } = useQuery({
+   //    queryKey: ['cdcategory', typeid],
+   //    enabled: filterBody.type === ctypes.category && !!filterBody.field,
+   //    queryFn: () =>
+   //       request({
+   //          mainUrl: window.urls.mainservice,
+   //          url: `/collection/cd/listCategory`,
+   //          method: 'post',
+   //          body: { key: filterBody.field, ctId: typeid },
+   //       }),
+   // });
 
    const { mutate } = useMutation({
       mutationFn: (body) =>
@@ -84,12 +82,12 @@ const TableMiscs = ({ columns,
       }
    },[open])
 
-   useEffect(() =>{
-      // when filters change
-      if(open && filterBody.type === ctypes.category){
-         refetch()
-      }
-   },[filterBody.field])
+   // useEffect(() =>{
+   //    // when filters change
+   //    if(open && filterBody.type === ctypes.category){
+   //       refetch()
+   //    }
+   // },[filterBody.field])
 
    // const handleClickOutside = (e) => {
    //    if (
@@ -167,8 +165,8 @@ const TableMiscs = ({ columns,
          //values - depends only on category fields
          // buh type deer
          const action = {
-            [filterBody.type === ctypes.category ? 'values' : filterBody.condition]:
-               filterBody.type === ctypes.category ? [filterBody.value] : filterBody.value,
+            // [filterBody.type === ctypes.category ? 'values' : filterBody.condition]: filterBody.type === ctypes.category ? [filterBody.value] : filterBody.value,
+            [filterBody.condition]: filterBody.value,
          };
 
          setTableData((prev) => ({
@@ -197,23 +195,23 @@ const TableMiscs = ({ columns,
       [ctypes.date]: (
          <DateInput value={filterBody.value} onChange={onChangeValue} register={{ name: filterBody.field }} type={ctypes.date} />
       ),
-      [ctypes.category]: (
-         <SelectComponent
-            defaultstyle={true.toString()}
-            loading={isFetching}
-            value={filterBody.value}
-            onChange={(e) => onChangeValue(filterBody.field, e)}
-            style={{ width: `100%` }}
-         >
-            {categoryData.map((el, ind) => {
-               return (
-                  <Select.Option value={el.key} label={el.key} key={ind}>
-                     {el.label}
-                  </Select.Option>
-               );
-            })}
-         </SelectComponent>
-      ),
+      // [ctypes.category]: (
+      //    <SelectComponent
+      //       defaultstyle={true.toString()}
+      //       loading={isFetching}
+      //       value={filterBody.value}
+      //       onChange={(e) => onChangeValue(filterBody.field, e)}
+      //       style={{ width: `100%` }}
+      //    >
+      //       {categoryData.map((el, ind) => {
+      //          return (
+      //             <Select.Option value={el.key} label={el.key} key={ind}>
+      //                {el.label}
+      //             </Select.Option>
+      //          );
+      //       })}
+      //    </SelectComponent>
+      // ),
       [ctypes.boolean]: (
          <SelectComponent
             defaultstyle={true.toString()}

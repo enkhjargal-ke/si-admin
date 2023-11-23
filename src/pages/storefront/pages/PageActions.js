@@ -12,7 +12,6 @@ import { actionTypes } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
-
 const type = {
    ...actionTypes,
    copy: {
@@ -28,22 +27,22 @@ const PageActions = ({ handle, selected }) => {
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
-            headerBody: { lang:getDefaultLang() },
-            url: `page/${selected.type === 'copy' ? `` : selected.data.id ?? ``}`,
+            headerBody: { lang: getDefaultLang() },
+            url: `page${selected.type === 'copy' ? `` : selected.data.id ? `/${selected.data.id}` : ``}`,
             method: type[selected.type]?.method,
             body: body,
          }),
-         onSuccess: (resdata) => {
-            afterSuccess({
-               id: qKey.pages,
-               resdata: resdata,
-               type: selected.type === 'copy' ? `add` : selected.type,
-               dataid: selected?.data?.id,
-            });
-            handle(false);
-            reset(initial);
-         },
-         onError: (err) => SetErrorToInput(err, setError),
+      onSuccess: (resdata) => {
+         afterSuccess({
+            id: qKey.pages,
+            resdata: resdata,
+            type: selected.type === 'copy' ? `add` : selected.type,
+            dataid: selected?.data?.id,
+         });
+         handle(false);
+         reset(initial);
+      },
+      onError: (err) => SetErrorToInput(err, setError),
    });
 
    const { handleSubmit, control, watch, setError, reset, setValue } = useForm({ defaultValues: initial });
@@ -52,11 +51,11 @@ const PageActions = ({ handle, selected }) => {
 
    useEffect(() => {
       // daraa ene seo g zas media ntr tei ni`
-      const setReset = { ...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media }}
+      const setReset = { ...selected.data, ...selected.data.seo, media: { url: selected.data.seo?.media } };
       if (selected.type === 'copy') {
          reset({ ...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
       } else {
-         reset({ ...setReset, ...selected.data.seo, media:{ url:selected.data.seo?.media }});
+         reset({ ...setReset, ...selected.data.seo, media: { url: selected.data.seo?.media } });
       }
    }, []);
 
@@ -76,18 +75,18 @@ const PageActions = ({ handle, selected }) => {
       return <DeleteContent isLoading={isLoading} modal={handle} handle={submitHandle} />;
    }
 
-   // const onChange = (name, data) => {
-   //    if(name === "media") return  setValue(name, data);
-   //    setValue(name, data);
-
-   //    if (typeof name === 'object' && name.name === 'name') {
-   //       setValue('slug', `/${name.target.value}`);
-   //       setValue('title', name.target.value);
-   //    } else {
-   //       setValue(name, data);
-   //    }
-   // };
-
+   const onChange = (name, value) => {
+      // if(name === "media") return  setValue(name, data);
+      setValue(name, value);
+      if (name === 'name') {
+         setValue('slug', `/${value}`);
+         setValue('title', value);
+      } else {
+         setValue(name, value);
+      }
+   };
+   
+   // page error toi
    return (
       <>
          {selected.type === 'copy' && (
@@ -95,7 +94,7 @@ const PageActions = ({ handle, selected }) => {
                <BiDuplicate /> {selected.data.name}
             </CopyStyle>
          )}
-         
+
          <SettingComp>
             <form id="form-id" onSubmit={handleSubmit(submitHandle)} className="handle_body">
                <TextInput
@@ -104,6 +103,7 @@ const PageActions = ({ handle, selected }) => {
                   control={control}
                   rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
                   // onChange={(e) => onChange({ ...e, name: 'name' })}
+                  onChange={onChange}
                   placeholder="Хуудасны нэр"
                />
                <TextInput
@@ -133,7 +133,12 @@ const PageActions = ({ handle, selected }) => {
                   />
                </div>
                <div className="image_sector">
-                  <MediaInp register={{ name: 'media' }} width={'100%'} value={info.media} onChange={(name, data)=>setValue(name, data)} />
+                  <MediaInp
+                     register={{ name: 'media' }}
+                     width={'100%'}
+                     value={info.media}
+                     onChange={(name, data) => setValue(name, data)}
+                  />
                </div>
             </div>
             <div className="button_par">
@@ -159,7 +164,7 @@ const CopyStyle = styled.div`
    border-radius: 5px;
    width: fit-content;
    font-size: 11px;
-   font-weight:  ${props=>props.theme.fontBold};
+   font-weight: ${(props) => props.theme.fontBold};
    svg {
       font-size: 16px;
    }
@@ -181,7 +186,7 @@ const SettingComp = styled.div`
          padding: 2px 12px;
          border-radius: 10px;
          font-size: 12px;
-         font-weight:  ${props=>props.theme.fontSemiBold};
+         font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .row {
          display: flex;
@@ -200,7 +205,7 @@ const SettingComp = styled.div`
       display: flex;
       justify-content: flex-end;
       gap: 15px;
-      padding-top:6px;
+      padding-top: 6px;
       button {
          display: flex;
          align-items: center;

@@ -5,7 +5,6 @@ import List from 'pages/storefront/form/formdata/ListFormdata';
 // import Summary from './Summary'
 import Detail from './Detail';
 // import { PieChart } from 'react-minimal-pie-chart';
-import { converts } from 'utils/hooks/queriesWithTranlate';
 import { Skeleton, Tabs } from 'components/custom';
 import { useParams } from 'react-router-dom';
 import { qKey } from 'utils/config/queryKeys';
@@ -33,7 +32,7 @@ const FormData = () => {
             method: 'get',
          }),
       onSuccess: (resdata) => {
-         setFormData({ ...resdata, _source: converts[qKey.ft](resdata?._source) });
+         setFormData(resdata);
       },
    });
 

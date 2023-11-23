@@ -240,16 +240,15 @@ const StyledCard = styled.div`
       .btn_section {
          margin-top: 24px;
          .custom_btn {
-            button{
-               background-color: ${(props) => props.baseColor};
-               border:1px solid ${(props) => props.baseColor};
-               width: 100%;
-               &:disabled {
-                  color: #fff;
-               }
-               &:hover {
-                  opacity: 0.8;
-               }
+            background-color: ${(props) => props.baseColor};
+            border:1px solid ${(props) => props.baseColor};
+            width:100%;
+            color:#FFF;
+            &:disabled {
+               color: #fff;
+            }
+            &:hover {
+               opacity: 0.8;
             }
          }
       }

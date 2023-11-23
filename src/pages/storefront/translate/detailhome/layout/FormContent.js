@@ -5,7 +5,7 @@ import { WrapperBox, StyledContainer } from 'utils/elements/Styles';
 import { useMutation } from '@tanstack/react-query';
 import request from 'utils/request';
 import { ftAssets } from 'pages/storefront/form/components/SelectItems';
-import { getDefaultLang } from 'utils/request';
+// import { getDefaultLang } from 'utils/request';
 import Header from 'components/layouts/Header';
 import { TableHeader } from '../Detailpage';
 import { Skeleton } from 'components/custom';
@@ -104,7 +104,7 @@ const FormContent = () => {
             <Skeleton height="220px" />
          ) : (
             <WrapperBox padding="0px" className="content_wrapper">
-               <div className="title">{secLang?.title?.[getDefaultLang()]}</div>
+               <div className="title">{secLang?.title}</div>
                <div className="table_parent">
                   <table>
                      <TableHeader />
@@ -114,7 +114,7 @@ const FormContent = () => {
                               <tr key={ind} className="with_content">
                                  <td>{assets[item].label}</td>
                                  <td className="with_content withpadding content_disabled">
-                                    <div className="disabled one_line">{secLang?.[item]?.[getDefaultLang()]}</div>
+                                    <div className="disabled one_line">{secLang?.[item]}</div>
                                     <div className="ghost" />
                                  </td>
                                  <td className="with_content">
@@ -122,8 +122,8 @@ const FormContent = () => {
                                        value={secLang?.[item]?.[search.secLang]}
                                        mutateLoading={autoLoading}
                                        onChange={(value) => onChange(item, value)}
-                                       rowSaveAction={(type) => rowSaveAction(type, item, secLang?.[item]?.[getDefaultLang()])}
-                                       pholder={secLang?.[item]?.[getDefaultLang()]}
+                                       rowSaveAction={(type) => rowSaveAction(type, item, secLang?.[item])}
+                                       pholder={secLang?.[item]}
                                        Content={TextInput}
                                     />
                                  </td>
@@ -139,9 +139,9 @@ const FormContent = () => {
                            return (
                               <React.Fragment key={ind}>
                                  <tr key={ind} className="with_content">
-                                    <td rowSpan={item?.choice ? item?.choice.length + 1 : 1}>{item.label?.[getDefaultLang()]}</td>
+                                    <td rowSpan={item?.choice ? item?.choice.length + 1 : 1}>{item.label}</td>
                                     <td className="with_content withpadding content_disabled">
-                                       <div className="disabled one_line">{item.label?.[getDefaultLang()]}</div>
+                                       <div className="disabled one_line">{item.label}</div>
                                        <div className="ghost" />
                                     </td>
                                     <td className="with_content">
@@ -149,8 +149,8 @@ const FormContent = () => {
                                           value={item?.label?.[search.secLang]}
                                           mutateLoading={autoLoading}
                                           onChange={(value) => onChange('label', value, item.key)}
-                                          rowSaveAction={(type) => rowSaveAction(type, 'label', item.label?.[getDefaultLang()], item.key)}
-                                          pholder={item?.label?.[getDefaultLang()]}
+                                          rowSaveAction={(type) => rowSaveAction(type, 'label', item.label, item.key)}
+                                          pholder={item?.label}
                                           Content={TextInput}
                                        />
                                     </td>
@@ -165,7 +165,7 @@ const FormContent = () => {
                                        <tr className="with_content" key={ind}>
                                           <td className="with_content withpadding content_disabled">
                                              <div className="disabled one_line withicon">
-                                                {ftAssets[item.type]?.icon} {el.label?.[getDefaultLang()]}
+                                                {ftAssets[item.type]?.icon} {el.label}
                                              </div>
                                              <div className="ghost" />
                                           </td>
@@ -175,9 +175,9 @@ const FormContent = () => {
                                                 mutateLoading={autoLoading}
                                                 onChange={(value) => onChange('label', value, item.key, el.choiceKey)}
                                                 rowSaveAction={(type) =>
-                                                   rowSaveAction(type, 'label', el.label?.[getDefaultLang()], item.key, el.choiceKey)
+                                                   rowSaveAction(type, 'label', el.label, item.key, el.choiceKey)
                                                 }
-                                                pholder={`${el?.label?.[getDefaultLang()]}`}
+                                                pholder={`${el?.label}`}
                                                 Content={TextInput}
                                              />
                                           </td>

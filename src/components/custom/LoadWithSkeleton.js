@@ -5,6 +5,7 @@ import Skeleton from './Skeleton';
 // leftwithhome | content
 const LoadWithSkeleton = ({ load, type }) => {
    if (!load) return;
+
    return (
       <StyledLoad>
          {type === 'content' ? <Content /> : null}
