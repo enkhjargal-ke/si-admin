@@ -7,7 +7,7 @@ import EmptyState from 'components/EmptyState';
 import { CollectionList } from 'components/svgs/advanced';
 import DeleteContent from 'components/DeleteContent';
 import { ButtonStyle } from 'utils/elements/Styles';
-import request, { queryData, getDefaultLang } from 'utils/request';
+import request, { queryData } from 'utils/request';
 import { useGetCT } from 'utils/hooks/useQueries';
 import TableMiscs from 'pages/storefront/content/components/TableMiscs';
 import CD, { tableAddition, ttypes } from 'pages/storefront/content/components/assets/CD';
@@ -105,7 +105,8 @@ const CollectionData = ({ setCTActive }) => {
             Object.keys(tableAddition).forEach((el) => (obj[el] = item?._source[el]));
             item?._source?.data.forEach((el) => {
                if(ttypes.includes(el.type)){
-                  obj[el.key] = el.value[el.type]?.[getDefaultLang()]
+                  // obj[el.key] = el.value[el.type]?.[getDefaultLang()]
+                  obj[el.key] = el.value[el.type]
                }else{
                   obj[el.key] = el.value[el.type]
                }

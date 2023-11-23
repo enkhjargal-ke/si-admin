@@ -6,7 +6,7 @@ import { WrapperBox, HeadTitle } from 'utils/elements/Styles';
 import { qKey } from 'utils/config/queryKeys';
 import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
-import request, { useReFetch, getDefaultLang } from 'utils/request';
+import request, { useReFetch } from 'utils/request';
 import { HiCheck, HiOutlineLockClosed } from 'react-icons/hi';
 import { useGetCT } from 'utils/hooks/useQueries';
 import CD, { ttypes, _blank, addType } from 'pages/storefront/content/components/assets/CD';
@@ -69,7 +69,8 @@ const CDAction = () => {
       let object = final;
       collectiondata?._source?.data?.filter(items=>!!Object.keys(final).find(item=>item === items.key))?.forEach((el) => {
          if(ttypes.includes(el.type)){
-            object[el.key] = el.value[el.type]?.[getDefaultLang()]
+            // object[el.key] = el.value[el.type]?.[getDefaultLang()]
+            object[el.key] = el.value[el.type]
          }else{
             object[el.key] = el.value[el.type]
          }

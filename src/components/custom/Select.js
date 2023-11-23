@@ -69,15 +69,15 @@ const SelectIcon = styled(Select.SelectIcon)`
 
 // zoriulaad style bichigdsen
 const SelectTrigger = styled(Select.SelectTrigger)`
-   border: 1px solid ${(props) => props.theme.sectionBorderColor};
+   border: 1px solid ${(props) => props.theme.borderColor};
    display: flex;
    align-items: center;
    justify-content: space-between;
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding-left:14px;
+   padding-left:10px;
    padding-right:4px;
-   height: 32px;
+   height: 30px;
    gap: 8px;
    background-color: ${(props) => props.theme.boxBackground};
    color: ${(props) => props.theme.lightTextColor};

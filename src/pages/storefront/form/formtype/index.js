@@ -12,7 +12,6 @@ import { Switch, Button, Dialog } from 'components/custom';
 import request, { useReFetch } from 'utils/request';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
-import { converts } from 'utils/hooks/queriesWithTranlate';
 import { useGetFT } from 'utils/hooks/useQueries';
 import { BsTrash3 } from 'react-icons/bs';
 // import { Tooltip } from 'antd';
@@ -65,9 +64,8 @@ const Forms = () => {
       qId: typeid,
       options: {
          onSuccess: (resdata) => {
-            const result = { ...resdata, _source: converts[qKey.ft](resdata?._source) };
-            reset({ _id: result._id, description: result?._source?.description });
-            setdata(result?._source?.title?.split(''), result);
+            reset({ _id: resdata._id, description: resdata?._source?.description });
+            setdata(resdata?._source?.title?.split(''), resdata);
          },
       },
    });
@@ -395,7 +393,7 @@ const Forms = () => {
                                              Заавал бөглөх
                                           </label>
                                           <Switch
-                                             value={item.required}
+                                             checked={item.required}
                                              onChange={(checked) => onChangeContent('required', checked, index)}
                                              id="req"
                                           />

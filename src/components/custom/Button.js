@@ -65,7 +65,7 @@ const ButtonStyle = styled.div`
       justify-content: center;
       gap: 10px;
       ${({width})=>width?`width:${width};`:``}
-      position: relative;
+      position: relative !important;
       overflow: hidden;
       padding: 0px 14px;
       outline: 0;

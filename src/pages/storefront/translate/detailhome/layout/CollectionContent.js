@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 import Header from 'components/layouts/Header';
-import request, { getDefaultLang, queryData } from 'utils/request';
+import request, { queryData } from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import { Skeleton } from 'components/custom';
 import { initial } from 'pages/storefront/content/collectiondata';
 import EmptyState from 'components/EmptyState';
 import { useGetCT } from 'utils/hooks/useQueries';
-import { saveType } from 'utils/config/enums';
+import { saveType, bfields } from 'utils/config/enums';
 import { WrapperBox, StyledContainer } from 'utils/elements/Styles';
 import { TableHeader } from '../Detailpage';
 import TranslateInput, { TextInput, RichTextEditor, autoTranslate, ImageHolder } from '../../components/TranslateInput';
@@ -21,7 +21,7 @@ const CollectionContent = ({ translateid }) => {
    const [autoLoading, setAutoLoading] = useState(false);
    const [defData, setDefData] = useState([]);
    const { data } = useGetCT({ qId: search.id });
-   const ctdata = collectiontype?.find((item) => item?._id === search.id);
+   const ctdata = collectiontype?.find?.((item) => item?._id === search.id);
 
    const { mutate } = useMutation({
       mutationFn: (body) =>
@@ -54,8 +54,9 @@ const CollectionContent = ({ translateid }) => {
          ?.filter((el) => ttypes.includes(el.type))
          ?.map((item) => ({
             ...item,
-            [`${item.key}_${search.secLang}`]: item.value[item.type]?.[search.secLang],
-            [item.key]: item.value[item.type]?.[getDefaultLang()],
+            // [`${item.key}_${search.secLang}`]: item.value[item.type]?.[search.secLang],
+            [`${item.key}_${search.secLang}`]: item.value?.[bfields.tr]?.[search.secLang]?.[item.type]??null,
+            [item.key]: item.value[item.type],
          }));
    }
 
@@ -141,24 +142,27 @@ const CollectionContent = ({ translateid }) => {
       media: TextInput,
    };
 
+   // console.log(defData, '------------>');
    // zurag solidog comp hii
+
    return (
       <StyledContainer>
          <Header className="header_v2" title={ctdata?._source?.name ?? 'Орчуулга'} />
-         {!isLoading && defData.length === 0 ? (
+         {!isLoading && defData?.length === 0 ? (
             <EmptyState icon={<Empty />} title={`Орчуулах контент байхгүй байна`} />
          ) : isLoading ? (
             <Skeleton height="220px" />
          ) : (
             defData.map((item, ind) => {
                return (
-                  <WrapperBox key={ind} padding="0px" className="content_wrapper">
+                  <WrapperBox key={ind} padding="0px" margin={`${ind > 0 ? `28` : `0`}px 0px 0px 0px`} className="content_wrapper">
                      {/* <div className="title">{ind + 1}</div> */}
                      <div className="table_parent">
                         <table>
                            <TableHeader />
                            <tbody>
                               {item.data.map((element, index) => {
+                                 // const seclangValue = element?.value?.[bfields?.tr]?.[search.secLang]?.[element.type];
                                  return (
                                     <tr key={index}>
                                        <td>{element.label}</td>
@@ -178,6 +182,7 @@ const CollectionContent = ({ translateid }) => {
                                                 padding="0px 20px"
                                                 mutateLoading={autoLoading}
                                                 url={element[`${element.key}_${search.secLang}`]?.url}
+                                                // url={seclangValue?.url}
                                                 rowSaveAction={(data) => {
                                                    // onChange(data.url, pageAsset[item].key, pageAsset[item].childKey);
                                                    // onChange(data, item?._id, element.key)
@@ -187,6 +192,7 @@ const CollectionContent = ({ translateid }) => {
                                           ) : (
                                              <TranslateInput
                                                 value={element[`${element.key}_${search.secLang}`]}
+                                                // value={seclangValue}
                                                 mutateLoading={autoLoading}
                                                 onChange={(value) => onChange(value, item?._id, element.key)}
                                                 rowSaveAction={(type) => rowSaveAction(type, item?._id, element[element.key], element.key)}

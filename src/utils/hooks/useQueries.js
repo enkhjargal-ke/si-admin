@@ -1,7 +1,6 @@
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import { useQuery } from '@tanstack/react-query';
-import { converts } from './queriesWithTranlate';
 
 export const useGetCT = ({ qId = null, options }) => {
    const {
@@ -28,6 +27,6 @@ export const useGetFT = ({ qId = null, options }) => {
    });
 
    //    if(data)
-   //    let newdata = { ...data, _source: converts[qKey.ft](data?._source)};
-   return { isLoading, data: data ? { ...data, _source: converts[qKey.ft](data?._source) } : {} };
+   // return { isLoading, data: data ? { ...data, _source: c[qKey.ft](data?._source) } : {} };
+   return { isLoading, data: data };
 };

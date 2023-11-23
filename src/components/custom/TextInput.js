@@ -55,7 +55,7 @@ const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, toolt
                   name={props.name}
                   render={({ field, fieldState }) => {
                      return (
-                        <TextInputComponent field={field} {...props} {...inputprops} error={fieldState?.error} ref={field.ref} />
+                        <TextInputComponent field={{...field, onChange: props.onChange ?? field.onChange }} {...props} {...inputprops} error={fieldState?.error} ref={field.ref} />
                      );
                   }}
                />

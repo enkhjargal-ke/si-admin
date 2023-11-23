@@ -10,7 +10,6 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import MainContent from './layout/MainContent';
 import styled from 'styled-components';
 import MenuList from './layout/MenuList';
-import { converts } from 'utils/hooks/queriesWithTranlate';
 import { qKey } from 'utils/config/queryKeys';
 
 const Detailpage = () => {
@@ -38,7 +37,8 @@ const Detailpage = () => {
       queryFn: () => request(localRoutes[translateid]?.fetchBody),
       onSuccess: (resdata) => {
          if (translateid === qKey.pages) {
-            settle(resdata, converts[qKey.pages](resdata));
+            // settle(resdata, c[qKey.pages](resdata));
+            settle(resdata, resdata);
             return;
          }
          if (translateid === qKey.ct) {
@@ -49,12 +49,12 @@ const Detailpage = () => {
             return;
          }
          if (translateid === qKey.ft) {
-            // resdata?.map((item=> ({ ...item, _source: converts[qKey.ft](item._source) })))
+            // resdata?.map((item=> ({ ...item, _source: c[qKey.ft](item._source) })))
             resdata.map((item) => ({ id: item?._id, name: item._source?.title }));
             settle(
                resdata,
                resdata
-                  ?.map((item) => ({ ...item, _source: converts[qKey.ft](item._source) }))
+                  // ?.map((item) => ({ ...item, _source: c[qKey.ft](item._source) }))
                   .map((item) => ({ id: item?._id, name: item._source?.title }))
             );
             return;

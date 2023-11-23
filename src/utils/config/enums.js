@@ -7,6 +7,10 @@ export const saveType = Object.freeze({
    draft: 'draft',
 });
 
+export const bfields = Object.freeze({
+   tr: 'translations',
+});
+
 export const ctypes = Object.freeze({
    text: 'text',
    richtext: 'richtext',
