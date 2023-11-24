@@ -136,7 +136,7 @@ const TextInputStyle = styled.div`
          margin-left:10px;
       }
       .req {
-         color: red;
+         color: ${(props) => props.theme.dangerColor};
       }
    }
    .error_message {

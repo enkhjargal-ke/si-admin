@@ -17,19 +17,18 @@ import { IoIosArrowForward } from 'react-icons/io';
 import SelectedLanguage from './components/SelectedLanguage';
 import { getCTBody } from '../content';
 import { formBody } from '../form';
-import PageContent from './detailhome/layout/PageContent';
+// import PageContent from './detailhome/layout/PageContent';
 import CollectionContent from './detailhome/layout/CollectionContent';
 import FormContent from './detailhome/layout/FormContent';
-// import axios from 'axios';
 
 export const localRoutes = {
-   [qKey.pages]: {
-      name: 'Хуудас удирдлага',
-      Component:PageContent,
-      fetchBody:{
-         url:'page'
-      }
-   },
+   // [qKey.pages]: {
+   //    name: 'Хуудас удирдлага',
+   //    Component:PageContent,
+   //    fetchBody:{
+   //       url:'page'
+   //    }
+   // },
    [qKey.ct]: {
       name: 'Контент дата',
       fetchBody:getCTBody,
@@ -41,12 +40,6 @@ export const localRoutes = {
       fetchBody:formBody,
       Component:FormContent,
    }
-   // form: {
-   //    name: 'Форм удирдлага',
-   // },
-   // products: {
-   //    name: 'Бүтээгдэхүүн',
-   // },
 };
 
 export const fetchLanguages = ({ storeid }) =>{

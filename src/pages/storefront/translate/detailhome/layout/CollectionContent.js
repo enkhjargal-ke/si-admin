@@ -50,14 +50,17 @@ const CollectionContent = ({ translateid }) => {
    });
 
    function convert(data) {
-      return data
+      const newdata = data
          ?.filter((el) => ttypes.includes(el.type))
-         ?.map((item) => ({
-            ...item,
-            // [`${item.key}_${search.secLang}`]: item.value[item.type]?.[search.secLang],
-            [`${item.key}_${search.secLang}`]: item.value?.[bfields.tr]?.[search.secLang]?.[item.type]??null,
-            [item.key]: item.value[item.type],
-         }));
+         ?.map((item) => {
+            const secl = item.value?.[bfields.tr]?.[search.secLang]?.[item.type]
+            return {
+               ...item,
+               [`${item.key}_${search.secLang}`]:  secl ? secl : item.type === "media" ? item.value[item.type] : null,
+               [item.key]: item.value[item.type],
+            }
+         });
+         return newdata
    }
 
    const { isLoading } = useQuery({
@@ -74,7 +77,7 @@ const CollectionContent = ({ translateid }) => {
          setDefData(
             resdata.data?.map((item) => ({
                ...item,
-               data: convert(item?._source?.data),
+               data: convert(structuredClone(item?._source?.data)),
             }))
          );
       },
@@ -141,9 +144,6 @@ const CollectionContent = ({ translateid }) => {
       richtext: RichTextEditor,
       media: TextInput,
    };
-
-   // console.log(defData, '------------>');
-   // zurag solidog comp hii
 
    return (
       <StyledContainer>

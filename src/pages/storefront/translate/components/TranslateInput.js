@@ -221,7 +221,7 @@ export const RichTextEditor = ({ active, value, onChange }) => {
             setChange={(_, value) => onChange(value)}
             value={value}
             width="200px"
-            className="custom_richtext"
+            // className="custom_richtext"
             labelClassName="custom_l"
          />
       </StyledRichText>
