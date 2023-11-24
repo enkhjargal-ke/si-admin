@@ -104,9 +104,9 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    border-radius: 5px;
    padding: 0px 6px 0px 0px;
    line-height: 1;
-   height: 42px;
+   height: 40px;
    gap: 8px;
-   background-color: white;
+   background-color: ${(props) => props.theme.inputBackground};
    color: ${(props) => props.theme.lightTextColor};
    font-weight: ${(props) => props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
@@ -143,7 +143,7 @@ const contentClose = keyframes`
 
 const SelectContent = styled(Select.Content)`
    overflow: hidden;
-   background-color:${(props) => props.theme.boxBackground};
+   background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
    animation-duration: 200ms;
@@ -212,7 +212,7 @@ const ScrollButtonStyles = styled(Select.ScrollUpButton)`
    align-items: center;
    justify-content: center;
    height: 25px;
-   background-color: white;
+   background-color: ${(props) => props.theme.lightMainColor};
    color: ${(props) => props.theme.mainColor};
    cursor: default;
 `;
@@ -222,7 +222,7 @@ const ScrollButtonStyles2 = styled(Select.ScrollDownButton)`
    align-items: center;
    justify-content: center;
    height: 25px;
-   background-color: white;
+   background-color: ${(props) => props.theme.lightMainColor};
    color: ${(props) => props.theme.mainColor};
    cursor: default;
    svg {

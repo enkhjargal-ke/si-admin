@@ -44,8 +44,6 @@ const CheckboxRoot = styled(Root)`
    cursor: pointer;
    padding:0px;
    margin:0;
- 
-   
 `
 
 const CheckboxIndicator = styled(Indicator)`

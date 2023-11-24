@@ -46,7 +46,6 @@ export default RichText;
 
 export const LabelStyle = styled.div`
    color: ${(props) => props.theme.lightTextColor};
-   // font-weight:  ${(props) => props.theme.fontSemiBold};
    font-size: ${(props) => props.theme.fs2};
    margin-bottom: 10px;
    display: flex;
@@ -58,10 +57,10 @@ export const LabelStyle = styled.div`
          height:24px;
          font-size:10px;
          padding:0px 10px;
+         border: 1px solid ${(props) => props.theme.borderColor};
          svg{
             width:11px;
          }
-         border: 1px solid ${(props) => props.theme.borderColor};
       }
    }
 `;

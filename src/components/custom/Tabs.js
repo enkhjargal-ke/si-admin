@@ -46,6 +46,7 @@ const StyledTabs = styled.div`
    display: flex;
    gap: ${(props) => (props.fill ? `0px` : `30px`)};
    margin-bottom: ${(props) => (props.fill ? `0px` : `20px`)};
+   border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
    .tab_item {
       all: unset;
       cursor: pointer;
