@@ -3,5 +3,8 @@ export const qKey = Object.freeze({
     ct:'collectiontype',
     cd:'collectiondata',
     ft:'formtype',
-    pages:'pages'
+    pages:'pages',
+    web:'web',
+    role:'role',
+    user:'user'
 })

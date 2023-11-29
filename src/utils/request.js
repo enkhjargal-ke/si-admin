@@ -24,7 +24,7 @@ export const getJwt = () => {
       ?.split('=')[1];
 };
 
-export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody = {}, lang = null }) => {
+export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody = {}, lang = null, successAlert, fullResponse }) => {
    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
    const token = { headers: { Authorization: `Bearer ${getJwt()}`, webid: getWebId(), lang: lang, ...headerBody } };
 
@@ -39,8 +39,17 @@ export default async ({ mainUrl, method = 'get', base = '', url = '', body, head
          } else {
             res = await Axios({ url: urlPath, method: method, data: body ?? {}, headers: token.headers });
          }
+         if(successAlert){
+            messageAlert('Хүсэлт амжилттай', 'success')
+         }
+         // console.log(fullResponse, "----------->")
+         // console.log(res.data, "------------res2")
+         // if(fullResponse){
+         //    return res?.data
+         // }
 
-         return resolve ? resolve(res?.data?.data) : res?.data?.data ?? res?.data;
+         return resolve ? resolve(fullResponse?res?.data:res?.data?.data) : res?.data?.data ?? res?.data;
+
       } catch (e) {
          if (Array.isArray(e.response?.data?.message)) {
             messageAlert(e.response?.data?.message?.at(0)?.message, 'error');

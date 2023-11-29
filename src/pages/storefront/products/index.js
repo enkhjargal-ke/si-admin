@@ -3,18 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useQuery } from "@tanstack/react-query"
 import EmptyState from 'components/EmptyState';
-import TableComponent from 'pages/storefront/content/components/Table';
 import request from 'utils/request';
 import { ProductAdd } from 'components/svgs/advanced';
-import styled from 'styled-components';
+// import styled from 'styled-components';
 
 const Products = ({ name }) => {
-   const { data, isLoading } = useQuery({ queryKey:['products'], queryFn:() => request({ mainUrl:'https://fakestoreapi.com/products' }) })
+   const { data } = useQuery({ queryKey:['products'], queryFn:() => request({ mainUrl:'https://fakestoreapi.com/products' }) })
    const navigate = useNavigate()
 
-   const handle = (_, __, data) => {
-      navigate(`${data.id}`)
-   }
+   // const handle = (_, __, data) => {
+   //    navigate(`${data.id}`)
+   // }
   
    return (
       <>
@@ -24,7 +23,7 @@ const Products = ({ name }) => {
             onClick={()=>navigate('new')}
             btntext="Бүтээгдэхүүн оруулах"
          />
-         <TableComponent
+         {/* <TableComponent
             // initialSort={initialSort}
             // setTableData={setTableData}
             isLoading={isLoading}
@@ -32,7 +31,7 @@ const Products = ({ name }) => {
             data={data}
             columns={{ columns: columns }}
             cdtable
-         />
+         /> */}
          {data?.length === 0 ? <EmptyState icon={<ProductAdd />} action={()=>navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />: null}
       </>
    );
@@ -40,40 +39,40 @@ const Products = ({ name }) => {
 
 export default Products;
 
-const columns = [
-   {
-      title: '',
-      dataIndex: 'image',
-      className:"no_padding",
-      width:70,
-      render: (item) => {
-         return <StyledImage><img src={item} alt='image' /></StyledImage> 
-      }
-   },
-   {
-      title: 'Нэр',
-      dataIndex: 'title',
-      ellipsis:true,
-      sort:true
-   },
-   {
-      title: 'Үнэ',
-      dataIndex: 'price',
-   },
-   {
-      title: 'Төрөл',
-      dataIndex: 'category',
-   },
-]
+// const columns = [
+//    {
+//       title: '',
+//       dataIndex: 'image',
+//       className:"no_padding",
+//       width:70,
+//       render: (item) => {
+//          return <StyledImage><img src={item} alt='image' /></StyledImage> 
+//       }
+//    },
+//    {
+//       title: 'Нэр',
+//       dataIndex: 'title',
+//       ellipsis:true,
+//       sort:true
+//    },
+//    {
+//       title: 'Үнэ',
+//       dataIndex: 'price',
+//    },
+//    {
+//       title: 'Төрөл',
+//       dataIndex: 'category',
+//    },
+// ]
 
-const StyledImage =  styled.div`
-   display:flex;
-   width:100%;
-   display:grid;
-   place-items:center;
-   img{
-      width:32px;
-      height:auto;
-      object-fir:contain;
-   }
-`
+// const StyledImage =  styled.div`
+//    display:flex;
+//    width:100%;
+//    display:grid;
+//    place-items:center;
+//    img{
+//       width:32px;
+//       height:auto;
+//       object-fir:contain;
+//    }
+// `

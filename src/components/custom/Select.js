@@ -85,7 +85,8 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    font-weight: ${(props) => props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
    width: fit-content;
-   width:100%:
+   // width:100%:
+   min-width:60px;
    overflow: hidden;
    svg {
       width:19px;

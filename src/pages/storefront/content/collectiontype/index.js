@@ -113,7 +113,7 @@ const Loading = styled.div`
 `;
 
 const Container = styled.div`
-   height: calc(100% - ${(props) => props.theme.routeHeader + 10}px);
+   height:100%;
    .items_parent {
       height: calc(100% - ${(props) => props.theme.routeHeader + 20}px);
       overflow-y: auto;

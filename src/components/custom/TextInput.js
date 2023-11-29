@@ -6,7 +6,7 @@ import { TooltipWithTrigger } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 // import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
 
-const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, error, ...props }, ref) {
+const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, onChange, error, ...props }, ref) {
    return (
       <>
          <InputStyle
@@ -19,7 +19,11 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
                if (props.type === 'number' && isNaN(value)) {
                   value = '';
                }
-               return field?.onChange?.(value) ?? props.onChange?.(e.target?.name, value);
+               if(field?.onChange){
+                  field?.onChange?.(value)
+                  return
+               }
+               onChange?.(e.target?.name, value); // adilhan name damjuuldaggui bolgo
             }}
             autoComplete="on"
             ref={ref}
@@ -45,6 +49,7 @@ const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, toolt
                { tooltip && <TooltipWithTrigger insideInp content={tooltip} className="toooltipv2" />}
             </label>
          )}
+         
          <StyledInputParent>
             {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
             {props.control ? (
@@ -141,7 +146,7 @@ const TextInputStyle = styled.div`
    }
    .error_message {
       position: absolute;
-      top: 106%;
+      top: 110%;
       right: 0;
       font-size: 11px;
       color: ${(props) => props.theme.dangerColor};
@@ -180,6 +185,10 @@ const InputStyle = styled.input`
    background-color: ${(props) => props.theme.boxBackground};
    width: ${(props) => props.width ?? `100%`};
    height: 100%;
+   &[disabled]{
+      opacity:0.6;
+      cursor:not-allowed;
+   }
    &:hover {
       background-color: ${(props) => props.theme.lightMainColor};
    }

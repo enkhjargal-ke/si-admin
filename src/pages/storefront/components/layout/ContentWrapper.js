@@ -81,14 +81,16 @@ export default ContentWrapper;
 
 const StyledContent = styled.div`
    height: calc(100% - ${(props) => props.theme.routeHeader}px);
+   // overflow-x:clip;
    .route_header {
       // padding-top: 24px;
       // padding-bottom: 20px;
-      width:100%;
+      // width:calc(100% + ${props=>props.theme.routeHeader}px);
       height: ${(props) => props.theme.routeHeader}px;
       display: flex;
       align-items: center;
       gap: 12px;
+      background-color: ${(props) => props.theme.bodyBackground};
       color: ${(props) => props.theme.lightTextColor};
       .item {
          user-select: none;

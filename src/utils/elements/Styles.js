@@ -171,7 +171,7 @@ export const InputStyle = styled.div`
       }
    }
    .ant-picker {
-      border-radius: ${(props) => props.theme.borderRadius};
+      border-radius: ${(props) => props.theme.halfBorderRadius};
       background: ${(props) => props.theme.boxBackground};
       border: 1px solid ${(props) => props.theme.borderColor};
       width: 100%;
