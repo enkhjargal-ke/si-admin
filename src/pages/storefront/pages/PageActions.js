@@ -21,7 +21,7 @@ const type = {
    },
 };
 
-const initial = { name: '', slug: '', title: '', description: '', media: {} };
+const initial = { name: '', slug: '', seoTitle: '', seoDescription: '', seoMedia: {} };
 
 const PageActions = ({ handle, selected }) => {
    const { mutate, isLoading } = useMutation({
@@ -51,23 +51,20 @@ const PageActions = ({ handle, selected }) => {
 
    useEffect(() => {
       // daraa ene seo g zas media ntr tei ni`
-      const setReset = { ...selected.data, ...selected.data.seo, media: { url: selected.data.seo?.media } };
+
+      const setReset = { ...selected.data, seoMedia: { url: selected.data.seoMedia } };
       if (selected.type === 'copy') {
          reset({ ...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
       } else {
-         reset({ ...setReset, ...selected.data.seo, media: { url: selected.data.seo?.media } });
+         reset(setReset);
       }
    }, []);
 
    const submitHandle = (data) => {
-      let body = data
-         ? { name: data.name, slug: data.slug, seo: { title: data.title, description: data.description, media: data?.media?.url ?? null } }
-         : {};
-
+      let body = { ...data, seoMedia:data.seoMedia?.url }
       if (selected.type === 'copy') {
          body = { ...selected.data, ...body };
       }
-
       mutate(body);
    };
 
@@ -80,13 +77,10 @@ const PageActions = ({ handle, selected }) => {
       setValue(name, value);
       if (name === 'name') {
          setValue('slug', `/${value}`);
-         setValue('title', value);
-      } else {
-         setValue(name, value);
-      }
+         setValue('seoTitle', value);
+      } 
    };
-   
-   // page error toi
+
    return (
       <>
          {selected.type === 'copy' && (
@@ -103,7 +97,7 @@ const PageActions = ({ handle, selected }) => {
                   control={control}
                   rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
                   // onChange={(e) => onChange({ ...e, name: 'name' })}
-                  onChange={onChange}
+                  onChange={(value)=>onChange('name', value)}
                   placeholder="Хуудасны нэр"
                />
                <TextInput
@@ -119,14 +113,14 @@ const PageActions = ({ handle, selected }) => {
                <div className="row">
                   <TextInput
                      // label="Хуудасны нэр"
-                     name="title"
+                     name="seoTitle"
                      control={control}
                      rules={{ required: false }}
                      placeholder="Гарчиг"
                   />
                   <TextInput
                      // label="Холбоос (URL)"
-                     name="description"
+                     name="seoDescription"
                      control={control}
                      rules={{ required: false }}
                      placeholder="Тайлбар"
@@ -134,9 +128,9 @@ const PageActions = ({ handle, selected }) => {
                </div>
                <div className="image_sector">
                   <MediaInp
-                     register={{ name: 'media' }}
+                     register={{ name: 'seoMedia' }}
                      width={'100%'}
-                     value={info.media}
+                     value={info.seoMedia}
                      onChange={(name, data) => setValue(name, data)}
                   />
                </div>

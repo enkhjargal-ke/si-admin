@@ -57,7 +57,7 @@ export default [
         subMenu: [
             { name: 'Хэрэглэгчийн эрх', path: '', Component:RolesPage },
             { name: 'Хэрэглэгчид', path: 'users', Component:Users },
-            { name: 'Хэл солих', path: 'translate', Component:Translate },
+            { name: 'Хэлний сонголт', path: 'translate', Component:Translate },
             { name: '#', path: 'translate/:translateid', Component:TranslateDetail },
             // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
         ]

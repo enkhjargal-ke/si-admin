@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
    useReactTable,
    getCoreRowModel,
@@ -23,20 +23,64 @@ import { IoSearchOutline } from 'react-icons/io5';
 //    action?: (type: TActionTypes, data: TData) => void
 // }
 
-const TableComponent = ({ columns, data = [], loading, action, headAction, additionalBtn }) => {
+const defaultsize = 8;
+
+const TableComponent = ({ columns, data = [], loading, action, headAction, additionalBtn, isScroll, ...props }) => {
+   const defaultData = useMemo(() => [], []);
    const [globalFilter, setGlobalFilter] = useState('');
 
-   const table = useReactTable({
-      data,
-      // columnResizeMode: 'onChange',
-      columns: [
+   const pagState = useMemo(() => {
+      return props.pagination;
+   }, [props.pagination?.pageIndex, props.pagination?.pageSize]);
+
+   // const sorting = useMemo(() => {
+   //    return props.sort;
+   // }, [props.sort?.id, props.sort?.desc]);
+
+   // const column = columnHelper.data('key', {
+   //    sortingFn: 'myCustomSorting',
+   // })
+
+   // console.log(props.sort," -----------srot")
+   // function updater(updater){
+   //    console.log(updater," --updater")
+   // }
+
+   function tableType(serverAction) {
+      if (serverAction) {
+         return {
+            // pageCount: props.pagination?.total ?? -1,
+            manualPagination: !!props.manualPagination,
+            pageCount: Math.ceil(props.pagination?.total / props.pagination?.pageSize) ?? -1,
+            state: { pagination: pagState, sorting: props.sort },
+            onPaginationChange: props.setPagination,
+            manualSorting: !!props.manualSorting,
+            // enableMultiSort:true,
+            // enableMultiSort:true,
+            // resetSorting:true,
+            // setSorting:updater,
+            onSortingChange: props.setSort,
+         };
+      }
+      return {
+         state: { globalFilter },
+         getPaginationRowModel: getPaginationRowModel(),
+         getSortedRowModel: getSortedRowModel(),
+         onGlobalFilterChange: setGlobalFilter,
+      };
+   }
+
+   const column = {
+      col: columns,
+      colwithaction: [
          ...columns,
          {
             accessorKey: 'action',
             enableSorting: false,
+            action: !!isScroll,
             header: '',
-            size: 70,
-            maxSize: 100,
+            size: additionalBtn ? 140 : 70,
+            // maxSize: 130,
             cell: ({ row }) => (
                <Actionstyle>
                   {additionalBtn?.({ data: row.original })}
@@ -50,35 +94,32 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
             ),
          },
       ],
-      //   filterFns: {
-      //      fuzzy: fuzzyFilter,
-      //   },
-      state: { globalFilter },
-      //   globalFilterFn: fuzzyFilter,
-      onGlobalFilterChange: setGlobalFilter,
+   };
+
+   const table = useReactTable({
+      data: data ?? defaultData,
+      // columnResizeMode: 'onChange',
+      columns: column[props.hideActions ? `col` : `colwithaction`],
       getCoreRowModel: getCoreRowModel(),
       getFilteredRowModel: getFilteredRowModel(),
-      getSortedRowModel: getSortedRowModel(),
-      getPaginationRowModel: getPaginationRowModel(),
+      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize } },
+      ...tableType(!!props.manualPagination),
    });
 
-   // console.log(import.meta.env.VITE_AUTH_REGION)
-   // console.log(table.getVisibleLeafColumns())
-   // console.log(table.getFilteredRowModel().rows.length)
-
-   // console.log(table.resetPageIndex())
+   // console.log(table.getcolmnid);
 
    return (
-      <Container>
+      <Container hideHead={props.hideHead} isScroll={isScroll}>
          <div className="table_container">
-            <div className="header_parent">
-               <DebouncedInput
-                  value={globalFilter ?? ''}
-                  onChange={(value) => setGlobalFilter(String(value))}
-                  placeholder="Бүх талбараар хайх..."
-               />
-               <div className="right">{headAction}</div>
-               {/* {table.getAllLeafColumns().map((column) => {
+            {!props.hideHead && (
+               <div className="header_parent">
+                  <DebouncedInput
+                     value={props.setSearch ? props.searchValue : globalFilter ?? ''}
+                     onChange={(value) => props.setSearch?.(String(value)) ?? setGlobalFilter(String(value))}
+                     placeholder="Бүх талбараар хайх..."
+                  />
+                  <div className="right">{headAction}</div>
+                  {/* {table.getAllLeafColumns().map((column) => {
                return (
                   <div key={column?.id} className="check_items">
                      {column?.columnDef?.header}
@@ -86,7 +127,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                )
             })} */}
 
-               {/* <Popover
+                  {/* <Popover
                trigger={
                   <Button sizes="sm" className="select_btn">
                      {table.getVisibleLeafColumns()?.filter((item) => item.id !== 'action').length}-Сонгогдсон <DownArrow />
@@ -115,7 +156,8 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                      })}
                </PopoverContentStyle>
             </Popover> */}
-            </div>
+               </div>
+            )}
             {loading && <Loading load inside />}
             <table
             // {...{
@@ -132,7 +174,13 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                               <th
                                  key={header.id}
                                  colSpan={header.colSpan}
-                                 style={{ width: header.column.columnDef.size, maxWidth: header.column.columnDef.size }}
+                                 style={{
+                                    width: header.column.columnDef.size,
+                                    maxWidth: header.column.columnDef.size,
+                                    minWidth: header.column.columnDef.size,
+                                    position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
+                                    right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
+                                 }}
                                  {...{
                                     className: header.column.getCanSort()
                                        ? `${header.column.getIsSorted() ? `sorted_head` : ``}`
@@ -142,7 +190,9 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                               >
                                  {header.isPlaceholder ? null : (
                                     <>
-                                       <div className="one_line thead_item">
+                                       <div
+                                          className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}
+                                       >
                                           {flexRender(header.column.columnDef.header, header.getContext())}
                                           <div className="sort_svg">
                                              {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
@@ -178,72 +228,95 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                         </td>
                      </tr>
                   ) : (
-                     table.getRowModel().rows.map((row) => (
-                        <tr key={row.id} className="td_rows" onDoubleClick={() => action?.(true, 'edit', row.original)}>
-                           {row.getVisibleCells().map((cell) => (
-                              <td
-                                 key={cell.id}
-                                 {...{
-                                    className: 'one_line',
-                                    key: cell.id,
-                                    style: {
-                                       width: cell.column.getSize(),
-                                       maxWidth: cell.column.getSize(),
-                                    },
-                                 }}
-                              >
-                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                              </td>
-                           ))}
-                        </tr>
-                     ))
+                     table.getRowModel().rows.map((row) => {
+                        return (
+                           <tr key={row.id} className="td_rows" onDoubleClick={() => action?.(true, 'edit', row.original)}>
+                              {row.getVisibleCells().map((cell) => {
+                                 // console.log(cell.column.id === "action", "cell")
+                                 return (
+                                    <TableData
+                                       key={cell.id}
+                                       {...{
+                                          className: cell.column.id === 'action' ? `` : 'one_line_row',
+                                          key: cell.id,
+                                          width: cell.column.getSize(),
+                                          // actionSector: cell.column.id === 'action' ?? undefined,
+                                          action: (cell.column.id === 'action' && !!isScroll) ? 'true' : 'false',
+
+                                          // style: {
+                                          //    width: cell.column.getSize(),
+                                          //    maxWidth: cell.column.getSize(),
+                                          //    position: cell.column.id === "action" ? `sticky` : `visible`,
+                                          //    right: cell.column.id === "action" ? `0` : ``,
+                                          // },
+                                       }}
+                                    >
+                                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                    </TableData>
+                                 );
+                              })}
+                           </tr>
+                        );
+                     })
                   )}
                </tbody>
             </table>
          </div>
 
-         <div className="footer_parent">
-            <Select
-               value={table.getState().pagination?.pageSize?.toString()}
-               options={[10, 20, 30, 40, 50].map((el) => ({ value: el.toString(), children: el.toString() }))}
-               onChange={(value) => table.setPageSize(Number(value))}
-            />
+         {!props.hidePagination && (
+            <div className="footer_parent">
+               <Select
+                  value={table.getState().pagination?.pageSize?.toString()}
+                  options={[defaultsize, 16, 20, 30, 40, 50].map((el) => ({
+                     value: el.toString(),
+                     children: el.toString(),
+                  }))}
+                  onChange={(value) => table.setPageSize(Number(value))}
+               />
 
-            <div className="right_sector">
-               {/* <div className="page_info">
-                  <div className="page_text">Хуудас:</div>
+               <div className="right_sector">
+                  {/* <div className="page_info">
+                  <div className="page_text">Нийт хуудас:</div>
                   <strong>
                      {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
+                     {table.getPageCount()}
                   </strong>
                </div> */}
-               <div className="buttons">
-                  <button className="button_items to_left" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
-                     <RightArrow />
-                  </button>
-                  <div className="page_counts">
-                     {Array.from({ length: table.getPageCount() })?.map((_, index) => {
-                        return (
-                           <div
-                              key={index}
-                              onClick={() => table.setPageIndex(index)}
-                              className={`item ${index === table.getState().pagination.pageIndex ? `active_item` : ``}`}
-                           >
-                              {index + 1}
-                           </div>
-                        );
-                     })}
+                  <div className="buttons">
+                     <button className="button_items to_left" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+                        <RightArrow />
+                     </button>
+                     <div className="page_counts">
+                        {Array.from({ length: table.getPageCount() })?.map((_, index) => {
+                           return (
+                              <div
+                                 key={index}
+                                 onClick={() => table.setPageIndex(index)}
+                                 className={`item ${index === table.getState().pagination?.pageIndex ? `active_item` : ``}`}
+                              >
+                                 {index + 1}
+                              </div>
+                           );
+                        })}
+                     </div>
+                     <button className="button_items to_right" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+                        <RightArrow />
+                     </button>
                   </div>
-                  <button className="button_items to_right" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
-                     <RightArrow />
-                  </button>
                </div>
             </div>
-         </div>
+         )}
       </Container>
    );
 };
 
 export default TableComponent;
+
+const TableData = styled.td`
+   width: ${(props) => `${props.width}px` ?? `100%`};
+   max-width: ${(props) => `${props.width}px` ?? `100%`};
+   ${(props) => (props.action === "true" ? `position:sticky; right:0; background-color:${props.theme.boxBackground}; ` : ``)}
+`;
 
 // const PopoverContentStyle = styled(PopoverContent)`
 //    .check_items {
@@ -261,7 +334,7 @@ export default TableComponent;
 const tdPadding = '15px';
 
 const Container = styled.div`
-   margin-bottom: 30px;
+   padding-bottom: 20px;
    .footer_parent {
       padding: 10px 0px;
       display: flex;
@@ -274,30 +347,30 @@ const Container = styled.div`
          .buttons {
             display: flex;
             gap: 10px;
-            .page_counts{
+            .page_counts {
                display: flex;
                align-items: center;
                gap: 10px;
-               .item{
-                  cursor:pointer;
+               .item {
+                  cursor: pointer;
                   min-width: 24px;
                   height: 24px;
                   margin: 0;
                   line-height: 22px;
-                  border:1px solid transparent;
+                  border: 1px solid transparent;
                   border-radius: ${(props) => props.theme.halfBorderRadius};
                   font-weight: ${(props) => props.theme.fontSemiBold};
-                  display:flex;
-                  align-items:center;
-                  justify-content:center;
-                  &:hover{
-                     background-color:${(props) => props.theme.bgHover};
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  &:hover {
+                     background-color: ${(props) => props.theme.bgHover};
                   }
                }
-               .active_item{
+               .active_item {
                   color: ${(props) => props.theme.mainColor};
-                  background-color:${(props) => props.theme.boxBackground};
-                  border:1px solid ${(props) => props.theme.mainColor};
+                  background-color: ${(props) => props.theme.boxBackground};
+                  border: 1px solid ${(props) => props.theme.mainColor};
                }
             }
             .button_items {
@@ -329,13 +402,14 @@ const Container = styled.div`
          }
       }
    }
-   
+
    .table_container {
       position: relative;
       width: 100%;
       background-color: ${(props) => props.theme.boxBackground};
       border-radius: ${(props) => props.theme.halfBorderRadius};
       box-shadow: ${(props) => props.theme.sectionBorderColor} 0px 2px 4px;
+      ${({ isScroll }) => (isScroll ? `overflow-x:auto;` : ``)}
       .header_parent {
          border-radius: ${(props) => props.theme.halfBorderRadius};
          background-color: ${(props) => props.theme.boxBackground};
@@ -343,28 +417,36 @@ const Container = styled.div`
          justify-content: space-between;
          align-items: center;
          padding: 0px 24px;
-         min-height:60px;
-         position:sticky;
-         top:0;
-         .right{
-
-         }
+         min-height: 60px;
+         position: sticky;
+         left: 0;
+         top: 0;
+         z-index: 1;
       }
       table {
          user-select: none;
          border-collapse: collapse;
-         table-layout:auto
+         // table-layout:auto;
+         table-layout: fixed;
          max-width: 100%;
          min-width: 100%;
+         .one_line_row {
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+         }
          thead {
-            position:sticky;
-            top:59px;
+            position: sticky;
+            top: ${({ hideHead }) => (hideHead ? `0` : `59px`)};
+            background-color: ${(props) => props.theme.boxBackground};
+            z-index: 1;
             th {
                font-weight: ${(props) => props.theme.fontSemiBold};
                text-align: left;
                // height: 24px;
                // line-height: 1.4rem;
-               background-color:${(props) => props.theme.bgHover};
+               background-color: ${(props) => props.theme.bgHover};
                color: ${(props) => props.theme.textColor};
                border-top: 1px solid ${(props) => props.theme.borderColor};
                border-bottom: 1px solid ${(props) => props.theme.borderColor};
@@ -374,10 +456,10 @@ const Container = styled.div`
                   user-select: none;
                   position: relative;
                   .desc_icon {
-                     transition:all 0.3s ease;
+                     transition: all 0.3s ease;
                      rotate: 180deg;
                   }
-                  &:hover{
+                  &:hover {
                      background-color: ${(props) => props.theme.lightMainColor};
                   }
                   .sort_svg {
@@ -450,7 +532,7 @@ const Container = styled.div`
 `;
 
 // A debounced input react component
-function DebouncedInput({ value: initialValue, onChange, debounce = 500, ...props }) {
+function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...props }) {
    const [value, setValue] = useState(initialValue);
 
    useEffect(() => {
@@ -463,7 +545,7 @@ function DebouncedInput({ value: initialValue, onChange, debounce = 500, ...prop
       }, debounce);
 
       return () => clearTimeout(timeout);
-   }, [debounce, onChange, value]);
+   }, [debounce, value]);
 
    return (
       <TextInput
@@ -484,7 +566,7 @@ const Actionstyle = styled.div`
    width: 100%;
    align-items: center;
    justify-content: center;
-   gap: 8px;
+   gap: 6.5px;
    .action {
       cursor: pointer;
       svg {

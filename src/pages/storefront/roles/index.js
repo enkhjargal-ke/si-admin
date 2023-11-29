@@ -5,12 +5,13 @@ import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 import { Table, Tag, Dialog } from 'components/custom';
 import RolesHandle from './Action';
+import { qKey } from 'utils/config/queryKeys';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const RolesPage = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data = [] } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl: window.urls.auth, url: `role` }) });
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.role], queryFn: () => request({ mainUrl: window.urls.auth, url: `role` }) });
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
@@ -20,7 +21,7 @@ const RolesPage = (props) => {
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
          <Table loading={isLoading} action={handle} data={data} columns={ColumnDef} />
-         <Dialog title="Хэрэглэгч эрх" width={800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
+         <Dialog title="Хэрэглэгч эрх" width={selectData.type==="delete"?500:800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
             <RolesHandle handle={handle} selected={selectData} />
          </Dialog>
       </>

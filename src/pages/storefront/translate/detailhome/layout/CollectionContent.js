@@ -71,7 +71,7 @@ const CollectionContent = ({ translateid }) => {
             mainUrl: window.urls.mainservice,
             url: `/collection/cd/listCd`,
             method: 'post',
-            body: { ctId: search.id, ...{ ...initial, pagination: { ...initial.pagination, size: 100 } } },
+            body: { ctId: search.id, ...{ ...initial, pagination: { number:1, size: 100 } } },
          }),
       onSuccess: (resdata) => {
          setDefData(

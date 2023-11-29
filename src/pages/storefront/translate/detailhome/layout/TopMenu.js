@@ -4,16 +4,16 @@ import styled from 'styled-components';
 import useCustomSearchParams, { useNavigateSearch } from 'utils/hooks/CustomSearchParams';
 import { BsBoxArrowLeft } from 'react-icons/bs';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
-import SelectedLanguage from '../../components/SelectedLanguage';
-import { fetchLanguages } from '../..';
+// import SelectedLanguage from '../../components/LangActions';
+// import { fetchLanguages } from '../..';
 // import { localRoutes } from '..';
 import { Select } from 'components/custom';
 
 const TopMenu = ({ localRoutes, translateid, storeid }) => {
    // const { translateid, storeid } = useParams();
-   const { data:langlist, isLoading } = fetchLanguages({ storeid: storeid });
+   // const { data:langlist, isLoading } = fetchLanguages({ storeid: storeid });
    const searchNav = useNavigateSearch();
-   const [search, setSearch] = useCustomSearchParams();
+   const [search] = useCustomSearchParams();
 
    const onChangeRoute = (value) => {
       searchNav(`/webspaces/${storeid}/settings/translate/${value}`, { secLang: search.secLang });
@@ -32,7 +32,8 @@ const TopMenu = ({ localRoutes, translateid, storeid }) => {
                trigger={<Trigger label={localRoutes[translateid]?.name} />}
             />
          </div>
-         {isLoading ? (
+         <div />
+         {/* {isLoading ? (
             <div />
          ) : (
             <SelectedLanguage
@@ -40,7 +41,7 @@ const TopMenu = ({ localRoutes, translateid, storeid }) => {
                value={search?.secLang}
                onChange={(e) => setSearch({ ...search, secLang: e.key })}
             />
-         )}
+         )} */}
       </Container>
    );
 };

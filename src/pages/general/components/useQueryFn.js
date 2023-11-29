@@ -3,6 +3,7 @@ import messageAlert from 'utils/MessageAlert';
 import { useCookies } from 'react-cookie';
 import { setDate } from 'contexts/useAuth';
 import request from 'utils/request';
+import { qKey } from 'utils/config/queryKeys';
 
 export const useCheckPlan = ({ id }) => {
    const { data: checkPlan, isLoading: statusLoad, isError } = useQuery({
@@ -17,7 +18,7 @@ export const useCheckPlan = ({ id }) => {
 export const getWeb = ({ storeid }) => {
    const [, setCookie] = useCookies(['defaultLang']);
    return useQuery({
-      queryKey: ['web', storeid],
+      queryKey: [qKey.web, storeid],
       queryFn: () => request({ url: `web/${storeid}` }),
       onSuccess:(resdata) =>{
          setCookie('defaultLang', resdata.defaultLang, {

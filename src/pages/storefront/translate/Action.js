@@ -1,11 +1,12 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import request from 'utils/request';
+import request, { useReFetch } from 'utils/request';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import SelectWithSearch from 'components/custom/SelectWithSearch';
 import styled from 'styled-components';
 import { Button } from 'components/custom';
+import { qKey } from 'utils/config/queryKeys';
 
 const Action = ({ setSelect, listdata, refetch }) => {
    const { storeid } = useParams()
@@ -17,9 +18,9 @@ const Action = ({ setSelect, listdata, refetch }) => {
       mutationKey: ['language'],
       mutationFn: (body) => request({ mainUrl: window.urls.web, body: {}, method: 'post', url: `web/language/${body.key}`, headerBody:{ webId: storeid } }),
       onSuccess: () => {
-         // useReFetch('storelangs', storeid)
-         refetch()
+         useReFetch(qKey.web, storeid)
          setSelect({ isOpen:false, data:state })
+         refetch()
       },
    });
 

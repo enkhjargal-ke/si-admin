@@ -152,13 +152,13 @@ const Text = styled.div`
 `;
 export async function confirmHandle(auth, navigate, userInfo) {
    try {
-      const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo.username });
+      const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '' });
       // batalgaajuulah code ilgeegdsen ued
       try {
          messageAlert(confirm.data.data);
-         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo.username, code: '000000' });
+         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo?.username?.toString()??'', code: '000000' });
          try {
-            const { success, message } = await auth.signIn(userInfo.username, userInfo.password);
+            const { success, message } = await auth.signIn(userInfo?.username?.toString()??'', userInfo.password);
             if (success) {
                messageAlert('Амжилттай нэвтэрлээ');
                navigate('/');

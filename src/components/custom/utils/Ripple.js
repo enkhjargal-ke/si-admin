@@ -8,7 +8,7 @@ const RippleContainer = styled.div`
   right: 0;
   bottom: 0;
   left: 0;
-  cursor:pointer;
+  // cursor:pointer;
   span {
     transform: scale(0);
     border-radius: 100%;

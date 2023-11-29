@@ -10,7 +10,7 @@ import { TableHeader } from '../Detailpage';
 import { WrapperBox, StyledContainer } from 'utils/elements/Styles';
 import TranslateInput, { TextInput, autoTranslate, ImageHolder } from '../../components/TranslateInput';
 // import RichText from 'pages/storefront/content/components/RichText';
-import { converts } from 'utils/hooks/queriesWithTranlate';
+// import { converts } from 'utils/hooks/queriesWithTranlate';
 // import styled from 'styled-components';
 // const getDefaultLang() = 'mn';
 
@@ -19,20 +19,20 @@ const pageAsset = {
       title: 'Хуудасны нэр',
       key: 'name',
    },
-   seo_title: {
+   seoTitle: {
       title: 'seo title',
-      key: 'seo',
-      childKey: 'title',
+      key: 'seoTitle',
+      // childKey: 'title',
    },
-   seo_description: {
+   seoDescription: {
       title: 'seo description',
-      key: 'seo',
-      childKey: 'description',
+      key: 'seoDescription',
+      // childKey: 'description',
    },
-   seo_media: {
+   seoMedia: {
       title: 'seo media',
-      key: 'seo',
-      childKey: 'media',
+      key: 'seoMedia',
+      // childKey: 'media',
    },
 };
 
@@ -41,11 +41,22 @@ const MainContent = ({ translateid }) => {
    const [secondLang, setSecondLang] = useState({});
    const [autoLoading, setAutoLoading] = useState(false);
 
+   function conv(state) {
+      let obj = {};
+      Object.keys(pageAsset)?.forEach((item) => {
+         obj[item] =
+            item === 'seoMedia'
+               ? state?.[search.secLang]?.[item] ?? state?.[getDefaultLang()]?.[item]
+               : state?.[search.secLang]?.[item] ?? '';
+      });
+      return obj;
+   }
+
    const { mutate } = useMutation({
       mutationKey: [translateid, search.id],
       mutationFn: (body) => request({ headerBody: { lang: search.secLang }, body: body, method: 'put', url: `page/${search.id}` }),
       onSuccess: (resdata) => {
-         setSecondLang(converts[translateid](resdata, search.secLang));
+         setSecondLang({ ...resdata, ...conv(resdata.translations) });
       },
       onSettled: () => setAutoLoading(false),
    });
@@ -55,32 +66,24 @@ const MainContent = ({ translateid }) => {
       queryKey: [`${translateid}/${search.secLang}`, search.id],
       queryFn: () => request({ url: `page?id=${search.id}` }),
       onSuccess: (resdata) => {
-         setSecondLang(converts[translateid](resdata, search.secLang));
+         setSecondLang({ ...resdata, ...conv(resdata.translations) });
       },
    });
 
-   const onChange = (value, key, childKey) => {
-      if (childKey) {
-         setSecondLang((prev) => ({ ...prev, progress: true, [key]: { ...prev[key], [childKey]: value } }));
-         return;
-      }
+   const onChange = (value, key) => {
       setSecondLang((prev) => ({ ...prev, [key]: value }));
    };
 
-   const rowSaveAction = async (type, value, key, childKey, imgurl) => {
+   const rowSaveAction = async (type, value, key, imgurl) => {
       setAutoLoading(true);
       if (type === 'auto') {
          const translated = await autoTranslate(value, search, setAutoLoading);
-         if (childKey) {
-            mutate({ ...secondLang, [key]: { ...secondLang[key], [childKey]: translated } });
-         } else {
-            mutate({ ...secondLang, [key]: translated });
-         }
+         mutate({ ...secondLang, [key]: translated });
          return;
       }
-      if(type === "image"){
-         mutate({...secondLang, seo:{ ...secondLang.seo, media: imgurl }});
-         return
+      if (type === 'image') {
+         mutate({ ...secondLang, seoMedia: imgurl });
+         return;
       }
       mutate(secondLang);
    };
@@ -92,13 +95,13 @@ const MainContent = ({ translateid }) => {
    // 3dahid table ee neg bolgo
    // return <ContentTable {...{ isLoading, saveAction, data, pageAsset, getDefaultLang(), secondLang, onChange, rowSaveAction, autoLoading }} />;
 
-   // console.log(secondValue)
+   // console.log(secondLang, 'second lang');
 
    return (
       <StyledContainer>
-         <Header className="header_v2" title="Орчуулга"  />
+         <Header className="header_v2" title="Орчуулга" />
          <WrapperBox padding="0px" className="content_wrapper">
-            <div className="title">{data?.[pageAsset['name'].key]?.[getDefaultLang()]}</div>
+            <div className="title">{data?.name}</div>
             {isLoading ? (
                <Skeleton height="220px" />
             ) : (
@@ -107,42 +110,36 @@ const MainContent = ({ translateid }) => {
                      <TableHeader />
                      <tbody>
                         {Object.keys(pageAsset)?.map((item, ind) => {
-                           const defValue = pageAsset[item].childKey
-                              ? data?.[pageAsset[item].key]?.[pageAsset[item].childKey]?.[getDefaultLang()]
-                              : data?.[pageAsset[item].key]?.[getDefaultLang()];
-
-                           const secondValue = pageAsset[item].childKey
-                              ? secondLang?.[pageAsset[item].key]?.[pageAsset[item].childKey]
-                              : secondLang?.[pageAsset[item].key];
+                           const defValue = data?.[item];
+                           const secondValue = secondLang?.[item];
 
                            return (
                               <tr key={ind}>
                                  <td>{pageAsset[item].title}</td>
                                  <td className="with_content withpadding content_disabled">
                                     <div className="disabled one_line">
-                                       {pageAsset[item].childKey === 'media' ? <ImageHolder url={defValue} /> : defValue}
+                                       {item === 'seoMedia' ? <ImageHolder url={defValue} /> : defValue}
                                     </div>
                                     <div className="ghost" />
                                  </td>
+
                                  <td className="with_content">
-                                    {pageAsset[item].childKey === 'media' ? (
+                                    {item === 'seoMedia' ? (
                                        <ImageHolder
                                           padding="0px 14px"
                                           mutateLoading={autoLoading}
                                           url={secondValue}
                                           rowSaveAction={(data) => {
                                              // onChange(data.url, pageAsset[item].key, pageAsset[item].childKey);
-                                             rowSaveAction('image', defValue, pageAsset[item].key, pageAsset[item].childKey, data.url);
+                                             rowSaveAction('image', defValue, pageAsset[item].key, data.url);
                                           }}
                                        />
                                     ) : (
                                        <TranslateInput
                                           value={secondValue}
                                           mutateLoading={autoLoading}
-                                          onChange={(value) => onChange(value, pageAsset[item].key, pageAsset[item].childKey)}
-                                          rowSaveAction={(type) =>
-                                             rowSaveAction(type, defValue, pageAsset[item].key, pageAsset[item].childKey)
-                                          }
+                                          onChange={(value) => onChange(value, pageAsset[item].key)}
+                                          rowSaveAction={(type) => rowSaveAction(type, defValue, pageAsset[item].key)}
                                           pholder={defValue}
                                           Content={TextInput}
                                        />
@@ -180,5 +177,3 @@ const MainContent = ({ translateid }) => {
 };
 
 export default MainContent;
-
-

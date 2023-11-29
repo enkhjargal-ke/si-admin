@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { converts } from 'utils/hooks/queriesWithTranlate';
+// import { converts } from 'utils/hooks/queriesWithTranlate';
 import Header from 'components/layouts/Header';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
-// import TableComponent from 'components/Table';
 import TableComponent from 'components/custom/Table';
 import { qKey } from 'utils/config/queryKeys';
 import { Dialog } from 'components/custom';
@@ -27,7 +26,7 @@ const Index = (props) => {
             loading={isLoading}
             columns={columnDef}
             action={handle}
-            data={converts[qKey.pages](data)}
+            data={data}
             additionalBtn={({ data }) => (
                <div onClick={() => handle(true, 'copy', data)} className="action">
                   <BiDuplicate />
