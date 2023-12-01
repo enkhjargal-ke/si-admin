@@ -12,7 +12,7 @@ import MainConfig from './MainConfig';
 import TableComponent from 'components/custom/Table';
 import SelectFont from './SelectFont';
 import OtherService from './OtherService';
-import { IoAdd } from "react-icons/io5";
+import { IoAdd } from 'react-icons/io5';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
@@ -48,9 +48,15 @@ const Index = (props) => {
                   loading={isLoading}
                   columns={Items[current]?.table?.columns}
                   action={handle}
-                  headAction={<Button sizes='md' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />}>Нэмэх</Button>}
+                  headAction={
+                     <Button sizes="md" onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />}>
+                        Нэмэх
+                     </Button>
+                  }
                   data={
-                     isLoading? [] : data?.renderData
+                     isLoading
+                        ? []
+                        : data?.renderData
                         ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))]
                         : []
                   }
@@ -98,6 +104,9 @@ const Items = {
             {
                header: 'Өнгөний утга',
                accessorKey: 'value',
+               cell: ({ row }) => {
+                  return <StyledCoolor bgColor={row?.original?.value}><div className='color' /> {row?.original?.value}</StyledCoolor>;
+               },
             },
          ],
       },
@@ -125,6 +134,18 @@ const Items = {
       },
    },
 };
+
+const StyledCoolor = styled.div`
+   display:flex;
+   align-items:center;
+   gap:10px;
+   .color {
+      width: 20px;
+      height: 20px;
+      background-color: ${(props) => props?.bgColor??'#000'};
+      border-radius: 50%;
+   }
+`;
 
 // ant-menu-item ant-menu-item-selected ant-menu-item-only-child
 const Container = styled.div`

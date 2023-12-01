@@ -15,8 +15,7 @@ const Products = ({ name }) => {
    // const handle = (_, __, data) => {
    //    navigate(`${data.id}`)
    // }
-
-   console.log(data, "------->")
+   // console.log(data, "------->")
   
    return (
       <>
