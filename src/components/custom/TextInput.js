@@ -12,6 +12,8 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
          <InputStyle
             className={`input-default input-${sizes} input-status-${error ? `error` : ``}`}
             width={width}
+            ref={ref}
+            autoComplete="on"
             {...field}
             {...props}
             onChange={(e) => {
@@ -21,12 +23,11 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
                }
                if(field?.onChange){
                   field?.onChange?.(value)
+                  props?.additionOnChange?.(value)
                   return
                }
                onChange?.(e.target?.name, value); // adilhan name damjuuldaggui bolgo
             }}
-            autoComplete="on"
-            ref={ref}
          />
          {error && <div className="error_message">{error?.message}</div>}
       </>
@@ -60,7 +61,7 @@ const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, toolt
                   name={props.name}
                   render={({ field, fieldState }) => {
                      return (
-                        <TextInputComponent field={{...field, onChange: props.onChange ?? field.onChange }} {...props} {...inputprops} error={fieldState?.error} ref={field.ref} />
+                        <TextInputComponent id={id} additionOnChange={props.onChange} field={field} {...props} {...inputprops} error={fieldState?.error} ref={field.ref} />
                      );
                   }}
                />

@@ -30,7 +30,6 @@
     "siro-media-library": "^0.2.98",
     "sonner": "^1.0.3",
     "styled-components": "^5.3.11",
-    "uuid": "^9.0.1",
     "webpack": "^5.88.2"
   },
   "scripts": {

@@ -1,13 +1,13 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+// import { useParams } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 // import TextInput from 'components/Inputs/TextInput';
 import RichText from '../content/components/RichText';
-import { useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
+// import { useQuery } from '@tanstack/react-query';
+// import request from 'utils/request';
 import SelectWithIcon from 'components/SelectWithIcon';
-import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, Variants, ShowUnit } from './components';
+import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, Variants } from './components';
 import { columns } from '../form/components/SelectItems';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { SlArrowDown } from 'react-icons/sl';
@@ -16,21 +16,41 @@ import MediaInp from '../content/components/MediaInp';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
 
-const initial = { title: '', ribbon: '', image: null, description: '', price: '', discount: '', vtype: 'publish', category: '' };
+// {
+//    "name": "string",
+//    "description": "string",
+//    "sort": 0
+// }
+
+const initial = {
+   name: '',
+   description: '',
+   additionalDescs: [],
+   image: null,
+   images: [],
+
+   metaTitle: '',
+   metaDescription: '',
+   metaImage: "",
+   // price: '',
+   // discount: '',
+   // vtype: 'publish',
+   // category: '',
+};
 
 const ProductAction = () => {
-   const { typeid } = useParams();
-   const isNew = typeid === 'new';
-   const { setValue, watch, control, reset } = useForm({ mode: 'onChange', defaultValues: initial });
+   // const { typeid } = useParams();
+   // const isNew = typeid === 'new';
+   const { setValue, watch, control } = useForm({ mode: 'onChange', defaultValues: initial });
 
-   useQuery({
-      enabled: !!typeid && !isNew,
-      queryKey: ['products', typeid],
-      queryFn: () => request({ mainUrl: `https://fakestoreapi.com/products/${typeid}` }),
-      onSuccess: (resdata) => {
-         reset({ ...resdata, image: { url: resdata.image }, vtype: 'publish' });
-      },
-   });
+   // useQuery({
+   //    enabled: !!typeid && !isNew,
+   //    queryKey: ['products', typeid],
+   //    queryFn: () => request({ mainUrl: `https://fakestoreapi.com/products/${typeid}` }),
+   //    onSuccess: (resdata) => {
+   //       reset({ ...resdata, image: { url: resdata.image }, vtype: 'publish' });
+   //    },
+   // });
 
    const product = watch();
 
@@ -39,8 +59,18 @@ const ProductAction = () => {
    };
 
    const onChange = (name, value) => {
-      setValue(name, value);
+      if(name === "description"){
+         setValue(name, value)
+         if(product.metaDescription === ''){
+            // submit deer convert hii
+            setValue('metaDescription', value)
+         }
+         return
+      }
+      setValue(name, value)
    };
+
+   // console.log(product);
 
    return (
       <StyledAction>
@@ -58,12 +88,13 @@ const ProductAction = () => {
                      <div className="row">
                         <TextInput
                            control={control}
-                           name='title'
+                           onChange={(value) => setValue('metaTitle', value)}
+                           name="name"
                            rules={{ required: 'Бүтээгдэхүүний нэр' }}
                            label="Бүтээгдэхүүний нэр"
                            placeholder="Нэр нэмэх"
                         />
-                        <TextInput
+                        {/* <TextInput
                            control={control}
                            name='ribbon'
                            rules={{ required: false }}
@@ -75,7 +106,7 @@ const ProductAction = () => {
                                  <img src="/assets/images/ribbon.png" alt="place" />{' '}
                               </div>
                            }
-                        />
+                        /> */}
                      </div>
                      <RichText
                         width="200px"
@@ -85,30 +116,56 @@ const ProductAction = () => {
                         label="Бүтээгдэхүүний тайлбар"
                      />
                   </div>
-                  <AdditionalInfo />
+                  <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
                </WrapperBox>
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Зураг</CardTitle>
-                  <div className="wrappers">
-                     <div className="rows">
-                        <MediaInp
-                           width="100%"
-                           onChange={onChange}
-                           value={product.image}
-                           register={{ name: 'image' }}
-                           label="Үндсэн зураг"
-                        />
-                        <MediaInp
-                           width="100%"
-                           onChange={onChange}
-                           value={product.image}
-                           register={{ name: 'image' }}
-                           label="Нэмэлт зураг"
-                        />
-                     </div>
+                  <div className="wrappers" id="image_sector">
+                     <MediaInp
+                        width="100%"
+                        onChange={(name, value) => onChange(name, value?.url)}
+                        value={{ url: product.image }}
+                        register={{ name: 'image' }}
+                        className="main_image"
+                        // label="Үндсэн зураг"
+                        aspectRatio="1 / 1"
+                     />
+                     {product.images.map((item, ind) => {
+                        return (
+                           <MediaInp
+                              key={ind}
+                              width="100%"
+                              secondary
+                              aspectRatio="1 / 1"
+                              register={{ name: item }}
+                              onChange={(value, data) => {
+                                 if (!data) {
+                                    onChange('images', product.images.filter((el) => el !== value))
+                                    return;
+                                 }
+                                 if(!product.images?.find(item=>item === data?.url)){
+                                    onChange('images', product.images.map((el) => (el !== value ? el : data?.url)));
+                                 }
+                              }}
+                              value={{ url: item }}
+                           />
+                        );
+                     })}
+                     <MediaInp
+                        width="100%"
+                        register={{ name: 'images' }}
+                        onChange={(name, data) => {
+                           if(!product.images?.find(item=>item === data?.url)){
+                              onChange(name, [ ...product.images, data?.url ])
+                           }
+                        }}
+                        value={null}
+                        secondary
+                        aspectRatio="1 / 1"
+                     />
                   </div>
                </WrapperBox>
-               <WrapperBox padding="0px" className="wrap_box">
+               {/* <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
                      <div className="rows">
@@ -124,7 +181,7 @@ const ProductAction = () => {
                      </div>
                      <ShowUnit price={product.price} />
                   </div>
-               </WrapperBox>
+               </WrapperBox> */}
                <WrapperBox padding="0px" className="wrap_box">
                   <Variants />
                </WrapperBox>
@@ -155,7 +212,7 @@ const ProductAction = () => {
                <WrapperBox padding="0px">
                   <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
                   <div className="wrappers">
-                     <SelectCategory value={product.category} onChange={(name, value)=>onChange(name, value.label)} />
+                     <SelectCategory value={product.category} onChange={(name, value) => onChange(name, value.label)} />
                      <Collection value={product.category} onChange={onChange} />
                   </div>
                </WrapperBox>
@@ -199,14 +256,29 @@ const StyledAction = styled.div`
                   grid-template-columns: repeat(2, 1fr);
                   gap: 25px;
                }
+              
             }
-            .bottom_0{
+            #image_sector {
+               display: grid;
+               grid-template-columns: repeat(4, 1fr);
+               grid-auto-rows: minmax(100px, auto);
+               gap: 20px;
+               .main_image{
+                  grid-column: 1 / 3; 
+                  grid-row: 1 / 3; 
+               }
+            }
+            .bottom_0 {
                padding-bottom: 0px;
             }
          }
       }
       .right_sector {
          grid-column: span 4 / auto;
+         display: flex;
+         flex-direction: column;
+         gap: 25px;
+
          .wrappers {
             padding: 25px;
             display: flex;

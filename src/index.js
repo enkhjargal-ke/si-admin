@@ -20,6 +20,8 @@ window.urls = {
    auth: process.env.REACT_APP_URL_AUTH,
    notification: process.env.REACT_APP_URL_NOTIFICATION,
    mainservice: process.env.REACT_APP_URL_CONTENT,
+
+   product: process.env.REACT_APP_URL_PRODUCT,
 };
 
 export const queryClient = new QueryClient({
@@ -35,7 +37,6 @@ export const queryClient = new QueryClient({
    },
 });
 
-// const { defaultAlgorithm, darkAlgorithm, compactAlgorithm } = theme;
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
