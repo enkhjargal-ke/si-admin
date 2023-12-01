@@ -1,22 +1,42 @@
 import React, { useRef } from 'react';
-import { Root, Trigger, Portal, Content, Arrow, Anchor } from '@radix-ui/react-popover';
+import { Root, Trigger, Content, Arrow, Anchor } from '@radix-ui/react-popover';
 import styled, { keyframes } from 'styled-components';
 
 const PopoverComponent = ({ content, children, anchor, ...props }) => {
    const trigger = useRef();
    const rootProps = props?.onOpenChange ? { open: props.open, onOpenChange: props.onOpenChange } : {};
-
+   // props.triggerOnlyOpen
+   const clickable = {
+      clickable:{
+         onClick:(event) => {
+            event.preventDefault();
+            props.onOpenChange(true);
+         }
+      },
+      blank:{}
+   }
    return (
-      <Root {...rootProps}>
+      <Root {...rootProps} open={props.open}>
          {anchor ? (
-            <Anchor >
+            <Anchor>
                <div ref={trigger}>{children}</div>
             </Anchor>
          ) : (
-            <Trigger asChild>{children ? <div ref={trigger}>{children}</div> : <button sizes="sm">Сонгох</button>}</Trigger>
+            <Trigger asChild>
+               {children ? (
+                  <div
+                     ref={trigger}
+                     {...clickable[props.triggerOnlyOpen?'clickable':['blank']]}
+                  >
+                     {children}
+                  </div>
+               ) : (
+                  <button sizes="sm">Сонгох</button>
+               )}
+            </Trigger>
          )}
-
-         <Portal>
+         
+         {/* <Portal> */}
             <PopoverContentStyle
                onOpenAutoFocus={(e) => e.preventDefault()}
                className={props.className}
@@ -25,12 +45,10 @@ const PopoverComponent = ({ content, children, anchor, ...props }) => {
                align={props.align ?? 'end'}
                width={props.triggerWidth ? trigger?.current?.offsetWidth : ``}
             >
-               <>
-                  {content}
-                  {!props.hideArrow && <StyledArrow />}
-               </>
+               {content}
+               {!props.hideArrow && <StyledArrow />}
             </PopoverContentStyle>
-         </Portal>
+         {/* </Portal> */}
       </Root>
    );
 };

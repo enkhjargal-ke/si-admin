@@ -80,7 +80,6 @@ const FormContent = () => {
          return;
       }
       setSecLang((prev) => ({ ...prev, __submit: submit, [name]: value }));
-      // setSecLang((prev) => ({ ...prev, __submit: submit, [name]: { ...prev[name], [search.secLang]: value } }));
    };
 
    useMemo(() => {
@@ -98,10 +97,6 @@ const FormContent = () => {
       setAutoLoading(true);
       mutate(secLang);
    };
-
-   // console.log(secLang)
-   // console.log(secLang.translations, "------------------1")
-   // continue here on Monday
 
    return (
       <StyledContainer>

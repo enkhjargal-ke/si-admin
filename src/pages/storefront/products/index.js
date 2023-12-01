@@ -4,16 +4,19 @@ import Header from 'components/layouts/Header';
 import { useQuery } from "@tanstack/react-query"
 import EmptyState from 'components/EmptyState';
 import request from 'utils/request';
+import { qKey } from 'utils/config/queryKeys';
 import { ProductAdd } from 'components/svgs/advanced';
 // import styled from 'styled-components';
 
 const Products = ({ name }) => {
-   const { data } = useQuery({ queryKey:['products'], queryFn:() => request({ mainUrl:'https://fakestoreapi.com/products' }) })
+   const { data } = useQuery({ queryKey:[qKey.product], queryFn:() => request({ mainUrl:window.urls.product, url:'/product' }) })
    const navigate = useNavigate()
 
    // const handle = (_, __, data) => {
    //    navigate(`${data.id}`)
    // }
+
+   console.log(data, "------->")
   
    return (
       <>

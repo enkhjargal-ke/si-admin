@@ -6,5 +6,6 @@ export const qKey = Object.freeze({
     pages:'pages',
     web:'web',
     role:'role',
-    user:'user'
+    user:'user',
+    product:'product'
 })

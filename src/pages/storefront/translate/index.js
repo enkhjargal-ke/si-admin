@@ -138,6 +138,7 @@ const Container = styled.div`
          .wrapper_custom {
             display: flex;
             align-items: center;
+            justify-content:space-between;
             gap: 14px;
             .settings {
                cursor: pointer;
