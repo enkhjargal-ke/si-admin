@@ -3,6 +3,8 @@ import MediaInp from 'pages/storefront/content/components/MediaInp';
 import styled, { keyframes } from 'styled-components';
 
 const ImagesAction = ({ product, setValue, onChange }) => {
+   const [active, setActive] = useState({ id: null, url: '' });
+
    const dragEnd = (_, images) => {
       if (images?.find((item) => item === '__')) {
          const finalDrop = images.map((item, index) => (index === images.findIndex((item) => item === '__') ? active.url : item));
@@ -12,7 +14,6 @@ const ImagesAction = ({ product, setValue, onChange }) => {
       return;
    };
 
-   const [active, setActive] = useState({ id: null, url: '' });
 
    const dragStart = (event, url) => {
       const { target } = event;
@@ -35,7 +36,7 @@ const ImagesAction = ({ product, setValue, onChange }) => {
       const finalDrop = images.map((item, index) => (index === images.findIndex((item) => item === '__') ? active.url : item));
       setActive({ url: '' });
       setValue('images', finalDrop);
-   };
+    }
 
    return (
       <StyledImages className="wrappers">

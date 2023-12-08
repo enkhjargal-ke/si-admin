@@ -9,7 +9,7 @@ import { ProductAdd } from 'components/svgs/advanced';
 // import styled from 'styled-components';
 
 const Products = ({ name }) => {
-   const { data } = useQuery({ queryKey:[qKey.product], queryFn:() => request({ mainUrl:window.urls.product, url:'/product' }) })
+   const { data } = useQuery({ queryKey:[qKey.product], queryFn:() => request({ mainUrl:window.urls.product, url:'product' }) })
    const navigate = useNavigate()
 
    // const handle = (_, __, data) => {
