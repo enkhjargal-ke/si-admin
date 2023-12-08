@@ -99,7 +99,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
    const table = useReactTable({
       data: data ?? defaultData,
       // columnResizeMode: 'onChange',
-      columns: column[props.hideActions ? `col` : `colwithaction`],
+      columns: column[!action ? `col` : `colwithaction`],
       getCoreRowModel: getCoreRowModel(),
       getFilteredRowModel: getFilteredRowModel(),
       initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize } },
@@ -242,7 +242,6 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                           width: cell.column.getSize(),
                                           // actionSector: cell.column.id === 'action' ?? undefined,
                                           action: (cell.column.id === 'action' && !!isScroll) ? 'true' : 'false',
-
                                           // style: {
                                           //    width: cell.column.getSize(),
                                           //    maxWidth: cell.column.getSize(),
@@ -334,7 +333,7 @@ const TableData = styled.td`
 const tdPadding = '15px';
 
 const Container = styled.div`
-   padding-bottom: 20px;
+   // padding-bottom: 20px;
    .footer_parent {
       padding: 10px 0px;
       display: flex;
@@ -451,7 +450,7 @@ const Container = styled.div`
                border-top: 1px solid ${(props) => props.theme.borderColor};
                border-bottom: 1px solid ${(props) => props.theme.borderColor};
                .thead_item {
-                  padding: ${tdPadding};
+                  padding: 10px ${tdPadding};
                   cursor: pointer;
                   user-select: none;
                   position: relative;

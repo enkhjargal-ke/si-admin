@@ -147,7 +147,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                      <Table
                         hideHead
                         hidePagination
-                        hideActions
+                        // hideActions
                         loading={roleLoad}
                         data={
                            (roles.map((item) => ({ ...item, selected: true })) ?? [])?.concat(

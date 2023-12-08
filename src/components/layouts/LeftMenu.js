@@ -21,6 +21,10 @@ const LeftMenu = ({ menuData, hideMenu }) => {
    const { data:webData, isLoading } = getWeb({ storeid });
    const { data: webs = [] } = getWebList();
 
+   // if(isError){
+   //    navigate('/')
+   // }
+
    return (
       <Container hidden={hideMenu}>
          <div className="left_menu">
@@ -30,7 +34,7 @@ const LeftMenu = ({ menuData, hideMenu }) => {
                </div>
                <Popover align="start" side="right" sideOffset={10} content={<WebList navigate={navigate} data={webs} selected={webData} />}>
                   <div className="webselect">
-                     {isLoading ? <Skeleton width="80px" height="18px" /> : webData.name}
+                     {isLoading ? <Skeleton width="80px" height="18px" /> : webData?.name}
                      <MdKeyboardArrowDown />
                   </div>
                </Popover>
@@ -96,7 +100,7 @@ const MenuItems = ({ Data, storeid, pathname }) => {
    return (
       <StyledMenu isActive={isActive && !!withChild}>
          <NavLink
-            to={`/webspaces/${storeid}/${Data.path.replace('/*', '')}`}
+            to={`/webspaces/${storeid}/${Data?.path.replace('/*', '')}`}
             className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
             ref={navRef}
             onClick={() => navClick()}
@@ -104,7 +108,7 @@ const MenuItems = ({ Data, storeid, pathname }) => {
             end={false}
          >
             <Data.icon className="basic_icon" />
-            <span className="text">{Data.name}</span>
+            <span className="text">{Data?.name}</span>
             {withChild && (
                <div className="arrow_icon">
                   <MdOutlineKeyboardArrowRight />

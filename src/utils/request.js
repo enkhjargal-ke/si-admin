@@ -26,7 +26,7 @@ export const getJwt = () => {
 
 export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody = {}, lang = null, successAlert, fullResponse }) => {
    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
-   const token = { headers: { Authorization: `Bearer ${getJwt()}`, webid: getWebId(), lang: lang, ...headerBody } };
+   const token = { headers: { Authorization: `Bearer ${getJwt()}`, webid: getWebId(), lang: lang??getDefaultLang(), ...headerBody } };
 
    const fetch = async (resolve, reject) => {
       try {

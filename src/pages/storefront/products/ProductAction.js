@@ -1,20 +1,18 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 // import { useParams } from 'react-router-dom';
 import Header from 'components/layouts/Header';
-// import TextInput from 'components/Inputs/TextInput';
-import RichText from '../content/components/RichText';
 // import { useQuery } from '@tanstack/react-query';
 // import request from 'utils/request';
 import SelectWithIcon from 'components/SelectWithIcon';
-import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, Variants } from './components';
+import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, VariantOptions, Variants, Properties, MainDescription } from './container';
 import { columns } from '../form/components/SelectItems';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { SlArrowDown } from 'react-icons/sl';
 import { TooltipWithTrigger, TextInput } from 'components/custom';
-import MediaInp from '../content/components/MediaInp';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
+import ImagesAction from './container/ImagesAction';
 
 // {
 //    "name": "string",
@@ -31,12 +29,26 @@ const initial = {
 
    metaTitle: '',
    metaDescription: '',
-   metaImage: "",
+   metaImage: '',
+   variants: [],
+
    // price: '',
    // discount: '',
    // vtype: 'publish',
    // category: '',
 };
+
+// "optionlist": {
+//    "color": [
+//        "black",
+//        "brown"
+//    ],
+//    "soize": [
+//        "42",
+//        "43",
+//        "44"
+//    ]
+// }
 
 const ProductAction = () => {
    // const { typeid } = useParams();
@@ -59,18 +71,22 @@ const ProductAction = () => {
    };
 
    const onChange = (name, value) => {
-      if(name === "description"){
-         setValue(name, value)
-         if(product.metaDescription === ''){
+      if (name === 'description') {
+         setValue(name, value);
+         if (product.metaDescription === '') {
             // submit deer convert hii
-            setValue('metaDescription', value)
+            setValue('metaDescription', value);
          }
-         return
+         return;
       }
-      setValue(name, value)
+      setValue(name, value);
    };
 
-   // console.log(product);
+   const VariantsWithOption = useMemo(() => {
+      return product.variants?.filter((item) => Boolean(item.options));
+   }, [product.variants]);
+
+  
 
    return (
       <StyledAction>
@@ -84,7 +100,7 @@ const ProductAction = () => {
          <div className="parent">
             <div className="main_sectors">
                <WrapperBox padding="0px" className="wrap_box">
-                  <div className="wrappers bottom_0">
+                  <div className="wrappers ">
                      <div className="row">
                         <TextInput
                            control={control}
@@ -96,9 +112,9 @@ const ProductAction = () => {
                         />
                         {/* <TextInput
                            control={control}
-                           name='ribbon'
+                           name="ribbon"
                            rules={{ required: false }}
-                           label="Туузан чимэглэл"
+                           label="Tag"
                            placeholder="Шинэ"
                            tooltip={
                               <div>
@@ -108,62 +124,13 @@ const ProductAction = () => {
                            }
                         /> */}
                      </div>
-                     <RichText
-                        width="200px"
-                        value={product.description}
-                        name="description"
-                        setChange={onChange}
-                        label="Бүтээгдэхүүний тайлбар"
-                     />
+                     <MainDescription value={product?.description} onChange={onChange} />
                   </div>
-                  <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
                </WrapperBox>
+
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Зураг</CardTitle>
-                  <div className="wrappers" id="image_sector">
-                     <MediaInp
-                        width="100%"
-                        onChange={(name, value) => onChange(name, value?.url)}
-                        value={{ url: product.image }}
-                        register={{ name: 'image' }}
-                        className="main_image"
-                        // label="Үндсэн зураг"
-                        aspectRatio="1 / 1"
-                     />
-                     {product.images.map((item, ind) => {
-                        return (
-                           <MediaInp
-                              key={ind}
-                              width="100%"
-                              secondary
-                              aspectRatio="1 / 1"
-                              register={{ name: item }}
-                              onChange={(value, data) => {
-                                 if (!data) {
-                                    onChange('images', product.images.filter((el) => el !== value))
-                                    return;
-                                 }
-                                 if(!product.images?.find(item=>item === data?.url)){
-                                    onChange('images', product.images.map((el) => (el !== value ? el : data?.url)));
-                                 }
-                              }}
-                              value={{ url: item }}
-                           />
-                        );
-                     })}
-                     <MediaInp
-                        width="100%"
-                        register={{ name: 'images' }}
-                        onChange={(name, data) => {
-                           if(!product.images?.find(item=>item === data?.url)){
-                              onChange(name, [ ...product.images, data?.url ])
-                           }
-                        }}
-                        value={null}
-                        secondary
-                        aspectRatio="1 / 1"
-                     />
-                  </div>
+                  <ImagesAction {...{ product, setValue, onChange }} />
                </WrapperBox>
                {/* <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
@@ -183,11 +150,20 @@ const ProductAction = () => {
                   </div>
                </WrapperBox> */}
                <WrapperBox padding="0px" className="wrap_box">
-                  <Variants />
+                  <Properties />
+                  <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
+               </WrapperBox>
+               <WrapperBox padding="0px" className="wrap_box">
+                  <VariantOptions {...{ setValue, product }} variantData={VariantsWithOption} />
                </WrapperBox>
 
+               {VariantsWithOption?.length > 0 && (
+                  <WrapperBox padding="0px" className="wrap_box">
+                     <Variants data={VariantsWithOption} />
+                  </WrapperBox>
+               )}
+
                <WrapperBox padding="0px" className="wrap_box">
-                  <CardTitle>Хайлтын төлөв</CardTitle>
                   <div className="wrappers">
                      <SEO product={product} />
                   </div>
@@ -230,6 +206,20 @@ const ProductAction = () => {
 
 export default ProductAction;
 
+
+
+// export const rotate = keyframes`
+//   from {
+//     transform: rotate(0deg);
+//   }
+
+//   to {
+//     transform: rotate(360deg);
+//   }
+// `;
+
+
+
 const StyledAction = styled.div`
    margin-bottom: 50px;
    .parent {
@@ -256,18 +246,8 @@ const StyledAction = styled.div`
                   grid-template-columns: repeat(2, 1fr);
                   gap: 25px;
                }
-              
             }
-            #image_sector {
-               display: grid;
-               grid-template-columns: repeat(4, 1fr);
-               grid-auto-rows: minmax(100px, auto);
-               gap: 20px;
-               .main_image{
-                  grid-column: 1 / 3; 
-                  grid-row: 1 / 3; 
-               }
-            }
+           
             .bottom_0 {
                padding-bottom: 0px;
             }

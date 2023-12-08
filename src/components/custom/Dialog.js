@@ -3,14 +3,14 @@ import * as Dialog from '@radix-ui/react-dialog';
 import styled, { keyframes } from 'styled-components';
 
 // maskClosable
-const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500, drawer }) => {
+const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500, drawer, depth }) => {
    return (
       //modal false ued select uud zugeer
 
       <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
-            <DialogOverlay />
-            <DialogContent width={width} asChild drawer={drawer}>
+            <DialogOverlay depth={depth} />
+            <DialogContent width={width} asChild drawer={drawer} depth={depth}>
                {/* data-radix-focus-guard */}
                <div>
                   <div className="dialog_head">
@@ -59,7 +59,7 @@ const drawerClose = keyframes`
 `;
 
 const DialogOverlay = styled(Dialog.Overlay)`
-   background-color: ${(props) => props.theme.maskBackground};
+   background-color: ${(props) => (props.depth ? `inheret` : props.theme.maskBackground)};
    position: fixed;
    z-index: 10;
    inset: 0;
@@ -118,13 +118,13 @@ const DialogContent = styled(Dialog.Content)`
    }
    .dialog_head {
       height: 47px;
-      padding:0px 25px;
+      padding: 0px 25px;
       // padding: 18px 30px 10px 25px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: relative;
-      border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
+      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
       .dialog_title {
          margin: 0;
          text-overflow: ellipsis;

@@ -83,6 +83,7 @@ export const ProvideAuth = ({ children }) => {
         setIsLoading(true)
         try {
             await Auth.signOut({ global: true });
+            removeCookie('cUrl', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
             removeCookie('jwt', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
             removeCookie('webid', { path: '/', domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
             initialFunc()

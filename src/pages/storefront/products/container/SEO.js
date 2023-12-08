@@ -2,19 +2,21 @@ import React from 'react';
 import styled from 'styled-components';
 import { useParams } from 'react-router-dom';
 import { HtmlToText } from 'utils/CellRenders';
-import { queryData } from 'utils/request';
-import { FcGoogle } from "react-icons/fc";
-import { qKey } from 'utils/config/queryKeys';
+import { FcGoogle } from 'react-icons/fc';
+import { getWeb } from 'pages/general/components/useQueryFn';
 import { GoogleSearch } from 'components/svgs/advanced';
+import { Button } from 'components/custom';
+import { Design } from 'components/svgs/menu';
 
 const SEO = ({ product }) => {
-   const { storeid } = useParams()
-   const webData = queryData(qKey.web, storeid);
+   const { storeid } = useParams();
+   const { data:webData } = getWeb({ storeid });
+   // const webData = queryData(qKey.web, storeid)
+
    // let title = product?.name ? product?.name : `Бүтээгдэхүүний нэр`
    // console.log(console.log(new Date().toLocaleString( 'mn', { timeZoneName: 'short' } ) , "123date"))
 
    // console.log(product.metaTitle);
-   // console.log(webData)
 
    return (
       <StyledSeo>
@@ -36,11 +38,12 @@ const SEO = ({ product }) => {
                   ? HtmlToText(product?.metaDescription.slice(0, 200))
                   : `Шинээр ирсэн бараа бүтээгдэхүүний мэдээллийг хүлээн авах, урьдчилсан захиалга хийх`}
 
-                  {product?.metaDescription?.length  >= 200?`...`:``}
+               {product?.metaDescription?.length >= 200 ? `...` : ``}
             </p>
          </div>
          <div className="icon">
-            <GoogleSearch />
+            <Button icon={<Design />} width="100%" variant="secondary">Засах</Button>
+            <GoogleSearch className='custom_svg' />
          </div>
       </StyledSeo>
    );
@@ -52,12 +55,16 @@ const StyledSeo = styled.div`
    display: grid;
    grid-template-columns: 75% 1fr;
    align-items: center;
+   grid-gap:30px;
    .icon {
       display: grid;
-      place-items: center;
-      svg {
-         width: 80px;
-         height: 80px;
+      place-items: end;
+      grid-gap:10px;
+      .custom_svg{
+         svg {
+            width: 80px;
+            height: 80px;
+         }
       }
    }
    .google_preview {
@@ -66,12 +73,12 @@ const StyledSeo = styled.div`
          grid-template-columns: auto 1fr;
          gap: 15px;
          margin-bottom: 14px;
-         .text_parent{
-            .title_big{
+         .text_parent {
+            .title_big {
                color: ${(props) => props.theme.textColor};
-               font-size:${(props) => props.theme.fs2};
-               font-weight:${(props) => props.theme.fontSemiBold};
-               margin-bottom:5px;
+               font-size: ${(props) => props.theme.fs2};
+               font-weight: ${(props) => props.theme.fontSemiBold};
+               margin-bottom: 5px;
             }
          }
          .icon_parent {
@@ -81,10 +88,10 @@ const StyledSeo = styled.div`
             border-radius: 50%;
             display: grid;
             place-items: center;
-            overflow:hidden;
-            padding:4px;
-            svg{
-               font-size:28px;
+            overflow: hidden;
+            padding: 4px;
+            svg {
+               font-size: 28px;
             }
          }
       }
@@ -97,7 +104,7 @@ const StyledSeo = styled.div`
          overflow-wrap: break-word;
          word-break: break-word;
          margin-bottom: 6px;
-         font-weight:${(props) => props.theme.fontSemiBold};
+         font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .link {
          color: #006621;

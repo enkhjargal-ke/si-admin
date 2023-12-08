@@ -57,7 +57,7 @@ const Wrapper = ({ data, mainPath }) => {
    return (
       <AppWrapperStyle storeid={storeid && !fullpage.sectorFull} main={isMain}>
          <div className="container_main">
-            <Suspense fallback={()=><LoadWithSkeleton type="withtoptmenu" load={true} />}>
+            <Suspense fallback={<LoadWithSkeleton type="withtoptmenu" load={true} />}>
                {!storeid && <TopNav />}
                <div className="main_parent">
                   {/* <LoadWithSkeleton type="withlefttmenu" load={true} /> */}

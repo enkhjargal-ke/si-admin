@@ -27,17 +27,25 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName,
    return (
       <Container {...props}>
          <LabelStyle className={labelClassName}>
-            {label ?? <div />}
-            <div className="ck_header">
-               <Button icon={<BsImage />} type="text" sizes="sm" onClick={() => setMediaOpen(true)}>
-                  {/* <div className='button_div'><BsImage /> Зураг оруулах</div>  */}
-                  Зураг оруулах
-               </Button>
+            <div className="label">
+               {label} {props?.action}
             </div>
+            {/* {label ?? <div />} */}
+            {props.isHide ? null : (
+               <div className="ck_header">
+                  <Button icon={<BsImage />} type="text" sizes="sm" onClick={() => setMediaOpen(true)}>
+                     Зураг оруулах
+                  </Button>
+               </div>
+            )}
          </LabelStyle>
 
-         <CkEditor pholder={props.pholder} value={value} setChange={setChange} name={name} width={width} />
-         <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+         {props?.isHide ? null : (
+            <>
+               <CkEditor pholder={props.pholder} value={value} setChange={setChange} name={name} width={width} />
+               <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+            </>
+         )}
       </Container>
    );
 };
@@ -51,15 +59,20 @@ export const LabelStyle = styled.div`
    display: flex;
    align-items: center;
    justify-content: space-between;
+   .label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+   }
    .ck_header {
       margin-bottom: 4px;
       button {
-         height:24px;
-         font-size:10px;
-         padding:0px 10px;
+         height: 24px;
+         font-size: 10px;
+         padding: 0px 10px;
          border: 1px solid ${(props) => props.theme.borderColor};
-         svg{
-            width:11px;
+         svg {
+            width: 11px;
          }
       }
    }

@@ -183,11 +183,12 @@ const InputStyle = styled.input`
    border-radius: ${(props) => props.radiusFull?`50px`:props.theme.halfBorderRadius};
    border: 1px solid ${(props) => props.theme.borderColor};
    transition: all 0.1s ease;
+   font-weight: ${(props) => props.theme.fontSemiBold};
    background-color: ${(props) => props.theme.boxBackground};
    width: ${(props) => props.width ?? `100%`};
    height: 100%;
    &[disabled]{
-      opacity:0.6;
+      opacity:0.8;
       cursor:not-allowed;
    }
    &:hover {
