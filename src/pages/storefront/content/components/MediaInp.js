@@ -10,6 +10,7 @@ import { IoAdd } from 'react-icons/io5';
 import { BiLink } from 'react-icons/bi';
 // import MediaIndex from 'pages/media/MediaIndex';
 import MediaIndex from 'siro-media-library';
+import { AiOutlineDrag } from "react-icons/ai";
 
 const MediaInp = (props) => {
    const { typeid } = useParams();
@@ -36,18 +37,22 @@ const MediaInp = (props) => {
          {image.url ? (
             <div className="image_par">
                <div className="image_parent">
-                  <div className="my_img">
-                     <div className={props.secondary?`secondary_btn buttons`:`buttons`}>
-                        <div className="btn_svg" onClick={() => ClickCopy(image?.url)}>
-                           <BiLink />
+                  <div className="my_img" id={props?.dragid}>
+                     {props.dragid && !props.dragActiveId ? <div className="drag_icon"><AiOutlineDrag /></div> : null}
+
+                     {props.dragid && props.dragActiveId ? null : (
+                        <div className={props.secondary ? `secondary_btn buttons` : `buttons`}>
+                           <div className="btn_svg" onClick={() => ClickCopy(image?.url)}>
+                              <BiLink />
+                           </div>
+                           <div onClick={() => setMediaOpen(true)} className="btn_svg">
+                              <MdEdit />
+                           </div>
+                           <div onClick={() => props.onChange(props.register.name, null)} className="btn_svg">
+                              <AiFillDelete />
+                           </div>
                         </div>
-                        <div onClick={() => setMediaOpen(true)} className="btn_svg">
-                           <MdEdit />
-                        </div>
-                        <div onClick={() => props.onChange(props.register.name, null)} className="btn_svg">
-                           <AiFillDelete />
-                        </div>
-                     </div>
+                     )}
                   </div>
                   {/* {image?.title && <div className="text">{image?.title}</div>} */}
                </div>
@@ -56,7 +61,7 @@ const MediaInp = (props) => {
             <div onClick={() => setMediaOpen(true)} className="image_par secondary">
                {/* <Media className="holder" /> */}
                <div className="icons">
-                  <IoAdd /> 
+                  <IoAdd />
                   {/* Зураг нэмэх */}
                </div>
             </div>
@@ -79,8 +84,8 @@ export default MediaInp;
 
 // label iig neg gazar style aa zarlah
 const Container = styled.div`
-  
    .image_par {
+      transition: all 0.3s ease;
       background-color: ${(props) => props.theme.bgHover};
       border-radius: ${(props) => props.theme.halfBorderRadius};
       ${(props) => (props.aspectRatio ? `aspect-ratio:${props.aspectRatio};` : `height: 184px;`)}
@@ -105,6 +110,19 @@ const Container = styled.div`
             background-size: cover;
             border-radius: ${(props) => props.theme.halfBorderRadius};
             overflow: hidden;
+
+            .drag_icon {
+               position: absolute;
+               top: 40%;
+               left: 50%;
+               display: none;
+               transform:translate(-50%,-50%);
+               svg{
+                  font-size:36px;
+                  color:#FFF;
+               }
+            }
+
             &::before {
                background-color: rgba(0, 0, 0, 0);
                content: '';
@@ -117,10 +135,14 @@ const Container = styled.div`
                &::before {
                   background-color: rgba(32, 69, 94, 0.5);
                }
+               .drag_icon {
+                  display: block;
+               }
                .buttons {
                   display: flex;
                }
             }
+
             .buttons {
                position: absolute;
                bottom: 12px;
@@ -148,8 +170,8 @@ const Container = styled.div`
                   }
                }
             }
-            .secondary_btn{
-               .btn_svg{
+            .secondary_btn {
+               .btn_svg {
                   padding: 5px;
                   svg {
                      color: ${(props) => props.theme.lightTextColor};
@@ -178,16 +200,16 @@ const Container = styled.div`
          gap: 6px;
       }
    }
-   .secondary{
-      padding:10px;
-      .icons{
-         width:100%;
-         height:100%;
-         font-size:28px;
-         color:${(props) => props.theme.mainColor};
-         border:1px dashed ${(props) => props.theme.mainColor};
-         display:grid;
-         place-items:center;
+   .secondary {
+      padding: 10px;
+      .icons {
+         width: 100%;
+         height: 100%;
+         font-size: 28px;
+         color: ${(props) => props.theme.mainColor};
+         border: 1px dashed ${(props) => props.theme.mainColor};
+         display: grid;
+         place-items: center;
          border-radius: ${(props) => props.theme.halfBorderRadius};
       }
    }

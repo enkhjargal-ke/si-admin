@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import TopMenu from './layout/TopMenu';
 import { useQuery } from '@tanstack/react-query';
-import request, { queryData } from 'utils/request';
+import request  from 'utils/request';
 import EmptyState from 'components/EmptyState';
 import { Empty } from 'components/svgs/advanced';
-import { localRoutes } from '..';
+import { localRoutes, fetchLanguages } from '..';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import MainContent from './layout/MainContent';
 import styled from 'styled-components';
@@ -97,7 +97,8 @@ const Container = styled.div`
 export const TableHeader = () => {
    const [search] = useCustomSearchParams();
    const { storeid } = useParams();
-   const langlist = queryData('storelangs', storeid);
+   // const langlist = queryData('storelangs', storeid);
+   const { data: langlist } = fetchLanguages({ storeid: storeid });
    const found = langlist?.languages?.find((item) => item.key === search.secLang);
 
    return (

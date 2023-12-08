@@ -6,9 +6,10 @@ import RichText from 'pages/storefront/content/components/RichText';
 import styled from 'styled-components';
 import { HtmlToText } from 'utils/CellRenders';
 import { useForm, Controller } from 'react-hook-form';
+import { initialAction } from 'utils/config/enums';
 
 const AdditionalInfo = ({ setValue, value }) => {
-   const [select, setSelect] = useState({ isOpen: false, type: 'add', data: {} });
+   const [select, setSelect] = useState(initialAction);
 
    return (
       <StyledAdditional>
@@ -26,7 +27,7 @@ const AdditionalInfo = ({ setValue, value }) => {
          <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })}>
             <IoAdd /> Нэмэлт мэдээлэл нэмэх
          </AddTextButton>
-         <Dialog width={640} open={select.isOpen} onCancel={() => setSelect({ isOpen: false })}>
+         <Dialog title="Нэмэлт мэдээлэл" width={640} open={select.isOpen} onCancel={() => setSelect({ isOpen: false })}>
             <AdditionAction value={value} setValue={setValue} select={select} setSelect={setSelect} />
          </Dialog>
       </StyledAdditional>
@@ -60,7 +61,8 @@ const AdditionAction = ({ select, setSelect, setValue, value }) => {
             name="name"
             rules={{
                required: 'Гарчигаа оруулна уу',
-               validate: (val) => (value.find((item) => item.name === val && item.name !== select.data?.name) ? 'Гарчиг давхцаж байна' : null),
+               validate: (val) =>
+                  value.find((item) => item.name === val && item.name !== select.data?.name) ? 'Гарчиг давхцаж байна' : null,
             }}
             label="Нэмэлт мэдээлэллийн гарчиг"
             placeholder="Гарчиг оруулах"
@@ -107,7 +109,7 @@ const StyledContent = styled.form`
    }
 `;
 
-const StyledAdditional = styled.div`
+export const StyledAdditional = styled.div`
    .items_list {
       .item {
          display: grid;
@@ -117,8 +119,9 @@ const StyledAdditional = styled.div`
          font-size: ${(props) => props.theme.fs2};
          color: ${(props) => props.theme.lightTextColor};
          cursor: pointer;
-         .title_item{
-            font-weight:${(props) => props.theme.fontSemiBold};
+         .title_item {
+            color: ${(props) => props.theme.textColor};
+            font-weight: ${(props) => props.theme.fontSemiBold};
          }
          &:hover {
             background-color: ${(props) => props.theme.bgHover};
@@ -127,7 +130,7 @@ const StyledAdditional = styled.div`
    }
    .title {
       font-size: ${(props) => props.theme.fs3};
-      color: ${(props) => props.theme.lightTextColor};
+      color: ${(props) => props.theme.textColor};
       padding: 25px;
       padding-bottom: 15px;
       border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
@@ -138,15 +141,18 @@ export const AddTextButton = styled.div`
    width: fit-content;
    display: flex;
    align-items: center;
-   padding: 25px;
-   padding-top: 15px;
+   padding: 14px 25px;
+   margin-bottom: 4px 0px;
    gap: 10px;
+   border-radius:${(props) => props.theme.halfBorderRadius};
    color: ${(props) => props.theme.mainColor};
+   // border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+   width: 100%;
    cursor: pointer;
-   font-size: ${(props) => props.sm?props.theme.fs2:props.theme.fs3};
-   font-weight: ${(props) => props.theme.fontSemiBold};
+   font-size: ${(props) => (props.sm ? props.theme.fs2 : props.theme.fs3)};
    &:hover {
       opacity: 0.8;
+      background-color: ${(props) => props.theme.bgHover};
    }
    svg {
       font-size: 18px;

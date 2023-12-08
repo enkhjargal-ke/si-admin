@@ -1,4 +1,4 @@
-import React from "react"
+import React from 'react';
 import { MdEdit } from 'react-icons/md';
 import { PlusOutlined } from '@ant-design/icons';
 
@@ -74,3 +74,5 @@ export const actionTypes = {
       method: 'delete',
    },
 };
+
+export const initialAction = Object.freeze({ isOpen: false, type: 'add', data: {} });
