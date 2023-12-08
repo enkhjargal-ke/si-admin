@@ -68,6 +68,8 @@ function convertTo(variantData) {
    return newobj;
 }
 
+const defualtValues = { price: 0, isPublished: true, }
+
 const Variants = ({ setValue, variantData, product }) => {
    const usedOptions = convertTo(variantData);
    const [variants, setVariants] = useState([]);
@@ -75,7 +77,7 @@ const Variants = ({ setValue, variantData, product }) => {
 
    const { data: variantList, refetch } = useQuery({
       queryKey: [qKey.variantoption],
-      queryFn: () => request({ mainUrl: window.urls.product, url: '/variant-option' }),
+      queryFn: () => request({ mainUrl: window.urls.product, url: 'variant-option' }),
       onSuccess: (resdata) => {
          if (variantData?.length > 0) {
             setVariants(
@@ -87,9 +89,9 @@ const Variants = ({ setValue, variantData, product }) => {
                      values: usedOptions[item?._source?.key],
                   })) ?? []
             );
-            return
+            return;
          }
-         setVariants([])
+         setVariants([]);
       },
    });
 
@@ -102,7 +104,7 @@ const Variants = ({ setValue, variantData, product }) => {
       const others = othersComb(usedOptions, action.data.key);
       setValue(
          'variants',
-         others.map((item) => ({ price: 0, options: item }))
+         others.map((item) => ({ defualtValues, options: item }))
       );
       refetch();
       setAction({ isOpen: false, type: 'add' });
@@ -190,7 +192,14 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
    const variant = watch();
 
    function finish(finalarr) {
-      setProductVariant('variants', [...product.variants.filter((item) => !item.options), ...finalarr]);
+      if (finalarr.some((item) => item.isDefault)) {
+         setProductVariant('variants', [...product.variants.filter((item) => !item.options), ...finalarr]);
+      } else {
+         setProductVariant('variants', [
+            ...product.variants.filter((item) => !item.options),
+            ...finalarr.map((item, index) => (index === 0 ? { ...item, isDefault: true } : item)),
+         ]);
+      }
       refetch();
       setAction({ isOpen: false, type: 'add' });
       reset(initial);
@@ -200,7 +209,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
       mutationFn: ({ method, data }) =>
          request({
             mainUrl: window.urls.product,
-            url: `/variant-option${method === 'put' ? `/${data.id}` : ``}`,
+            url: `variant-option${method === 'put' ? `/${data.id}` : ``}`,
             method: method,
             body: data,
          }),
@@ -209,7 +218,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
 
          variant.values.forEach((element) => {
             if (variantData?.length <= 0) {
-               finalarr.push({ price: 0, options: { [variant.key]: element.name } });
+               finalarr.push({ ...defualtValues, options: { [variant.key]: element.name } });
                finish(finalarr);
                return;
             }
@@ -221,12 +230,12 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             } else {
                // oorchlolt hiine ( zowhon - nemne, hasna ) - variant -iig
                if (Object.keys(usedOptions)?.filter((item) => item !== variant.key)?.length === 0) {
-                  finalarr.push({ price: 0, options: { [variant.key]: element.name } });
+                  finalarr.push({ ...defualtValues, options: { [variant.key]: element.name } });
                   return;
                }
 
                const others = othersComb(usedOptions, variant.key);
-               finalarr.push(...others.map((item) => ({ price: 0, options: { ...item, [variant.key]: element.name } })));
+               finalarr.push(...others.map((item) => ({ ...defualtValues, options: { ...item, [variant.key]: element.name } })));
             }
          });
 
@@ -235,11 +244,14 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
    });
 
    const unusedList = useMemo(() => {
-      const filtered = variantList?.filter((item) => !Object.keys(usedOptions)?.includes(item?._source?.key) && item._source?.key !== selected?.data?.key) ?? []
-      if(filtered.length > 0){
-         setActionType('select')
+      const filtered =
+         variantList?.filter(
+            (item) => !Object.keys(usedOptions)?.includes(item?._source?.key) && item._source?.key !== selected?.data?.key
+         ) ?? [];
+      if (filtered.length > 0) {
+         setActionType('select');
       }
-      return filtered
+      return filtered;
    }, [selected.isOpen]);
 
    useEffect(() => {
@@ -252,6 +264,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
                locked: true,
             })),
          });
+         setActionType('select');
       }
    }, [selected.isOpen]);
 
@@ -278,6 +291,9 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
          },
       });
    };
+
+   // console.log(actionType)
+   // console.log(isNew, "-->")
 
    return (
       <StyledVariantAction onSubmit={handleSubmit(onSubmit)}>
@@ -329,33 +345,33 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
                                  content={
                                     <StyledList>
                                        {unusedList?.map((item, index) => {
-                                             return (
-                                                <div
-                                                   onClick={() => {
-                                                      setValue('label', item._source?.label);
-                                                      setValue('key', item._source?.key);
-                                                      setValue('id', item._id);
-                                                      setValue('type', item._source?.type);
-                                                      setValue(
-                                                         'values',
-                                                         item?._source?.values.map((element) => ({
-                                                            name: element,
-                                                            locked: true,
-                                                            colorCodes: item._source?.colorCodes[element]
-                                                               ? `#${item._source?.colorCodes[element]}`
-                                                               : '#000000',
-                                                         }))
-                                                      );
-                                                      clearErrors();
-                                                      setIsOpen(false);
-                                                   }}
-                                                   key={index}
-                                                   className={`item ${variant.key === item._source?.key ? `active_item` : ``}`}
-                                                >
-                                                   {tabTypes[item._source?.type ?? 'list']} {item._source?.label}
-                                                </div>
-                                             );
-                                          })}
+                                          return (
+                                             <div
+                                                onClick={() => {
+                                                   setValue('label', item._source?.label);
+                                                   setValue('key', item._source?.key);
+                                                   setValue('id', item._id);
+                                                   setValue('type', item._source?.type);
+                                                   setValue(
+                                                      'values',
+                                                      item?._source?.values.map((element) => ({
+                                                         name: element,
+                                                         locked: true,
+                                                         colorCodes: item._source?.colorCodes[element]
+                                                            ? `#${item._source?.colorCodes[element]}`
+                                                            : '#000000',
+                                                      }))
+                                                   );
+                                                   clearErrors();
+                                                   setIsOpen(false);
+                                                }}
+                                                key={index}
+                                                className={`item ${variant.key === item._source?.key ? `active_item` : ``}`}
+                                             >
+                                                {tabTypes[item._source?.type ?? 'list']} {item._source?.label}
+                                             </div>
+                                          );
+                                       })}
                                     </StyledList>
                                  }
                               >

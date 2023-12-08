@@ -34,8 +34,8 @@ const CheckboxRoot = styled(Root)`
    all: unset;
    background-color: ${(props) => props.theme.boxBackground};
    border: 1px solid ${(props) => props.theme.borderColor};
-   width: 22px;
-   height: 22px;
+   width: 23px;
+   height: 23px;
    border-radius: 50%;
    // box-shadow: 0 2px 7px rgba(0, 0, 0, 0.087);
    display: flex;
@@ -57,8 +57,8 @@ const CheckboxIndicator = styled(Indicator)`
    }
    svg {
       fill: #fff;
-      width: 22px;
-      height: 22px;
+      width: 23px;
+      height: 23px;
    }
 `
 

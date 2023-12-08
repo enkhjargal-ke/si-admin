@@ -166,6 +166,14 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
             //    },
             // }}
             >
+               {/* <colgroup>
+                  <col style="width: 20px;" />
+                  <col style="width: 30px;" />
+                  <col style="width: 20px;" />
+                  <col style="width: 20px;" />
+                  <col style="width: 20px;" />
+               </colgroup> */}
+
                <thead>
                   {table.getHeaderGroups().map((headerGroup) => (
                      <tr key={headerGroup.id}>
@@ -239,15 +247,17 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                        {...{
                                           className: cell.column.id === 'action' ? `` : 'one_line_row',
                                           key: cell.id,
-                                          width: cell.column.getSize(),
+                                          // style={{
+                                          //    width: `${cell.column.getSize()}px`,
+                                          // }}
                                           // actionSector: cell.column.id === 'action' ?? undefined,
                                           action: (cell.column.id === 'action' && !!isScroll) ? 'true' : 'false',
-                                          // style: {
-                                          //    width: cell.column.getSize(),
-                                          //    maxWidth: cell.column.getSize(),
-                                          //    position: cell.column.id === "action" ? `sticky` : `visible`,
-                                          //    right: cell.column.id === "action" ? `0` : ``,
-                                          // },
+                                          style: {
+                                             width: `${cell.column.getSize()}px`,
+                                             maxWidth: `${cell.column.getSize()}px`,
+                                             // position: cell.column.id === "action" ? `sticky` : `visible`,
+                                             // right: cell.column.id === "action" ? `0` : ``,
+                                          },
                                        }}
                                     >
                                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -449,6 +459,7 @@ const Container = styled.div`
                color: ${(props) => props.theme.textColor};
                border-top: 1px solid ${(props) => props.theme.borderColor};
                border-bottom: 1px solid ${(props) => props.theme.borderColor};
+              
                .thead_item {
                   padding: 10px ${tdPadding};
                   cursor: pointer;
@@ -470,6 +481,12 @@ const Container = styled.div`
                      top: 50%;
                      transform: translate(0%, -50%);
                      color: ${(props) => props.theme.mainColor};
+                  }
+                 
+               }
+               &:first-child{
+                  .thead_item{
+                     padding:10px 24px;
                   }
                }
             }
@@ -499,6 +516,9 @@ const Container = styled.div`
                padding: ${tdPadding};
                border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
                color: ${(props) => props.theme.textColor};
+               &:first-child{
+                  padding:${tdPadding} 24px;
+               }
             }
          }
       }

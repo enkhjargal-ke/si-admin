@@ -29,7 +29,6 @@ const CheckboxIcon = () => {
 export default CheckboxIcon;
 
 const StyledSvg = styled.div`
-
    .checksvg{
       #white-circle{
          fill:${props=>props.theme.boxBackground};

@@ -153,13 +153,14 @@ const ProductAction = () => {
                   <Properties />
                   <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
                </WrapperBox>
+
                <WrapperBox padding="0px" className="wrap_box">
                   <VariantOptions {...{ setValue, product }} variantData={VariantsWithOption} />
                </WrapperBox>
 
                {VariantsWithOption?.length > 0 && (
                   <WrapperBox padding="0px" className="wrap_box">
-                     <Variants data={VariantsWithOption} />
+                     <Variants setValue={setValue} data={VariantsWithOption} />
                   </WrapperBox>
                )}
 

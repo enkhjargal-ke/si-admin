@@ -207,13 +207,13 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
    
-    .ant-table-content{
-        .ant-table-thead{
-            th{
-                font-weight:800 !important;
-            }
-        }
-    }
+    // .ant-table-content{
+    //     .ant-table-thead{
+    //         th{
+    //             font-weight:800 !important;
+    //         }
+    //     }
+    // }
     // .ant-select{
     //     width:100%;
     // }
