@@ -22,7 +22,7 @@ const MediaInp = (props) => {
    }, [typeid, props.value]);
 
    const selectImage = (data) => {
-      props.onChange(props.register.name, data);
+      props.onChange(props?.register?.name, data);
       setMediaOpen(false);
    };
 
@@ -33,6 +33,8 @@ const MediaInp = (props) => {
 
    return (
       <Container className={props.className ?? ''} bgurl={image?.url} width={props.width} aspectRatio={props.aspectRatio}>
+         {props.errors && <LabelStyle witherror={true}>{props.errors.message}</LabelStyle>}
+         
          {props.label && <LabelStyle className="label">{props.label}</LabelStyle>}
          {image.url ? (
             <div className="image_par">
@@ -48,7 +50,7 @@ const MediaInp = (props) => {
                            <div onClick={() => setMediaOpen(true)} className="btn_svg">
                               <MdEdit />
                            </div>
-                           <div onClick={() => props.onChange(props.register.name, null)} className="btn_svg">
+                           <div onClick={() => props.onChange(props.register?.name, null)} className="btn_svg">
                               <AiFillDelete />
                            </div>
                         </div>
@@ -66,7 +68,7 @@ const MediaInp = (props) => {
                </div>
             </div>
          ) : (
-            <div onClick={() => setMediaOpen(true)} className="image_par image_holder">
+            <div onClick={() => setMediaOpen(true)} className={`image_par image_holder ${props.errors?`witherror`:``}`}>
                <Media className="holder" />
                <div className="desc">
                   {/* <IoAdd />  */}
@@ -219,6 +221,16 @@ const Container = styled.div`
       flex-direction: row;
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};
+      }
+   }
+   .witherror{
+      border: 1px solid ${(props) => props.theme.dangerColor};
+      .holder{
+         fill:${(props) => props.theme.dangerColor};
+      }
+      .desc {
+         color: ${(props) => props.theme.dangerColor};
+       
       }
    }
 `;

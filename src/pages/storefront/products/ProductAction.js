@@ -26,11 +26,12 @@ const initial = {
    additionalDescs: [],
    image: null,
    images: [],
+   isPublished:true,
+   variants: [],
 
    metaTitle: '',
    metaDescription: '',
    metaImage: '',
-   variants: [],
 
    // price: '',
    // discount: '',
@@ -53,7 +54,7 @@ const initial = {
 const ProductAction = () => {
    // const { typeid } = useParams();
    // const isNew = typeid === 'new';
-   const { setValue, watch, control } = useForm({ mode: 'onChange', defaultValues: initial });
+   const { setValue, watch, control, handleSubmit, setError, clearErrors, formState: { errors } } = useForm({ mode: 'onChange', defaultValues: initial });
 
    // useQuery({
    //    enabled: !!typeid && !isNew,
@@ -71,6 +72,7 @@ const ProductAction = () => {
    };
 
    const onChange = (name, value) => {
+      clearErrors()
       if (name === 'description') {
          setValue(name, value);
          if (product.metaDescription === '') {
@@ -86,13 +88,33 @@ const ProductAction = () => {
       return product.variants?.filter((item) => Boolean(item.options));
    }, [product.variants]);
 
-  
+   const onSubmit = (data, event) =>{
+      if(!data.image){
+         setError('image', { message:'Үндсэн зурагаа оруулна уу' })
+         return
+      }
+      
+      console.log(data, "--------->")
+      console.log(event, "--event >>>>>>>>>>")
+      // event.stopPropagation();
+      // event.isPropagationStopped();
+   }
 
+   // console.log(product)
+  
    return (
-      <StyledAction>
+      <StyledAction 
+      onSubmit={e=>{
+         // e.preventDefault();
+         e.stopPropagation();
+         handleSubmit(onSubmit)(e);
+      }}
+      // onSubmit={stopPropagate(handleSubmit(onSubmit))}
+      >
          <Header
             // backAction={()=>Actions()}
             className="header_v2"
+            htmlType="submit"
             title="Бүтээгдэхүүн үүсгэх"
             onClick={() => Actions()}
             btntext="Хадгалах"
@@ -130,7 +152,7 @@ const ProductAction = () => {
 
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Зураг</CardTitle>
-                  <ImagesAction {...{ product, setValue, onChange }} />
+                  <ImagesAction {...{ product, setValue, onChange, errors }} />
                </WrapperBox>
                {/* <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
@@ -178,14 +200,14 @@ const ProductAction = () => {
                   </CardTitle>
                   <div className="wrappers">
                      <SelectWithIcon
-                        defaultValues={product.vtype}
-                        value={product.vtype}
-                        trigger={<VTypeButton type={product.vtype} />}
-                        onValueChange={(value) => onChange('vtype', value)}
+                        value={product.isPublished ? `publish`:`draft`}
+                        trigger={<VTypeButton type={product.isPublished ? `publish`:`draft`} />}
+                        onValueChange={(value) => setValue('isPublished', value === "publish")}
                         options={columns(vtype)}
                      />
                   </div>
                </WrapperBox>
+
                <WrapperBox padding="0px">
                   <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
                   <div className="wrappers">
@@ -221,7 +243,7 @@ export default ProductAction;
 
 
 
-const StyledAction = styled.div`
+const StyledAction = styled.form`
    margin-bottom: 50px;
    .parent {
       width: 100%;
@@ -293,7 +315,7 @@ const vtype = {
 
 const VTypeButton = ({ type }) => {
    return (
-      <StyledTrigger>
+      <StyledTrigger type='button'>
          <span className="svgs">{vtype[type]?.icon}</span> <span className="text">{vtype[type]?.label}</span> <SlArrowDown />
       </StyledTrigger>
    );

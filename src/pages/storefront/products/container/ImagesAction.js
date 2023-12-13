@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 import styled, { keyframes } from 'styled-components';
 
-const ImagesAction = ({ product, setValue, onChange }) => {
+const ImagesAction = ({ product, setValue, onChange, errors }) => {
+   const mainRef = useRef()
    const [active, setActive] = useState({ id: null, url: '' });
 
    const dragEnd = (_, images) => {
@@ -13,7 +14,6 @@ const ImagesAction = ({ product, setValue, onChange }) => {
       setActive({ url: null });
       return;
    };
-
 
    const dragStart = (event, url) => {
       const { target } = event;
@@ -36,19 +36,29 @@ const ImagesAction = ({ product, setValue, onChange }) => {
       const finalDrop = images.map((item, index) => (index === images.findIndex((item) => item === '__') ? active.url : item));
       setActive({ url: '' });
       setValue('images', finalDrop);
-    }
+   };
+
+   useEffect(() =>{
+      if(errors?.image){
+         mainRef.current.scrollIntoView()
+      }
+   },[errors?.image])
 
    return (
       <StyledImages className="wrappers">
-         <MediaInp
-            width="100%"
-            onChange={(name, value) => onChange(name, value?.url)}
-            value={{ url: product.image }}
-            register={{ name: 'image' }}
-            className="main_image"
-            // label="Үндсэн зураг"
-            aspectRatio="1 / 1"
-         />
+         <div className="main_image" ref={mainRef}>
+            <MediaInp
+               width="100%"
+               onChange={(name, value) => onChange(name, value?.url)}
+               value={{ url: product.image }}
+               register={{ name: 'image' }}
+               
+               // label="Үндсэн зураг"
+               aspectRatio="1 / 1"
+               errors={errors?.image}
+            />
+         </div>
+
          {product.images.map((item, ind) => {
             return (
                <DraggableImage
@@ -132,7 +142,7 @@ const DraggableImage = styled.div`
    position: relative;
    z-index: 2;
    transition: all 0.3s ease;
-   cursor:grab;
+   cursor: grab;
    .place_holders {
       border: 2px dashed ${(props) => props.theme.mainColor};
       animation: ${animate} 0.7s ease infinite;
@@ -147,11 +157,11 @@ const DraggableImage = styled.div`
       display: grid;
       place-items: center;
       .my_img {
-        aspect-ratio:1 / 1;
-        opacity: 0.7;
-        width: 90%;
-        object-fit: cover;
-        border-radius: ${(props) => props.theme.halfBorderRadius};
+         aspect-ratio: 1 / 1;
+         opacity: 0.7;
+         width: 90%;
+         object-fit: cover;
+         border-radius: ${(props) => props.theme.halfBorderRadius};
       }
    }
 `;

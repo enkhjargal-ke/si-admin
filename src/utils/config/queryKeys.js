@@ -8,5 +8,6 @@ export const qKey = Object.freeze({
     role:'role',
     user:'user',
     product:'product',
+    category:'category',
     variantoption:'variant-option',
 })

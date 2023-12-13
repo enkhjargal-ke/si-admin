@@ -14,6 +14,8 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
             width={width}
             ref={ref}
             autoComplete="on"
+            onFocus={(e)=>props.type === 'number'? e.target.select():''}
+            min={props.type === 'number'?0:``}
             {...field}
             {...props}
             onChange={(e) => {

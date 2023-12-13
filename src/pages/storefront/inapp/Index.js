@@ -3,7 +3,7 @@ import Header from 'components/layouts/Header';
 import Action from './Action';
 // import { StyleStatus } from '../content/components/Status';
 import { useQuery } from '@tanstack/react-query';
-import { Table, Tag, Dialog } from 'components/custom';
+import { Table, TagActive, Dialog } from 'components/custom';
 import request from 'utils/request';
 import styled from 'styled-components';
 
@@ -65,14 +65,14 @@ const Items = [
          if (!getValue()) return;
          if (getValue()?.some((item) => item === '*')) {
             return (
-               <Tag isActive className="one_line">Бүх хуудас</Tag>
+               <TagActive isActive className="one_line">Бүх хуудас</TagActive>
             );
          }
          return (
             <StyledRender>
-               <Tag className="one_line">{getValue()?.length > 2 ? getValue()?.slice(0, 2).join(', ') : getValue()?.join(', ')}</Tag>
+               <TagActive className="one_line">{getValue()?.length > 2 ? getValue()?.slice(0, 2).join(', ') : getValue()?.join(', ')}</TagActive>
                {getValue()?.length > 2 && (
-                  <Tag className="count">+{getValue().length - 2}...</Tag>
+                  <TagActive className="count">+{getValue().length - 2}...</TagActive>
                )}
             </StyledRender>
          );
@@ -94,6 +94,6 @@ const StyledRender = styled.div`
 
 const StatusComponent = ({ item }) => {
    return (
-      <Tag isActive={item === "active"}>{item === "active"?`Идэвхтэй`:`Идэвхгүй`}</Tag>
+      <TagActive isActive={item === "active"}>{item === "active"?`Идэвхтэй`:`Идэвхгүй`}</TagActive>
    );
 };

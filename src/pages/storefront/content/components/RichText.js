@@ -53,7 +53,7 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName,
 export default RichText;
 
 export const LabelStyle = styled.div`
-   color: ${(props) => props.theme.lightTextColor};
+   color: ${(props) => props.witherror ? props.theme.dangerColor : props.theme.lightTextColor};
    font-size: ${(props) => props.theme.fs2};
    margin-bottom: 10px;
    display: flex;

@@ -68,7 +68,7 @@ function convertTo(variantData) {
    return newobj;
 }
 
-const defualtValues = { price: 0, isPublished: true, }
+const defualtValues = { price: 0, stock:0, isPublished: true }
 
 const Variants = ({ setValue, variantData, product }) => {
    const usedOptions = convertTo(variantData);

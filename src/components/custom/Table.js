@@ -109,7 +109,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
    // console.log(table.getcolmnid);
 
    return (
-      <Container hideHead={props.hideHead} isScroll={isScroll}>
+      <Container hideHead={props.hideHead} isScroll={isScroll} editable={props.editable}>
          <div className="table_container">
             {!props.hideHead && (
                <div className="header_parent">
@@ -238,7 +238,12 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                   ) : (
                      table.getRowModel().rows.map((row) => {
                         return (
-                           <tr key={row.id} className="td_rows" onDoubleClick={() => action?.(true, 'edit', row.original)}>
+                           <tr
+                              key={row.id}
+                              className={props.editable ? `` : `td_rows`}
+                              onClick={() => props?.rowClick?.(row.original)}
+                              onDoubleClick={() => action?.(true, 'edit', row.original)}
+                           >
                               {row.getVisibleCells().map((cell) => {
                                  // console.log(cell.column.id === "action", "cell")
                                  return (
@@ -251,7 +256,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                           //    width: `${cell.column.getSize()}px`,
                                           // }}
                                           // actionSector: cell.column.id === 'action' ?? undefined,
-                                          action: (cell.column.id === 'action' && !!isScroll) ? 'true' : 'false',
+                                          action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
                                           style: {
                                              width: `${cell.column.getSize()}px`,
                                              maxWidth: `${cell.column.getSize()}px`,
@@ -324,7 +329,7 @@ export default TableComponent;
 const TableData = styled.td`
    width: ${(props) => `${props.width}px` ?? `100%`};
    max-width: ${(props) => `${props.width}px` ?? `100%`};
-   ${(props) => (props.action === "true" ? `position:sticky; right:0; background-color:${props.theme.boxBackground}; ` : ``)}
+   ${(props) => (props.action === 'true' ? `position:sticky; right:0; background-color:${props.theme.boxBackground}; ` : ``)}
 `;
 
 // const PopoverContentStyle = styled(PopoverContent)`
@@ -459,7 +464,7 @@ const Container = styled.div`
                color: ${(props) => props.theme.textColor};
                border-top: 1px solid ${(props) => props.theme.borderColor};
                border-bottom: 1px solid ${(props) => props.theme.borderColor};
-              
+
                .thead_item {
                   padding: 10px ${tdPadding};
                   cursor: pointer;
@@ -482,11 +487,10 @@ const Container = styled.div`
                      transform: translate(0%, -50%);
                      color: ${(props) => props.theme.mainColor};
                   }
-                 
                }
-               &:first-child{
-                  .thead_item{
-                     padding:10px 24px;
+               &:first-child {
+                  .thead_item {
+                     padding: 10px 24px;
                   }
                }
             }
@@ -516,8 +520,8 @@ const Container = styled.div`
                padding: ${tdPadding};
                border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
                color: ${(props) => props.theme.textColor};
-               &:first-child{
-                  padding:${tdPadding} 24px;
+               &:first-child {
+                  padding: ${tdPadding} 24px;
                }
             }
          }

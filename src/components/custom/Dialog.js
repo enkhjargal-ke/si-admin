@@ -3,14 +3,14 @@ import * as Dialog from '@radix-ui/react-dialog';
 import styled, { keyframes } from 'styled-components';
 
 // maskClosable
-const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500, drawer, depth }) => {
+const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500, drawer = false, depth = 0 }) => {
    return (
       //modal false ued select uud zugeer
 
       <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
             <DialogOverlay depth={depth} />
-            <DialogContent width={width} asChild drawer={drawer} depth={depth}>
+            <DialogContent width={width} asChild drawer={drawer?drawer.toString():null} depth={depth}>
                {/* data-radix-focus-guard */}
                <div>
                   <div className="dialog_head">
@@ -58,10 +58,12 @@ const drawerClose = keyframes`
     100% { opacity: 0; transform: translateX(100%); }
 `;
 
+const zIndex = 1001;
+
 const DialogOverlay = styled(Dialog.Overlay)`
-   background-color: ${(props) => (props.depth ? `inheret` : props.theme.maskBackground)};
+   background-color: ${(props) => props.theme.maskBackground};
    position: fixed;
-   z-index: 10;
+   z-index: ${(props) => zIndex + props.depth};
    inset: 0;
 `;
 
@@ -96,9 +98,8 @@ const DialogContent = styled(Dialog.Content)`
          max-width: 90dwh;
       }
    `}
-   z-index: 3;
    min-width: 400px;
-   z-index: 1001;
+   z-index: ${(props) => zIndex + 1 + props.depth};
    width: ${(props) => `${props.width}px`};
    &[data-state='open'] {
       animation: ${(props) => (props.drawer ? drawerOpen : contentShow)} 500ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -114,7 +115,6 @@ const DialogContent = styled(Dialog.Content)`
       overflow-y: auto;
       overflow-x: hidden;
       position: relative;
-      z-index: 1002;
    }
    .dialog_head {
       height: 47px;

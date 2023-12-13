@@ -16,11 +16,11 @@ const status = {
    },
 };
 
-const Tag = ({ isActive, children, fullRadius, className }) => {
+const TagActive = ({ isActive, children, fullRadius, className }) => {
    return <StyledTag className={className} fullRadius={fullRadius} stat={isActive?`active`:`inactive`}>{children}</StyledTag>;
 };
 
-export default Tag;
+export default TagActive;
 
 export const StyledTag = styled.span`
    // background-color: ${(props) => (props.theme.status === 'dark' ? '#181826' : props.color)};
@@ -31,4 +31,5 @@ export const StyledTag = styled.span`
    color: ${({ stat }) => status[stat]?.fontColor};
    font-size: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
+   letter-spacing:0.4px;
 `;

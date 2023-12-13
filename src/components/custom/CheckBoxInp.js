@@ -34,6 +34,9 @@ const CheckboxRoot = styled(Root)`
    all: unset;
    background-color: ${(props) => props.theme.boxBackground};
    border: 1px solid ${(props) => props.theme.borderColor};
+   &:hover{
+      background-color: ${(props) => props.theme.bgHover};
+   }
    width: 23px;
    height: 23px;
    border-radius: 50%;
@@ -59,6 +62,7 @@ const CheckboxIndicator = styled(Indicator)`
       fill: #fff;
       width: 23px;
       height: 23px;
+     
    }
 `
 
