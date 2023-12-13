@@ -88,14 +88,14 @@ const ProductAction = () => {
       return product.variants?.filter((item) => Boolean(item.options));
    }, [product.variants]);
 
-   const onSubmit = (data, event) =>{
+   const onSubmit = (data) =>{
       if(!data.image){
          setError('image', { message:'Үндсэн зурагаа оруулна уу' })
          return
       }
       
-      console.log(data, "--------->")
-      console.log(event, "--event >>>>>>>>>>")
+      // console.log(data, "--------->")
+      // console.log(event, "--event >>>>>>>>>>")
       // event.stopPropagation();
       // event.isPropagationStopped();
    }
