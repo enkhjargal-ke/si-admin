@@ -95,7 +95,13 @@ const AdditionAction = ({ select, setSelect, setValue, list }) => {
    };
 
    return (
-      <StyledContent onSubmit={handleSubmit(Action)} className="modal">
+      <StyledContent
+         onSubmit={(e) => {
+            e.stopPropagation();
+            handleSubmit(Action)(e);
+         }}
+         className="modal"
+      >
          <TextInput
             control={control}
             name="key"

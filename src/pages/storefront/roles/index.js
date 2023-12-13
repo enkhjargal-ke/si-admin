@@ -3,7 +3,7 @@ import Header from 'components/layouts/Header';
 import request from 'utils/request';
 // import { Tag } from 'antd';
 import { useQuery } from '@tanstack/react-query';
-import { Table, Tag, Dialog } from 'components/custom';
+import { Table, TagActive, Dialog } from 'components/custom';
 import RolesHandle from './Action';
 import { qKey } from 'utils/config/queryKeys';
 
@@ -43,7 +43,7 @@ const ColumnDef = [
       header: 'Хэрэглэгчид',
       accessorKey: 'permissions',
       cell: ({ getValue }) => (
-         <Tag isActive>{getValue()?.length}</Tag>
+         <TagActive isActive>{getValue()?.length}</TagActive>
       ),
    },
 ];

@@ -55,7 +55,13 @@ const AdditionAction = ({ select, setSelect, setValue, value }) => {
    };
 
    return (
-      <StyledContent onSubmit={handleSubmit(Action)} className="modal">
+      <StyledContent
+         onSubmit={(e) => {
+            e.stopPropagation();
+            handleSubmit(Action)(e);
+         }}
+         className="modal"
+      >
          <TextInput
             control={control}
             name="name"
@@ -144,7 +150,7 @@ export const AddTextButton = styled.div`
    padding: 14px 25px;
    margin-bottom: 4px 0px;
    gap: 10px;
-   border-radius:${(props) => props.theme.halfBorderRadius};
+   border-radius: ${(props) => props.theme.halfBorderRadius};
    color: ${(props) => props.theme.mainColor};
    // border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    width: 100%;

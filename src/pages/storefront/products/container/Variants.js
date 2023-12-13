@@ -18,11 +18,12 @@ const Variants = ({ setValue, data }) => {
          return
       }
 
-      // console.log(name)
-      // console.log(condition, "-condition")
-
       const newOne = data.map((item,index) => index === rowIndex ? { ...item, [name]:condition } : item)
       setValue('variants', newOne)
+   }
+
+   const rowClick = () => {
+      setSelect({ isOpen:true })
    }
 
    return (
@@ -36,6 +37,7 @@ const Variants = ({ setValue, data }) => {
          <Table
             hideHead
             hidePagination
+            rowClick={rowClick}
             data={data?.map((el) => ({
                ...el,
                vname: Object.keys(el.options)
@@ -52,6 +54,7 @@ const Variants = ({ setValue, data }) => {
          >
             <StyledContent className="variant_parent">
                <Table
+                  editable
                   hideHead
                   hidePagination
                   data={data?.map((el) => ({
@@ -121,48 +124,56 @@ const columnDef = [
    {
       header: 'Төрөлийн үнэ',
       accessorKey: 'price',
+      size:120,
       enableSorting: false,
       cell: ({ row, getValue }) => {
          if(row.original?.rowAction){
-            // {CommaPrice(getValue())} 
             return(
-               <StyledPrice><TextInput name="price" sizes="sm" onlyInp value={getValue()} onChange={(name, value)=> row.original?.rowAction(name, value, row.index ) } /> </StyledPrice>
+               <StyledPrice><TextInput className="custom_inp" type="number" name="price" sizes="sm" onlyInp value={getValue()} onChange={(name, value)=> row.original?.rowAction(name, value, row.index ) } /> </StyledPrice>
             )
          }
          return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
       },
    },
-   // {
-   //    header: 'Төлөв',
-   //    accessorKey: 'status',
-   //    enableSorting:false,
-   // },
+   {
+      header: 'Үлдэгдэл',
+      accessorKey: 'stock',
+      size: 70,
+      enableSorting: false,
+      cell: ({ row, getValue }) => {
+         if(row.original?.rowAction){
+            return(
+               <StyledPrice><TextInput type="number" name="stock" sizes="sm" onlyInp value={getValue()} onChange={(name, value)=> row.original?.rowAction(name, value, row.index ) } /> </StyledPrice>
+            )
+         }
+         return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
+      },
+   },
    {
       header: 'Харагдац',
       accessorKey: 'isPublished',
       size: 70,
       enableSorting: false,
       cell: ({ row, getValue }) => {
-         // if(row.original?.rowAction){
-         //    return(
-         //       <StyledStatus>{getValue() === 'publish' ? <PiEyeLight /> : <PiEyeSlashLight />}</StyledStatus>
-         //    )
-         // }
          function clickAction (condition){
             if(!row.original?.rowAction) return
 
             row.original?.rowAction('isPublished', condition, row.index)
-            // getValue()
          }
 
          return <StyledStatus isAction={row.original?.rowAction}>{getValue() ? <PiEyeLight onClick={()=>clickAction(false)} /> : <PiEyeSlashLight onClick={()=>clickAction(true)} />}</StyledStatus>;
       },
-   },
+   }
 ];
 
 const StyledPrice = styled.div`
    display: flex;
    justify-content: flex-end;
+   .custom_inp{
+      input{
+         text-align:right;
+      }
+   }
    // svg {
    //    color: ${(props) => props.theme.lightTextColor};
    //    font-size: 18px;
@@ -175,6 +186,10 @@ const StyledStatus = styled.div`
    svg {
       color: ${(props) => props.isAction ? props.theme.mainColor : props.theme.lightTextColor};
       font-size: 19px;
+      cursor:pointer;
+      &:hover{
+         opacity:0.8;
+      }
    }
 `;
 

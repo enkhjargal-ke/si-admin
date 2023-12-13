@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import styled, { keyframes } from 'styled-components';
 import Ripple from './utils/Ripple';
 import { Loading } from './assets/svgs';
@@ -19,33 +19,36 @@ import { Loading } from './assets/svgs';
 // danger
 // add secondondary next time !!!
 
-const Button = ({ children, disabled = false, fullradius, variant = 'primary', danger, icon, loading, sizes = 'md', ...props }) => {
-   const clickDelay = (e) => {
-      setTimeout(() => {
-         props?.onClick?.(e);
-      }, 100);
-   };
+const Button = forwardRef(({ children, disabled = false, fullradius, variant = 'primary', danger, icon, loading, sizes = 'md', ...props }, ref) => {
+      const clickDelay = (e) => {
+         setTimeout(() => {
+            props?.onClick?.(e);
+         }, 100);
+      };
 
-   return (
-      <ButtonStyle fullradius={fullradius} className={`am_btn`} width={props.width}>
-         <button
-            disabled={loading || disabled}
-            {...props}
-            className={`button-size-${sizes} button-${variant} btn-${danger ? `danger` : ``} btn-${disabled ? `disabled` : ``} ${
-               loading ? `btn_loading` : ``
-            } ${props.className ?? ``}`}
-            onClick={clickDelay}
-            type={props?.type ?? 'button'}
-         >
-            {!loading && icon}
-            {loading && <Loading />}
-            {children}
-            <Ripple />
-         </button>
-      </ButtonStyle>
-   );
-};
+      return (
+         <ButtonStyle fullradius={fullradius} className={`am_btn`} width={props.width}>
+            <button
+               disabled={loading || disabled}
+               {...props}
+               className={`button-size-${sizes} button-${variant} btn-${danger ? `danger` : ``} btn-${disabled ? `disabled` : ``} ${
+                  loading ? `btn_loading` : ``
+               } ${props.className ?? ``}`}
+               onClick={clickDelay}
+               type={props?.type ?? 'button'}
+               ref={ref}
+            >
+               {!loading && icon}
+               {loading && <Loading />}
+               {children}
+               <Ripple />
+            </button>
+         </ButtonStyle>
+      );
+   }
+);
 
+Button.displayName = 'Button';
 export default Button;
 
 const rotate = keyframes`
@@ -86,7 +89,7 @@ const ButtonStyle = styled.div`
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
-      max-width:100%;
+      max-width: 100%;
 
       &:hover {
          opacity: 0.8;
@@ -162,9 +165,9 @@ const ButtonStyle = styled.div`
       height: 32px;
       font-size: ${(props) => props.theme.fs2};
       svg {
-         width: 20px;
-         height: 20px;
-         font-size: 16px;
+         width: 17px;
+         height: 17px;
+         font-size: 15px;
       }
    }
    .button-size-lg {
@@ -172,8 +175,8 @@ const ButtonStyle = styled.div`
       font-size: ${(props) => props.theme.fs3};
       svg {
          font-size: 19px;
-         width: 23px;
-         height: 23px;
+         width: 22px;
+         height: 22px;
       }
    }
 
@@ -182,6 +185,9 @@ const ButtonStyle = styled.div`
       color: ${(props) => props.theme.dangerColor} !important;
       background-color: ${(props) => props.theme.boxBackground} !important;
       svg {
+         width: 16px;
+         height: 16px;
+         font-size: 14px;
          fill: ${(props) => props.theme.dangerColor} !important;
          color: ${(props) => props.theme.dangerColor} !important;
       }

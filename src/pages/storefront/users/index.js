@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Header from 'components/layouts/Header';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
-import { Table, Tag, Dialog } from 'components/custom';
+import { Table, TagActive, Dialog } from 'components/custom';
 import Action from './Action';
 import InviteUser from './InviteUser';
 import { qKey } from 'utils/config/queryKeys';
@@ -61,9 +61,9 @@ const ColumnDef = [
       cell: ({ getValue }) => (
          <StyledCell>
             {getValue()?.map((item, ind) => (
-               <Tag isActive={item.type === 'GENERATED' ? true : false} key={ind}>
+               <TagActive isActive={item.type === 'GENERATED' ? true : false} key={ind}>
                   {item.name.toUpperCase()}
-               </Tag>
+               </TagActive>
             ))}
          </StyledCell>
       ),
