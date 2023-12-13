@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import request, { afterSuccess, getJwt } from 'utils/request';
-import CheckboxComponent from 'components/library/Checkbox';
+import { Checkbox, Button } from 'components/custom';
 import axios from 'axios';
 import ChooseTemplate from './ChooseTemplate';
-import ButtonComponent from 'components/library/Button';
 import TextInput from 'components/Inputs/TextInput';
 import styled from 'styled-components';
 import { Steps } from 'antd';
@@ -157,7 +156,8 @@ const WebAction = ({ mutate, isLoading }) => {
 
          <div className="row">
             <label className={`checkbtn active`}>
-               <CheckboxComponent checked={true} />
+               {/* <CheckboxComponent checked={true} /> */}
+               <Checkbox checked={true}/>
                {/* id="trial" checked={freeTrial} onChange={(e) => setFreeTrial(e.target.checked)} */}
                <div className="one_line">Үнэгүй 7 / өдөр ашиглах</div>
             </label>
@@ -165,9 +165,9 @@ const WebAction = ({ mutate, isLoading }) => {
          </div>
 
          <div className="buttons_par">
-            <ButtonComponent loading={isLoading || loading} htmlType="submit" style={{ minWidth: `160px` }}>
+            <Button loading={isLoading || loading} type="submit" width="160px">
                Сайт үүсгэх
-            </ButtonComponent>
+            </Button>
          </div>
       </FormContainer>
    );

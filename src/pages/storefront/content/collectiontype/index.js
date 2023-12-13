@@ -1,4 +1,3 @@
-import Modal from 'components/library/Modal';
 import React, { useState } from 'react';
 import { IoMdAdd } from 'react-icons/io';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
@@ -8,7 +7,7 @@ import styled from 'styled-components';
 import { GoTrash } from 'react-icons/go';
 import { LuSettings } from 'react-icons/lu';
 import { useGetCT } from 'utils/hooks/useQueries';
-import { Popover, Skeleton } from 'components/custom';
+import { Popover, Skeleton, Dialog } from 'components/custom';
 import HandleContent from './HandleInputs';
 import { useParams } from 'react-router-dom';
 import CT from 'pages/storefront/content/components/assets/CT';
@@ -78,17 +77,16 @@ const CollectionType = ({ setCTActive }) => {
             </ButtonStyle>
          </div>
 
-         <Modal
+         <Dialog
             title={dataSource.name}
             width={800}
             open={selectedInp.isOpen}
             onCancel={() => setSelectedInp({ isOpen: false })}
-            footer={null}
          >
             <SelectComponent setSelectedInp={setSelectedInp} setTypeModal={setTypeModal} />
-         </Modal>
+         </Dialog>
 
-         <Modal
+         <Dialog
             title={
                <ModalHeader>
                   <img src={CT[selectedInp?.data?.type]?.icon} alt="svgs" className="mdl_img" />
@@ -100,7 +98,7 @@ const CollectionType = ({ setCTActive }) => {
             onCancel={() => setTypeModal(false)}
          >
             <HandleContent dataSource={dataSource} selected={selectedInp} setModalOpen={setTypeModal} />
-         </Modal>
+         </Dialog>
       </Container>
    );
 };
@@ -115,7 +113,7 @@ const Loading = styled.div`
 `;
 
 const Container = styled.div`
-   height: calc(100% - ${(props) => props.theme.routeHeader + 10}px);
+   height:100%;
    .items_parent {
       height: calc(100% - ${(props) => props.theme.routeHeader + 20}px);
       overflow-y: auto;

@@ -69,14 +69,15 @@ const SelectIcon = styled(Select.SelectIcon)`
 
 // zoriulaad style bichigdsen
 const SelectTrigger = styled(Select.SelectTrigger)`
-   border: 1px solid ${(props) => props.theme.sectionBorderColor};
+   border: 1px solid ${(props) => props.theme.borderColor};
    display: flex;
    align-items: center;
    justify-content: space-between;
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding:8px;
-   height: 36px;
+   padding-left:10px;
+   padding-right:4px;
+   height: 30px;
    gap: 8px;
    background-color: ${(props) => props.theme.boxBackground};
    color: ${(props) => props.theme.lightTextColor};
@@ -84,9 +85,12 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    font-weight: ${(props) => props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
    width: fit-content;
-   width:100%:
+   // width:100%:
+   min-width:60px;
    overflow: hidden;
    svg {
+      width:19px;
+      height:19px;
       fill: ${(props) => props.theme.lightTextColor};
    }
    &:hover {
@@ -94,7 +98,6 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    }
    &:focus {
       border:none;
-      box-shadow: 0 0 0 1px black;
    }
    &[data-placeholder] {
       color: ${(props) => props.theme.lightTextColor};

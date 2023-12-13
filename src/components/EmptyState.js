@@ -3,14 +3,14 @@ import styled from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import { IoAddOutline } from 'react-icons/io5';
 
-const EmptyState = ({ icon, title, actionTitle, action, className }) => {
+const EmptyState = ({ icon, title, actionTitle, margin, action, className, padding }) => {
    return (
-      <WrapperBox className={className??``}>
-         <StyledEmpty>
+      <WrapperBox className={className??``} margin={margin}>
+         <StyledEmpty padding={padding}>
             {icon}
             {title ? <div className="title">{title}</div> : null}
             <div onClick={action} className="message">
-               <IoAddOutline />
+               {actionTitle && <IoAddOutline />}
                {actionTitle}
             </div>
          </StyledEmpty>
@@ -21,7 +21,7 @@ const EmptyState = ({ icon, title, actionTitle, action, className }) => {
 export default EmptyState;
 
 const StyledEmpty = styled.div`
-   padding:30px 0px;
+   padding: ${props=>props.padding?``:`30px 0px`};
    width: 100%;
    display: flex;
    flex-direction: column;

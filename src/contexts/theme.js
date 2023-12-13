@@ -50,27 +50,17 @@ export const CustomThemeContextProvider = (props) => {
       localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(lTh.dark)));
    }, [lTh.dark]);
 
-   // const config = getDesignToken({
-   //    algorithm: lTh.dark ? [darkAlgorithm] : [defaultAlgorithm],
-   //    token: {
-   //       colorPrimary: getThemeSettings(lTh.dark).mainColor,
-   //       colorBgContainer: getThemeSettings(lTh.dark).boxBackground,
-   //       colorBgElevated: getThemeSettings(lTh.dark).boxBackground,
-   //       colorBgMask: getThemeSettings(lTh.dark).maskBackground,
-   //       colorTextBase: getThemeSettings(lTh.dark).textColor,
-   //       fontSize:13,
-   //       fontFamily:getThemeSettings(lTh.dark).fontFamily,
-   //       borderRadius: getThemeSettings(lTh.dark).halfBorderRadius,
-   //       // motion:false
-   //    },
-   // })
-
    return (
       <getCustomThemeContext.Provider value={{ theme: getThemeSettings(lTh.dark), setDarkMode, darkMode:lTh.dark, loading: loading, useLoading: mainLoadH }}>
          <ConfigProvider
             locale={mnMN}
             theme={{
                algorithm: lTh.dark ? [darkAlgorithm] : [defaultAlgorithm],
+               components:{
+                  Select:{
+                     zIndexPopup:1010
+                  }
+               },
                token: {
                   colorPrimary: getThemeSettings(lTh.dark).mainColor,
                   colorBgContainer: getThemeSettings(lTh.dark).boxBackground,

@@ -12,6 +12,8 @@ import { CollectionAdd } from 'components/svgs/advanced';
 const CardHome = ({ resdata, isLoading, setSelected, render }) => {
    const navigate = useNavigate();
 
+   // console.log(resdata)
+
    return (
       <>
          <div className="header_text">

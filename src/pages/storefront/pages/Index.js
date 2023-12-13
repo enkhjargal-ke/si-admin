@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { getData } from 'utils/hooks/queriesWithTranlate';
+// import { converts } from 'utils/hooks/queriesWithTranlate';
 import Header from 'components/layouts/Header';
-import TableComponent from 'components/Table';
-import { mKey } from 'utils/config/queryKeys';
-import ModalComp from 'components/library/Modal';
+import request from 'utils/request';
+import { useQuery } from '@tanstack/react-query';
+import TableComponent from 'components/custom/Table';
+import { qKey } from 'utils/config/queryKeys';
+import { Dialog } from 'components/custom';
 import PageActions from './PageActions';
 import { BiDuplicate } from 'react-icons/bi';
 
@@ -11,7 +13,7 @@ const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const Index = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data = [] } = getData({ qKey:mKey.pages });
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) });
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
@@ -21,36 +23,33 @@ const Index = (props) => {
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
          <TableComponent
-            isLoading={isLoading}
+            loading={isLoading}
+            columns={columnDef}
+            action={handle}
             data={data}
-            TableData={Items}
-            handle={handle}
-            additionbtn={({ data }) => (
+            additionalBtn={({ data }) => (
                <div onClick={() => handle(true, 'copy', data)} className="action">
                   <BiDuplicate />
                </div>
             )}
+            // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
          />
-         <ModalComp title={props.name} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
+         <Dialog title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <PageActions handle={handle} selected={selectData} />
-         </ModalComp>
+         </Dialog>
       </>
    );
 };
 
 export default Index;
 
-const Items = {
-   columns: [
-      {
-         title: 'Хуудасны нэр',
-         dataIndex: 'name',
-         key: 'name',
-      },
-      {
-         title: 'Холбоос (slug)',
-         dataIndex: 'slug',
-         key: 'slug',
-      },
-   ],
-};
+const columnDef = [
+   {
+      header: 'Хуудасны нэр',
+      accessorKey: 'name',
+   },
+   {
+      header: 'Холбоос (slug)',
+      accessorKey: 'slug',
+   },
+];

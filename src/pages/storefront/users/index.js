@@ -1,96 +1,76 @@
-import React, { useState } from 'react'
-import Modal from "components/library/Modal"
-import Header from 'components/layouts/Header'
-import { Tag } from "antd"
+import React, { useState } from 'react';
+import Header from 'components/layouts/Header';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
-import TableComponent from 'components/Table'
-import HandleUsers from './Action'
-import InviteUser from './InviteUser'
+import { Table, TagActive, Dialog } from 'components/custom';
+import Action from './Action';
+import InviteUser from './InviteUser';
+import { qKey } from 'utils/config/queryKeys';
+import styled from 'styled-components';
 
-const initalModal = { isOpen: false, type: 'add', data: {} }
+const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const Users = (props) => {
-    const { data: rolesData } = useQuery({ queryKey: ['role'], queryFn: () => request({ mainUrl: window.urls.auth, url: `role` }) })
-    const { isLoading, data = [] } = useQuery({ queryKey: ['user'], queryFn: () => request({ mainUrl: window.urls.auth, url: `user` }) })
-    const [selectData, setSelectData] = useState(initalModal);
-    const [inviteUser, setInviteUser] = useState(initalModal);
+   const { data: rolesData } = useQuery({ queryKey: [qKey.role], queryFn: () => request({ mainUrl: window.urls.auth, url: `role` }) });
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.user], queryFn: () => request({ mainUrl: window.urls.auth, url: `user` }) });
+   const [selectData, setSelectData] = useState(initalModal);
+   const [inviteUser, setInviteUser] = useState(initalModal);
 
-    const handle = (isOpen, type, data) => {
-        setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
-    }
+   const handle = (isOpen, type, data) => {
+      setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
+   };
 
-    const handleInvite = (isOpen, type, data) => {
-        setInviteUser({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
-    }
+   const handleInvite = (isOpen, type, data) => {
+      setInviteUser({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
+   };
 
-    return (
-        <>
-            <Header title={props.name} onClick={() => handle(true, 'add', {})} />
-            <TableComponent
-                isLoading={isLoading}
-                handle={handle}
-                data={data}
-                TableData={Items}
-            />
-            <Modal
-                title="Хэрэглэгч урих"
-                open={inviteUser.isOpen}
-                width={650}
-                footer={null}
-                onCancel={() => setInviteUser({ isOpen: false })}
-            >
-                <InviteUser rolesData={rolesData} handleInvite={handleInvite} />
-            </Modal>
+   return (
+      <>
+         <Header title={props.name} onClick={() => handle(true, 'add', {})} />
+         {/* <TableComponent isLoading={isLoading} handle={handle} data={data} TableData={Items} /> */}
+         <Table loading={isLoading} action={handle} data={data} columns={ColumnDef} />
+         <Dialog title="Хэрэглэгч урих" open={inviteUser.isOpen} width={650} onCancel={() => setInviteUser({ isOpen: false })}>
+            <InviteUser rolesData={rolesData} handleInvite={handleInvite} />
+         </Dialog>
 
-            <Modal
-                title="Хэрэглэгч"
-                open={selectData.isOpen}
-                width={700}
-                onCancel={() => setSelectData({ isOpen: false })}
-            >
-                <HandleUsers rolesData={rolesData} selected={selectData} handle={handle} handleInvite={handleInvite} />
-            </Modal>
-        </>
-    )
-}
+         <Dialog title="Хэрэглэгч" open={selectData.isOpen} width={700} onCancel={() => setSelectData({ isOpen: false })}>
+            <Action rolesData={rolesData} selected={selectData} handle={handle} handleInvite={handleInvite} />
+         </Dialog>
+      </>
+   );
+};
 
-export default Users
+export default Users;
 
-const Items = {
-    columns: [
-        {
-            title: 'Нэр',
-            dataIndex: 'firstName',
-            key: 'firstName',
-        },
-        {
-            title: 'И-мэйл хаяг',
-            dataIndex: 'email',
-            key: 'email',
-        },
-        {
-            title: 'Утасны дугаар',
-            dataIndex: 'phoneNumber',
-            key: 'phoneNumber',
-        },
-        {
-            title: 'Хэрэглэгчийн төрөл',
-            dataIndex: 'roles',
-            key: 'roles',
-            render: (roles) => (
-                <span>
-                    {roles.map((item, ind) => {
-                        let color = item.name !== "web-owner" ? 'geekblue' : 'green';
-                        return (
-                            <Tag color={color} key={ind}>
-                                {item.name.toUpperCase()}
-                            </Tag>
-                        );
-                    })}
-                </span>
-            ),
-        },
-    ]
-}
+const ColumnDef = [
+   {
+      header: 'Нэр',
+      accessorKey: 'firstName',
+   },
+   {
+      header: 'И-мэйл хаяг',
+      accessorKey: 'email',
+   },
+   {
+      header: 'Утасны дугаар',
+      accessorKey: 'phoneNumber',
+   },
+   {
+      header: 'Хэрэглэгчийн төрөл',
+      accessorKey: 'roles',
+      cell: ({ getValue }) => (
+         <StyledCell>
+            {getValue()?.map((item, ind) => (
+               <TagActive isActive={item.type === 'GENERATED' ? true : false} key={ind}>
+                  {item.name.toUpperCase()}
+               </TagActive>
+            ))}
+         </StyledCell>
+      ),
+   },
+];
 
+const StyledCell = styled.div`
+   display:flex;
+   gap:8px;
+`

@@ -2,15 +2,16 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import TextInput from 'components/Inputs/TextInput';
 import styled from 'styled-components';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { actionTypes } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'utils/setErroToInput';
 import SelectComp, { Option } from 'components/Inputs/SelectInput';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 import DateInput from 'components/Inputs/DateInput';
 // import { usePages } from '../pages/Index';
-import { getData } from 'utils/hooks/queriesWithTranlate';
+import { qKey } from 'utils/config/queryKeys';
+import { converts } from 'utils/hooks/queriesWithTranlate';
 import request, { afterSuccess } from 'utils/request';
 
 const initial = { name: '', status: 'inactive', pages: ['*'], startDate: null, endDate: null };
@@ -20,7 +21,8 @@ const selectOptions = [
 ];
 
 const Action = ({ selected, handle }) => {
-   const { data: pagesData, isLoading } = getData();
+   // const { data: pagesData, isLoading } = getData({ qKey:qKey.pages });
+   const { isLoading, data : pagesData } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) });
    const { handleSubmit, control, setError, reset } = useForm({ defaultValues: initial });
    const { mutate, isLoading: submitLoad } = useMutation({
       mutationFn: (body) =>
@@ -106,10 +108,10 @@ const Action = ({ selected, handle }) => {
                maxTagCount="responsive"
                // error={errors.roleIds}
             >
-               {[{ name: 'Бүх хуудас дээр', slug: '*' }].concat(pagesData).map((el, ind) => {
+               {[{ name: 'Бүх хуудас дээр', slug: '*' }].concat(converts[qKey.pages](pagesData)).map((el, ind) => {
                   return (
-                     <Option key={ind} name={el.name} value={el.slug}>
-                        {el.name}
+                     <Option key={ind} name={el?.name} value={el?.slug}>
+                        {el?.name}
                      </Option>
                   );
                })}
@@ -125,9 +127,9 @@ const Action = ({ selected, handle }) => {
             </div>
 
             <div className="button_par">
-               <ButtonComponent loading={submitLoad} htmlType="submit" type="primary" icon={actionTypes[selected.type]?.icon}>
+               <Button loading={submitLoad} type="submit" icon={actionTypes[selected.type]?.icon}>
                   {actionTypes[selected.type]?.button_text}
-               </ButtonComponent>
+               </Button>
             </div>
          </form>
       </Container>

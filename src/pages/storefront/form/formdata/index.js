@@ -1,144 +1,155 @@
-import React, { useState } from 'react'
-import styled from 'styled-components'
-import  { StyledCard, TopBorder } from "../components/Styles"
-import List from "pages/storefront/form/formdata/ListFormdata"
+import React, { useState } from 'react';
+import styled from 'styled-components';
+import { StyledCard, TopBorder } from '../components/Styles';
+import List from 'pages/storefront/form/formdata/ListFormdata';
 // import Summary from './Summary'
-import Detail from './Detail'
+import Detail from './Detail';
 // import { PieChart } from 'react-minimal-pie-chart';
-import { Tabs } from "components/custom"
+import { Skeleton, Tabs } from 'components/custom';
 import { useParams } from 'react-router-dom';
-import { qKey } from 'utils/config/queryKeys'
+import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 
 const FormData = () => {
-  const { typeid } = useParams();
-  // const total = queryData('formdata_count', typeid)
-  const [selected, setSelected] = useState({});
-  const [ currentTab, setCurrentTab ] = useState('list');
+   const { typeid } = useParams();
+   // const total = queryData('formdata_count', typeid)
+   const [formData, setFormData] = useState(undefined);
+   const [selected, setSelected] = useState({});
+   const [currentTab, setCurrentTab] = useState('list');
 
-  const query = useQuery({
+   const query = useQuery({
       queryKey: ['formdata_count', typeid],
       queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
-  })
+   });
 
-  const { isError, isSuccess, data:formData } = useQuery({
-    queryKey: [qKey.ft, typeid],
-    queryFn: () =>
-       request({
-          mainUrl: window.urls.mainservice,
-          url: `/form?id=${typeid}`,
-          method: 'get',
-       }),
- });
+   const { isError, isLoading } = useQuery({
+      queryKey: [qKey.ft, typeid],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/form?id=${typeid}`,
+            method: 'get',
+         }),
+      onSuccess: (resdata) => {
+         setFormData(resdata);
+      },
+   });
 
-  const setSelect = (props) => {
-    setSelected(props)
-    setCurrentTab('detail')
-  }
+   const setSelect = (props) => {
+      setSelected(props);
+      setCurrentTab('detail');
+   };
 
-  if(isError) return <div>Серверийн алдаа!!!</div>
- // 2 tab tai rout iig ijil comp solidog bolgo
-  return (
-    <Container>
-      <div className='card_sector'>
-        <StyledCard className='card_parent'>
-          <TopBorder className='top_border' />
-          <div className='title'>
-            <div className='text'>{formData?._source?.title}</div>
-            <div className='count'>Оруулсан мэдээлэл / <div className='bold'> {query.data}</div></div>
-          </div>
-          <Tabs className="custom_tabs" activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
-        </StyledCard>
-        <div className='body_sector'>
-            {items.find(item=>item.key ===currentTab)?.Component({ setSelect, selected, formData, isSuccess })}
-        </div>
-      </div>
-    </Container>
-  )
-}
+   if (isError) return <div>Серверийн алдаа!!!</div>;
+   // 2 tab tai rout iig ijil comp solidog bolgo
 
-export default FormData
+   return (
+      <Container>
+         {isLoading ? (
+            <Skeleton height="500px" />
+         ) : (
+            <div className="card_sector">
+               <StyledCard className="card_parent">
+                  <TopBorder className="top_border" />
+                  <div className="title">
+                     <div className="text">{formData?._source?.title}</div>
+                     <div className="count">
+                        Оруулсан мэдээлэл / <div className="bold"> {query.data}</div>
+                     </div>
+                  </div>
+                  <Tabs className="custom_tabs" activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
+               </StyledCard>
+               <div className="body_sector">
+                  {items.find((item) => item.key === currentTab)?.Component({ setSelect, selected, formData, isSuccess: formData?._id })}
+               </div>
+            </div>
+         )}
+      </Container>
+   );
+};
 
-export const width = 700
+export default FormData;
+
+export const width = 700;
 
 const Container = styled.div`
-  padding-top:30px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  .card_sector{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width:100%;
-    max-width:${width}px;
-    gap: 15px;
-    transition: all 0.3s ease;
-    .card_parent{
-      width:100%;
-      padding-bottom:0px;
-      padding-top:15px;
-      .custom_tabs{
-        .tab_item{
-          line-height: 54px;
-        }
-      }
-      .top_border{
-        height:2px;
-      }
-      .title{
-        color: ${(props) => props.theme.textColor};
-        margin-bottom:4px;
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        font-weight: ${props=>props.theme.fontSemiBold};
-        .text{
-          font-size: ${(props) => props.theme.fs6};
-        }
-        .count{
-          display:flex;
-          gap:4px;
-          color: ${(props) => props.theme.lightTextColor};
-          font-size: ${(props) => props.theme.fs2};
-          .bold{
-            font-size: ${(props) => props.theme.fs4};
-            font-weight: ${props=>props.theme.fontSemiBold};
+   padding-top: 30px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   .card_sector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: ${width}px;
+      gap: 15px;
+      transition: all 0.3s ease;
+      .card_parent {
+         width: 100%;
+         padding-bottom: 0px;
+         padding-top: 15px;
+         .custom_tabs {
+            .tab_item {
+               line-height: 54px;
+            }
+         }
+         .top_border {
+            height: 2px;
+         }
+         .title {
             color: ${(props) => props.theme.textColor};
-          }
-        }
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: ${(props) => props.theme.fontSemiBold};
+            .text {
+               font-size: ${(props) => props.theme.fs6};
+            }
+            .count {
+               display: flex;
+               gap: 4px;
+               color: ${(props) => props.theme.lightTextColor};
+               font-size: ${(props) => props.theme.fs2};
+               .bold {
+                  font-size: ${(props) => props.theme.fs4};
+                  font-weight: ${(props) => props.theme.fontSemiBold};
+                  color: ${(props) => props.theme.textColor};
+               }
+            }
+         }
       }
-    }
-    .body_sector{
-      .select_body{
-        .chart_parent{
-          padding:25px;
-          width:300px;
-        }
+      .body_sector {
+         .select_body {
+            .chart_parent {
+               padding: 25px;
+               width: 300px;
+            }
+         }
       }
-    }
-  }
-`
+   }
+`;
 
 const items = [
-  // {
-  //   label: 'Хураангуй',
-  //   key: 'summary',
-  //   Component: (props) => <Summary {...props} />
-  // },
-  {
-    label: 'Жагсаалт',
-    key: 'list',
-    Component: (props) => <List {...props} />
-  },
-  {
-    label: 'Дэлгэрэнгүй',
-    key: 'detail',
-    disabled:true,
-    Component: (props) => <Detail {...props} />
-  },
-]
+   // {
+   //   label: 'Хураангуй',
+   //   key: 'summary',
+   //   Component: (props) => <Summary {...props} />
+   // },
+   {
+      label: 'Жагсаалт',
+      key: 'list',
+      Component: (props) => <List {...props} />,
+   },
+   {
+      label: 'Дэлгэрэнгүй',
+      key: 'detail',
+      disabled: true,
+      Component: (props) => <Detail {...props} />,
+   },
+];
 
 // const data = [
 //   { title: 'One', value: 10, color: '#E38627' },
@@ -221,7 +232,7 @@ const items = [
 //           center={[50, 50]}
 //         />;
 //       </div>
-      
+
 //     </StyledCard>
 //   )
 // }

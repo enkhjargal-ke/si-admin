@@ -116,6 +116,7 @@ export default Status;
 const Container = styled.div`
    grid-column: span 3 / auto;
    .ant-select {
+      width:100%;
       .ant-select-selector {
          font-size: 12px;
       }
@@ -130,9 +131,9 @@ const Container = styled.div`
       .select_parent {
          .item_list {
             padding-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            display:grid;
+            grid-template-columns:40% 1fr;
+            grid-gap:10px;
          }
       }
       .general_info {

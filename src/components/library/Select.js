@@ -8,6 +8,8 @@ const SelectComponent = React.forwardRef(function Search(props, ref) {
          className={props.defaultstyle ? `` : 'styled_select'}
          ref={ref}
          {...props}
+         style={{ zIndex:5 }}
+         dropdownStyle={{ zIndex: 2000000 }}
       >
          {props.children}
       </Select>

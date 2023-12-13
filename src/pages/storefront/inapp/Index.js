@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import Header from 'components/layouts/Header';
-import ModalComp from 'components/library/Modal';
 import Action from './Action';
-import { StyleStatus } from '../content/components/Status';
+// import { StyleStatus } from '../content/components/Status';
 import { useQuery } from '@tanstack/react-query';
-import TableComponent from 'components/Table';
+import { Table, TagActive, Dialog } from 'components/custom';
 import request from 'utils/request';
 import styled from 'styled-components';
 
@@ -20,85 +19,72 @@ const Index = (props) => {
    function handle(isOpen, type, data) {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
    }
-
+   // do here
    return (
       <div>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
-         <TableComponent
-            isLoading={isLoading}
+         <Table
+            loading={isLoading}
             data={(data ?? []).map((item) => ({ ...item, ...(item?.rule ?? {}) }))}
-            TableData={Items}
-            handle={handle}
+            columns={Items}
+            action={handle}
          />
-         <ModalComp title={props.name} open={selectData.isOpen} footer={null} onCancel={() => setSelectData({ isOpen: false })}>
+         <Dialog
+            title={props.name}
+            open={selectData.isOpen}
+            onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
+         >
             <Action handle={handle} selected={selectData} />
-         </ModalComp>
+         </Dialog>
       </div>
    );
 };
 
 export default Index;
 
-const Items = {
-   columns: [
-      {
-         title: 'Мэдэгдэлийн нэр',
-         dataIndex: 'name',
-      },
-      {
-         title: 'Эхлэх огноо',
-         dataIndex: 'startDate',
-         render: (item) => item?.slice(0, 10),
-      },
-      {
-         title: 'Дуусах огноо',
-         dataIndex: 'endDate',
-         render: (item) => item?.slice(0, 10),
-      },
-      {
-         title: 'Төлөв',
-         dataIndex: 'pages',
-         columnWidth:20,
-         render: (item) => {
-            if (!item) return;
-            if (item?.some((item) => item === '*')) {
-               return (
-                  <StyleStatus font={Status['active'].fontColor} border={Status['active'].border} color={Status['active'].color}>
-                     Бүх хуудас
-                  </StyleStatus>
-               );
-            }
+const Items = [
+   {
+      header: 'Мэдэгдэлийн нэр',
+      accessorKey: 'name',
+   },
+   {
+      header: 'Эхлэх огноо',
+      accessorKey: 'startDate',
+      cell: ({ getValue }) => getValue()?.slice(0, 10),
+   },
+   {
+      header: 'Дуусах огноо',
+      accessorKey: 'endDate',
+      cell: ({ getValue }) => getValue()?.slice(0, 10),
+   },
+   {
+      header: 'Төлөв',
+      accessorKey: 'pages',
+      size: 120,
+      cell: ({ getValue }) => {
+         if (!getValue()) return;
+         if (getValue()?.some((item) => item === '*')) {
             return (
-               <StyledRender>
-                  <StyleStatus
-                     className="one_line"
-                     font={Status['inactive'].fontColor}
-                     border={Status['inactive'].border}
-                     color={Status['inactive'].color}
-                  >
-                     {item?.length > 2 ? item?.slice(0, 2).join(', ') : item?.join(', ')}
-                  </StyleStatus>
-                  {item?.length > 2 && (
-                     <StyleStatus
-                        className="count"
-                        font={Status['inactive'].fontColor}
-                        border={Status['inactive'].border}
-                        color={Status['inactive'].color}
-                     >
-                        +{item.length - 2}...
-                     </StyleStatus>
-                  )}
-               </StyledRender>
+               <TagActive isActive className="one_line">Бүх хуудас</TagActive>
             );
-         },
+         }
+         return (
+            <StyledRender>
+               <TagActive className="one_line">{getValue()?.length > 2 ? getValue()?.slice(0, 2).join(', ') : getValue()?.join(', ')}</TagActive>
+               {getValue()?.length > 2 && (
+                  <TagActive className="count">+{getValue().length - 2}...</TagActive>
+               )}
+            </StyledRender>
+         );
       },
-      {
-         title: 'Төлөв',
-         dataIndex: 'status',
-         render: (item) => StatusComponent({ item }),
-      },
-   ],
-};
+   },
+   {
+      header: 'Төлөв',
+      accessorKey: 'status',
+      size: 120,
+      cell: ({ getValue }) => StatusComponent({ item: getValue() }),
+   },
+];
 
 const StyledRender = styled.div`
    .count {
@@ -106,25 +92,8 @@ const StyledRender = styled.div`
    }
 `;
 
-const Status = {
-   inactive: {
-      title: 'Идэвхгүй',
-      fontColor: '#0c75af',
-      border: '#b8e1ff',
-      color: '#eaf5ff',
-   },
-   active: {
-      title: 'Идэвхтэй',
-      fontColor: '#328048',
-      border: '#c6f0c2',
-      color: '#eafbe8',
-   },
-};
-
 const StatusComponent = ({ item }) => {
    return (
-      <StyleStatus font={Status[item].fontColor} border={Status[item].border} color={Status[item].color}>
-         {Status?.[item]?.title ?? ''}
-      </StyleStatus>
+      <TagActive isActive={item === "active"}>{item === "active"?`Идэвхтэй`:`Идэвхгүй`}</TagActive>
    );
 };

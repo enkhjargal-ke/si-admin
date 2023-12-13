@@ -1,7 +1,6 @@
 import styled from 'styled-components';
-import TextInput from 'components/Inputs/TextInput';
 import { useForm } from 'react-hook-form';
-import Button from 'components/library/Button';
+import { Button, TextInput } from 'components/custom';
 import { useMutation } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 // import SwitchInput from 'components/Inputs/SwitchInput';
@@ -104,7 +103,7 @@ const HandleCollection = ({ setModalOpen, dataSource, selected }) => {
             </div> */}
 
             <div className="button_par">
-               <Button danger={selected.type === 'delete'} loading={isLoading} htmlType="submit" type="primary">
+               <Button danger={selected.type === 'delete'} loading={isLoading} type="submit">
                   {selected.type === 'delete' ? `Устгах` : `Хадгалах`}
                </Button>
             </div>

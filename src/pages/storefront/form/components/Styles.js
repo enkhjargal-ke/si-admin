@@ -27,10 +27,6 @@ export const StyledSelectBody = styled.div`
          color: ${(props) => props.theme.lightTextColor};
          font-size: 25px;
       }
-      .ant-btn {
-         padding: 0px;
-         font-weight: ${(props) => props.theme.fontSemiBold};
-      }
       .close_button {
          all: unset;
          cursor: pointer;
@@ -40,13 +36,17 @@ export const StyledSelectBody = styled.div`
          border: 1px solid transparent;
          border-radius: 50px;
          height: 100%;
+         padding:5px;
          margin-top: 10px;
+         scale:1;
+         transition:all 0.3s ease;
          &:hover {
             border: 1px solid ${(props) => props.theme.sectionBorderColor};
          }
       }
       .hide {
          opacity: 0;
+         scale:0;
       }
       .tag_svg {
          height: 100%;

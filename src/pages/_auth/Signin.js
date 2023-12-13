@@ -6,12 +6,12 @@ import axios from 'axios';
 import { Siro } from 'components/svgs/menu'; //Signins
 import { Container, Addition } from './Style';
 import { useForm } from 'react-hook-form';
-import Button from 'components/library/Button';
+// import Button from 'components/library/Button';
 import messageAlert from 'utils/MessageAlert';
 import Confirm from './Confirm';
 import { validPhoneNum } from 'utils/setErroToInput';
-import { ButtonStyle } from 'utils/elements/Styles';
-import TextInput from 'components/Inputs/TextInput';
+// import { ButtonStyle } from 'utils/elements/Styles';
+import { TextInput, Button } from 'components/custom';
 
 const SigninPage = () => {
    const [openModal, setOpenModal] = useState(false);
@@ -109,7 +109,7 @@ const SigninPage = () => {
                   /> */}
                   
                   <Text><Link to="/changepassword">Нууц үг мартсан</Link></Text>
-                  <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">
+                  <Button sizes="lg" fullradius loading={loading} type="submit" width="100%">
                      Нэвтрэх
                   </Button>
                </form>
@@ -117,9 +117,9 @@ const SigninPage = () => {
                   <div className="line_par">
                      <div className="line_text">Эсвэл</div>
                   </div>
-                  <ButtonStyle uppercase secondary onClick={() => navigate('/signup')} style={{ width: `100%` }}>
+                  <Button sizes="lg" fullradius variant='default' onClick={() => navigate('/signup')} width="100%">
                      Бүртгүүлэх
-                  </ButtonStyle>
+                  </Button>
                </Addition>
             </div>
          </MiddleBody>
@@ -133,14 +133,6 @@ const MiddleBody = styled.div`
    width: 420px !important;
    justify-content: space-between;
    gap: 20px !important;
-   // .left_par{
-   //     padding:70px;
-   //     flex:1;
-   //     // border-right:1px solid ${(props) => props.theme.sectionBorderColor};
-   //     svg{
-   //         fill:${(props) => props.theme.mainColor};
-   //     }
-   // }
    .input_body {
       // width:420px !important;
       width: 100%;
@@ -160,13 +152,13 @@ const Text = styled.div`
 `;
 export async function confirmHandle(auth, navigate, userInfo) {
    try {
-      const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo.username });
+      const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '' });
       // batalgaajuulah code ilgeegdsen ued
       try {
          messageAlert(confirm.data.data);
-         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo.username, code: '000000' });
+         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo?.username?.toString()??'', code: '000000' });
          try {
-            const { success, message } = await auth.signIn(userInfo.username, userInfo.password);
+            const { success, message } = await auth.signIn(userInfo?.username?.toString()??'', userInfo.password);
             if (success) {
                messageAlert('Амжилттай нэвтэрлээ');
                navigate('/');

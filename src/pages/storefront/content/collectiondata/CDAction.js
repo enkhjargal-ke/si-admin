@@ -9,36 +9,19 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { HiCheck, HiOutlineLockClosed } from 'react-icons/hi';
 import { useGetCT } from 'utils/hooks/useQueries';
-import { HtmlToText } from 'utils/CellRenders';
-import CD from 'pages/storefront/content/components/assets/CD';
-import Button from 'components/library/Button';
+import CD, { ttypes, _blank, addType } from 'pages/storefront/content/components/assets/CD';
+import { Button } from 'components/custom';
 import { saveType, saveTypeAsset } from 'utils/config/enums';
 import { useForm } from 'react-hook-form';
 import Status from './Status';
 
 //** 1. state changes sonsdogoo boliul, 2. 1egneend oruul, 3. medeelel hadgalaad neeltteigeer ni butsdag bol
 
-const _blank = ['', null, 'null', undefined, 'undefined'];
-
-const addType = (data, field, state) => {
-   let obj = {};
-   const found = data?._source?.fields?.find((item) => item.key === field);
-   if (found?.type === 'richtext') {
-      obj['text'] = HtmlToText(state[field]);
-   }
-   if(found?.type === 'float'){
-      obj['text'] = state[field]?.toString()
-   }
-
-   return { ...found, value: { [found?.type]: state[field], ...obj } };
-};
-
 const CDAction = () => {
    const navigate = useNavigate();
    const { handle, typeid } = useParams();
    const isNew = handle === 'new'
    const [ seo, setSeo ] = useState({ title:null, description:null, media:null })
-   
    // const [ fxHead, setFxHead ] = useState(false)
    const { register, watch, formState: { errors }, setValue, reset } = useForm();
 
@@ -47,6 +30,7 @@ const CDAction = () => {
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
          request({
+            // headerBody: { lang: getDefaultLang() },
             mainUrl: window.urls.mainservice,
             url: `/collection/cd/${!isNew ? `updateCd` : `createCd`}`,
             body: body,
@@ -83,7 +67,14 @@ const CDAction = () => {
          setSeo(prev=>({ ...prev, ...seoObj }))
       }
       let object = final;
-      collectiondata?._source?.data?.filter(items=>!!Object.keys(final).find(item=>item === items.key))?.forEach((el) => (object[el.key] = el.value[el.type]));
+      collectiondata?._source?.data?.filter(items=>!!Object.keys(final).find(item=>item === items.key))?.forEach((el) => {
+         if(ttypes.includes(el.type)){
+            // object[el.key] = el.value[el.type]?.[getDefaultLang()]
+            object[el.key] = el.value[el.type]
+         }else{
+            object[el.key] = el.value[el.type]
+         }
+      });
       reset(object);
    },[isSuccess])
 
@@ -124,7 +115,9 @@ const CDAction = () => {
       setValue(name, type === 'date' ? data?.$d : data);
    };
 
+
    // console.log(state, "------>")
+
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
    return (
       <Container>
@@ -148,7 +141,7 @@ const CDAction = () => {
                            :{color:`#328048`, borderColor:`#c6f0c2`, backgroundColor:`#eafbe8`}
                         }
                         loading={isLoading}
-                        ghost
+                        // ghost
                      >
                         {saveTypeAsset?.[collectiondata?._source?.status]?.statusText}
                      </Button>

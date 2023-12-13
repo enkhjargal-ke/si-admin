@@ -3,7 +3,7 @@ import { Outlet, useNavigate, useParams, useLocation, useOutletContext } from 'r
 import styled from 'styled-components';
 import { Form } from 'components/svgs/menu';
 import { BsArrowLeft } from 'react-icons/bs';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 import { useGetCT, useGetFT } from 'utils/hooks/useQueries';
 import { SlArrowRight } from 'react-icons/sl';
 
@@ -66,8 +66,8 @@ const ContentWrapper = ({ assets }) => {
             {isForm ? 
              <div className='form_menu'>
                {pathname.includes('formdata')
-               ? <ButtonComponent onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)} type="default" className="action_item"><BsArrowLeft /> Форм удирдах</ButtonComponent>
-               : <ButtonComponent onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/formdata/${typeid}`)} type="default" className="action_item"><Form />Мэдээлэл харах</ButtonComponent>
+               ? <Button onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)} variant="default" className="action_item"><BsArrowLeft /> Форм удирдах</Button>
+               : <Button onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/formdata/${typeid}`)} variant="default" className="action_item"><Form />Мэдээлэл харах</Button>
                }
             </div> : null
             }
@@ -81,14 +81,16 @@ export default ContentWrapper;
 
 const StyledContent = styled.div`
    height: calc(100% - ${(props) => props.theme.routeHeader}px);
+   // overflow-x:clip;
    .route_header {
       // padding-top: 24px;
       // padding-bottom: 20px;
-      width:100%;
+      // width:calc(100% + ${props=>props.theme.routeHeader}px);
       height: ${(props) => props.theme.routeHeader}px;
       display: flex;
       align-items: center;
       gap: 12px;
+      background-color: ${(props) => props.theme.bodyBackground};
       color: ${(props) => props.theme.lightTextColor};
       .item {
          user-select: none;

@@ -4,8 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Container } from './Style';
 import SetErrorToInput, { validPhoneNum } from 'utils/setErroToInput';
 import messageAlert from 'utils/MessageAlert';
-import { TextInput } from 'components/custom';
-import Button from 'components/library/Button';
+import { TextInput, Button } from 'components/custom';
 import styled from 'styled-components';
 import axios from 'axios';
 
@@ -110,7 +109,7 @@ const EnterNewPassword = ({ current }) => {
             }}
             placeholder="Нууц үг давтах"
          />
-         <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">
+         <Button fullradius sizes="lg" loading={loading} type="submit" width="100%">
             Шинэ нууц үгээ оруулах
          </Button>
       </form>
@@ -157,7 +156,7 @@ const SendCode = ({ setCurrent }) => {
             placeholder="Утасны дугаар"
          />
 
-         <Button size="large" loading={loading} htmlType="submit" style={{ width: `100%` }} type="primary">
+         <Button fullradius size="lg" loading={loading} type="submit" width="100%">
             Нэг удаагийн код авах
          </Button>
       </form>

@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 // import MediaIndex from 'pages/media/MediaIndex';
 import MediaIndex from 'siro-media-library';
 import CkEditor from 'components/CkEditor';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 import { BsImage } from 'react-icons/bs';
 // import { Drawer } from 'antd';
 
@@ -27,16 +27,25 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName,
    return (
       <Container {...props}>
          <LabelStyle className={labelClassName}>
-            {label??<div />}
-            <div className="ck_header">
-               <ButtonComponent type="text" size="small" onClick={() => setMediaOpen(true)}>
-                   <div className='button_div'><BsImage /> Зураг оруулах</div> 
-               </ButtonComponent>
+            <div className="label">
+               {label} {props?.action}
             </div>
+            {/* {label ?? <div />} */}
+            {props.isHide ? null : (
+               <div className="ck_header">
+                  <Button icon={<BsImage />} type="text" sizes="sm" onClick={() => setMediaOpen(true)}>
+                     Зураг оруулах
+                  </Button>
+               </div>
+            )}
          </LabelStyle>
-       
-         <CkEditor value={value} setChange={setChange} name={name} width={width} />
-         <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+
+         {props?.isHide ? null : (
+            <>
+               <CkEditor pholder={props.pholder} value={value} setChange={setChange} name={name} width={width} />
+               <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+            </>
+         )}
       </Container>
    );
 };
@@ -44,30 +53,33 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName,
 export default RichText;
 
 export const LabelStyle = styled.div`
-   color: ${(props) => props.theme.lightTextColor};
-   // font-weight:  ${props=>props.theme.fontSemiBold};
-   font-size:  ${props=>props.theme.fs2};
+   color: ${(props) => props.witherror ? props.theme.dangerColor : props.theme.lightTextColor};
+   font-size: ${(props) => props.theme.fs2};
    margin-bottom: 10px;
    display: flex;
    align-items: center;
    justify-content: space-between;
+   .label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+   }
    .ck_header {
-        margin-bottom: 4px;
-        button{
-         border:1px solid ${(props) => props.theme.borderColor};
-        }
-        .button_div{
-            color: ${(props) => props.theme.mainColor};
-            display:flex;
-            align-items:center;
-            gap:10px;
-            font-size:11px;
+      margin-bottom: 4px;
+      button {
+         height: 24px;
+         font-size: 10px;
+         padding: 0px 10px;
+         border: 1px solid ${(props) => props.theme.borderColor};
+         svg {
+            width: 11px;
          }
+      }
    }
 `;
 
 const Container = styled.div`
-   position:relative;
+   position: relative;
    width: 100%;
    .ql-container {
       border-bottom-left-radius: 0.5em;
@@ -81,7 +93,7 @@ const Container = styled.div`
       border-top-right-radius: ${(props) => props.theme.halfBorderRadius};
    }
    .ck-editor__editable_inline {
-      ul{
+      ul {
          padding: 0 30px !important;
       }
    }

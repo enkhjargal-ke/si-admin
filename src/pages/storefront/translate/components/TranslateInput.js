@@ -1,23 +1,34 @@
 import React, { useState, useRef, useMemo } from 'react';
 import styled from 'styled-components';
 import { PiTranslate } from 'react-icons/pi';
+import { getDefaultLang } from 'utils/request';
+import axios from 'axios';
+import { Loading } from 'components/custom';
 import useClickInside from 'utils/hooks/useClickInside';
-// import RichText from 'pages/storefront/content/components/RichText';
+import RichText from 'pages/storefront/content/components/RichText';
+import MediaIndex from 'siro-media-library';
 // import { TextInput } from 'components/custom'
 
-const TranslateInput = ({ Content }) => {
+const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => {
    const boxref = useRef();
    const [active, setActive] = useState(false);
    useClickInside(boxref, (e) => setActive(e));
 
    return (
-      <Container ref={boxref} active={active}>
-         <Content active={active} />
+      <Container ref={boxref} active={active} value={(props.value === '' || props.value === "null" || !props.value) ? null : props.value?.slice(0, 60)} pholder={props.pholder}>
+         {mutateLoading && active && <Loading load={true} inside />}
+         <Content active={active} {...props} />
          <div data-state={active ? `active` : ``} className="action_parent">
-            <div className="auto_translate">
-               <PiTranslate /> Авто орчуулга
+            {props.disabled ? (
+               <div />
+            ) : (
+               <div onClick={() => rowSaveAction('auto')} className="auto_translate">
+                  <PiTranslate /> Авто орчуулга
+               </div>
+            )}
+            <div onClick={() => rowSaveAction('manual')} className="auto_translate">
+               Хадгалах
             </div>
-            <div className="auto_translate">Хадгалах</div>
          </div>
       </Container>
    );
@@ -28,16 +39,16 @@ export default TranslateInput;
 const Container = styled.div`
    position: relative;
    &::before {
-      content: 'sdjkhgsjkhdghjksdghjksdjgh sjkdg hjksdghjk sjhdkg jhksdhjgk s dgkjhsd kjhghjkg sdk glhsdlkhg lkdd';
+      content: '${(props) => props.value ?? props.pholder ?? ``}';
       position: absolute;
       top: 50%;
       left: 12px;
       text-overflow: ellipsis;
       white-space: nowrap;
-      color: ${(props) => props.theme.lightTextColor};
+      color: ${(props) => (props.value ? props.theme.textColor : props.theme.lightTextColor)};
       font-size: ${(props) => props.theme.fs};
+      opacity: ${(props) => (props.value ? `1` : ` 0.4`)};
       overflow: hidden;
-      opacity: 0.6;
       width: 90%;
       max-width: 90%;
       height: 100%;
@@ -68,6 +79,7 @@ const Container = styled.div`
          padding: 3px 10px;
          color: ${(props) => props.theme.mainColor};
          cursor: pointer;
+         background-color: ${({ theme }) => (theme.isDark ? theme.bgHover : theme.boxBackground)};
          svg {
             font-size: 14px;
          }
@@ -76,13 +88,13 @@ const Container = styled.div`
          }
       }
       &[data-state='active'] {
-         height: 40px;
+         height: 46px;
          opacity: 1;
       }
    }
 `;
 
-export const TextInput = ({ active }) => {
+export const TextInput = ({ active, pholder, value, onChange }) => {
    const inpref = useRef();
 
    useMemo(() => {
@@ -98,28 +110,14 @@ export const TextInput = ({ active }) => {
    return (
       <StyledTextArea
          ref={inpref}
+         value={value ?? ''}
+         onChange={(e) => onChange(e.target.value)}
          datastate={active ? `active` : ``}
          rows="1"
-         placeholder="fffsd gsdm,gn hsjdgh jsdgh jksdgh jksdgh jksdgh jksdgh jksdghjk sdhgjks dhgjks hgdj"
+         placeholder={pholder ?? ''}
       />
    );
 };
-
-const StyledPlaceValue = styled.div`
-   width: 100%;
-   height: 45px;
-   padding: 10px 17px;
-   display: flex;
-   cursor: text;
-   align-items: center;
-   z-index: 0;
-   position: relative;
-   max-width: 95%;
-   opacity: 0.7;
-   color: ${(props) => props.theme.lightTextColor};
-   font-size: ${(props) => props.theme.fs};
-`;
-
 
 const StyledTextArea = styled.textarea`
    width: 100%;
@@ -133,6 +131,8 @@ const StyledTextArea = styled.textarea`
    resize: none;
    padding: 0px 17px;
    outline: 1px solid ${(props) => props.theme.borderColor};
+   background-color: ${({ theme }) => (theme.isDark ? theme.inputBackground : theme.boxBackground)};
+   color: ${(props) => props.theme.textColor};
    &:focus {
       outline: 1px solid ${(props) => props.theme.mainColor};
    }
@@ -154,8 +154,114 @@ const StyledTextArea = styled.textarea`
          : ``}
 `;
 
-export const RichTextEditor = () => {
-   return <StyledRichText></StyledRichText>;
+export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) =>{
+   const [mediaOpen, setMediaOpen] = useState(false)
+
+   function selectImage(data){
+      rowSaveAction(data)
+      setMediaOpen(false)
+   }
+
+   return(
+      <StyledImage padding={padding}>
+         {mutateLoading && <Loading load={true} inside />}
+         <img onClick={()=>setMediaOpen(true)} src={url &&url !==''?url:`/assets/images/placeholder.jpeg`} alt='url' />
+         <MediaIndex 
+            setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} 
+         />
+      </StyledImage>
+   )
+}
+
+const StyledImage = styled.div`
+   position:relative;
+   padding:${props=>props.padding??`0px 0px`};
+   img{
+      cursor:pointer;
+      width:36px;
+      height:36px;
+      object-fit:cover;
+      border-radius:50%;
+   }
+`
+
+// export const ImageInput = ({ active, pholder, value, onChange }) => {
+//    const [mediaOpen, setMediaOpen] = useState(false);
+//    // const [image, setImage] = useState({});
+
+//    if (!active) {
+//       return <StyledPlaceValue />;
+//    }
+
+//    function selectImage(data){
+//       // setImage(data)
+//       // onChange(data)
+//       setMediaOpen(false)
+//    }
+
+//    return (
+//       <StyledMedia>
+//          <MediaIndex 
+//             setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} 
+//          />
+//       </StyledMedia>
+//    );
+// };
+
+// const StyledMedia = styled.div``;
+
+export const RichTextEditor = ({ active, value, onChange }) => {
+   if (!active) {
+      return <StyledPlaceValue />;
+   }
+
+   return (
+      <StyledRichText>
+         <RichText
+            setChange={(_, value) => onChange(value)}
+            value={value}
+            width="200px"
+            // className="custom_richtext"
+            labelClassName="custom_l"
+         />
+      </StyledRichText>
+   );
 };
 
 const StyledRichText = styled.div``;
+
+const StyledPlaceValue = styled.div`
+   width: 100%;
+   height: 45px;
+   padding: 10px 17px;
+   display: flex;
+   cursor: text;
+   align-items: center;
+   z-index: 0;
+   position: relative;
+   max-width: 95%;
+   opacity: 0.7;
+   color: ${(props) => props.theme.lightTextColor};
+   font-size: ${(props) => props.theme.fs};
+`;
+
+// eniig neg gazraas av
+export async function autoTranslate(value, search, setAutoLoading) {
+   setAutoLoading(true);
+   const options = {
+      method: 'POST',
+      url: 'https://deep-translate1.p.rapidapi.com/language/translate/v2',
+      headers: {
+         'X-RapidAPI-Key': '07eaf9cee6mshce233c759cba485p1505cajsn82379565d005',
+         'X-RapidAPI-Host': 'deep-translate1.p.rapidapi.com',
+      },
+      data: {
+         q: { value },
+         source: getDefaultLang(),
+         target: search.secLang,
+      },
+   };
+
+   const resdata = await axios.request(options);
+   return resdata?.data?.data?.translations?.translatedText?.at(0) ?? '';
+}

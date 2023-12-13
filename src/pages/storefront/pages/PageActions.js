@@ -1,15 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
-import request, { afterSuccess } from 'utils/request';
+import request, { afterSuccess, getDefaultLang } from 'utils/request';
 import React, { useEffect } from 'react';
 import DeleteContent from 'components/DeleteContent';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'utils/setErroToInput';
 import styled from 'styled-components';
-import ButtonComponent from 'components/library/Button';
+import { Button } from 'components/custom';
 import { BiDuplicate } from 'react-icons/bi';
 import TextInput from 'components/Inputs/TextInput';
 import { actionTypes } from 'utils/config/enums';
-import { mKey } from 'utils/config/queryKeys';
+import { qKey } from 'utils/config/queryKeys';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
 const type = {
@@ -21,16 +21,28 @@ const type = {
    },
 };
 
-const initial = { name: '', slug: '', title: '', description: '', media: {} };
+const initial = { name: '', slug: '', seoTitle: '', seoDescription: '', seoMedia: {} };
 
 const PageActions = ({ handle, selected }) => {
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
-            url: `page/${selected.type === 'copy' ? `` : selected.data.id ?? ``}`,
+            headerBody: { lang: getDefaultLang() },
+            url: `page${selected.type === 'copy' ? `` : selected.data.id ? `/${selected.data.id}` : ``}`,
             method: type[selected.type]?.method,
             body: body,
          }),
+      onSuccess: (resdata) => {
+         afterSuccess({
+            id: qKey.pages,
+            resdata: resdata,
+            type: selected.type === 'copy' ? `add` : selected.type,
+            dataid: selected?.data?.id,
+         });
+         handle(false);
+         reset(initial);
+      },
+      onError: (err) => SetErrorToInput(err, setError),
    });
 
    const { handleSubmit, control, watch, setError, reset, setValue } = useForm({ defaultValues: initial });
@@ -39,53 +51,35 @@ const PageActions = ({ handle, selected }) => {
 
    useEffect(() => {
       // daraa ene seo g zas media ntr tei ni`
-      const setReset = { ...selected.data, ...selected.data.seo, media:{ url:selected.data.seo?.media }}
+
+      const setReset = { ...selected.data, seoMedia: { url: selected.data.seoMedia } };
       if (selected.type === 'copy') {
          reset({ ...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
       } else {
-         reset({ ...setReset, ...selected.data.seo, media:{ url:selected.data.seo?.media }});
+         reset(setReset);
       }
    }, []);
 
    const submitHandle = (data) => {
-      let body = data
-         ? { name: data.name, slug: data.slug, seo: { title: data.title, description: data.description, media: data?.media?.url ?? null } }
-         : {};
-
+      let body = { ...data, seoMedia:data.seoMedia?.url }
       if (selected.type === 'copy') {
          body = { ...selected.data, ...body };
       }
-
-      mutate(body, {
-         onSuccess: (resdata) => {
-            afterSuccess({
-               id: mKey.pages,
-               resdata: resdata,
-               type: selected.type === 'copy' ? `add` : selected.type,
-               dataid: selected?.data?.id,
-            });
-            handle(false);
-            reset(initial);
-         },
-         onError: (err) => SetErrorToInput(err, setError),
-      });
+      mutate(body);
    };
 
    if (selected.type === 'delete') {
-      return <DeleteContent modal={handle} handle={submitHandle} />;
+      return <DeleteContent isLoading={isLoading} modal={handle} handle={submitHandle} />;
    }
 
-   // const onChange = (name, data) => {
-   //    if(name === "media") return  setValue(name, data);
-   //    setValue(name, data);
-
-   //    if (typeof name === 'object' && name.name === 'name') {
-   //       setValue('slug', `/${name.target.value}`);
-   //       setValue('title', name.target.value);
-   //    } else {
-   //       setValue(name, data);
-   //    }
-   // };
+   const onChange = (name, value) => {
+      // if(name === "media") return  setValue(name, data);
+      setValue(name, value);
+      if (name === 'name') {
+         setValue('slug', `/${value}`);
+         setValue('seoTitle', value);
+      } 
+   };
 
    return (
       <>
@@ -94,6 +88,7 @@ const PageActions = ({ handle, selected }) => {
                <BiDuplicate /> {selected.data.name}
             </CopyStyle>
          )}
+
          <SettingComp>
             <form id="form-id" onSubmit={handleSubmit(submitHandle)} className="handle_body">
                <TextInput
@@ -102,6 +97,7 @@ const PageActions = ({ handle, selected }) => {
                   control={control}
                   rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
                   // onChange={(e) => onChange({ ...e, name: 'name' })}
+                  onChange={(value)=>onChange('name', value)}
                   placeholder="Хуудасны нэр"
                />
                <TextInput
@@ -117,27 +113,32 @@ const PageActions = ({ handle, selected }) => {
                <div className="row">
                   <TextInput
                      // label="Хуудасны нэр"
-                     name="title"
+                     name="seoTitle"
                      control={control}
                      rules={{ required: false }}
                      placeholder="Гарчиг"
                   />
                   <TextInput
                      // label="Холбоос (URL)"
-                     name="description"
+                     name="seoDescription"
                      control={control}
                      rules={{ required: false }}
                      placeholder="Тайлбар"
                   />
                </div>
                <div className="image_sector">
-                  <MediaInp register={{ name: 'media' }} width={'100%'} value={info.media} onChange={(name, data)=>setValue(name, data)} />
+                  <MediaInp
+                     register={{ name: 'seoMedia' }}
+                     width={'100%'}
+                     value={info.seoMedia}
+                     onChange={(name, data) => setValue(name, data)}
+                  />
                </div>
             </div>
             <div className="button_par">
-               <ButtonComponent form="form-id" loading={isLoading} htmlType="submit" type="primary" icon={type[selected.type]?.icon}>
+               <Button form="form-id" loading={isLoading} type="submit" icon={type[selected.type]?.icon}>
                   {type[selected.type]?.button_text}
-               </ButtonComponent>
+               </Button>
             </div>
          </SettingComp>
       </>
@@ -157,7 +158,7 @@ const CopyStyle = styled.div`
    border-radius: 5px;
    width: fit-content;
    font-size: 11px;
-   font-weight:  ${props=>props.theme.fontBold};
+   font-weight: ${(props) => props.theme.fontBold};
    svg {
       font-size: 16px;
    }
@@ -179,7 +180,7 @@ const SettingComp = styled.div`
          padding: 2px 12px;
          border-radius: 10px;
          font-size: 12px;
-         font-weight:  ${props=>props.theme.fontSemiBold};
+         font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .row {
          display: flex;
@@ -198,7 +199,7 @@ const SettingComp = styled.div`
       display: flex;
       justify-content: flex-end;
       gap: 15px;
-      padding-top:6px;
+      padding-top: 6px;
       button {
          display: flex;
          align-items: center;

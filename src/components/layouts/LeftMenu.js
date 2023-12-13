@@ -3,14 +3,13 @@ import styled from 'styled-components';
 import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { getWeb, getWebList } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-import ButtonComponent from 'components/library/Button';
 import { useAuth } from 'contexts/useAuth';
 import { Star } from 'components/svgs/menu';
 import SubMenu from './SubMenu';
 // import useSearchParams from 'utils/hooks/CustomSearchParams';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 import WebList from './components/WebList';
-import { Skeleton, Popover } from 'components/custom';
+import { Skeleton, Popover, Button } from 'components/custom';
 import UserPopUp from './components/UserPopup';
 import NameLetter from './components/NameLetter';
 
@@ -22,6 +21,10 @@ const LeftMenu = ({ menuData, hideMenu }) => {
    const { data:webData, isLoading } = getWeb({ storeid });
    const { data: webs = [] } = getWebList();
 
+   // if(isError){
+   //    navigate('/')
+   // }
+
    return (
       <Container hidden={hideMenu}>
          <div className="left_menu">
@@ -31,7 +34,7 @@ const LeftMenu = ({ menuData, hideMenu }) => {
                </div>
                <Popover align="start" side="right" sideOffset={10} content={<WebList navigate={navigate} data={webs} selected={webData} />}>
                   <div className="webselect">
-                     {isLoading ? <Skeleton width="80px" height="18px" /> : webData.name}
+                     {isLoading ? <Skeleton width="80px" height="18px" /> : webData?.name}
                      <MdKeyboardArrowDown />
                   </div>
                </Popover>
@@ -65,9 +68,9 @@ const LeftMenu = ({ menuData, hideMenu }) => {
                      <Star />
                      <span className="one_line">{webData?.plan?.name}</span>
                   </div>
-                  <ButtonComponent onClick={() => navigate(`/plan?webid=${storeid}&type=redirect`)} size="small">
+                  <Button onClick={() => navigate(`/plan?webid=${storeid}&type=redirect`)} sizes="sm">
                      Багц
-                  </ButtonComponent>
+                  </Button>
                </div>
             </div>
          </div>
@@ -97,7 +100,7 @@ const MenuItems = ({ Data, storeid, pathname }) => {
    return (
       <StyledMenu isActive={isActive && !!withChild}>
          <NavLink
-            to={`/webspaces/${storeid}/${Data.path.replace('/*', '')}`}
+            to={`/webspaces/${storeid}/${Data?.path.replace('/*', '')}`}
             className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
             ref={navRef}
             onClick={() => navClick()}
@@ -105,7 +108,7 @@ const MenuItems = ({ Data, storeid, pathname }) => {
             end={false}
          >
             <Data.icon className="basic_icon" />
-            <span className="text">{Data.name}</span>
+            <span className="text">{Data?.name}</span>
             {withChild && (
                <div className="arrow_icon">
                   <MdOutlineKeyboardArrowRight />
@@ -289,13 +292,6 @@ const Container = styled.nav`
 
          .plans {
             justify-content: space-between;
-            .ant-btn {
-               padding: 0px 12px;
-               height: 30px;
-               font-size: ${(props) => props.theme.fs};
-               font-weight: ${(props) => props.theme.fontSemiBold};
-               letter-spacing: 0.5px;
-            }
             .info {
                display: flex;
                align-items: center;

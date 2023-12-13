@@ -1,36 +1,69 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+// import { useParams } from 'react-router-dom';
 import Header from 'components/layouts/Header';
-// import TextInput from 'components/Inputs/TextInput';
-import RichText from '../content/components/RichText';
-import { useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
+// import { useQuery } from '@tanstack/react-query';
+// import request from 'utils/request';
 import SelectWithIcon from 'components/SelectWithIcon';
-import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, Variants, ShowUnit } from './components';
+import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, VariantOptions, Variants, Properties, MainDescription } from './container';
 import { columns } from '../form/components/SelectItems';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { SlArrowDown } from 'react-icons/sl';
 import { TooltipWithTrigger, TextInput } from 'components/custom';
-import MediaInp from '../content/components/MediaInp';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
+import ImagesAction from './container/ImagesAction';
 
-const initial = { title: '', ribbon: '', image: null, description: '', price: '', discount: '', vtype: 'publish', category: '' };
+// {
+//    "name": "string",
+//    "description": "string",
+//    "sort": 0
+// }
+
+const initial = {
+   name: '',
+   description: '',
+   additionalDescs: [],
+   image: null,
+   images: [],
+   isPublished:true,
+   variants: [],
+
+   metaTitle: '',
+   metaDescription: '',
+   metaImage: '',
+
+   // price: '',
+   // discount: '',
+   // vtype: 'publish',
+   // category: '',
+};
+
+// "optionlist": {
+//    "color": [
+//        "black",
+//        "brown"
+//    ],
+//    "soize": [
+//        "42",
+//        "43",
+//        "44"
+//    ]
+// }
 
 const ProductAction = () => {
-   const { typeid } = useParams();
-   const isNew = typeid === 'new';
-   const { setValue, watch, control, reset } = useForm({ mode: 'onChange', defaultValues: initial });
+   // const { typeid } = useParams();
+   // const isNew = typeid === 'new';
+   const { setValue, watch, control, handleSubmit, setError, clearErrors, formState: { errors } } = useForm({ mode: 'onChange', defaultValues: initial });
 
-   useQuery({
-      enabled: !!typeid && !isNew,
-      queryKey: ['products', typeid],
-      queryFn: () => request({ mainUrl: `https://fakestoreapi.com/products/${typeid}` }),
-      onSuccess: (resdata) => {
-         reset({ ...resdata, image: { url: resdata.image }, vtype: 'publish' });
-      },
-   });
+   // useQuery({
+   //    enabled: !!typeid && !isNew,
+   //    queryKey: ['products', typeid],
+   //    queryFn: () => request({ mainUrl: `https://fakestoreapi.com/products/${typeid}` }),
+   //    onSuccess: (resdata) => {
+   //       reset({ ...resdata, image: { url: resdata.image }, vtype: 'publish' });
+   //    },
+   // });
 
    const product = watch();
 
@@ -39,14 +72,49 @@ const ProductAction = () => {
    };
 
    const onChange = (name, value) => {
+      clearErrors()
+      if (name === 'description') {
+         setValue(name, value);
+         if (product.metaDescription === '') {
+            // submit deer convert hii
+            setValue('metaDescription', value);
+         }
+         return;
+      }
       setValue(name, value);
    };
 
+   const VariantsWithOption = useMemo(() => {
+      return product.variants?.filter((item) => Boolean(item.options));
+   }, [product.variants]);
+
+   const onSubmit = (data) =>{
+      if(!data.image){
+         setError('image', { message:'Үндсэн зурагаа оруулна уу' })
+         return
+      }
+      
+      // console.log(data, "--------->")
+      // console.log(event, "--event >>>>>>>>>>")
+      // event.stopPropagation();
+      // event.isPropagationStopped();
+   }
+
+   // console.log(product)
+  
    return (
-      <StyledAction>
+      <StyledAction 
+      onSubmit={e=>{
+         // e.preventDefault();
+         e.stopPropagation();
+         handleSubmit(onSubmit)(e);
+      }}
+      // onSubmit={stopPropagate(handleSubmit(onSubmit))}
+      >
          <Header
             // backAction={()=>Actions()}
             className="header_v2"
+            htmlType="submit"
             title="Бүтээгдэхүүн үүсгэх"
             onClick={() => Actions()}
             btntext="Хадгалах"
@@ -54,20 +122,21 @@ const ProductAction = () => {
          <div className="parent">
             <div className="main_sectors">
                <WrapperBox padding="0px" className="wrap_box">
-                  <div className="wrappers bottom_0">
+                  <div className="wrappers ">
                      <div className="row">
                         <TextInput
                            control={control}
-                           name='title'
+                           onChange={(value) => setValue('metaTitle', value)}
+                           name="name"
                            rules={{ required: 'Бүтээгдэхүүний нэр' }}
                            label="Бүтээгдэхүүний нэр"
                            placeholder="Нэр нэмэх"
                         />
-                        <TextInput
+                        {/* <TextInput
                            control={control}
-                           name='ribbon'
+                           name="ribbon"
                            rules={{ required: false }}
-                           label="Туузан чимэглэл"
+                           label="Tag"
                            placeholder="Шинэ"
                            tooltip={
                               <div>
@@ -75,40 +144,17 @@ const ProductAction = () => {
                                  <img src="/assets/images/ribbon.png" alt="place" />{' '}
                               </div>
                            }
-                        />
+                        /> */}
                      </div>
-                     <RichText
-                        width="200px"
-                        value={product.description}
-                        name="description"
-                        setChange={onChange}
-                        label="Бүтээгдэхүүний тайлбар"
-                     />
+                     <MainDescription value={product?.description} onChange={onChange} />
                   </div>
-                  <AdditionalInfo />
                </WrapperBox>
+
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Зураг</CardTitle>
-                  <div className="wrappers">
-                     <div className="rows">
-                        <MediaInp
-                           width="100%"
-                           onChange={onChange}
-                           value={product.image}
-                           register={{ name: 'image' }}
-                           label="Үндсэн зураг"
-                        />
-                        <MediaInp
-                           width="100%"
-                           onChange={onChange}
-                           value={product.image}
-                           register={{ name: 'image' }}
-                           label="Нэмэлт зураг"
-                        />
-                     </div>
-                  </div>
+                  <ImagesAction {...{ product, setValue, onChange, errors }} />
                </WrapperBox>
-               <WrapperBox padding="0px" className="wrap_box">
+               {/* <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
                      <div className="rows">
@@ -124,13 +170,23 @@ const ProductAction = () => {
                      </div>
                      <ShowUnit price={product.price} />
                   </div>
-               </WrapperBox>
+               </WrapperBox> */}
                <WrapperBox padding="0px" className="wrap_box">
-                  <Variants />
+                  <Properties />
+                  <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
                </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
-                  <CardTitle>Хайлтын төлөв</CardTitle>
+                  <VariantOptions {...{ setValue, product }} variantData={VariantsWithOption} />
+               </WrapperBox>
+
+               {VariantsWithOption?.length > 0 && (
+                  <WrapperBox padding="0px" className="wrap_box">
+                     <Variants setValue={setValue} data={VariantsWithOption} />
+                  </WrapperBox>
+               )}
+
+               <WrapperBox padding="0px" className="wrap_box">
                   <div className="wrappers">
                      <SEO product={product} />
                   </div>
@@ -144,18 +200,18 @@ const ProductAction = () => {
                   </CardTitle>
                   <div className="wrappers">
                      <SelectWithIcon
-                        defaultValues={product.vtype}
-                        value={product.vtype}
-                        trigger={<VTypeButton type={product.vtype} />}
-                        onValueChange={(value) => onChange('vtype', value)}
+                        value={product.isPublished ? `publish`:`draft`}
+                        trigger={<VTypeButton type={product.isPublished ? `publish`:`draft`} />}
+                        onValueChange={(value) => setValue('isPublished', value === "publish")}
                         options={columns(vtype)}
                      />
                   </div>
                </WrapperBox>
+
                <WrapperBox padding="0px">
                   <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
                   <div className="wrappers">
-                     <SelectCategory value={product.category} onChange={(name, value)=>onChange(name, value.label)} />
+                     <SelectCategory value={product.category} onChange={(name, value) => onChange(name, value.label)} />
                      <Collection value={product.category} onChange={onChange} />
                   </div>
                </WrapperBox>
@@ -173,7 +229,21 @@ const ProductAction = () => {
 
 export default ProductAction;
 
-const StyledAction = styled.div`
+
+
+// export const rotate = keyframes`
+//   from {
+//     transform: rotate(0deg);
+//   }
+
+//   to {
+//     transform: rotate(360deg);
+//   }
+// `;
+
+
+
+const StyledAction = styled.form`
    margin-bottom: 50px;
    .parent {
       width: 100%;
@@ -200,13 +270,18 @@ const StyledAction = styled.div`
                   gap: 25px;
                }
             }
-            .bottom_0{
+           
+            .bottom_0 {
                padding-bottom: 0px;
             }
          }
       }
       .right_sector {
          grid-column: span 4 / auto;
+         display: flex;
+         flex-direction: column;
+         gap: 25px;
+
          .wrappers {
             padding: 25px;
             display: flex;
@@ -240,7 +315,7 @@ const vtype = {
 
 const VTypeButton = ({ type }) => {
    return (
-      <StyledTrigger>
+      <StyledTrigger type='button'>
          <span className="svgs">{vtype[type]?.icon}</span> <span className="text">{vtype[type]?.label}</span> <SlArrowDown />
       </StyledTrigger>
    );

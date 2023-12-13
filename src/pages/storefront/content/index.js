@@ -6,13 +6,20 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Landing from './components/Landing';
 import styled from 'styled-components';
+import { Dialog } from 'components/custom';
 import HandleCollection from 'pages/storefront/content/collectiontype/CTAction';
-import ModalComp from 'components/library/Modal';
 
 const render = {
    title:'Контент',
    navUrl:'collectiondata',
    type:'content'
+}
+
+export const getCTBody = {
+   mainUrl: window.urls.mainservice,
+   url: '/collection/ct/listCt',
+   method: 'post',
+   body: { pagination: { size: 50, number: 0 } },
 }
 
 const Content = ({ name }) => {
@@ -21,22 +28,16 @@ const Content = ({ name }) => {
 
    const { data: resdata, isLoading } = useQuery({
       queryKey: [qKey.ct],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.mainservice,
-            url: '/collection/ct/listCt',
-            method: 'post',
-            body: { pagination: { size: 50, number: 0 } },
-         }),
+      queryFn: () => request(getCTBody),
    })
 
    return (
       <StyledContent>
          <Header onClick={() => setSelected({ isOpen: true, type: 'add' })} title={name} btntext="Контент үүсгэх" />
          <Landing resdata={resdata} isLoading={isLoading} setSelected={setSelected} render={render} />
-         <ModalComp title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
+         <Dialog title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <HandleCollection selected={selected} setSelected={setSelected} />
-         </ModalComp>
+         </Dialog>
       </StyledContent>
    );
 };

@@ -1,85 +1,105 @@
 // import { Auth } from 'aws-amplify';
-import { queryClient } from "index"
+import { queryClient } from 'index';
 import messageAlert from './MessageAlert';
-import Axios from "axios"
+import Axios from 'axios';
 
-export const getDefaultLang = () =>{
-    return document.cookie?.split('; ')?.find(row => row.startsWith('defaultLang='))?.split('=')[1]
-}
+export const getDefaultLang = () => {
+   return document.cookie
+      ?.split('; ')
+      ?.find((row) => row.startsWith('defaultLang='))
+      ?.split('=')[1];
+};
 
-const getWebId = () =>{
-    return document.cookie?.split('; ')?.find(row => row.startsWith('webid='))?.split('=')[1]
-}
+const getWebId = () => {
+   return document.cookie
+      ?.split('; ')
+      ?.find((row) => row.startsWith('webid='))
+      ?.split('=')[1];
+};
 
-export const getJwt = () =>{
-    return document.cookie?.split('; ')?.find(row => row.startsWith('jwt='))?.split('=')[1]
-}
+export const getJwt = () => {
+   return document.cookie
+      ?.split('; ')
+      ?.find((row) => row.startsWith('jwt='))
+      ?.split('=')[1];
+};
 
-export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody={}, lang = null }) => {
-    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
-    const token = { headers: { Authorization:`Bearer ${getJwt()}`, webid:getWebId(), lang:lang ?? getDefaultLang(), ...headerBody } }
+export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody = {}, lang = null, successAlert, fullResponse }) => {
+   // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
+   const token = { headers: { Authorization: `Bearer ${getJwt()}`, webid: getWebId(), lang: lang??getDefaultLang(), /*daraa av (zowhon category deer baigaa) */ language: lang??getDefaultLang(), ...headerBody } };
 
-    const fetch = async (resolve, reject) =>{
-        try{
-            const urlPath = `${mainUrl||window.urls.web}${base}${url}`
-            let res = null
-            
-            if(mainUrl===window.urls.mainservice && method==="delete"){
-                // zowhon elastic iin delete method deer ingej ajillaj baigaa
-                res = await Axios({ url:urlPath, method:'delete', data:body??{}, headers: token.headers })
-            }else{
-                res = await Axios({ url:urlPath, method:method, data:body??{}, headers: token.headers })
-            }
+   const fetch = async (resolve, reject) => {
+      try {
+         const urlPath = `${mainUrl || window.urls.web}${base}${url}`;
+         let res = null;
 
-            return resolve?resolve(res?.data?.data):res?.data?.data??res?.data
+         if (mainUrl === window.urls.mainservice && method === 'delete') {
+            // zowhon elastic iin delete method deer ingej ajillaj baigaa
+            res = await Axios({ url: urlPath, method: 'delete', data: body ?? {}, headers: token.headers });
+         } else {
+            res = await Axios({ url: urlPath, method: method, data: body ?? {}, headers: token.headers });
+         }
+         if(successAlert){
+            messageAlert('Хүсэлт амжилттай', 'success')
+         }
+         // console.log(fullResponse, "----------->")
+         // console.log(res.data, "------------res2")
+         // if(fullResponse){
+         //    return res?.data
+         // }
 
-        }catch(e){
+         return resolve ? resolve(fullResponse?res?.data:res?.data?.data) : res?.data?.data ?? res?.data;
 
-            if(Array.isArray(e.response?.data?.message)){
-                messageAlert(e.response?.data?.message?.at(0)?.message, 'error')
-            }else if(e.response?.data?.message){
-                messageAlert(e.response?.data?.message, 'error')
-            }else{
-                messageAlert(e.message, 'error')
-            }
+      } catch (e) {
+         if (Array.isArray(e.response?.data?.message)) {
+            messageAlert(e.response?.data?.message?.at(0)?.message, 'error');
+         } else if (e.response?.data?.message) {
+            messageAlert(e.response?.data?.message, 'error');
+         } else {
+            messageAlert(e.message, 'error');
+         }
 
-            if(!reject){ 
-                // throw e 
-                return // only get request
-            }
+         if (!reject) {
+            // throw e
+            return; // only get request
+         }
 
-            return reject(e.response?.data)
-        }
-    }
-    
-    if(method === "get") return fetch()
-    
-    return new Promise((resolve, reject) => fetch(resolve, reject))
-}
+         return reject(e.response?.data);
+      }
+   };
 
-export const afterSuccess = (props) =>{
-    if(props.isOne){
-        queryClient.setQueryData([props.key, props.data?.id], props.data)
-        return
-    }
+   if (method === 'get') return fetch();
 
-    if (props.type === 'add') {
-        queryClient.setQueryData([props.id], old => [props.resdata , ...old])
-        messageAlert("Амжилттай хадгалагдлаа");
-    } else if (props.type === 'edit') {
-        queryClient.setQueryData([props.id], old => [props.resdata, ...old.filter(item => item.id !== props.resdata?.id)])
-        messageAlert("Амжилттай хадгалагдлаа");
-    } else if (props.type === "delete") {
-        queryClient.setQueryData([props.id], old => [ ...old.filter(item => item.id !== props.dataid)])
-        messageAlert("Амжилттай устгагдлаа");
-    }
-}
+   return new Promise((resolve, reject) => fetch(resolve, reject));
+};
 
-export const useReFetch = (querykey, spec) =>{
-    queryClient.refetchQueries({ queryKey: [querykey, spec??undefined] },)
-    // messageAlert('Хүсэлт амжилттай')
-}
+export const afterSuccess = (props) => {
+   if (props.isOne) {
+      queryClient.setQueryData([props.key, props.data?.id], props.data);
+      return;
+   }
 
-export const queryData =(key, id) =>{
-    return queryClient.getQueryData([key, id??undefined])
-} 
+   if (props.type === 'add') {
+      queryClient.setQueryData([props.id], (old) => [props.resdata, ...old]);
+      messageAlert('Амжилттай хадгалагдлаа');
+   } else if (props.type === 'edit') {
+      queryClient.setQueryData([props.id], (old) => [props.resdata, ...old.filter((item) => item.id !== props.resdata?.id)]);
+      messageAlert('Амжилттай хадгалагдлаа');
+   } else if (props.type === 'delete') {
+      queryClient.setQueryData([props.id], (old) => [...old.filter((item) => item.id !== props.dataid)]);
+      messageAlert('Амжилттай устгагдлаа');
+   }
+};
+
+export const useReFetch = (querykey, spec) => {
+   queryClient.refetchQueries({ queryKey: [querykey, spec ?? undefined] });
+   // messageAlert('Хүсэлт амжилттай')
+};
+
+export const queryData = (key, id) => {
+   if(id){
+      return queryClient.getQueryData([key, id ?? 'undefined']);
+   }else{
+      return queryClient.getQueryData([key], { exact: false });
+   }
+};

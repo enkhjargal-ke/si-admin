@@ -14,10 +14,20 @@ export const HtmlToText = (html) => {
  
  export const Comma = (el) => {
     if(el){
-       let number = parseFloat(parseFloat(el).toFixed(2)).toFixed(2) ;
-       number=number.toLocaleString('mn'); 
+      //  let number = parseFloat(parseFloat(el).toFixed(2)).toFixed(2) ;
+      let number = el.toLocaleString('mn'); 
        return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }else{
         return ''
     }
- }
+}
+
+export const CommaPrice = (el) => {
+    if(el){
+      //  let number = parseFloat(parseFloat(el).toFixed(2)).toFixed(2) ;
+      let number = el.toLocaleString('mn'); 
+       return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }else{
+        return 0
+    }
+}

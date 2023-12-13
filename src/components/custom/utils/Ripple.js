@@ -8,7 +8,7 @@ const RippleContainer = styled.div`
   right: 0;
   bottom: 0;
   left: 0;
-  cursor:pointer;
+  // cursor:pointer;
   span {
     transform: scale(0);
     border-radius: 100%;
@@ -43,7 +43,7 @@ const useDebouncedRippleCleanUp = (rippleCount, duration, cleanUpFunction) => {
   }, [rippleCount, duration, cleanUpFunction]);
 };
 
-const Ripple = ({ duration = 850, color = "#fff" }) => {
+const Ripple = ({ duration = 1550, color = "#fff" }) => {
   const [rippleArray, setRippleArray] = useState([]);
 
   useDebouncedRippleCleanUp(rippleArray.length, duration, () => {

@@ -1,10 +1,14 @@
-import React from "react"
+import React from 'react';
 import { MdEdit } from 'react-icons/md';
 import { PlusOutlined } from '@ant-design/icons';
 
 export const saveType = Object.freeze({
    published: 'published',
    draft: 'draft',
+});
+
+export const bfields = Object.freeze({
+   tr: 'translations',
 });
 
 export const ctypes = Object.freeze({
@@ -70,3 +74,5 @@ export const actionTypes = {
       method: 'delete',
    },
 };
+
+export const initialAction = Object.freeze({ isOpen: false, type: 'add', data: {} });

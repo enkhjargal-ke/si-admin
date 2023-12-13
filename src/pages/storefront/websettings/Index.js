@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
 import { HeadTitle } from 'utils/elements/Styles';
 import { useParams } from 'react-router-dom';
-import Modal from 'components/library/Modal';
 import styled from 'styled-components';
 import Resource from './Resource';
 // import ConfigColors from './ConfigColors'
-import Table from 'components/Table';
+// import Table from 'components/Table';
 import SelectColor from './SelectColor';
-import { Tabs } from 'components/custom';
-import { getWeb } from 'pages/general/components/useQueryFn';   
+import { Tabs, Button, Dialog } from 'components/custom';
+import { getWeb } from 'pages/general/components/useQueryFn';
 import MainConfig from './MainConfig';
+import TableComponent from 'components/custom/Table';
 import SelectFont from './SelectFont';
 import OtherService from './OtherService';
+import { IoAdd } from 'react-icons/io5';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
@@ -19,7 +20,7 @@ const initalModal = { isOpen: false, type: 'add', data: {} };
 const Index = (props) => {
    const [modalOpen, setModalOpen] = useState(initalModal);
    const { storeid } = useParams();
-   const { isLoading, isSuccess, data = {} } = getWeb({ storeid:storeid })
+   const { isLoading, isSuccess, data = {} } = getWeb({ storeid: storeid });
    const [current, setCurrent] = useState('mainconfig');
 
    // console.log(data)
@@ -43,27 +44,31 @@ const Index = (props) => {
             <OtherService />
          ) : (
             <>
-               <Table
-                  isLoading={isLoading}
-                  handle={handle}
+               <TableComponent
+                  loading={isLoading}
+                  columns={Items[current]?.table?.columns}
+                  action={handle}
+                  headAction={
+                     <Button sizes="md" onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />}>
+                        Нэмэх
+                     </Button>
+                  }
                   data={
                      isLoading
                         ? []
                         : data?.renderData
                         ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))]
-                        : null
+                        : []
                   }
-                  TableData={Items[current]?.table}
-                  btn={true}
                />
-               <Modal
+               <Dialog
                   width={500}
                   title={items.find((item) => item.key === current)?.label}
                   open={modalOpen.isOpen}
                   onCancel={() => setModalOpen({ isOpen: false })}
                >
                   {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}
-               </Modal>
+               </Dialog>
             </>
          )}
       </Container>
@@ -71,6 +76,77 @@ const Index = (props) => {
 };
 
 export default Index;
+
+const Items = {
+   resource: {
+      actionComp: (props) => <Resource {...props} />,
+      table: {
+         columns: [
+            {
+               header: 'Төрөл',
+               accessorKey: 'type',
+            },
+            {
+               header: 'Холбоос (url)',
+               accessorKey: 'url',
+            },
+         ],
+      },
+   },
+   color: {
+      actionComp: (props) => <SelectColor {...props} />,
+      table: {
+         columns: [
+            {
+               header: 'Нэрлэх',
+               accessorKey: 'key',
+            },
+            {
+               header: 'Өнгөний утга',
+               accessorKey: 'value',
+               cell: ({ row }) => {
+                  return <StyledCoolor bgColor={row?.original?.value}><div className='color' /> {row?.original?.value}</StyledCoolor>;
+               },
+            },
+         ],
+      },
+   },
+   font: {
+      actionComp: (props) => <SelectFont {...props} />,
+      table: {
+         columns: [
+            {
+               header: 'Нэрлэх',
+               accessorKey: 'key',
+            },
+            {
+               header: 'Фонтны утга',
+               accessorKey: 'value',
+            },
+            {
+               header: 'Холбоос (url)',
+               accessorKey: 'url',
+               cell: ({ row }) => {
+                  return row?.original?.url?.length > 30 ? `${row?.original?.url?.slice(0, 30)}...` : row?.original?.url;
+               },
+            },
+         ],
+      },
+   },
+};
+
+const StyledCoolor = styled.div`
+   display:flex;
+   align-items:center;
+   gap:10px;
+   .color {
+      width: 20px;
+      height: 20px;
+      background-color: ${(props) => props?.bgColor??'#000'};
+      border-radius: 50%;
+   }
+`;
+
 // ant-menu-item ant-menu-item-selected ant-menu-item-only-child
 const Container = styled.div`
    .v2 {
@@ -152,68 +228,6 @@ export const CheckSubmit = ({ parentData, data, selected, mainKey }) => {
       bodyData = { renderData: { ...parentData.renderData, [mainKey]: [...temp, data] } };
    }
    return { success: true, data: bodyData };
-};
-
-const Items = {
-   resource: {
-      actionComp: (props) => <Resource {...props} />,
-      table: {
-         columns: [
-            {
-               title: 'Төрөл',
-               dataIndex: 'type',
-               key: 'type',
-            },
-            {
-               title: 'Холбоос (url)',
-               dataIndex: 'url',
-               key: 'url',
-            },
-         ],
-      },
-   },
-   color: {
-      actionComp: (props) => <SelectColor {...props} />,
-      table: {
-         columns: [
-            {
-               title: 'Нэрлэх',
-               dataIndex: 'key',
-               key: 'key',
-            },
-            {
-               title: 'Өнгөний утга',
-               dataIndex: 'value',
-               key: 'value',
-            },
-         ],
-      },
-   },
-   font: {
-      actionComp: (props) => <SelectFont {...props} />,
-      table: {
-         columns: [
-            {
-               title: 'Нэрлэх',
-               dataIndex: 'key',
-               key: 'key',
-            },
-            {
-               title: 'Фонтны утга',
-               dataIndex: 'value',
-               key: 'value',
-            },
-            {
-               title: 'Холбоос (url)',
-               dataIndex: 'url',
-               key: 'url',
-               render: (item) => {
-                  return item.length > 30 ? `${item?.slice(0, 30)}...` : item;
-               },
-            },
-         ],
-      },
-   },
 };
 
 const items = [

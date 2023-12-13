@@ -6,12 +6,16 @@ import { TooltipWithTrigger } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 // import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
 
-const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, error, ...props }, ref) {
+const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, onChange, error, ...props }, ref) {
    return (
       <>
          <InputStyle
             className={`input-default input-${sizes} input-status-${error ? `error` : ``}`}
             width={width}
+            ref={ref}
+            autoComplete="on"
+            onFocus={(e)=>props.type === 'number'? e.target.select():''}
+            min={props.type === 'number'?0:``}
             {...field}
             {...props}
             onChange={(e) => {
@@ -19,10 +23,13 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
                if (props.type === 'number' && isNaN(value)) {
                   value = '';
                }
-               return field?.onChange?.(value) ?? props.onChange?.(e.target?.name, value);
+               if(field?.onChange){
+                  field?.onChange?.(value)
+                  props?.additionOnChange?.(value)
+                  return
+               }
+               onChange?.(e.target?.name, value); // adilhan name damjuuldaggui bolgo
             }}
-            autoComplete="on"
-            ref={ref}
          />
          {error && <div className="error_message">{error?.message}</div>}
       </>
@@ -45,6 +52,7 @@ const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, toolt
                { tooltip && <TooltipWithTrigger insideInp content={tooltip} className="toooltipv2" />}
             </label>
          )}
+         
          <StyledInputParent>
             {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
             {props.control ? (
@@ -55,7 +63,7 @@ const TextInputCustom = forwardRef(function withRef({ sizes = 'md', width, toolt
                   name={props.name}
                   render={({ field, fieldState }) => {
                      return (
-                        <TextInputComponent field={field} {...props} {...inputprops} error={fieldState?.error} ref={field.ref} />
+                        <TextInputComponent id={id} additionOnChange={props.onChange} field={field} {...props} {...inputprops} error={fieldState?.error} ref={field.ref} />
                      );
                   }}
                />
@@ -89,6 +97,10 @@ const StyledInputParent = styled.div`
       align-items: center;
       justify-content: center;
       font-size: 15px;
+      svg{
+         font-size:18px;
+         color:${props=>props.theme.mainColor};
+      }
    }
    .addonAfter {
       right: 5px;
@@ -132,12 +144,12 @@ const TextInputStyle = styled.div`
          margin-left:10px;
       }
       .req {
-         color: red;
+         color: ${(props) => props.theme.dangerColor};
       }
    }
    .error_message {
       position: absolute;
-      top: 106%;
+      top: 110%;
       right: 0;
       font-size: 11px;
       color: ${(props) => props.theme.dangerColor};
@@ -151,7 +163,7 @@ const TextInputStyle = styled.div`
    }
    .input-sm {
       font-size: ${(props) => props.theme.fs};
-      height: 30px;
+      height: 29px;
    }
    .input-md {
       font-size: ${(props) => props.theme.fs2};
@@ -170,12 +182,17 @@ const TextInputStyle = styled.div`
 `;
 
 const InputStyle = styled.input`
-   border-radius: ${(props) => props.radiusFull?props.theme.borderRadius:props.theme.halfBorderRadius};
+   border-radius: ${(props) => props.radiusFull?`50px`:props.theme.halfBorderRadius};
    border: 1px solid ${(props) => props.theme.borderColor};
    transition: all 0.1s ease;
+   font-weight: ${(props) => props.theme.fontSemiBold};
    background-color: ${(props) => props.theme.boxBackground};
    width: ${(props) => props.width ?? `100%`};
    height: 100%;
+   &[disabled]{
+      opacity:0.8;
+      cursor:not-allowed;
+   }
    &:hover {
       background-color: ${(props) => props.theme.lightMainColor};
    }

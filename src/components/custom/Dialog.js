@@ -2,12 +2,16 @@ import React from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import styled, { keyframes } from 'styled-components';
 
-const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500 }) => {
+// maskClosable
+const DialogCustom = ({ children, open, onCancel, defaultOpen, title, width = 500, drawer = false, depth = 0 }) => {
    return (
-      <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen}>
+      //modal false ued select uud zugeer
+
+      <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
-            <DialogOverlay />
-            <DialogContent width={width} asChild>
+            <DialogOverlay depth={depth} />
+            <DialogContent width={width} asChild drawer={drawer?drawer.toString():null} depth={depth}>
+               {/* data-radix-focus-guard */}
                <div>
                   <div className="dialog_head">
                      <Dialog.Title className="dialog_title">{title ?? ''}</Dialog.Title>
@@ -44,9 +48,22 @@ const contentShow2 = keyframes`
     100% { opacity: 0; transform: translate(-50%, -50%) scale(1.020); }
 `;
 
+const drawerOpen = keyframes`
+    0% { opacity: 0; transform: translateX(100%);}
+    100% { opacity: 1;  transform: translateX(0%);}
+`;
+
+const drawerClose = keyframes`
+    0% { opacity: 1; transform: translateX(0%); }
+    100% { opacity: 0; transform: translateX(100%); }
+`;
+
+const zIndex = 1001;
+
 const DialogOverlay = styled(Dialog.Overlay)`
    background-color: ${(props) => props.theme.maskBackground};
    position: fixed;
+   z-index: ${(props) => zIndex + props.depth};
    inset: 0;
 `;
 
@@ -55,42 +72,67 @@ const DialogContent = styled(Dialog.Content)`
    border-radius: 6px;
    box-shadow: hsl(206 22% 7% / 35%) 0px 10px 38px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
    position: fixed;
-   top: 50%;
-   left: 50%;
-   z-index: 3;
-   transform: translate(-50%, -50%);
+   ${(props) =>
+      props.drawer
+         ? `
+      top: 0;
+      right: 0;
+      height:100dvh;
+      max-height:100dvh;
+      .body_content {
+         height:calc(100dvh - 47px);
+         width: 100%;
+         padding: 0px;
+         max-height: 100%;
+         max-width: 100%;
+      }
+   `
+         : `
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      .body_content {
+         width: 100%;
+         padding: 25px;
+         max-height: 80dvh;
+         max-width: 90dwh;
+      }
+   `}
    min-width: 400px;
+   z-index: ${(props) => zIndex + 1 + props.depth};
    width: ${(props) => `${props.width}px`};
-   overflow: hidden;
    &[data-state='open'] {
-      animation: ${contentShow} 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${(props) => (props.drawer ? drawerOpen : contentShow)} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
    &[data-state='closed'] {
-      animation: ${contentShow2} 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${(props) => (props.drawer ? drawerClose : contentShow2)} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
+
    &:focus {
       outline: none;
    }
    .body_content {
-      width: 100%;
-      padding: 25px;
-      max-height: 80dvh;
-      max-width: 90dwh;
       overflow-y: auto;
       overflow-x: hidden;
       position: relative;
-      // z-index:1002;
    }
    .dialog_head {
-      padding: 25px;
-      padding: 18px 30px 10px 25px;
+      height: 47px;
+      padding: 0px 25px;
+      // padding: 18px 30px 10px 25px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: relative;
+      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
       .dialog_title {
          margin: 0;
-         font-size: ${(props) => props.theme.fs4};
+         text-overflow: ellipsis;
+         white-space: nowrap;
+         overflow: hidden;
+         max-width: 100%;
+         width: 100%;
+         font-size: ${(props) => props.theme.fs3};
          color: ${(props) => props.theme.textColor};
          font-weight: ${(props) => props.theme.fontBold};
       }

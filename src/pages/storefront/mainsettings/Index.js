@@ -4,9 +4,8 @@ import request from 'utils/request';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
-import ButtonComponent from 'components/library/Button';
-import ModalComp from 'components/library/Modal';
 import { GiDesertEagle } from 'react-icons/gi';
+import { Button, Dialog } from 'components/custom';
 import { TbWorldWww } from 'react-icons/tb';
 import DeleteContent from 'components/DeleteContent';
 
@@ -33,21 +32,20 @@ const Index = (props) => {
             <div className="row">
                <div className="delete_par">
                   <div className="label">Вэбийг бүхэлд нь устгах</div>
-                  <ButtonComponent loading={isLoading} onClick={() => setConfirm(true)} danger>
+                  <Button loading={isLoading} onClick={() => setConfirm(true)} danger>
                      <div className="btn_text">
                         <GiDesertEagle /> <TbWorldWww /> Устгах
                      </div>
-                  </ButtonComponent>
+                  </Button>
                </div>
             </div>
-            <ModalComp
+            <Dialog
                //    title={confirm}
                open={confirm}
-               footer={null}
                onCancel={() => setConfirm(false)}
             >
                <DeleteContent isLoading={isLoading} modal={setConfirm} handle={finalDelete} />
-            </ModalComp>
+            </Dialog>
          </Container>
       </>
    );

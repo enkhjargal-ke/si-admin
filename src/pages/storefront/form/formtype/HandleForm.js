@@ -1,8 +1,7 @@
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
-import TextInput from 'components/Inputs/TextInput';
+import { TextInput, Button } from 'components/custom';
 import { useForm } from 'react-hook-form';
-import Button from 'components/library/Button';
 import { useMutation } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
@@ -17,9 +16,9 @@ const initial = { title: '', description: '' };
 const HandleForm = ({ selected, setSelected }) => {
    // const navigate = useNavigate();
    const atype = {
-      add: { url: 'create',  method: 'post' },
+      add: { url: 'create', method: 'post' },
       edit: { url: 'full', method: 'patch' },
-      delete: { url: `?id=${selected?.data?._id}`, method: 'delete' }
+      delete: { url: `?id=${selected?.data?._id}`, method: 'delete' },
    };
 
    const { handleSubmit, control, reset } = useForm({
@@ -47,7 +46,7 @@ const HandleForm = ({ selected, setSelected }) => {
 
    useEffect(() => {
       if (selected.type === 'edit') {
-         reset({title:selected.data?._source?.title, description:selected.data?._source?.description});
+         reset({ title: selected.data?._source?.title, description: selected.data?._source?.description });
       }
    }, []);
 
@@ -85,14 +84,21 @@ const HandleForm = ({ selected, setSelected }) => {
                      message: 'Зөвхөн жижиг энгийн англи текст болон тоо ашиглана зай авалгүйгээр мөн үсэгний урт 3-15ийн хооронд байх',
                   },
                }}
-               disabled={selected.type === "delete"}
+               disabled={selected.type === 'delete'}
                placeholder="Форм нэр"
             />
 
-            <TextInput name="description" label="Тайлбар" control={control} rules={{ required: false }} placeholder="Тайлбар" disabled={selected.type === "delete"} />
+            <TextInput
+               name="description"
+               label="Тайлбар"
+               control={control}
+               rules={{ required: false }}
+               placeholder="Тайлбар"
+               disabled={selected.type === 'delete'}
+            />
 
             <div className="button_par">
-               <Button loading={isLoading} htmlType="submit">
+               <Button loading={isLoading} type="submit">
                   {actionTypes[selected.type]?.button_text}
                </Button>
             </div>
