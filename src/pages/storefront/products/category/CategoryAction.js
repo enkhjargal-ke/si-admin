@@ -6,7 +6,7 @@ import request, { useReFetch } from 'utils/request';
 import styled from 'styled-components';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 import { IoIosAdd } from 'react-icons/io';
-import { CiTrash } from "react-icons/ci";
+import { CiTrash } from 'react-icons/ci';
 import { MdCheck } from 'react-icons/md';
 import { HiMiniChevronRight } from 'react-icons/hi2';
 import { qKey } from 'utils/config/queryKeys';
@@ -79,7 +79,7 @@ const CategoryAction = ({ selectAction, selected, setPathInfo, pathinfo, NavLink
             ) : (
                <div />
             )}
-            <Button  icon={<MdCheck />} disabled={!isDirty} loading={isLoading} type="submit">
+            <Button icon={<MdCheck />} disabled={!isDirty} loading={isLoading} type="submit">
                Хадгалах
             </Button>
          </div>
@@ -208,7 +208,7 @@ const StyledCategory = styled.form`
       .header {
          display: flex;
          align-items: center;
-         justify-content:space-between;
+         justify-content: space-between;
          padding-top: 25px;
          gap: 8px;
          .self {
@@ -238,7 +238,7 @@ const StyledCategory = styled.form`
    }
    .button_header {
       display: flex;
-      align-items:center;
+      align-items: center;
       justify-content: space-between;
       padding: 20px 0px 30px 0px;
       background-color: ${(props) => props.theme.boxBackground};

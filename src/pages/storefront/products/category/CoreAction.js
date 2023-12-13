@@ -1,11 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import CategoryAction from './CategoryAction';
+// import request from 'utils/request';
+// import { useQuery } from '@tanstack/react-query';
+// import { qKey } from 'utils/config/queryKeys';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 
 const CoreAction = ({ setSelect, select }) => {
    const [selected, setSelected] = useState(initialAction);
    const [pathinfo, setPathInfo] = useState({});
+
+
+   // const { isLoading: fetchLoad, data: dataOne } = useQuery({
+   //    enabled: Boolean(select?.data?.id),
+   //    queryKey: [`${qKey.catAncestor}/${select?.data?.id}`],
+   //    queryFn: () =>
+   //       request({
+   //          mainUrl: window.urls.product,
+   //          url: `category/tree/ancestor?id=QxBCYYwBEqrO9ltJWfu4`,
+   //       }),
+   //    onSuccess: (resdata) => {
+   //       console.log(resdata, "----------->")
+   //       // reset({ ...resdata?._source, id: resdata?._id });
+   //       // setPathInfo((prev) => ({ ...prev, [resdata?._source?.depth]: resdata }));
+   //    },
+   // });
+
 
    useEffect(() => {
       if (Object.keys(pathinfo)?.length === 0) {

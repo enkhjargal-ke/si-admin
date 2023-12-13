@@ -24,7 +24,6 @@ const Category = ({ name }) => {
             url: 'category/search',
             method: 'post',
             body: {
-               // depth: 3,
                parentId: '0',
                sort: {
                   field: 'createdAt',
