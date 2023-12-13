@@ -9,5 +9,6 @@ export const qKey = Object.freeze({
     user:'user',
     product:'product',
     category:'category',
+    catAncestor:'category/tree/ancestor',
     variantoption:'variant-option',
 })

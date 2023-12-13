@@ -1,75 +1,193 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import styled from 'styled-components';
-import { TextInput } from 'components/custom';
-import { BsCheck2 } from 'react-icons/bs';
-import SelectWithSearch from 'components/custom/SelectWithSearch';
-import { IoAdd, IoCloseOutline } from 'react-icons/io5';
+import { Popover, Skeleton } from 'components/custom';
+import { useQuery } from '@tanstack/react-query';
+import { qKey } from 'utils/config/queryKeys';
+import request from 'utils/request';
+// import SelectWithSearch from 'components/custom/SelectWithSearch';
+import { StyledTrigger } from '../ProductAction';
+// import { IoAdd, IoCloseOutline } from 'react-icons/io5';
+// import { SlArrowRight } from "react-icons/sl";
+import { useController } from 'react-hook-form';
+import { SlArrowDown } from 'react-icons/sl';
+import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
+// const initial = { isOpen: false, value: '' };
 
-const initial = { isOpen: false, value: '' };
+const SelectCategory = ({ name, control }) => {
+   const refs = useRef();
+   const [select, setSelect] = useState({ current: {}, pathData: {} });
+   const [popover, setPopover] = useState(false);
+   const {
+      field,
+      fieldState: { error },
+   } = useController({ name, control, rules: { required: 'Ангилалаа сонгоно уу' } });
 
-const SelectCategory = ({ value, onChange }) => {
-   const [addAction, setAddAction] = useState(initial);
+   const { data, isSuccess, isLoading } = useQuery({
+      queryKey: [`${qKey.category}/search`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'category/search',
+            method: 'post',
+            body: {
+               parentId: '0',
+               sort: {
+                  field: 'createdAt',
+                  order: 'desc',
+               },
+            },
+         }),
+   });
+
+   const { data: dataOne, isSuccess: successOfOne, isFetching } = useQuery({
+      enabled: Boolean(select.current?.id),
+      queryKey: [`${qKey.category}/${select.current?.id}`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `category/${select.current?.id}`,
+         }),
+   });
+
+   // const { data: ancestorData } = useQuery({
+   //    enabled: select?.current?.depth > 0,
+   //    queryKey: [`${qKey.catAncestor}/${select?.current?.id}`],
+   //    queryFn: () =>
+   //       request({
+   //          mainUrl: window.urls.product,
+   //          url: `category/tree/ancestor?id=QxBCYYwBEqrO9ltJWfu4`,
+   //       }),
+   //    onSuccess: (resdata) => {
+   //       // console.log(resdata, "----------->ancestorData")
+   //       // reset({ ...resdata?._source, id: resdata?._id });
+   //       // setPathInfo((prev) => ({ ...prev, [resdata?._source?.depth]: resdata }));
+   //    },
+   // });
+
+   // console.log(ancestorData, "---------> ancestorData")
+   // console.log(isFetching, "-loadOfOne")
+   // console.log(isLoading)
+   
+   const renderData = useMemo(() => {
+      return select?.current?.id ? dataOne?._source?.children ?? [] : data?.data ?? [];
+   }, [isSuccess, successOfOne, select?.current?.id]);
+
+   // console.log(field.value, "field----------value")
 
    return (
       <StyledSelectSearch>
-         <div className="label">Ангилал</div>
-         <SelectWithSearch name="category" onChange={onChange} value={value} options={category} />
-
-         
-         <div className="add_category">
-            {addAction.isOpen && (
-               <StyledAction className="add_action">
-                  <TextInput
-                     sizes="sm"
-                     value={addAction.value}
-                     onChange={(_, value) => setAddAction({ isOpen: true, value: value })}
-                     className="myinp"
-                  />
-                  <button className="actions" onClick={() => setAddAction(initial)}>
-                     <IoCloseOutline />
-                  </button>
-                  <button disabled={!addAction.value} className="actions v2">
-                     <BsCheck2 />
-                  </button>
-               </StyledAction>
-            )}
-            <div onClick={() => setAddAction({ isOpen: true, value: '' })} className="add_btn">
-               <IoAdd /> Ангилал нэмэх
-            </div>
+         <div className="label">
+            Ангилал <span className="red">*</span>
          </div>
+         <Popover
+            open={popover}
+            onOpenChange={setPopover}
+            content={
+               <StyledSelect width={refs?.current?.offsetWidth}>
+                  {dataOne && <div className="header_route">{dataOne?._source?.name}</div>}
+                  <div className="items">
+                     {isLoading || isFetching ? (
+                        <Skeleton width="100%" height="34px" range={4} styles={"margin-bottom:10px;"} />
+                     ) : (
+                        renderData.map((item, ind) => {
+                           return (
+                              <div key={ind} className="item_parent">
+                                 <div
+                                    onClick={() => (field.onChange(item._id), setPopover(false))}
+                                    className={`item_cat one_line ${item?._id === field.value ? `active_item` : ``} `}
+                                 >
+                                    {item?._source?.name}
+                                 </div>
+
+                                 {item?._source?.children?.data?.length > 0 ? (
+                                    <div onClick={() => setSelect({ current: { id: item._id, ...item._source } })} className="arrow">
+                                       <MdOutlineKeyboardArrowRight />
+                                    </div>
+                                 ) : (
+                                    <div />
+                                 )}
+                              </div>
+                           );
+                        })
+                     )}
+                  </div>
+               </StyledSelect>
+            }
+         >
+            <StyledTrigger withError={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
+               <span className={`text ${field.value ? `` : `holder`}`}>
+                  {field.value ? [...dataOne?._source?.children ?? [],...data?.data ?? []]?.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
+               </span>
+               <SlArrowDown />
+            </StyledTrigger>
+         </Popover>
       </StyledSelectSearch>
    );
 };
 
 export default SelectCategory;
 
-export const StyledAction = styled.div`
-   .actions {
-      position: relative;
-      overflow: hidden;
-      border-radius: 500px;
-      width: 29px;
-      height: 29px;
-      padding: 0px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid ${(props) => props.theme.borderColor};
-      background-color: ${(props) => props.theme.boxBackground};
-      color: ${(props) => props.theme.mainColor};
-      svg {
-         font-size: 16px;
-      }
-      &:hover {
-         opacity: 0.8;
-      }
+const StyledSelect = styled.div`
+   width: ${(props) => props.width}px;
+   max-height:300px;
+   overflow-y:auto;
+   .header_route {
+      padding: 15px 25px;
+      background-color: ${(props) => props.theme.inputBackground};
+      font-weight: ${(props) => props.theme.fontBold};
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      position:sticky;
+      top:0;
+      z-index:2;
    }
-   .v2 {
-      background-color: ${(props) => props.theme.lightMainColor};
-      &:disabled {
-         cursor: not-allowed;
-         background-color: ${(props) => props.theme.inputBackground};
-         color: ${(props) => props.theme.lightTextColor};
+   .items {
+      padding: 12px 0px;
+      .item_parent {
+         display: grid;
+         grid-template-columns: 1fr 30px;
+         align-items: center;
+         gap: 20px;
+         padding: 0px 15px;
+         .item_cat {
+            width: 100%;
+            font-size: ${(props) => props.theme.fs2};
+            padding: 12px;
+            margin: 4px 0px;
+            cursor: pointer;
+            border-radius: ${(props) => props.theme.halfBorderRadius};
+            color: ${(props) => props.theme.lightTextColor};
+            font-weight: ${(props) => props.theme.fontSemiBold};
+            &:hover {
+               background-color: ${(props) => props.theme.bgHover};
+               color: ${(props) => props.theme.textColor};
+            }
+         }
+         .active_item {
+            background-color: ${(props) => props.theme.lightMainColor};
+            color: ${(props) => props.theme.textColor};
+            &:hover {
+               background-color: ${(props) => props.theme.lightMainColor};
+            }
+         }
+         .arrow {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            background-color: ${(props) => props.theme.bgHover};
+            display: grid;
+            place-items: center;
+            svg {
+               font-size: 20px;
+               color: ${(props) => props.theme.lightTextColor};
+            }
+            &:hover {
+               background-color: ${(props) => props.theme.inputBackground};
+               svg {
+                  color: ${(props) => props.theme.mainColor};
+               }
+            }
+         }
       }
    }
 `;
@@ -78,34 +196,37 @@ const StyledSelectSearch = styled.div`
    .label {
       margin-bottom: 8px;
       font-weight: ${(props) => props.theme.fontSemiBold};
+      .red {
+         color: ${(props) => props.theme.dangerColor};
+      }
    }
    .select_input {
       margin-bottom: 10px;
    }
-   .add_category {
-      .add_action {
-         margin-bottom: 10px;
-         display: flex;
-         align-items: center;
-         gap: 12px;
-         .myinp {
-            flex-grow: 1;
-         }
-      }
-      .add_btn {
-         display: flex;
-         align-items: center;
-         gap: 10px;
-         color: ${(props) => props.theme.mainColor};
-         cursor: pointer;
-         &:hover {
-            opacity: 0.8;
-         }
-         svg {
-            font-size: 16px;
-         }
-      }
-   }
+   // .add_category {
+   //    .add_action {
+   //       margin-bottom: 10px;
+   //       display: flex;
+   //       align-items: center;
+   //       gap: 12px;
+   //       .myinp {
+   //          flex-grow: 1;
+   //       }
+   //    }
+   //    .add_btn {
+   //       display: flex;
+   //       align-items: center;
+   //       gap: 10px;
+   //       color: ${(props) => props.theme.mainColor};
+   //       cursor: pointer;
+   //       &:hover {
+   //          opacity: 0.8;
+   //       }
+   //       svg {
+   //          font-size: 16px;
+   //       }
+   //    }
+   // }
 `;
 
-const category = [{ label: 'Гутал' }, { label: 'Хувцас' }, { label: 'Гэр ахуй' }, { label: 'Цахилгаан хэрэгсэл' }, { label: 'Хоол, Хүнс' }];
+// const category = [{ label: 'Гутал' }, { label: 'Хувцас' }, { label: 'Гэр ахуй' }, { label: 'Цахилгаан хэрэгсэл' }, { label: 'Хоол, Хүнс' }];

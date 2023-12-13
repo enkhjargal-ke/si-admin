@@ -5,7 +5,7 @@ import Header from 'components/layouts/Header';
 // import { useQuery } from '@tanstack/react-query';
 // import request from 'utils/request';
 import SelectWithIcon from 'components/SelectWithIcon';
-import { SelectCategory, AdditionalInfo, Collection, SEO, Tags, VariantOptions, Variants, Properties, MainDescription } from './container';
+import { SelectCategory, AdditionalInfo, SEO, Tags, VariantOptions, Variants, Properties, MainDescription } from './container';
 import { columns } from '../form/components/SelectItems';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { SlArrowDown } from 'react-icons/sl';
@@ -26,8 +26,10 @@ const initial = {
    additionalDescs: [],
    image: null,
    images: [],
-   isPublished:true,
+   isPublished: true,
    variants: [],
+
+   categoryId: '',
 
    metaTitle: '',
    metaDescription: '',
@@ -54,7 +56,15 @@ const initial = {
 const ProductAction = () => {
    // const { typeid } = useParams();
    // const isNew = typeid === 'new';
-   const { setValue, watch, control, handleSubmit, setError, clearErrors, formState: { errors } } = useForm({ mode: 'onChange', defaultValues: initial });
+   const {
+      setValue,
+      watch,
+      control,
+      handleSubmit,
+      setError,
+      clearErrors,
+      formState: { errors },
+   } = useForm({ mode: 'onChange', defaultValues: initial });
 
    // useQuery({
    //    enabled: !!typeid && !isNew,
@@ -72,7 +82,7 @@ const ProductAction = () => {
    };
 
    const onChange = (name, value) => {
-      clearErrors()
+      clearErrors();
       if (name === 'description') {
          setValue(name, value);
          if (product.metaDescription === '') {
@@ -83,34 +93,33 @@ const ProductAction = () => {
       }
       setValue(name, value);
    };
-   
 
    const VariantsWithOption = useMemo(() => {
       return product.variants?.filter((item) => Boolean(item.options));
    }, [product.variants]);
 
-   const onSubmit = (data) =>{
-      if(!data.image){
-         setError('image', { message:'Үндсэн зурагаа оруулна уу' })
-         return
+   const onSubmit = (data) => {
+      if (!data.image) {
+         setError('image', { message: 'Үндсэн зурагаа оруулна уу' });
+         return;
       }
-      
+
       // console.log(data, "--------->")
       // console.log(event, "--event >>>>>>>>>>")
       // event.stopPropagation();
       // event.isPropagationStopped();
-   }
+   };
 
    // console.log(product)
-  
+
    return (
-      <StyledAction 
-      onSubmit={e=>{
-         // e.preventDefault();
-         e.stopPropagation();
-         handleSubmit(onSubmit)(e);
-      }}
-      // onSubmit={stopPropagate(handleSubmit(onSubmit))}
+      <StyledAction
+         onSubmit={(e) => {
+            // e.preventDefault();
+            e.stopPropagation();
+            handleSubmit(onSubmit)(e);
+         }}
+         // onSubmit={stopPropagate(handleSubmit(onSubmit))}
       >
          <Header
             // backAction={()=>Actions()}
@@ -201,9 +210,9 @@ const ProductAction = () => {
                   </CardTitle>
                   <div className="wrappers">
                      <SelectWithIcon
-                        value={product.isPublished ? `publish`:`draft`}
-                        trigger={<VTypeButton type={product.isPublished ? `publish`:`draft`} />}
-                        onValueChange={(value) => setValue('isPublished', value === "publish")}
+                        value={product.isPublished ? `publish` : `draft`}
+                        trigger={<VTypeButton type={product.isPublished ? `publish` : `draft`} />}
+                        onValueChange={(value) => setValue('isPublished', value === 'publish')}
                         options={columns(vtype)}
                      />
                   </div>
@@ -212,8 +221,8 @@ const ProductAction = () => {
                <WrapperBox padding="0px">
                   <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
                   <div className="wrappers">
-                     <SelectCategory value={product.category} onChange={(name, value) => onChange(name, value.label)} />
-                     <Collection value={product.category} onChange={onChange} />
+                     <SelectCategory control={control} name="categoryId" />
+                     {/* <Collection value={product.category} onChange={onChange} /> */}
                   </div>
                </WrapperBox>
                <WrapperBox padding="0px">
@@ -230,8 +239,6 @@ const ProductAction = () => {
 
 export default ProductAction;
 
-
-
 // export const rotate = keyframes`
 //   from {
 //     transform: rotate(0deg);
@@ -241,8 +248,6 @@ export default ProductAction;
 //     transform: rotate(360deg);
 //   }
 // `;
-
-
 
 const StyledAction = styled.form`
    margin-bottom: 50px;
@@ -271,7 +276,7 @@ const StyledAction = styled.form`
                   gap: 25px;
                }
             }
-           
+
             .bottom_0 {
                padding-bottom: 0px;
             }
@@ -316,7 +321,7 @@ const vtype = {
 
 const VTypeButton = ({ type }) => {
    return (
-      <StyledTrigger type='button'>
+      <StyledTrigger type="button">
          <span className="svgs">{vtype[type]?.icon}</span> <span className="text">{vtype[type]?.label}</span> <SlArrowDown />
       </StyledTrigger>
    );
@@ -325,7 +330,7 @@ const VTypeButton = ({ type }) => {
 export const StyledTrigger = styled.button`
    width: 100%;
    background-color: ${(props) => props.theme.boxBackground};
-   border: 1px solid ${(props) => props.theme.borderColor};
+   border: 1px solid ${(props) => (props.withError ? props.theme.dangerColor : props.theme.borderColor)};
    display: flex;
    align-items: center;
    justify-content: space-between;
@@ -343,8 +348,12 @@ export const StyledTrigger = styled.button`
    }
    .text {
       margin-right: auto;
-      font-size: ${(props) => props.theme.fs};
-      color: ${(props) => props.theme.textColor};
+      font-size: ${(props) => props.theme.fs2};
+      color: ${(props) => props.withError ? props.theme.dangerColor : props.theme.textColor};
       font-weight: ${(props) => props.theme.fontSemiBold};
+   }
+   .holder{
+      color: ${(props) => props.withError ? props.theme.dangerColor : props.theme.lightTextColor};
+      opacity:0.7;
    }
 `;
