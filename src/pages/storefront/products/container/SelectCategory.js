@@ -14,6 +14,8 @@ const SelectCategory = ({ value, onChange }) => {
       <StyledSelectSearch>
          <div className="label">Ангилал</div>
          <SelectWithSearch name="category" onChange={onChange} value={value} options={category} />
+
+         
          <div className="add_category">
             {addAction.isOpen && (
                <StyledAction className="add_action">
