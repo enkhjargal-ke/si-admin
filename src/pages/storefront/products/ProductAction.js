@@ -56,15 +56,7 @@ const initial = {
 const ProductAction = () => {
    // const { typeid } = useParams();
    // const isNew = typeid === 'new';
-   const {
-      setValue,
-      watch,
-      control,
-      handleSubmit,
-      setError,
-      clearErrors,
-      formState: { errors },
-   } = useForm({ mode: 'onChange', defaultValues: initial });
+   const { setValue, watch, control, handleSubmit, setError, clearErrors, formState: { errors } } = useForm({ mode: 'onChange', defaultValues: initial });
 
    // useQuery({
    //    enabled: !!typeid && !isNew,
