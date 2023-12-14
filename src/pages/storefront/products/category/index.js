@@ -11,7 +11,7 @@ import { initialAction } from 'utils/config/enums';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
-import CoreAction from './CoreAction';
+import CategoryAction from './CategoryAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 
 const Category = ({ name }) => {
@@ -97,7 +97,7 @@ const Category = ({ name }) => {
          )}
 
          <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
-            <CoreAction {...{ setSelect, select }} />
+            <CategoryAction {...{ setSelect, select }} />
          </Dialog>
       </StyledCategory>
    );

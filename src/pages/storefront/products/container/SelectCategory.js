@@ -11,11 +11,13 @@ import { StyledTrigger } from '../ProductAction';
 import { useController } from 'react-hook-form';
 import { SlArrowDown } from 'react-icons/sl';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
+import { ParentPath } from '../category/CategoryAction';
 // const initial = { isOpen: false, value: '' };
 
 const SelectCategory = ({ name, control }) => {
    const refs = useRef();
-   const [select, setSelect] = useState({ current: {}, pathData: {} });
+   const [headNav, setHeadNav] = useState({ id: '0' });
+
    const [popover, setPopover] = useState(false);
    const {
       field,
@@ -23,6 +25,7 @@ const SelectCategory = ({ name, control }) => {
    } = useController({ name, control, rules: { required: 'Ангилалаа сонгоно уу' } });
 
    const { data, isSuccess, isLoading } = useQuery({
+      enabled: headNav?.id === '0',
       queryKey: [`${qKey.category}/search`],
       queryFn: () =>
          request({
@@ -39,41 +42,51 @@ const SelectCategory = ({ name, control }) => {
          }),
    });
 
-   const { data: dataOne, isSuccess: successOfOne, isFetching } = useQuery({
-      enabled: Boolean(select.current?.id),
-      queryKey: [`${qKey.category}/${select.current?.id}`],
+   const {
+      data: dataOne,
+      isSuccess: successOfOne,
+      isFetching,
+   } = useQuery({
+      enabled: Boolean(headNav?.id) && headNav?.id !== '0',
+      queryKey: [`${qKey.category}/${headNav?.id}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `category/${select.current?.id}`,
+            url: `category/${headNav?.id}`,
          }),
    });
 
-   // const { data: ancestorData } = useQuery({
-   //    enabled: select?.current?.depth > 0,
-   //    queryKey: [`${qKey.catAncestor}/${select?.current?.id}`],
-   //    queryFn: () =>
-   //       request({
-   //          mainUrl: window.urls.product,
-   //          url: `category/tree/ancestor?id=QxBCYYwBEqrO9ltJWfu4`,
-   //       }),
-   //    onSuccess: (resdata) => {
-   //       // console.log(resdata, "----------->ancestorData")
-   //       // reset({ ...resdata?._source, id: resdata?._id });
-   //       // setPathInfo((prev) => ({ ...prev, [resdata?._source?.depth]: resdata }));
-   //    },
-   // });
-
-   // console.log(ancestorData, "---------> ancestorData")
-   // console.log(isFetching, "-loadOfOne")
-   // console.log(isLoading)
-   
    const renderData = useMemo(() => {
-      return select?.current?.id ? dataOne?._source?.children ?? [] : data?.data ?? [];
-   }, [isSuccess, successOfOne, select?.current?.id]);
+      function cn(key) {
+         return (
+            dataOne?._source?.children?.categories_by_depth?.buckets?.find((item) => item.key === key)?.categories_by_parent?.buckets?.at(0)
+               ?.categories?.hits?.hits ?? []
+         );
+      }
+      let temparr = [];
 
-   // console.log(field.value, "field----------value")
+      if (dataOne?._source?.depth === 0) {
+         temparr =
+            cn(1)?.map((item) => {
+               let child = [];
+               cn(2)?.forEach((element) => {
+                  if (element._source.parentId === item._id) {
+                     child.push(element);
+                  }
+               });
+               return { ...item, _source: { ...item._source, children: { data: child } } };
+            }) ?? [];
+      }
 
+      if (dataOne?._source?.depth === 1) {
+         temparr = cn(2);
+      }
+
+      return headNav?.id !== '0' ? temparr ?? [] : data?.data ?? [];
+   }, [isSuccess, successOfOne, headNav?.id]);
+
+
+   // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
       <StyledSelectSearch>
          <div className="label">
@@ -84,10 +97,17 @@ const SelectCategory = ({ name, control }) => {
             onOpenChange={setPopover}
             content={
                <StyledSelect width={refs?.current?.offsetWidth}>
-                  {dataOne && <div className="header_route">{dataOne?._source?.name}</div>}
+                  {headNav?.id !== '0' && (
+                     <ParentPath
+                        withSelect={dataOne?._source?.name}
+                        headNav={[...(dataOne?._source?.parents ?? []), dataOne?._source?.name] ?? []}
+                        onClick={() => setHeadNav({ ...dataOne?._source, id: dataOne?._source?.parentId })}
+                     />
+                  )}
+
                   <div className="items">
                      {isLoading || isFetching ? (
-                        <Skeleton width="100%" height="34px" range={4} styles={"margin-bottom:10px;"} />
+                        <Skeleton width="100%" height="34px" range={4} styles={'margin-bottom:10px;'} />
                      ) : (
                         renderData.map((item, ind) => {
                            return (
@@ -100,7 +120,7 @@ const SelectCategory = ({ name, control }) => {
                                  </div>
 
                                  {item?._source?.children?.data?.length > 0 ? (
-                                    <div onClick={() => setSelect({ current: { id: item._id, ...item._source } })} className="arrow">
+                                    <div onClick={() => setHeadNav({ id: item._id, ...item._source })} className="arrow">
                                        <MdOutlineKeyboardArrowRight />
                                     </div>
                                  ) : (
@@ -116,7 +136,7 @@ const SelectCategory = ({ name, control }) => {
          >
             <StyledTrigger withError={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
                <span className={`text ${field.value ? `` : `holder`}`}>
-                  {field.value ? [...dataOne?._source?.children ?? [],...data?.data ?? []]?.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
+                  {field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
                </span>
                <SlArrowDown />
             </StyledTrigger>
@@ -129,16 +149,16 @@ export default SelectCategory;
 
 const StyledSelect = styled.div`
    width: ${(props) => props.width}px;
-   max-height:300px;
-   overflow-y:auto;
+   max-height: 300px;
+   overflow-y: auto;
    .header_route {
       padding: 15px 25px;
       background-color: ${(props) => props.theme.inputBackground};
       font-weight: ${(props) => props.theme.fontBold};
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      position:sticky;
-      top:0;
-      z-index:2;
+      position: sticky;
+      top: 0;
+      z-index: 2;
    }
    .items {
       padding: 12px 0px;

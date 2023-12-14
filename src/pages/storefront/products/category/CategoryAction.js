@@ -13,9 +13,10 @@ import { qKey } from 'utils/config/queryKeys';
 import DeleteContent from 'components/DeleteContent';
 
 const initial = { name: '', image: '', icon: '', published: true };
-const CategoryAction = ({ selectAction, selected, setPathInfo, pathinfo, NavLink }) => {
+const CategoryAction = ({ setSelect, select }) => {
    // const fromRef = useRef();
-   const isUpdate = selected?.type !== 'add';
+   const [headNav, setHeadNav] = useState({ paths: [], parentId: '0' });
+   const isUpdate = select?.type !== 'add';
    // const [actionType, setActionType] = useState({ type: "default", data:{} });
    const [confirm, setConfirm] = useState(false);
    const {
@@ -32,19 +33,19 @@ const CategoryAction = ({ selectAction, selected, setPathInfo, pathinfo, NavLink
       if (!isUpdate) {
          reset(initial);
       }
-   }, [selected?.type]);
+   }, [select?.type]);
 
    const { isLoading: fetchLoad, data: dataOne } = useQuery({
-      enabled: Boolean(selected?.data?.id),
-      queryKey: [`${qKey.category}/${selected?.data?.id}`],
+      enabled: Boolean(select?.data?.id),
+      queryKey: [`${qKey.category}/${select?.data?.id}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `category/${selected?.data?.id}`,
+            url: `category/${select?.data?.id}`,
          }),
       onSuccess: (resdata) => {
          reset({ ...resdata?._source, id: resdata?._id });
-         setPathInfo((prev) => ({ ...prev, [resdata?._source?.depth]: resdata }));
+         setHeadNav({ paths: resdata?._source?.parents, parentId: resdata?._source?.parentId });
       },
    });
 
@@ -53,136 +54,209 @@ const CategoryAction = ({ selectAction, selected, setPathInfo, pathinfo, NavLink
          request({
             mainUrl: window.urls.product,
             method: isUpdate ? body.method ?? 'put' : 'post',
-            url: `category${isUpdate ? `/${selected.data.id}` : ``}`,
-            body: Object?.keys(pathinfo)?.length > 1 ? { ...body, parentId: pathinfo?.[Object?.keys(pathinfo)?.length - 2]?._id } : body,
-            // body: { ...body, parentId: pathinfo?.[Object?.keys(pathinfo)?.length - 1]?._id ??'0' },
+            url: `category${isUpdate ? `/${select.data.id}` : ``}`,
+            body: isUpdate ? body : { ...body, parentId: headNav?.parentId },
          }),
-      onSuccess: (resdata) => {
+      onSuccess: () => {
          useReFetch(`${qKey.category}/search`);
          setConfirm(false);
-         if (resdata._source?.depth === 0) {
-            selectAction({ isCancel: true });
+         if (headNav.parentId === '0') {
+            setSelect({ isOpen: false });
             return;
          }
-
-         NavLink(resdata._source?.depth - 1);
+         setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parentId } });
       },
    });
 
    return (
-      <StyledCategory onSubmit={handleSubmit((data) => mutate(data))}>
-         <div className="button_header">
-            {selected?.data?.id ? (
-               <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
-                  Устгах
-               </Button>
-            ) : (
-               <div />
-            )}
-            <Button icon={<MdCheck />} disabled={!isDirty} loading={isLoading} type="submit">
-               Хадгалах
-            </Button>
-         </div>
-         {isUpdate && fetchLoad ? (
-            <div className="loading">
-               <Skeleton width="100%" height="40px" />
-               <Skeleton width="100%" height="220px" />
-            </div>
-         ) : (
-            <>
-               <div className="row">
-                  <TextInput
-                     // label="Ангилалын нэр"
-                     onlyInp
-                     name="name"
-                     control={control}
-                     rules={{ required: 'Ангилалын нэр ээ оруулна уу' }}
-                     placeholder="Ангилалын нэр..."
-                  />
+      <>
+         <ParentPath
+            headNav={headNav?.paths?.map((item) => item) ?? []}
+            parentCat={parentCat}
+            onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parentId } })}
+         />
 
+         <StyledCategory onSubmit={handleSubmit((data) => mutate(data))}>
+            <div className="button_header">
+               {select?.data?.id ? (
+                  <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
+                     Устгах
+                  </Button>
+               ) : (
+                  <div />
+               )}
+               <Button icon={<MdCheck />} disabled={!isDirty} loading={isLoading} type="submit">
+                  Хадгалах
+               </Button>
+            </div>
+            {isUpdate && fetchLoad ? (
+               <div className="loading">
+                  <Skeleton width="100%" height="40px" />
+                  <Skeleton width="100%" height="220px" />
+               </div>
+            ) : (
+               <>
+                  <div className="row">
+                     <TextInput
+                        // label="Ангилалын нэр"
+                        onlyInp
+                        name="name"
+                        control={control}
+                        rules={{ required: 'Ангилалын нэр ээ оруулна уу' }}
+                        placeholder="Ангилалын нэр..."
+                     />
+
+                     <Controller
+                        name="published"
+                        control={control}
+                        rules={{ required: false }}
+                        render={({ field }) => {
+                           return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />;
+                        }}
+                     />
+                  </div>
                   <Controller
-                     name="published"
+                     name="image"
                      control={control}
                      rules={{ required: false }}
                      render={({ field }) => {
-                        return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />;
+                        return (
+                           <MediaInp
+                              label="Ковер зураг"
+                              width={'100%'}
+                              value={{ url: field.value }}
+                              onChange={(_, data) => field.onChange(data?.url ?? '')}
+                           />
+                        );
                      }}
                   />
-               </div>
-               <Controller
-                  name="image"
-                  control={control}
-                  rules={{ required: false }}
-                  render={({ field }) => {
-                     return (
-                        <MediaInp
-                           label="Ковер зураг"
-                           width={'100%'}
-                           value={{ url: field.value }}
-                           onChange={(_, data) => field.onChange(data?.url ?? '')}
-                        />
-                     );
-                  }}
-               />
-            </>
-         )}
+               </>
+            )}
 
-         {Object?.keys(pathinfo)?.length < 3 && (
-            <div className="nested_par">
-               {isUpdate && (
-                  <div className="header">
-                     <div className="self">
-                        {parentCat.name} <HiMiniChevronRight />
+            {parentCat?.depth < 2 && (
+               <div className="nested_par">
+                  {isUpdate && (
+                     <div className="header">
+                        <div className="self">
+                           {parentCat.name} <HiMiniChevronRight />
+                        </div>
+                        <Button
+                           onClick={() => (
+                              setHeadNav((prev) => ({ parentId: parentCat.id, paths: [...prev.paths, parentCat.name] })),
+                              setSelect({ isOpen: true, type: 'add' })
+                           )}
+                           loading={isLoading}
+                           sizes="sm"
+                           icon={<IoIosAdd />}
+                           variant="secondary"
+                        >
+                           Дотор ангилал нэмэх
+                        </Button>
                      </div>
-                     <Button
-                        onClick={() => selectAction({ isOpen: true, type: 'add' })}
-                        loading={isLoading}
-                        sizes="sm"
-                        icon={<IoIosAdd />}
-                        variant="secondary"
-                     >
-                        Дотор ангилал нэмэх
-                     </Button>
-                  </div>
-               )}
+                  )}
 
-               <ul className="child_list">
-                  {dataOne?._source?.children?.map((item, ind) => {
-                     return (
-                        <li onClick={() => selectAction({ isOpen: true, type: 'edit', data: item })} key={ind} className="child_item">
-                           {item._source?.name}
-                        </li>
-                     );
-                  })}
-               </ul>
-            </div>
-         )}
+                  <ul className="child_list">
+                     {dataOne?._source?.children?.categories_by_depth?.buckets
+                        ?.find((item) => item.key === parentCat.depth + 1)
+                        ?.categories_by_parent?.buckets?.at(0)
+                        ?.categories?.hits?.hits?.map((item, ind) => {
+                           return (
+                              <li
+                                 onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item?._id } })}
+                                 key={ind}
+                                 className="child_item"
+                              >
+                                 {item._source?.name}
+                              </li>
+                           );
+                        })}
+                  </ul>
+               </div>
+            )}
 
-         <Dialog depth={1} open={confirm} onCancel={() => setConfirm(false)}>
-            <DeleteContent
-               isLoading={isLoading}
-               // modal={setConfirm}
-               handle={() =>
-                  mutate(
-                     { method: 'delete' },
-                     {
-                        onSuccess: () => {
-                           if (parentCat?.depth === 0) {
-                              selectAction({ isCancel: true });
-                              return;
-                           }
-                           NavLink(parentCat.depth - 1);
-                        },
-                     }
-                  )
-               }
-            />
-         </Dialog>
-      </StyledCategory>
+            <Dialog depth={1} open={confirm} onCancel={() => setConfirm(false)}>
+               <DeleteContent
+                  isLoading={isLoading}
+                  // modal={setConfirm}
+                  handle={() =>
+                     mutate(
+                        { method: 'delete' },
+                        {
+                           onSuccess: () => {
+                              if (parentCat?.depth === 0) {
+                                 setSelect({ isOpen: false });
+                                 return;
+                              }
+                              // NavLink(parentCat.depth - 1);
+                           },
+                        }
+                     )
+                  }
+               />
+            </Dialog>
+         </StyledCategory>
+      </>
    );
 };
 
 export default CategoryAction;
+
+export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
+   return (
+      headNav?.length > 0 && (
+         <StyledHeader className="path_header" withSelect={withSelect}>
+            {headNav?.map((item, index) => {
+               return (
+                  <React.Fragment key={index}>
+                     <div
+                        onClick={index + 1 === headNav?.length ? onClick : () => null}
+                        className={`list_item ${withSelect === item ? `active_item` : ``}`}
+                        key={index}
+                     >
+                        {item}
+                     </div>
+                      <span className="slash">/</span>
+                     {withSelect === item ? `...` : ''}
+                  </React.Fragment>
+               );
+            })}
+            {parentCat?.name && <div className="list_item active_item">{parentCat?.name}</div>}
+         </StyledHeader>
+      )
+   );
+};
+
+const StyledHeader = styled.div`
+   padding: 15px 25px;
+   padding-bottom: 30px;
+   color: ${(props) => props.theme.lightTextColor};
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   max-width:100%;
+   .list_item {
+      cursor: pointer;
+      &:hover {
+         color: ${(props) => props.theme.textColor};
+      }
+   }
+   .active_item {
+      color: ${(props) => props.theme.textColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
+   }
+   .slash {
+      font-weight: 400;
+      font-size: 17px;
+      opacity: 0.5;
+   }
+   ${props=>props.withSelect?`
+      border-bottom:1px solid ${props.theme.borderColor};
+      background-color:${props.theme.bgHover};
+      font-size:${props.theme.fs2};
+      font-weight:${props.theme.fontSemiBold};
+      padding: 15px 25px;
+   `:``}
+`;
 
 const StyledCategory = styled.form`
    padding: 20px 30px;
