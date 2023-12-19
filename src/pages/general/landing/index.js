@@ -224,7 +224,7 @@ const StoreCardStyle = styled.div`
                gap: 8px;
                transform: translate(0%, 60%);
                scale: 0.9;
-               opacity: 0;
+               opacity: 0 !important;
                transition: all 0.3 ease;
                svg {
                   font-size: 16px;
@@ -240,7 +240,7 @@ const StoreCardStyle = styled.div`
                button {
                   transform: translate(0%, 0%);
                   scale: 1;
-                  opacity: 1;
+                  opacity: 1 !important;
                }
             }
          }

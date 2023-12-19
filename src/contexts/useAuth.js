@@ -27,7 +27,7 @@ export const ProvideAuth = ({ children }) => {
 
     useEffect(() =>{
         setCookie('cUrl', process.env.REACT_APP_URL_CONTENT?.replace(`https://`, ''), { path: '/', expires:setDate(365), domain:process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite:'Lax' })
-    },[])
+    },[isAuthenticated, isLoading])
 
     const fetchMe = () =>{
         axios.get(window.urls.auth + 'user/me', { headers: { Authorization: `Bearer ${getJwt()}` } }).then(resMe=>{

@@ -12,7 +12,6 @@ import { IoCloseOutline, IoAdd } from 'react-icons/io5';
 import styled from 'styled-components';
 import { VscListSelection } from 'react-icons/vsc';
 import DeleteContent from 'components/DeleteContent';
-import { StyledAction } from './SelectCategory';
 import { Dialog, TooltipWithTrigger, Ripple, TextInput, Button, Popover } from 'components/custom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
@@ -844,6 +843,37 @@ const StyledVariantAction = styled.form`
             border: 1px solid ${(props) => props.theme.mainColor};
             background-color: ${(props) => props.theme.bgHover};
          }
+      }
+   }
+`;
+
+export const StyledAction = styled.div`
+   .actions {
+      position: relative;
+      overflow: hidden;
+      border-radius: 500px;
+      width: 29px;
+      height: 29px;
+      padding: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.boxBackground};
+      color: ${(props) => props.theme.mainColor};
+      svg {
+         font-size: 16px;
+      }
+      &:hover {
+         opacity: 0.8;
+      }
+   }
+   .v2 {
+      background-color: ${(props) => props.theme.lightMainColor};
+      &:disabled {
+         cursor: not-allowed;
+         background-color: ${(props) => props.theme.inputBackground};
+         color: ${(props) => props.theme.lightTextColor};
       }
    }
 `;
