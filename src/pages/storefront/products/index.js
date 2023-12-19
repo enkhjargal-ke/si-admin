@@ -1,71 +1,58 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
+import { Table } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import { ProductAdd } from 'components/svgs/advanced';
 // import styled from 'styled-components';
 
 const Products = ({ name }) => {
-   const { data } = useQuery({ queryKey:[qKey.product], queryFn:() => request({ mainUrl:window.urls.product, url:'product' }) })
-   const navigate = useNavigate()
+   const { data, isLoading } = useQuery({
+      queryKey: [qKey.product],
+      queryFn: () => request({ mainUrl: window.urls.product, url: 'product' }),
+   });
+   const navigate = useNavigate();
 
-   // const handle = (_, __, data) => {
-   //    navigate(`${data.id}`)
-   // }
-   // console.log(data, "------->")
-  
+   const handle = (_, __, data) => {
+      navigate(`${data.id}`);
+   };
+
    return (
       <>
-         <Header
-            // initialLoad={!data?._source?.name && true}
-            title={name}
-            onClick={()=>navigate('new')}
-            btntext="Бүтээгдэхүүн оруулах"
-         />
-         {/* <TableComponent
-            // initialSort={initialSort}
-            // setTableData={setTableData}
+         <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
+         <Table
+            action={handle}
             isLoading={isLoading}
-            handle={handle}
-            data={data}
-            columns={{ columns: columns }}
-            cdtable
-         /> */}
-         {data?.length === 0 ? <EmptyState icon={<ProductAdd />} action={()=>navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />: null}
+            columns={columnDef}
+            data={data?.map((item) => ({ id: item._id, ...item?._source }))}
+         />
+         {data?.length === 0 ? (
+            <EmptyState
+               icon={<ProductAdd />}
+               action={() => navigate('new')}
+               title="Анхны бүтээгдэхүүн үүсгэх"
+               actionTitle={`Шинэ бүтээгдэхүүн`}
+            />
+         ) : null}
       </>
    );
 };
 
 export default Products;
 
-// const columns = [
-//    {
-//       title: '',
-//       dataIndex: 'image',
-//       className:"no_padding",
-//       width:70,
-//       render: (item) => {
-//          return <StyledImage><img src={item} alt='image' /></StyledImage> 
-//       }
-//    },
-//    {
-//       title: 'Нэр',
-//       dataIndex: 'title',
-//       ellipsis:true,
-//       sort:true
-//    },
-//    {
-//       title: 'Үнэ',
-//       dataIndex: 'price',
-//    },
-//    {
-//       title: 'Төрөл',
-//       dataIndex: 'category',
-//    },
-// ]
+const columnDef = [
+   {
+      header: 'Бүтээгдэхүүний нэр',
+      accessorKey: 'name',
+   },
+   {
+      header: 'Холбоос (slug)',
+      accessorKey: 'slug',
+   },
+];
 
 // const StyledImage =  styled.div`
 //    display:flex;

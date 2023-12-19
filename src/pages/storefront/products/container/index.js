@@ -7,4 +7,5 @@ export { default as VariantOptions } from './VariantOptions';
 export { default as Variants } from './Variants';
 export { default as ShowUnit } from './ShowUnit';
 export { default as Properties } from './Properties';
+export { default as Properties2 } from './Properties2';
 export { default as MainDescription } from './MainDescription';

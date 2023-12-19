@@ -1,11 +1,22 @@
 import React, { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-// import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
-// import { useQuery } from '@tanstack/react-query';
-// import request from 'utils/request';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import request from 'utils/request';
+import messageAlert from 'utils/MessageAlert';
+import Brands from './container/Brands';
 import SelectWithIcon from 'components/SelectWithIcon';
-import { SelectCategory, AdditionalInfo, SEO, Tags, VariantOptions, Variants, Properties, MainDescription } from './container';
+import {
+   SelectCategory,
+   AdditionalInfo,
+   SEO,
+   // Tags,
+   VariantOptions,
+   Variants,
+   Properties,
+   MainDescription,
+} from './container';
 import { columns } from '../form/components/SelectItems';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { SlArrowDown } from 'react-icons/sl';
@@ -13,65 +24,66 @@ import { TooltipWithTrigger, TextInput } from 'components/custom';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
 import ImagesAction from './container/ImagesAction';
-
-// {
-//    "name": "string",
-//    "description": "string",
-//    "sort": 0
-// }
+import { qKey } from 'utils/config/queryKeys';
+import HeadAction from './container/HeadAction';
 
 const initial = {
    name: '',
-   description: '',
+   sku: '',
    additionalDescs: [],
    image: null,
    images: [],
    isPublished: true,
    variants: [],
-
    categoryId: '',
-
+   brandId: '',
+   properties:{},
+   description: '', // required - iig avah
+   taglist: ['new'], // required - iig avah
    metaTitle: '',
    metaDescription: '',
    metaImage: '',
-
-   // price: '',
-   // discount: '',
-   // vtype: 'publish',
-   // category: '',
 };
 
-// "optionlist": {
-//    "color": [
-//        "black",
-//        "brown"
-//    ],
-//    "soize": [
-//        "42",
-//        "43",
-//        "44"
-//    ]
-// }
-
 const ProductAction = () => {
-   // const { typeid } = useParams();
-   // const isNew = typeid === 'new';
-   const { setValue, watch, control, handleSubmit, setError, clearErrors, formState: { errors } } = useForm({ mode: 'onChange', defaultValues: initial });
-
-   // useQuery({
-   //    enabled: !!typeid && !isNew,
-   //    queryKey: ['products', typeid],
-   //    queryFn: () => request({ mainUrl: `https://fakestoreapi.com/products/${typeid}` }),
-   //    onSuccess: (resdata) => {
-   //       reset({ ...resdata, image: { url: resdata.image }, vtype: 'publish' });
-   //    },
-   // });
+   const { typeid, storeid } = useParams();
+   const isUpdate = typeid !== 'new';
+   const navigate = useNavigate();
+   const {
+      setValue,
+      watch,
+      control,
+      handleSubmit,
+      setError,
+      clearErrors,
+      reset,
+      formState: { errors },
+   } = useForm({ mode: 'onChange', defaultValues: initial });
 
    const product = watch();
 
-   const Actions = () => {
-      return null;
-   };
+   useQuery({
+      enabled: isUpdate,
+      queryKey: [qKey.product, typeid],
+      queryFn: () => request({ mainUrl: window.urls.product, url: `product/${typeid}` }),
+      onSuccess: (resdata) => {
+         reset({ ...resdata._source, id: resdata?._id });
+      },
+   });
+
+   const { mutate, isLoading } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.product,
+            body: body,
+            method: body?.method === 'delete' ? body?.method : isUpdate ? 'put' : 'post',
+            url: `product${isUpdate ? `/${typeid}` : ``}`,
+         }),
+      onSuccess: () => {
+         navigate(`/webspaces/${storeid}/products`);
+         messageAlert('Хүсэлт амжилттай')
+      },
+   });
 
    const onChange = (name, value) => {
       clearErrors();
@@ -95,31 +107,24 @@ const ProductAction = () => {
          setError('image', { message: 'Үндсэн зурагаа оруулна уу' });
          return;
       }
-
-      // console.log(data, "--------->")
-      // console.log(event, "--event >>>>>>>>>>")
-      // event.stopPropagation();
-      // event.isPropagationStopped();
+      mutate(data);
    };
-
-   // console.log(product)
 
    return (
       <StyledAction
          onSubmit={(e) => {
-            // e.preventDefault();
             e.stopPropagation();
             handleSubmit(onSubmit)(e);
          }}
-         // onSubmit={stopPropagate(handleSubmit(onSubmit))}
       >
          <Header
             // backAction={()=>Actions()}
+            isLoading={isLoading}
             className="header_v2"
             htmlType="submit"
             title="Бүтээгдэхүүн үүсгэх"
-            onClick={() => Actions()}
             btntext="Хадгалах"
+            headAction={isUpdate ? <HeadAction {...{ mutate, isLoading }} /> : null}
          />
          <div className="parent">
             <div className="main_sectors">
@@ -134,27 +139,30 @@ const ProductAction = () => {
                            label="Бүтээгдэхүүний нэр"
                            placeholder="Нэр нэмэх"
                         />
-                        {/* <TextInput
+
+                        <TextInput
                            control={control}
-                           name="ribbon"
-                           rules={{ required: false }}
-                           label="Tag"
-                           placeholder="Шинэ"
-                           tooltip={
-                              <div>
-                                 {' '}
-                                 <img src="/assets/images/ribbon.png" alt="place" />{' '}
-                              </div>
-                           }
-                        /> */}
+                           name="sku"
+                           rules={{ required: 'SKU - Оруулна уу' }}
+                           label="SKU"
+                           placeholder="SKU"
+                           // tooltip={
+                           //    <div>
+                           //       {' '}
+                           //       <img src="/assets/images/ribbon.png" alt="place" />{' '}
+                           //    </div>
+                           // }
+                        />
                      </div>
                      <MainDescription value={product?.description} onChange={onChange} />
                   </div>
+                  <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
+
                </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Зураг</CardTitle>
-                  <ImagesAction {...{ product, setValue, onChange, errors }} />
+                  <ImagesAction state={product} {...{ setValue, onChange, errors }} />
                </WrapperBox>
                {/* <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
@@ -174,8 +182,7 @@ const ProductAction = () => {
                   </div>
                </WrapperBox> */}
                <WrapperBox padding="0px" className="wrap_box">
-                  <Properties />
-                  <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
+                  <Properties {...{ setValue, product }}  />
                </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
@@ -213,16 +220,17 @@ const ProductAction = () => {
                <WrapperBox padding="0px">
                   <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
                   <div className="wrappers">
-                     <SelectCategory control={control} name="categoryId" />
+                     <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
                      {/* <Collection value={product.category} onChange={onChange} /> */}
+                     <Brands {...{ setValue, product }} />
                   </div>
                </WrapperBox>
-               <WrapperBox padding="0px">
+               {/* <WrapperBox padding="0px">
                   <CardTitle>Tags</CardTitle>
                   <div className="wrappers">
                      <Tags />
                   </div>
-               </WrapperBox>
+               </WrapperBox> */}
             </div>
          </div>
       </StyledAction>
@@ -268,7 +276,6 @@ const StyledAction = styled.form`
                   gap: 25px;
                }
             }
-
             .bottom_0 {
                padding-bottom: 0px;
             }
@@ -284,7 +291,7 @@ const StyledAction = styled.form`
             padding: 25px;
             display: flex;
             flex-direction: column;
-            gap: 32px;
+            gap: 18px;
          }
       }
    }
@@ -341,11 +348,11 @@ export const StyledTrigger = styled.button`
    .text {
       margin-right: auto;
       font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.withError ? props.theme.dangerColor : props.theme.textColor};
+      color: ${(props) => (props.withError ? props.theme.dangerColor : props.theme.textColor)};
       font-weight: ${(props) => props.theme.fontSemiBold};
    }
-   .holder{
-      color: ${(props) => props.withError ? props.theme.dangerColor : props.theme.lightTextColor};
-      opacity:0.7;
+   .holder {
+      color: ${(props) => (props.withError ? props.theme.dangerColor : props.theme.lightTextColor)};
+      opacity: 0.7;
    }
 `;

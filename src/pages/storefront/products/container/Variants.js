@@ -136,6 +136,20 @@ const columnDef = [
       },
    },
    {
+      header: 'SKU code',
+      accessorKey: 'sku',
+      size: 70,
+      enableSorting: false,
+      cell: ({ row, getValue }) => {
+         if(row.original?.rowAction){
+            return(
+               <StyledPrice><TextInput name="sku" sizes="sm" onlyInp value={getValue()} onChange={(name, value)=> row.original?.rowAction(name, value, row.index ) } /> </StyledPrice>
+            )
+         }
+         return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
+      },
+   },
+   {
       header: 'Үлдэгдэл',
       accessorKey: 'stock',
       size: 70,

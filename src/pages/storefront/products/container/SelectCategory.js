@@ -14,11 +14,11 @@ import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
 // const initial = { isOpen: false, value: '' };
 
-const SelectCategory = ({ name, control }) => {
+const SelectCategory = ({ name, control, isUpdate }) => {
    const refs = useRef();
    const [headNav, setHeadNav] = useState({ id: '0' });
-
    const [popover, setPopover] = useState(false);
+
    const {
       field,
       fieldState: { error },
@@ -85,6 +85,18 @@ const SelectCategory = ({ name, control }) => {
       return headNav?.id !== '0' ? temparr ?? [] : data?.data ?? [];
    }, [isSuccess, successOfOne, headNav?.id]);
 
+  useQuery({
+      enabled: isUpdate && Boolean(field.value),
+      queryKey: [`${qKey.category}/${field.value}`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `category/${field.value}`,
+         }),
+      onSuccess:(resdata) =>{
+         setHeadNav({ id:resdata?._source?.parentId })
+      }
+   });
 
    // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
@@ -101,7 +113,7 @@ const SelectCategory = ({ name, control }) => {
                      <ParentPath
                         withSelect={dataOne?._source?.name}
                         headNav={[...(dataOne?._source?.parents ?? []), dataOne?._source?.name] ?? []}
-                        onClick={() => setHeadNav({ ...dataOne?._source, id: dataOne?._source?.parentId })}
+                        onClick={() => setHeadNav({ id: dataOne?._source?.parentId })}
                      />
                   )}
 
@@ -120,7 +132,7 @@ const SelectCategory = ({ name, control }) => {
                                  </div>
 
                                  {item?._source?.children?.data?.length > 0 ? (
-                                    <div onClick={() => setHeadNav({ id: item._id, ...item._source })} className="arrow">
+                                    <div onClick={() => setHeadNav({ id: item._id })} className="arrow">
                                        <MdOutlineKeyboardArrowRight />
                                     </div>
                                  ) : (
@@ -214,6 +226,7 @@ const StyledSelect = styled.div`
 
 const StyledSelectSearch = styled.div`
    .label {
+      font-size: ${(props) => props.theme.fs2};
       margin-bottom: 8px;
       font-weight: ${(props) => props.theme.fontSemiBold};
       .red {
