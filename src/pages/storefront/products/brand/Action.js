@@ -1,0 +1,94 @@
+import React, { useEffect } from 'react';
+import { slugify } from 'utils/Slugify';
+import { useForm } from 'react-hook-form';
+import request, { useReFetch } from 'utils/request';
+import { useMutation } from '@tanstack/react-query';
+import { TextInput, Button } from 'components/custom';
+import { actionTypes } from 'utils/config/enums';
+import styled from 'styled-components';
+import ImagesAction from '../container/ImagesAction';
+import { qKey } from 'utils/config/queryKeys';
+import DeleteContent from 'components/DeleteContent';
+
+const initial = { name: '', slug: '', image: '', images: [], icon: '' };
+
+const Action = ({ selected, handle }) => {
+   const { handleSubmit, control, watch, setValue, reset } = useForm({ defaultValues: initial });
+   const brand = watch();
+
+   useEffect(() =>{
+      if(selected.type !== "add"){
+         reset(selected.data)
+      }
+   },[])
+
+   const { mutate, isLoading } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl:window.urls.product,
+            url: `brand${selected.data.id ? `/${selected.data.id}` : ``}`,
+            method: actionTypes[selected.type]?.method,
+            body: body
+         }),
+      onSuccess: () => {
+         useReFetch(qKey.brand)
+         handle(false, handle.type)
+      },
+   });
+
+   function onSubmit(data) {
+      mutate(data)
+   }
+
+   function onChange(name, value) {
+      setValue(name, value);
+   }
+
+   
+   if (selected.type === 'delete') {
+      return <DeleteContent isLoading={isLoading} modal={handle} handle={()=>onSubmit(selected.data)} />;
+   }
+
+   return (
+      <StyledAction onSubmit={handleSubmit(onSubmit)}>
+         <TextInput
+            rules={{ required: 'Брэндийн нэр ээ оруулна уу' }}
+            name="name"
+            control={control}
+            onChange={(value) => setValue('slug', slugify(value))}
+            placeholder="Брэндийн нэр"
+            label="Брэндийн нэр"
+         />
+         <div className="slugify">Зам: {brand.slug}</div>
+         <ImagesAction state={brand} {...{ setValue, onChange }} />
+         <div className="button_par">
+            <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
+               {actionTypes[selected.type]?.button_text}
+            </Button>
+         </div>
+      </StyledAction>
+   );
+};
+
+export default Action;
+
+const StyledAction = styled.form`
+   .slugify {
+      margin-bottom: 25px;
+      color:${props=>props.theme.lightTextColor};
+      font-weight:${props=>props.theme.fontSemiBold};
+   }
+   .button_par {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      padding-top: 30px;
+      button {
+         display: flex;
+         align-items: center;
+         svg {
+            font-size: 17px;
+         }
+      }
+   }
+`;

@@ -1,29 +1,29 @@
-import React, { useId } from 'react'
-import { Root, Indicator } from '@radix-ui/react-checkbox'
-import styled, { keyframes } from 'styled-components'
-import Checksvg from './utils/CheckboxIcon'
+import React, { useId } from 'react';
+import { Root, Indicator } from '@radix-ui/react-checkbox';
+import styled, { keyframes } from 'styled-components';
+import Checksvg from './utils/CheckboxIcon';
 
-const Checkbox = ({ label, checked, onChange }) => {
-   const id = useId()
+const Checkbox = ({ label, checked, onChange, size = 'md' }) => {
+   const id = useId();
    return (
       <StyledCheck>
-         <CheckboxRoot checked={checked??false} onCheckedChange={onChange} id={id} >
-            <CheckboxIndicator>
+         <CheckboxRoot checked={checked ?? false} onCheckedChange={onChange} id={id} size={size}>
+            <CheckboxIndicator size={size}>
                <Checksvg />
             </CheckboxIndicator>
          </CheckboxRoot>
-         {label && <LabelStyle htmlFor={id}>{label??``}</LabelStyle>}
+         {label && <LabelStyle htmlFor={id}>{label ?? ``}</LabelStyle>}
       </StyledCheck>
-   )
-}
+   );
+};
 
-export default Checkbox
+export default Checkbox;
 
 const StyledCheck = styled.div`
    display: flex;
    align-items: center;
    gap: 12px;
-`
+`;
 
 const contentShow2 = keyframes`
     0% { opacity: 1; transform: scale(1); }
@@ -34,20 +34,26 @@ const CheckboxRoot = styled(Root)`
    all: unset;
    background-color: ${(props) => props.theme.boxBackground};
    border: 1px solid ${(props) => props.theme.borderColor};
-   &:hover{
+   &:hover {
       background-color: ${(props) => props.theme.bgHover};
    }
-   width: 23px;
-   height: 23px;
+   ${(props) =>
+      props.size === 'md'
+         ? ` width: 23px;
+            height: 23px;`
+         : `
+         width: 18px;
+         height: 18px;
+   `}
    border-radius: 50%;
    // box-shadow: 0 2px 7px rgba(0, 0, 0, 0.087);
    display: flex;
    align-items: center;
    justify-content: center;
    cursor: pointer;
-   padding:0px;
-   margin:0;
-`
+   padding: 0px;
+   margin: 0;
+`;
 
 const CheckboxIndicator = styled(Indicator)`
    height: 100%;
@@ -60,15 +66,20 @@ const CheckboxIndicator = styled(Indicator)`
    }
    svg {
       fill: #fff;
-      width: 23px;
-      height: 23px;
-     
+      ${(props) =>
+         props.size === 'md'
+            ? ` width: 23px;
+               height: 23px;`
+            : `
+            width: 18px;
+            height: 18px;
+      `}
    }
-`
+`;
 
 const LabelStyle = styled.label`
    color: ${(props) => props.theme.lightTextColor};
    font-weight: ${(props) => props.theme.fontSemiBold};
    user-select: none;
    cursor: pointer;
-`
+`;

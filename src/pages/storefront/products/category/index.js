@@ -105,7 +105,7 @@ const Category = ({ name }) => {
 
 export default Category;
 
-const StyledCard = styled.div`
+export const StyledCard = styled.div`
    ${(props) =>
       props.bgImage
          ? `
@@ -119,7 +119,7 @@ const StyledCard = styled.div`
 `}
 `;
 
-const StyledCategory = styled.div`
+export const StyledCategory = styled.div`
    .card_parent {
       display: grid;
       grid-template-columns: repeat(3, 1fr);

@@ -25,6 +25,7 @@ const ProductAction = React.lazy(() => import("pages/storefront/products/Product
 const Collections = React.lazy(() => import("pages/storefront/products/collections"));
 const Category = React.lazy(() => import("pages/storefront/products/category"));
 const Discount = React.lazy(() => import("pages/storefront/products/discount"));
+const Brand = React.lazy(() => import("pages/storefront/products/brand"));
 
 
 export default [
@@ -42,9 +43,10 @@ export default [
         subMenu: [
             {  name: 'Бүтээгдэхүүн',  path: '', Component:Products },
             {  name: '#',  path: ':typeid', Component:ProductAction },
+            {  name: 'Brand',  path: 'brand', Component:Brand },
             {  name: 'Ангилал',  path: 'category', Component:Category },
-            {  name: 'Багц',  path: 'collections', Component:Collections },
-            {  name: 'Хөнгөлөлт',  path: 'discount', Component:Discount },
+            {  name: 'Коллекц',  path: 'collections', Component:Collections },
+            {  name: 'Хөнгөлөлт',  path: 'discount', Component:Discount }
         ]
     },
 

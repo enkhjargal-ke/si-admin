@@ -27,7 +27,7 @@ export const getThemeSettings = (darkMode) => {
         topNavHeight: 42,
         routeHeader: 60,
         LayoutGap: 13,
-        cardsGap: 25,
+        cardsGap: 30,
         containerPadding: 20,
         mainPadding: 56,
         borderRadius: "16px",
