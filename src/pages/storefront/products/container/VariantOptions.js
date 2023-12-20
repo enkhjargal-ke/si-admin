@@ -60,9 +60,9 @@ function convertTo(variantData) {
    return newobj;
 }
 
-const defualtValues = { price: 0, stock: 0, isPublished: true, sku:'' };
+const defualtValues = { stock: 0, isPublished: true, sku: '' };
 
-const Variants = ({ setValue, variantData, product }) => {
+const Variants = ({ setValue, variantData, product, setError }) => {
    const usedOptions = convertTo(variantData);
    const [variants, setVariants] = useState([]);
    const [action, setAction] = useState({ isOpen: false, type: 'add', data: {} });
@@ -85,7 +85,7 @@ const Variants = ({ setValue, variantData, product }) => {
          }
          setVariants([]);
       },
-   })
+   });
 
    useEffect(() => {
       refetch();
@@ -95,7 +95,7 @@ const Variants = ({ setValue, variantData, product }) => {
       const others = othersComb(usedOptions, action.data.key);
       setValue(
          'variants',
-         others.map((item) => ({ defualtValues, options: item }))
+         others.map((item) => ({ defualtValues, price:product.price, options: item }))
       );
       refetch();
       setAction({ isOpen: false, type: 'add' });
@@ -110,7 +110,13 @@ const Variants = ({ setValue, variantData, product }) => {
                title="Бүтээгдэхүүний сонголт"
                description="Хэрэв таны бүтээгдэхүүн өөр өөр төрөлийн хэмжээ, өнгө болон материалтай бол энд дарж нэмнэ үү"
                btnText="Сонголт нэмэх"
-               onClick={() => setAction({ isOpen: true, type: 'add' })}
+               onClick={() => {
+                  if (!product?.price) {
+                     setError('price', { type: 'focus', message: 'Үндсэн үнэ оруулна уу' }, { shouldFocus: true });
+                     return;
+                  }
+                  setAction({ isOpen: true, type: 'add' });
+               }}
             />
          ) : (
             <div className="exist_parent">
@@ -133,7 +139,7 @@ const Variants = ({ setValue, variantData, product }) => {
                               </div>
                            ))}
                         </div>
-                        
+
                         <div className="action_buttons">
                            <div onClick={() => setAction({ isOpen: true, type: 'edit', data: el })} className="btn">
                               <BsPencil />
@@ -214,7 +220,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             // const variantSKU = slugify(`${product.sku}-${`${element.name}`}`)
             if (variantData?.length <= 0) {
                // hamgiin anhnii variant generate - option ni 1 baigaa
-               finalarr.push({ ...defualtValues, options: { [variant.key]: element.name } });
+               finalarr.push({ ...defualtValues,  price:product.price, options: { [variant.key]: element.name } });
                finish(finalarr);
                return;
             }
@@ -226,12 +232,12 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             } else {
                // oorchlolt hiine ( zowhon - nemne, hasna ) - variant -iig
                if (Object.keys(usedOptions)?.filter((item) => item !== variant.key)?.length === 0) {
-                  finalarr.push({ ...defualtValues,  options: { [variant.key]: element.name } });
+                  finalarr.push({ ...defualtValues,  price:product.price, options: { [variant.key]: element.name } });
                   return;
                }
 
                const others = othersComb(usedOptions, variant.key);
-               finalarr.push(...others.map((item) => ({ ...defualtValues, options: { ...item, [variant.key]: element.name } })));
+               finalarr.push(...others.map((item) => ({ ...defualtValues, price:product.price, options: { ...item, [variant.key]: element.name } })));
             }
          });
 

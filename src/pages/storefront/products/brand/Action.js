@@ -16,41 +16,38 @@ const Action = ({ selected, handle }) => {
    const { handleSubmit, control, watch, setValue, reset } = useForm({ defaultValues: initial });
    const brand = watch();
 
-   useEffect(() =>{
-      if(selected.type !== "add"){
-         reset(selected.data)
+   useEffect(() => {
+      if (selected.type !== 'add') {
+         reset(selected.data);
       }
-   },[])
+   }, []);
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl:window.urls.product,
-            url: `brand${selected.data.id ? `/${selected.data.id}` : ``}`,
+            mainUrl: window.urls.product,
+            url: `brand${selected.data?.id ? `/${selected.data?.id}` : ``}`,
             method: actionTypes[selected.type]?.method,
-            body: body
+            body: body,
          }),
       onSuccess: () => {
-         useReFetch(qKey.brand)
-         handle(false, handle.type)
+         useReFetch(qKey.brand);
+         handle(false, handle.type);
       },
    });
 
-   function onSubmit(data) {
-      mutate(data)
-   }
-
-   function onChange(name, value) {
-      setValue(name, value);
-   }
-
-   
    if (selected.type === 'delete') {
-      return <DeleteContent isLoading={isLoading} modal={handle} handle={()=>onSubmit(selected.data)} />;
+      return <DeleteContent isLoading={isLoading} modal={handle} handle={() => mutate(selected.data)} />;
    }
 
    return (
-      <StyledAction onSubmit={handleSubmit(onSubmit)}>
+      <StyledAction
+         // onSubmit={handleSubmit(onSubmit)}
+         onSubmit={(e) => {
+            e.stopPropagation();
+            handleSubmit(data=>mutate(data))(e);
+         }}
+      >
          <TextInput
             rules={{ required: 'Брэндийн нэр ээ оруулна уу' }}
             name="name"
@@ -60,7 +57,7 @@ const Action = ({ selected, handle }) => {
             label="Брэндийн нэр"
          />
          <div className="slugify">Зам: {brand.slug}</div>
-         <ImagesAction state={brand} {...{ setValue, onChange }} />
+         <ImagesAction state={brand} setValue={setValue} onChange={setValue} />
          <div className="button_par">
             <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
                {actionTypes[selected.type]?.button_text}
@@ -73,10 +70,11 @@ const Action = ({ selected, handle }) => {
 export default Action;
 
 const StyledAction = styled.form`
+   padding:25px 30px;
    .slugify {
       margin-bottom: 25px;
-      color:${props=>props.theme.lightTextColor};
-      font-weight:${props=>props.theme.fontSemiBold};
+      color: ${(props) => props.theme.lightTextColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
    }
    .button_par {
       display: flex;

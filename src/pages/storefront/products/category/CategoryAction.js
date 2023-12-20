@@ -65,6 +65,7 @@ const CategoryAction = ({ setSelect, select }) => {
             return;
          }
          setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parentId } });
+         
       },
    });
 
@@ -76,7 +77,13 @@ const CategoryAction = ({ setSelect, select }) => {
             onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parentId } })}
          />
 
-         <StyledCategory onSubmit={handleSubmit((data) => mutate(data))}>
+         <StyledCategory
+            // onSubmit={handleSubmit((data) => mutate(data))}
+            onSubmit={(e) => {
+               e.stopPropagation();
+               handleSubmit((data) => mutate(data))(e);
+            }}
+         >
             <div className="button_header">
                {select?.data?.id ? (
                   <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
@@ -215,7 +222,7 @@ export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
                      >
                         {item}
                      </div>
-                      <span className="slash">/</span>
+                     <span className="slash">/</span>
                      {withSelect === item ? `...` : ''}
                   </React.Fragment>
                );
@@ -233,7 +240,7 @@ const StyledHeader = styled.div`
    display: flex;
    align-items: center;
    gap: 10px;
-   max-width:100%;
+   max-width: 100%;
    .list_item {
       cursor: pointer;
       &:hover {
@@ -249,13 +256,16 @@ const StyledHeader = styled.div`
       font-size: 17px;
       opacity: 0.5;
    }
-   ${props=>props.withSelect?`
+   ${(props) =>
+      props.withSelect
+         ? `
       border-bottom:1px solid ${props.theme.borderColor};
       background-color:${props.theme.bgHover};
       font-size:${props.theme.fs2};
       font-weight:${props.theme.fontSemiBold};
       padding: 15px 25px;
-   `:``}
+   `
+         : ``}
 `;
 
 const StyledCategory = styled.form`

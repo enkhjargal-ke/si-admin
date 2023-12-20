@@ -183,9 +183,11 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                  key={header.id}
                                  colSpan={header.colSpan}
                                  style={{
-                                    width: header.column.columnDef.size,
-                                    maxWidth: header.column.columnDef.size,
-                                    minWidth: header.column.columnDef.size,
+                                    // width: header.column.columnDef.size,
+                                    // maxWidth: header.column.columnDef.size,
+                                    // minWidth: header.column.columnDef.size,
+                                    width: `${header.column.getSize()}px`,
+                                    maxWidth: `${header.column.getSize()}px`,
                                     position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
                                     right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
                                  }}
@@ -345,7 +347,7 @@ const TableData = styled.td`
 //    }
 // `
 
-const tdPadding = '15px';
+const tdPadding = '12px';
 
 const Container = styled.div`
    // padding-bottom: 20px;
@@ -442,8 +444,7 @@ const Container = styled.div`
          border-collapse: collapse;
          // table-layout:auto;
          table-layout: fixed;
-         max-width: 100%;
-         min-width: 100%;
+         width:100%;
          .one_line_row {
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -464,7 +465,6 @@ const Container = styled.div`
                color: ${(props) => props.theme.textColor};
                border-top: 1px solid ${(props) => props.theme.borderColor};
                border-bottom: 1px solid ${(props) => props.theme.borderColor};
-
                .thead_item {
                   padding: 10px ${tdPadding};
                   cursor: pointer;

@@ -64,9 +64,9 @@ export const getToastSettings = () => {
         duration: 4000,
         richColors: true,
         offset: 20,
-        visibleToasts: 4,
+        visibleToasts: 3,
         style: { '--width': '280px' },
-        position: "top-right",
+        position: "bottom-right",
     }
 }
 

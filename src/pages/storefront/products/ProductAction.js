@@ -6,21 +6,18 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
 import messageAlert from 'utils/MessageAlert';
 import Brands from './container/Brands';
-import SelectWithIcon from 'components/SelectWithIcon';
 import {
    SelectCategory,
    AdditionalInfo,
    SEO,
-   // Tags,
+   // Tags, // delete hii
+   TagList,
    VariantOptions,
    Variants,
    Properties,
    MainDescription,
 } from './container';
-import { columns } from '../form/components/SelectItems';
-import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
-import { SlArrowDown } from 'react-icons/sl';
-import { TooltipWithTrigger, TextInput } from 'components/custom';
+import { TextInput, Checkbox } from 'components/custom';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
 import ImagesAction from './container/ImagesAction';
@@ -31,15 +28,16 @@ const initial = {
    name: '',
    sku: '',
    additionalDescs: [],
+   price: '',
    image: null,
    images: [],
    isPublished: true,
    variants: [],
    categoryId: '',
    brandId: '',
-   properties:{},
+   properties: {},
    description: '', // required - iig avah
-   taglist: ['new'], // required - iig avah
+   taglist: [], // required - iig avah
    metaTitle: '',
    metaDescription: '',
    metaImage: '',
@@ -81,7 +79,7 @@ const ProductAction = () => {
          }),
       onSuccess: () => {
          navigate(`/webspaces/${storeid}/products`);
-         messageAlert('Хүсэлт амжилттай')
+         messageAlert('Хүсэлт амжилттай');
       },
    });
 
@@ -143,7 +141,7 @@ const ProductAction = () => {
                         <TextInput
                            control={control}
                            name="sku"
-                           rules={{ required: 'SKU - Оруулна уу' }}
+                           rules={{ required: false }}
                            label="SKU"
                            placeholder="SKU"
                            // tooltip={
@@ -157,36 +155,42 @@ const ProductAction = () => {
                      <MainDescription value={product?.description} onChange={onChange} />
                   </div>
                   <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
-
                </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Зураг</CardTitle>
                   <ImagesAction state={product} {...{ setValue, onChange, errors }} />
                </WrapperBox>
-               {/* <WrapperBox padding="0px" className="wrap_box">
+               <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
                      <div className="rows">
                         <TextInput
                            control={control}
-                           name='price'
-                           rules={{ required: 'Үндсэн үнэ оруулна уу', valueAsNumber: true }}
+                           name="price"
+                           rules={{
+                              required: 'Үндсэн үнэ оруулна уу',
+                              valueAsNumber: true,
+                              validate: (val) => {
+                                 return val <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
+                              },
+                           }}
+                           style={{ textAlign:'right' }}
                            type="number"
                            label="Үндсэн үнэ"
                            placeholder="0.00"
                            addonBefore="₮"
                         />
                      </div>
-                     <ShowUnit price={product.price} />
+                     {/* <ShowUnit price={product.price} /> */}
                   </div>
-               </WrapperBox> */}
+               </WrapperBox>
                <WrapperBox padding="0px" className="wrap_box">
-                  <Properties {...{ setValue, product }}  />
+                  <Properties {...{ setValue, product }} />
                </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
-                  <VariantOptions {...{ setValue, product }} variantData={VariantsWithOption} />
+                  <VariantOptions {...{ setValue, product, setError }} variantData={VariantsWithOption} />
                </WrapperBox>
 
                {VariantsWithOption?.length > 0 && (
@@ -203,27 +207,20 @@ const ProductAction = () => {
             </div>
 
             <div className="right_sector">
-               <WrapperBox padding="0px">
-                  <CardTitle>
-                     Бүтээгдэхүүний харагдац <TooltipWithTrigger content="Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй" />
-                  </CardTitle>
-                  <div className="wrappers">
-                     <SelectWithIcon
-                        value={product.isPublished ? `publish` : `draft`}
-                        trigger={<VTypeButton type={product.isPublished ? `publish` : `draft`} />}
-                        onValueChange={(value) => setValue('isPublished', value === 'publish')}
-                        options={columns(vtype)}
-                     />
-                  </div>
+               <WrapperBox padding="25px">
+                  <Checkbox
+                     onChange={(e) => setValue('isPublished', e)}
+                     checked={product.isPublished}
+                     label="Дэлгүүр дээр харагдана"
+                     tooltip={product.isPublished ? null : 'Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй'}
+                  />
                </WrapperBox>
 
                <WrapperBox padding="0px">
                   <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
-                  <div className="wrappers">
-                     <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
-                     {/* <Collection value={product.category} onChange={onChange} /> */}
-                     <Brands {...{ setValue, product }} />
-                  </div>
+                  <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
+                  <Brands {...{ setValue, product }} />
+                  <TagList control={control} />
                </WrapperBox>
                {/* <WrapperBox padding="0px">
                   <CardTitle>Tags</CardTitle>
@@ -238,16 +235,6 @@ const ProductAction = () => {
 };
 
 export default ProductAction;
-
-// export const rotate = keyframes`
-//   from {
-//     transform: rotate(0deg);
-//   }
-
-//   to {
-//     transform: rotate(360deg);
-//   }
-// `;
 
 const StyledAction = styled.form`
    margin-bottom: 50px;
@@ -307,52 +294,21 @@ export const CardTitle = styled.div`
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
 `;
 
-const vtype = {
-   publish: {
-      label: 'Нээлттэй',
-      icon: <PiEyeLight />,
-   },
-   draft: {
-      icon: <PiEyeSlashLight />,
-      label: 'Хаалттай',
-   },
-};
+// const vtype = {
+//    publish: {
+//       label: 'Нээлттэй',
+//       icon: <PiEyeLight />,
+//    },
+//    draft: {
+//       icon: <PiEyeSlashLight />,
+//       label: 'Хаалттай',
+//    },
+// };
 
-const VTypeButton = ({ type }) => {
-   return (
-      <StyledTrigger type="button">
-         <span className="svgs">{vtype[type]?.icon}</span> <span className="text">{vtype[type]?.label}</span> <SlArrowDown />
-      </StyledTrigger>
-   );
-};
-
-export const StyledTrigger = styled.button`
-   width: 100%;
-   background-color: ${(props) => props.theme.boxBackground};
-   border: 1px solid ${(props) => (props.withError ? props.theme.dangerColor : props.theme.borderColor)};
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   gap: 10px;
-   padding: 10px 14px;
-   .svgs {
-      display: flex;
-      svg {
-         font-size: 17px;
-      }
-   }
-   svg {
-      color: ${(props) => props.theme.mainColor};
-      font-size: 9px;
-   }
-   .text {
-      margin-right: auto;
-      font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => (props.withError ? props.theme.dangerColor : props.theme.textColor)};
-      font-weight: ${(props) => props.theme.fontSemiBold};
-   }
-   .holder {
-      color: ${(props) => (props.withError ? props.theme.dangerColor : props.theme.lightTextColor)};
-      opacity: 0.7;
-   }
-`;
+// const VTypeButton = ({ type }) => {
+//    return (
+//       <StyledTrigger type="button">
+//          <span className="svgs">{vtype[type]?.icon}</span> <span className="text">{vtype[type]?.label}</span> <SlArrowDown />
+//       </StyledTrigger>
+//    );
+// };

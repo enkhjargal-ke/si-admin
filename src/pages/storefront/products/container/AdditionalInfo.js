@@ -48,7 +48,7 @@ const AdditionAction = ({ select, setSelect, setValue, value }) => {
    const Action = (data) => {
       setSelect({ isOpen: false });
       if (select.type === 'add') {
-         setValue([...value, data]);
+         setValue([...value, {...data, sort: value?.length??0}]);
          return;
       }
       setValue(value.map((item) => (item.name === select.data?.name ? data : item)));
