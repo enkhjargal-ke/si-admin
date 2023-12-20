@@ -26,7 +26,7 @@ const Brand = (props) => {
             action={handle}
             data={data?.map(item=>({ id:item?._id, ...item?._source,  }))}
          />
-         <Dialog width={550} title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
+         <Dialog width={550} title={props.name} open={selectData.isOpen} drawer onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <Action handle={handle} selected={selectData} />
          </Dialog>
       </>

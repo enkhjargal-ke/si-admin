@@ -1,18 +1,19 @@
 import React, { useId } from 'react';
 import { Root, Indicator } from '@radix-ui/react-checkbox';
 import styled, { keyframes } from 'styled-components';
+import { TooltipWithTrigger } from 'components/custom';
 import Checksvg from './utils/CheckboxIcon';
 
-const Checkbox = ({ label, checked, onChange, size = 'md' }) => {
+const Checkbox = ({ label, checked, onChange, size = 'md', tooltip }) => {
    const id = useId();
    return (
       <StyledCheck>
-         <CheckboxRoot checked={checked ?? false} onCheckedChange={onChange} id={id} size={size}>
+         <CheckboxRoot checked={checked ?? false} onCheckedChange={e=>onChange?.(e)} id={id} size={size}>
             <CheckboxIndicator size={size}>
                <Checksvg />
             </CheckboxIndicator>
          </CheckboxRoot>
-         {label && <LabelStyle htmlFor={id}>{label ?? ``}</LabelStyle>}
+         {label && <LabelStyle htmlFor={id}>{label ?? ``} { tooltip && <TooltipWithTrigger content={tooltip} className="toooltipv2" />}</LabelStyle>}
       </StyledCheck>
    );
 };
@@ -82,4 +83,7 @@ const LabelStyle = styled.label`
    font-weight: ${(props) => props.theme.fontSemiBold};
    user-select: none;
    cursor: pointer;
+   display:flex;
+   align-items:center;
+   gap:10px;
 `;

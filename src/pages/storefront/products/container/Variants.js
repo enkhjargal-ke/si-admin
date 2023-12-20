@@ -11,20 +11,20 @@ import { CommaPrice } from 'utils/CellRenders';
 const Variants = ({ setValue, data }) => {
    const [select, setSelect] = useState(initialAction);
 
-   const rowAction = ( name, condition, rowIndex) =>{
-      if(name === "isDefault" && condition){
-         const newOne = data.map((item,index) => index === rowIndex ? { ...item, [name]:condition } : { ...item, [name]:false })
-         setValue('variants', newOne)
-         return
+   const rowAction = (name, condition, rowIndex) => {
+      if (name === 'isDefault' && condition) {
+         const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : { ...item, [name]: false }));
+         setValue('variants', newOne);
+         return;
       }
 
-      const newOne = data.map((item,index) => index === rowIndex ? { ...item, [name]:condition } : item)
-      setValue('variants', newOne)
-   }
+      const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : item));
+      setValue('variants', newOne);
+   };
 
    const rowClick = () => {
-      setSelect({ isOpen:true })
-   }
+      setSelect({ isOpen: true });
+   };
 
    return (
       <StyledVariants>
@@ -59,7 +59,7 @@ const Variants = ({ setValue, data }) => {
                   hidePagination
                   data={data?.map((el) => ({
                      ...el,
-                     rowAction:rowAction,
+                     rowAction: rowAction,
                      vname: Object.keys(el.options)
                         ?.map((item) => el.options[item])
                         .join(' | '),
@@ -67,7 +67,7 @@ const Variants = ({ setValue, data }) => {
                   columns={columnDef}
                />
                <div className="button_par">
-                  <Button> Хадгалах</Button>
+                  <Button onClick={() => setSelect((prev) => ({ ...prev, isOpen: false }))}> Дуусгах</Button>
                </div>
             </StyledContent>
          </Dialog>
@@ -78,10 +78,10 @@ const Variants = ({ setValue, data }) => {
 export default Variants;
 
 const StyledContent = styled.div`
-   .button_par{
-      padding:18px 0px;
-      display:flex;
-      justify-content:flex-end;
+   .button_par {
+      padding-top:25px;
+      display: flex;
+      justify-content: flex-end;
    }
 `;
 
@@ -111,7 +111,10 @@ const columnDef = [
       cell: ({ row, getValue }) => {
          return (
             <StyledCheck>
-               <Checkbox checked={getValue()} onChange={()=> row.original?.rowAction ? row.original?.rowAction('isDefault', true, row.index ) : null} />
+               <Checkbox
+                  checked={getValue()}
+                  onChange={() => (row.original?.rowAction ? row.original?.rowAction('isDefault', true, row.index) : null)}
+               />
             </StyledCheck>
          );
       },
@@ -124,13 +127,23 @@ const columnDef = [
    {
       header: 'Төрөлийн үнэ',
       accessorKey: 'price',
-      size:120,
+      size: 120,
       enableSorting: false,
       cell: ({ row, getValue }) => {
-         if(row.original?.rowAction){
-            return(
-               <StyledPrice><TextInput className="custom_inp" type="number" name="price" sizes="sm" onlyInp value={getValue()} onChange={(name, value)=> row.original?.rowAction(name, value, row.index ) } /> </StyledPrice>
-            )
+         if (row.original?.rowAction) {
+            return (
+               <StyledPrice>
+                  <TextInput
+                     className="custom_inp"
+                     type="number"
+                     name="price"
+                     sizes="sm"
+                     onlyInp
+                     value={getValue()}
+                     onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
+                  />{' '}
+               </StyledPrice>
+            );
          }
          return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
       },
@@ -141,10 +154,18 @@ const columnDef = [
       size: 70,
       enableSorting: false,
       cell: ({ row, getValue }) => {
-         if(row.original?.rowAction){
-            return(
-               <StyledPrice><TextInput name="sku" sizes="sm" onlyInp value={getValue()} onChange={(name, value)=> row.original?.rowAction(name, value, row.index ) } /> </StyledPrice>
-            )
+         if (row.original?.rowAction) {
+            return (
+               <StyledPrice>
+                  <TextInput
+                     name="sku"
+                     sizes="sm"
+                     onlyInp
+                     value={getValue()}
+                     onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
+                  />{' '}
+               </StyledPrice>
+            );
          }
          return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
       },
@@ -155,10 +176,19 @@ const columnDef = [
       size: 70,
       enableSorting: false,
       cell: ({ row, getValue }) => {
-         if(row.original?.rowAction){
-            return(
-               <StyledPrice><TextInput type="number" name="stock" sizes="sm" onlyInp value={getValue()} onChange={(name, value)=> row.original?.rowAction(name, value, row.index ) } /> </StyledPrice>
-            )
+         if (row.original?.rowAction) {
+            return (
+               <StyledPrice>
+                  <TextInput
+                     type="number"
+                     name="stock"
+                     sizes="sm"
+                     onlyInp
+                     value={getValue()}
+                     onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
+                  />{' '}
+               </StyledPrice>
+            );
          }
          return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
       },
@@ -169,23 +199,27 @@ const columnDef = [
       size: 70,
       enableSorting: false,
       cell: ({ row, getValue }) => {
-         function clickAction (condition){
-            if(!row.original?.rowAction) return
+         function clickAction(condition) {
+            if (!row.original?.rowAction) return;
 
-            row.original?.rowAction('isPublished', condition, row.index)
+            row.original?.rowAction('isPublished', condition, row.index);
          }
 
-         return <StyledStatus isAction={row.original?.rowAction}>{getValue() ? <PiEyeLight onClick={()=>clickAction(false)} /> : <PiEyeSlashLight onClick={()=>clickAction(true)} />}</StyledStatus>;
+         return (
+            <StyledStatus isAction={row.original?.rowAction}>
+               {getValue() ? <PiEyeLight onClick={() => clickAction(false)} /> : <PiEyeSlashLight onClick={() => clickAction(true)} />}
+            </StyledStatus>
+         );
       },
-   }
+   },
 ];
 
 const StyledPrice = styled.div`
    display: flex;
    justify-content: flex-end;
-   .custom_inp{
-      input{
-         text-align:right;
+   .custom_inp {
+      input {
+         text-align: right;
       }
    }
    // svg {
@@ -198,11 +232,11 @@ const StyledStatus = styled.div`
    display: flex;
    justify-content: center;
    svg {
-      color: ${(props) => props.isAction ? props.theme.mainColor : props.theme.lightTextColor};
+      color: ${(props) => (props.isAction ? props.theme.mainColor : props.theme.lightTextColor)};
       font-size: 19px;
-      cursor:pointer;
-      &:hover{
-         opacity:0.8;
+      cursor: pointer;
+      &:hover {
+         opacity: 0.8;
       }
    }
 `;

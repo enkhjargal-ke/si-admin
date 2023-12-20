@@ -1,17 +1,17 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 import { Button, Dialog, TextInput, Popover } from 'components/custom';
-import { useForm, Controller, useFieldArray, useWatch } from 'react-hook-form';
+import { useForm, Controller, useController } from 'react-hook-form';
 import { CardTitle } from '../ProductAction';
 // import { StyledAdditional } from './AdditionalInfo';
-import { StyledVariant, StyledList, StyledFields, StyledAction, StyledVariantAction } from './VariantOptions';
+import { StyledVariant, StyledList, StyledFields, StyledVariantAction } from './VariantOptions';
 import { AddTextButton } from './AdditionalInfo';
 import { GoTrash } from 'react-icons/go';
 import { VscListSelection } from 'react-icons/vsc';
 import { initialAction } from 'utils/config/enums';
 import { CollectionList } from 'components/svgs/advanced';
 import { BsPencil } from 'react-icons/bs';
-import { IoCloseOutline, IoAdd } from 'react-icons/io5';
+import { IoAdd } from 'react-icons/io5';
 import { SlArrowDown } from 'react-icons/sl';
 import Default from '../component/Default';
 import DeleteContent from 'components/DeleteContent';
@@ -20,6 +20,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { slugify } from 'utils/Slugify';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
+import { MdOutlineCheck } from 'react-icons/md';
 
 // import { v4 as uuidv4 } from 'uuid';
 
@@ -27,8 +28,8 @@ const Properties = ({ product, setValue }) => {
    const [select, setSelect] = useState(initialAction);
    const [list, setList] = useState([]);
 
-   const { data: properties, refetch } = useQuery({
-      queryKey: [qKey.property],
+   const { data: properties } = useQuery({
+      queryKey: [qKey.property, JSON.stringify(product?.properties)],
       queryFn: () => request({ mainUrl: window.urls.product, url: 'property' }),
       onSuccess: (resdata) => {
          if (Object.keys(product?.properties ?? {})?.length > 0) {
@@ -38,7 +39,7 @@ const Properties = ({ product, setValue }) => {
                   ?.map((item) => ({
                      id: item._id,
                      ...item?._source,
-                     values: product.properties[item?._source?.key] ?? [],
+                     value: product.properties[item?._source?.key] ?? '',
                   })) ?? []
             );
 
@@ -58,7 +59,6 @@ const Properties = ({ product, setValue }) => {
       }
       setValue('properties', newobj);
       setSelect({ isOpen: false });
-      refetch();
    }
 
    return (
@@ -84,13 +84,9 @@ const Properties = ({ product, setValue }) => {
                         {/* <div className="description one_line">{el.label}</div> */}
 
                         <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: el })} className="choices one_line">
-                           {el.values?.map((item, ind) => (
-                              <div key={ind} className="choice_item">
-                                 {/* {el.type === 'color' && <Color colorCodes={el.colorCodes[item] ? `#${el.colorCodes[item]}` : `#FFF`} />} */}
-                                 {item}
-                                 {el.values.length - 1 === ind ? `` : `,`}
-                              </div>
-                           ))}
+                           <div key={ind} className="choice_item">
+                              {el.value}
+                           </div>
                         </div>
 
                         <div className="action_buttons">
@@ -110,16 +106,24 @@ const Properties = ({ product, setValue }) => {
             </div>
          )}
 
-         <Dialog title="Бүтээгдэхүүний үзүүлэлтүүд" width={600} open={select.isOpen} onCancel={() => setSelect(prev=>({ ...prev, isOpen: false }))}>
+         <Dialog
+            title="Бүтээгдэхүүний үзүүлэлтүүд"
+            width={600}
+            open={select.isOpen}
+            onCancel={() => setSelect((prev) => ({ ...prev, isOpen: false }))}
+         >
             {select.type === 'delete' ? (
-               <DeleteContent modal={(e) => setSelect({ isOpen: e, type:'delete' })} handle={deleteAction} />
+               <DeleteContent modal={(e) => setSelect({ isOpen: e, type: 'delete' })} handle={deleteAction} />
             ) : (
-               // shine dialog hii
                <AdditionAction
                   setProdValue={setValue}
-                  propList={properties}
+                  propList={properties?.map((item) => ({
+                     id: item?._id,
+                     ...item?._source,
+                     values: [...new Set(item?._source?.values?.flat(2) ?? [])],
+                  }))}
                   usedValues={product.properties}
-                  {...{ select, setSelect, refetch }}
+                  {...{ select, setSelect }}
                />
             )}
          </Dialog>
@@ -129,10 +133,10 @@ const Properties = ({ product, setValue }) => {
 
 export default Properties;
 
-const initial = { id: null, label: '', key: '', values: ['Утга 1'] };
+const initial = { id: null, label: '', key: '', value: '' };
 const initialtype = 'add'; //| 'add';
 
-const AdditionAction = ({ select, setSelect, propList, usedValues, setProdValue, refetch }) => {
+const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdValue }) => {
    const isNew = select.type === 'add';
    const [isOpen, setIsOpen] = useState(false);
    const [actionType, setActionType] = useState(initialtype);
@@ -144,7 +148,9 @@ const AdditionAction = ({ select, setSelect, propList, usedValues, setProdValue,
       if (!isNew) {
          reset(select.data);
          setActionType('select');
+         return;
       }
+      reset(initial);
    }, [select.isOpen]);
 
    const { mutate, isLoading } = useMutation({
@@ -155,18 +161,14 @@ const AdditionAction = ({ select, setSelect, propList, usedValues, setProdValue,
             method: method,
             body: data,
          }),
-      onSuccess: (resdata) => {
-         setProdValue('properties', { ...usedValues, [resdata._source.key]: resdata?._source?.values });
-         refetch();
+      onSuccess: () => {
+         setProdValue('properties', { ...usedValues, [property.key]: property.value });
          setSelect({ isOpen: false });
       },
    });
 
    const unusedList = useMemo(() => {
-      const filtered =
-         propList?.filter((item) => !Object.keys(usedValues)?.includes(item?._source?.key) && item._source?.key !== select?.data?.key) ??
-         [];
-
+      const filtered = propList?.filter((item) => !Object.keys(usedValues)?.includes(item?.key) && item?.key !== select?.data?.key) ?? [];
       if (filtered.length > 0) {
          setActionType('select');
       }
@@ -174,7 +176,11 @@ const AdditionAction = ({ select, setSelect, propList, usedValues, setProdValue,
    }, [select.isOpen]);
 
    function onSubmit(data) {
-      mutate({ method: actionType === 'add' ? 'post' : 'put', data: data });
+      const found = propList?.find((item) => item.id === property.id);
+      mutate({
+         method: actionType === 'add' ? 'post' : 'put',
+         data: { ...data, values: found ? [...(found?.values ?? []), data.value] : [data.value] },
+      });
    }
 
    return (
@@ -183,7 +189,7 @@ const AdditionAction = ({ select, setSelect, propList, usedValues, setProdValue,
             e.stopPropagation();
             handleSubmit(onSubmit)(e);
          }}
-         className="modal"
+         // className="modal"
       >
          <div className={`row ${isNew ? `` : `disabledheader`} `}>
             <div className="ghost" />
@@ -236,18 +242,18 @@ const AdditionAction = ({ select, setSelect, propList, usedValues, setProdValue,
                                           return (
                                              <div
                                                 onClick={() => {
-                                                   setValue('label', item._source?.label);
-                                                   setValue('key', item._source?.key);
-                                                   setValue('id', item._id);
-                                                   // setValue('type', item._source?.type);
-                                                   setValue('values', item?._source?.values);
+                                                   setValue('label', item?.label);
+                                                   setValue('key', item?.key);
+                                                   setValue('id', item.id);
+                                                   // setValue('type', item?.type);
+                                                   setValue('value', item?.values?.at(0) ?? '');
                                                    clearErrors();
                                                    setIsOpen(false);
                                                 }}
                                                 key={index}
-                                                className={`item ${property.key === item._source?.key ? `active_item` : ``}`}
+                                                className={`item ${property.key === item?.key ? `active_item` : ``}`}
                                              >
-                                                {item._source?.label}
+                                                {item?.label}
                                              </div>
                                           );
                                        })}
@@ -277,7 +283,7 @@ const AdditionAction = ({ select, setSelect, propList, usedValues, setProdValue,
             </div>
          </div>
          {/* // end hassan value nuudiig nemdeg bolgo */}
-         <Fields {...{ control, select, actionType }} />
+         <Fields {...{ control, select, actionType, propList, property, setValue }} />
          <div className="button_par">
             <Button loading={isLoading} type="submit">
                Хадгалах
@@ -299,75 +305,57 @@ const StyledContent = styled(StyledVariantAction)`
    }
 `;
 
-const Fields = ({ control, select, actionType }) => {
-   const { fields, append, remove } = useFieldArray({ control, name: 'values' });
-   const valueState = useWatch({ name: 'values', control });
-
+const Fields = ({ control, select, actionType, propList, property, setValue }) => {
    const filtered = useMemo(() => {
-      if (actionType === 'add') {
-         return undefined;
-      }
-      return {
-         ...select?._source,
-         // values: select?._source?.values?.filter((item) => !variant.values?.map((item) => item).includes(item)),
-      };
-   }, [select, actionType]);
+      const found = propList?.find((item) => item.id === property.id);
+      return found?.values?.filter((item) => property.value !== item) ?? [];
+   }, [select, property.key, property.value, actionType]);
 
-   function additionList() {
-      return actionType !== 'add' ? filtered?.values ?? [] : [];
-   }
+   const { field } = useController({
+      name: 'value',
+      control,
+      rules: {
+         required: 'Сонголтоо оруулна уу',
+         maxLength: {
+            value: 15,
+            message: 'Үсэгний урт 15-аас ихгүй байх',
+         },
+         pattern: {
+            value: /^[a-zA-Z0-9а-яА-ЯЁёҮүӨө ]+$/,
+            message: 'Тэмдэгт ашиглаж болохгүй',
+         },
+      },
+   });
 
    return (
       <StyledFields>
          <div className="label">Бүтээгдэхүүний үзүүлэлтэд утга нэмэх</div>
-         {fields.map((item, index) => {
-            return (
-               <div key={item.id} className="item">
-                  <span className="index">{index + 1}.</span>
-                  <div className="value_parent">
-                     <TextInput
-                        control={control}
-                        name={`values[${index}]`}
-                        disabled={item.locked}
-                        rules={{
-                           required: 'Сонголтоо оруулна уу',
-                           maxLength: {
-                              value: 15,
-                              message: 'Үсэгний урт 15-аас ихгүй байх',
-                           },
-                           pattern: {
-                              value: /^[a-zA-Z0-9а-яА-ЯЁёҮүӨө ]+$/,
-                              message: 'Тэмдэгт ашиглаж болохгүй',
-                           },
-                           validate: (val) => {
-                              return [...valueState, ...additionList()]
-                                 .filter((_, ind) => actionType === 'add' && ind !== index)
-                                 .find((el) => el?.toLowerCase() === val?.toLowerCase())
-                                 ? 'Гарчиг давхцаж байна'
-                                 : null;
-                           },
-                        }}
-                        onlyInp
-                        placeholder="грамм, кг, мг.., гэх мэт"
-                        className="values"
-                        // sizes="sm"
-                     />
+         <div className="item">
+            <span className="index">
+               <MdOutlineCheck />
+            </span>
+            <div className="value_parent">
+               <TextInput
+                  control={control}
+                  value={field.value}
+                  name={field.name}
+                  onChange={field.onChange}
+                  onlyInp
+                  placeholder="грамм, кг, мг.., гэх мэт"
+                  className="values"
+               />
+            </div>
+         </div>
+
+         <div className="item_parent">
+            {filtered?.map((item, ind) => {
+               return (
+                  <div onClick={() => setValue('value', item)} className="items" key={ind}>
+                     {item}
                   </div>
-
-                  <StyledAction className="styled_btn">
-                     <button type="button" disabled={fields.length < 2} onClick={() => remove(index)} className="actions v2">
-                        <IoCloseOutline />
-                        {/* <Ripple /> */}
-                     </button>
-                  </StyledAction>
-               </div>
-            );
-         })}
-
-         <AddTextButton sm={true} onClick={() => append('')}>
-            <IoAdd />
-            Сонголт нэмэх
-         </AddTextButton>
+               );
+            })}
+         </div>
       </StyledFields>
    );
 };

@@ -1,21 +1,26 @@
 import React, { useState, useRef, useMemo } from 'react';
 import styled from 'styled-components';
-import { Popover, Skeleton } from 'components/custom';
+import { Popover, Skeleton, Dialog } from 'components/custom';
 import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
+import Label from '../component/Label';
 // import SelectWithSearch from 'components/custom/SelectWithSearch';
-import { StyledTrigger } from '../ProductAction';
+import { StyledTrigger, StyledSelect } from '../component/Styles';
 // import { IoAdd, IoCloseOutline } from 'react-icons/io5';
 // import { SlArrowRight } from "react-icons/sl";
+import CategoryAction from '../category/CategoryAction';
 import { useController } from 'react-hook-form';
 import { SlArrowDown } from 'react-icons/sl';
+import { initialAction } from 'utils/config/enums';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
+import AddTextButton from "pages/storefront/products/component/AddTextButton"
 // const initial = { isOpen: false, value: '' };
 
 const SelectCategory = ({ name, control, isUpdate }) => {
    const refs = useRef();
+   const [select, setSelect] = useState(initialAction);
    const [headNav, setHeadNav] = useState({ id: '0' });
    const [popover, setPopover] = useState(false);
 
@@ -24,7 +29,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       fieldState: { error },
    } = useController({ name, control, rules: { required: 'Ангилалаа сонгоно уу' } });
 
-   const { data, isSuccess, isLoading } = useQuery({
+   const { data, isSuccess, isLoading, isRefetching } = useQuery({
       enabled: headNav?.id === '0',
       queryKey: [`${qKey.category}/search`],
       queryFn: () =>
@@ -83,9 +88,10 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       }
 
       return headNav?.id !== '0' ? temparr ?? [] : data?.data ?? [];
-   }, [isSuccess, successOfOne, headNav?.id]);
+   }, [isSuccess, isRefetching, successOfOne, headNav?.id]);
+   // isRefetching - zowhon category deer eniig sonsoj jagsaalta shinechilj baigaa
 
-  useQuery({
+   useQuery({
       enabled: isUpdate && Boolean(field.value),
       queryKey: [`${qKey.category}/${field.value}`],
       queryFn: () =>
@@ -93,17 +99,15 @@ const SelectCategory = ({ name, control, isUpdate }) => {
             mainUrl: window.urls.product,
             url: `category/${field.value}`,
          }),
-      onSuccess:(resdata) =>{
-         setHeadNav({ id:resdata?._source?.parentId })
-      }
+      onSuccess: (resdata) => {
+         setHeadNav({ id: resdata?._source?.parentId });
+      },
    });
 
    // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
       <StyledSelectSearch>
-         <div className="label">
-            Ангилал <span className="red">*</span>
-         </div>
+         <Label title="Ангилал" required/>
          <Popover
             open={popover}
             onOpenChange={setPopover}
@@ -153,113 +157,26 @@ const SelectCategory = ({ name, control, isUpdate }) => {
                <SlArrowDown />
             </StyledTrigger>
          </Popover>
+         <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Ангилал нэмэх" />
+         <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
+            <CategoryAction {...{ setSelect, select }} />
+         </Dialog>
       </StyledSelectSearch>
    );
 };
 
 export default SelectCategory;
 
-const StyledSelect = styled.div`
-   width: ${(props) => props.width}px;
-   max-height: 300px;
-   overflow-y: auto;
-   .header_route {
-      padding: 15px 25px;
-      background-color: ${(props) => props.theme.inputBackground};
-      font-weight: ${(props) => props.theme.fontBold};
-      border-radius: ${(props) => props.theme.halfBorderRadius};
-      position: sticky;
-      top: 0;
-      z-index: 2;
-   }
-   .items {
-      padding: 12px 0px;
-      .item_parent {
-         display: grid;
-         grid-template-columns: 1fr 30px;
-         align-items: center;
-         gap: 20px;
-         padding: 0px 15px;
-         .item_cat {
-            width: 100%;
-            font-size: ${(props) => props.theme.fs2};
-            padding: 12px;
-            margin: 4px 0px;
-            cursor: pointer;
-            border-radius: ${(props) => props.theme.halfBorderRadius};
-            color: ${(props) => props.theme.lightTextColor};
-            font-weight: ${(props) => props.theme.fontSemiBold};
-            &:hover {
-               background-color: ${(props) => props.theme.bgHover};
-               color: ${(props) => props.theme.textColor};
-            }
-         }
-         .active_item {
-            background-color: ${(props) => props.theme.lightMainColor};
-            color: ${(props) => props.theme.textColor};
-            &:hover {
-               background-color: ${(props) => props.theme.lightMainColor};
-            }
-         }
-         .arrow {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            background-color: ${(props) => props.theme.bgHover};
-            display: grid;
-            place-items: center;
-            svg {
-               font-size: 20px;
-               color: ${(props) => props.theme.lightTextColor};
-            }
-            &:hover {
-               background-color: ${(props) => props.theme.inputBackground};
-               svg {
-                  color: ${(props) => props.theme.mainColor};
-               }
-            }
-         }
-      }
-   }
-`;
+
+
 
 const StyledSelectSearch = styled.div`
-   .label {
-      font-size: ${(props) => props.theme.fs2};
-      margin-bottom: 8px;
-      font-weight: ${(props) => props.theme.fontSemiBold};
-      .red {
-         color: ${(props) => props.theme.dangerColor};
-      }
-   }
+   padding: 25px;
+   border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+   padding-bottom: 15px;
    .select_input {
       margin-bottom: 10px;
    }
-   // .add_category {
-   //    .add_action {
-   //       margin-bottom: 10px;
-   //       display: flex;
-   //       align-items: center;
-   //       gap: 12px;
-   //       .myinp {
-   //          flex-grow: 1;
-   //       }
-   //    }
-   //    .add_btn {
-   //       display: flex;
-   //       align-items: center;
-   //       gap: 10px;
-   //       color: ${(props) => props.theme.mainColor};
-   //       cursor: pointer;
-   //       &:hover {
-   //          opacity: 0.8;
-   //       }
-   //       svg {
-   //          font-size: 16px;
-   //       }
-   //    }
-   // }
 `;
 
 // const category = [{ label: 'Гутал' }, { label: 'Хувцас' }, { label: 'Гэр ахуй' }, { label: 'Цахилгаан хэрэгсэл' }, { label: 'Хоол, Хүнс' }];
