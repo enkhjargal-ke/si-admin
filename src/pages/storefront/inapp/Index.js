@@ -32,7 +32,7 @@ const Index = (props) => {
          <Dialog
             title={props.name}
             open={selectData.isOpen}
-            onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
+            onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
          >
             <Action handle={handle} selected={selectData} />
          </Dialog>

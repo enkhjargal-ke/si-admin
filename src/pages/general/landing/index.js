@@ -50,7 +50,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
                <TextInput
                   addonBefore={<IoSearchOutline />}
                   className="custom_inp"
-                  radiusFull
+                  radiusfull
                   onlyInp
                   value={searchWeb}
                   onChange={(_, value) => setSearchWeb(value)}

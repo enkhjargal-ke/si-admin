@@ -24,7 +24,7 @@ const Products = React.lazy(() => import("pages/storefront/products"));
 const ProductAction = React.lazy(() => import("pages/storefront/products/ProductAction"));
 const Collections = React.lazy(() => import("pages/storefront/products/collections"));
 const Category = React.lazy(() => import("pages/storefront/products/category"));
-// const Discount = React.lazy(() => import("pages/storefront/products/discount"));
+const Discount = React.lazy(() => import("pages/storefront/products/discount"));
 const Brand = React.lazy(() => import("pages/storefront/products/brand"));
 
 
@@ -46,7 +46,7 @@ export default [
             {  name: 'Brand',  path: 'brand', Component:Brand },
             {  name: 'Ангилал',  path: 'category', Component:Category },
             {  name: 'Коллекц',  path: 'collections', Component:Collections },
-            // {  name: 'Хөнгөлөлт',  path: 'discount', Component:Discount }
+            {  name: 'Хөнгөлөлт',  path: 'discount', Component:Discount }
         ]
     },
 
