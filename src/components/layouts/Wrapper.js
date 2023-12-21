@@ -66,6 +66,7 @@ const Wrapper = ({ data, mainPath }) => {
                      <div className={`main_sector`}>
                         <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
                            <Outlet context={{ mainPath: mainPath, setHideMenu: setFullpage }} />
+                           {/* <Outlet context={[mainPath]} /> */}
                         </Suspense>
                      </div>
                   </Suspense>

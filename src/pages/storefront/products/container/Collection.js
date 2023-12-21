@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Popover } from 'components/custom';
-import { StyledTrigger } from '../ProductAction';
+import { StyledTrigger } from '../component/Styles';
 import { SlArrowDown } from 'react-icons/sl';
 
 const Collection = ({ value, onChange }) => {

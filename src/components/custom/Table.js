@@ -25,7 +25,7 @@ import { IoSearchOutline } from 'react-icons/io5';
 
 const defaultsize = 8;
 
-const TableComponent = ({ columns, data = [], loading, action, headAction, additionalBtn, isScroll, ...props }) => {
+const TableComponent = ({ columns, data = [], loading, action, headAction, additionalBtn, hideTh, isScroll, ...props }) => {
    const defaultData = useMemo(() => [], []);
    const [globalFilter, setGlobalFilter] = useState('');
 
@@ -109,7 +109,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
    // console.log(table.getcolmnid);
 
    return (
-      <Container hideHead={props.hideHead} isScroll={isScroll} editable={props.editable}>
+      <Container hideHead={props.hideHead} isScroll={isScroll} editable={props.editable} hideTh={hideTh}>
          <div className="table_container">
             {!props.hideHead && (
                <div className="header_parent">
@@ -174,57 +174,63 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                   <col style="width: 20px;" />
                </colgroup> */}
 
-               <thead>
-                  {table.getHeaderGroups().map((headerGroup) => (
-                     <tr key={headerGroup.id}>
-                        {headerGroup.headers.map((header) => {
-                           return (
-                              <th
-                                 key={header.id}
-                                 colSpan={header.colSpan}
-                                 style={{
-                                    width: header.column.columnDef.size,
-                                    maxWidth: header.column.columnDef.size,
-                                    minWidth: header.column.columnDef.size,
-                                    position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
-                                    right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
-                                 }}
-                                 {...{
-                                    className: header.column.getCanSort()
-                                       ? `${header.column.getIsSorted() ? `sorted_head` : ``}`
-                                       : 'normal_th',
-                                    onClick: header.column.getToggleSortingHandler(),
-                                 }}
-                              >
-                                 {header.isPlaceholder ? null : (
-                                    <>
-                                       <div
-                                          className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}
-                                       >
-                                          {flexRender(header.column.columnDef.header, header.getContext())}
-                                          <div className="sort_svg">
-                                             {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
-                                             {{
-                                                asc: <ToTopArrow />,
-                                                desc: <ToTopArrow className="desc_icon" />,
-                                             }[header.column.getIsSorted()] ?? null}
+               {hideTh ? null : (
+                  <thead>
+                     {table.getHeaderGroups().map((headerGroup) => (
+                        <tr key={headerGroup.id}>
+                           {headerGroup.headers.map((header) => {
+                              return (
+                                 <th
+                                    key={header.id}
+                                    colSpan={header.colSpan}
+                                    style={{
+                                       // width: header.column.columnDef.size,
+                                       // maxWidth: header.column.columnDef.size,
+                                       // minWidth: header.column.columnDef.size,
+                                       width: `${header.column.getSize()}px`,
+                                       maxWidth: `${header.column.getSize()}px`,
+                                       position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
+                                       right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
+                                    }}
+                                    {...{
+                                       className: header.column.getCanSort()
+                                          ? `${header.column.getIsSorted() ? `sorted_head` : ``}`
+                                          : 'normal_th',
+                                       onClick: header.column.getToggleSortingHandler(),
+                                    }}
+                                 >
+                                    {header.isPlaceholder ? null : (
+                                       <>
+                                          <div
+                                             className={`${
+                                                header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`
+                                             } thead_item`}
+                                          >
+                                             {flexRender(header.column.columnDef.header, header.getContext())}
+                                             <div className="sort_svg">
+                                                {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
+                                                {{
+                                                   asc: <ToTopArrow />,
+                                                   desc: <ToTopArrow className="desc_icon" />,
+                                                }[header.column.getIsSorted()] ?? null}
+                                             </div>
                                           </div>
-                                       </div>
-                                    </>
-                                 )}
-                                 {/* {header.column.getCanResize() && (
+                                       </>
+                                    )}
+                                    {/* {header.column.getCanResize() && (
                                  <div
                                     onMouseDown={header.getResizeHandler()}
                                     onTouchStart={header.getResizeHandler()}
                                     className={`resizer ${header.column.getIsResizing() ? 'isResizing' : ''}`}
                                  ></div>
                               )} */}
-                              </th>
-                           );
-                        })}
-                     </tr>
-                  ))}
-               </thead>
+                                 </th>
+                              );
+                           })}
+                        </tr>
+                     ))}
+                  </thead>
+               )}
                <tbody>
                   {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
                      <tr>
@@ -345,7 +351,7 @@ const TableData = styled.td`
 //    }
 // `
 
-const tdPadding = '15px';
+const tdPadding = '12px';
 
 const Container = styled.div`
    // padding-bottom: 20px;
@@ -442,8 +448,7 @@ const Container = styled.div`
          border-collapse: collapse;
          // table-layout:auto;
          table-layout: fixed;
-         max-width: 100%;
-         min-width: 100%;
+         width: 100%;
          .one_line_row {
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -464,7 +469,6 @@ const Container = styled.div`
                color: ${(props) => props.theme.textColor};
                border-top: 1px solid ${(props) => props.theme.borderColor};
                border-bottom: 1px solid ${(props) => props.theme.borderColor};
-
                .thead_item {
                   padding: 10px ${tdPadding};
                   cursor: pointer;
@@ -512,8 +516,15 @@ const Container = styled.div`
             }
             .td_rows {
                cursor: pointer;
+               ${(props) => (props.hideTh ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+               ${(props) => (props.hideTh ? `border-left: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                &:hover {
                   background-color: ${(props) => props.theme.bgHover};
+               }
+               &:first-child {
+                  td{
+                     ${(props) => (props.hideTh ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+                  }
                }
             }
             td {
@@ -575,7 +586,7 @@ function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...prop
          addonBefore={<IoSearchOutline />}
          width={`250px`}
          sizes="sm"
-         radiusFull
+         radiusfull
          onlyInp
          {...props}
          value={value}

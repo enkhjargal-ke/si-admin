@@ -1,80 +1,156 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
+import { Table } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
+import { CommaPrice } from 'utils/CellRenders';
 import { ProductAdd } from 'components/svgs/advanced';
-// import styled from 'styled-components';
+import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+import styled from 'styled-components';
 
 const Products = ({ name }) => {
-   const { data } = useQuery({ queryKey:[qKey.product], queryFn:() => request({ mainUrl:window.urls.product, url:'product' }) })
-   const navigate = useNavigate()
+   const { data, isLoading } = useQuery({
+      queryKey: [qKey.product],
+      queryFn: () => request({ mainUrl: window.urls.product, url: 'product' }),
+   });
+   const navigate = useNavigate();
 
-   // const handle = (_, __, data) => {
-   //    navigate(`${data.id}`)
-   // }
-   // console.log(data, "------->")
-  
+   const handle = (_, __, data) => {
+      navigate(`${data.id}`);
+   };
+
    return (
       <>
-         <Header
-            // initialLoad={!data?._source?.name && true}
-            title={name}
-            onClick={()=>navigate('new')}
-            btntext="Бүтээгдэхүүн оруулах"
-         />
-         {/* <TableComponent
-            // initialSort={initialSort}
-            // setTableData={setTableData}
-            isLoading={isLoading}
-            handle={handle}
-            data={data}
-            columns={{ columns: columns }}
-            cdtable
-         /> */}
-         {data?.length === 0 ? <EmptyState icon={<ProductAdd />} action={()=>navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />: null}
+         <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
+         {data?.length === 0 ? (
+            <EmptyState
+               icon={<ProductAdd />}
+               action={() => navigate('new')}
+               title="Анхны бүтээгдэхүүн үүсгэх"
+               actionTitle={`Шинэ бүтээгдэхүүн`}
+            />
+         ) : (
+            <Table
+               action={handle}
+               loading={isLoading}
+               columns={columnDef}
+               data={data?.map((item) => ({ id: item._id, ...item?._source }))}
+            />
+         )}
       </>
    );
 };
 
 export default Products;
 
-// const columns = [
-//    {
-//       title: '',
-//       dataIndex: 'image',
-//       className:"no_padding",
-//       width:70,
-//       render: (item) => {
-//          return <StyledImage><img src={item} alt='image' /></StyledImage> 
-//       }
-//    },
-//    {
-//       title: 'Нэр',
-//       dataIndex: 'title',
-//       ellipsis:true,
-//       sort:true
-//    },
-//    {
-//       title: 'Үнэ',
-//       dataIndex: 'price',
-//    },
-//    {
-//       title: 'Төрөл',
-//       dataIndex: 'category',
-//    },
-// ]
+const columnDef = [
+   {
+      header: '',
+      accessorKey: 'image',
+      size: 50,
+      cell: ({ getValue }) => {
+         return (
+            <StyledImage>
+               {' '}
+               <img src={getValue() ? getValue() : holder} alt="img" />
+            </StyledImage>
+         );
+      },
+   },
+   {
+      header: 'Бүтээгдэхүүний нэр',
+      accessorKey: 'name',
+   },
+   {
+      header: 'Үндсэн үнэ',
+      accessorKey: 'price',
+      cell: ({ getValue }) => {
+         return (
+            <StyledPrice>
+               <span className="price">₮</span> {CommaPrice(getValue())}{' '}
+            </StyledPrice>
+         );
+      },
+   },
+   {
+      header: 'Нэмэлт зурагнууд',
+      accessorKey: 'images',
+      size: 120,
+      cell: ({ getValue }) => {
+         return (
+            <StyledImages>
+               {getValue()?.length === 0 ? (
+                  <img src={holder} alt="img" />
+               ) : (
+                  getValue()?.slice(0,4)?.map((item, index) => {
+                     return <img key={index} src={item} alt="img" />;
+                  })
+               )}
+            </StyledImages>
+         );
+      },
+   },
+   {
+      header: 'Төлөв',
+      accessorKey: 'isPublished',
+      size: 50,
+      enableSorting: false,
+      cell: ({ row, getValue }) => {
+         return <StyledStatus isAction={row.original?.rowAction}>{getValue() ? <PiEyeLight /> : <PiEyeSlashLight />}</StyledStatus>;
+      },
+   },
+];
 
-// const StyledImage =  styled.div`
-//    display:flex;
-//    width:100%;
-//    display:grid;
-//    place-items:center;
-//    img{
-//       width:32px;
-//       height:auto;
-//       object-fir:contain;
-//    }
-// `
+const StyledPrice = styled.div`
+   display: flex;
+   // justify-content: flex-end;
+   gap: 10px;
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   font-size: ${(props) => props.theme.fs2};
+   .price {
+      font-weight: 300;
+      color: ${(props) => props.theme.lightTextColor};
+   }
+`;
+
+const StyledImages = styled.div`
+   display: flex;
+   align-items: center;
+   gap:5px;
+   img {
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      overflow: hidden;
+      object-fit: cover;
+   }
+`;
+const StyledImage = styled.div`
+   display: grid;
+   place-items: center;
+   img {
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      width: 45px;
+      height: 45px;
+      overflow: hidden;
+      object-fit: cover;
+   }
+`;
+
+export const holder = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='120' viewBox='0 0 164 120'%3E%3Cg fill='none'%3E%3Crect width='164' height='120' fill='%23DAEFFE'/%3E%3Cpath fill='%23B9E3FF' d='M-8.52651283e-14,120 L49.0917544,74.9616932 C52.151039,72.1550101 56.848961,72.1550101 59.9082456,74.9616932 L71.293,85.4057534 L96.9019846,59.8591624 C100.0299,56.7386931 105.095216,56.744729 108.215685,59.8726439 C108.284098,59.9412201 108.35126,60.0110332 108.417137,60.0820486 L164,120 L-8.52651283e-14,120 Z'/%3E%3Ccircle cx='67.5' cy='43.5' r='10.5' fill='%23F5FBFF'/%3E%3C/g%3E%3C/svg%3E%0A`;
+
+const StyledStatus = styled.div`
+   display: flex;
+   justify-content: start;
+   svg {
+      color: ${(props) => props.theme.mainColor};
+      font-size: 19px;
+      cursor: pointer;
+      &:hover {
+         opacity: 0.8;
+      }
+   }
+`;

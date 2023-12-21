@@ -27,7 +27,7 @@ export const getThemeSettings = (darkMode) => {
         topNavHeight: 42,
         routeHeader: 60,
         LayoutGap: 13,
-        cardsGap: 25,
+        cardsGap: 30,
         containerPadding: 20,
         mainPadding: 56,
         borderRadius: "16px",
@@ -64,9 +64,9 @@ export const getToastSettings = () => {
         duration: 4000,
         richColors: true,
         offset: 20,
-        visibleToasts: 4,
+        visibleToasts: 3,
         style: { '--width': '280px' },
-        position: "top-right",
+        position: "bottom-right",
     }
 }
 

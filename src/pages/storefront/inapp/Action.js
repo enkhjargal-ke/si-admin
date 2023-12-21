@@ -11,7 +11,7 @@ import { Button } from 'components/custom';
 import DateInput from 'components/Inputs/DateInput';
 // import { usePages } from '../pages/Index';
 import { qKey } from 'utils/config/queryKeys';
-import { converts } from 'utils/hooks/queriesWithTranlate';
+// import { converts } from 'utils/hooks/queriesWithTranlate';
 import request, { afterSuccess } from 'utils/request';
 
 const initial = { name: '', status: 'inactive', pages: ['*'], startDate: null, endDate: null };
@@ -22,8 +22,9 @@ const selectOptions = [
 
 const Action = ({ selected, handle }) => {
    // const { data: pagesData, isLoading } = getData({ qKey:qKey.pages });
-   const { isLoading, data : pagesData } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) });
+   const { isLoading, data: pagesData } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) });
    const { handleSubmit, control, setError, reset } = useForm({ defaultValues: initial });
+
    const { mutate, isLoading: submitLoad } = useMutation({
       mutationFn: (body) =>
          request({
@@ -48,7 +49,12 @@ const Action = ({ selected, handle }) => {
 
    useEffect(() => {
       if (selected?.type === 'edit') {
-         reset(selected?.data);
+         reset({
+            ...selected?.data,
+            endDate: selected?.data?.rule?.endDate,
+            startDate: selected?.data?.rule?.startDate,
+            pages: selected?.data?.rule?.pages,
+         });
       }
    }, []);
 
@@ -85,7 +91,6 @@ const Action = ({ selected, handle }) => {
                   rules={{ required: 'Нэрийг оруулна уу' }}
                   placeholder="Мэдэгдэлийн нэр"
                />
-
                <SelectComp
                   disabled={selected.type === 'add'}
                   name="status"
@@ -106,9 +111,9 @@ const Action = ({ selected, handle }) => {
                style={{ width: `100%` }}
                placeholder="Хуудас сонгох"
                maxTagCount="responsive"
-               // error={errors.roleIds}
             >
-               {[{ name: 'Бүх хуудас дээр', slug: '*' }].concat(converts[qKey.pages](pagesData)).map((el, ind) => {
+               {/* {[{ name: 'Бүх хуудас дээр', slug: '*' }].concat(converts[qKey.pages](pagesData)).map((el, ind) => { */}
+               {[{ name: 'Бүх хуудас дээр', slug: '*' }].concat(pagesData).map((el, ind) => {
                   return (
                      <Option key={ind} name={el?.name} value={el?.slug}>
                         {el?.name}
@@ -117,8 +122,15 @@ const Action = ({ selected, handle }) => {
                })}
             </SelectComp>
             <div className="dates">
-               <DateInput label="Эхлэх огноо" name="startDate" control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
                <DateInput
+                  size="small"
+                  label="Эхлэх огноо"
+                  name="startDate"
+                  control={control}
+                  rules={{ required: 'Эхлэх огноогоо оруулна уу' }}
+               />
+               <DateInput
+                  size="small"
                   label="Дуусах огноо огноо"
                   name="endDate"
                   control={control}

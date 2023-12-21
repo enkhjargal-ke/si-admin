@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 import styled, { keyframes } from 'styled-components';
 
-const ImagesAction = ({ product, setValue, onChange, errors }) => {
+const ImagesAction = ({ state, setValue, onChange, errors }) => {
    const mainRef = useRef()
    const [active, setActive] = useState({ id: null, url: '' });
 
@@ -50,7 +50,7 @@ const ImagesAction = ({ product, setValue, onChange, errors }) => {
             <MediaInp
                width="100%"
                onChange={(name, value) => onChange(name, value?.url)}
-               value={{ url: product.image }}
+               value={{ url: state.image }}
                register={{ name: 'image' }}
                
                // label="Үндсэн зураг"
@@ -59,16 +59,16 @@ const ImagesAction = ({ product, setValue, onChange, errors }) => {
             />
          </div>
 
-         {product.images.map((item, ind) => {
+         {state.images.map((item, ind) => {
             return (
                <DraggableImage
                   key={ind}
                   id={ind + 1}
                   draggable={true}
-                  onDragEnter={(e) => MainEnter(e, product.images)}
+                  onDragEnter={(e) => MainEnter(e, state.images)}
                   onDragStart={(e) => dragStart(e, item)}
-                  onDrop={(e) => onDrop(e, product.images)}
-                  onDragEnd={(e) => dragEnd(e, product.images)}
+                  onDrop={(e) => onDrop(e, state.images)}
+                  onDragEnd={(e) => dragEnd(e, state.images)}
                   onDragOver={(e) => e.preventDefault()}
                >
                   {item === '__' ? (
@@ -87,14 +87,14 @@ const ImagesAction = ({ product, setValue, onChange, errors }) => {
                            if (!data) {
                               onChange(
                                  'images',
-                                 product.images.filter((el) => el !== value)
+                                 state.images.filter((el) => el !== value)
                               );
                               return;
                            }
-                           if (!product.images?.find((item) => item === data?.url)) {
+                           if (!state.images?.find((item) => item === data?.url)) {
                               onChange(
                                  'images',
-                                 product.images.map((el) => (el !== value ? el : data?.url))
+                                 state.images.map((el) => (el !== value ? el : data?.url))
                               );
                            }
                         }}
@@ -108,8 +108,8 @@ const ImagesAction = ({ product, setValue, onChange, errors }) => {
             width="100%"
             register={{ name: 'images' }}
             onChange={(name, data) => {
-               if (!product.images?.find((item) => item === data?.url)) {
-                  onChange(name, [...product.images, data?.url]);
+               if (!state.images?.find((item) => item === data?.url)) {
+                  onChange(name, [...state.images, data?.url]);
                }
             }}
             value={null}

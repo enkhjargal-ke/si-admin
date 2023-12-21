@@ -3,9 +3,9 @@ import React, { useState } from 'react';
 import Header from 'components/layouts/Header';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
-import TableComponent from 'components/custom/Table';
+// import TableComponent from 'components/custom/Table';
 import { qKey } from 'utils/config/queryKeys';
-import { Dialog } from 'components/custom';
+import { Dialog, Table } from 'components/custom';
 import PageActions from './PageActions';
 import { BiDuplicate } from 'react-icons/bi';
 
@@ -22,7 +22,7 @@ const Index = (props) => {
    return (
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
-         <TableComponent
+         <Table
             loading={isLoading}
             columns={columnDef}
             action={handle}

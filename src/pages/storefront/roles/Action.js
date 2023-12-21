@@ -8,7 +8,7 @@ import SetErrorToInput from 'utils/setErroToInput';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { afterSuccess } from 'utils/request';
 import { actionTypes as type } from 'utils/config/enums';
-import TextAreaInput from 'components/Inputs/TextAreaInput';
+// import TextAreaInput from 'components/Inputs/TextAreaInput';
 import { TextInput, Button } from 'components/custom';
 import { qKey } from 'utils/config/queryKeys';
 const initial = { name: '', description: '', permission_ids: [] };
@@ -78,13 +78,21 @@ const HandleRole = ({ handle, selected }) => {
                   rules={{ required: 'Хэрэглэгчийн эрхийн нэр' }}
                   placeholder="Хэрэглэгчийн эрхийн нэр"
                />
-               <TextAreaInput
+               <TextInput
+                  type="textarea"
                   name="description"
                   label="Хэрэглэгчийн эрхийн тухай"
                   control={control}
                   rules={{ required: 'Хэрэглэгчийн эрхийн тухай' }}
                   placeholder="Хэрэглэгчийн эрхийн тухай"
                />
+               {/* <TextAreaInput
+                  name="description"
+                  label="Хэрэглэгчийн эрхийн тухай"
+                  control={control}
+                  rules={{ required: 'Хэрэглэгчийн эрхийн тухай' }}
+                  placeholder="Хэрэглэгчийн эрхийн тухай"
+               /> */}
             </div>
             {/* <DropDown childComp={GroupRoles} /> */}
             {/* selected={userInfo.permission_ids} */}
