@@ -7,7 +7,6 @@ import { Controller } from 'react-hook-form';
 dayjs.extend(customParseFormat);
 
 const DateInput = (props) => {
-   
    const dateVal = (val) => {
       if (val) {
          return dayjs(new Date(val).toISOString(), 'YYYY-MM-DD HH:mm:ss');
@@ -18,7 +17,12 @@ const DateInput = (props) => {
 
    return (
       <InputStyle>
-         {props.label && <div className="label">{props.label}</div>}
+         {props.label && (
+            <div className="label">
+               {props.label}
+               {props?.rules?.required ? <span className="req">*</span> : ``}
+            </div>
+         )}
          {props.control ? (
             <Controller
                control={props.control}
@@ -26,18 +30,19 @@ const DateInput = (props) => {
                name={props.name}
                render={({ field, fieldState }) => {
                   return (
-                    <>
-                      <DatePicker
-                          {...field}
-                          {...props}
-                          status={fieldState.error ? `error` : ``}
-                          value={dateVal(field.value)} // default value gaasa zorno
-                          // onChange={(value) => props.onChange(props.register.name, value, props.type)}
-                          format={'YYYY-MM-DD'}
-                          placeholder="Огноо"
-                      />
-                      <div className={`error_message ${fieldState.error?.message ? `err_active` : ``}`}>{fieldState.error?.message}</div>
-                    </>
+                     <>
+                        <DatePicker
+                           {...field}
+                           {...props}
+                           status={fieldState.error ? `error` : ``}
+                           value={dateVal(field.value)} // default value gaasa zorno
+                           ref={field.ref}
+                           // onChange={(value) => props.onChange(props.register.name, value, props.type)}
+                           format={'YYYY-MM-DD'}
+                           placeholder="Огноо"
+                        />
+                        <div className={`error_message ${fieldState.error?.message ? `err_active` : ``}`}>{fieldState.error?.message}</div>
+                     </>
                   );
                }}
             />
