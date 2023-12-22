@@ -17,14 +17,11 @@ const ProfilePage = () => {
    const {
       handleSubmit,
       control,
-      formState: { errors, isDirty },
-      watch,
+      formState: { isDirty },
       reset,
    } = useForm({
       defaultValues: initial,
    });
-
-   const userInfo = watch();
 
    useEffect(() => {
       if (user) reset(user);
@@ -59,9 +56,7 @@ const ProfilePage = () => {
                               validate: (value, { lastName }) => (value === lastName ? 'Нэр болон овог адил байна' : null),
                               // ...olyMnText
                            }}
-                           value={userInfo?.firstName}
                            label="Нэр"
-                           error={errors.firstName}
                            placeholder="Жнь: Батаа"
                            // onChange={el => handleChange(el.target.name, el.target.value)}
                         />
@@ -75,9 +70,7 @@ const ProfilePage = () => {
                               validate: (value, { firstName }) => (value === firstName ? 'Нэр болон овог адил байна' : null),
                               // ...olyMnText
                            }}
-                           value={userInfo?.lastName}
                            label="Овог"
-                           error={errors.lastName}
                            placeholder="Жнь: Батаа"
                            // onChange={el => handleChange(el.target.name, el.target.value)}
                         />
@@ -92,8 +85,6 @@ const ProfilePage = () => {
                            }}
                            label="И-Мэйл"
                            placeholder="Жнь: example@example.com"
-                           value={userInfo?.email}
-                           error={errors.email}
                            // onChange={el => handleChange(el.target.name, el.target.value)}
                         />
                      </div>
@@ -105,11 +96,9 @@ const ProfilePage = () => {
                               required: 'Утасны дугаараа оруулна уу',
                               ...validPhoneNum,
                            }}
-                           value={userInfo?.phoneNumber}
                            label="Утасны дугаар"
                            placeholder="(Жнь: 9911****)"
                            type="number"
-                           error={errors.phoneNumber}
                            // onChange={el => handleChange("phoneNumber", el?.toString())}
                         />
                      </div>

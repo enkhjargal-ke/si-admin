@@ -15,6 +15,7 @@ import NameLetter from './components/NameLetter';
 
 const LeftMenu = ({ menuData, hideMenu }) => {
    const { pathname } = useLocation();
+   const [ isOpen, setIsOpen ] = useState(false)
    const navigate = useNavigate();
    const { user } = useAuth();
    const { storeid } = useParams();
@@ -53,7 +54,7 @@ const LeftMenu = ({ menuData, hideMenu }) => {
             </div>
 
             <div className="bottom">
-               <Popover sideOffset={25} side="right" content={<UserPopUp data={user} />}>
+               <Popover open={isOpen} onOpenChange={setIsOpen} sideOffset={25} side="right" content={<UserPopUp setIsOpen={setIsOpen} data={user} />}>
                   <div data-state={pathname.includes('profile')} className="bottom_items user_parent">
                      <NameLetter data={user} />
                      <div className="more_info">
