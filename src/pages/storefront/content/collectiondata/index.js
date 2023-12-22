@@ -261,9 +261,11 @@ const CollectionData = ({ setCTActive }) => {
                   manualPagination
                   pagination={pagination}
                   setPagination={setPagination}
+
                   manualSorting
                   sort={sort}
                   setSort={setSort}
+                  
                   searchValue={search.value}
                   setSearch={searchAction}
                />

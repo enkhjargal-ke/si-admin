@@ -5,8 +5,8 @@ import { HtmlToText } from 'utils/CellRenders';
 import { FcGoogle } from 'react-icons/fc';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import { GoogleSearch } from 'components/svgs/advanced';
-import { Button } from 'components/custom';
-import { Design } from 'components/svgs/menu';
+// import { Button } from 'components/custom';
+// import { Design } from 'components/svgs/menu';
 
 const SEO = ({ product }) => {
    const { storeid } = useParams();
@@ -42,7 +42,7 @@ const SEO = ({ product }) => {
             </p>
          </div>
          <div className="icon">
-            <Button icon={<Design />} width="100%" variant="secondary">Засах</Button>
+            {/* <Button icon={<Design />} width="100%" variant="secondary">Засах</Button> */}
             <GoogleSearch className='custom_svg' />
          </div>
       </StyledSeo>

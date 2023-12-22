@@ -24,14 +24,41 @@ export const getJwt = () => {
       ?.split('=')[1];
 };
 
-export default async ({ mainUrl, method = 'get', base = '', url = '', body, headerBody = {}, lang = null, successAlert, fullResponse }) => {
+export default async ({
+   mainUrl,
+   method = 'get',
+   base = '',
+   url = '',
+   body,
+   searchParams = null,
+   headerBody = {},
+   lang = null,
+   successAlert,
+   fullResponse,
+}) => {
    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
-   const token = { headers: { Authorization: `Bearer ${getJwt()}`, webid: getWebId(), lang: lang??getDefaultLang(), /*daraa av (zowhon category deer baigaa) */ language: lang??getDefaultLang(), ...headerBody } };
+   const token = {
+      headers: {
+         Authorization: `Bearer ${getJwt()}`,
+         webid: getWebId(),
+         lang: lang ?? getDefaultLang(),
+         /*daraa av (zowhon category deer baigaa) */ language: lang ?? getDefaultLang(),
+         ...headerBody,
+      },
+   };
 
    const fetch = async (resolve, reject) => {
       try {
-         const urlPath = `${mainUrl || window.urls.web}${base}${url}`;
+         let urlPath = `${mainUrl || window.urls.web}${base}${url}`;
          let res = null;
+         if (searchParams) {
+            if (Object.keys(searchParams)?.length > 0) {
+               urlPath = new URL(urlPath);
+               Object.keys(searchParams)?.forEach((item) => {
+                  urlPath.searchParams.set(item, searchParams[item]);
+               });
+            }
+         }
 
          if (mainUrl === window.urls.mainservice && method === 'delete') {
             // zowhon elastic iin delete method deer ingej ajillaj baigaa
@@ -39,8 +66,8 @@ export default async ({ mainUrl, method = 'get', base = '', url = '', body, head
          } else {
             res = await Axios({ url: urlPath, method: method, data: body ?? {}, headers: token.headers });
          }
-         if(successAlert){
-            messageAlert('Хүсэлт амжилттай', 'success')
+         if (successAlert) {
+            messageAlert('Хүсэлт амжилттай', 'success');
          }
          // console.log(fullResponse, "----------->")
          // console.log(res.data, "------------res2")
@@ -48,8 +75,7 @@ export default async ({ mainUrl, method = 'get', base = '', url = '', body, head
          //    return res?.data
          // }
 
-         return resolve ? resolve(fullResponse?res?.data:res?.data?.data) : res?.data?.data ?? res?.data;
-
+         return resolve ? resolve(fullResponse ? res?.data : res?.data?.data) : fullResponse ? res?.data : res?.data?.data ?? res?.data;
       } catch (e) {
          if (Array.isArray(e.response?.data?.message)) {
             messageAlert(e.response?.data?.message?.at(0)?.message, 'error');
@@ -97,9 +123,9 @@ export const useReFetch = (querykey, spec) => {
 };
 
 export const queryData = (key, id) => {
-   if(id){
+   if (id) {
       return queryClient.getQueryData([key, id ?? 'undefined']);
-   }else{
+   } else {
       return queryClient.getQueryData([key], { exact: false });
    }
 };

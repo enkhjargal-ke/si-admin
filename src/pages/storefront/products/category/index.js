@@ -130,7 +130,7 @@ export const StyledCategory = styled.div`
       margin-bottom: 40px;
       .cards {
          position: relative;
-         aspect-ratio: 2 / 1.3;
+         aspect-ratio: 2 / 1.1;
          // background-image: linear-gradient(233deg, #ebdce1, #aae0eb 71%, #ece1d8);
          // background: rgba(22, 45, 61, 0.4) linear-gradient(233deg, #ebdce1, #aae0eb 71%, #ece1d8);
          border-radius: ${(props) => props.theme.halfBorderRadius};
