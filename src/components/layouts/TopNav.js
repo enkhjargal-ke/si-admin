@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { Popover, Ripple } from 'components/custom';
@@ -19,6 +19,7 @@ import NameLetter from './components/NameLetter';
 const TopNav = () => {
    const navigate = useNavigate();
    const { darkMode, setDarkMode } = useThemeCtx();
+   const [ isOpen, setIsOpen ] = useState(false)
    const { user } = useAuth();
    const { storeid } = useParams();
    // const { webData, isLoading } = getWeb({ storeid });
@@ -61,7 +62,7 @@ const TopNav = () => {
 
             {/* <div className='notif'><Notification /></div> */}
 
-            <Popover content={<UserPopUp data={user} />}>
+            <Popover open={isOpen} onOpenChange={setIsOpen} content={<UserPopUp setIsOpen={setIsOpen} data={user} />}>
                <div className="profile">
                   <NameLetter data={user} sm />
                   <div className="arrow">

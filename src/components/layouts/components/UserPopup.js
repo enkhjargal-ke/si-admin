@@ -6,7 +6,7 @@ import { CgProfile } from "react-icons/cg";
 import { MdOutlineLogout } from "react-icons/md";
 import styled from "styled-components";
 
-const UserPopUp = ({ data }) => {
+const UserPopUp = ({ data, setIsOpen }) => {
     let navigate = useNavigate()
     const { signOut } = useAuth()
   
@@ -20,6 +20,7 @@ const UserPopUp = ({ data }) => {
           navigate('/', { replace: true })
         }
       }
+      setIsOpen(false)
     }
  
     return (

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
-import { Table } from 'components/custom';
+import { Table, Button } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import { CommaPrice } from 'utils/CellRenders';
@@ -11,14 +11,19 @@ import { ProductAdd } from 'components/svgs/advanced';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import styled from 'styled-components';
 
-
-const defaultpag = { pageSize: 10, pageIndex: 0 }
+const defaultpag = { pageSize: 10, pageIndex: 0 };
 
 const Products = ({ name }) => {
    // const [pagination, setPagination] = useState(defaultpag);
    const { data, isLoading } = useQuery({
       queryKey: [qKey.product], //JSON.stringify(pagination)
-      queryFn: () => request({ fullResponse:true, mainUrl: window.urls.product, url: 'product', searchParams: { size: defaultpag?.pageSize, page: defaultpag?.pageIndex + 1 } }),
+      queryFn: () =>
+         request({
+            fullResponse: true,
+            mainUrl: window.urls.product,
+            url: 'product',
+            searchParams: { size: defaultpag?.pageSize, page: defaultpag?.pageIndex + 1 },
+         }),
       // onSuccess:(resdata)=>{
       //    console.log(resdata.meta, "resdatameta")
       // }
@@ -35,7 +40,16 @@ const Products = ({ name }) => {
 
    return (
       <>
-         <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
+         <Header
+            title={name}
+            onClick={() => navigate('new')}
+            btntext="Бүтээгдэхүүн оруулах"
+            headAction={
+               <Button  fullradius variant="secondary">
+                  Болих
+               </Button>
+            }
+         />
          {data?.data?.length === 0 ? (
             <EmptyState
                icon={<ProductAdd />}
