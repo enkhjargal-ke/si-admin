@@ -70,7 +70,7 @@ export const HeadTitle = styled.div`
    transition: all 0.3s ease;
    .addition {
       display: flex;
-      gap: 24px;
+      gap: 20px;
    }
    .btn_text {
       display: flex;

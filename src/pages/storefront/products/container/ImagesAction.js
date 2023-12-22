@@ -52,7 +52,6 @@ const ImagesAction = ({ state, setValue, onChange, errors }) => {
                onChange={(name, value) => onChange(name, value?.url)}
                value={{ url: state.image }}
                register={{ name: 'image' }}
-               
                // label="Үндсэн зураг"
                aspectRatio="1 / 1"
                errors={errors?.image}

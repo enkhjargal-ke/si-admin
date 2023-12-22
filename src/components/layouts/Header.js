@@ -7,12 +7,18 @@ import styled from 'styled-components';
 import { Skeleton, Button } from 'components/custom';
 // import { FaSun, FaMoon } from 'react-icons/fa';
 
-const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, }) => {
+const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null }) => {
    return (
       <HeadTitle className={className}>
-         {initialLoad ? <Skeleton height="40px" /> : <div className="text">{backAction} {title}</div>}
+         {initialLoad ? (
+            <Skeleton height="40px" />
+         ) : (
+            <div className="text">
+               {backAction} {title}
+            </div>
+         )}
          <div className="addition">
-            {headAction??null}
+            {headAction ?? null}
             {(onClick || htmlType) && (
                <Button
                   loading={isLoading}
@@ -31,12 +37,12 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
 
 export default Header;
 
-export const HeaderWithItem = ({ onClick, btntext, isLoading, headAction = null, Icon, className, title, htmlType }) => {
+export const HeaderWithItem = ({ initialLoad, onClick, btntext, isLoading, headAction = null, Icon, className, title, htmlType }) => {
    // const { darkMode, setDarkMode } = useThemeCtx();
 
    return (
       <Container className={className}>
-         <div className="text">{title}</div>
+         {initialLoad ? <Skeleton height="40px" /> : <div className="text"> {title}</div>}
          <div className="custom">
             {headAction}
             {/* <div className='switch_theme'>
@@ -44,13 +50,7 @@ export const HeaderWithItem = ({ onClick, btntext, isLoading, headAction = null,
                   <button onClick={() => setDarkMode(true)} className={`switchbtn ${darkMode?`active`:``}`}><FaMoon /></button>
                </div> */}
             {(onClick || htmlType) && (
-               <Button
-                  loading={isLoading}
-                  type={htmlType ?? 'button'}
-                  icon={Icon ? <Icon /> : <RiAddLine />}
-                  onClick={onClick}
-                  fullradius
-               >
+               <Button loading={isLoading} type={htmlType ?? 'button'} icon={Icon ? <Icon /> : <RiAddLine />} onClick={onClick} fullradius>
                   {btntext ?? `Нэмэх`}
                </Button>
             )}
@@ -60,7 +60,7 @@ export const HeaderWithItem = ({ onClick, btntext, isLoading, headAction = null,
 };
 
 const Container = styled(HeadTitle)`
-   width:100%;
+   width: 100%;
    transition: all 0.3s ease;
    .text {
       transition: all 0.3s ease;
@@ -84,7 +84,7 @@ import Sticky from 'components/custom/utils/Sticky';
 export const StickyHeader = (props) => {
    return (
       <StyledHead>
-         <Sticky className='header_parent' stuckClasses="inscroll">
+         <Sticky className="header_parent" stuckClasses="inscroll">
             <HeaderWithItem {...{ ...props }} className={`header ${props.className}`} />
          </Sticky>
       </StyledHead>
@@ -100,12 +100,12 @@ const StyledHead = styled(Sticky)`
    z-index: 1;
    width: 100%;
    margin-bottom: 25px;
-   .header_parent{
+   .header_parent {
       width: 100%;
       display: flex;
       justify-content: center;
-      .ant-input{
-         background-color:${(props) => props.theme.boxBackground};
+      .ant-input {
+         background-color: ${(props) => props.theme.boxBackground};
          border: 1px solid ${(props) => props.theme.lightMainColor};
       }
    }
@@ -125,8 +125,8 @@ const StyledHead = styled(Sticky)`
             transition: all 0.3s ease;
             font-size: ${(props) => props.theme.fs3};
          }
-         .ant-input{
-            background-color:${(props) => props.theme.inputBackground};
+         .ant-input {
+            background-color: ${(props) => props.theme.inputBackground};
          }
       }
    }

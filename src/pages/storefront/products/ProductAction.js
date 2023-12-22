@@ -4,8 +4,10 @@ import { useParams, useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
+import { Button } from 'components/custom';
 import messageAlert from 'utils/MessageAlert';
 import Brands from './container/Brands';
+import Sticky from 'components/custom/utils/Sticky';
 import {
    SelectCategory,
    AdditionalInfo,
@@ -23,6 +25,7 @@ import styled from 'styled-components';
 import ImagesAction from './container/ImagesAction';
 import { qKey } from 'utils/config/queryKeys';
 import HeadAction from './container/HeadAction';
+import RouteHeader from 'components/RouteHeader';
 
 const initial = {
    name: '',
@@ -60,7 +63,7 @@ const ProductAction = () => {
 
    const product = watch();
 
-   useQuery({
+   const { isFetching } = useQuery({
       enabled: isUpdate,
       queryKey: [qKey.product, typeid],
       queryFn: () => request({ mainUrl: window.urls.product, url: `product/${typeid}` }),
@@ -87,10 +90,7 @@ const ProductAction = () => {
       clearErrors();
       if (name === 'description') {
          setValue(name, value);
-         if (product.metaDescription === '') {
-            // submit deer convert hii
-            setValue('metaDescription', value);
-         }
+         setValue('metaDescription', value);
          return;
       }
       setValue(name, value);
@@ -115,15 +115,41 @@ const ProductAction = () => {
             handleSubmit(onSubmit)(e);
          }}
       >
-         <Header
-            // backAction={()=>Actions()}
-            isLoading={isLoading}
-            className="header_v2"
-            htmlType="submit"
-            title="Бүтээгдэхүүн үүсгэх"
-            btntext="Хадгалах"
-            headAction={isUpdate ? <HeadAction {...{ mutate, isLoading }} /> : null}
-         />
+         <Sticky stuckClasses="inscroll">
+            <Header
+               // backAction={()=>Actions()}
+               initialLoad={isFetching}
+               isLoading={isLoading}
+               className="header_v2"
+               htmlType="submit"
+               title={
+                  <RouteHeader
+                     height="auto"
+                     data={[
+                        { title: 'Бүтээгдэхүүн', onClick: () => navigate(`/webspaces/${storeid}/products`) },
+                        {
+                           title: isUpdate ? product?.name ?? '...' : 'Бүтээгдэхүүн үүсгэх',
+                           isActive: true,
+                        },
+                     ]}
+                  />
+               }
+               btntext="Хадгалах"
+               headAction={
+                  isUpdate ? (
+                     <HeadAction
+                        {...{ mutate, isLoading }}
+                        addition={
+                           <Button onClick={() => navigate(`/webspaces/${storeid}/products`)} fullradius variant="secondary">
+                              Болих
+                           </Button>
+                        }
+                     />
+                  ) : null
+               }
+            />
+         </Sticky>
+
          <div className="parent">
             <div className="main_sectors">
                <WrapperBox padding="0px" className="wrap_box">
@@ -175,7 +201,7 @@ const ProductAction = () => {
                                  return val <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
                               },
                            }}
-                           style={{ textAlign:'right' }}
+                           style={{ textAlign: 'right' }}
                            type="number"
                            label="Үндсэн үнэ"
                            placeholder="0.00"
@@ -238,6 +264,20 @@ export default ProductAction;
 
 const StyledAction = styled.form`
    margin-bottom: 50px;
+   .inscroll {
+      background-color: ${(props) => props.theme.boxBackground};
+      box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
+      z-index:2;
+      margin:0px -${(props) => props.theme.mainPadding}px;
+      padding 0px ${(props) => props.theme.mainPadding}px;
+      .header_v2 {
+         padding-top: 14px;
+         padding-bottom: 14px;
+         .text {
+            transition: all 0.3s ease;
+         }
+      }
+   }
    .parent {
       width: 100%;
       display: grid;

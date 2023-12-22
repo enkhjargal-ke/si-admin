@@ -6,11 +6,12 @@ import { BsArrowLeft } from 'react-icons/bs';
 import { Button } from 'components/custom';
 import { useGetCT, useGetFT } from 'utils/hooks/useQueries';
 import { SlArrowRight } from 'react-icons/sl';
+import { StyledHeader } from 'components/RouteHeader';
 
 const ContentWrapper = ({ assets }) => {
-   const { mainPath } = useOutletContext()
-   const { pathname } = useLocation()
-   const isForm = assets.mainUrl === 'form'
+   const { mainPath } = useOutletContext();
+   const { pathname } = useLocation();
+   const isForm = assets.mainUrl === 'form';
    const { storeid, typeid, handle } = useParams();
    const navigate = useNavigate();
    const { data = {} } = isForm ? useGetFT({ qId: typeid }) : useGetCT({ qId: typeid });
@@ -26,7 +27,7 @@ const ContentWrapper = ({ assets }) => {
 
    return (
       <StyledContent>
-         <div className="route_header">
+         <StyledHeader>
             <span onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}`)} className="item">
                {assets.title}
             </span>
@@ -35,12 +36,12 @@ const ContentWrapper = ({ assets }) => {
             </span>
             <span
                onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
-               data-state={ isForm ? typeid : typeid && !handle}
+               data-state={isForm ? typeid : typeid && !handle}
                className="item"
             >
-               {isForm ? data?._source?.title: data?._source?.name}
+               {isForm ? data?._source?.title : data?._source?.name}
             </span>
-            
+
             {handle ? (
                <>
                   <span className="line">
@@ -63,15 +64,29 @@ const ContentWrapper = ({ assets }) => {
                </>
             ) : null}
 
-            {isForm ? 
-             <div className='form_menu'>
-               {pathname.includes('formdata')
-               ? <Button onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)} variant="default" className="action_item"><BsArrowLeft /> Форм удирдах</Button>
-               : <Button onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/formdata/${typeid}`)} variant="default" className="action_item"><Form />Мэдээлэл харах</Button>
-               }
-            </div> : null
-            }
-         </div>
+            {isForm ? (
+               <div className="form_menu">
+                  {pathname.includes('formdata') ? (
+                     <Button
+                        onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
+                        variant="default"
+                        className="action_item"
+                     >
+                        <BsArrowLeft /> Форм удирдах
+                     </Button>
+                  ) : (
+                     <Button
+                        onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/formdata/${typeid}`)}
+                        variant="default"
+                        className="action_item"
+                     >
+                        <Form />
+                        Мэдээлэл харах
+                     </Button>
+                  )}
+               </div>
+            ) : null}
+         </StyledHeader>
          <Outlet />
       </StyledContent>
    );
@@ -81,48 +96,19 @@ export default ContentWrapper;
 
 const StyledContent = styled.div`
    height: calc(100% - ${(props) => props.theme.routeHeader}px);
-   // overflow-x:clip;
-   .route_header {
-      // padding-top: 24px;
-      // padding-bottom: 20px;
-      // width:calc(100% + ${props=>props.theme.routeHeader}px);
-      height: ${(props) => props.theme.routeHeader}px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background-color: ${(props) => props.theme.bodyBackground};
-      color: ${(props) => props.theme.lightTextColor};
-      .item {
-         user-select: none;
-         cursor: pointer;
-         font-size: ${(props) => props.theme.fs2};
-         &:hover {
-            color: ${(props) => props.theme.textColor};
-         }
-         &[data-state='true'] {
-            color: ${(props) => props.theme.textColor};
-            font-weight: ${(props) => props.theme.fontSemiBold};
-         }
-      }
-      .line {
+   .form_menu {
+      margin-left: auto;
+      .action_item {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         gap: 10px;
+         color: ${(props) => props.theme.mainColor};
+         border: 1px solid ${(props) => props.theme.lightMainColor};
          svg {
-            font-size: 10px;
-         }
-      }
-      .form_menu{
-         margin-left:auto;
-         .action_item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap:10px;
+            fill: ${(props) => props.theme.mainColor};
+            width: 21px;
             color: ${(props) => props.theme.mainColor};
-            border:1px solid ${(props) => props.theme.lightMainColor};
-            svg{
-               fill:${(props) => props.theme.mainColor};
-               width:21px;
-               color:${(props) => props.theme.mainColor};
-            }
          }
       }
    }

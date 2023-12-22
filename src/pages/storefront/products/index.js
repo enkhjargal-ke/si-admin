@@ -11,10 +11,17 @@ import { ProductAdd } from 'components/svgs/advanced';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import styled from 'styled-components';
 
+
+const defaultpag = { pageSize: 10, pageIndex: 0 }
+
 const Products = ({ name }) => {
+   // const [pagination, setPagination] = useState(defaultpag);
    const { data, isLoading } = useQuery({
-      queryKey: [qKey.product],
-      queryFn: () => request({ mainUrl: window.urls.product, url: 'product' }),
+      queryKey: [qKey.product], //JSON.stringify(pagination)
+      queryFn: () => request({ fullResponse:true, mainUrl: window.urls.product, url: 'product', searchParams: { size: defaultpag?.pageSize, page: defaultpag?.pageIndex + 1 } }),
+      // onSuccess:(resdata)=>{
+      //    console.log(resdata.meta, "resdatameta")
+      // }
    });
    const navigate = useNavigate();
 
@@ -22,10 +29,14 @@ const Products = ({ name }) => {
       navigate(`${data.id}`);
    };
 
+   // console.log(data)
+
+   // console.log(pagination, "------------->pagination")
+
    return (
       <>
          <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
-         {data?.length === 0 ? (
+         {data?.data?.length === 0 ? (
             <EmptyState
                icon={<ProductAdd />}
                action={() => navigate('new')}
@@ -37,7 +48,10 @@ const Products = ({ name }) => {
                action={handle}
                loading={isLoading}
                columns={columnDef}
-               data={data?.map((item) => ({ id: item._id, ...item?._source }))}
+               data={data?.data?.map((item) => ({ id: item._id, ...item?._source }))}
+               // manualPagination
+               // pagination={pagination}
+               // setPagination={setPagination}
             />
          )}
       </>
@@ -85,9 +99,11 @@ const columnDef = [
                {getValue()?.length === 0 ? (
                   <img src={holder} alt="img" />
                ) : (
-                  getValue()?.slice(0,4)?.map((item, index) => {
-                     return <img key={index} src={item} alt="img" />;
-                  })
+                  getValue()
+                     ?.slice(0, 4)
+                     ?.map((item, index) => {
+                        return <img key={index} src={item} alt="img" />;
+                     })
                )}
             </StyledImages>
          );
@@ -104,9 +120,8 @@ const columnDef = [
    },
 ];
 
-const StyledPrice = styled.div`
+export const StyledPrice = styled.div`
    display: flex;
-   // justify-content: flex-end;
    gap: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
    font-size: ${(props) => props.theme.fs2};
@@ -119,7 +134,7 @@ const StyledPrice = styled.div`
 const StyledImages = styled.div`
    display: flex;
    align-items: center;
-   gap:5px;
+   gap: 5px;
    img {
       border-radius: 50%;
       width: 34px;
