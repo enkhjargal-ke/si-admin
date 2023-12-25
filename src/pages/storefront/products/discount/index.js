@@ -5,7 +5,9 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import { Dialog, Table } from 'components/custom';
 import Action from './Action';
+import { CommaPrice } from 'utils/CellRenders';
 import { initialAction } from 'utils/config/enums';
+import { StyledPrice } from '..';
 
 const Discount = (props) => {
    const [selectData, setSelectData] = useState(initialAction);
@@ -48,13 +50,26 @@ const columnDef = [
    {
       header: 'Хөнгөлөлтийн дүн',
       accessorKey: 'amount',
+      cell: ({ getValue }) => {
+         return (
+            <StyledPrice>
+               <span className="price">₮</span> {CommaPrice(getValue())}{' '}
+            </StyledPrice>
+         );
+      },
    },
    {
       header: 'Эхлэх огноо',
       accessorKey: 'startAt',
+      cell: ({ getValue }) => {
+         return getValue()?.slice(0,16)?.replace("T", " / ") ?? ''
+      },
    },
    {
       header: 'Дуусах огноо',
       accessorKey: 'endAt',
+      cell: ({ getValue }) => {
+         return getValue()?.slice(0,16)?.replace("T", " / ") ?? ''
+      },
    },
 ];

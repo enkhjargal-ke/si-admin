@@ -15,7 +15,7 @@ const MainDescription = ({ value, onChange }) => {
       <RichText
          action={<Switch checked={!isShow} onChange={(e) => setIsShow(!e)} />}
          isHide={isShow}
-         width="200px"
+         width="240px"
          name="description"
          value={value}
          setChange={onChange}

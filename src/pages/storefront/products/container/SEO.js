@@ -5,12 +5,12 @@ import { HtmlToText } from 'utils/CellRenders';
 import { FcGoogle } from 'react-icons/fc';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import { GoogleSearch } from 'components/svgs/advanced';
-import { Button } from 'components/custom';
-import { Design } from 'components/svgs/menu';
+// import { Button } from 'components/custom';
+// import { Design } from 'components/svgs/menu';
 
 const SEO = ({ product }) => {
    const { storeid } = useParams();
-   const { data:webData } = getWeb({ storeid });
+   const { data: webData } = getWeb({ storeid });
    // const webData = queryData(qKey.web, storeid)
 
    // let title = product?.name ? product?.name : `Бүтээгдэхүүний нэр`
@@ -42,8 +42,8 @@ const SEO = ({ product }) => {
             </p>
          </div>
          <div className="icon">
-            <Button icon={<Design />} width="100%" variant="secondary">Засах</Button>
-            <GoogleSearch className='custom_svg' />
+            {/* <Button icon={<Design />} width="100%" variant="secondary">Засах</Button> */}
+            <GoogleSearch className="custom_svg" />
          </div>
       </StyledSeo>
    );
@@ -53,18 +53,16 @@ export default SEO;
 
 const StyledSeo = styled.div`
    display: grid;
-   grid-template-columns: 75% 1fr;
+   grid-template-columns: 70% 1fr;
    align-items: center;
-   grid-gap:30px;
+   grid-gap: 30px;
    .icon {
       display: grid;
-      place-items: end;
-      grid-gap:10px;
-      .custom_svg{
-         svg {
-            width: 80px;
-            height: 80px;
-         }
+      place-items: center;
+      grid-gap: 10px;
+      .custom_svg {
+         width: 100px;
+         height: 100px;
       }
    }
    .google_preview {
