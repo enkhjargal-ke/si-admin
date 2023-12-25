@@ -65,10 +65,7 @@ const Category = ({ name }) => {
                               </div>
                            </div>
                            <div className="body_parent">
-                              <div
-                                 onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id } })}
-                                 className="name_title"
-                              >
+                              <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id } })} className="name_title">
                                  <span className="text one_line">{item._source?.name} </span>
                                  <span className="count"> {item._source.children?.data?.length ?? 0} </span>
                               </div>
@@ -139,8 +136,8 @@ export const StyledCategory = styled.div`
          display: grid;
          grid-template-rows: auto 1fr;
          .body_parent {
-            height:100%;
-            overflow:hidden;
+            height: 100%;
+            overflow: hidden;
             .empty {
                display: flex;
                justify-content: center;
@@ -148,7 +145,7 @@ export const StyledCategory = styled.div`
                flex-direction: column;
                gap: 5px;
                color: rgba(255, 255, 255, 0.5) !important;
-               height:calc(100% - 48px);
+               height: calc(100% - 48px);
                svg {
                   width: 50px;
                   path {
@@ -166,7 +163,7 @@ export const StyledCategory = styled.div`
                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
                letter-spacing: 0.3px;
                padding: 0px 15px;
-               height:48px;
+               height: 48px;
                cursor: pointer;
                display: flex;
                align-items: center;
@@ -183,8 +180,8 @@ export const StyledCategory = styled.div`
             }
             .child_body {
                padding: 8px 0px;
-               height:calc(100% - 48px);
-               overflow-y:auto;
+               height: calc(100% - 48px);
+               overflow-y: auto;
                .child_names {
                   display: flex;
                   align-items: center;
@@ -205,10 +202,10 @@ export const StyledCategory = styled.div`
          }
          .headers {
             display: flex;
-            align-items:center;
+            align-items: center;
             justify-content: space-between;
-            padding:0px 15px;
-            height:48px;
+            padding: 0px 15px;
+            height: 48px;
             .active_tag {
                position: relative;
                z-index: 1;

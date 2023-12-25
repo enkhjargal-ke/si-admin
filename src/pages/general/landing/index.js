@@ -46,7 +46,17 @@ const LandingPage = ({ onlyList, setSearch }) => {
    return (
       <Container>
          <StickyHeader
-            headAction={
+            btntext="Шинээр сайт үүсгэх"
+            className="container"
+            onClick={() => setSelect({ open: true, type: 'add' })}
+            title="Сайтууд"
+         />
+
+         <div className="container webs_parent">
+            <div className="header">
+               <div className="title">
+                  Сайтуудын жагсаалт <div className="count">/ {data?.length}</div>
+               </div>
                <TextInput
                   addonBefore={<IoSearchOutline />}
                   className="custom_inp"
@@ -56,24 +66,20 @@ const LandingPage = ({ onlyList, setSearch }) => {
                   onChange={(_, value) => setSearchWeb(value)}
                   placeholder="Хайх..."
                />
-            }
-            btntext="Шинээр сайт үүсгэх"
-            className="container"
-            onClick={() => setSelect({ open: true, type: 'add' })}
-            title="Сайтууд"
-         />
+            </div>
 
-         <QueueAnimate className="container store_list_parent" type="fadeInUp">
-            {isLoading ? (
-               <Skeleton range={6} width="100%" height="320px" />
-            ) : Array.isArray(data) && searchWeb ? (
-               data
-                  ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))
-                  ?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
-            ) : (
-               data?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
-            )}
-         </QueueAnimate>
+            <QueueAnimate className="store_list_parent" type="fadeInUp">
+               {isLoading ? (
+                  <Skeleton range={6} width="100%" height="320px" />
+               ) : Array.isArray(data) && searchWeb ? (
+                  data
+                     ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))
+                     ?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
+               ) : (
+                  data?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
+               )}
+            </QueueAnimate>
+         </div>
 
          <Dialog maskClosable={false} width={800} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
             <WebCreateAction setModalOpen={setSelect} select={select} />
@@ -85,18 +91,43 @@ const LandingPage = ({ onlyList, setSearch }) => {
 export default LandingPage;
 
 const Container = styled.div`
-   padding-bottom: 60px;
+   padding-bottom: 80px;
    display: flex;
    flex-direction: column;
    align-items: center;
    .custom_inp {
       width: 300px;
    }
-   .store_list_parent {
+   .webs_parent {
+      background-color: ${(props) => props.theme.boxBackground};
+      border-radius: ${(props) => props.theme.halfBorderRadius};
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-gap: 40px;
+      .header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 15px 25px;
+         border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
+         .title {
+            font-size: ${(props) => props.theme.fs2};
+            font-weight: ${(props) => props.theme.fontSemiBold};
+            display:flex;
+            align-items:end;
+            gap:10px;
+            .count{
+               color: ${(props) => props.theme.lightTextColor};
+               font-weight: ${(props) => props.theme.fontBold};
+               font-size: ${(props) => props.theme.fs3};
+               opacity:0.7;
+            }
+         }
+      }
+      .store_list_parent {
+         padding: 25px;
+         display: grid;
+         grid-template-columns: repeat(4, 1fr);
+         grid-gap: 30px;
+      }
    }
 `;
 
@@ -147,23 +178,27 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
    return (
       <StoreCardStyle {...animprop}>
          <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
-            <div className={`img_par ${data.renderData?.mainconfig?.thumbnail ? `img_par_padding` : ``}`}>
+            <div className={`img_par`}>
                {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-               <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/assets/images/landing_placeholder.jpeg'} alt="logo" />
+               <img
+                  className="store_logo"
+                  src={data.renderData?.mainconfig?.thumbnail ?? process.env.PUBLIC_URL + '/assets/images/landing_placeholder.jpeg'}
+                  alt="logo"
+               />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
-                        <Button onClick={() => asLinkTag(data?.id, 'builder')}>
+                        <Button sizes="sm" onClick={() => asLinkTag(data?.id, 'builder')}>
                            <RxExternalLink />
                            Web Builder
                         </Button>
-                        <Button onClick={() => asLinkTag(data?.id, 'admin')}>
+                        <Button sizes="sm" onClick={() => asLinkTag(data?.id, 'admin')}>
                            <MdAdminPanelSettings /> Admin
                         </Button>
                      </QueueAnimate>
                      {data.status !== Status.INACTIVE && (
                         <QueueAnimate className="btns">
-                           <Button onClick={() => asLinkTag(data.domain, 'domain')}>
+                           <Button sizes="sm" onClick={() => asLinkTag(data.domain, 'domain')}>
                               <BiWorld />
                               {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
                            </Button>
@@ -191,7 +226,8 @@ const StoreCardStyle = styled.div`
    background: ${(props) => props.theme.boxBackground};
    overflow: hidden;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   box-shadow: 0px 0px 20px -10px ${(props) => props.theme.lightTextColor};
+   // box-shadow: 0px 0px 20px -10px ${(props) => props.theme.lightTextColor};
+   box-shadow: 0 2px 4px 0 rgba(22, 45, 61, 0.12), 0 2px 4px 0 rgba(22, 45, 61, 0.12), 0 0 6px 0 rgba(22, 45, 61, 0.12);
    &:hover {
       box-shadow: 0px 0px 20px -7px ${(props) => props.theme.lightTextColor};
       translate: 0px -8px;
@@ -252,9 +288,9 @@ const StoreCardStyle = styled.div`
       flex-direction: column;
       justify-content: space-between;
       .img_par {
-         height: 200px;
+         height: 130px;
          position: relative;
-         border-bottom: 1px solid #f1f1f1;
+         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
          overflow: hidden;
          img {
             width: 100%;
@@ -262,16 +298,16 @@ const StoreCardStyle = styled.div`
             object-fit: cover;
          }
       }
-      .img_par_padding {
-         padding: 50px;
-      }
+      // .img_par_padding {
+      //    padding: 50px;
+      // }
       .bottom {
          display: flex;
          flex-direction: column;
          gap: 5px;
-         padding: 20px 25px;
+         padding: 14px 18px;
          .title {
-            font-size: ${(props) => props.theme.fs4};
+            font-size: ${(props) => props.theme.fs3};
             font-weight: ${(props) => props.theme.fontSemiBold};
             color: ${(props) => props.theme.textColor};
             padding-bottom: 5px;

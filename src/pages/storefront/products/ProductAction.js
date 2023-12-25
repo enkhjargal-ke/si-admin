@@ -8,6 +8,7 @@ import { Button } from 'components/custom';
 import messageAlert from 'utils/MessageAlert';
 import Brands from './container/Brands';
 import Sticky from 'components/custom/utils/Sticky';
+import { TfiCheck } from "react-icons/tfi";
 import {
    SelectCategory,
    AdditionalInfo,
@@ -26,6 +27,7 @@ import ImagesAction from './container/ImagesAction';
 import { qKey } from 'utils/config/queryKeys';
 import HeadAction from './container/HeadAction';
 import RouteHeader from 'components/RouteHeader';
+import { GoArrowLeft } from 'react-icons/go';
 
 const initial = {
    name: '',
@@ -108,6 +110,8 @@ const ProductAction = () => {
       mutate(data);
    };
 
+   // console.log(product.price, "--->product")
+
    return (
       <StyledAction
          onSubmit={(e) => {
@@ -122,6 +126,7 @@ const ProductAction = () => {
                isLoading={isLoading}
                className="header_v2"
                htmlType="submit"
+               Icon={isUpdate ? TfiCheck : null}
                title={
                   <RouteHeader
                      height="auto"
@@ -136,16 +141,14 @@ const ProductAction = () => {
                }
                btntext="Хадгалах"
                headAction={
-                  isUpdate ? (
-                     <HeadAction
-                        {...{ mutate, isLoading }}
-                        addition={
-                           <Button onClick={() => navigate(`/webspaces/${storeid}/products`)} fullradius variant="secondary">
-                              Болих
-                           </Button>
-                        }
-                     />
-                  ) : null
+                  <HeadAction
+                     {...{ mutate, isLoading, isUpdate }}
+                     addition={
+                        <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/products`)} variant="secondary">
+                           Болих
+                        </Button>
+                     }
+                  />
                }
             />
          </Sticky>
@@ -196,13 +199,14 @@ const ProductAction = () => {
                            name="price"
                            rules={{
                               required: 'Үндсэн үнэ оруулна уу',
-                              valueAsNumber: true,
-                              validate: (val) => {
-                                 return val <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
-                              },
+                              // valueAsNumber: true,
+                              // validate: (val) => {
+                              //    return val <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
+                              // },
                            }}
-                           style={{ textAlign: 'right' }}
-                           type="number"
+                           isPrice
+                           // style={{ textAlign: 'right' }}
+                           // type="number"
                            label="Үндсэн үнэ"
                            placeholder="0.00"
                            addonBefore="₮"
@@ -267,7 +271,7 @@ const StyledAction = styled.form`
    .inscroll {
       background-color: ${(props) => props.theme.boxBackground};
       box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
-      z-index:2;
+      z-index:3;
       margin:0px -${(props) => props.theme.mainPadding}px;
       padding 0px ${(props) => props.theme.mainPadding}px;
       .header_v2 {

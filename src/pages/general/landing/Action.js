@@ -88,6 +88,7 @@ const WebAction = ({ mutate, isLoading }) => {
                         key: 'inter',
                         url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
                         value: 'inter',
+                        isDefault:true
                      },
                   ],
                   color: [
@@ -99,6 +100,7 @@ const WebAction = ({ mutate, isLoading }) => {
                   mainconfig: {
                      title: data.name,
                      description: data.description,
+                     containerWidth: 1400,
                   },
                },
             },

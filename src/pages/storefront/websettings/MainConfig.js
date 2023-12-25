@@ -8,7 +8,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { webAction } from 'pages/general/components/useQueryFn';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
-const initial = { title: '', description: '', thumbnail: '', thumbnail_sm: '' };
+const initial = { title: '', containerWidth:'', description: '', thumbnail: '', thumbnail_sm: '' };
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams();
 
@@ -45,14 +45,26 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    return (
       <Container>
          <form className="handle_body" id="hook-form" onSubmit={handleSubmit(submitHandle)}>
-            <TextInput
-               label="Вэбийн гарчиг"
-               name="title"
-               rules={{ required: 'Вэбийн гарчиг' }}
-               control={control}
-               placeholder="example.com"
-            />
-            <TextInput label="Вэбийн тайлбар" name="description" rules={{ required: 'Вэбийн тайлбар' }} control={control} />
+            <div>
+               <TextInput
+                  label="Вэбийн гарчиг"
+                  name="title"
+                  rules={{ required: 'Вэбийн гарчиг' }}
+                  control={control}
+                  placeholder="example.com"
+               />
+               <TextInput
+                  label="Ерөнхий өргөн"
+                  name="containerWidth"
+                  rules={{ required: 'Ерөнхий өргөн' }}
+                  control={control}
+                  placeholder="1450"
+                  type="number"
+                  addonAfter="px"
+               />
+            </div>
+           
+            <TextInput areaheight="120px" type="textarea" label="Вэбийн тайлбар" name="description" rules={{ required: 'Вэбийн тайлбар' }} control={control} />
          </form>
          <div className="handle_body">
             <div className="image_par">
