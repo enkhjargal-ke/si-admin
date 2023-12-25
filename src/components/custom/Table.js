@@ -353,7 +353,7 @@ const TableData = styled.td`
 //    }
 // `
 
-const tdPadding = '12px';
+const tdPadding = '14px';
 
 const Container = styled.div`
    // padding-bottom: 20px;

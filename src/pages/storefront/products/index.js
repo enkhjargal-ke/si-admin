@@ -38,11 +38,7 @@ const Products = ({ name }) => {
 
    return (
       <>
-         <Header
-            title={name}
-            onClick={() => navigate('new')}
-            btntext="Бүтээгдэхүүн оруулах"
-         />
+         <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
          {data?.data?.length === 0 ? (
             <EmptyState
                icon={<ProductAdd />}
@@ -88,10 +84,11 @@ const columnDef = [
    {
       header: 'Үндсэн үнэ',
       accessorKey: 'price',
+      size: 100,
       cell: ({ getValue }) => {
          return (
             <StyledPrice>
-               <span className="price">₮</span> {CommaPrice(getValue())}{' '}
+               {CommaPrice(getValue())} <span className="price">₮</span>
             </StyledPrice>
          );
       },
@@ -129,12 +126,14 @@ const columnDef = [
 
 export const StyledPrice = styled.div`
    display: flex;
+   justify-content: flex-end;
    gap: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
    font-size: ${(props) => props.theme.fs2};
    .price {
       font-weight: 300;
       color: ${(props) => props.theme.lightTextColor};
+      opacity: 0.8;
    }
 `;
 

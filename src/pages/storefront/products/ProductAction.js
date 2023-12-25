@@ -6,9 +6,10 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
 import { Button } from 'components/custom';
 import messageAlert from 'utils/MessageAlert';
+import { CommaToPrice } from 'utils/CellRenders';
 import Brands from './container/Brands';
 import Sticky from 'components/custom/utils/Sticky';
-import { TfiCheck } from "react-icons/tfi";
+import { TfiCheck } from 'react-icons/tfi';
 import {
    SelectCategory,
    AdditionalInfo,
@@ -107,10 +108,8 @@ const ProductAction = () => {
          setError('image', { message: 'Үндсэн зурагаа оруулна уу' });
          return;
       }
-      mutate(data);
+      mutate({ ...data, price: CommaToPrice(data.price) });
    };
-
-   // console.log(product.price, "--->product")
 
    return (
       <StyledAction
@@ -194,7 +193,7 @@ const ProductAction = () => {
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
                      <div className="rows">
-                        <TextInput
+                        {/* <TextInput
                            control={control}
                            name="price"
                            rules={{
@@ -205,11 +204,30 @@ const ProductAction = () => {
                               // },
                            }}
                            // isPrice
+                           isNumeric
                            // style={{ textAlign: 'right' }}
                            // type="number"
                            label="Үндсэн үнэ"
                            placeholder="0.00"
-                           addonBefore="₮"
+                           addonAfter="₮"
+                        /> */}
+                        <TextInput
+                           control={control}
+                           name="price"
+                           rules={{
+                              required: 'Үндсэн үнэ оруулна уу',
+                              valueAsNumber: true,
+                              validate: (val) => {
+                                 return parseFloat(val) <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
+                              },
+                           }}
+                           // isPrice
+                           isNumeric
+                           // style={{ textAlign: 'right' }}
+                           // type="number"
+                           label="Үндсэн үнэ"
+                           placeholder="0.00"
+                           addonAfter="₮"
                         />
                      </div>
                      {/* <ShowUnit price={product.price} /> */}
