@@ -4,36 +4,29 @@ import styled from 'styled-components';
 import { Controller } from 'react-hook-form';
 import { TooltipWithTrigger } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+import { NumericFormat } from 'react-number-format';
 // import { Currency } from 'utils/CellRenders';
 // import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
 
-const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, onChange, areaheight, additionOnChange, radiusfull, error, ...props }, ref) {
+const TextInputComponent = forwardRef(function withRef(
+   { sizes = 'md', width, field = {}, isNumeric, onChange, areaheight, additionOnChange, radiusfull, error, ...props },
+   ref
+) {
+   // field = delete field.ref
    const itemprops = {
       // width,
       ref,
-      autoComplete: 'on',
+      autoComplete: isNumeric ? 'off' : 'on',
       className: `input-default input-${sizes} input-status-${error ? `error` : ``}`,
       onFocus: (e) => (props.type === 'number' ? e.target.select() : ''),
       min: props.type === 'number' ? 0 : ``,
-      ...field,
+      ...{ ...field, [isNumeric ? 'getInputRef' : 'ref']: field.ref??ref },
       ...props,
       onChange: (e) => {
          let value = props.type === 'number' ? parseFloat(e.target.value) : e.target.value;
          if (props.type === 'number' && isNaN(value)) {
             value = '';
          }
-
-         // console.log(value?.replaceAll(",",""), "--------------value2>")
-         // // console.log(isNaN(value), "----------->isNaN(value)")
-
-         // console.log(isNaN("2.12"))
-         // if(isPrice){
-         //    if(isNaN(parseFloat(value?.replaceAll(",","")))){
-         //       return 
-         //    }
-         //    value = Currency(parseFloat(value?.replaceAll(",","")))
-         // }
-
          if (field?.onChange) {
             field?.onChange?.(value);
             additionOnChange?.(value);
@@ -42,9 +35,23 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
          onChange?.(e.target?.name, value);
       },
    };
+
+   if (isNumeric) {
+      delete itemprops.ref;
+   }
+
+   // const MIN_VAL = 0;
+   // const withValueLimit = ({ floatValue }) => floatValue >= MIN_VAL || "undefined" || "";
+
    return (
       <InputStyle width={width} radiusfull={radiusfull} areaheight={areaheight}>
-         {props.type === 'textarea' ? <textarea {...itemprops} /> : <input {...itemprops} />}
+         {props.type === 'textarea' ? (
+            <textarea {...itemprops} />
+         ) : isNumeric ? (
+            <NumericFormat {...itemprops} thousandSeparator={true} />
+         ) : (
+            <input {...itemprops} />
+         )}
          {error && <div className="error_message">{error?.message}</div>}
       </InputStyle>
    );
@@ -61,7 +68,7 @@ const TextInputCustom = forwardRef(function withRef(
    const inputprops = { id, width, sizes, type: toggleType };
 
    return (
-      <TextInputStyle onlyInp={onlyInp ?? ``} className={className} addonPadding={addonPadding} >
+      <TextInputStyle onlyInp={onlyInp ?? ``} className={className} addonPadding={addonPadding}>
          {label && (
             <label htmlFor={id} className="label">
                {label}
@@ -208,7 +215,8 @@ const TextInputStyle = styled.div`
 
 const InputStyle = styled.div`
    width: ${(props) => props.width ?? `100%`};
-   input, textarea {
+   input,
+   textarea {
       border-radius: ${(props) => (props.radiusfull ? `50px` : props.theme.halfBorderRadius)};
       border: 1px solid ${(props) => props.theme.borderColor};
       transition: all 0.1s ease;
@@ -232,7 +240,7 @@ const InputStyle = styled.div`
          color: ${(props) => (props.theme.isDark ? `rgba(255,255,255,0.3)` : `rgba(0,0,0,0.3)`)};
       }
    }
-   textarea{
-      height: ${props=>props.areaheight??`80px`} !important;
+   textarea {
+      height: ${(props) => props.areaheight ?? `80px`} !important;
    }
 `;

@@ -11,6 +11,7 @@ import { holder } from '..';
 import DateInput from 'components/Inputs/DateInput';
 import DeleteContent from 'components/DeleteContent';
 import { initialAction } from 'utils/config/enums';
+import { CommaToPrice } from 'utils/CellRenders';
 
 const initial = { name: '', description: '', startAt: '', endAt: '', amount: '', productIds: [], type: 'product_fixed' };
 
@@ -52,15 +53,16 @@ const Action = ({ selected, handle }) => {
       <StyledAction
          onSubmit={(e) => {
             e.stopPropagation();
-            handleSubmit((data) => mutate(data))(e);
+            handleSubmit((data) => mutate({ ...data, amount: CommaToPrice(data?.amount) }))(e);
          }}
       >
          <div className="rowv2">
             <TextInput rules={{ required: 'Нэр оруулна уу' }} name="name" control={control} placeholder="Нэр" label="Нэр" />
             <TextInput
-               addonBefore="₮"
-               type="number"
+               addonAfter="₮"
+               // type="number"
                name="amount"
+               isNumeric
                style={{ textAlign: 'right' }}
                control={control}
                placeholder="0.00"

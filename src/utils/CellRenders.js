@@ -32,14 +32,6 @@ export const CommaPrice = (el) => {
    }
 };
 
-// const formatter = Intl.NumberFormat(undefined, { currency: 'MNT', style: 'currency', maximumFractionDigits: 2, minimumFractionDigits: 1 });
-const formatter = Intl.NumberFormat(undefined, { maximumSignificantDigits: 3 });
-
-export const Currency = (value) => {
-   // if (isNaN(value)) {
-   //    //  let number = parseFloat(parseFloat(el).toFixed(2)).toFixed(2) ;
-   //    return 'not a nubmer';
-   //    //  return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-   // }
-   return formatter.format(value)?.replace('MNT', "")?.replace(" ", "")
+export const CommaToPrice = (value) => {
+   return typeof value === 'number' ? value : parseFloat(value?.replaceAll(',', ''));
 };

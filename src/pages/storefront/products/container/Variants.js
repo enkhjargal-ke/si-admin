@@ -4,7 +4,7 @@ import { Table, Button, Checkbox, Dialog, TextInput } from 'components/custom';
 import { initialAction } from 'utils/config/enums';
 import { CardTitle } from '../ProductAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
-import { CommaPrice } from 'utils/CellRenders';
+import { CommaPrice, CommaToPrice } from 'utils/CellRenders';
 
 // const
 
@@ -79,7 +79,7 @@ export default Variants;
 
 const StyledContent = styled.div`
    .button_par {
-      padding-top:25px;
+      padding-top: 25px;
       display: flex;
       justify-content: flex-end;
    }
@@ -134,18 +134,25 @@ const columnDef = [
             return (
                <StyledPrice>
                   <TextInput
-                     className="custom_inp"
-                     type="number"
+                     // className="custom_inp"
+                     // type="number"
                      name="price"
+                     addonAfter="₮"
+                     isNumeric
                      sizes="sm"
                      onlyInp
                      value={getValue()}
-                     onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
+                     onChange={(name, value) => row.original?.rowAction(name, CommaToPrice(value), row.index)}
                   />{' '}
                </StyledPrice>
             );
          }
-         return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
+         return (
+            <StyledPrice>
+               {' '}
+               {CommaPrice(getValue())} <span className='price'> ₮</span>
+            </StyledPrice>
+         );
       },
    },
    {
@@ -217,10 +224,16 @@ const columnDef = [
 const StyledPrice = styled.div`
    display: flex;
    justify-content: flex-end;
+   gap:10px;
    .custom_inp {
       input {
          text-align: right;
       }
+   }
+   .price {
+      font-weight: 300;
+      color: ${(props) => props.theme.lightTextColor};
+      opacity:0.8;
    }
    // svg {
    //    color: ${(props) => props.theme.lightTextColor};
