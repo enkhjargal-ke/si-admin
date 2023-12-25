@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
-import { Table, Button } from 'components/custom';
+import { Table } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import { CommaPrice } from 'utils/CellRenders';
@@ -12,6 +12,8 @@ import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import styled from 'styled-components';
 
 const defaultpag = { pageSize: 10, pageIndex: 0 };
+
+// const formatter = Intl.DateTimeFormat('mn')
 
 const Products = ({ name }) => {
    // const [pagination, setPagination] = useState(defaultpag);
@@ -34,21 +36,12 @@ const Products = ({ name }) => {
       navigate(`${data.id}`);
    };
 
-   // console.log(data)
-
-   // console.log(pagination, "------------->pagination")
-
    return (
       <>
          <Header
             title={name}
             onClick={() => navigate('new')}
             btntext="Бүтээгдэхүүн оруулах"
-            headAction={
-               <Button  fullradius variant="secondary">
-                  Болих
-               </Button>
-            }
          />
          {data?.data?.length === 0 ? (
             <EmptyState

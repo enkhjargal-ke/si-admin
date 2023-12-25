@@ -6,7 +6,7 @@ import Resource from './Resource';
 // import ConfigColors from './ConfigColors'
 // import Table from 'components/Table';
 import SelectColor from './SelectColor';
-import { Tabs, Button, Dialog } from 'components/custom';
+import { Tabs, Button, Dialog, Checkbox } from 'components/custom';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import MainConfig from './MainConfig';
 import TableComponent from 'components/custom/Table';
@@ -115,6 +115,14 @@ const Items = {
       actionComp: (props) => <SelectFont {...props} />,
       table: {
          columns: [
+            {
+               header: 'Үндсэн',
+               accessorKey: 'isDefault',
+               size:50,
+               cell: ({ getValue }) => {
+                  return <Checkbox size="sm" checked={getValue()} />
+               },
+            },
             {
                header: 'Нэрлэх',
                accessorKey: 'key',

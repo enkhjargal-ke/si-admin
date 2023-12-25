@@ -165,7 +165,7 @@ export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) =>{
    return(
       <StyledImage padding={padding}>
          {mutateLoading && <Loading load={true} inside />}
-         <img onClick={()=>setMediaOpen(true)} src={url &&url !==''?url:`/assets/images/placeholder.jpeg`} alt='url' />
+         <img onClick={()=>setMediaOpen(true)} src={url &&url !==''?url:process.env.PUBLIC_URL+`/assets/images/placeholder.jpeg`} alt='url' />
          <MediaIndex 
             setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} 
          />

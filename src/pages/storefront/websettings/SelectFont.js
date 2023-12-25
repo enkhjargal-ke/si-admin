@@ -5,11 +5,11 @@ import DeleteContent from 'components/DeleteContent';
 import { afterSuccess } from 'utils/request';
 import { webAction } from 'pages/general/components/useQueryFn';
 import { CheckSubmit } from './Index';
-import { Button, TextInput } from 'components/custom';
-import { useForm } from 'react-hook-form';
+import { Button, TextInput, Switch } from 'components/custom';
+import { useForm, useController } from 'react-hook-form';
 import styled from 'styled-components';
 
-const initial = { key: '', value: '' };
+const initial = { key: '', value: '', url:'', isDefault: false };
 
 const SelectFont = ({ parentData, handle, selected }) => {
    const { storeid } = useParams();
@@ -25,6 +25,7 @@ const SelectFont = ({ parentData, handle, selected }) => {
    const { handleSubmit, control, reset, setError } = useForm({
       defaultValues: initial,
    });
+   const { field } = useController({ name: 'isDefault', control });
 
    useEffect(() => {
       if (selected.type) reset(initial);
@@ -32,7 +33,18 @@ const SelectFont = ({ parentData, handle, selected }) => {
    }, [selected.data?.id, selected.type]);
 
    const submitHandle = (data) => {
-      const { success, data: bodyData } = CheckSubmit({ parentData, selected, data, mainKey: 'font' });
+      const { success, data: bodyData } = CheckSubmit({
+         parentData: {
+            ...parentData,
+            renderData: {
+               ...parentData.renderData,
+               font: parentData.renderData?.font?.map((item) => (data?.isDefault === false ? item : { ...item, isDefault: false })),
+            },
+         },
+         selected,
+         data,
+         mainKey: 'font',
+      });
       if (!success) return setError('key', { message: 'Нэр давхцаж байна' });
 
       mutate(bodyData);
@@ -46,17 +58,14 @@ const SelectFont = ({ parentData, handle, selected }) => {
       <SettingComp>
          <form onSubmit={handleSubmit(submitHandle)}>
             <div className="handle_body">
-               <TextInput
-                  name="key"
-                  rules={{ required: true }}
-                  control={control}
-                  label="Нэрлэх"
-                  placeholder="Жишээ нь: font1"
-                  cname="inputs_parent"
-               />
+               <div className="row">
+                  <TextInput name="key" rules={{ required: "Нэрлэх" }} control={control} label="Нэрлэх" placeholder="Жишээ нь: font1" />
+                  <Switch name="isDefault" checked={field.value} onChange={(e) => field.onChange(e)} label="Үндсэн фонт" />
+               </div>
+
                <TextInput
                   name="value"
-                  rules={{ required: true }}
+                  rules={{ required: "Фонтны утга" }}
                   control={control}
                   label="Фонтны утга"
                   placeholder="font-family: 'Manrope', sans-serif;"
@@ -64,7 +73,7 @@ const SelectFont = ({ parentData, handle, selected }) => {
                />
                <TextInput
                   name="url"
-                  rules={{ required: true }}
+                  rules={{ required: "Линк" }}
                   control={control}
                   label="Линк"
                   placeholder="<link href=''>"
@@ -87,8 +96,12 @@ const SettingComp = styled.div`
    padding-top: 30px;
    user-select: none;
    .handle_body {
-      display: flex;
-      flex-wrap: wrap;
+      .row {
+         width: 100%;
+         display: grid;
+         grid-template-columns: 1fr 160px;
+         grid-gap: 30px;
+      }
       .inputs_parent {
          width: 100%;
       }

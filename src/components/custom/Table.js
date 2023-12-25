@@ -332,6 +332,8 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
 
 export default TableComponent;
 
+// const StyledColContent = styled.div``;
+
 const TableData = styled.td`
    width: ${(props) => `${props.width}px` ?? `100%`};
    max-width: ${(props) => `${props.width}px` ?? `100%`};
@@ -522,7 +524,7 @@ const Container = styled.div`
                   background-color: ${(props) => props.theme.bgHover};
                }
                &:first-child {
-                  td{
+                  td {
                      ${(props) => (props.hideTh ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                   }
                }

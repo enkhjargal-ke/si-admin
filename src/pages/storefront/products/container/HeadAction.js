@@ -5,12 +5,12 @@ import { Popover, Dialog } from 'components/custom';
 import { CiTrash } from 'react-icons/ci';
 import DeleteContent from 'components/DeleteContent';
 
-const HeadAction = ({ isLoading, mutate, addition }) => {
+const HeadAction = ({ isLoading, mutate, addition, isUpdate }) => {
    const [confirm, setConfirm] = useState(false);
 
    return (
       <StyledAddition>
-         <Popover
+         {isUpdate && <Popover
             content={
                <StyledContent>
                   <div onClick={() => setConfirm(true)} className="item">
@@ -22,7 +22,7 @@ const HeadAction = ({ isLoading, mutate, addition }) => {
             <div className="action">
                <BiDotsHorizontalRounded />
             </div>
-         </Popover>
+         </Popover>}
          {addition}
          <Dialog open={confirm} onCancel={(e) => setConfirm(e)}>
             <DeleteContent handle={() => mutate({ method: 'delete' })} modal={(e) => setConfirm(e)} isLoading={isLoading} />

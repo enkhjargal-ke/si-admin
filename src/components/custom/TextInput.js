@@ -4,9 +4,10 @@ import styled from 'styled-components';
 import { Controller } from 'react-hook-form';
 import { TooltipWithTrigger } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+// import { Currency } from 'utils/CellRenders';
 // import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
 
-const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, onChange, additionOnChange, radiusfull, error, ...props }, ref) {
+const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, onChange, areaheight, additionOnChange, radiusfull, error, ...props }, ref) {
    const itemprops = {
       // width,
       ref,
@@ -21,6 +22,18 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
          if (props.type === 'number' && isNaN(value)) {
             value = '';
          }
+
+         // console.log(value?.replaceAll(",",""), "--------------value2>")
+         // // console.log(isNaN(value), "----------->isNaN(value)")
+
+         // console.log(isNaN("2.12"))
+         // if(isPrice){
+         //    if(isNaN(parseFloat(value?.replaceAll(",","")))){
+         //       return 
+         //    }
+         //    value = Currency(parseFloat(value?.replaceAll(",","")))
+         // }
+
          if (field?.onChange) {
             field?.onChange?.(value);
             additionOnChange?.(value);
@@ -30,7 +43,7 @@ const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, fi
       },
    };
    return (
-      <InputStyle width={width} radiusfull={radiusfull}>
+      <InputStyle width={width} radiusfull={radiusfull} areaheight={areaheight}>
          {props.type === 'textarea' ? <textarea {...itemprops} /> : <input {...itemprops} />}
          {error && <div className="error_message">{error?.message}</div>}
       </InputStyle>
@@ -48,7 +61,7 @@ const TextInputCustom = forwardRef(function withRef(
    const inputprops = { id, width, sizes, type: toggleType };
 
    return (
-      <TextInputStyle onlyInp={onlyInp ?? ``} className={className} addonPadding={addonPadding}>
+      <TextInputStyle onlyInp={onlyInp ?? ``} className={className} addonPadding={addonPadding} >
          {label && (
             <label htmlFor={id} className="label">
                {label}
@@ -220,6 +233,6 @@ const InputStyle = styled.div`
       }
    }
    textarea{
-      height: 80px !important;
+      height: ${props=>props.areaheight??`80px`} !important;
    }
 `;
