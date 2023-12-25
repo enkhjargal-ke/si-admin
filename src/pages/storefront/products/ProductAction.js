@@ -204,7 +204,7 @@ const ProductAction = () => {
                               //    return val <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
                               // },
                            }}
-                           isPrice
+                           // isPrice
                            // style={{ textAlign: 'right' }}
                            // type="number"
                            label="Үндсэн үнэ"
