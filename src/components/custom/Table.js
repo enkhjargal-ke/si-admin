@@ -511,7 +511,7 @@ const Container = styled.div`
                align-items: center;
                gap: 15px;
                margin-block: 32px;
-               padding: 32px 0px;
+               padding: 28px 0px;
                .text_empty {
                   color: ${(props) => props.theme.sectionBorderColor};
                }

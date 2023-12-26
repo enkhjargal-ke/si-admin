@@ -100,6 +100,9 @@ export const GlobalStyles = createGlobalStyle`
             background: none;
         }
     }
+    .padding_wrapper{
+        padding:0px 25px;
+    }
     .ant-modal-header {
         position: relative;
         padding-bottom:10px;
@@ -124,6 +127,20 @@ export const GlobalStyles = createGlobalStyle`
             padding: 5px 15px !important;
         }
     }
+    .inscroll_header {
+        background-color: ${(props) => props.theme.boxBackground};
+        box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
+        z-index:3;
+        margin:0px -${(props) => props.theme.mainPadding}px;
+        padding 0px ${(props) => props.theme.mainPadding}px;
+        .header_v2 {
+           padding-top: 14px;
+           padding-bottom: 14px;
+           .text {
+              transition: all 0.3s ease;
+           }
+        }
+     }
     body {
         pointer-events: auto !important;
         overflow-y:hidden;

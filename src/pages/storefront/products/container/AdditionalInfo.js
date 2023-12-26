@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 // import { v4 as uuidv4 } from 'uuid';
-import { IoAdd } from 'react-icons/io5';
+// import { IoAdd } from 'react-icons/io5';
 import { Dialog, TextInput, Button } from 'components/custom';
 import RichText from 'pages/storefront/content/components/RichText';
 import styled from 'styled-components';
 import { HtmlToText } from 'utils/CellRenders';
 import { useForm, Controller } from 'react-hook-form';
 import { initialAction } from 'utils/config/enums';
+import AddTextButton from '../component/AddTextButton';
 
 const AdditionalInfo = ({ setValue, value }) => {
    const [select, setSelect] = useState(initialAction);
@@ -24,9 +25,7 @@ const AdditionalInfo = ({ setValue, value }) => {
                );
             })}
          </div>
-         <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })}>
-            <IoAdd /> Нэмэлт мэдээлэл нэмэх
-         </AddTextButton>
+         <AddTextButton padding="14px 25px" text="Нэмэлт мэдээлэл нэмэх" onClick={() => setSelect({ isOpen: true, type: 'add' })} />
          <Dialog title="Нэмэлт мэдээлэл" width={640} open={select.isOpen} onCancel={() => setSelect({ isOpen: false })}>
             <AdditionAction value={value} setValue={setValue} select={select} setSelect={setSelect} />
          </Dialog>
@@ -48,7 +47,7 @@ const AdditionAction = ({ select, setSelect, setValue, value }) => {
    const Action = (data) => {
       setSelect({ isOpen: false });
       if (select.type === 'add') {
-         setValue([...value, {...data, sort: value?.length??0}]);
+         setValue([...value, { ...data, sort: value?.length ?? 0 }]);
          return;
       }
       setValue(value.map((item) => (item.name === select.data?.name ? data : item)));
@@ -143,24 +142,24 @@ export const StyledAdditional = styled.div`
    }
 `;
 
-export const AddTextButton = styled.div`
-   width: fit-content;
-   display: flex;
-   align-items: center;
-   padding: 14px 25px;
-   margin-bottom: 4px 0px;
-   gap: 10px;
-   border-radius: ${(props) => props.theme.halfBorderRadius};
-   color: ${(props) => props.theme.mainColor};
-   // border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
-   width: 100%;
-   cursor: pointer;
-   font-size: ${(props) => (props.sm ? props.theme.fs2 : props.theme.fs3)};
-   &:hover {
-      opacity: 0.8;
-      background-color: ${(props) => props.theme.bgHover};
-   }
-   svg {
-      font-size: 18px;
-   }
-`;
+// export const AddTextButton = styled.div`
+//    width: fit-content;
+//    display: flex;
+//    align-items: center;
+//    padding: 14px 25px;
+//    margin-bottom: 4px 0px;
+//    gap: 10px;
+//    border-radius: ${(props) => props.theme.halfBorderRadius};
+//    color: ${(props) => props.theme.mainColor};
+//    // border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+//    width: 100%;
+//    cursor: pointer;
+//    font-size: ${(props) => (props.sm ? props.theme.fs2 : props.theme.fs3)};
+//    &:hover {
+//       opacity: 0.8;
+//       background-color: ${(props) => props.theme.bgHover};
+//    }
+//    svg {
+//       font-size: 18px;
+//    }
+// `;

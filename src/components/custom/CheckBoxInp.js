@@ -76,8 +76,8 @@ const CheckboxIndicator = styled(Indicator)`
       fill: #fff;
       ${(props) =>
          props.size === 'md'
-            ? ` width: 25px;
-               height: 25px;`
+            ? ` width: 24px;
+               height: 24px;`
             : `
             width: 20px;
             height: 20px;

@@ -149,7 +149,7 @@ const StyledMenu = styled.div`
       border-radius: ${(props) => props.theme.halfBorderRadius};
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
       padding: 9px 10px;
       cursor: pointer;
       svg {
