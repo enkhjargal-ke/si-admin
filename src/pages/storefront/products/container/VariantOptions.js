@@ -3,9 +3,11 @@ import { Variant } from 'components/svgs/advanced';
 // import { v4 as uuidv4 } from 'uuid';
 import { CardTitle } from '../ProductAction';
 import { StyledTrigger } from 'components/custom/SelectWithSearch';
+import { StyledAction } from '../component/Styles';
 import { MdOutlineInvertColors } from 'react-icons/md';
 import { GoTrash } from 'react-icons/go';
-import { AddTextButton } from './AdditionalInfo';
+// import { AddTextButton } from './AdditionalInfo';
+import AddTextButton from '../component/AddTextButton';
 import { BsCardList, BsPencil } from 'react-icons/bs';
 import { useForm, useFieldArray, useWatch, Controller } from 'react-hook-form';
 import { IoCloseOutline, IoAdd } from 'react-icons/io5';
@@ -95,7 +97,7 @@ const Variants = ({ setValue, variantData, product, setError }) => {
       const others = othersComb(usedOptions, action.data.key);
       setValue(
          'variants',
-         others.map((item) => ({ defualtValues, price:product.price, options: item }))
+         others.map((item) => ({ defualtValues, price: product.price, options: item }))
       );
       refetch();
       setAction({ isOpen: false, type: 'add' });
@@ -151,9 +153,12 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                      </div>
                   );
                })}
-               <AddTextButton onClick={() => setAction({ isOpen: true, type: 'add' })}>
-                  <IoAdd /> Бүтээгдэхүүний сонголт нэмэх
-               </AddTextButton>
+               <AddTextButton
+                  padding="14px 25px"
+                  text="Бүтээгдэхүүний сонголт нэмэх"
+                  onClick={() => setAction({ isOpen: true, type: 'add' })}
+               />
+
                {/* <div className="action_show">
                   <Switch label="Бүтээгдэхүүний сонголтын дэлгэрэнгүй" />
                </div> */}
@@ -220,7 +225,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             // const variantSKU = slugify(`${product.sku}-${`${element.name}`}`)
             if (variantData?.length <= 0) {
                // hamgiin anhnii variant generate - option ni 1 baigaa
-               finalarr.push({ ...defualtValues,  price:product.price, options: { [variant.key]: element.name } });
+               finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } });
                finish(finalarr);
                return;
             }
@@ -232,12 +237,14 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             } else {
                // oorchlolt hiine ( zowhon - nemne, hasna ) - variant -iig
                if (Object.keys(usedOptions)?.filter((item) => item !== variant.key)?.length === 0) {
-                  finalarr.push({ ...defualtValues,  price:product.price, options: { [variant.key]: element.name } });
+                  finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } });
                   return;
                }
 
                const others = othersComb(usedOptions, variant.key);
-               finalarr.push(...others.map((item) => ({ ...defualtValues, price:product.price, options: { ...item, [variant.key]: element.name } })));
+               finalarr.push(
+                  ...others.map((item) => ({ ...defualtValues, price: product.price, options: { ...item, [variant.key]: element.name } }))
+               );
             }
          });
 
@@ -652,6 +659,95 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
    );
 };
 
+export const StyledVariantAction = styled.form`
+   .trigger {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+   }
+   .button_par {
+      display: flex;
+      justify-content: flex-end;
+   }
+
+   .row {
+      display: grid;
+      grid-template-columns: 1fr 230px;
+      grid-gap: 25px;
+      margin-bottom: 40px;
+      .ghost {
+         display: none;
+      }
+   }
+
+   .disabledheader {
+      position: relative;
+      .ghost {
+         display: block;
+         position: absolute;
+         top: 0;
+         left: 0;
+         background-color: ${(props) => props.theme.bgHover};
+         border-radius: ${(props) => props.theme.halfBorderRadius};
+         opacity: 0.4;
+         z-index: 2;
+         width: 100%;
+         height: 100%;
+         cursor: not-allowed;
+      }
+   }
+   .name_sector {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-gap: 20px;
+      align-items: center;
+      .select_parent {
+         position: relative;
+         .select_inp {
+            color: ${(props) => props.theme.lightTextColor};
+         }
+         .error_inp {
+            border: 1px solid ${(props) => props.theme.dangerColor};
+         }
+         .active_inp {
+            font-weight: ${(props) => props.theme.fontSemiBold};
+            color: ${(props) => props.theme.textColor};
+         }
+         .error {
+            position: absolute;
+            top: 110%;
+            right: 0;
+            color: ${(props) => props.theme.dangerColor};
+            font-size: 11px;
+         }
+      }
+      .add_btn {
+         border: 1px solid ${(props) => props.theme.borderColor};
+         width: 38px;
+         aspect-ratio: 1 / 1;
+         border-radius: 50%;
+         display: grid;
+         place-items: center;
+         margin-top: auto;
+         svg {
+            color: ${(props) => props.theme.mainColor};
+            font-size: 20px;
+         }
+         cursor: pointer;
+         &:hover {
+            border: 1px solid ${(props) => props.theme.mainColor};
+            background-color: ${(props) => props.theme.bgHover};
+         }
+      }
+   }
+`;
+
 export const StyledFields = styled.div`
    margin-bottom: 35px;
    .item_parent{
@@ -756,126 +852,6 @@ export const StyledList = styled.div`
       }
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};
-      }
-   }
-`;
-
-export const StyledVariantAction = styled.form`
-   .trigger {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      border-radius: 8px;
-      padding: 5px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-   }
-   .button_par {
-      display: flex;
-      justify-content: flex-end;
-   }
-
-   .row {
-      display: grid;
-      grid-template-columns: 1fr 230px;
-      grid-gap: 25px;
-      margin-bottom: 40px;
-      .ghost {
-         display: none;
-      }
-   }
-
-   .disabledheader {
-      position: relative;
-      .ghost {
-         display: block;
-         position: absolute;
-         top: 0;
-         left: 0;
-         background-color: ${(props) => props.theme.bgHover};
-         border-radius: ${(props) => props.theme.halfBorderRadius};
-         opacity: 0.4;
-         z-index: 2;
-         width: 100%;
-         height: 100%;
-         cursor: not-allowed;
-      }
-   }
-   .name_sector {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      grid-gap: 20px;
-      align-items: center;
-      .select_parent {
-         position: relative;
-         .select_inp {
-            color: ${(props) => props.theme.lightTextColor};
-         }
-         .error_inp {
-            border: 1px solid ${(props) => props.theme.dangerColor};
-         }
-         .active_inp {
-            font-weight: ${(props) => props.theme.fontSemiBold};
-            color: ${(props) => props.theme.textColor};
-         }
-         .error {
-            position: absolute;
-            top: 110%;
-            right: 0;
-            color: ${(props) => props.theme.dangerColor};
-            font-size: 11px;
-         }
-      }
-      .add_btn {
-         border: 1px solid ${(props) => props.theme.borderColor};
-         width: 38px;
-         aspect-ratio: 1 / 1;
-         border-radius: 50%;
-         display: grid;
-         place-items: center;
-         margin-top: auto;
-         svg {
-            color: ${(props) => props.theme.mainColor};
-            font-size: 20px;
-         }
-         cursor: pointer;
-         &:hover {
-            border: 1px solid ${(props) => props.theme.mainColor};
-            background-color: ${(props) => props.theme.bgHover};
-         }
-      }
-   }
-`;
-
-export const StyledAction = styled.div`
-   .actions {
-      position: relative;
-      overflow: hidden;
-      border-radius: 500px;
-      width: 29px;
-      height: 29px;
-      padding: 0px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid ${(props) => props.theme.borderColor};
-      background-color: ${(props) => props.theme.boxBackground};
-      color: ${(props) => props.theme.mainColor};
-      svg {
-         font-size: 16px;
-      }
-      &:hover {
-         opacity: 0.8;
-      }
-   }
-   .v2 {
-      background-color: ${(props) => props.theme.lightMainColor};
-      &:disabled {
-         cursor: not-allowed;
-         background-color: ${(props) => props.theme.inputBackground};
-         color: ${(props) => props.theme.lightTextColor};
       }
    }
 `;

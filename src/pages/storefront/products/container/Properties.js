@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import styled from 'styled-components';
+import { StyledVariant, StyledList, StyledFields, StyledVariantAction } from './VariantOptions';
 import { Button, Dialog, TextInput, Popover } from 'components/custom';
 import { useForm, Controller, useController } from 'react-hook-form';
 import { CardTitle } from '../ProductAction';
 // import { StyledAdditional } from './AdditionalInfo';
-import { StyledVariant, StyledList, StyledFields, StyledVariantAction } from './VariantOptions';
-import { AddTextButton } from './AdditionalInfo';
+import AddTextButton from '../component/AddTextButton';
 import { GoTrash } from 'react-icons/go';
 import { VscListSelection } from 'react-icons/vsc';
 import { initialAction } from 'utils/config/enums';
@@ -23,6 +23,13 @@ import { qKey } from 'utils/config/queryKeys';
 import { MdOutlineCheck } from 'react-icons/md';
 
 // import { v4 as uuidv4 } from 'uuid';
+
+const StyledContent = styled(StyledVariantAction)`
+   .row {
+      grid-template-columns: 1fr;
+      grid-gap: 30px;
+   }
+`;
 
 const Properties = ({ product, setValue }) => {
    const [select, setSelect] = useState(initialAction);
@@ -100,9 +107,7 @@ const Properties = ({ product, setValue }) => {
                      </div>
                   );
                })}
-               <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })}>
-                  <IoAdd /> Нэмэх
-               </AddTextButton>
+               <AddTextButton padding="14px 25px" onClick={() => setSelect({ isOpen: true, type: 'add' })} />
             </div>
          )}
 
@@ -296,13 +301,6 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
 const StyledTrig = styled(StyledTrigger)`
    padding:-top:12px;
    paddin-bottom:12px;
-`;
-
-const StyledContent = styled(StyledVariantAction)`
-   .row {
-      grid-template-columns: 1fr;
-      grid-gap: 30px;
-   }
 `;
 
 const Fields = ({ control, select, actionType, propList, property, setValue }) => {

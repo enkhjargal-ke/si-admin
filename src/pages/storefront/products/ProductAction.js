@@ -118,7 +118,7 @@ const ProductAction = () => {
             handleSubmit(onSubmit)(e);
          }}
       >
-         <Sticky stuckClasses="inscroll">
+         <Sticky stuckClasses="inscroll_header">
             <Header
                // backAction={()=>Actions()}
                initialLoad={isFetching}
@@ -286,20 +286,6 @@ export default ProductAction;
 
 const StyledAction = styled.form`
    margin-bottom: 50px;
-   .inscroll {
-      background-color: ${(props) => props.theme.boxBackground};
-      box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
-      z-index:3;
-      margin:0px -${(props) => props.theme.mainPadding}px;
-      padding 0px ${(props) => props.theme.mainPadding}px;
-      .header_v2 {
-         padding-top: 14px;
-         padding-bottom: 14px;
-         .text {
-            transition: all 0.3s ease;
-         }
-      }
-   }
    .parent {
       width: 100%;
       display: grid;

@@ -79,6 +79,7 @@ const PopoverContentStyle = styled(Content)`
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
    border: 1px solid ${(props) => props.theme.boxBackground} !important;
    ${(props) => (props.width ? `width:${props.width}px;` : ``)}
+   z-index: 1002 !important;
    &[data-state='open'] {
       z-index: 1002 !important;
       animation-name: ${slideOpen};

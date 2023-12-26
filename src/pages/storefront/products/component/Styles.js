@@ -95,3 +95,34 @@ export const StyledSelect = styled.div`
       }
    }
 `;
+
+export const StyledAction = styled.div`
+   .actions {
+      position: relative;
+      overflow: hidden;
+      border-radius: 500px;
+      width: 25px;
+      height: 25px;
+      padding: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.boxBackground};
+      color: ${(props) => props.theme.mainColor};
+      svg {
+         font-size: 16px;
+      }
+      &:hover {
+         opacity: 0.8;
+      }
+   }
+   .v2 {
+      background-color: ${(props) => props.theme.lightMainColor};
+      &:disabled {
+         cursor: not-allowed;
+         background-color: ${(props) => props.theme.inputBackground};
+         color: ${(props) => props.theme.lightTextColor};
+      }
+   }
+`;
