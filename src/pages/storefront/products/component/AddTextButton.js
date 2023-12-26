@@ -18,7 +18,7 @@ const StyledAddBtn = styled.div`
    gap: 10px;
    font-size: ${(props) => props.theme.fs2};
    color: ${(props) => props.theme.mainColor};
-   font-weight:${(props) => props.theme.fontSemiBold};
+   // font-weight:${(props) => props.theme.fontSemiBold};
    cursor: pointer;
    border-radius: ${(props) => props.theme.halfBorderRadius};
    padding: ${props=>props.padding??`8px 0px`};

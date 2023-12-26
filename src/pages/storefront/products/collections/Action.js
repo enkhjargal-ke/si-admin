@@ -11,8 +11,9 @@ import ImagesAction from '../container/ImagesAction';
 import { IoCloseOutline } from 'react-icons/io5';
 import Header from 'components/layouts/Header';
 import { WrapperBox } from 'utils/elements/Styles';
+import { CiTrash } from 'react-icons/ci';
 import { TfiCheck } from 'react-icons/tfi';
-import HeadAction from '../container/HeadAction';
+// import HeadAction from '../container/HeadAction';
 import Sticky from 'components/custom/utils/Sticky';
 import DeleteContent from 'components/DeleteContent';
 import AddTextButton from '../component/AddTextButton';
@@ -29,28 +30,33 @@ const method = Object.freeze({
 
 const options = Object.freeze({
    product_tag: {
-      type: 'product_tag',
+      key: 'product_tag',
       label: 'Таг',
+      type: 'text',
    },
    product_category: {
-      type: 'product_category',
+      key: 'product_category',
       label: 'Ангилалаар',
+      type: 'text',
    },
    product_name: {
-      type: 'product_name',
+      key: 'product_name',
       label: 'Бү-ний нэр',
+      type: 'text',
    },
    product_price: {
-      type: 'product_price',
+      key: 'product_price',
       label: 'Бү-ний үнэ',
+      type: 'number',
    },
-   product_vendor: {
-      type: 'product_vendor',
-      label: 'Борлуулагч',
-   },
+   // product_vendor: {
+   //    key: 'product_vendor',
+   //    label: 'Борлуулагч',
+   // },
    inventory_stock: {
-      type: 'inventory_stock',
+      key: 'inventory_stock',
       label: 'Бү-ний үлдэгдэл',
+      type: 'number',
    },
 });
 
@@ -72,17 +78,18 @@ const operation = Object.freeze({
       label: 'Үүнээс бага',
    },
 });
+// { number: 0, text: '' }
+const initialConditions = { option: '', operation: 'contains', value: "" };
 
-const initialConditions = { option: '', operation: 'contains', value: { number: 0, text: '' } };
 const initial = {
    name: '',
    image: '',
    images: [],
    productIds: [],
    published: true,
-   method: method.auto,
+   method: method.manual,
    condition_match: 'all',
-   conditions: [initialConditions],
+   conditions: [],
 };
 
 const Action = () => {
@@ -104,14 +111,8 @@ const Action = () => {
       onSuccess: (resdata) => {
          reset({ ...resdata?._source, id: resdata?._id });
       },
-      onError: () => navigate(`/webspaces/${storeid}/collections`),
+      onError: () => navigate(`/webspaces/${storeid}/products/collections`),
    });
-
-   // useEffect(() => {
-   //    if (select?.type !== 'add') {
-   //       reset(select.data);
-   //    }
-   // }, [select?.type]);
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -123,9 +124,7 @@ const Action = () => {
          }),
       onSuccess: () => {
          useReFetch(`${qKey.collection}/search`);
-         navigate(`/webspaces/${storeid}/collections`);
-         // setConfirm(false);
-         // setSelect({ isOpen: false, type: select.type });
+         navigate(`/webspaces/${storeid}/products/collections`);
       },
    });
 
@@ -147,7 +146,7 @@ const Action = () => {
                   <RouteHeader
                      height="auto"
                      data={[
-                        { title: 'Коллекц', onClick: () => navigate(`/webspaces/${storeid}/collections`) },
+                        { title: 'Коллекц', onClick: () => navigate(`/webspaces/${storeid}/products/collections`) },
                         {
                            title: isNew ? 'Коллекц үүсгэх' : collection?.name ?? '...',
                            isActive: true,
@@ -157,15 +156,22 @@ const Action = () => {
                }
                btntext="Хадгалах"
                headAction={
-                  <HeadAction
-                     {...{ mutate, isLoading }}
-                     isUpdate={!isNew}
-                     addition={
-                        <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/collections`)} variant="secondary">
-                           Болих
+                  <>
+                     {!isNew ? (
+                        <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
+                           Устгах
                         </Button>
-                     }
-                  />
+                     ) : (
+                        <div />
+                     )}
+                     <Button
+                        icon={<GoArrowLeft />}
+                        onClick={() => navigate(`/webspaces/${storeid}/products/collections`)}
+                        variant="secondary"
+                     >
+                        Болих
+                     </Button>
+                  </>
                }
             />
          </Sticky>
@@ -174,10 +180,10 @@ const Action = () => {
                <WrapperBox padding="25px 25px">
                   <TextInput
                      name="name"
-                     label="Коллекц нэр"
+                     label="Коллекцийн нэр"
                      control={control}
-                     rules={{ required: 'Коллекц нэр ээ оруулна уу' }}
-                     placeholder="Коллекц нэр..."
+                     rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }}
+                     placeholder="Коллекцийн нэр..."
                   />
 
                   <ImagesAction state={collection} setValue={setValue} onChange={setValue} />
@@ -192,17 +198,18 @@ const Action = () => {
                      <div className="select_section">
                         <Checkbox
                            checked={collection.method === method.manual}
-                           onChange={(e) => setValue('method', e ? 'manual' : 'auto')}
+                           // onChange={(e) => setValue('method', e ? 'manual' : 'auto')}
                            label="Гараар сонгох"
                         />
-                        <Checkbox
+                        {/* <Checkbox
                            checked={collection.method === method.auto}
-                           onChange={(e) => setValue('method', e ? 'auto' : 'manual')}
+                           onChange={(e) => (
+                              setValue('method', e ? 'auto' : 'manual'), setValue('conditions', e ? [initialConditions] : [])
+                           )}
                            label="Нөхцөлтэй сонгох"
-                        />
+                        /> */}
                      </div>
                   </div>
-
                   {collection?.method === method.manual ? (
                      <SelectProduct padding="0px 30px" control={control} />
                   ) : (
@@ -249,8 +256,6 @@ export default Action;
 const ConditionParent = ({ control }) => {
    const { fields, append, remove, update } = useFieldArray({ control, name: 'conditions' });
 
-   // console.log(fields, '------------>');dd
-
    const filtered = (select) => {
       return (
          Object.keys(options)
@@ -261,12 +266,12 @@ const ConditionParent = ({ control }) => {
 
    return (
       <StyledCondition>
-         <div className="cond_item">
+         {fields.length > 0 && <div className="cond_item">
             <span className="count"></span>
             <div className="label">Бараа хайх нөхцөл</div>
             <div className="label">Харьцуулах үйлдэл</div>
             <div className="label">Харьцуулалт хийх утга</div>
-         </div>
+         </div>}
 
          {fields?.map((item, index) => {
             return (
@@ -277,22 +282,29 @@ const ConditionParent = ({ control }) => {
                      name={`conditions[${index}].option`}
                      width="100%"
                      options={filtered(item)}
-                     onChange={(e) => update(index, { ...item, option: e })}
+                     onChange={(value) => update(index, { ...initialConditions, option: value })}
                   />
                   <Select
                      name={`conditions[${index}].operation`}
                      value={item.operation}
                      width="100%"
-                     options={Object.keys(operation)?.map((item) => ({ value: item, label: operation[item]?.label }))}
+                     options={Object.keys(operation)
+                        ?.map((item) => ({ value: item, label: operation[item]?.label }))
+                        ?.filter((element) =>
+                           options[item.option]?.type === 'number' ? element : element.value === 'contains' ? element : false
+                        )}
                      onChange={(e) => update(index, { ...item, operation: e })}
                   />
                   <TextInput
                      control={control}
-                     name={`conditions[${index}].value.text`}
+                     name={`conditions[${index}].value`}
+                     rules={{ required: 'Утга оруулна уу' }}
+                     disabled={!item.option}
                      onlyInp
                      sizes="sm"
-                     placeholder="Утга оруулна уу"
-                     rules={{ required: 'Утга оруулна уу' }}
+                     type={options[item.option]?.type}
+                     // type="number"
+                     placeholder={options[item.option]?.type === 'number' ? '0.00' : 'Утга оруулна уу'}
                   />
                   <StyledAction className="styled_btn">
                      <button type="button" disabled={fields.length < 2} onClick={() => remove(index)} className="actions v2">
@@ -317,7 +329,7 @@ const StyledCondition = styled.div`
       align-items: center;
       grid-template-columns: 20px 1fr 1fr 1fr auto;
       grid-gap: 24px;
-      margin-bottom: 13px;
+      margin-bottom: 16px;
       .label {
          color: ${(props) => props.theme.lightTextColor};
          font-size: 11px;
@@ -343,43 +355,17 @@ const StyledCollectAction = styled.form`
          display: flex;
          flex-direction: column;
          gap: ${(props) => props.theme.cardsGap}px;
-         .row {
-            display: grid;
-            grid-template-columns: 65% 1fr;
-            grid-gap: 25px;
-         }
-         .wrap_box {
-            margin-bottom: 0px;
-            .wrappers {
-               padding: 25px;
-               .rows {
-                  display: grid;
-                  grid-template-columns: repeat(2, 1fr);
-                  gap: 25px;
-               }
-            }
-            .bottom_0 {
-               padding-bottom: 0px;
-            }
-         }
       }
       .right_sector {
          grid-column: span 4 / auto;
          display: flex;
          flex-direction: column;
          gap: 25px;
-
-         .wrappers {
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-         }
       }
    }
    .select_type {
       border-bottom: 1px solid ${(props) => props.theme.borderColor};
-      background-color: ${(props) => props.theme.bgHover};
+      // background-color: ${(props) => props.theme.bgHover};
       margin-bottom: 25px;
       padding: 20px 30px;
       .parent_label {
@@ -387,26 +373,12 @@ const StyledCollectAction = styled.form`
          align-items: center;
          gap: 12px;
          font-size: ${(props) => props.theme.fs2};
-         margin-bottom: 14px;
+         margin-bottom: 16px;
       }
       .select_section {
          display: grid;
          grid-template-columns: 1fr 1fr;
          grid-gap: 15px;
       }
-   }
-   .row {
-      display: grid;
-      align-items: center;
-      grid-template-columns: 1fr auto;
-      gap: 25px;
-      margin-bottom: 35px;
-   }
-   .button_header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 30px 30px 10px 30px;
-      background-color: ${(props) => props.theme.boxBackground};
    }
 `;

@@ -181,7 +181,7 @@ const ButtonStyle = styled.div`
    }
 
    .btn-danger {
-      border-color: ${(props) => props.theme.dangerColor} !important;
+      border-color: ${(props) => props.theme.borderColor} !important;
       color: ${(props) => props.theme.dangerColor} !important;
       background-color: ${(props) => props.theme.boxBackground} !important;
       svg {
