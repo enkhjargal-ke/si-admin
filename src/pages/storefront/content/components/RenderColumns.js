@@ -8,9 +8,9 @@ export const RenderText = (item) =>{
 
 export const RenderImage = (image) =>{
     return <Container url={image?.url}>
-        <img className='hover_img' src={image?.url??process.env.PUBLIC_URL+`/assets/images/placeholder.jpeg`} alt={image?.alt??'i'} />
+        <img className='hover_img' src={image?.url??window?.location?.origin+`/assets/images/placeholder.jpeg`} alt={image?.alt??'i'} />
         <div className='zoom_image'>
-            <img src={image?.url??process.env.PUBLIC_URL+`/assets/images/placeholder.jpeg`} alt={image?.alt??'i'} />
+            <img src={image?.url??window?.location?.origin+`/assets/images/placeholder.jpeg`} alt={image?.alt??'i'} />
         </div>
     </Container>
 }

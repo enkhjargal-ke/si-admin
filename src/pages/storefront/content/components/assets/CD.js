@@ -1,10 +1,10 @@
+import React from 'react';
 import TextInput from 'components/Inputs/TextInput';
 import DateInput from 'components/Inputs/DateInput';
 import SwitchComponent from 'components/Inputs/SwitchInput';
 import { RenderImage } from 'pages/storefront/content/components/RenderColumns';
 // import TextArea from 'components/Inputs/TextAreaInput'
 import MediaInp from 'pages/storefront/content/components/MediaInp';
-import NumberInput from 'components/Inputs/NumberInput';
 import RichText from 'pages/storefront/content/components/RichText';
 import SelectInp from 'pages/storefront/content/components/SelectInp';
 import Status from 'pages/storefront/content/components/Status';
@@ -19,6 +19,11 @@ export const tableAddition = {
 };
 
 export const ttypes = [ 'text', 'richtext', 'media' ]
+
+
+const NumberInp = (props) =>{
+   return <TextInput {...props} type="number" />
+}
 
 export default {
    text: {
@@ -37,7 +42,7 @@ export default {
       cell: (item) => HtmlToText(item??''),
    },
    float: {
-      Component: NumberInput,
+      Component: NumberInp,
       defaultValue: null,
       ellipsis: true,
       className: 'flex_right',

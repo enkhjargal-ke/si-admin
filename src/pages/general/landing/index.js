@@ -10,7 +10,7 @@ import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 import { Tag } from 'antd';
-import { BiWorld } from 'react-icons/bi';
+// import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import { IoSearchOutline } from 'react-icons/io5';
 
@@ -182,28 +182,29 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
                <img
                   className="store_logo"
-                  src={data.renderData?.mainconfig?.thumbnail ?? process.env.PUBLIC_URL + '/assets/images/landing_placeholder.jpeg'}
+                  src={data.renderData?.mainconfig?.thumbnail ?? window?.location?.origin + '/assets/images/landing_placeholder.jpeg'}
                   alt="logo"
                />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
-                        <Button sizes="sm" onClick={() => asLinkTag(data?.id, 'builder')}>
+                        <Button  onClick={() => asLinkTag(data?.id, 'builder')}>
                            <RxExternalLink />
                            Web Builder
                         </Button>
-                        <Button sizes="sm" onClick={() => asLinkTag(data?.id, 'admin')}>
+                        <Button  onClick={() => asLinkTag(data?.id, 'admin')}>
                            <MdAdminPanelSettings /> Admin
                         </Button>
                      </QueueAnimate>
-                     {data.status !== Status.INACTIVE && (
+                     {/* buruu ajillaj baigaa bolohoor tur commit hiisen */}
+                     {/* {data.status !== Status.INACTIVE && (
                         <QueueAnimate className="btns">
                            <Button sizes="sm" onClick={() => asLinkTag(data.domain, 'domain')}>
                               <BiWorld />
                               {data.domain?.length > 30 ? data.domain?.slice(-14)?.replace('.siro', '...siro') : data.domain}
                            </Button>
                         </QueueAnimate>
-                     )}
+                     )} */}
                   </div>
                )}
             </div>

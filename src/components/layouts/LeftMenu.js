@@ -13,13 +13,15 @@ import { Skeleton, Popover, Button } from 'components/custom';
 import UserPopUp from './components/UserPopup';
 import NameLetter from './components/NameLetter';
 
+const subHeight = 45;
+
 const LeftMenu = ({ menuData, hideMenu }) => {
    const { pathname } = useLocation();
-   const [ isOpen, setIsOpen ] = useState(false)
+   const [isOpen, setIsOpen] = useState(false);
    const navigate = useNavigate();
    const { user } = useAuth();
    const { storeid } = useParams();
-   const { data:webData, isLoading } = getWeb({ storeid });
+   const { data: webData, isLoading } = getWeb({ storeid });
    const { data: webs = [] } = getWebList();
 
    // if(isError){
@@ -47,14 +49,28 @@ const LeftMenu = ({ menuData, hideMenu }) => {
                      {menuData
                         // ?.filter((item) => !item.hide)
                         .map((El, ind) => {
-                           return <MenuItems Data={El} key={ind} storeid={storeid} pathname={pathname} />;
+                           return (
+                              <MenuItems
+                                 Data={El}
+                                 subMenuHeight={El.subMenu?.filter((item) => item.name !== '#')?.length * subHeight}
+                                 key={ind}
+                                 storeid={storeid}
+                                 pathname={pathname}
+                              />
+                           );
                         })}
                   </div>
                </div>
             </div>
 
             <div className="bottom">
-               <Popover open={isOpen} onOpenChange={setIsOpen} sideOffset={25} side="right" content={<UserPopUp setIsOpen={setIsOpen} data={user} />}>
+               <Popover
+                  open={isOpen}
+                  onOpenChange={setIsOpen}
+                  sideOffset={25}
+                  side="right"
+                  content={<UserPopUp setIsOpen={setIsOpen} data={user} />}
+               >
                   <div data-state={pathname.includes('profile')} className="bottom_items user_parent">
                      <NameLetter data={user} />
                      <div className="more_info">
@@ -81,8 +97,8 @@ const LeftMenu = ({ menuData, hideMenu }) => {
 
 export default LeftMenu;
 
-const MenuItems = ({ Data, storeid, pathname }) => {
-   const subRef = useRef();
+const MenuItems = ({ Data, storeid, pathname, subMenuHeight }) => {
+   // const subRef = useRef();
    const navRef = useRef();
    const [isActive, setIsActive] = useState(false);
    const withChild = !!Data.subMenu;
@@ -90,13 +106,15 @@ const MenuItems = ({ Data, storeid, pathname }) => {
    useEffect(() => {
       if (!navRef?.current?.className.includes('active_item')) {
          setIsActive(false);
-         return
+         return;
       }
-   }, [pathname]);
+      setIsActive(true);
+   }, [pathname, withChild]);
 
    const navClick = () => {
       setIsActive((prev) => (withChild ? !prev : true));
    };
+   // console.log(Data.subMenu?.filter(item=>item.name !== "#")?.length * subHeight, "------------>")
 
    return (
       <StyledMenu isActive={isActive && !!withChild}>
@@ -118,9 +136,9 @@ const MenuItems = ({ Data, storeid, pathname }) => {
             {/* <Ripple /> */}
          </NavLink>
          {withChild && (
-            <StyledSub active={isActive} height={subRef?.current?.offsetHeight}>
+            <StyledSub active={isActive} height={subMenuHeight}>
                <div className="collapse">
-                  <SubMenu subRef={subRef} data={Data} />
+                  <SubMenu data={Data} subHeight={subHeight} />
                </div>
             </StyledSub>
          )}
@@ -212,8 +230,8 @@ const Container = styled.nav`
    // padding: 10px;
    height: 100dvh;
    width: ${(props) => props.theme.leftMenuWidth}px;
-   transition:all 0.3s ease;
-   ${props=>props.hidden?`margin-right: -${props.theme.leftMenuWidth}px;`:``}
+   transition: all 0.3s ease;
+   ${(props) => (props.hidden ? `margin-right: -${props.theme.leftMenuWidth}px;` : ``)}
    padding-right: 0px;
    .left_menu {
       background-color: ${(props) => props.theme.boxBackground};

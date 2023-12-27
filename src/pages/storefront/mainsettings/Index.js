@@ -20,7 +20,7 @@ const Index = (props) => {
          // navigate('/')
       },
    });
-   
+
    const finalDelete = () => {
       // mutate()
    };
@@ -28,6 +28,7 @@ const Index = (props) => {
    return (
       <>
          <Header title={props.name} />
+         
          <Container>
             <div className="row">
                <div className="delete_par">
@@ -59,7 +60,7 @@ const Container = styled.div`
    .label {
       font-size: 14px;
       margin-bottom: 16px;
-      font-weight:  ${props=>props.theme.fontSemiBold};
+      font-weight: ${(props) => props.theme.fontSemiBold};
    }
    .delete_par {
       button {
