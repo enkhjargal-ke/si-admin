@@ -63,9 +63,9 @@ export const getToastSettings = () => {
     return {
         duration: 4000,
         richColors: true,
-        offset: 20,
+        offset: 28,
         visibleToasts: 3,
-        style: { '--width': '280px' },
+        style: { '--width': '300px' },
         position: "bottom-right",
     }
 }
@@ -84,7 +84,6 @@ export const GlobalStyles = createGlobalStyle`
         color:${props=>props.theme.textColor};
         background: ${(props) => props.theme.bodyBackground};
         letter-spacing:0.2px;
-        
     }
     .top-open-anim{
         animation:${animate} .6s ease;

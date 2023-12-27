@@ -7,9 +7,9 @@ import 'dayjs/locale/mn';
 import mnMN from 'antd/lib/locale/mn_MN';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'utils/config/themeSettings';
-import { Toaster } from 'sonner'
+import { Toaster } from 'sonner';
 
-const { darkAlgorithm, defaultAlgorithm  } = theme;
+const { darkAlgorithm, defaultAlgorithm } = theme;
 // compactAlgorithm // bugdiin jijig bolgono
 const getCustomThemeContext = React.createContext();
 
@@ -23,7 +23,7 @@ export const useThemeCtx = () => {
 
 export const CustomThemeContextProvider = (props) => {
    const [lTh, setLTh] = useState({ dark: false });
-   const [ loading, setLoading ] = React.useState(false);
+   const [loading, setLoading] = React.useState(false);
    const toastSettings = getToastSettings();
 
    const mainLoadH = (cond, infinite) => {
@@ -35,7 +35,7 @@ export const CustomThemeContextProvider = (props) => {
    };
 
    useLayoutEffect(() => {
-      const dark = localStorage.getItem('dark')
+      const dark = localStorage.getItem('dark');
       if (dark) {
          setLTh({ dark: dark === 'true' });
       }
@@ -43,7 +43,7 @@ export const CustomThemeContextProvider = (props) => {
 
    const setDarkMode = (condition) => {
       localStorage.setItem('dark', condition);
-      setLTh({ dark:condition });
+      setLTh({ dark: condition });
    };
 
    useEffect(() => {
@@ -51,15 +51,17 @@ export const CustomThemeContextProvider = (props) => {
    }, [lTh.dark]);
 
    return (
-      <getCustomThemeContext.Provider value={{ theme: getThemeSettings(lTh.dark), setDarkMode, darkMode:lTh.dark, loading: loading, useLoading: mainLoadH }}>
+      <getCustomThemeContext.Provider
+         value={{ theme: getThemeSettings(lTh.dark), setDarkMode, darkMode: lTh.dark, loading: loading, useLoading: mainLoadH }}
+      >
          <ConfigProvider
             locale={mnMN}
             theme={{
                algorithm: lTh.dark ? [darkAlgorithm] : [defaultAlgorithm],
-               components:{
-                  Select:{
-                     zIndexPopup:1010
-                  }
+               components: {
+                  Select: {
+                     zIndexPopup: 1010,
+                  },
                },
                token: {
                   colorPrimary: getThemeSettings(lTh.dark).mainColor,
@@ -67,8 +69,8 @@ export const CustomThemeContextProvider = (props) => {
                   colorBgElevated: getThemeSettings(lTh.dark).boxBackground,
                   colorBgMask: getThemeSettings(lTh.dark).maskBackground,
                   colorTextBase: getThemeSettings(lTh.dark).textColor,
-                  fontSize:13,
-                  fontFamily:"'Manrope', sans-serif",
+                  fontSize: 13,
+                  fontFamily: "'Manrope', sans-serif",
                   // fontFamilyCode:"'Manrope', sans-serif",
                   borderRadius: getThemeSettings(lTh.dark).halfBorderRadius,
                   // motion:false
@@ -76,25 +78,25 @@ export const CustomThemeContextProvider = (props) => {
             }}
             wave={{ showEffect: showInsetEffect }}
          >
-               <ThemeProvider theme={getThemeSettings(lTh.dark)}>
-                  <GlobalStyles />
-                  {props.children}
-                  <Toaster 
-                    {...toastSettings}
-                     toastOptions={{
-                        style: { background: `${lTh.dark ?`${getThemeSettings(lTh.dark).boxBackground}`:`#fff`}` },
-                     }}
-                     theme={lTh.dark?`dark`:`light`}
-                  />
-                  {/* <ThemeFloatButtons state={lTh} setState={setLTh} /> */}
-               </ThemeProvider>
+            <ThemeProvider theme={getThemeSettings(lTh.dark)}>
+               <GlobalStyles />
+               {props.children}
+               <Toaster
+                  {...toastSettings}
+                  toastOptions={{
+                     style: { background: `${lTh.dark ? `${getThemeSettings(lTh.dark).boxBackground}` : `#fff`}` },
+                  }}
+                  theme={lTh.dark ? `dark` : `light`}
+                  closeButton
+               />
+               {/* <ThemeFloatButtons state={lTh} setState={setLTh} /> */}
+            </ThemeProvider>
          </ConfigProvider>
       </getCustomThemeContext.Provider>
    );
 };
 
 export default getCustomThemeContext;
-
 
 CustomThemeContextProvider.propTypes = {
    children: PropTypes.any,

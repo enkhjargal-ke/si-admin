@@ -29,7 +29,7 @@ const Index = (props) => {
 
    const handle = (isOpen, type, data) => {
       setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
-   };
+   }
 
    return (
       <Container>
@@ -105,7 +105,11 @@ const Items = {
                header: 'Өнгөний утга',
                accessorKey: 'value',
                cell: ({ row }) => {
-                  return <StyledCoolor bgColor={row?.original?.value}><div className='color' /> {row?.original?.value}</StyledCoolor>;
+                  return (
+                     <StyledCoolor bgColor={row?.original?.value}>
+                        <div className="color" /> {row?.original?.value}
+                     </StyledCoolor>
+                  );
                },
             },
          ],
@@ -118,9 +122,9 @@ const Items = {
             {
                header: 'Үндсэн',
                accessorKey: 'isDefault',
-               size:50,
+               size: 50,
                cell: ({ getValue }) => {
-                  return <Checkbox size="sm" checked={getValue()} />
+                  return <Checkbox size="sm" checked={getValue()} />;
                },
             },
             {
@@ -144,13 +148,13 @@ const Items = {
 };
 
 const StyledCoolor = styled.div`
-   display:flex;
-   align-items:center;
-   gap:10px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
    .color {
       width: 20px;
       height: 20px;
-      background-color: ${(props) => props?.bgColor??'#000'};
+      background-color: ${(props) => props?.bgColor ?? '#000'};
       border-radius: 50%;
    }
 `;
