@@ -7,8 +7,7 @@ import { actionTypes } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'utils/setErroToInput';
 import SelectComp, { Option } from 'components/Inputs/SelectInput';
-import { Button } from 'components/custom';
-import DateInput from 'components/Inputs/DateInput';
+import { Button, DatePicker } from 'components/custom';
 // import { usePages } from '../pages/Index';
 import { qKey } from 'utils/config/queryKeys';
 // import { converts } from 'utils/hooks/queriesWithTranlate';
@@ -64,8 +63,8 @@ const Action = ({ selected, handle }) => {
          name: data.name,
          status: data.status,
          rule: {
-            startDate: data.startDate?.$d,
-            endDate: data.endDate?.$d,
+            startDate: data.startDate,
+            endDate: data.endDate,
             waitTimeAfterClose: 12,
             waitTimeAfterCloseUnit: 'minute',
             repetition: 'always',
@@ -122,15 +121,8 @@ const Action = ({ selected, handle }) => {
                })}
             </SelectComp>
             <div className="dates">
-               <DateInput
-                  size="small"
-                  label="Эхлэх огноо"
-                  name="startDate"
-                  control={control}
-                  rules={{ required: 'Эхлэх огноогоо оруулна уу' }}
-               />
-               <DateInput
-                  size="small"
+               <DatePicker label="Эхлэх огноо" name="startDate" control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
+               <DatePicker
                   label="Дуусах огноо огноо"
                   name="endDate"
                   control={control}

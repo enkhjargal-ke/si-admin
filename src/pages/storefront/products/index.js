@@ -154,8 +154,8 @@ const StyledImage = styled.div`
    place-items: center;
    img {
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      width: 45px;
-      height: 45px;
+      width: 38px;
+      height: 38px;
       overflow: hidden;
       object-fit: cover;
    }

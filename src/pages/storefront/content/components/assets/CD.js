@@ -1,6 +1,6 @@
 import React from 'react';
 import TextInput from 'components/Inputs/TextInput';
-import DateInput from 'components/Inputs/DateInput';
+import { DatePicker } from 'components/custom';
 import SwitchComponent from 'components/Inputs/SwitchInput';
 import { RenderImage } from 'pages/storefront/content/components/RenderColumns';
 // import TextArea from 'components/Inputs/TextAreaInput'
@@ -13,24 +13,29 @@ import { HtmlToText, DateRender, Comma } from 'utils/CellRenders';
 // 35000.2455.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2,style: 'currency', currency: 'USD' })
 
 export const tableAddition = {
-   createdAt: { header: 'Үүсгэсэн огноо', accessorKey: 'createdAt', type:'date', cell: (item) => item?.slice(0, 10), ellipsis: true },
-   updatedAt: { header: 'Өөрчилсөн огноо', accessorKey: 'updatedAt', type:'date', cell: (item) => item?.slice(0, 10), ellipsis: true },
-   status: { header: 'Төлөв', accessorKey: 'status', type:'text', cell: (item) => Status({ status:item, rendertype:'status' }), width: `100px`, },
+   createdAt: { header: 'Үүсгэсэн огноо', accessorKey: 'createdAt', type: 'date', cell: (item) => item?.slice(0, 10), ellipsis: true },
+   updatedAt: { header: 'Өөрчилсөн огноо', accessorKey: 'updatedAt', type: 'date', cell: (item) => item?.slice(0, 10), ellipsis: true },
+   status: {
+      header: 'Төлөв',
+      accessorKey: 'status',
+      type: 'text',
+      cell: (item) => Status({ status: item, rendertype: 'status' }),
+      width: `100px`,
+   },
 };
 
-export const ttypes = [ 'text', 'richtext', 'media' ]
+export const ttypes = ['text', 'richtext', 'media'];
 
-
-const NumberInp = (props) =>{
-   return <TextInput {...props} type="number" />
-}
+const NumberInp = (props) => {
+   return <TextInput {...props} type="number" />;
+};
 
 export default {
    text: {
       Component: TextInput,
       defaultValue: '',
       ellipsis: true,
-      className:"min_width_text",
+      className: 'min_width_text',
       // width: `200px`,
       // cell: (item) => RenderText(item)
    },
@@ -39,17 +44,17 @@ export default {
       defaultValue: '<p><br></p>',
       // defaultValue: null,
       ellipsis: true,
-      cell: (item) => HtmlToText(item??''),
+      cell: (item) => HtmlToText(item ?? ''),
    },
    float: {
       Component: NumberInp,
       defaultValue: null,
       ellipsis: true,
       className: 'flex_right',
-      cell: (item) => Comma(item)
+      cell: (item) => Comma(item),
    },
    date: {
-      Component: DateInput,
+      Component: DatePicker,
       defaultValue: null,
       cell: (item) => DateRender(item),
       // width: `120px`,
@@ -70,7 +75,7 @@ export default {
    //zas ajillahgui bga
    boolean: {
       Component: SwitchComponent,
-      cell: (item) => Status({ status:item, rendertype:'boolean' }),
+      cell: (item) => Status({ status: item, rendertype: 'boolean' }),
       defaultValue: false,
    },
 };
@@ -141,9 +146,15 @@ export const addType = (data, field, state) => {
    if (found?.type === 'richtext') {
       obj['text'] = HtmlToText(state[field]);
    }
-   if(found?.type === 'float'){
-      obj['text'] = state[field]?.toString()
+   if (found?.type === 'float') {
+      obj['text'] = state[field]?.toString();
    }
+
+   // if (found?.type === 'date') {
+   //    // obj['text'] = state[field]?.toString();
+
+   //    console.log(state, "its date")
+   // }
 
    return { ...found, value: { [found?.type]: state[field], ...obj } };
 };

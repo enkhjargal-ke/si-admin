@@ -2,11 +2,10 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import request, { useReFetch } from 'utils/request';
 import { useMutation } from '@tanstack/react-query';
-import { TextInput, Button } from 'components/custom';
+import { TextInput, Button, DatePicker } from 'components/custom';
 import { actionTypes } from 'utils/config/enums';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
-import DateInput from 'components/Inputs/DateInput';
 import DeleteContent from 'components/DeleteContent';
 import { CommaToPrice } from 'utils/CellRenders';
 import SelectProduct from '../component/SelectProduct';
@@ -73,8 +72,8 @@ const Action = ({ selected, handle }) => {
 
 
          <div className="row">
-            <DateInput label="Эхлэх огноо" name="startAt" control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
-            <DateInput label="Дуусах огноо огноо" name="endAt" control={control} rules={{ required: 'Дуусах огноо огноогоо оруулна уу' }} />
+            <DatePicker label="Эхлэх огноо" name="startAt" control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
+            <DatePicker label="Дуусах огноо огноо" name="endAt" control={control} rules={{ required: 'Дуусах огноо огноогоо оруулна уу' }} />
          </div>
          
          <SelectProduct control={control} />

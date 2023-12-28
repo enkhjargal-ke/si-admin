@@ -19,6 +19,8 @@ const Index = (props) => {
    function handle(isOpen, type, data) {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
    }
+
+   // console.log(data)
    // do here
    return (
       <div>
