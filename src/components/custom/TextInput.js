@@ -161,7 +161,7 @@ const StyledInputParent = styled.div`
    }
 `;
 
-const TextInputStyle = styled.div`
+export const TextInputStyle = styled.div`
    position: relative;
    margin-bottom: ${(props) => (props.onlyInp ? `0px` : `24px`)};
    display: flex;

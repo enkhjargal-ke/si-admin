@@ -20,10 +20,16 @@ import Status from './Status';
 const CDAction = () => {
    const navigate = useNavigate();
    const { handle, typeid } = useParams();
-   const isNew = handle === 'new'
-   const [ seo, setSeo ] = useState({ title:null, description:null, media:null })
+   const isNew = handle === 'new';
+   const [seo, setSeo] = useState({ title: null, description: null, media: null });
    // const [ fxHead, setFxHead ] = useState(false)
-   const { register, watch, formState: { errors }, setValue, reset } = useForm();
+   const {
+      register,
+      watch,
+      formState: { errors },
+      setValue,
+      reset,
+   } = useForm();
 
    const state = watch();
 
@@ -38,13 +44,13 @@ const CDAction = () => {
          }),
    });
 
-   const { data, isFetched } = useGetCT({ qId:typeid })
+   const { data, isFetched } = useGetCT({ qId: typeid });
 
    const {
       data: collectiondata,
       isRefetching,
       isSuccess,
-      refetch
+      refetch,
    } = useQuery({
       queryKey: [qKey.cd, handle],
       enabled: !isNew && isFetched,
@@ -54,40 +60,42 @@ const CDAction = () => {
             url: `/collection/cd/getCd`,
             method: 'post',
             body: { _id: handle },
-         })
+         }),
    });
 
-   useEffect(() =>{
+   useEffect(() => {
       const final = data?._source?.fields?.reduce((a, v) => ({ ...a, [v.key]: CD[v.type]?.defaultValue }), {});
-      if(isNew) return reset(final);
-      let seoObj = collectiondata?._source?.seo
+      if (isNew) return reset(final);
+      let seoObj = collectiondata?._source?.seo;
 
-      if(seoObj){
-         Object.keys(seoObj).forEach(item=> seoObj[item] === '' || !seoObj[item] ? delete seoObj[item] : item)
-         setSeo(prev=>({ ...prev, ...seoObj }))
+      if (seoObj) {
+         Object.keys(seoObj).forEach((item) => (seoObj[item] === '' || !seoObj[item] ? delete seoObj[item] : item));
+         setSeo((prev) => ({ ...prev, ...seoObj }));
       }
       let object = final;
-      collectiondata?._source?.data?.filter(items=>!!Object.keys(final).find(item=>item === items.key))?.forEach((el) => {
-         if(ttypes.includes(el.type)){
-            // object[el.key] = el.value[el.type]?.[getDefaultLang()]
-            object[el.key] = el.value[el.type]
-         }else{
-            object[el.key] = el.value[el.type]
-         }
-      });
+      collectiondata?._source?.data
+         ?.filter((items) => !!Object.keys(final).find((item) => item === items.key))
+         ?.forEach((el) => {
+            if (ttypes.includes(el.type)) {
+               // object[el.key] = el.value[el.type]?.[getDefaultLang()]
+               object[el.key] = el.value[el.type];
+            } else {
+               object[el.key] = el.value[el.type];
+            }
+         });
       reset(object);
-   },[isSuccess])
+   }, [isSuccess]);
 
    const clickHandle = ({ _status }) => {
       let bodyData = Object.keys(state)
          .map((item) => addType(data, item, state))
          .filter((item) => !_blank.includes(item.value[item.type]));
-         // .filter((item) => item !== '__default')
-         // .filter((item) => filterArr(item)) // rich text only image deer ajillahgui baisan
+      // .filter((item) => item !== '__default')
+      // .filter((item) => filterArr(item)) // rich text only image deer ajillahgui baisan
 
       if (bodyData?.length > 0) {
          // useLoading(true);
-         let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData, seo:seo }; // when create
+         let body = { ctId: typeid, status: _status ?? saveType.published, data: bodyData, seo: seo }; // when create
          if (!isNew) {
             // when update
             body = { _id: collectiondata?._id, status: body.status, cd: body };
@@ -112,50 +120,48 @@ const CDAction = () => {
    };
 
    const setChange = (name, data, type) => {
-      setValue(name, type === 'date' ? data?.$d : data);
+      // update deer date update hiihgui baigaa - for 2024
+      setValue(name, type === 'date' ? new Date(data) : data);
    };
 
-
-   // console.log(state, "------>")
-
    // const change = useMemo(() => changed(state, isLoading), [state, isLoading]);
+
    return (
       <Container>
          {/* <FixedHead fixed={false}> */}
-            {/* <div onClick={() => navigate(-1)} className="back_head">
+         {/* <div onClick={() => navigate(-1)} className="back_head">
                <MdOutlineKeyboardBackspace /> Буцах
             </div> */}
 
-            <HeadTitle className='main_head'>
-               <div className="text">Мэдээлэл</div>
-               <div className="addition">
-                  
-                  {collectiondata?._source && (
-                     <Button
-                        icon={collectiondata?._source?.status === saveType.draft ? <HiOutlineLockClosed />  : <HiCheck /> }
-                        onClick={() =>
-                           clickHandle({ _status: collectiondata?._source?.status === saveType.draft ? saveType.published : saveType.draft })
-                        }
-                        style={
-                           collectiondata?._source?.status === saveType.draft ? {} 
-                           :{color:`#328048`, borderColor:`#c6f0c2`, backgroundColor:`#eafbe8`}
-                        }
-                        loading={isLoading}
-                        // ghost
-                     >
-                        {saveTypeAsset?.[collectiondata?._source?.status]?.statusText}
-                     </Button>
-                  )}
-
-                  <Button icon={<BsDatabaseUp />} loading={isLoading || isRefetching} onClick={clickHandle}>
-                     Хадгалах
+         <HeadTitle className="main_head">
+            <div className="text">Мэдээлэл</div>
+            <div className="addition">
+               {collectiondata?._source && (
+                  <Button
+                     icon={collectiondata?._source?.status === saveType.draft ? <HiOutlineLockClosed /> : <HiCheck />}
+                     onClick={() =>
+                        clickHandle({ _status: collectiondata?._source?.status === saveType.draft ? saveType.published : saveType.draft })
+                     }
+                     style={
+                        collectiondata?._source?.status === saveType.draft
+                           ? {}
+                           : { color: `#328048`, borderColor: `#c6f0c2`, backgroundColor: `#eafbe8` }
+                     }
+                     loading={isLoading}
+                     // ghost
+                  >
+                     {saveTypeAsset?.[collectiondata?._source?.status]?.statusText}
                   </Button>
-                  {/* disabled={!change} */}
-               </div>
-            </HeadTitle>
+               )}
+
+               <Button icon={<BsDatabaseUp />} loading={isLoading || isRefetching} onClick={clickHandle}>
+                  Хадгалах
+               </Button>
+               {/* disabled={!change} */}
+            </div>
+         </HeadTitle>
          {/* </FixedHead> */}
-        
-         
+
          <div className="parents">
             <WrapperBox padding="25px" className="wrap_box">
                {data?._source?.fields.map((el, ind) => {
@@ -165,12 +171,7 @@ const CDAction = () => {
                   return (
                      <React.Fragment key={ind}>
                         {el.type === 'richtext' ? (
-                           <Final.Component
-                              value={state?.[el.key]}
-                              setChange={setChange}
-                              label={el.label}
-                              name={el.key}
-                           />
+                           <Final.Component value={state?.[el.key]} setChange={setChange} label={el.label} name={el.key} />
                         ) : (
                            <div className="rows">
                               <Final.Component
@@ -178,7 +179,7 @@ const CDAction = () => {
                                  onChange={setChange}
                                  label={el.label}
                                  error={errors[el.key]}
-                                 value={state[el.key]??''}
+                                 value={state[el.key] ?? ''}
                                  type={el.type}
                                  // defaultValue={el.type === "date"  ? state[el.label]}
                               />
@@ -269,6 +270,6 @@ const Container = styled.div`
    //       font-size: 25px;
    //    }
    //    font-size: 15px;
-   //    font-weight:  ${props=>props.theme.fontSemiBold};
+   //    font-weight:  ${(props) => props.theme.fontSemiBold};
    // }
 `;

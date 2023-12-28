@@ -62,14 +62,14 @@ const columnDef = [
       header: 'Эхлэх огноо',
       accessorKey: 'startAt',
       cell: ({ getValue }) => {
-         return getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '';
+         return getValue()?.slice(0, 10) ?? '';
       },
    },
    {
       header: 'Дуусах огноо',
       accessorKey: 'endAt',
       cell: ({ getValue }) => {
-         return getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '';
+         return getValue()?.slice(0, 10) ?? '';
       },
    },
 ];

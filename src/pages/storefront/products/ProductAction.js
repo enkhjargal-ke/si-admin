@@ -4,7 +4,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
-import { Button } from 'components/custom';
 import messageAlert from 'utils/MessageAlert';
 import { CommaToPrice } from 'utils/CellRenders';
 import Brands from './container/Brands';
@@ -18,10 +17,11 @@ import {
    TagList,
    VariantOptions,
    Variants,
+   // ShowUnit,
    Properties,
    MainDescription,
 } from './container';
-import { TextInput, Checkbox } from 'components/custom';
+import { TextInput, Checkbox, Button, Switch } from 'components/custom';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
 import ImagesAction from './container/ImagesAction';
@@ -38,6 +38,7 @@ const initial = {
    image: null,
    images: [],
    isPublished: true,
+   hasVariants: false,
    variants: [],
    categoryId: '',
    brandId: '',
@@ -193,24 +194,6 @@ const ProductAction = () => {
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
                      <div className="rows">
-                        {/* <TextInput
-                           control={control}
-                           name="price"
-                           rules={{
-                              required: 'Үндсэн үнэ оруулна уу',
-                              // valueAsNumber: true,
-                              // validate: (val) => {
-                              //    return val <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
-                              // },
-                           }}
-                           // isPrice
-                           isNumeric
-                           // style={{ textAlign: 'right' }}
-                           // type="number"
-                           label="Үндсэн үнэ"
-                           placeholder="0.00"
-                           addonAfter="₮"
-                        /> */}
                         <TextInput
                            control={control}
                            name="price"
@@ -230,22 +213,33 @@ const ProductAction = () => {
                            addonAfter="₮"
                         />
                      </div>
+                     <Switch
+                        checked={product.hasVariants}
+                        label="Бүтээгдэхүүн сонголттой эсэх"
+                        onChange={(e) => setValue('hasVariants', e)}
+                        tooltip="Бүтээгдэхүүн сонголттой үед, Үндсэн үнэ сонголтын үнээс хамаарна"
+                     />
                      {/* <ShowUnit price={product.price} /> */}
                   </div>
                </WrapperBox>
+
+               {product.hasVariants ? (
+                  <>
+                     <WrapperBox padding="0px" className="wrap_box">
+                        <VariantOptions {...{ setValue, product, setError }} variantData={VariantsWithOption} />
+                     </WrapperBox>
+
+                     {VariantsWithOption?.length > 0 && (
+                        <WrapperBox padding="0px" className="wrap_box">
+                           <Variants setValue={setValue} data={VariantsWithOption} />
+                        </WrapperBox>
+                     )}
+                  </>
+               ) : null}
+
                <WrapperBox padding="0px" className="wrap_box">
                   <Properties {...{ setValue, product }} />
                </WrapperBox>
-
-               <WrapperBox padding="0px" className="wrap_box">
-                  <VariantOptions {...{ setValue, product, setError }} variantData={VariantsWithOption} />
-               </WrapperBox>
-
-               {VariantsWithOption?.length > 0 && (
-                  <WrapperBox padding="0px" className="wrap_box">
-                     <Variants setValue={setValue} data={VariantsWithOption} />
-                  </WrapperBox>
-               )}
 
                <WrapperBox padding="0px" className="wrap_box">
                   <div className="wrappers">
