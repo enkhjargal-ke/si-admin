@@ -1,55 +1,55 @@
 import { createGlobalStyle, keyframes } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
-    const config_main = { mainColor: darkMode ? '#0496ff' : '#0f62e6' } //#4945ff  #0496ff
-    // const config_main = { mainColor: darkMode ? '#0496ff' : '#4945ff' } //#4945ff  #0496ff
-    const config = {
-        // background: darkMode ? '#212134' : '#fcfcfc',
-        status: darkMode ? 'dark' : "light",
-        bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
-        boxBackground: darkMode ? "rgba(34,35,37,1)" : "#fff",
-        maskBackground: darkMode ? "rgba(255, 255, 255, 0.18)" : "#162d3d7a",
-        // textColor: darkMode ? '#E4E4E5' : "#4A5360",
-        textColor: darkMode ? '#FFFFFF' : "#162d3d",
-        lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#577083', //344b80
-        // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-        // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
-        lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
-        // borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#b6c9e8', // '#c1e4fe',
-        borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
-        sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
-        inputBackground: darkMode ? "#343541" : "#E9ECEFA6",
-        dangerColor: darkMode ? '#dc3c1e' : '#ee5951',
-        bgHover: darkMode ? "#343541" : "#f4f7ff", //#e3e7ed - left menu bg
-        // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
-        isDark:darkMode,
-        leftMenuWidth: 280,
-        topNavHeight: 42,
-        routeHeader: 60,
-        LayoutGap: 13,
-        cardsGap: 30,
-        containerPadding: 20,
-        mainPadding: 56,
-        borderRadius: "16px",
-        halfBorderRadius: '8px',
-        fontFamily: "'Manrope', sans-serif",
-        fontLight:"400",
-        fontNormal:"500",
-        fontSemiBold:"500",
-        fontBold:"600",
-    }
-    return {
-        ...config,
-        ...config_main,
-        fs: '12px',
-        fs2: '13px',
-        fs3: '14px',
-        fs4: '16px',
-        fs5: '20px',
-        fs6: '24px',
-        xl: '30px',
-        oneLineText: "",
-    };
+   const config_main = { mainColor: darkMode ? '#0496ff' : '#0f62e6' }; //#4945ff  #0496ff
+   // const config_main = { mainColor: darkMode ? '#0496ff' : '#4945ff' } //#4945ff  #0496ff
+   const config = {
+      // background: darkMode ? '#212134' : '#fcfcfc',
+      status: darkMode ? 'dark' : 'light',
+      bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
+      boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
+      maskBackground: darkMode ? 'rgba(255, 255, 255, 0.18)' : '#162d3d7a',
+      // textColor: darkMode ? '#E4E4E5' : "#4A5360",
+      textColor: darkMode ? '#FFFFFF' : '#162d3d',
+      lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#577083', //344b80
+      // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
+      // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
+      lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
+      // borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#b6c9e8', // '#c1e4fe',
+      borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
+      sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
+      inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
+      dangerColor: darkMode ? '#dc3c1e' : '#ee5951',
+      bgHover: darkMode ? '#343541' : '#f4f7ff', //#e3e7ed - left menu bg
+      // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
+      isDark: darkMode,
+      leftMenuWidth: 280,
+      topNavHeight: 42,
+      routeHeader: 60,
+      LayoutGap: 13,
+      cardsGap: 30,
+      containerPadding: 20,
+      mainPadding: 56,
+      borderRadius: '16px',
+      halfBorderRadius: '8px',
+      fontFamily: "'Manrope', sans-serif",
+      fontLight: '400',
+      fontNormal: '500',
+      fontSemiBold: '500',
+      fontBold: '600',
+   };
+   return {
+      ...config,
+      ...config_main,
+      fs: '12px',
+      fs2: '13px',
+      fs3: '14px',
+      fs4: '16px',
+      fs5: '20px',
+      fs6: '24px',
+      xl: '30px',
+      oneLineText: '',
+   };
 };
 
 // rgba(255, 255, 255, 0.12)
@@ -60,15 +60,15 @@ const animate = keyframes`
 `;
 
 export const getToastSettings = () => {
-    return {
-        duration: 4000,
-        richColors: true,
-        offset: 28,
-        visibleToasts: 3,
-        style: { '--width': '300px' },
-        position: "bottom-right",
-    }
-}
+   return {
+      duration: 4000,
+      richColors: true,
+      offset: 28,
+      visibleToasts: 3,
+      style: { '--width': '300px' },
+      position: 'bottom-right',
+   };
+};
 
 export const GlobalStyles = createGlobalStyle`
     *,
@@ -78,10 +78,10 @@ export const GlobalStyles = createGlobalStyle`
         scroll-behavior: smooth;
     }
     html, body {
-        font-size: ${props => props.theme.fs};
-        font-family: ${props => props.theme.fontFamily};
-        font-weight:${props=>props.theme.fontLight};
-        color:${props=>props.theme.textColor};
+        font-size: ${(props) => props.theme.fs};
+        font-family: ${(props) => props.theme.fontFamily};
+        font-weight:${(props) => props.theme.fontLight};
+        color:${(props) => props.theme.textColor};
         background: ${(props) => props.theme.bodyBackground};
         letter-spacing:0.2px;
     }
@@ -122,7 +122,7 @@ export const GlobalStyles = createGlobalStyle`
     .styled_select{
         height: 40px !important;
         .ant-select-selector{
-            border:1px solid ${props => props.theme.borderColor} !important;
+            border:1px solid ${(props) => props.theme.borderColor} !important;
             padding: 5px 15px !important;
         }
     }
@@ -133,8 +133,8 @@ export const GlobalStyles = createGlobalStyle`
         margin:0px -${(props) => props.theme.mainPadding}px;
         padding 0px ${(props) => props.theme.mainPadding}px;
         .header_v2 {
-           padding-top: 14px;
-           padding-bottom: 14px;
+           padding-top: 12px;
+           padding-bottom: 12px;
            .text {
               transition: all 0.3s ease;
            }
@@ -234,8 +234,8 @@ export const GlobalStyles = createGlobalStyle`
     //     width:100%;
     // }
     .styled_select:not(.ant-select-customize-input) .ant-select-selector{
-        border-radius: ${props => props.theme.halfBorderRadius};
-        background-color:${props=>props.theme.boxBackground};
+        border-radius: ${(props) => props.theme.halfBorderRadius};
+        background-color:${(props) => props.theme.boxBackground};
     }
     @keyframes ripple {
         to {

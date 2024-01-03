@@ -33,7 +33,7 @@ export const queryClient = new QueryClient({
          cacheTime: 0,
          refetchOnWindowFocus: false,
       },
-   },
+   }
 });
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

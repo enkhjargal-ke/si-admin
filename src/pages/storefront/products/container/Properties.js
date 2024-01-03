@@ -208,12 +208,12 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
                      rules={{
                         required: 'Утга оруулна уу',
                         maxLength: {
-                           value: 15,
-                           message: 'Үсэгний урт 15-аас ихгүй байх',
+                           value: 30,
+                           message: 'Үсэгний урт 30-аас ихгүй байх',
                         },
                         minLength: {
-                           value: 3,
-                           message: 'Үсэгний урт 3-аас багагүй байх',
+                           value: 2,
+                           message: 'Үсэгний урт 2-аас багагүй байх',
                         },
                         pattern: {
                            value: /^[a-zA-Z0-9а-яА-ЯЁёҮүӨө -]+$/,

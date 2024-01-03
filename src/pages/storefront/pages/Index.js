@@ -9,7 +9,6 @@ import { Dialog, Table } from 'components/custom';
 import PageActions from './PageActions';
 import { BiDuplicate } from 'react-icons/bi';
 
-
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const Index = (props) => {
@@ -23,7 +22,6 @@ const Index = (props) => {
    return (
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
-         {/* <DatePicker /> */}
          <Table
             loading={isLoading}
             columns={columnDef}
@@ -48,10 +46,10 @@ export default Index;
 const columnDef = [
    {
       header: 'Хуудасны нэр',
-      accessorKey: 'name',
+      accessorKey: 'name'
    },
    {
       header: 'Холбоос (slug)',
-      accessorKey: 'slug',
-   },
+      accessorKey: 'slug'
+   }
 ];
