@@ -109,6 +109,9 @@ const ProductAction = () => {
          setError('image', { message: 'Үндсэн зурагаа оруулна уу' });
          return;
       }
+      if (!data.hasVariants) {
+         delete data.variants;
+      }
       mutate({ ...data, price: CommaToPrice(data.price) });
    };
 
