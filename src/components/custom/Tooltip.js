@@ -6,7 +6,7 @@ import { TooltipIcon } from 'components/svgs/menu';
 const TooltipWithTrigger = ({ content, children, className, insideInp }) => {
    return (
       <TooltipComponent sideOffset={5} side="top" align="center" content={content ?? ''}>
-         <StyledTrigger insideInp={insideInp} className={className}>{children ?? <TooltipIcon />}</StyledTrigger>
+         <StyledTrigger insideinp={insideInp?.toString()??''} className={className}>{children ?? <TooltipIcon />}</StyledTrigger>
       </TooltipComponent>
    );
 };
@@ -17,10 +17,10 @@ const StyledTrigger = styled.div`
    position: relative;
    cursor: pointer;
    display: inline-block;
-   margin-top:${props=>props.insideInp?`-2px`:`0px`};
+   margin-top:${props=>props.insideinp?`-2px`:`0px`};
    svg {
-      width: ${props=>props.insideInp?`17px`:`20px`};
-      height: ${props=>props.insideInp?`17px`:`20px`};
+      width: ${props=>props.insideinp?`17px`:`20px`};
+      height: ${props=>props.insideinp?`17px`:`20px`};
       color: ${(props) => props.theme.lightTextColor};
       fill: ${(props) => props.theme.lightTextColor};
       opacity:0.8;

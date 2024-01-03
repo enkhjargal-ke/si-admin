@@ -94,7 +94,7 @@ const AdditionAction = ({ select, setSelect, setValue, value }) => {
                <div />
             )}
             <Button type="submit" className="main">
-               Хадгалах123
+               Хадгалах
             </Button>
          </div>
       </StyledContent>

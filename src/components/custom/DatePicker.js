@@ -13,7 +13,7 @@ import { TextInputStyle } from './TextInput';
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
    const [isOpen, setIsOpen] = useState(false);
    return (
-      <StyledInput className={className} onlyInp={onlyInp ?? ``}>
+      <TextInputStyle className={className} onlyinp={onlyInp ?? ``}>
          {label && (
             <label onClick={() => setIsOpen(true)} className="label">
                {label}
@@ -66,15 +66,15 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                </StyledTrigger>
             </Popover>
          )}
-      </StyledInput>
+      </TextInputStyle>
    );
 };
 
 export default DatePicker;
 
-const StyledInput = styled(TextInputStyle)`
-   font-size: ${(props) => props.theme.fs2};
-`;
+// const StyledInput = styled(TextInputStyle)`
+//    font-size: ${(props) => props.theme.fs2};
+// `;
 
 const StyledTrigger = styled.button`
    position: relative;

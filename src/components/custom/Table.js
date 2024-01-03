@@ -399,13 +399,13 @@ const Container = styled.div`
                display: flex;
                align-items: center;
                justify-content: center;
-               // background-color: ${(props) => props.theme.boxBackground};
+               background-color: ${(props) => props.theme.boxBackground};
                // border: 1px solid ${(props) => props.theme.sectionBorderColor};
                border-radius: 5px;
                height: 2rem;
                cursor: pointer;
                padding: 1px 5px;
-               height: 24px;
+               height: 25px;
                svg {
                   fill: ${(props) => props.theme.textColor};
                   width: 13px;
@@ -585,12 +585,12 @@ function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...prop
 
    return (
       <TextInput
+         onlyInp
+         {...props}
          addonBefore={<IoSearchOutline />}
          width={`250px`}
          sizes="sm"
          radiusfull
-         onlyInp
-         {...props}
          value={value}
          onChange={(_, value) => setValue(value)}
       />

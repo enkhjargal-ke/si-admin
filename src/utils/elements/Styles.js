@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const LineText = styled.div`
    overflow: hidden;
@@ -100,16 +100,17 @@ export const ContentParent = styled.div`
    overflow-y: auto;
 `;
 
-// const contentShow = keyframes`
-//     0% { opacity: 0; transform: translateY(35%); }
-//     100% { opacity: 1; transform: translateY(0%); }
-// `;
+const contentShow = keyframes`
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0%); }
+`;
 
 export const WrapperBox = styled.div`
    padding: 5px 25px;
    padding-bottom:20px;
    ${(props) => (props.padding ? `padding:${props.padding};` : ``)};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+   animation: linear ${contentShow};
    animation-timeline:view();
    animation-range:entry 0% cover 20%;
    background: ${(props) => props.theme.boxBackground};
@@ -162,7 +163,7 @@ export const WrapperBox = styled.div`
 
 export const InputStyle = styled.div`
    width: ${(props) => props.width ?? `100%`};
-   margin-bottom: ${(props) => (props.onlyInp ? `0px` : `24px`)};
+   margin-bottom: ${(props) => (props.onlyinp ? `0px` : `24px`)};
    .label {
       color: ${(props) => props.theme.lightTextColor};
       // font-weight:  ${(props) => props.theme.fontSemiBold};

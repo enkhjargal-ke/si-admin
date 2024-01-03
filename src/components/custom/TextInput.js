@@ -20,7 +20,7 @@ const TextInputComponent = forwardRef(function withRef(
       className: `input-default input-${sizes} input-status-${error ? `error` : ``}`,
       onFocus: (e) => (props.type === 'number' ? e.target.select() : ''),
       min: props.type === 'number' ? 0 : ``,
-      ...{ ...field, [isNumeric ? 'getInputRef' : 'ref']: field.ref??ref },
+      ...{ ...field, [isNumeric ? 'getInputRef' : 'ref']: field.ref ?? ref },
       ...props,
       onChange: (e) => {
          let value = props.type === 'number' ? parseFloat(e.target.value) : e.target.value;
@@ -44,7 +44,7 @@ const TextInputComponent = forwardRef(function withRef(
    // const withValueLimit = ({ floatValue }) => floatValue >= MIN_VAL || "undefined" || "";
 
    return (
-      <InputStyle width={width} radiusfull={radiusfull} areaheight={areaheight}>
+      <InputStyle width={width} radiusfull={radiusfull ? radiusfull.toString() : ''} areaheight={areaheight}>
          {props.type === 'textarea' ? (
             <textarea {...itemprops} />
          ) : isNumeric ? (
@@ -68,7 +68,7 @@ const TextInputCustom = forwardRef(function withRef(
    const inputprops = { id, width, sizes, type: toggleType };
 
    return (
-      <TextInputStyle onlyInp={onlyInp ?? ``} className={className} addonPadding={addonPadding}>
+      <TextInputStyle justinp={onlyInp ? onlyInp?.toString() : ``} className={className} addonpadding={addonPadding ?? ''}>
          {label && (
             <label htmlFor={id} className="label">
                {label}
@@ -163,7 +163,7 @@ const StyledInputParent = styled.div`
 
 export const TextInputStyle = styled.div`
    position: relative;
-   margin-bottom: ${(props) => (props.onlyInp ? `0px` : `24px`)};
+   margin-bottom: ${(props) => (props.justinp ? `0px` : `24px`)};
    display: flex;
    width: 100%;
    flex-direction: column;
@@ -191,7 +191,7 @@ export const TextInputStyle = styled.div`
       color: ${(props) => props.theme.textColor};
       background-color: ${(props) => props.theme.boxBackground};
       padding: 8px 14px;
-      ${(props) => (props.addonPadding ? `padding-${props.addonPadding}:40px;` : ``)}
+      ${(props) => (props.addonpadding ? `padding-${props.addonpadding}:40px;` : ``)}
    }
    .input-sm {
       font-size: ${(props) => props.theme.fs};
