@@ -47,15 +47,16 @@ const Wrapper = ({ data, mainPath }) => {
    //     return <Navigate to={`/plan?webid=${storeid}&type=redirect`} />
    // }
 
-   if (statusLoad && storeid) return <LoadWithSkeleton type="withlefttmenu" load={true} />
+   if (statusLoad && storeid) return <LoadWithSkeleton type="withlefttmenu" load={true} />;
 
    if (!checkPlan?.id && !!storeid && !isError) {
       messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error');
       return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />;
    }
 
+   const temp = storeid && !fullpage.sectorFull;
    return (
-      <AppWrapperStyle storeid={storeid && !fullpage.sectorFull} main={isMain}>
+      <AppWrapperStyle storeid={temp ? temp?.toString() : ``} main={isMain ? isMain.toString() : ''}>
          <div className="container_main">
             <Suspense fallback={<LoadWithSkeleton type="withtoptmenu" load={true} />}>
                {!storeid && <TopNav />}

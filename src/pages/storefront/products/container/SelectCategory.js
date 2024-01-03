@@ -150,7 +150,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
                </StyledSelect>
             }
          >
-            <StyledTrigger withError={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
+            <StyledTrigger witherror={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
                <span className={`text ${field.value ? `` : `holder`}`}>
                   {field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
                </span>

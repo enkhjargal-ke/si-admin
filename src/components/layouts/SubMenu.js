@@ -14,7 +14,7 @@ const SubLeftMenu = ({ data, subHeight }) => {
    const props = { setAIndex, aIndex, pathname, storeid, typeid }
    
    return (
-      <Container subHeight={subHeight}>
+      <Container subheight={subHeight}>
          <ul className="sub_parent">
             {data.subMenu?.map((El, ind) => {
                return <SubMenu parentPath={data.path} Data={El} key={ind} index={ind} {...props} />;
@@ -95,7 +95,7 @@ const Container = styled.nav`
       align-items: center;
       cursor: pointer;
       position: relative;
-      height:${props=>props.subHeight}px;
+      height:${props=>props.subheight}px;
       border-right: 0px solid ${(props) => props.theme.mainColor};
       transition: all 0.2s ease;
       border-radius: ${(props) => props.theme.halfBorderRadius};

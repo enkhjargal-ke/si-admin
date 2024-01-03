@@ -32,7 +32,7 @@ const MediaInp = (props) => {
    };
 
    return (
-      <Container className={props.className ?? ''} bgurl={image?.url} width={props.width} aspectRatio={props.aspectRatio}>
+      <Container className={props.className ?? ''} bgurl={image?.url} width={props.width} aspectratio={props.aspectRatio??''}>
          {props.errors && <LabelStyle witherror={true}>{props.errors.message}</LabelStyle>}
          
          {props.label && <LabelStyle className="label">{props.label}</LabelStyle>}
@@ -90,7 +90,7 @@ const Container = styled.div`
       transition: all 0.3s ease;
       background-color: ${(props) => props.theme.bgHover};
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      ${(props) => (props.aspectRatio ? `aspect-ratio:${props.aspectRatio};` : `height: 184px;`)}
+      ${(props) => (props.aspectratio ? `aspect-ratio:${props.aspectratio};` : `height: 184px;`)}
       width: ${(props) => props.width ?? `386px`};
       display: flex;
       align-items: center;

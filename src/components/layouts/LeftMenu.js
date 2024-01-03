@@ -116,8 +116,10 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight }) => {
    };
    // console.log(Data.subMenu?.filter(item=>item.name !== "#")?.length * subHeight, "------------>")
 
+   const condition = isActive && !!withChild;
+
    return (
-      <StyledMenu isActive={isActive && !!withChild}>
+      <StyledMenu isactive={condition ? condition?.toString() : ''}>
          <NavLink
             to={`/webspaces/${storeid}/${Data?.path.replace('/*', '')}`}
             className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
@@ -136,7 +138,7 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight }) => {
             {/* <Ripple /> */}
          </NavLink>
          {withChild && (
-            <StyledSub active={isActive} height={subMenuHeight}>
+            <StyledSub active={isActive ? isActive?.toString() : ''} height={subMenuHeight}>
                <div className="collapse">
                   <SubMenu data={Data} subHeight={subHeight} />
                </div>
@@ -160,7 +162,7 @@ const StyledSub = styled.div`
 const StyledMenu = styled.div`
    padding: 4px;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   background-color: ${(props) => (props.isActive ? props.theme.bgHover : ``)};
+   background-color: ${(props) => (props.isactive ? props.theme.bgHover : ``)};
    .menu_item {
       position: relative;
       overflow: hidden;
@@ -188,7 +190,7 @@ const StyledMenu = styled.div`
          right: 8px;
          transition: all 0.2s ease;
          transform-origin: center;
-         transform: rotate(${(props) => (props.isActive ? `90` : `0`)}deg);
+         transform: rotate(${(props) => (props.isactive ? `90` : `0`)}deg);
          svg {
             font-size: 20px;
             color: ${(props) => props.theme.lightTextColor};

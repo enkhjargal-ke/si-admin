@@ -30,9 +30,9 @@
     "react-number-format": "^5.3.1",
     "react-router-dom": "^6.11.2",
     "react-scripts": "5.0.1",
-    "siro-media-library": "^0.2.98",
+    "siro-media-library": "^0.3.0",
     "sonner": "^1.3.1",
-    "styled-components": "^5.3.11",
+    "styled-components": "^6.1.6",
     "webpack": "^5.88.2"
   },
   "scripts": {
