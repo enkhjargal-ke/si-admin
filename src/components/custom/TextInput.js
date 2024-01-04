@@ -195,11 +195,11 @@ export const TextInputStyle = styled.div`
    }
    .input-sm {
       font-size: ${(props) => props.theme.fs};
-      height: 29px;
+      height: ${(props) => props.theme.heightSm}px;
    }
    .input-md {
       font-size: ${(props) => props.theme.fs2};
-      height: 36px;
+      height: ${(props) => props.theme.heightMd}px;
    }
    .input-lg {
       font-size: ${(props) => props.theme.fs3};
@@ -235,9 +235,9 @@ const InputStyle = styled.div`
          background-color: ${(props) => props.theme.boxBackground};
          outline: 1px solid ${(props) => props.theme.mainColor};
       }
-      ::placeholder {
+      &::placeholder {
          text-overflow: ellipsis;
-         color: ${(props) => (props.theme.isDark ? `rgba(255,255,255,0.3)` : `rgba(0,0,0,0.3)`)};
+         color: ${(props) => (props.theme.isDark ? `rgba(255,255,255,0.2)` : `rgba(0,0,0,0.2)`)};
       }
    }
    textarea {

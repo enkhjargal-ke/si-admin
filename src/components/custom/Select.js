@@ -18,7 +18,7 @@ const SelectInput = forwardRef(({ options, disabled, trigger, width, triggerClas
                <div>{trigger}</div>
             </Select.SelectTrigger>
          ) : (
-            <SelectTrigger width={width} className={triggerClassName}>
+            <SelectTrigger width={width}  className={` input-${props.sizes??`md`} ${triggerClassName}`}>
                <Select.Value className="values" placeholder="Сонго..." />
                <SelectIcon>
                   <DownArrow />
@@ -92,10 +92,10 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    padding-left: 10px;
    padding-right: 4px;
-   height: 30px;
+   // height: 36px;
    gap: 8px;
    background-color: ${(props) => props.theme.boxBackground};
-   color: ${(props) => props.theme.lightTextColor};
+   color: ${(props) => props.theme.textColor};
    font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
@@ -103,6 +103,15 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    // width:fit-content;
    min-width: 60px;
    overflow: hidden;
+   letter-spaceing:0.3px;
+   .input-sm {
+      font-size: ${(props) => props.theme.fs};
+      height: ${(props) => props.theme.heightSm}px;
+   }
+   .input-md {
+      font-size: ${(props) => props.theme.fs2};
+      height: ${(props) => props.theme.heightMd}px;
+   }
    &[data-placeholder] {
       color: ${(props) => (props.theme.isDark ? `rgba(255,255,255, 0.4)` : `rgba(0,0,0, 0.4)`)} !important;
    }
@@ -133,13 +142,13 @@ const contentClose = keyframes`
 `;
 
 const SelectContent = styled(Select.Content)`
+   letter-spaceing:0.3px;
    overflow: hidden;
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
    animation-duration: 200ms;
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-   // opacity: 1;
    z-index: 1003;
    width: var(--radix-select-trigger-width);
    max-height: var(--radix-select-content-available-height);
@@ -179,7 +188,7 @@ const StyledItem = styled(Select.Item)`
    user-select: none;
    &[data-disabled] {
       opacity: 0.6;
-      pointer-events: none;
+      // pointer-events: none;
    }
    &[data-state='checked'] {
       background-color: ${(props) => props.theme.lightMainColor};

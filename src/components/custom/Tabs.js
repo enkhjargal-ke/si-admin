@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import Ripple from './utils/Ripple';
 
 const Tabs = ({ items, activeKey, onChange, className, fill }) => {
-   const [activeBorder, setActiveBorder] = useState({ width: 0, offsetLeft: 0 });
+   const [activeBorder, setActiveBorder] = useState({ width: 0, offsetleft: 0 });
    return (
       <StyledTabs className={className} fill={fill ? 'true' : null}>
          {items.map((item, index) => {
@@ -22,7 +22,7 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) => {
    useEffect(() => {
       if (currentTab === items.key) {
          const current = elementRef.current;
-         setActiveBorder({ width: current.offsetWidth, offsetLeft: current.offsetLeft });
+         setActiveBorder({ width: current.offsetWidth, offsetleft: current.offsetLeft });
       }
    }, [currentTab]);
 
@@ -82,7 +82,7 @@ const ActiveBorder = styled.div`
    height: ${(props) => (props.fill ? `3px` : `2px`)};
    background-color: ${(props) => props.theme.mainColor};
    width: ${(props) => props.width}px;
-   left: ${(props) => props.offsetLeft}px;
+   left: ${(props) => props.offsetleft}px;
    transition: all 0.3s ease;
    border-radius: 3px 3px 0px 0px;
 `;

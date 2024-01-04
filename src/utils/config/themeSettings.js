@@ -37,6 +37,9 @@ export const getThemeSettings = (darkMode) => {
       fontNormal: '500',
       fontSemiBold: '500',
       fontBold: '600',
+
+      heightMd: 36,
+      heightSm: 29,
    };
    return {
       ...config,
@@ -83,7 +86,20 @@ export const GlobalStyles = createGlobalStyle`
         font-weight:${(props) => props.theme.fontLight};
         color:${(props) => props.theme.textColor};
         background: ${(props) => props.theme.bodyBackground};
-        letter-spacing:0.2px;
+        letter-spaceing:0.3px;
+        .custom_select__menu {
+            border-radius: ${(props) => props.theme.halfBorderRadius};
+            background-color: ${(props) => props.theme.boxBackground} !important;
+            .custom_select__option--is-focused{
+                background-color: ${(props) => props.theme.lightMainColor};
+            }
+            .custom_select__option--is-selected{
+                background-color: ${(props) => props.theme.mainColor};
+                &:hover{
+                    background-color: ${(props) => props.theme.mainColor};
+                }
+             }
+        }
     }
     .top-open-anim{
         animation:${animate} .6s ease;
@@ -125,6 +141,9 @@ export const GlobalStyles = createGlobalStyle`
             border:1px solid ${(props) => props.theme.borderColor} !important;
             padding: 5px 15px !important;
         }
+    }
+    .normal_header{
+        z-index:1;
     }
     .inscroll_header {
         background-color: ${(props) => props.theme.boxBackground};

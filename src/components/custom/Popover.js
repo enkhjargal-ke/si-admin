@@ -82,7 +82,7 @@ const PopoverContentStyle = styled(Content)`
    ${(props) => (props.width ? `width:${props.width}px;` : ``)}
    z-index: 1002 !important;
    &[data-state='open'] {
-      z-index: 1002 !important;
+      z-index: 10020000 !important;
       animation-name: ${slideOpen};
    }
    &[data-state='closed'] {
