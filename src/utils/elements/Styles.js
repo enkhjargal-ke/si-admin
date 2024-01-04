@@ -110,9 +110,9 @@ export const WrapperBox = styled.div`
    padding-bottom:20px;
    ${(props) => (props.padding ? `padding:${props.padding};` : ``)};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-   animation: linear ${contentShow};
-   animation-timeline:view();
-   animation-range:entry 0% cover 20%;
+   // animation: linear ${contentShow};
+   // animation-timeline:view();
+   // animation-range:entry 0% cover 20%;
    background: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    overflow: hidden;

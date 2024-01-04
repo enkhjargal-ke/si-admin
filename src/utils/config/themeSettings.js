@@ -131,7 +131,7 @@ export const GlobalStyles = createGlobalStyle`
         box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
         z-index:3;
         margin:0px -${(props) => props.theme.mainPadding}px;
-        padding 0px ${(props) => props.theme.mainPadding}px;
+        padding: 0px ${(props) => props.theme.mainPadding}px;
         .header_v2 {
            padding-top: 12px;
            padding-bottom: 12px;

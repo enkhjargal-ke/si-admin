@@ -11,7 +11,7 @@ import AddTextButton from '../component/AddTextButton';
 import { BsCardList, BsPencil } from 'react-icons/bs';
 import { useForm, useFieldArray, useWatch, Controller } from 'react-hook-form';
 import { IoCloseOutline, IoAdd } from 'react-icons/io5';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { VscListSelection } from 'react-icons/vsc';
 import DeleteContent from 'components/DeleteContent';
 import { Dialog, TooltipWithTrigger, Ripple, TextInput, Button, Popover } from 'components/custom';
@@ -453,7 +453,13 @@ const Color = styled.div`
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
 `;
 
+const contentShow = keyframes`
+    0% { opacity: 0; transform: translateY(-25px); }
+    100% { opacity: 1; transform: translateY(0px); }
+`;
+
 export const StyledVariant = styled.div`
+   animation: ${contentShow} 0.7s ease-out;
    .exist_parent {
       .action_show {
          border-top: 1px solid ${(props) => props.theme.sectionBorderColor};

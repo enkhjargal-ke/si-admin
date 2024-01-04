@@ -2,12 +2,14 @@ import React from 'react';
 import styled from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import { IoAddOutline } from 'react-icons/io5';
+import { Empty } from 'components/svgs/advanced';
+import { Empty as EmptySmSvg } from 'components/custom/assets/svgs';
 
 const EmptyState = ({ icon, title, actionTitle, margin, action, className, padding }) => {
    return (
-      <WrapperBox className={className??``} margin={margin}>
+      <WrapperBox className={className ?? ``} margin={margin}>
          <StyledEmpty padding={padding}>
-            {icon}
+            {icon ?? <Empty />}
             {title ? <div className="title">{title}</div> : null}
             <div onClick={action} className="message">
                {actionTitle && <IoAddOutline />}
@@ -21,7 +23,7 @@ const EmptyState = ({ icon, title, actionTitle, margin, action, className, paddi
 export default EmptyState;
 
 const StyledEmpty = styled.div`
-   padding: ${props=>props.padding?``:`30px 0px`};
+   padding: ${(props) => (props.padding ? `` : `30px 0px`)};
    width: 100%;
    display: flex;
    flex-direction: column;
@@ -45,5 +47,40 @@ const StyledEmpty = styled.div`
       svg {
          font-size: 20px;
       }
+   }
+`;
+
+export const EmptySm = () => {
+   return (
+      <StyledEmptySm>
+         <EmptySmSvg />
+         <span className='text'>Мэдээлэл байхгүй байна</span>
+      </StyledEmptySm>
+   );
+};
+
+const StyledEmptySm = styled.div`
+   padding: 15px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   gap: 10px;
+   color: ${(props) => props.theme.lightTextColor};
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   .text{
+      opacity:0.7;
+   }
+   svg {
+      width: 50px;
+      ${(props) =>
+         props.theme.isDark
+            ? `path {
+         fill: rgba(255, 255, 255, 0.2) !important;
+      }
+      ellipse {
+         fill: rgba(255, 255, 255, 0.2) !important;
+      }`
+            : ``};
    }
 `;
