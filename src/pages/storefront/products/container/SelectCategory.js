@@ -15,7 +15,8 @@ import { SlArrowDown } from 'react-icons/sl';
 import { initialAction } from 'utils/config/enums';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
-import AddTextButton from "pages/storefront/products/component/AddTextButton"
+import AddTextButton from 'pages/storefront/products/component/AddTextButton';
+import { EmptySm } from 'components/EmptyState';
 // const initial = { isOpen: false, value: '' };
 
 const SelectCategory = ({ name, control, isUpdate }) => {
@@ -107,7 +108,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
       <StyledSelectSearch>
-         <Label title="Ангилал" required/>
+         <Label title="Ангилал" required />
          <Popover
             open={popover}
             onOpenChange={setPopover}
@@ -124,6 +125,8 @@ const SelectCategory = ({ name, control, isUpdate }) => {
                   <div className="items">
                      {isLoading || isFetching ? (
                         <Skeleton width="100%" height="34px" range={4} styles={'margin-bottom:10px;'} />
+                     ) : renderData?.length === 0 ? (
+                        <EmptySm />
                      ) : (
                         renderData.map((item, ind) => {
                            return (
@@ -166,9 +169,6 @@ const SelectCategory = ({ name, control, isUpdate }) => {
 };
 
 export default SelectCategory;
-
-
-
 
 const StyledSelectSearch = styled.div`
    padding: 25px;

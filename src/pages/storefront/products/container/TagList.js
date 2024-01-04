@@ -54,7 +54,7 @@ const TagList = ({ control }) => {
                              </span>
                           );
                        })
-                     : `...`}
+                     : `Сонгох...`}
                </span>
                <SlArrowDown />
             </StyledTrigger>

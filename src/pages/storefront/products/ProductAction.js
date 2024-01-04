@@ -40,6 +40,9 @@ const initial = {
    isPublished: true,
    hasVariants: false,
    variants: [],
+   stock: 0,
+   canSupply: false,
+
    categoryId: '',
    brandId: '',
    properties: {},
@@ -111,8 +114,8 @@ const ProductAction = () => {
       }
       if (data.hasVariants) {
          // delete data.variants;
-      }else{
-         delete data.variants
+      } else {
+         delete data.variants;
       }
       mutate({ ...data, price: CommaToPrice(data.price) });
    };
@@ -195,10 +198,11 @@ const ProductAction = () => {
                   <CardTitle>Зураг</CardTitle>
                   <ImagesAction state={product} {...{ setValue, onChange, errors }} />
                </WrapperBox>
+
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
-                     <div className="rows">
+                     <div className="rowv2">
                         <TextInput
                            control={control}
                            name="price"
@@ -216,21 +220,77 @@ const ProductAction = () => {
                            label="Үндсэн үнэ"
                            placeholder="0.00"
                            addonAfter="₮"
+                           tooltip="Бүтээгдэхүүн сонголттой үед, Үндсэн үнэ сонголтын үнээс хамаарна"
                         />
                      </div>
-                     <Switch
+                     <div className="rowv2">
+                        <TextInput
+                           control={control}
+                           name="stock"
+                           rules={{
+                              required: 'Үлдэгдэлийн тоо',
+                              valueAsNumber: true,
+                           }}
+                           type="number"
+                           label="Үлдэгдэлийн тоо ширхэг"
+                           placeholder="0"
+                           // isPrice
+                           // isNumeric
+                           // style={{ textAlign: 'right' }}
+                           // addonAfter="₮"
+                        />
+
+                        <Switch
+                           checked={product.canSupply}
+                           label="Үлдэгдэлээс үл хамааран захиалга авах"
+                           onChange={(e) => setValue('canSupply', e)}
+                           tooltip="Үлдэгдэл дууссан байсан ч захиалга авах боломжтой болно"
+                        />
+                     </div>
+
+                     {/* <Switch
                         checked={product.hasVariants}
                         label="Бүтээгдэхүүн сонголттой эсэх"
                         onChange={(e) => setValue('hasVariants', e)}
                         tooltip="Бүтээгдэхүүн сонголттой үед, Үндсэн үнэ сонголтын үнээс хамаарна"
-                     />
+                     /> */}
                      {/* <ShowUnit price={product.price} /> */}
                   </div>
                </WrapperBox>
 
-               {product.hasVariants ? (
+               <WrapperBox padding="0px" className="wrap_box">
+                  {/* <CardTitle>Бүтээгдэхүүн сонголт</CardTitle> */}
+                  <div className="wrappers">
+                     <Switch
+                        checked={product.hasVariants}
+                        label="Бүтээгдэхүүн сонголттой эсэх"
+                        onChange={(e) => setValue('hasVariants', e)}
+                        tooltip={product.hasVariants ? 'Доод тал нь нэг сонголттой байх' : null}
+                     />
+                  </div>
+
+                  {product.hasVariants ? <VariantOptions {...{ setValue, product, setError }} variantData={VariantsWithOption} /> : null}
+               </WrapperBox>
+
+               {VariantsWithOption?.length > 0 && product.hasVariants && (
+                  <WrapperBox padding="0px" className="wrap_box">
+                     <Variants setValue={setValue} data={VariantsWithOption} />
+                  </WrapperBox>
+               )}
+
+               {/* {product.hasVariants ? (
                   <>
                      <WrapperBox padding="0px" className="wrap_box">
+                        <CardTitle>Үнийн мэдээлэл</CardTitle>
+                        <div className="wrappers">
+                           <Switch
+                              checked={product.hasVariants}
+                              label="Бүтээгдэхүүн сонголттой эсэх"
+                              onChange={(e) => setValue('hasVariants', e)}
+                              tooltip="Бүтээгдэхүүн сонголттой үед, Үндсэн үнэ сонголтын үнээс хамаарна"
+                           />
+                        </div>
+
                         <VariantOptions {...{ setValue, product, setError }} variantData={VariantsWithOption} />
                      </WrapperBox>
 
@@ -240,7 +300,7 @@ const ProductAction = () => {
                         </WrapperBox>
                      )}
                   </>
-               ) : null}
+               ) : null} */}
 
                <WrapperBox padding="0px" className="wrap_box">
                   <Properties {...{ setValue, product }} />
@@ -300,6 +360,11 @@ const StyledAction = styled.form`
             grid-template-columns: 65% 1fr;
             grid-gap: 25px;
          }
+         .rowv2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 40px;
+         }
          .wrap_box {
             margin-bottom: 0px;
             .wrappers {
@@ -307,7 +372,7 @@ const StyledAction = styled.form`
                .rows {
                   display: grid;
                   grid-template-columns: repeat(2, 1fr);
-                  gap: 25px;
+                  gap: 30px;
                }
             }
             .bottom_0 {
