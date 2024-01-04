@@ -86,7 +86,7 @@ const initial = {
    image: '',
    images: [],
    productIds: [],
-   published: true,
+   isPublished: true,
    method: method.manual,
    condition_match: 'all',
    conditions: [],
@@ -220,7 +220,7 @@ const Action = () => {
             <div className="right_sector">
                <WrapperBox padding="25px">
                   <Controller
-                     name="published"
+                     name="isPublished"
                      control={control}
                      rules={{ required: false }}
                      render={({ field }) => {

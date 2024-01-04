@@ -7,7 +7,8 @@ import { actionTypes } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'utils/setErroToInput';
 import SelectComp, { Option } from 'components/Inputs/SelectInput';
-import { Button, DatePicker } from 'components/custom';
+
+import { Button, DatePicker, SelectWithController } from 'components/custom';
 // import { usePages } from '../pages/Index';
 import { qKey } from 'utils/config/queryKeys';
 // import { converts } from 'utils/hooks/queriesWithTranlate';
@@ -90,15 +91,15 @@ const Action = ({ selected, handle }) => {
                   rules={{ required: 'Нэрийг оруулна уу' }}
                   placeholder="Мэдэгдэлийн нэр"
                />
-               <SelectComp
+               <SelectWithController
                   disabled={selected.type === 'add'}
-                  name="status"
-                  label="Төлөв"
                   control={control}
-                  allowClear={false}
+                  name="status"
                   options={selectOptions}
+                  label="Төлөв"
                />
             </div>
+            {/* <SelectInput /> */}
 
             <SelectComp
                name="pages"

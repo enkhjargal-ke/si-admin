@@ -56,8 +56,8 @@ const Collections = ({ name }) => {
                      return (
                         <StyledCard bgImage={item._source?.image ?? null} key={ind} className="cards">
                            <div className="headers">
-                              <div className={`active_tag ${item._source.published ? `publish_true` : ``}`}>
-                                 {item._source.published ? `Нээлттэй` : `Хаалттай`}
+                              <div className={`active_tag ${item._source.isPublished ? `publish_true` : ``}`}>
+                                 {item._source.isPublished ? `Нээлттэй` : `Хаалттай`}
                               </div>
                               <div
                                  // onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id, ...item._source } })}

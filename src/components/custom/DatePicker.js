@@ -13,7 +13,7 @@ import { TextInputStyle } from './TextInput';
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
    const [isOpen, setIsOpen] = useState(false);
    return (
-      <TextInputStyle className={className} onlyinp={onlyInp ?? ``}>
+      <TextInputStyle className={className} justinp={onlyInp ?? ``}>
          {label && (
             <label onClick={() => setIsOpen(true)} className="label">
                {label}

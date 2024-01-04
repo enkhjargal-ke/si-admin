@@ -28,6 +28,7 @@ const CollectionsAction = React.lazy(() => import('pages/storefront/products/col
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
+const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
 
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -39,6 +40,7 @@ export default [
          { name: 'Үндсэн тохиргоо', path: '', Component: Websettings },
          { name: 'Хуудас удирдах', path: 'pages', Component: Pages },
          { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
+         { name: 'Хэрэглэгч', path: 'storeuser', Component: StoreUser },
          { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
