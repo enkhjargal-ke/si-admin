@@ -3,7 +3,7 @@ import { Button } from 'components/custom';
 import { IoAddSharp } from 'react-icons/io5';
 import styled from 'styled-components';
 
-const Default = ({ icon, onClick, btnprops = {}, ...props }) => {
+const Default = ({ icon, onClick, btnprops = {}, btntext, ...props }) => {
    return (
       <StyledDefault className="default_parent">
          <div className="maininfo">
@@ -11,7 +11,7 @@ const Default = ({ icon, onClick, btnprops = {}, ...props }) => {
             <div className="description">{props.description}</div>
             <div className="button">
                <Button {...btnprops} onClick={onClick}>
-                  <IoAddSharp /> {props.btnText??`Нэмэх`} 
+                  <IoAddSharp /> {btntext??`Нэмэх`} 
                </Button>
             </div>
          </div>

@@ -11,7 +11,7 @@ import { ProductAdd } from 'components/svgs/advanced';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import styled from 'styled-components';
 
-const defaultpag = { pageSize: 10, pageIndex: 0 };
+const defaultpag = { pageSize: 20, pageIndex: 0 };
 
 // const formatter = Intl.DateTimeFormat('mn')
 

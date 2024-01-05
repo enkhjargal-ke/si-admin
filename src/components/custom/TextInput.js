@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { useId, useState } from 'react';
 import styled from 'styled-components';
 import { Controller } from 'react-hook-form';
-import { TooltipWithTrigger } from 'components/custom';
+import { Label, ErrorMessage } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { NumericFormat } from 'react-number-format';
 // import { Currency } from 'utils/CellRenders';
@@ -52,7 +52,8 @@ const TextInputComponent = forwardRef(function withRef(
          ) : (
             <input {...itemprops} />
          )}
-         {error && <div className="error_message">{error?.message}</div>}
+         {/* {error && <div className="error_message">{error?.message}</div>} */}
+         <ErrorMessage error={error} />
       </InputStyle>
    );
 });
@@ -69,13 +70,7 @@ const TextInputCustom = forwardRef(function withRef(
 
    return (
       <TextInputStyle justinp={onlyInp ? onlyInp?.toString() : ``} className={className} addonpadding={addonPadding ?? ''}>
-         {label && (
-            <label htmlFor={id} className="label">
-               {label}
-               {props?.rules?.required ? <span className="req">*</span> : ``}
-               {tooltip && <TooltipWithTrigger insideInp content={tooltip} className="toooltipv2" />}
-            </label>
-         )}
+         <Label {...{ id, label, tooltip }} required={props?.rules?.required} />
 
          <StyledInputParent>
             {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
@@ -167,26 +162,6 @@ export const TextInputStyle = styled.div`
    display: flex;
    width: 100%;
    flex-direction: column;
-   .label {
-      font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.theme.lightTextColor};
-      margin-bottom: 10px;
-      display: flex;
-      .toooltipv2 {
-         margin-left: 10px;
-      }
-      .req {
-         color: ${(props) => props.theme.dangerColor};
-      }
-   }
-   .error_message {
-      position: absolute;
-      top: 110%;
-      right: 0;
-      font-size: 11px;
-      color: ${(props) => props.theme.dangerColor};
-      text-align: right;
-   }
    .input-default {
       color: ${(props) => props.theme.textColor};
       background-color: ${(props) => props.theme.boxBackground};

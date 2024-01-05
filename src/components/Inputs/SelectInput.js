@@ -30,7 +30,7 @@ const SelectInput = (props) => {
             />
          ) : (
             <>
-               <SelectComponent status={props.error ? `error` : ``}  allowClear {...props}>
+               <SelectComponent status={props.error ? `error` : ``} allowClear {...props}>
                   {props.children}
                </SelectComponent>
                <div className={`error_message ${props.error?.message ? `err_active` : ``}`}>{props.error?.message}</div>

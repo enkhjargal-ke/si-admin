@@ -109,7 +109,12 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
    // console.log(table.getcolmnid);
 
    return (
-      <Container hideHead={props.hideHead} isScroll={isScroll} editable={props.editable} hideTh={hideTh}>
+      <Container
+         hidehead={props.hideHead}
+         isscroll={isScroll ? isScroll?.toString() : ``}
+         editable={props.editable}
+         hideth={hideTh ? hideTh?.toString() : ``}
+      >
          <div className="table_container">
             {!props.hideHead && (
                <div className="header_parent">
@@ -431,7 +436,7 @@ const Container = styled.div`
       background-color: ${(props) => props.theme.boxBackground};
       border-radius: ${(props) => props.theme.halfBorderRadius};
       box-shadow: ${(props) => props.theme.sectionBorderColor} 0px 2px 4px;
-      ${({ isScroll }) => (isScroll ? `overflow-x:auto;` : ``)}
+      ${({ isscroll }) => (isscroll ? `overflow-x:auto;` : ``)}
       .header_parent {
          border-radius: ${(props) => props.theme.halfBorderRadius};
          background-color: ${(props) => props.theme.boxBackground};
@@ -459,7 +464,7 @@ const Container = styled.div`
          }
          thead {
             position: sticky;
-            top: ${({ hideHead }) => (hideHead ? `0` : `59px`)};
+            top: ${({ hidehead }) => (hidehead ? `0` : `59px`)};
             background-color: ${(props) => props.theme.boxBackground};
             z-index: 1;
             th {
@@ -518,14 +523,14 @@ const Container = styled.div`
             }
             .td_rows {
                cursor: pointer;
-               ${(props) => (props.hideTh ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
-               ${(props) => (props.hideTh ? `border-left: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+               ${(props) => (props.hideth ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+               ${(props) => (props.hideth ? `border-left: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                &:hover {
                   background-color: ${(props) => props.theme.bgHover};
                }
                &:first-child {
                   td {
-                     ${(props) => (props.hideTh ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+                     ${(props) => (props.hideth ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                   }
                }
             }

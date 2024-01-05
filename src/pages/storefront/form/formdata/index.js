@@ -208,7 +208,7 @@ const items = [
 //           segmentsShift={(index) => (index === selected ? 7 : 0.5)}
 //           labelStyle={{
 //             fontSize: "10px",
-//             fontColor: "FFFFFA",
+//             fontcolor: "FFFFFA",
 //             fontWeight: "600",
 //           }}
 //           // lineWidth={50} // border-width

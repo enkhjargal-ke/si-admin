@@ -150,7 +150,7 @@ const CDAction = () => {
                      loading={isLoading}
                      // ghost
                   >
-                     {saveTypeAsset?.[collectiondata?._source?.status]?.statusText}
+                     {saveTypeAsset?.[collectiondata?._source?.status]?.statustext}
                   </Button>
                )}
 

@@ -6,7 +6,7 @@ const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
 const FormData = React.lazy(() => import('pages/storefront/form/formdata'));
 const MediaLibrary = React.lazy(() => import('pages/storefront/MediaLibrary'));
-const Users = React.lazy(() => import('pages/storefront/users/index'));
+const Users = React.lazy(() => import('pages/storefront/adminusers/index'));
 const Websettings = React.lazy(() => import('pages/storefront/websettings/Index'));
 const RolesPage = React.lazy(() => import('pages/storefront/roles/index'));
 // const DashboardComp = React.lazy(() => import("pages/storefront/Dashboard"));

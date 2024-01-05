@@ -66,7 +66,7 @@ const Status = ({ data, seo, setSeo, ct }) => {
                <MdModeEditOutline /> Контент засварлах
             </div> */}
             <StyleStatus {...saveTypeAsset[data?._source?.status ?? 'draft']}>
-               <BsDot /> {saveTypeAsset[data?._source?.status ?? 'draft']?.statusText}
+               <BsDot /> {saveTypeAsset[data?._source?.status ?? 'draft']?.statustext}
             </StyleStatus>
 
              <div className="general_info">
@@ -190,7 +190,7 @@ const StyleStatus = styled.span`
    padding: 8px 16px;
    border-radius: 5px;
    border: 1px solid ${(props) => props.border};
-   color: ${(props) => props.fontColor};
+   color: ${(props) => props.fontcolor};
    font-size: 12.3px;
    font-weight: ${(props) => props.theme.fontBold};
    width: 100%;
@@ -199,6 +199,6 @@ const StyleStatus = styled.span`
    gap: 2px;
    svg {
       font-size: 30px;
-      color: ${(props) => props.fontColor};
+      color: ${(props) => props.fontcolor};
    }
 `;

@@ -4,8 +4,8 @@ import { mn } from 'date-fns/locale';
 import { format, parseISO } from 'date-fns';
 import { Popover } from '.';
 import styled from 'styled-components';
-import { TooltipWithTrigger } from 'components/custom';
 import { Date, RightArrow } from './assets/svgs';
+import { Label, ErrorMessage } from 'components/custom';
 import 'react-day-picker/dist/style.css';
 import { Controller } from 'react-hook-form';
 import { TextInputStyle } from './TextInput';
@@ -14,13 +14,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
    const [isOpen, setIsOpen] = useState(false);
    return (
       <TextInputStyle className={className} justinp={onlyInp ?? ``}>
-         {label && (
-            <label onClick={() => setIsOpen(true)} className="label">
-               {label}
-               {props?.rules?.required ? <span className="req">*</span> : ``}
-               {tooltip && <TooltipWithTrigger insideInp content={tooltip} className="toooltipv2" />}
-            </label>
-         )}
+         <Label {...{ label, tooltip }} required={props?.rules?.required} />
          {props?.control ? (
             <Controller
                control={props?.control}
@@ -29,7 +23,12 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                render={({ field, fieldState }) => {
                   delete field.ref;
                   return (
-                     <Popover open={isOpen} onOpenChange={setIsOpen} content={<DateContent {...field} setIsOpen={setIsOpen} />}>
+                     <Popover
+                        sideOffset={10}
+                        open={isOpen}
+                        onOpenChange={setIsOpen}
+                        content={<DateContent {...field} setIsOpen={setIsOpen} />}
+                     >
                         <StyledTrigger
                            width={width}
                            type="button"
@@ -37,7 +36,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                            error={fieldState?.error}
                         >
                            <span className="holder">{field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}</span> <Date />
-                           {fieldState?.error && <div className="error_message">{fieldState?.error?.message}</div>}
+                           <ErrorMessage error={fieldState?.error} />
                         </StyledTrigger>
                      </Popover>
                   );
@@ -47,6 +46,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
             <Popover
                open={isOpen}
                onOpenChange={setIsOpen}
+               sideOffset={10}
                content={
                   <DateContent
                      {...props}
@@ -62,7 +62,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   error={props?.error}
                >
                   <span className="holder">{props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}</span> <Date />
-                  {props?.error && <div className="error_message">{props?.error?.message}</div>}
+                  <ErrorMessage error={props?.error} />
                </StyledTrigger>
             </Popover>
          )}
@@ -126,7 +126,7 @@ const DateContent = ({ setIsOpen, ...props }) => {
 
    useEffect(() => {
       if (props?.value) {
-         const formatted = format(props?.value, 'yyyy-MM-dd')
+         const formatted = format(props?.value, 'yyyy-MM-dd');
          setSelected(parseISO(formatted));
       }
    }, [props?.value]);
