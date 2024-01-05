@@ -1,65 +1,133 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Select from 'react-select';
 import { styled } from 'styled-components';
+import { TextInputStyle } from './TextInput';
+import { Label, ErrorMessage } from 'components/custom';
+import { Controller } from 'react-hook-form';
+import { EmptySm } from 'components/EmptyState';
 
-const options = [
-   { value: 'chocolate', label: 'Chocolate' },
-   { value: 'strawberry', label: 'Strawberry' },
-   { value: 'vanilla', label: 'Vanilla' },
-];
+// value={props.value}
+// onChange={(value) => props.onChange(props.name, value)}
 
-export default function SelectInput() {
-   const [selectedOption, setSelectedOption] = useState(null);
+export default function SelectInput({ width, tooltip, label, ...props }) {
+   const s_value = props.selectValue ?? `value`;
+   const s_label = props.selectLabel ?? `label`;
+
+   const selectprops = {
+      styles: { menuPortal: (base) => ({ ...base, zIndex: 9999 }) },
+      placeholder: props.placeholder ?? 'Сонгох...',
+      menuPortalTarget: document.body,
+      options: props.options ?? [],
+      isSearchable: true,
+      isMulti: props.isMulti ?? false,
+      isDisabled: props.isDisabled ?? false,
+      closeMenuOnSelect: !props.isMulti,
+      isLoading: props.isLoading ?? false,
+      isClearable: props.isClearable ?? true,
+      classNamePrefix: 'custom_select',
+      noOptionsMessage: () => <EmptySm />,
+      getOptionLabel: (option) => option[s_label],
+      getOptionValue: (option) => option[s_value],
+      width: width,
+      components: props.components,
+      onCreateOption: props.onCreateOption,
+   };
+
+   function Action(value, onChange, danger) {
+      return {
+         value: props.isMulti
+            ? props.options?.filter((c) => value?.includes(c[s_value]))
+            : props.options?.find((c) => c[s_value] === value),
+         onChange: (val) => (props.isMulti ? onChange?.(val.map((c) => c[s_value])) : onChange?.(val?.[s_value] ?? null)),
+         danger: danger ? true : false,
+      };
+   }
+
+   // busad select uud deer taviad antd select -iig ustga
+   // CreatableSelect - iig ashigla
 
    return (
-      <div className="App">
-         <StyledSelect
-            placeholder="Сонгох..."
-            defaultValue={selectedOption}
-            onChange={setSelectedOption}
-            menuPortalTarget={document.body}
-            styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
-            options={options}
-            isClearable
-            classNamePrefix="custom_select"
-            // theme={(theme) => ({
-            //   ...theme,
-            //   borderRadius: 0,
-            //   colors: {
-            //     ...theme.colors,
-            //     primary25: 'hotpink',
-            //     primary: 'black',
-            //   },
-            // })}
-
-            // classNames={{
-            //    control: (state) => (state.isFocused ? 'border-red-600' : 'border-grey-300'),
-            // }}
-         />
-      </div>
+      <TextInputStyle className={props.className} justinp={props.onlyInp ?? ``}>
+         <Label {...{ label, tooltip }} required={props?.rules?.required} />
+         {props?.control ? (
+            <Controller
+               control={props?.control}
+               name={props.name}
+               rules={props.rules}
+               render={({ field, fieldState }) => {
+                  return (
+                     <>
+                        <StyledSelect {...selectprops} {...field} {...Action(field.value, field.onChange, fieldState?.error)} />
+                        <ErrorMessage error={fieldState?.error} />
+                     </>
+                  );
+               }}
+            />
+         ) : (
+            <>
+               <StyledSelect
+                  {...selectprops}
+                  {...props}
+                  {...Action(props.value, (value) => props.onChange(props.register?.name, value), props?.error)}
+               />
+               <ErrorMessage error={props?.error} />
+            </>
+         )}
+      </TextInputStyle>
    );
 }
 // min-height: 38px; oor deeree iim bsan
 const StyledSelect = styled(Select)`
    .custom_select__control {
       background-color: ${(props) => props.theme.boxBackground};
-      border-color: ${(props) => props.theme.borderColor};
+      border-color: ${(props) => (props.danger ? props.theme.dangerColor : props.theme.borderColor)};
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      min-height: 36px; 
+      min-height: 36px;
+      width: ${(props) => props.width ?? `100%`};
       &:hover {
-         border-color: ${(props) => props.theme.borderColor};
-         background-color: ${(props) => props.theme.lightMainColor};
+         border-color: ${(props) => (props.danger ? props.theme.dangerColor : props.theme.borderColor)};
+         background-color: ${(props) => (props.isMulti ? `inheret` : props.theme.lightMainColor)};
       }
       .custom_select__input-container {
          color: ${(props) => props.theme.textColor};
-         .custom_select__input{
-          &::placeholder{
-            color:red;
-          }
-         }
       }
       .custom_select__single-value {
          color: ${(props) => props.theme.textColor};
+      }
+      .custom_select__multi-value {
+         background-color: ${(props) => props.theme.lightMainColor};
+         border-radius: ${(props) => props.theme.halfBorderRadius};
+         .custom_select__multi-value__label {
+            color: ${(props) => props.theme.textColor};
+         }
+         .custom_select__multi-value__remove {
+            svg {
+               fill: ${(props) => props.theme.lightTextColor};
+            }
+            &:hover {
+               background-color: ${(props) => props.theme.bgHover};
+               svg {
+                  fill: ${(props) => props.theme.mainColor};
+               }
+            }
+         }
+      }
+   }
+   .custom_select__control--is-focused {
+      border-color: ${(props) => (props.danger ? props.theme.dangerColor : props.theme.mainColor)};
+      box-shadow: 0 0 0 0.5px ${(props) => (props.danger ? props.theme.dangerColor : props.theme.mainColor)};
+   }
+   .custom_select__control--is-disabled {
+      opacity: 0.8;
+      .custom_select__single-value--is-disabled {
+         color: ${(props) => props.theme.lightTextColor};
+      }
+      .custom_select__indicators {
+         .custom_select__indicator {
+            svg {
+               fill: ${(props) => props.theme.lightTextColor};
+            }
+         }
       }
    }
 
@@ -75,7 +143,17 @@ const StyledSelect = styled(Select)`
          }
       }
    }
-   .custom_select__control--is-focused {
-      border-color: ${(props) => props.theme.mainColor};
-   }
 `;
+
+// theme={(theme) => ({
+//   ...theme,
+//   borderRadius: 0,
+//   colors: {
+//     ...theme.colors,
+//     primary25: 'hotpink',
+//     primary: 'black',
+//   },
+// })}
+// classNames={{
+//    control: (state) => (state.isFocused ? 'border-red-600' : 'border-grey-300'),
+// }}

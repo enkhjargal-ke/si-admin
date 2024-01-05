@@ -111,7 +111,7 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                icon={<Variant />}
                title="Бүтээгдэхүүний сонголт"
                description="Хэрэв таны бүтээгдэхүүн өөр өөр төрөлийн хэмжээ, өнгө болон материалтай бол энд дарж нэмнэ үү"
-               btnText="Сонголт нэмэх"
+               btntext="Сонголт нэмэх"
                onClick={() => {
                   if (!product?.price) {
                      setError('price', { type: 'focus', message: 'Үндсэн үнэ оруулна уу' }, { shouldFocus: true });

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 const NameLetter = ({ data, sm }) => {
    return (
-      <NameLetterStyle sm={sm} className="profile">
+      <NameLetterStyle sm={sm ? sm?.toString() : ``} className="profile">
          <div className="letter">{data?.firstName?.slice(0, 1).toUpperCase()}</div>
       </NameLetterStyle>
    );

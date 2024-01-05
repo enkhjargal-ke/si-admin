@@ -54,7 +54,7 @@ export const EmptySm = () => {
    return (
       <StyledEmptySm>
          <EmptySmSvg />
-         <span className='text'>Мэдээлэл байхгүй байна</span>
+         <span className='text'>Мэдээлэл олдсонгүй</span>
       </StyledEmptySm>
    );
 };

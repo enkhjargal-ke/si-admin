@@ -14,12 +14,12 @@ const Status = ({ status, className, rendertype}) => {
    // if(!status) return
    return (
       <StyleStatus
-         font={rtype[rendertype][status].fontColor}
+         font={rtype[rendertype][status].fontcolor}
          border={rtype[rendertype][status].border}
          color={rtype[rendertype][status].color}
          className={className}
       >
-         {rtype[rendertype][status].statusText}
+         {rtype[rendertype][status].statustext}
       </StyleStatus>
    );
 };
