@@ -25,6 +25,9 @@ const ProductAction = React.lazy(() => import('pages/storefront/products/Product
 const Collections = React.lazy(() => import('pages/storefront/products/collections'));
 const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'));
 
+const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'));
+const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'));
+
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
@@ -59,7 +62,15 @@ export default [
          { name: 'Хөнгөлөлт', path: 'discount', Component: Discount },
       ],
    },
-
+   {
+      name: 'Цаг захиалга',
+      path: 'timeservice',
+      icon: Dashboard, // webbuilder
+      subMenu: [
+         { name: 'Салбар', path: '', Component: Branches },
+         { name: 'Ажилтан', path: 'staff', Component: Staff },
+      ],
+   },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
    { name: 'Форм удирдах', path: 'form/*', icon: Form, Component: FormRoutes },
    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },
