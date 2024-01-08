@@ -3,7 +3,7 @@ import MediaInp from 'pages/storefront/content/components/MediaInp';
 import styled, { keyframes } from 'styled-components';
 
 const ImagesAction = ({ state, setValue, onChange, errors }) => {
-   const mainRef = useRef()
+   const mainRef = useRef();
    const [active, setActive] = useState({ id: null, url: '' });
 
    const dragEnd = (_, images) => {
@@ -38,11 +38,11 @@ const ImagesAction = ({ state, setValue, onChange, errors }) => {
       setValue('images', finalDrop);
    };
 
-   useEffect(() =>{
-      if(errors?.image){
-         mainRef.current.scrollIntoView()
+   useEffect(() => {
+      if (errors?.image) {
+         mainRef.current.scrollIntoView();
       }
-   },[errors?.image])
+   }, [errors?.image]);
 
    return (
       <StyledImages className="wrappers">
@@ -127,6 +127,7 @@ const StyledImages = styled.div`
    grid-template-columns: repeat(4, 1fr);
    grid-auto-rows: minmax(100px, auto);
    gap: 20px;
+   margin-bottom: 24px;
    .main_image {
       grid-column: 1 / 3;
       grid-row: 1 / 3;

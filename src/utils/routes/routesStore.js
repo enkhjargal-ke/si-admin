@@ -26,6 +26,7 @@ const Collections = React.lazy(() => import('pages/storefront/products/collectio
 const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'));
 
 const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'));
+const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branch/Action'));
 const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'));
 
 const Category = React.lazy(() => import('pages/storefront/products/category'));
@@ -68,6 +69,7 @@ export default [
       icon: Dashboard, // webbuilder
       subMenu: [
          { name: 'Салбар', path: '', Component: Branches },
+         { name: '#', path: ':branchid', Component: BranchAction },
          { name: 'Ажилтан', path: 'staff', Component: Staff },
       ],
    },

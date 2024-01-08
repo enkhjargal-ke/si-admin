@@ -8,22 +8,37 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import { Skeleton } from 'components/custom';
 import { styled } from 'styled-components';
+import { CustomUser } from 'components/svgs/advanced';
 
 const Staff = ({ name }) => {
    const navigate = useNavigate();
-   const { data = [], isLoading } = useQuery({
-      queryKey: [`${qKey.collection}/search`],
+   const {
+      data = [
+         {
+            _source: {
+               firstname: 'Firstname',
+               lastname: 'Lastname',
+               email: 'test@test.test',
+               phone: '0123456789',
+               image: 'https://example.com',
+               branch_id: 'Branch ID',
+            },
+            _id: '123',
+         },
+      ],
+      isLoading,
+   } = useQuery({
+      queryKey: [`${qKey.staff}/search`],
       queryFn: () =>
          request({
-            mainUrl: window.urls.product,
-            url: 'collection/search',
+            mainUrl: window.urls.staff,
+            url: 'staff/search',
             method: 'post',
             body: {
                parentId: '0',
             },
          }),
    });
-   console.log(isLoading);
    return (
       <StyledContainer>
          <Header title={name} onClick={() => navigate('new')} btntext={name + ' нэмэх'} />
@@ -34,12 +49,11 @@ const Staff = ({ name }) => {
                {isLoading ? (
                   <Skeleton range={3} width="100%" height="214px" />
                ) : (
-                  //   data?.map((item, ind) => {
-                  //      return <StyledCard key={ind}>card</StyledCard>;
-                  //   })
-                  <div className="cards">
-
-                  </div>
+                  data?.map((item, ind) => {
+                     return <div key={ind} className="cards">
+                        
+                     </div>;
+                  })
                )}
             </div>
          )}
