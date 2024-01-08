@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import SubscriptionActivate from './SubscriptionActivate';
 import { WrapperBox, ButtonStyle } from 'utils/elements/Styles';
 import messageAlert from 'utils/MessageAlert';
@@ -6,10 +6,10 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { IoIosCheckmarkCircle } from 'react-icons/io';
 import { BiTimeFive } from 'react-icons/bi';
 import useSearchParams from 'utils/hooks/CustomSearchParams';
-import { Skeleton, Button, Dialog } from 'components/custom';
-import { getThemeSettings } from 'utils/config/themeSettings';
+import { Skeleton, Button, Dialog, Ranger } from 'components/custom';
+// import { getThemeSettings } from 'utils/config/themeSettings';
 import request from 'utils/request';
-import { Slider, ConfigProvider } from 'antd';
+// import { Slider, ConfigProvider } from 'antd';
 import styled from 'styled-components';
 
 const initialDay = 30;
@@ -20,11 +20,11 @@ const PlanDetail = ({ data }) => {
    const [price, setPrice] = useState({ price: 0, loading: false, refetch: false });
    const [day, setDay] = useState(initialDay);
 
-   const { data: variantData = [], isSuccess } = useQuery({
+   const { data: variantData = [] } = useQuery({
       enabled: !!data?.id,
       queryKey: ['variant'],
-      queryFn: () => request({ mainUrl: window.urls.web, url: `plan-variant?plan_id=${data?.id}` })
-   })
+      queryFn: () => request({ mainUrl: window.urls.web, url: `plan-variant?plan_id=${data?.id}` }),
+   });
 
    const { mutate, isLoading } = useMutation({
       enabled: !price.loading,
@@ -33,7 +33,7 @@ const PlanDetail = ({ data }) => {
       onSuccess: (resdata) => {
          setPrice({ price: Comma(resdata?.newSubscription?.price), loading: false });
       },
-   })
+   });
 
    const { mutate: finalSubmit, isLoading: finalLoad } = useMutation({
       enabled: !price.loading,
@@ -41,8 +41,8 @@ const PlanDetail = ({ data }) => {
       mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, method: 'post', url: `subscription` }),
       onSuccess: (resdata) => {
          setActivate({ open: true, data: { ...resdata.subscription } });
-      }
-   })
+      },
+   });
 
    const filtered = variantData?.filter((item) => item.duration !== 1);
 
@@ -53,15 +53,11 @@ const PlanDetail = ({ data }) => {
 
    const onAfterChange = (event) => {
       setDay(event);
+      if(!data?.id){
+         return
+      }
       mutate({ planId: data?.id, webId: search.webid, duration: event });
    };
-
-   useEffect(() => {
-      if (isSuccess) {
-         setDay(initialDay);
-         mutate({ planId: data?.id, webId: search.webid, duration: initialDay });
-      }
-   }, [isSuccess]);
 
    function Subscription() {
       if (parseFloat(price.price?.replace?.(/,/g, '') ?? price.price) < 0) {
@@ -98,31 +94,7 @@ const PlanDetail = ({ data }) => {
                      -
                   </Button>
                   <div className="slider_item">
-                     {/* <Ranger /> */}
-                     <ConfigProvider
-                        theme={{
-                           components: {
-                              Slider: {
-                                 trackBg: getThemeSettings()?.mainColor,
-                                 dotSize: 14,
-                                 railSize: 4,
-                                 handleSize: 15,
-                                 handleSizeHover: 22,
-                              },
-                           },
-                        }}
-                     >
-                        <Slider
-                           onChange={(e) => onDayChange(e)}
-                           value={day}
-                           draggableTrack
-                           onAfterChange={(e) => onAfterChange(e)}
-                           min={14}
-                           max={365}
-                           defaultValue={30}
-                           marks={{ ...convert(filtered, 'duration'), ...marks }}
-                        />
-                     </ConfigProvider>
+                     <Ranger value={day} onChange={onDayChange} onAfterChange={onAfterChange} />
                   </div>
 
                   <Button disabled={day >= 365} onClick={() => onAfterChange(day + 1, true)} variant="default" className="countbtn">
@@ -272,15 +244,15 @@ const Container = styled.div`
    }
 `;
 
-const convert = (array, key) => {
-   const initialValue = {};
-   return array.reduce((obj, item) => {
-      return {
-         ...obj,
-         [item[key]]: { label: <SLabel active>{item.duration}</SLabel> },
-      };
-   }, initialValue);
-};
+// const convert = (array, key) => {
+//    const initialValue = {};
+//    return array.reduce((obj, item) => {
+//       return {
+//          ...obj,
+//          [item[key]]: { label: <SLabel active>{item.duration}</SLabel> },
+//       };
+//    }, initialValue);
+// };
 
 export const Comma = (el) => {
    if (el) {
@@ -292,15 +264,15 @@ export const Comma = (el) => {
    }
 };
 
-const SLabel = styled.div`
-   color: ${(props) => (props.active ? `green` : props.theme.lightTextColor)};
-   font-weight: ${(props) => (props.active ? `${(props) => props.theme.fontBold}` : `normal`)};
-`;
+// const SLabel = styled.div`
+//    color: ${(props) => (props.active ? `green` : props.theme.lightTextColor)};
+//    font-weight: ${(props) => (props.active ? `${(props) => props.theme.fontBold}` : `normal`)};
+// `;
 
-const marks = {
-   14: { label: <SLabel>14</SLabel> },
-   // 100: { label: <SLabel>100</SLabel> },
-   200: { label: <SLabel>200</SLabel> },
-   300: { label: <SLabel>300</SLabel> },
-   365: { label: <SLabel className="one_line">1-жил</SLabel> },
-};
+// const marks = {
+//    14: { label: <SLabel>14</SLabel> },
+//    // 100: { label: <SLabel>100</SLabel> },
+//    200: { label: <SLabel>200</SLabel> },
+//    300: { label: <SLabel>300</SLabel> },
+//    365: { label: <SLabel className="one_line">1-жил</SLabel> },
+// };

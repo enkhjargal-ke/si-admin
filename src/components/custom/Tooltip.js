@@ -6,7 +6,9 @@ import { TooltipIcon } from 'components/svgs/menu';
 const TooltipWithTrigger = ({ content, children, className, insideInp }) => {
    return (
       <TooltipComponent sideOffset={5} side="top" align="center" content={content ?? ''}>
-         <StyledTrigger insideinp={insideInp?.toString()??''} className={className}>{children ?? <TooltipIcon />}</StyledTrigger>
+         <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
+            {children ?? <TooltipIcon />}
+         </StyledTrigger>
       </TooltipComponent>
    );
 };
@@ -17,19 +19,19 @@ const StyledTrigger = styled.div`
    position: relative;
    cursor: pointer;
    display: inline-block;
-   margin-top:${props=>props.insideinp?`-2px`:`0px`};
+   margin-top: ${(props) => (props.insideinp ? `-2px` : `0px`)};
    svg {
-      width: ${props=>props.insideinp?`17px`:`20px`};
-      height: ${props=>props.insideinp?`17px`:`20px`};
+      width: ${(props) => (props.insideinp ? `17px` : `20px`)};
+      height: ${(props) => (props.insideinp ? `17px` : `20px`)};
       color: ${(props) => props.theme.lightTextColor};
       fill: ${(props) => props.theme.lightTextColor};
-      opacity:0.8;
+      opacity: 0.8;
    }
 `;
 
 export const TooltipComponent = ({ content, children, ...props }) => {
    return (
-      <Tooltip.Provider delayDuration={200} >
+      <Tooltip.Provider delayDuration={200}>
          <Tooltip.Root>
             <Tooltip.Trigger asChild>{children ?? <button>!</button>}</Tooltip.Trigger>
             <Tooltip.Portal>
@@ -102,7 +104,7 @@ const TooltipContent = styled(Tooltip.Content)`
    animation-duration: 400ms;
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
    will-change: transform, opacity;
-   z-index:1002;
+   z-index: 1002;
    max-width: 220px;
    &[data-state='closed'] {
       animation-name: ${slideClosed};
