@@ -7,7 +7,7 @@ import { Loading, QueueAnimate, Button } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
-import { Result } from 'antd';
+// import { Result } 
 
 const templates = [
    { title: 'Хоосон үүсгэх', type: 'BLANK' },
@@ -49,7 +49,9 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
          {finish.cond ? (
             <ChooseButtons active={finish.active}>
                <div className="personal">
-                  <Result status="success" title="Вэб хуудас амжилтай үүслээ!" />
+                  {/* <Result status="success" title="Вэб хуудас амжилтай үүслээ!" /> */}
+                  {/* {daraa shine iig uusge} */}
+                  <h3>Вэб хуудас амжилтай үүслээ</h3>
                   <div className="btns">
                      <Button
                         sizes="lg"

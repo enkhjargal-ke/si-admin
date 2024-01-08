@@ -8,7 +8,6 @@ import TextInput from 'components/Inputs/TextInput';
 import styled from 'styled-components';
 import { Steps } from 'antd';
 import { useMutation } from '@tanstack/react-query';
-// import { message } from 'antd';
 
 const initial = { name: '', description: '', freetrial: true, domain: '' };
 // [ LANDING, BLOG, STORE ]

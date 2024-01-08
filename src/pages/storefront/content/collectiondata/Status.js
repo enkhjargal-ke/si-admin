@@ -3,10 +3,11 @@ import React, { useMemo, useEffect } from 'react';
 import styled from 'styled-components';
 import { ctypes as cts } from 'utils/config/enums';
 import { BsDot } from 'react-icons/bs';
-import SelectInput, { Option } from 'components/library/Select';
+// import SelectInput, { Option } from 'components/library/Select';
 // import { MdModeEditOutline } from 'react-icons/md';
 // import { SiGooglesearchconsole } from 'react-icons/si';
 import { saveTypeAsset } from 'utils/config/enums';
+import { SelectInput } from 'components/custom';
 
 // type davhtsaj bolohgui
 const seoSetup = {
@@ -69,7 +70,7 @@ const Status = ({ data, seo, setSeo, ct }) => {
                <BsDot /> {saveTypeAsset[data?._source?.status ?? 'draft']?.statustext}
             </StyleStatus>
 
-             <div className="general_info">
+            <div className="general_info">
                <div className="title">Мэдээлэл</div>
                <div className="info">
                   <span className="field">Оруулсан</span>
@@ -80,7 +81,7 @@ const Status = ({ data, seo, setSeo, ct }) => {
                   <span className="value">{data?._source?.updatedAt?.slice(0, 10) ?? 'Одоо'}</span>
                </div>
             </div>
-            
+
             <div className="general_info select_parent">
                <div className="title"> Google - SEO</div>
                {Object.keys(SetupSeo)?.map((item, ind) => {
@@ -88,6 +89,16 @@ const Status = ({ data, seo, setSeo, ct }) => {
                      <div key={ind} className="item_list">
                         <div className="field">{SetupSeo[item].title}</div>
                         <SelectInput
+                           options={SetupSeo[item].options}
+                           value={seo[item]}
+                           onChange={(e) => onChange(item, e)}
+                           onlyInp
+                           selectValue="key"
+                           selectLabel="label"
+                           isClearable={false}
+                           sizes="sm"
+                        />
+                        {/* <SelectInput
                            defaultstyle={true.toString()}
                            value={seo[item]}
                            onChange={(e) => onChange(item, e)}
@@ -101,7 +112,7 @@ const Status = ({ data, seo, setSeo, ct }) => {
                                  </Option>
                               );
                            })}
-                        </SelectInput>
+                        </SelectInput> */}
                      </div>
                   );
                })}
@@ -116,7 +127,7 @@ export default Status;
 const Container = styled.div`
    grid-column: span 3 / auto;
    .ant-select {
-      width:100%;
+      width: 100%;
       .ant-select-selector {
          font-size: 12px;
       }
@@ -131,9 +142,10 @@ const Container = styled.div`
       .select_parent {
          .item_list {
             padding-bottom: 16px;
-            display:grid;
-            grid-template-columns:40% 1fr;
-            grid-gap:10px;
+            display: grid;
+            align-items:center;
+            grid-template-columns: 40% 1fr;
+            grid-gap: 10px;
          }
       }
       .general_info {

@@ -40,6 +40,7 @@ export const getThemeSettings = (darkMode) => {
 
       heightMd: 36,
       heightSm: 29,
+      heightLg: 40,
    };
    return {
       ...config,

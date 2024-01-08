@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
-import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/custom';
+import { Skeleton, QueueAnimate, TextInput, Button, Dialog, TagActive } from 'components/custom';
 import { rotate } from 'components/custom/Loading';
 import { getWebList } from 'pages/general/components/useQueryFn';
 import { StickyHeader } from 'components/layouts/Header';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
-import { Tag } from 'antd';
 // import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import { IoSearchOutline } from 'react-icons/io5';
@@ -158,9 +157,10 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                   <MdWorkspacePremium /> {data?.plan?.name}:
                </div>
                <div className="status">
-                  <Tag icon={<FaRegCircleCheck />} color="green">
+                  <TagActive icon={<FaRegCircleCheck />}  isActive >Идэвхтэй</TagActive>
+                  {/* <Tag icon={<FaRegCircleCheck />} color="green">
                      Идэвхтэй
-                  </Tag>
+                  </Tag> */}
                </div>
             </>
          );
@@ -168,9 +168,9 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
       return (
          <div className="status">
-            <Tag icon={<MdOutlineDangerous />} color="orange">
+            <TagActive icon={<MdOutlineDangerous />}>
                Хугацаа дууссан
-            </Tag>
+            </TagActive>
          </div>
       );
    }

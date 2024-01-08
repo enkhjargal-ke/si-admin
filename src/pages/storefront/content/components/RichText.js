@@ -7,7 +7,6 @@ import MediaIndex from 'siro-media-library';
 import CkEditor from 'components/CkEditor';
 import { Button } from 'components/custom';
 import { BsImage } from 'react-icons/bs';
-// import { Drawer } from 'antd';
 
 const RichText = ({ setChange, name, isHide, label, value, width = null, labelClassName, ...props }) => {
    const [mediaOpen, setMediaOpen] = useState(false);
