@@ -1,13 +1,11 @@
 import React from 'react';
 import Select from 'react-select';
+import CreatableSelect from 'react-select/creatable';
 import { styled } from 'styled-components';
 import { TextInputStyle } from './TextInput';
 import { Label, ErrorMessage } from 'components/custom';
 import { Controller } from 'react-hook-form';
 import { EmptySm } from 'components/EmptyState';
-
-// value={props.value}
-// onChange={(value) => props.onChange(props.name, value)}
 
 export default function SelectInput({ width, tooltip, label, ...props }) {
    const s_value = props.selectValue ?? `value`;
@@ -25,12 +23,16 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
       isLoading: props.isLoading ?? false,
       isClearable: props.isClearable ?? true,
       classNamePrefix: 'custom_select',
+      className: `input-${props.sizes ?? 'md'} input-status-${props.error ? `error` : ``}`,
       noOptionsMessage: () => <EmptySm />,
       getOptionLabel: (option) => option[s_label],
       getOptionValue: (option) => option[s_value],
       width: width,
       components: props.components,
+      // zowhon onCreateOption baigaa ued
       onCreateOption: props.onCreateOption,
+      getNewOptionData: (_, optionLabel) => ({ key: optionLabel }), // zowhon onCreateOption baigaa ued
+      formatCreateLabel: (inputVal) => `${inputVal} - Нэмэх`, // zowhon onCreateOption baigaa ued
    };
 
    function Action(value, onChange, danger) {
@@ -43,7 +45,6 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
       };
    }
 
-   // busad select uud deer taviad antd select -iig ustga
    // CreatableSelect - iig ashigla
 
    return (
@@ -77,12 +78,14 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
    );
 }
 // min-height: 38px; oor deeree iim bsan
-const StyledSelect = styled(Select)`
+const StyledSelect = styled((props) => (props.onCreateOption ? <CreatableSelect {...props} /> : <Select {...props} />))`
+   width: 100%;
+   max-width: 100%;
    .custom_select__control {
       background-color: ${(props) => props.theme.boxBackground};
       border-color: ${(props) => (props.danger ? props.theme.dangerColor : props.theme.borderColor)};
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      min-height: 36px;
+      // min-height: 36px;
       width: ${(props) => props.width ?? `100%`};
       &:hover {
          border-color: ${(props) => (props.danger ? props.theme.dangerColor : props.theme.borderColor)};

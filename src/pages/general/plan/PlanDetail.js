@@ -23,8 +23,8 @@ const PlanDetail = ({ data }) => {
    const { data: variantData = [], isSuccess } = useQuery({
       enabled: !!data?.id,
       queryKey: ['variant'],
-      queryFn: () => request({ mainUrl: window.urls.web, url: `plan-variant?plan_id=${data?.id}` }),
-   });
+      queryFn: () => request({ mainUrl: window.urls.web, url: `plan-variant?plan_id=${data?.id}` })
+   })
 
    const { mutate, isLoading } = useMutation({
       enabled: !price.loading,
@@ -33,7 +33,7 @@ const PlanDetail = ({ data }) => {
       onSuccess: (resdata) => {
          setPrice({ price: Comma(resdata?.newSubscription?.price), loading: false });
       },
-   });
+   })
 
    const { mutate: finalSubmit, isLoading: finalLoad } = useMutation({
       enabled: !price.loading,
@@ -41,8 +41,8 @@ const PlanDetail = ({ data }) => {
       mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, method: 'post', url: `subscription` }),
       onSuccess: (resdata) => {
          setActivate({ open: true, data: { ...resdata.subscription } });
-      },
-   });
+      }
+   })
 
    const filtered = variantData?.filter((item) => item.duration !== 1);
 
@@ -98,12 +98,12 @@ const PlanDetail = ({ data }) => {
                      -
                   </Button>
                   <div className="slider_item">
+                     {/* <Ranger /> */}
                      <ConfigProvider
                         theme={{
                            components: {
                               Slider: {
                                  trackBg: getThemeSettings()?.mainColor,
-                                 // dotActiveBorderColor:'#000',
                                  dotSize: 14,
                                  railSize: 4,
                                  handleSize: 15,

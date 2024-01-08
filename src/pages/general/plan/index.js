@@ -8,7 +8,8 @@ import useSearchParams from 'utils/hooks/CustomSearchParams';
 import PlanDetail from './PlanDetail';
 import { getWeb } from '../components/useQueryFn';
 import { BiWorld } from 'react-icons/bi';
-import { Steps, Tag } from 'antd';
+import { TagActive } from 'components/custom';
+import { Steps } from 'antd';
 import LandingPage from '../landing';
 import { MdWorkspacePremium } from 'react-icons/md';
 import PlanCards from '../components/PlanCards';
@@ -36,9 +37,9 @@ const Plan = () => {
          status: search.plan ? 'finish' : search.webid ? 'process' : 'process',
          description: (
             selectedPlan?.name && <StyledTag>
-               <Tag icon={<MdWorkspacePremium />} color="geekblue">
+               <TagActive icon={<MdWorkspacePremium />} >
                   {selectedPlan?.name}
-               </Tag>
+               </TagActive>
             </StyledTag>
          ),
       },
@@ -46,9 +47,9 @@ const Plan = () => {
          title: 'Сайт сонгох',
          description: (
             webData?.name && <StyledTag>
-               <Tag icon={<BiWorld />} color="geekblue">
+               <TagActive icon={<BiWorld />} >
                   {webData?.name}
-               </Tag>
+               </TagActive>
             </StyledTag>
          ),
          status: search.webid ? 'finish' : '',

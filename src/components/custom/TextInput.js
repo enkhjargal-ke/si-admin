@@ -171,14 +171,36 @@ export const TextInputStyle = styled.div`
    .input-sm {
       font-size: ${(props) => props.theme.fs};
       height: ${(props) => props.theme.heightSm}px;
+      .custom_select__control,
+      .custom_select__value-container,
+      .custom_select__indicators {
+         font-size: ${(props) => props.theme.fs};
+         min-height: ${(props) => props.theme.heightSm}px;
+         height: ${(props) => props.theme.heightSm}px;
+      }
    }
+
    .input-md {
       font-size: ${(props) => props.theme.fs2};
       height: ${(props) => props.theme.heightMd}px;
+      .custom_select__control,
+      .custom_select__value-container,
+      .custom_select__indicators {
+         font-size: ${(props) => props.theme.fs};
+         height: ${(props) => props.theme.heightMd}px;
+         min-height: ${(props) => props.theme.heightMd}px;
+      }
    }
    .input-lg {
       font-size: ${(props) => props.theme.fs3};
-      height: 40px;
+      height: ${(props) => props.theme.heightLg}px;
+      .custom_select__control,
+      .custom_select__value-container,
+      .custom_select__indicators {
+         font-size: ${(props) => props.theme.fs3};
+         height: ${(props) => props.theme.heightLg}px;
+         min-height: ${(props) => props.theme.heightLg}px;
+      }
    }
    .input-status-error {
       border: 1px solid ${(props) => props.theme.dangerColor} !important;
