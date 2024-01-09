@@ -172,7 +172,7 @@ export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) => {
          {mutateLoading && <Loading load={true} inside />}
          <img
             onClick={() => setMediaOpen(true)}
-            src={url && url !== '' ? url : window?.location?.origin + `/assets/images/placeholder.jpeg`}
+            src={url && url !== '' ? url : window?.location?.origin + `/img/placeholder.jpeg`}
             alt="url"
          />
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />

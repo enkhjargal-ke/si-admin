@@ -1,9 +1,6 @@
 import React from 'react';
-import TextInput from 'components/Inputs/TextInput';
-import { DatePicker } from 'components/custom';
-import SwitchComponent from 'components/Inputs/SwitchInput';
+import { DatePicker, TextInput, Switch } from 'components/custom';
 import { RenderImage } from 'pages/storefront/content/components/RenderColumns';
-// import TextArea from 'components/Inputs/TextAreaInput'
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 import RichText from 'pages/storefront/content/components/RichText';
 import SelectInp from 'pages/storefront/content/components/SelectInp';
@@ -26,10 +23,6 @@ export const tableAddition = {
 
 export const ttypes = ['text', 'richtext', 'media'];
 
-const NumberInp = (props) => {
-   return <TextInput {...props} type="number" />;
-};
-
 export default {
    text: {
       Component: TextInput,
@@ -47,7 +40,7 @@ export default {
       cell: (item) => HtmlToText(item ?? ''),
    },
    float: {
-      Component: NumberInp,
+      Component: (props) => <TextInput {...props} type="number" />,
       defaultValue: null,
       ellipsis: true,
       className: 'flex_right',
@@ -74,7 +67,14 @@ export default {
    },
    //zas ajillahgui bga
    boolean: {
-      Component: SwitchComponent,
+      Component: (props) => (
+         <Switch
+            {...props.register}
+            {...props}
+            checked={props.checked}
+            onChange={(checked) => props.onChange(props.register.name, checked)}
+         />
+      ),
       cell: (item) => Status({ status: item, rendertype: 'boolean' }),
       defaultValue: false,
    },

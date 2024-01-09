@@ -4,11 +4,11 @@ import { useParams } from 'react-router-dom';
 import { afterSuccess } from 'utils/request';
 import { Button, TextInput } from 'components/custom';
 import { useForm } from 'react-hook-form';
-import { PlusOutlined } from '@ant-design/icons';
+// import { PlusOutlined } from '@ant-design/icons';
 import { webAction } from 'pages/general/components/useQueryFn';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
-const initial = { title: '', containerWidth:'', description: '', thumbnail: '', thumbnail_sm: '' };
+const initial = { title: '', containerWidth: '', description: '', thumbnail: '', thumbnail_sm: '' };
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams();
 
@@ -63,8 +63,15 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                   addonAfter="px"
                />
             </div>
-           
-            <TextInput areaheight="120px" type="textarea" label="Вэбийн тайлбар" name="description" rules={{ required: 'Вэбийн тайлбар' }} control={control} />
+
+            <TextInput
+               areaheight="120px"
+               type="textarea"
+               label="Вэбийн тайлбар"
+               name="description"
+               rules={{ required: 'Вэбийн тайлбар' }}
+               control={control}
+            />
          </form>
          <div className="handle_body">
             <div className="image_par">
@@ -88,7 +95,12 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
          </div>
 
          <div className="button_par">
-            <Button form="hook-form" loading={isLoading} type="submit" icon={<PlusOutlined />}>
+            <Button
+               form="hook-form"
+               loading={isLoading}
+               type="submit"
+               // icon={<PlusOutlined />}
+            >
                Хадгалах
             </Button>
          </div>

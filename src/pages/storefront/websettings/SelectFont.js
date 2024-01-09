@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { PlusOutlined } from '@ant-design/icons';
+// import { PlusOutlined } from '@ant-design/icons';
 import DeleteContent from 'components/DeleteContent';
 import { afterSuccess } from 'utils/request';
 import { webAction } from 'pages/general/components/useQueryFn';
@@ -9,7 +9,7 @@ import { Button, TextInput, Switch } from 'components/custom';
 import { useForm, useController } from 'react-hook-form';
 import styled from 'styled-components';
 
-const initial = { key: '', value: '', url:'', isDefault: false };
+const initial = { key: '', value: '', url: '', isDefault: false };
 
 const SelectFont = ({ parentData, handle, selected }) => {
    const { storeid } = useParams();
@@ -59,13 +59,13 @@ const SelectFont = ({ parentData, handle, selected }) => {
          <form onSubmit={handleSubmit(submitHandle)}>
             <div className="handle_body">
                <div className="row">
-                  <TextInput name="key" rules={{ required: "Нэрлэх" }} control={control} label="Нэрлэх" placeholder="Жишээ нь: font1" />
+                  <TextInput name="key" rules={{ required: 'Нэрлэх' }} control={control} label="Нэрлэх" placeholder="Жишээ нь: font1" />
                   <Switch name="isDefault" checked={field.value} onChange={(e) => field.onChange(e)} label="Үндсэн фонт" />
                </div>
 
                <TextInput
                   name="value"
-                  rules={{ required: "Фонтны утга" }}
+                  rules={{ required: 'Фонтны утга' }}
                   control={control}
                   label="Фонтны утга"
                   placeholder="font-family: 'Manrope', sans-serif;"
@@ -73,7 +73,7 @@ const SelectFont = ({ parentData, handle, selected }) => {
                />
                <TextInput
                   name="url"
-                  rules={{ required: "Линк" }}
+                  rules={{ required: 'Линк' }}
                   control={control}
                   label="Линк"
                   placeholder="<link href=''>"
@@ -81,7 +81,11 @@ const SelectFont = ({ parentData, handle, selected }) => {
                />
             </div>
             <div className="button_par">
-               <Button loading={isLoading} type="submit" icon={<PlusOutlined />}>
+               <Button
+                  loading={isLoading}
+                  type="submit"
+                  // icon={<PlusOutlined />}
+               >
                   {selected.type === 'delete' ? 'Устгах' : 'Хадгалах'}
                </Button>
             </div>

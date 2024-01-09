@@ -184,7 +184,7 @@ const ProductAction = () => {
                            // tooltip={
                            //    <div>
                            //       {' '}
-                           //       <img src="/assets/images/ribbon.png" alt="place" />{' '}
+                           //       <img src="/images/ribbon.png" alt="place" />{' '}
                            //    </div>
                            // }
                         />

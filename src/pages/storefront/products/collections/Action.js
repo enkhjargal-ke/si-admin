@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { StyledAction } from '../component/Styles';
 import { useForm, Controller, useFieldArray } from 'react-hook-form';
 import { useParams, useNavigate } from 'react-router-dom';
-import { TextInput, Button, Switch, Dialog, Checkbox, TooltipWithTrigger, Select } from 'components/custom';
+import { TextInput, Button, Switch, Dialog, Checkbox, Select } from 'components/custom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
@@ -20,7 +20,6 @@ import AddTextButton from '../component/AddTextButton';
 import RouteHeader from 'components/RouteHeader';
 // import { IoAdd } from 'react-icons/io5';
 import { GoArrowLeft } from 'react-icons/go';
-
 import SelectProduct from '../component/SelectProduct';
 
 const method = Object.freeze({
@@ -193,7 +192,7 @@ const Action = () => {
                   <div className="select_type">
                      <div className="parent_label">
                         Бараа сонгох аргачлал{' '}
-                        <TooltipWithTrigger content="Сонгосон барааг оруулах эсвэл боломжит бараануудаас нөхцлөөр сонгох эсэх" />
+                        {/* <TooltipWithTrigger content="Сонгосон барааг оруулах эсвэл боломжит бараануудаас нөхцлөөр сонгох эсэх" /> */}
                      </div>
                      <div className="select_section">
                         <Checkbox

@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import TextInput from 'components/Inputs/TextInput';
 import styled from 'styled-components';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { actionTypes } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'utils/setErroToInput';
 // import SelectComp, { Option } from 'components/Inputs/SelectInput';
-import { Button, DatePicker, SelectInput, Switch } from 'components/custom';
+import { Button, DatePicker, SelectInput, Switch, TextInput } from 'components/custom';
 // import { usePages } from '../pages/Index';
 import { qKey } from 'utils/config/queryKeys';
 // import { converts } from 'utils/hooks/queriesWithTranlate';
@@ -127,7 +126,7 @@ const Action = ({ selected, handle }) => {
                {'*' !== watch()?.pages?.at(0) && (
                   <SelectInput
                      name="pages"
-                     rules={{ required: 'Хуудас сонгох сонгонуу' }}
+                     rules={{ required: 'Хуудас сонгоно уу' }}
                      control={control}
                      label="Хуудас сонгох"
                      isLoading={isLoading}

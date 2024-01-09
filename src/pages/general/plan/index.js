@@ -1,5 +1,4 @@
 import React from 'react';
-// import { HeadTitle } from 'miscs/elements/Styles';
 import { StickyHeader } from 'components/layouts/Header';
 import styled from 'styled-components';
 import { useQuery } from '@tanstack/react-query';
@@ -8,15 +7,14 @@ import useSearchParams from 'utils/hooks/CustomSearchParams';
 import PlanDetail from './PlanDetail';
 import { getWeb } from '../components/useQueryFn';
 import { BiWorld } from 'react-icons/bi';
-import { TagActive } from 'components/custom';
-import { Steps } from 'antd';
+import { TagActive, Steps } from 'components/custom';
 import LandingPage from '../landing';
 import { MdWorkspacePremium } from 'react-icons/md';
 import PlanCards from '../components/PlanCards';
 
 const Plan = () => {
    const [search, setSearch] = useSearchParams({});
-   const { data: webData = {} } = getWeb({ storeid:search.webid })
+   const { data: webData = {} } = getWeb({ storeid: search.webid });
    const { data = [], isLoading } = useQuery({ queryKey: ['plan'], queryFn: () => request({ mainUrl: window.urls.web, url: 'plan' }) });
    const selectedPlan = data.find((item) => item.id === search.plan);
 
@@ -35,21 +33,17 @@ const Plan = () => {
       {
          title: 'Багц сонгох',
          status: search.plan ? 'finish' : search.webid ? 'process' : 'process',
-         description: (
-            selectedPlan?.name && <StyledTag>
-               <TagActive icon={<MdWorkspacePremium />} >
-                  {selectedPlan?.name}
-               </TagActive>
+         description: selectedPlan?.name && (
+            <StyledTag>
+               <TagActive icon={<MdWorkspacePremium />}>{selectedPlan?.name}</TagActive>
             </StyledTag>
          ),
       },
       {
          title: 'Сайт сонгох',
-         description: (
-            webData?.name && <StyledTag>
-               <TagActive icon={<BiWorld />} >
-                  {webData?.name}
-               </TagActive>
+         description: webData?.name && (
+            <StyledTag>
+               <TagActive icon={<BiWorld />}>{webData?.name}</TagActive>
             </StyledTag>
          ),
          status: search.webid ? 'finish' : '',
@@ -77,6 +71,9 @@ const Plan = () => {
                <div className="step_header">
                   <Steps onChange={stepOnchange} current={checkStep()} items={items} />
                </div>
+               {/* <div className="step_header">
+                  <Steps onChange={stepOnchange} current={checkStep()} items={items} />
+               </div> */}
                {!search.plan ? (
                   <PlanCards data={data ?? []} setSearch={setSearch} search={search} loading={isLoading} />
                ) : !search.webid ? (
@@ -104,10 +101,10 @@ const StyledTag = styled.div`
       gap: 8px;
       margin-inline-end: 0px;
       line-height: 23px;
-      font-weight:  ${props=>props.theme.fontSemiBold};
+      font-weight: ${(props) => props.theme.fontSemiBold};
       text-transform: lowercase;
-      svg{
-         font-size:15px;
+      svg {
+         font-size: 15px;
       }
       span {
          ::first-letter {

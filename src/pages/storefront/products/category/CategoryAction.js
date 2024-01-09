@@ -222,8 +222,8 @@ export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
                      >
                         {item}
                      </div>
-                     <span className="slash">/</span>
-                     {withSelect === item ? `...` : ''}
+                     {index + 1 < headNav?.length ? <span className="slash">/</span>:<span className="slash">{`<`}</span>}
+                     {/* {withSelect === item ? `...` : ''} */}
                   </React.Fragment>
                );
             })}

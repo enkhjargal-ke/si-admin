@@ -98,7 +98,7 @@ const Container = styled.div`
       width: 300px;
    }
    .webs_parent {
-      background-color: ${(props) => props.theme.boxBackground};
+      background-color: ${(props) => (props.theme?.isDark ? props.theme.bodyBackground : props.theme.boxBackground)};
       border-radius: ${(props) => props.theme.halfBorderRadius};
       width: 100%;
       .header {
@@ -106,18 +106,18 @@ const Container = styled.div`
          align-items: center;
          justify-content: space-between;
          padding: 15px 25px;
-         border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
+         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
          .title {
             font-size: ${(props) => props.theme.fs2};
             font-weight: ${(props) => props.theme.fontSemiBold};
-            display:flex;
-            align-items:end;
-            gap:10px;
-            .count{
+            display: flex;
+            align-items: end;
+            gap: 10px;
+            .count {
                color: ${(props) => props.theme.lightTextColor};
                font-weight: ${(props) => props.theme.fontBold};
                font-size: ${(props) => props.theme.fs3};
-               opacity:0.7;
+               opacity: 0.7;
             }
          }
       }
@@ -157,7 +157,9 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                   <MdWorkspacePremium /> {data?.plan?.name}:
                </div>
                <div className="status">
-                  <TagActive icon={<FaRegCircleCheck />}  isActive >Идэвхтэй</TagActive>
+                  <TagActive icon={<FaRegCircleCheck />} isActive>
+                     Идэвхтэй
+                  </TagActive>
                   {/* <Tag icon={<FaRegCircleCheck />} color="green">
                      Идэвхтэй
                   </Tag> */}
@@ -168,9 +170,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
       return (
          <div className="status">
-            <TagActive icon={<MdOutlineDangerous />}>
-               Хугацаа дууссан
-            </TagActive>
+            <TagActive icon={<MdOutlineDangerous />}>Хугацаа дууссан</TagActive>
          </div>
       );
    }
@@ -182,17 +182,17 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
                <img
                   className="store_logo"
-                  src={data.renderData?.mainconfig?.thumbnail ?? window?.location?.origin + '/assets/images/landing_placeholder.jpeg'}
-                  alt="logo"
+                  src={data.renderData?.mainconfig?.thumbnail ?? window?.location?.origin + '/img/landing_placeholder.jpeg'}
+                  alt="log"
                />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
-                        <Button  onClick={() => asLinkTag(data?.id, 'builder')}>
+                        <Button onClick={() => asLinkTag(data?.id, 'builder')}>
                            <RxExternalLink />
                            Web Builder
                         </Button>
-                        <Button  onClick={() => asLinkTag(data?.id, 'admin')}>
+                        <Button onClick={() => asLinkTag(data?.id, 'admin')}>
                            <MdAdminPanelSettings /> Admin
                         </Button>
                      </QueueAnimate>

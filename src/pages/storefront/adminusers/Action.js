@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { SendOutlined } from '@ant-design/icons';
+// import { SendOutlined } from '@ant-design/icons';
 import { useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import SetErrorToInput from 'utils/setErroToInput';
@@ -199,7 +199,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                   <Button
                      onClick={() => (handle(false), handleInvite(true))}
                      loading={isLoading}
-                     icon={<SendOutlined />}
+                     // icon={<SendOutlined />}
                      sizes="lg"
                      variant="default"
                   >

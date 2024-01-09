@@ -27,7 +27,7 @@ const Button = forwardRef(({ children, disabled = false, fullradius, variant = '
       };
 
       return (
-         <ButtonStyle fullradius={fullradius} className={`am_btn`} width={props.width}>
+         <ButtonStyle fullradius={fullradius?.toString()??''} className={`am_btn`} width={props.width}>
             <button
                disabled={loading || disabled}
                {...props}

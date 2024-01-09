@@ -1,19 +1,17 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { PlusOutlined } from '@ant-design/icons';
-import TextInput from 'components/Inputs/TextInput';
-// import SelectInput, { Option } from 'components/Inputs/SelectInput';
-import SelectCustom from 'components/Inputs/SelectCustom';
 import { webAction } from 'pages/general/components/useQueryFn';
 import { afterSuccess } from 'utils/request';
 import { CheckSubmit } from './Index';
 import DeleteContent from 'components/DeleteContent';
-// import Button from 'components/library/Button';
-import { Button } from 'components/custom';
+import { Button, TextInput, SelectInput } from 'components/custom';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 
-const selectdata = [{ value: 'js', label:'js' }, { value: 'css', label:'css' }];
+const selectdata = [
+   { value: 'js', label: 'js' },
+   { value: 'css', label: 'css' },
+];
 
 const initial = { type: '', url: '' };
 
@@ -52,34 +50,15 @@ const Resource = ({ parentData, handle, selected }) => {
       <SettingComp>
          <form onSubmit={handleSubmit(submitHandle)}>
             <div className="handle_body">
-               <SelectCustom
+               <SelectInput
                   label="Төрөл сонгох"
                   name="type"
                   control={control}
                   rules={{ required: 'Төрлөө сонгоно уу' }}
                   options={selectdata}
+                  isClearable={false}
                />
-               {/* <SelectInput
-                  label="Төрөл сонгох"
-                  name="type"
-                  control={control}
-                  rules={{ required: 'Төрлөө сонгоно уу' }}
-                  virtual={false}
-                  // options={selectdata}
-               >
-                  {selectdata.map((item,ind)=>{
-                     return(
-                        <Option
-                         key={ind} value={item.value}
-                         aria-describedby='radix-:ra:'
-                         aria-labelledby='radix-:r9:'
-                        
-                        >
-                           {item.value}
-                        </Option>
-                     )
-                  })}
-               </SelectInput> */}
+
                <TextInput
                   label="Холбоос `Link`"
                   name="url"
@@ -89,7 +68,7 @@ const Resource = ({ parentData, handle, selected }) => {
                />
             </div>
             <div className="button_par">
-               <Button loading={isLoading} type="submit" icon={<PlusOutlined />}>
+               <Button loading={isLoading} type="submit">
                   {selected.type === 'delete' ? 'Устгах' : 'Хадгалах'}
                </Button>
             </div>
