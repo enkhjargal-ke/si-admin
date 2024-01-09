@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import Select from 'react-select';
 import CreatableSelect from 'react-select/creatable';
 import { styled } from 'styled-components';
@@ -7,7 +7,7 @@ import { Label, ErrorMessage } from 'components/custom';
 import { Controller } from 'react-hook-form';
 import { EmptySm } from 'components/EmptyState';
 
-export default function SelectInput({ width, tooltip, label, ...props }) {
+const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
    const s_value = props.selectValue ?? `value`;
    const s_label = props.selectLabel ?? `label`;
 
@@ -47,8 +47,6 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
       };
    }
 
-   // CreatableSelect - iig ashigla
-
    return (
       <TextInputStyle className={props.className} justinp={props.onlyInp ?? ``}>
          <Label {...{ label, tooltip }} required={props?.rules?.required} />
@@ -60,7 +58,12 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
                render={({ field, fieldState }) => {
                   return (
                      <>
-                        <StyledSelect {...selectprops} {...field} {...Action(field.value, field.onChange, fieldState?.error)} />
+                        <StyledSelect
+                           {...selectprops}
+                           {...field}
+                           {...Action(field.value, field.onChange, fieldState?.error)}
+                           ref={field.ref}
+                        />
                         <ErrorMessage error={fieldState?.error} />
                      </>
                   );
@@ -68,15 +71,23 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
             />
          ) : (
             <>
-               <StyledSelect {...selectprops} {...props} {...Action(props.value, props.onChange, props?.error)} />
+               <StyledSelect {...selectprops} {...props} {...Action(props.value, props.onChange, props?.error)} ref={ref} />
                <ErrorMessage error={props?.error} />
             </>
          )}
       </TextInputStyle>
    );
-}
-// min-height: 38px; oor deeree iim bsan
-const StyledSelect = styled((props) => (props.onCreateOption ? <CreatableSelect {...props} /> : <Select {...props} />))`
+});
+
+SelectInput.displayName = 'SelectInput';
+export default SelectInput;
+
+const WithForward = forwardRef((props, ref) =>
+   props.onCreateOption ? <CreatableSelect {...props} ref={ref} /> : <Select {...props} ref={ref} />
+);
+WithForward.displayName = 'WithForward';
+
+const StyledSelect = styled(WithForward)`
    width: 100%;
    max-width: 100%;
    .custom_select__control {

@@ -126,7 +126,7 @@ const Action = ({ selected, handle }) => {
                {'*' !== watch()?.pages?.at(0) && (
                   <SelectInput
                      name="pages"
-                     rules={{ required: 'Хуудас сонгох сонгонуу' }}
+                     rules={{ required: 'Хуудас сонгоно уу' }}
                      control={control}
                      label="Хуудас сонгох"
                      isLoading={isLoading}

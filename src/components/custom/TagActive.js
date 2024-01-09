@@ -18,7 +18,7 @@ const status = {
 
 const TagActive = ({ isActive, children, fullRadius, className, icon }) => {
    return (
-      <StyledTag className={className} fullradius={fullRadius} stat={isActive ? `active` : `inactive`}>
+      <StyledTag className={className} fullradius={fullRadius?.toString() ?? ''} stat={isActive ? `active` : `inactive`}>
          {icon} {children}
       </StyledTag>
    );
@@ -39,9 +39,9 @@ export const StyledTag = styled.span`
    line-height: 19px;
    display: flex;
    align-items: center;
-   width:fit-content;
-   gap:5px;
-   svg{
-      font-size:12px;
+   width: fit-content;
+   gap: 5px;
+   svg {
+      font-size: 12px;
    }
 `;

@@ -103,9 +103,10 @@ const Variants = ({ setValue, variantData, product, setError }) => {
       setAction({ isOpen: false, type: 'add' });
    };
 
+   // SelectInput - eeer soliod barag bugdiin bolgochihmoor ym bishu
+
    return (
       <StyledVariant>
-         {/* <h1 onClick={()=>refetch()}>bariant data</h1> */}
          {!variants?.at(0) ? (
             <Default
                icon={<Variant />}

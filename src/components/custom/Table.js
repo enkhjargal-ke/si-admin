@@ -106,8 +106,6 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
       ...tableType(!!props.manualPagination),
    });
 
-   // console.log(table.getcolmnid);
-
    return (
       <Container
          hidehead={props.hideHead}

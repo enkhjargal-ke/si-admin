@@ -125,7 +125,7 @@ const Forms = () => {
          setConfirm({ isOpen: false });
          return;
       }
-      mutate({ url: `?id=${typeid}`, method: 'delete', data: {} });
+      mutate({ url: `?id=${typeid}`, method: 'delete', data: {} }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) });
       setConfirm({ isOpen: false });
    };
 
