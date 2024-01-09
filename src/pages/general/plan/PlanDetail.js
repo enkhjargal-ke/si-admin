@@ -9,7 +9,6 @@ import useSearchParams from 'utils/hooks/CustomSearchParams';
 import { Skeleton, Button, Dialog, Ranger } from 'components/custom';
 // import { getThemeSettings } from 'utils/config/themeSettings';
 import request from 'utils/request';
-// import { Slider, ConfigProvider } from 'antd';
 import styled from 'styled-components';
 
 const initialDay = 30;

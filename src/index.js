@@ -1,6 +1,4 @@
 import React from 'react';
-// import { ConfigProvider, theme } from 'antd';
-// import mnMN from 'antd/lib/locale/mn_MN';
 import { BrowserRouter } from 'react-router-dom';
 // import { unstable_HistoryRouter as Router } from 'react-router-dom';
 // import history from './history'; if you want changes listener
@@ -33,7 +31,7 @@ export const queryClient = new QueryClient({
          cacheTime: 0,
          refetchOnWindowFocus: false,
       },
-   }
+   },
 });
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

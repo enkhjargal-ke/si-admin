@@ -82,7 +82,6 @@ const ShowUnit = ({ price }) => {
                         triggerClassName="triggerv2"
                         onValueChange={(value) => onChange('pertype', value)}
                         isGroup
-                        // defaultValue={columns.at(0)?.value}
                         value={units.pertype}
                         options={columns}
                      />

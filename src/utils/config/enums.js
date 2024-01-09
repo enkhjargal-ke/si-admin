@@ -1,6 +1,6 @@
 import React from 'react';
 import { MdEdit } from 'react-icons/md';
-import { PlusOutlined } from '@ant-design/icons';
+import { IoAdd } from "react-icons/io5";
 
 export const saveType = Object.freeze({
    published: 'published',
@@ -62,7 +62,7 @@ export const actionTypes = {
    add: {
       button_text: 'Шинээр нэмэх',
       method: 'post',
-      icon: <PlusOutlined />,
+      icon: <IoAdd />,
    },
    edit: {
       button_text: 'Хадгалах',

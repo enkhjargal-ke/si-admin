@@ -1,11 +1,9 @@
 import React from 'react';
 import { useMutation } from '@tanstack/react-query';
-// import { AiOutlineCloseCircle } from 'react-icons/ai';
 import request from 'utils/request';
 import { Button } from 'components/custom';
 import { useNavigate } from 'react-router-dom';
 import messageAlert from 'utils/MessageAlert';
-import { QRCode } from 'antd';
 import styled from 'styled-components';
 
 const SubscriptionActivate = ({ data }) => {
@@ -19,25 +17,17 @@ const SubscriptionActivate = ({ data }) => {
       },
    });
 
-//    const { mutate: deleteSubmit, isLoading: finalLoad } = useMutation({
-//       // enabled: !price.loading,
-//       mutationKey: ['subscription'],
-//       mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, method: 'delete', url: `subscription/${data.webId}` }),
-//       onSuccess: () => {
-//          navigate('/plan');
-//       },
-//    });
+   //    const { mutate: deleteSubmit, isLoading: finalLoad } = useMutation({
+   //       // enabled: !price.loading,
+   //       mutationKey: ['subscription'],
+   //       mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, method: 'delete', url: `subscription/${data.webId}` }),
+   //       onSuccess: () => {
+   //          navigate('/plan');
+   //       },
+   //    });
 
    return (
       <Container>
-         <QRCode
-            size={200}
-            errorLevel="M"
-            value="https://www.admin.siro.mn/plan"
-            iconSize={50}
-            // icon="https://www.admin.siro.mn/img/siro.svg"
-         />
-
          <div className="footer">
             <Button loading={isLoading} onClick={() => mutate(null)}>
                Баталгаажуулах

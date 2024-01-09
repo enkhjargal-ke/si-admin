@@ -40,7 +40,9 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
          value: props.isMulti
             ? props.options?.filter((c) => value?.includes(c[s_value]))
             : props.options?.find((c) => c[s_value] === value),
-         onChange: (val) => (props.isMulti ? onChange?.(val.map((c) => c[s_value])) : onChange?.(val?.[s_value] ?? null)),
+         onChange: (val) => {
+            props.isMulti ? onChange?.(val.map((c) => c[s_value])) : onChange?.(val?.[s_value] ?? null);
+         },
          danger: danger ? true : false,
       };
    }
@@ -66,11 +68,7 @@ export default function SelectInput({ width, tooltip, label, ...props }) {
             />
          ) : (
             <>
-               <StyledSelect
-                  {...selectprops}
-                  {...props}
-                  {...Action(props.value, (value) => props.onChange(props.register?.name, value), props?.error)}
-               />
+               <StyledSelect {...selectprops} {...props} {...Action(props.value, props.onChange, props?.error)} />
                <ErrorMessage error={props?.error} />
             </>
          )}
@@ -136,7 +134,8 @@ const StyledSelect = styled((props) => (props.onCreateOption ? <CreatableSelect 
 
    .custom_select__indicators {
       .custom_select__indicator-separator {
-         background-color: ${(props) => props.theme.borderColor};
+         // background-color: ${(props) => props.theme.borderColor};
+         display: none;
       }
       .custom_select__indicator {
          svg {

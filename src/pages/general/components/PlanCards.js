@@ -32,11 +32,11 @@ const PlanCards = ({ data = [], loading, setSearch, search }) => {
             {data?.concat(CustomPlan)?.map((item, i) => {
                const findColor = colors?.[i];
                return (
-                  <StyledCard className="card_item" key={i} selected={i} baseColor={findColor}>
+                  <StyledCard className="card_item" key={i} selected={i} basecolor={findColor}>
                      <p className="head_text">{item.name}</p>
                      <div className="basic_content">
-                        <div className="price">{item.name === "Enterprise"? item.name :  `₮ ${item.price}`}</div>
-                        <div className="description"> {item.name === "Enterprise"? `---`:  `1 / өдөрт`}</div>
+                        <div className="price">{item.name === 'Enterprise' ? item.name : `₮ ${item.price}`}</div>
+                        <div className="description"> {item.name === 'Enterprise' ? `---` : `1 / өдөрт`}</div>
                         <div className="btn_section">
                            <Button
                               disabled={!item.id}
@@ -73,7 +73,7 @@ const PlanCards = ({ data = [], loading, setSearch, search }) => {
                      {item.columns.map((el, i) => {
                         const findColor = colors?.[i];
                         return (
-                           <StyledItems key={i} baseColor={findColor} className="items">
+                           <StyledItems key={i} basecolor={findColor} className="items">
                               {el}
                            </StyledItems>
                         );
@@ -110,14 +110,14 @@ const StyledItems = styled.div`
    height: 100%;
    text-align: center;
    padding: 5px;
-   font-weight:  ${props=>props.theme.fontSemiBold};
+   font-weight: ${(props) => props.theme.fontSemiBold};
    box-sizing: border-box;
-   color: ${(props) => props.baseColor};
+   color: ${(props) => props.basecolor};
 `;
 
 const Container = styled.div`
    .features_detail {
-      background-color: ${props=>props.theme.bgHover};
+      background-color: ${(props) => props.theme.bgHover};
       margin: 80px 0px;
       padding: 50px 0px;
       border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -138,7 +138,7 @@ const Container = styled.div`
             left: 0;
          }
          .columns {
-            font-weight:  ${props=>props.theme.fontSemiBold};
+            font-weight: ${(props) => props.theme.fontSemiBold};
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -153,10 +153,10 @@ const Container = styled.div`
       .first {
          font-size: ${(props) => props.theme.fs2};
          .items {
-            font-weight:  ${props=>props.theme.fontBold};
+            font-weight: ${(props) => props.theme.fontBold};
          }
          .columns {
-            font-weight:  ${props=>props.theme.fontBold};
+            font-weight: ${(props) => props.theme.fontBold};
             font-size: ${(props) => props.theme.fs3};
          }
       }
@@ -178,7 +178,7 @@ const Container = styled.div`
 const StyledCard = styled.div`
    display: flex;
    flex-direction: column;
-   background-color: ${props=>props.theme.bgHover};
+   background-color: ${(props) => props.theme.bgHover};
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    padding: 20px 10px;
@@ -205,7 +205,7 @@ const StyledCard = styled.div`
             justify-content: center;
             svg {
                font-size: 18px;
-               color: ${(props) => props.baseColor};
+               color: ${(props) => props.basecolor};
             }
          }
          .item_text {
@@ -215,7 +215,7 @@ const StyledCard = styled.div`
             text-underline-offset: 6px;
             text-decoration-thickness: 1px;
             margin-left: 16px;
-            font-weight:  ${props=>props.theme.fontSemiBold};
+            font-weight: ${(props) => props.theme.fontSemiBold};
             font-size: ${(props) => props.theme.fs2};
          }
       }
@@ -230,20 +230,20 @@ const StyledCard = styled.div`
       justify-content: flex-end;
       .price {
          font-size: ${(props) => props.theme.xl};
-         font-weight:  ${props=>props.theme.fontBold};
+         font-weight: ${(props) => props.theme.fontBold};
          margin-bottom: 17px;
       }
       .description {
-         font-weight:  ${props=>props.theme.fontSemiBold};
+         font-weight: ${(props) => props.theme.fontSemiBold};
          color: ${(props) => props.theme.lightTextColor};
       }
       .btn_section {
          margin-top: 24px;
          .custom_btn {
-            background-color: ${(props) => props.baseColor};
-            border:1px solid ${(props) => props.baseColor};
-            width:100%;
-            color:#FFF;
+            background-color: ${(props) => props.basecolor};
+            border: 1px solid ${(props) => props.basecolor};
+            width: 100%;
+            color: #fff;
             &:disabled {
                color: #fff;
             }
@@ -254,10 +254,10 @@ const StyledCard = styled.div`
       }
    }
    .head_text {
-      color: ${(props) => props.baseColor};
+      color: ${(props) => props.basecolor};
       letter-spacing: 0.5px;
       font-size: ${(props) => props.theme.fs4};
-      font-weight:  ${props=>props.theme.fontBold};
+      font-weight: ${(props) => props.theme.fontBold};
       margin-bottom: 17px;
    }
 `;

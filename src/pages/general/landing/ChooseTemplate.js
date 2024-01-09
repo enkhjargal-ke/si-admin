@@ -7,7 +7,7 @@ import { Loading, QueueAnimate, Button } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
-// import { Result } 
+// import { Result }
 
 const templates = [
    { title: 'Хоосон үүсгэх', type: 'BLANK' },
@@ -18,28 +18,28 @@ const templates = [
 // { webdata, setModalOpen, mutate }
 const ChooseTemplate = ({ webdata, setSteps }) => {
    const navigate = useNavigate();
-   const [ finish, setFinish ] = useState({ cond:false, type:'LANDING', active:false });
+   const [finish, setFinish] = useState({ cond: false, type: 'LANDING', active: false });
    const { mutate, isLoading, data } = useMutation({
       mutationFn: (data) => request({ url: `web/applyTemplate`, method: 'post', body: data }),
       onSuccess: () => {
          useReFetch('web');
          setSteps(3);
-         setFinish(prev=>({ ...prev , cond:true }));
+         setFinish((prev) => ({ ...prev, cond: true }));
          // console.log(data, '------>data');
          // afterSuccess({ id: 'web', resdata: data, type: 'add' });
       },
    });
 
-   useEffect(() =>{
-      if(finish.cond){
-         setTimeout(() =>{
-            setFinish(prev=>({ ...prev, active:true }))
-         },300)
+   useEffect(() => {
+      if (finish.cond) {
+         setTimeout(() => {
+            setFinish((prev) => ({ ...prev, active: true }));
+         }, 300);
       }
-   },[finish.cond])
+   }, [finish.cond]);
 
    const submitAction = (type) => {
-      setFinish(prev=>({ ...prev, cond:prev.cond }));
+      setFinish((prev) => ({ ...prev, cond: prev.cond }));
       mutate({ webId: webdata.id, templateType: type });
    };
 
@@ -53,22 +53,27 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   {/* {daraa shine iig uusge} */}
                   <h3>Вэб хуудас амжилтай үүслээ</h3>
                   <div className="btns">
-                     <Button
-                        sizes="lg"
-                        onClick={() => window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')}
-                     >
+                     <Button sizes="lg" onClick={() => window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')}>
                         <RxExternalLink />
                         Web Builder
                      </Button>
-                     <Button sizes="lg" onClick={() => navigate(`webspaces/${data.id}/mainsetting`)} >
+                     <Button sizes="lg" onClick={() => navigate(`webspaces/${data.id}/mainsetting`)}>
                         <MdAdminPanelSettings /> Admin
                      </Button>
                   </div>
                </div>
                <div className="personal">
                   <div className="btns template">
-                     <img onClick={() => window.open(`https://${data?.domain}`, '_blank')} src={`/assets/images/landing_placeholder.jpeg`} alt="zurag" />
-                     <Button sizes="lg" onClick={() => window.open(`https://${data?.domain}.siro.com`, '_blank')} style={{ width:'180px' }}>
+                     <img
+                        onClick={() => window.open(`https://${data?.domain}`, '_blank')}
+                        src={`/img/landing_placeholder.jpeg`}
+                        alt="zurag"
+                     />
+                     <Button
+                        sizes="lg"
+                        onClick={() => window.open(`https://${data?.domain}.siro.com`, '_blank')}
+                        style={{ width: '180px' }}
+                     >
                         <BiWorld />
                         {/* {data?.domain?.slice(-10)?.replace('.siro', '...siro')} */}
                         {data?.domain}.siro.com
@@ -82,7 +87,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   return (
                      <div key={i} className="items">
                         <div className="img_par">
-                           <img src={item.type ==="BLANK"?`/assets/images/landing_placeholder.jpeg`:`/temp/${item.type}.png`} alt="zurag" />
+                           <img src={item.type === 'BLANK' ? `/img/landing_placeholder.jpeg` : `/temp/${item.type}.png`} alt="zurag" />
                            <div className="btns">
                               <Button loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
                                  Сонгох
@@ -110,11 +115,11 @@ const ChooseButtons = styled.div`
    // scale: 0.8;
    // transform: translate(0%, 60%);
    // transition: all 0.3s ease;
-   .personal{
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:40px;
+   .personal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
    }
    .ant-result {
       padding-top: 0;
@@ -130,8 +135,8 @@ const ChooseButtons = styled.div`
       align-items: center;
       gap: 20px;
       button {
-         width:160px;
-         font-weight:  ${props=>props.theme.fontSemiBold};
+         width: 160px;
+         font-weight: ${(props) => props.theme.fontSemiBold};
          display: flex;
          align-items: center;
          gap: 8px;
@@ -144,28 +149,29 @@ const ChooseButtons = styled.div`
          }
       }
    }
-   .template{
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:20px;
-      img{
-         cursor:pointer;
-         box-shadow:1px 1px 22px -10px black;
-         width:180px;
-         height:auto;
+   .template {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      img {
+         cursor: pointer;
+         box-shadow: 1px 1px 22px -10px black;
+         width: 180px;
+         height: auto;
          transform: translate(0%, 60%);
          scale: 0.9;
          opacity: 0;
          transition: all 0.5s ease;
       }
-      &:hover{
-         img{
-            border:1px solid ${(props) => props.theme.mainColor}; 
+      &:hover {
+         img {
+            border: 1px solid ${(props) => props.theme.mainColor};
          }
       }
    }
-   ${(props) => props.active
+   ${(props) =>
+      props.active
          ? `background-color:${(props) => props.theme.maskBackground}; 
             // opacity: 1;
             // scale: 1;
@@ -212,7 +218,7 @@ const StyledTemplate = styled.div`
             border-radius: 8px;
             box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
             transition: all 0.4s ease;
-            display:flex;
+            display: flex;
             img {
                width: 100%;
                heigh: auto;
@@ -253,7 +259,7 @@ const StyledTemplate = styled.div`
          }
          .title {
             text-align: center;
-            font-weight:  ${props=>props.theme.fontSemiBold};
+            font-weight: ${(props) => props.theme.fontSemiBold};
             font-size: ${(props) => props.theme.fs3};
             margin-top: 18px;
          }
