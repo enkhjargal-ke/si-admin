@@ -136,7 +136,7 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                         <div onClick={() => setAction({ isOpen: true, type: 'edit', data: el })} className="choices one_line">
                            {el.values?.map((item, ind) => (
                               <div key={ind} className="choice_item">
-                                 {el.type === 'color' && <Color colorCodes={el.colorCodes[item] ? `#${el.colorCodes[item]}` : `#FFF`} />}
+                                 {el.type === 'color' && <Color colorcodes={el.colorCodes[item] ? `#${el.colorCodes[item]}` : `#FFF`} />}
                                  {item}
                                  {el.values.length - 1 === ind ? `` : `,`}
                               </div>
@@ -450,7 +450,7 @@ const Color = styled.div`
    width: 17px;
    height: 17px;
    border-radius: 50%;
-   background-color: ${(props) => props.colorCodes};
+   background-color: ${(props) => props.colorcodes};
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
 `;
 
@@ -652,7 +652,7 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                         key={ind}
                      >
                         {filtered.type === 'color' ? (
-                           <Color colorCodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} />
+                           <Color colorcodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} />
                         ) : (
                            ``
                         )}{' '}

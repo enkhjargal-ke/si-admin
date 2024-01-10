@@ -19,6 +19,7 @@ window.urls = {
    notification: process.env.REACT_APP_URL_NOTIFICATION,
    mainservice: process.env.REACT_APP_URL_CONTENT,
    product: process.env.REACT_APP_URL_PRODUCT,
+   userservice: process.env.REACT_APP_URL_USERSERVICE
 };
 
 export const queryClient = new QueryClient({

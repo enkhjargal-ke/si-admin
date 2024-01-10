@@ -113,10 +113,15 @@ const ProductAction = () => {
          return;
       }
       if (data.hasVariants) {
-         // delete data.variants;
-      } else {
-         delete data.variants;
+         mutate({
+            ...data,
+            price: CommaToPrice(data.price),
+            variants: data.variants?.map((item) => ({ ...item, price: CommaToPrice(item.price) })),
+         });
+         return;
       }
+
+      delete data.variants;
       mutate({ ...data, price: CommaToPrice(data.price) });
    };
 

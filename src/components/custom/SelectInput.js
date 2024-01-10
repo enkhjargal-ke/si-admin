@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import Select from 'react-select';
-import CreatableSelect from 'react-select/creatable';
+// import CreatableSelect from 'react-select/creatable';
 import { styled } from 'styled-components';
 import { TextInputStyle } from './TextInput';
 import { Label, ErrorMessage } from 'components/custom';
@@ -28,11 +28,14 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
       getOptionLabel: (option) => option[s_label],
       getOptionValue: (option) => option[s_value],
       width: width,
+      // menuIsOpen:true,
+      onInputChange: props.onInputChange ?? undefined,
       components: props.components,
+
       // zowhon onCreateOption baigaa ued
-      onCreateOption: props.onCreateOption,
-      getNewOptionData: (_, optionLabel) => ({ key: optionLabel }), // zowhon onCreateOption baigaa ued
-      formatCreateLabel: (inputVal) => `${inputVal} - Нэмэх`, // zowhon onCreateOption baigaa ued
+      // onCreateOption: props.onCreateOption,
+      // getNewOptionData: (_, optionLabel) => ({ key: optionLabel }), // zowhon onCreateOption baigaa ued
+      // formatCreateLabel: (inputVal) => `${inputVal} - Нэмэх`, // zowhon onCreateOption baigaa ued
    };
 
    function Action(value, onChange, danger) {
@@ -82,9 +85,10 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
 SelectInput.displayName = 'SelectInput';
 export default SelectInput;
 
-const WithForward = forwardRef((props, ref) =>
-   props.onCreateOption ? <CreatableSelect {...props} ref={ref} /> : <Select {...props} ref={ref} />
-);
+const WithForward = forwardRef((props, ref) => (
+   // props.onCreateOption ? <CreatableSelect {...props} ref={ref} /> :
+   <Select {...props} ref={ref} />
+));
 WithForward.displayName = 'WithForward';
 
 const StyledSelect = styled(WithForward)`
