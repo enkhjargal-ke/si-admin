@@ -11,6 +11,8 @@ import { TextInput, Button, Table, Checkbox, SelectInput } from 'components/cust
 import { actionTypes as type } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 
+// ?search="name"
+
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: '', roleIds: [] };
 
 const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
@@ -157,7 +159,13 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                               accessorKey: 'id',
                               size: 50,
                               cell: ({ row }) => {
-                                 return <Checkbox checked={!!row.original?.selected} onChange={(e) => roleAction(e, row.original)} />;
+                                 return (
+                                    <Checkbox
+                                       disabled={row.original.type === 'GENERATED'}
+                                       checked={!!row.original?.selected}
+                                       onChange={(e) => roleAction(e, row.original)}
+                                    />
+                                 );
                               },
                            },
                            ...ColumnDef,

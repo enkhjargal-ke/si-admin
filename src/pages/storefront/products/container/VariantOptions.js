@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Variant } from 'components/svgs/advanced';
 // import { v4 as uuidv4 } from 'uuid';
 import { CardTitle } from '../ProductAction';
-import { StyledTrigger } from 'components/custom/SelectWithSearch';
 import { StyledAction } from '../component/Styles';
 import { MdOutlineInvertColors } from 'react-icons/md';
 import { GoTrash } from 'react-icons/go';
@@ -835,9 +834,31 @@ export const StyledFields = styled.div`
    }
 `;
 
-const StyledTrig = styled(StyledTrigger)`
-   padding:-top:12px;
-   paddin-bottom:12px;
+const StyledTrig = styled.button`
+   width: 100%;
+   background-color: ${(props) => props.theme.boxBackground};
+   border: 1px solid ${(props) => props.theme.borderColor};
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+   padding: 12px 14px;
+   .svgs {
+      display: flex;
+      svg {
+         font-size: 17px;
+      }
+   }
+   svg {
+      color: ${(props) => props.theme.mainColor};
+      font-size: 9px;
+   }
+   .text {
+      margin-right: auto;
+      font-size: ${(props) => props.theme.fs};
+      color: ${(props) => props.theme.textColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
+   }
 `;
 
 export const StyledList = styled.div`

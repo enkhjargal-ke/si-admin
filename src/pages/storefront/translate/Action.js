@@ -3,29 +3,30 @@ import { useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import request, { useReFetch } from 'utils/request';
 import { useQuery, useMutation } from '@tanstack/react-query';
-import SelectWithSearch from 'components/custom/SelectWithSearch';
 import styled from 'styled-components';
-import { Button } from 'components/custom';
+import { Button, SelectInput } from 'components/custom';
 import { qKey } from 'utils/config/queryKeys';
 
+const initial = { name: '', key: '', img: '' };
 const Action = ({ setSelect, listdata, refetch }) => {
-   const { storeid } = useParams()
-   const { setValue, watch } = useForm({ defaultValues: { name:'', key: '', img: '' } });
+   const { storeid } = useParams();
+   const { control, setValue, watch, reset } = useForm({ defaultValues: initial });
    const state = watch();
    const { data } = useQuery({ queryKey: ['language'], queryFn: () => request({ url: 'web/language/list' }) });
 
    const { mutate } = useMutation({
       mutationKey: ['language'],
-      mutationFn: (body) => request({ mainUrl: window.urls.web, body: {}, method: 'post', url: `web/language/${body.key}`, headerBody:{ webId: storeid } }),
+      mutationFn: (body) =>
+         request({ mainUrl: window.urls.web, body: {}, method: 'post', url: `web/language/${body.key}`, headerBody: { webId: storeid } }),
       onSuccess: () => {
-         useReFetch(qKey.web, storeid)
-         setSelect({ isOpen:false, data:state })
-         refetch()
+         useReFetch(qKey.web, storeid);
+         setSelect({ isOpen: false, data: state });
+         refetch();
       },
    });
 
-   const selectCounty = async (name, value) => {
-      setValue(name, value.key);
+   const selectCounty = (value) => {
+      if (!value) return reset(initial);
       setValue('img', value.img);
       setValue('name', value.name);
    };
@@ -38,13 +39,16 @@ const Action = ({ setSelect, listdata, refetch }) => {
       <Container>
          <div className="content">
             {state.key ? <img src={state.img} alt="" /> : <div />}
-            <SelectWithSearch
+            <SelectInput
+               onlyInp
+               control={control}
                name="key"
-               onChange={selectCounty}
-               value={state.key}
-               label="name"
-               options={data?.filter((item) => item.key !== 'mn' && !listdata?.find(el=> el.key === item.key) )}
+               options={data?.filter((item) => item.key !== 'mn' && !listdata?.find((el) => el.key === item.key)) ?? []}
+               onChange={(value) => selectCounty(value)}
+               selectValue="key"
+               selectLabel="name"
             />
+           
          </div>
          <Button disabled={!state.key} onClick={saveAction} className="submit_btn">
             Хадгалах

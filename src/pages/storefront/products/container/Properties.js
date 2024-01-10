@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import styled from 'styled-components';
-import { StyledVariant, StyledList, StyledFields, StyledVariantAction } from './VariantOptions';
-import { Button, Dialog, TextInput, Popover } from 'components/custom';
-import { useForm, Controller, useController } from 'react-hook-form';
+import { StyledVariant, StyledFields, StyledVariantAction } from './VariantOptions';
+import { Button, Dialog, TextInput, SelectInput } from 'components/custom';
+import { useForm, useController } from 'react-hook-form';
 import { CardTitle } from '../ProductAction';
 // import { StyledAdditional } from './AdditionalInfo';
 import AddTextButton from '../component/AddTextButton';
@@ -12,10 +12,8 @@ import { initialAction } from 'utils/config/enums';
 import { CollectionList } from 'components/svgs/advanced';
 import { BsPencil } from 'react-icons/bs';
 import { IoAdd } from 'react-icons/io5';
-import { SlArrowDown } from 'react-icons/sl';
 import Default from '../component/Default';
 import DeleteContent from 'components/DeleteContent';
-import { StyledTrigger } from 'components/custom/SelectWithSearch';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { slugify } from 'utils/Slugify';
 import request from 'utils/request';
@@ -143,9 +141,9 @@ const initialtype = 'add'; //| 'add';
 
 const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdValue }) => {
    const isNew = select.type === 'add';
-   const [isOpen, setIsOpen] = useState(false);
+   // const [isOpen, setIsOpen] = useState(false);
    const [actionType, setActionType] = useState(initialtype);
-   const { control, handleSubmit, setValue, watch, reset, clearErrors } = useForm({ mode: 'onChange', defaultValues: initial });
+   const { control, handleSubmit, setValue, watch, reset } = useForm({ mode: 'onChange', defaultValues: initial });
 
    const property = watch();
 
@@ -177,7 +175,10 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
       if (filtered.length > 0) {
          setActionType('select');
       }
-      return filtered;
+      if (!isNew) {
+         filtered.push(select.data);
+      }
+      return select.isOpen ? filtered : [];
    }, [select.isOpen]);
 
    function onSubmit(data) {
@@ -224,58 +225,26 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
                      onlyInp
                      // autoFocus={!variant?.label}
                      label="Төрөл нэмэх"
-                     placeholder="Жин, Хэмжээ.., гэх мэт"
+                     placeholder="Хатуу, Зөөлөн.., гэх мэт"
                      // tooltip="Бүтээгдэхүүний төрөлөө нэрлэнэ, Жин, Хэмжээ.., гэх мэт"
                   />
                ) : (
-                  <Controller
+                  <SelectInput
+                     onlyInp
                      control={control}
-                     name="label"
-                     rules={{
-                        required: 'Утга оруулна уу',
-                     }}
-                     render={({ fieldState }) => {
-                        return (
-                           <div className="select_parent">
-                              <Popover
-                                 triggerWidth
-                                 onOpenChange={(e) => setIsOpen(e)}
-                                 open={isOpen}
-                                 content={
-                                    <StyledList>
-                                       {unusedList?.map((item, index) => {
-                                          return (
-                                             <div
-                                                onClick={() => {
-                                                   setValue('label', item?.label);
-                                                   setValue('key', item?.key);
-                                                   setValue('id', item.id);
-                                                   // setValue('type', item?.type);
-                                                   setValue('value', item?.values?.at(0) ?? '');
-                                                   clearErrors();
-                                                   setIsOpen(false);
-                                                }}
-                                                key={index}
-                                                className={`item ${property.key === item?.key ? `active_item` : ``}`}
-                                             >
-                                                {item?.label}
-                                             </div>
-                                          );
-                                       })}
-                                    </StyledList>
-                                 }
-                              >
-                                 <StyledTrig
-                                    className={`select_inp ${fieldState?.error ? `error_inp` : ``}  ${property.label ? `active_inp` : ``}`}
-                                    type="button"
-                                 >
-                                    {property.label ? property.label : `Сонго...`}
-                                    <SlArrowDown />
-                                 </StyledTrig>
-                              </Popover>
-                              {fieldState?.error ? <div className="error">{fieldState?.error?.message}</div> : null}
-                           </div>
-                        );
+                     name="key"
+                     rules={{ required: 'Утга оруулна уу' }}
+                     options={unusedList ?? []}
+                     selectValue="key"
+                     label="Төрөл сонгох"
+                     // selectLabel="label"
+                     onChange={(item) => {
+                        setValue('label', item?.label ?? null);
+                        setValue('id', item?.id ?? null);
+                        setValue('value', item?.values?.at(0) ?? '');
+                        // setValue('type', item?.type);
+                        // clearErrors();
+                        // setIsOpen(false);
                      }}
                   />
                )}
@@ -297,11 +266,6 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
       </StyledContent>
    );
 };
-
-const StyledTrig = styled(StyledTrigger)`
-   padding:-top:12px;
-   paddin-bottom:12px;
-`;
 
 const Fields = ({ control, select, actionType, propList, property, setValue }) => {
    const filtered = useMemo(() => {

@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { IoAdd } from 'react-icons/io5';
 import { IoMdCheckmark } from 'react-icons/io';
+import landholder from "components/assets/img/landing_placeholder.jpeg"
 
 const WebList = ({ data, selected, navigate }) => {
    const Actions = (url) => {
@@ -22,7 +23,7 @@ const WebList = ({ data, selected, navigate }) => {
                      className={`items ${item.id === selected.id ? `active` : ``}`}
                   >
                      <div className="image">
-                        <img src={item.renderData?.mainconfig?.thumbnail ?? window?.location?.origin + '/img/landing_placeholder.jpeg'} alt="logo" />
+                        <img src={item.renderData?.mainconfig?.thumbnail ?? landholder} alt="logo" />
                      </div>
                      <div className="mainsector">
                         <div className="title">{item.name}</div>

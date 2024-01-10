@@ -7,6 +7,7 @@ import { Loading, QueueAnimate, Button } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
+import landholder from "components/assets/img/landing_placeholder.jpeg"
 // import { Result }
 
 const templates = [
@@ -66,7 +67,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   <div className="btns template">
                      <img
                         onClick={() => window.open(`https://${data?.domain}`, '_blank')}
-                        src={`/img/landing_placeholder.jpeg`}
+                        src={landholder}
                         alt="zurag"
                      />
                      <Button
@@ -87,7 +88,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   return (
                      <div key={i} className="items">
                         <div className="img_par">
-                           <img src={item.type === 'BLANK' ? `/img/landing_placeholder.jpeg` : `/temp/${item.type}.png`} alt="zurag" />
+                           <img src={item.type === 'BLANK' ? landholder : `/temp/${item.type}.png`} alt="zurag" />
                            <div className="btns">
                               <Button loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
                                  Сонгох

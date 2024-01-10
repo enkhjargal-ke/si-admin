@@ -13,7 +13,7 @@ import { TextInputStyle } from './TextInput';
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
    const [isOpen, setIsOpen] = useState(false);
    return (
-      <TextInputStyle className={className} justinp={onlyInp ?? ``}>
+      <TextInputStyle className={className} justinp={onlyInp ? onlyInp?.toString() : ``}>
          <Label {...{ label, tooltip }} required={props?.rules?.required} />
          {props?.control ? (
             <Controller

@@ -7,6 +7,7 @@ import { Loading } from 'components/custom';
 import useClickInside from 'utils/hooks/useClickInside';
 import RichText from 'pages/storefront/content/components/RichText';
 import MediaIndex from 'siro-media-library';
+import placeholder from "components/assets/img/placeholder.jpeg"
 // import { TextInput } from 'components/custom'
 
 const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => {
@@ -172,7 +173,7 @@ export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) => {
          {mutateLoading && <Loading load={true} inside />}
          <img
             onClick={() => setMediaOpen(true)}
-            src={url && url !== '' ? url : window?.location?.origin + `/img/placeholder.jpeg`}
+            src={url && url !== '' ? url : placeholder}
             alt="url"
          />
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />

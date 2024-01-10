@@ -4,11 +4,11 @@ import styled, { keyframes } from 'styled-components';
 import { TooltipWithTrigger } from 'components/custom';
 import Checksvg from './utils/CheckboxIcon';
 
-const Checkbox = ({ label, checked, onChange, size = 'md', tooltip }) => {
+const Checkbox = ({ label, checked, onChange, size = 'md', tooltip, disabled = false }) => {
    const id = useId();
    return (
       <StyledCheck>
-         <CheckboxRoot checked={checked ?? false} onCheckedChange={e=>onChange?.(e)} id={id} size={size}>
+         <CheckboxRoot disabled={disabled} checked={checked ?? false} onCheckedChange={e=>onChange?.(e)} id={id} size={size}>
             <CheckboxIndicator size={size}>
                <Checksvg />
             </CheckboxIndicator>
