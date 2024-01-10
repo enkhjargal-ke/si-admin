@@ -14,34 +14,19 @@ import { Empty as EmptySVG } from 'components/svgs/advanced';
 const Branches = ({ name }) => {
    const navigate = useNavigate();
    const {
-      data = [
-         {
-            _source: {
-               name: 'Branch 1',
-               description: 'Branch 1 description',
-               address: 'Branch 1 address',
-               phone: 'Branch 1 phone',
-               email: 'Branch1@email.com',
-               latitude: '1234.1234',
-               longitude: '-1234.1234',
-               is_open: false,
-               image: '',
-               images: [],
-            },
-            _id: '123',
-         },
-      ],
+      data = [],
       isLoading,
    } = useQuery({
-      queryKey: [`${qKey.branch}/search`],
+      queryKey: [`${qKey.branch}/list`],
       queryFn: () =>
          request({
-            mainUrl: window.urls.branch,
-            url: 'branch/search',
+            mainUrl: window.urls.product,
+            url: 'branch/list',
             method: 'post',
             body: {
-               parentId: '0',
-            },
+                page: 1,
+                pageSize: 10,
+            }
          }),
    });
 

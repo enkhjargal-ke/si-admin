@@ -28,6 +28,7 @@ const CollectionsAction = React.lazy(() => import('pages/storefront/products/col
 const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'));
 const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branch/Action'));
 const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'));
+const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/Action'));
 
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
@@ -65,12 +66,13 @@ export default [
    },
    {
       name: 'Цаг захиалга',
-      path: 'timeservice',
+      path: 'branch',
       icon: Dashboard, // webbuilder
       subMenu: [
          { name: 'Салбар', path: '', Component: Branches },
          { name: '#', path: ':branchid', Component: BranchAction },
          { name: 'Ажилтан', path: 'staff', Component: Staff },
+         { name: '#', path: 'staff/:staffid', Component: StaffAction },
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },

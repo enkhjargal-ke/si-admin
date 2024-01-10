@@ -15,4 +15,6 @@ export const qKey = Object.freeze({
     property:'property',
     catAncestor:'category/tree/ancestor',
     variantoption:'variant-option',
+    branch:'branch',
+    staff:'staff',
 })

@@ -41,7 +41,7 @@ const Action = () => {
       queryKey: [qKey.branch, branchid],
       queryFn: () =>
          request({
-            mainUrl: window.urls.branch,
+            mainUrl: window.urls.product,
             url: `branch/${branchid}`,
          }),
       onSuccess: (resdata) => {
@@ -53,7 +53,7 @@ const Action = () => {
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl: window.urls.branch,
+            mainUrl: window.urls.product,
             method: body.method,
             url: `branch${!isNew ? `/${branchid}` : ``}`,
             body: body.data ?? {},
