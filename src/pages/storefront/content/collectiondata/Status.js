@@ -136,9 +136,9 @@ const Container = styled.div`
    .contents {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 25px;
       position: sticky;
-      top: 80px;
+      top: 25px;
       .select_parent {
          .item_list {
             padding-bottom: 16px;
