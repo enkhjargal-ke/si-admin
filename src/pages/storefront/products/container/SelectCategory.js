@@ -5,7 +5,6 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Label from '../component/Label';
-// import SelectWithSearch from 'components/custom/SelectWithSearch';
 import { StyledTrigger, StyledSelect } from '../component/Styles';
 // import { IoAdd, IoCloseOutline } from 'react-icons/io5';
 // import { SlArrowRight } from "react-icons/sl";
