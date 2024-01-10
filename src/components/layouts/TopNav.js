@@ -172,8 +172,10 @@ const StyledTopNav = styled.div`
          cursor: pointer;
       }
       .plan {
-         gap: 5px;
+         color: ${(props) => props.theme.textColor};
+         gap: 8px;
          svg {
+            fill: ${(props) => props.theme.lightTextColor};
             width: 20px;
             height: 20px;
          }

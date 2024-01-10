@@ -4,11 +4,11 @@ import styled, { keyframes } from 'styled-components';
 import { TooltipWithTrigger } from 'components/custom';
 import Checksvg from './utils/CheckboxIcon';
 
-const Checkbox = ({ label, checked, onChange, size = 'md', tooltip }) => {
+const Checkbox = ({ label, checked, onChange, size = 'md', tooltip, disabled = false }) => {
    const id = useId();
    return (
       <StyledCheck>
-         <CheckboxRoot checked={checked ?? false} onCheckedChange={e=>onChange?.(e)} id={id} size={size}>
+         <CheckboxRoot disabled={disabled} checked={checked ?? false} onCheckedChange={e=>onChange?.(e)} id={id} size={size}>
             <CheckboxIndicator size={size}>
                <Checksvg />
             </CheckboxIndicator>
@@ -38,10 +38,12 @@ const CheckboxRoot = styled(Root)`
    &:hover {
       background-color: ${(props) => props.theme.bgHover};
    }
+   position:relative;
+
    ${(props) =>
       props.size === 'md'
-         ? ` width: 23px;
-            height: 23px;`
+         ? ` width: 22px;
+            height: 22px;`
          : `
          width: 18px;
          height: 18px;
@@ -65,15 +67,20 @@ const CheckboxIndicator = styled(Indicator)`
    &[data-state='unchecked'] {
       animation: ${contentShow2} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
+   
    svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       fill: #fff;
       ${(props) =>
          props.size === 'md'
-            ? ` width: 23px;
-               height: 23px;`
+            ? ` width: 24px;
+               height: 24px;`
             : `
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
       `}
    }
 `;

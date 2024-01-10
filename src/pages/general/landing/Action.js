@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import request, { afterSuccess, getJwt } from 'utils/request';
-import { Checkbox, Button } from 'components/custom';
+import { Checkbox, Button, Steps, TextInput } from 'components/custom';
 import axios from 'axios';
 import ChooseTemplate from './ChooseTemplate';
-import TextInput from 'components/Inputs/TextInput';
 import styled from 'styled-components';
-import { Steps } from 'antd';
 import { useMutation } from '@tanstack/react-query';
-// import { message } from 'antd';
 
 const initial = { name: '', description: '', freetrial: true, domain: '' };
 // [ LANDING, BLOG, STORE ]
@@ -35,6 +32,7 @@ const WebCreateAction = ({ setModalOpen, select }) => {
       <>
          <StepHeader>
             <Steps current={steps} items={[{ title: 'Бүртгэл үүсгэх' }, { title: 'Сайт үүсгэх' }, { title: 'Загвар сонгох' }]} />
+            {/* <Steps current={steps} items={[{ title: 'Бүртгэл үүсгэх' }, { title: 'Сайт үүсгэх' }, { title: 'Загвар сонгох' }]} /> */}
          </StepHeader>
          {steps === 1 ? (
             <WebAction mutate={mutate} isLoading={isLoading} setSteps={setSteps} />
@@ -88,6 +86,7 @@ const WebAction = ({ mutate, isLoading }) => {
                         key: 'inter',
                         url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
                         value: 'inter',
+                        isDefault: true,
                      },
                   ],
                   color: [
@@ -99,6 +98,7 @@ const WebAction = ({ mutate, isLoading }) => {
                   mainconfig: {
                      title: data.name,
                      description: data.description,
+                     containerWidth: 1400,
                   },
                },
             },
@@ -157,7 +157,7 @@ const WebAction = ({ mutate, isLoading }) => {
          <div className="row">
             <label className={`checkbtn active`}>
                {/* <CheckboxComponent checked={true} /> */}
-               <Checkbox checked={true}/>
+               <Checkbox checked={true} />
                {/* id="trial" checked={freeTrial} onChange={(e) => setFreeTrial(e.target.checked)} */}
                <div className="one_line">Үнэгүй 7 / өдөр ашиглах</div>
             </label>

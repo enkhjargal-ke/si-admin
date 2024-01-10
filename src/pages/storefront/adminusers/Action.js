@@ -1,21 +1,22 @@
 import styled from 'styled-components';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { SendOutlined } from '@ant-design/icons';
+// import { SendOutlined } from '@ant-design/icons';
 import { useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import SetErrorToInput from 'utils/setErroToInput';
 import DeleteContent from 'components/DeleteContent';
-import SelectComp, { Option } from 'components/Inputs/SelectInput';
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
-import { TextInput, Button, Table, Checkbox } from 'components/custom';
+import { TextInput, Button, Table, Checkbox, SelectInput } from 'components/custom';
 import { actionTypes as type } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
+
+// ?search="name"
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: '', roleIds: [] };
 
 const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
-   const [ roles, setRoles ] = useState([])
+   const [roles, setRoles] = useState([]);
    const isCreate = selected.type === 'add';
    // const [role, setRole] = useState({ isOpen: false });
    const { mutate, isLoading } = useMutation({
@@ -42,7 +43,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
             body: body.body,
          }),
       onSuccess: (resdata) => {
-         setRoles(resdata?.roles??[])
+         setRoles(resdata?.roles ?? []);
          useReFetch(qKey.user);
       },
       onError: (err) => SetErrorToInput(err, setError),
@@ -55,7 +56,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
    useEffect(() => {
       if (selected.data?.id) {
          reset({ ...selected.data, roleIds: selected.data?.roles?.map((el) => el.id) });
-         setRoles(selected.data?.roles??[])
+         setRoles(selected.data?.roles ?? []);
       } else {
          reset(initial);
       }
@@ -70,22 +71,17 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
    };
 
    const roleAction = (check, data) => {
-      if(check){
-         roleMutate({ body:{ roleId: data.id }, method:'post' })
-         return
+      if (check) {
+         roleMutate({ body: { roleId: data.id }, method: 'post' });
+         return;
       }
-      roleMutate({ body:{ roleId: data.id }, method:'delete' })
+      roleMutate({ body: { roleId: data.id }, method: 'delete' });
    };
 
    if (selected.type === 'delete') return <DeleteContent handle={DeleteHandle} isLoading={isLoading} />;
 
    return (
       <Container>
-         {/* <Dialog open={role.isOpen} onCancel={(e) => setRole({ isOpen: e })}>
-            <RoleContent>
-               <h1>heheheheheheh</h1>
-            </RoleContent>
-         </Dialog> */}
          <form onSubmit={handleSubmit(submitHandle)}>
             <div className="rows">
                <TextInput
@@ -163,7 +159,13 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                               accessorKey: 'id',
                               size: 50,
                               cell: ({ row }) => {
-                                 return <Checkbox checked={!!row.original?.selected} onChange={(e) => roleAction(e, row.original)} />;
+                                 return (
+                                    <Checkbox
+                                       disabled={row.original.type === 'GENERATED'}
+                                       checked={!!row.original?.selected}
+                                       onChange={(e) => roleAction(e, row.original)}
+                                    />
+                                 );
                               },
                            },
                            ...ColumnDef,
@@ -172,26 +174,19 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                   </div>
                )}
                {isCreate && (
-                  <SelectComp
+                  <SelectInput
                      name="roleIds"
+                     options={rolesData}
                      rules={{ required: 'Хэрэглэгчийн эрх сонгонуу' }}
                      control={control}
-                     // onChange={RoleAction}
                      label="Хэрэглэгчийн эрх"
-                     mode="multiple"
-                     style={{ width: `100%` }}
                      placeholder="Хэрэглэгчийн эрх"
-                     maxTagCount="responsive"
-                  >
-                     {rolesData.map((el, ind) => {
-                        return (
-                           <Option key={ind} name={el.name} value={el.id}>
-                              {el.name}
-                           </Option>
-                        );
-                     })}
-                  </SelectComp>
+                     isMulti
+                     selectValue="id"
+                     selectLabel="name"
+                  />
                )}
+
                {isCreate && (
                   <TextInput
                      name="password"
@@ -212,7 +207,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                   <Button
                      onClick={() => (handle(false), handleInvite(true))}
                      loading={isLoading}
-                     icon={<SendOutlined />}
+                     // icon={<SendOutlined />}
                      sizes="lg"
                      variant="default"
                   >

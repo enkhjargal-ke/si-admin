@@ -1,4 +1,3 @@
-// import { notification } from 'antd';
 // import { toast } from 'react-hot-toast';
 import { toast } from 'sonner';
 const messageAlert = (message, type) => {

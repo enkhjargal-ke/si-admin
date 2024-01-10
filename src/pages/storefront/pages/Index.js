@@ -46,10 +46,10 @@ export default Index;
 const columnDef = [
    {
       header: 'Хуудасны нэр',
-      accessorKey: 'name',
+      accessorKey: 'name'
    },
    {
       header: 'Холбоос (slug)',
-      accessorKey: 'slug',
-   },
+      accessorKey: 'slug'
+   }
 ];

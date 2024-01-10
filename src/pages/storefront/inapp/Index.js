@@ -19,6 +19,8 @@ const Index = (props) => {
    function handle(isOpen, type, data) {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
    }
+
+   // console.log(data)
    // do here
    return (
       <div>
@@ -30,6 +32,7 @@ const Index = (props) => {
             action={handle}
          />
          <Dialog
+            width={600}
             title={props.name}
             open={selectData.isOpen}
             onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
@@ -65,15 +68,17 @@ const Items = [
          if (!getValue()) return;
          if (getValue()?.some((item) => item === '*')) {
             return (
-               <TagActive isActive className="one_line">Бүх хуудас</TagActive>
+               <TagActive isActive className="one_line">
+                  Бүх хуудас
+               </TagActive>
             );
          }
          return (
             <StyledRender>
-               <TagActive className="one_line">{getValue()?.length > 2 ? getValue()?.slice(0, 2).join(', ') : getValue()?.join(', ')}</TagActive>
-               {getValue()?.length > 2 && (
-                  <TagActive className="count">+{getValue().length - 2}...</TagActive>
-               )}
+               <TagActive className="one_line">
+                  {getValue()?.length > 2 ? getValue()?.slice(0, 2).join(', ') : getValue()?.join(', ')}
+               </TagActive>
+               {getValue()?.length > 2 && <TagActive className="count">+{getValue().length - 2}...</TagActive>}
             </StyledRender>
          );
       },
@@ -93,7 +98,5 @@ const StyledRender = styled.div`
 `;
 
 const StatusComponent = ({ item }) => {
-   return (
-      <TagActive isActive={item === "active"}>{item === "active"?`Идэвхтэй`:`Идэвхгүй`}</TagActive>
-   );
+   return <TagActive isActive={item === 'active'}>{item === 'active' ? `Идэвхтэй` : `Идэвхгүй`}</TagActive>;
 };

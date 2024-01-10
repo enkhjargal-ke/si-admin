@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { PlusOutlined } from '@ant-design/icons';
+// import { PlusOutlined } from '@ant-design/icons';
 import { afterSuccess } from 'utils/request';
 import DeleteContent from 'components/DeleteContent';
 import { CheckSubmit } from './Index';
@@ -39,7 +39,7 @@ const SelectColor = ({ parentData, handle, selected }) => {
    };
 
    if (selected.type === 'delete') {
-      return <DeleteContent modal={handle} handle={submitHandle} />;
+      return <DeleteContent modal={handle} isLoading={isLoading} handle={submitHandle} />;
    }
 
    return (
@@ -73,7 +73,11 @@ const SelectColor = ({ parentData, handle, selected }) => {
                </div>
             </div>
             <div className="button_par">
-               <Button loading={isLoading} type="submit" icon={<PlusOutlined />}>
+               <Button
+                  loading={isLoading}
+                  type="submit"
+                  // icon={<PlusOutlined />}
+               >
                   {selected.type === 'delete' ? 'Устгах' : 'Хадгалах'}
                </Button>
             </div>

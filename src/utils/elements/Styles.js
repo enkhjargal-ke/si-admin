@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const LineText = styled.div`
    overflow: hidden;
@@ -12,23 +12,23 @@ export const ButtonStyle = styled.button`
    letter-spacing: 0.15px;
    width: ${(props) => (props.full ? `100%` : props.width ? `${props.width}px` : `fit-content`)};
    padding: 10px 17px;
-   height:fit-content;
-   font-weight:  ${props=>props.theme.fontSemiBold};
+   height: fit-content;
+   font-weight: ${(props) => props.theme.fontSemiBold};
    max-height: 100%;
    cursor: pointer;
    position: relative;
    transition: all 0.2s ease;
    text-transform: ${(props) => (props.uppercase ? 'uppercase' : '')};
-   color: ${(props) => (props.secondary ? props.theme.mainColor : "#FFF")};
+   color: ${(props) => (props.secondary ? props.theme.mainColor : '#FFF')};
    border-radius: ${(props) => props.theme.borderRadius};
    border-radius: 30px;
    border: 1px solid ${(props) => props.theme.mainColor};
    background: ${(props) => (props.secondary ? props.theme.boxBackground : props.theme.mainColor)};
    font-size: ${(props) => props.theme.fs2};
-   display:flex;
-   align-items:center;
-   justify-content:center;
-   gap:8px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
    svg {
       font-size: 20px;
    }
@@ -64,9 +64,9 @@ export const HeadTitle = styled.div`
    display: flex;
    justify-content: space-between;
    align-items: center;
-   gap:20px;
-   padding-top:30px;
-   padding-bottom:35px;
+   gap: 20px;
+   padding-top: 30px;
+   padding-bottom: 35px;
    transition: all 0.3s ease;
    .addition {
       display: flex;
@@ -74,7 +74,7 @@ export const HeadTitle = styled.div`
    }
    .btn_text {
       display: flex;
-      font-weight:  ${props=>props.theme.fontSemiBold};
+      font-weight: ${(props) => props.theme.fontSemiBold};
       svg {
          font-size: 20px;
       }
@@ -85,21 +85,24 @@ export const HeadTitle = styled.div`
       // font-size: 26px;
       line-height: 1.25;
       color: ${(props) => props.theme.textColor};
-      font-weight:  ${props=>props.theme.fontBold};
-      transition:all 0.3s ease;
-      display:flex;
-      align-items:center;
-      gap:20px;
+      font-weight: ${(props) => props.theme.fontBold};
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 20px;
    }
 `;
 
 // const HeadHeight = 50
 
-
-
 export const ContentParent = styled.div`
    max-height: 100%;
    overflow-y: auto;
+`;
+
+const contentShow = keyframes`
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0%); }
 `;
 
 export const WrapperBox = styled.div`
@@ -107,16 +110,19 @@ export const WrapperBox = styled.div`
    padding-bottom:20px;
    ${(props) => (props.padding ? `padding:${props.padding};` : ``)};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
+   // animation: linear ${contentShow};
+   // animation-timeline:view();
+   // animation-range:entry 0% cover 20%;
    background: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    overflow: hidden;
    margin-bottom:20px;
-   margin:${props=>props.margin??`0px`};
+   margin:${(props) => props.margin ?? `0px`};
    .ant-table-row {
       cursor: pointer;
    }
    .ant-table-column-sorter {
-      ${props=>props.custom_icon?`display: none`:``};
+      ${(props) => (props.custom_icon ? `display: none` : ``)};
    }
    .no_padding{
       padding:10px !important;
@@ -150,22 +156,22 @@ export const WrapperBox = styled.div`
          background-color: ${(props) => props.theme.boxBackground};
          font-size: 0.9rem;
          text-transform: uppercase;
-         font-weight:  ${props=>props.theme.fontBold};
+         font-weight:  ${(props) => props.theme.fontBold};
       }
    }
 `;
 
 export const InputStyle = styled.div`
-   width: ${props=>props.width??`100%`};
-   margin-bottom: ${props=>props.onlyInp?`0px`:`24px`};
+   width: ${(props) => props.width ?? `100%`};
+   margin-bottom: ${(props) => (props.onlyinp ? `0px` : `24px`)};
    .label {
       color: ${(props) => props.theme.lightTextColor};
-      // font-weight:  ${props=>props.theme.fontSemiBold};
-      font-size:${(props) => props.theme.fs2};
+      // font-weight:  ${(props) => props.theme.fontSemiBold};
+      font-size: ${(props) => props.theme.fs2};
       margin-bottom: 10px;
-      display:flex;
-      align-items:center;
-      gap:2px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
       .req {
          color: red;
       }
@@ -182,24 +188,24 @@ export const InputStyle = styled.div`
          color: ${(props) => props.theme.mainColor};
       }
    }
-   input, .ant-input-number {
-      width:100%;
+   input,
+   .ant-input-number {
+      width: 100%;
       border-radius: ${(props) => props.theme.borderRadius};
       background: ${(props) => props.theme.inputBackground};
       border: 1px solid ${(props) => props.theme.inputBackground};
       &:focus {
          background: none;
       }
-      .ant-input-number-prefix{
+      .ant-input-number-prefix {
          color: ${(props) => props.theme.lightTextColor};
-         font-size:${(props) => props.theme.fs4};
-         padding:0px 2px;
+         font-size: ${(props) => props.theme.fs4};
+         padding: 0px 2px;
       }
       input {
          background: none;
          &:focus {
             background: none;
-            
          }
       }
    }
@@ -207,7 +213,7 @@ export const InputStyle = styled.div`
    .ant-select {
       width: 100%;
    }
-  
+
    svg {
       margin-right: 4px;
       color: ${(props) => props.theme.textColor};
@@ -242,14 +248,13 @@ export const InputStyle = styled.div`
    ${(props) => (props.custom ? props.custom : ``)}
 `;
 
-
 export const StyledContainer = styled.div`
    padding: 25px;
    max-height: 100%;
    overflow-y: auto;
    .content_wrapper {
       border: 1px solid ${(props) => props.theme.sectionBorderColor};
-      border-top:2px solid ${(props) => props.theme.mainColor};
+      border-top: 2px solid ${(props) => props.theme.mainColor};
       .title {
          font-size: ${(props) => props.theme.fs3};
          color: ${(props) => props.theme.lightTextColor};
@@ -291,8 +296,8 @@ export const StyledContainer = styled.div`
                   color: ${(props) => props.theme.lightTextColor};
                }
                .active {
-                  background-color:  ${(props) => props.theme.isDark?props.theme.bgHover:`#c8e8d6`};
-                  color:${(props) => props.theme.isDark?"limegreen":props.theme.lightTextColor};
+                  background-color: ${(props) => (props.theme.isDark ? props.theme.bgHover : `#c8e8d6`)};
+                  color: ${(props) => (props.theme.isDark ? 'limegreen' : props.theme.lightTextColor)};
                   opacity: 1;
                }
             }
@@ -301,12 +306,12 @@ export const StyledContainer = styled.div`
             // }
             .with_content {
                padding: 0rem;
-               .withicon{
-                  display:flex;
-                  align-items:center;
-                  gap:10px;
-                  svg{
-                     font-size:20px;
+               .withicon {
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  svg {
+                     font-size: 20px;
                   }
                }
                .custom_label {
@@ -358,7 +363,7 @@ export const StyledContainer = styled.div`
                   left: 0;
                   right: 0;
                   bottom: 0;
-                  background-color: ${({ theme }) => theme.isDark ? `rgba(255,255,255,0.07)` :theme.inputBackground};
+                  background-color: ${({ theme }) => (theme.isDark ? `rgba(255,255,255,0.07)` : theme.inputBackground)};
                }
             }
          }

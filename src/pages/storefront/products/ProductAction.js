@@ -4,10 +4,11 @@ import { useParams, useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
-import { Button } from 'components/custom';
 import messageAlert from 'utils/MessageAlert';
+import { CommaToPrice } from 'utils/CellRenders';
 import Brands from './container/Brands';
 import Sticky from 'components/custom/utils/Sticky';
+import { TfiCheck } from 'react-icons/tfi';
 import {
    SelectCategory,
    AdditionalInfo,
@@ -16,16 +17,18 @@ import {
    TagList,
    VariantOptions,
    Variants,
+   // ShowUnit,
    Properties,
    MainDescription,
 } from './container';
-import { TextInput, Checkbox } from 'components/custom';
+import { TextInput, Checkbox, Button, Switch } from 'components/custom';
 import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
 import ImagesAction from './container/ImagesAction';
 import { qKey } from 'utils/config/queryKeys';
 import HeadAction from './container/HeadAction';
 import RouteHeader from 'components/RouteHeader';
+import { GoArrowLeft } from 'react-icons/go';
 
 const initial = {
    name: '',
@@ -35,7 +38,11 @@ const initial = {
    image: null,
    images: [],
    isPublished: true,
+   hasVariants: false,
    variants: [],
+   stock: 0,
+   canSupply: false,
+
    categoryId: '',
    brandId: '',
    properties: {},
@@ -105,7 +112,17 @@ const ProductAction = () => {
          setError('image', { message: 'Үндсэн зурагаа оруулна уу' });
          return;
       }
-      mutate(data);
+      if (data.hasVariants) {
+         mutate({
+            ...data,
+            price: CommaToPrice(data.price),
+            variants: data.variants?.map((item) => ({ ...item, price: CommaToPrice(item.price) })),
+         });
+         return;
+      }
+
+      delete data.variants;
+      mutate({ ...data, price: CommaToPrice(data.price) });
    };
 
    return (
@@ -115,13 +132,14 @@ const ProductAction = () => {
             handleSubmit(onSubmit)(e);
          }}
       >
-         <Sticky stuckClasses="inscroll">
+         <Sticky stuckClasses="inscroll_header" unstuckClasses="normal_header">
             <Header
                // backAction={()=>Actions()}
                initialLoad={isFetching}
                isLoading={isLoading}
                className="header_v2"
                htmlType="submit"
+               Icon={isUpdate ? TfiCheck : null}
                title={
                   <RouteHeader
                      height="auto"
@@ -136,16 +154,14 @@ const ProductAction = () => {
                }
                btntext="Хадгалах"
                headAction={
-                  isUpdate ? (
-                     <HeadAction
-                        {...{ mutate, isLoading }}
-                        addition={
-                           <Button onClick={() => navigate(`/webspaces/${storeid}/products`)} fullradius variant="secondary">
-                              Болих
-                           </Button>
-                        }
-                     />
-                  ) : null
+                  <HeadAction
+                     {...{ mutate, isLoading, isUpdate }}
+                     addition={
+                        <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/products`)} variant="secondary">
+                           Болих
+                        </Button>
+                     }
+                  />
                }
             />
          </Sticky>
@@ -167,13 +183,13 @@ const ProductAction = () => {
                         <TextInput
                            control={control}
                            name="sku"
-                           rules={{ required: false }}
+                           rules={{ required: "SKU - код оруулна уу" }}
                            label="SKU"
                            placeholder="SKU"
                            // tooltip={
                            //    <div>
                            //       {' '}
-                           //       <img src="/assets/images/ribbon.png" alt="place" />{' '}
+                           //       <img src="/images/ribbon.png" alt="place" />{' '}
                            //    </div>
                            // }
                         />
@@ -187,10 +203,11 @@ const ProductAction = () => {
                   <CardTitle>Зураг</CardTitle>
                   <ImagesAction state={product} {...{ setValue, onChange, errors }} />
                </WrapperBox>
+
                <WrapperBox padding="0px" className="wrap_box">
                   <CardTitle>Үнийн мэдээлэл</CardTitle>
                   <div className="wrappers">
-                     <div className="rows">
+                     <div className="rowv2">
                         <TextInput
                            control={control}
                            name="price"
@@ -198,32 +215,65 @@ const ProductAction = () => {
                               required: 'Үндсэн үнэ оруулна уу',
                               valueAsNumber: true,
                               validate: (val) => {
-                                 return val <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
+                                 return parseFloat(val) <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null;
                               },
                            }}
-                           style={{ textAlign: 'right' }}
-                           type="number"
+                           isNumeric
+                           // style={{ textAlign: 'right' }}
                            label="Үндсэн үнэ"
                            placeholder="0.00"
-                           addonBefore="₮"
+                           addonAfter="₮"
+                           tooltip="Бүтээгдэхүүн сонголттой үед, Үндсэн үнэ сонголтын үнээс хамаарна"
                         />
                      </div>
+                     <div className="rowv2">
+                        <TextInput
+                           control={control}
+                           name="stock"
+                           rules={{
+                              required: 'Үлдэгдэлийн тоо',
+                              valueAsNumber: true,
+                           }}
+                           type="number"
+                           label="Үлдэгдэлийн тоо ширхэг"
+                           placeholder="0"
+                        />
+
+                        <Switch
+                           checked={product.canSupply}
+                           label="Үлдэгдэлээс үл хамааран захиалга авах"
+                           onChange={(e) => setValue('canSupply', e)}
+                           tooltip="Үлдэгдэл дууссан байсан ч захиалга авах боломжтой болно"
+                        />
+                     </div>
+
                      {/* <ShowUnit price={product.price} /> */}
                   </div>
                </WrapperBox>
-               <WrapperBox padding="0px" className="wrap_box">
-                  <Properties {...{ setValue, product }} />
-               </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
-                  <VariantOptions {...{ setValue, product, setError }} variantData={VariantsWithOption} />
+                  {/* <CardTitle>Бүтээгдэхүүн сонголт</CardTitle> */}
+                  <div className="wrappers">
+                     <Switch
+                        checked={product.hasVariants}
+                        label="Бүтээгдэхүүн сонголттой эсэх"
+                        onChange={(e) => setValue('hasVariants', e)}
+                        tooltip={product.hasVariants ? 'Доод тал нь нэг сонголттой байх' : null}
+                     />
+                  </div>
+
+                  {product.hasVariants ? <VariantOptions {...{ setValue, product, setError }} variantData={VariantsWithOption} /> : null}
                </WrapperBox>
 
-               {VariantsWithOption?.length > 0 && (
+               {VariantsWithOption?.length > 0 && product.hasVariants && (
                   <WrapperBox padding="0px" className="wrap_box">
                      <Variants setValue={setValue} data={VariantsWithOption} />
                   </WrapperBox>
                )}
+
+               <WrapperBox padding="0px" className="wrap_box">
+                  <Properties {...{ setValue, product }} />
+               </WrapperBox>
 
                <WrapperBox padding="0px" className="wrap_box">
                   <div className="wrappers">
@@ -264,20 +314,6 @@ export default ProductAction;
 
 const StyledAction = styled.form`
    margin-bottom: 50px;
-   .inscroll {
-      background-color: ${(props) => props.theme.boxBackground};
-      box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
-      z-index:2;
-      margin:0px -${(props) => props.theme.mainPadding}px;
-      padding 0px ${(props) => props.theme.mainPadding}px;
-      .header_v2 {
-         padding-top: 14px;
-         padding-bottom: 14px;
-         .text {
-            transition: all 0.3s ease;
-         }
-      }
-   }
    .parent {
       width: 100%;
       display: grid;
@@ -293,6 +329,11 @@ const StyledAction = styled.form`
             grid-template-columns: 65% 1fr;
             grid-gap: 25px;
          }
+         .rowv2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 40px;
+         }
          .wrap_box {
             margin-bottom: 0px;
             .wrappers {
@@ -300,7 +341,7 @@ const StyledAction = styled.form`
                .rows {
                   display: grid;
                   grid-template-columns: repeat(2, 1fr);
-                  gap: 25px;
+                  gap: 30px;
                }
             }
             .bottom_0 {

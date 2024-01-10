@@ -19,7 +19,7 @@ const Brands = ({ setValue, product }) => {
 
    return (
       <StyledBrand>
-         <Label title="Брэндүүд" required/>
+         <Label title="Брэндүүд" />
          <div className="brand_list">
             {isLoading ? (
                <Skeleton range={3} styles="margin-bottom:10px;" />

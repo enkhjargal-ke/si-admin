@@ -7,14 +7,14 @@ const PopoverComponent = ({ content, children, anchor, ...props }) => {
    const rootProps = props?.onOpenChange ? { open: props.open, onOpenChange: props.onOpenChange } : {};
    // props.triggerOnlyOpen
    const clickable = {
-      clickable:{
-         onClick:(event) => {
+      clickable: {
+         onClick: (event) => {
             event.preventDefault();
             props.onOpenChange(true);
-         }
+         },
       },
-      blank:{}
-   }
+      blank: {},
+   };
    return (
       <Root {...rootProps} open={props.open}>
          {anchor ? (
@@ -22,38 +22,39 @@ const PopoverComponent = ({ content, children, anchor, ...props }) => {
                <div ref={trigger}>{children}</div>
             </Anchor>
          ) : (
-            <Trigger asChild>
+            <StyledTrigger asChild>
                {children ? (
-                  <div
-                     ref={trigger}
-                     {...clickable[props.triggerOnlyOpen?'clickable':['blank']]}
-                  >
+                  <div ref={trigger} {...clickable[props.triggerOnlyOpen ? 'clickable' : ['blank']]}>
                      {children}
                   </div>
                ) : (
                   <button sizes="sm">Сонгох</button>
                )}
-            </Trigger>
+            </StyledTrigger>
          )}
-         
+
          {/* <Portal> */}
-            <PopoverContentStyle
-               onOpenAutoFocus={(e) => e.preventDefault()}
-               className={props.className}
-               side={props.side ?? 'bottom'}
-               sideOffset={props.sideOffset ?? 5}
-               align={props.align ?? 'end'}
-               width={props.triggerWidth ? trigger?.current?.offsetWidth : ``}
-            >
-               {content}
-               {!props.hideArrow && <StyledArrow />}
-            </PopoverContentStyle>
+         <PopoverContentStyle
+            onOpenAutoFocus={(e) => e.preventDefault()}
+            className={props.className}
+            side={props.side ?? 'bottom'}
+            sideOffset={props.sideOffset ?? 5}
+            align={props.align ?? 'end'}
+            width={props.triggerWidth ? trigger?.current?.offsetWidth : ``}
+         >
+            {content}
+            {!props.hideArrow && <StyledArrow />}
+         </PopoverContentStyle>
          {/* </Portal> */}
       </Root>
    );
 };
 
 export default PopoverComponent;
+
+const StyledTrigger = styled(Trigger)`
+   // width: fit-content;
+`;
 
 const StyledArrow = styled(Arrow)`
    fill: ${(props) => props.theme.boxBackground};
@@ -79,8 +80,9 @@ const PopoverContentStyle = styled(Content)`
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
    border: 1px solid ${(props) => props.theme.boxBackground} !important;
    ${(props) => (props.width ? `width:${props.width}px;` : ``)}
+   z-index: 1002 !important;
    &[data-state='open'] {
-      z-index: 1002 !important;
+      z-index: 10020000 !important;
       animation-name: ${slideOpen};
    }
    &[data-state='closed'] {

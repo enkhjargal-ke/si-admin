@@ -27,7 +27,7 @@ const Button = forwardRef(({ children, disabled = false, fullradius, variant = '
       };
 
       return (
-         <ButtonStyle fullradius={fullradius} className={`am_btn`} width={props.width}>
+         <ButtonStyle fullradius={fullradius?.toString()??''} className={`am_btn`} width={props.width}>
             <button
                disabled={loading || disabled}
                {...props}
@@ -165,8 +165,8 @@ const ButtonStyle = styled.div`
       height: 32px;
       font-size: ${(props) => props.theme.fs2};
       svg {
-         width: 17px;
-         height: 17px;
+         width: 15px;
+         height: 15px;
          font-size: 15px;
       }
    }
@@ -181,7 +181,7 @@ const ButtonStyle = styled.div`
    }
 
    .btn-danger {
-      border-color: ${(props) => props.theme.dangerColor} !important;
+      border-color: ${(props) => props.theme.borderColor} !important;
       color: ${(props) => props.theme.dangerColor} !important;
       background-color: ${(props) => props.theme.boxBackground} !important;
       svg {

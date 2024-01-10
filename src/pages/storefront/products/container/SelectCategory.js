@@ -5,7 +5,6 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Label from '../component/Label';
-// import SelectWithSearch from 'components/custom/SelectWithSearch';
 import { StyledTrigger, StyledSelect } from '../component/Styles';
 // import { IoAdd, IoCloseOutline } from 'react-icons/io5';
 // import { SlArrowRight } from "react-icons/sl";
@@ -15,7 +14,8 @@ import { SlArrowDown } from 'react-icons/sl';
 import { initialAction } from 'utils/config/enums';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
-import AddTextButton from "pages/storefront/products/component/AddTextButton"
+import AddTextButton from 'pages/storefront/products/component/AddTextButton';
+import { EmptySm } from 'components/EmptyState';
 // const initial = { isOpen: false, value: '' };
 
 const SelectCategory = ({ name, control, isUpdate }) => {
@@ -107,7 +107,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
       <StyledSelectSearch>
-         <Label title="Ангилал" required/>
+         <Label title="Ангилал" required />
          <Popover
             open={popover}
             onOpenChange={setPopover}
@@ -124,6 +124,8 @@ const SelectCategory = ({ name, control, isUpdate }) => {
                   <div className="items">
                      {isLoading || isFetching ? (
                         <Skeleton width="100%" height="34px" range={4} styles={'margin-bottom:10px;'} />
+                     ) : renderData?.length === 0 ? (
+                        <EmptySm />
                      ) : (
                         renderData.map((item, ind) => {
                            return (
@@ -150,7 +152,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
                </StyledSelect>
             }
          >
-            <StyledTrigger withError={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
+            <StyledTrigger witherror={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
                <span className={`text ${field.value ? `` : `holder`}`}>
                   {field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
                </span>
@@ -166,9 +168,6 @@ const SelectCategory = ({ name, control, isUpdate }) => {
 };
 
 export default SelectCategory;
-
-
-
 
 const StyledSelectSearch = styled.div`
    padding: 25px;

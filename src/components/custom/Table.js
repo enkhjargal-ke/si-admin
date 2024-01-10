@@ -106,10 +106,13 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
       ...tableType(!!props.manualPagination),
    });
 
-   // console.log(table.getcolmnid);
-
    return (
-      <Container hideHead={props.hideHead} isScroll={isScroll} editable={props.editable} hideTh={hideTh}>
+      <Container
+         hidehead={props.hideHead?.toString()}
+         isscroll={isScroll ? isScroll?.toString() : ``}
+         editable={props.editable}
+         hideth={hideTh ? hideTh?.toString() : ``}
+      >
          <div className="table_container">
             {!props.hideHead && (
                <div className="header_parent">
@@ -332,6 +335,8 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
 
 export default TableComponent;
 
+// const StyledColContent = styled.div``;
+
 const TableData = styled.td`
    width: ${(props) => `${props.width}px` ?? `100%`};
    max-width: ${(props) => `${props.width}px` ?? `100%`};
@@ -351,7 +356,7 @@ const TableData = styled.td`
 //    }
 // `
 
-const tdPadding = '12px';
+const tdPadding = '14px';
 
 const Container = styled.div`
    // padding-bottom: 20px;
@@ -397,13 +402,13 @@ const Container = styled.div`
                display: flex;
                align-items: center;
                justify-content: center;
-               // background-color: ${(props) => props.theme.boxBackground};
+               background-color: ${(props) => props.theme.boxBackground};
                // border: 1px solid ${(props) => props.theme.sectionBorderColor};
                border-radius: 5px;
                height: 2rem;
                cursor: pointer;
                padding: 1px 5px;
-               height: 24px;
+               height: 25px;
                svg {
                   fill: ${(props) => props.theme.textColor};
                   width: 13px;
@@ -429,7 +434,7 @@ const Container = styled.div`
       background-color: ${(props) => props.theme.boxBackground};
       border-radius: ${(props) => props.theme.halfBorderRadius};
       box-shadow: ${(props) => props.theme.sectionBorderColor} 0px 2px 4px;
-      ${({ isScroll }) => (isScroll ? `overflow-x:auto;` : ``)}
+      ${({ isscroll }) => (isscroll ? `overflow-x:auto;` : ``)}
       .header_parent {
          border-radius: ${(props) => props.theme.halfBorderRadius};
          background-color: ${(props) => props.theme.boxBackground};
@@ -457,7 +462,7 @@ const Container = styled.div`
          }
          thead {
             position: sticky;
-            top: ${({ hideHead }) => (hideHead ? `0` : `59px`)};
+            top: ${({ hidehead }) => (hidehead ? `0` : `59px`)};
             background-color: ${(props) => props.theme.boxBackground};
             z-index: 1;
             th {
@@ -509,21 +514,21 @@ const Container = styled.div`
                align-items: center;
                gap: 15px;
                margin-block: 32px;
-               padding: 32px 0px;
+               padding: 28px 0px;
                .text_empty {
                   color: ${(props) => props.theme.sectionBorderColor};
                }
             }
             .td_rows {
                cursor: pointer;
-               ${(props) => (props.hideTh ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
-               ${(props) => (props.hideTh ? `border-left: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+               ${(props) => (props.hideth ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+               ${(props) => (props.hideth ? `border-left: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                &:hover {
                   background-color: ${(props) => props.theme.bgHover};
                }
                &:first-child {
-                  td{
-                     ${(props) => (props.hideTh ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
+                  td {
+                     ${(props) => (props.hideth ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                   }
                }
             }
@@ -583,12 +588,12 @@ function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...prop
 
    return (
       <TextInput
+         onlyInp
+         {...props}
          addonBefore={<IoSearchOutline />}
          width={`250px`}
          sizes="sm"
          radiusfull
-         onlyInp
-         {...props}
          value={value}
          onChange={(_, value) => setValue(value)}
       />

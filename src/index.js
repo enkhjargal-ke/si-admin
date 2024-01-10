@@ -1,6 +1,4 @@
 import React from 'react';
-// import { ConfigProvider, theme } from 'antd';
-// import mnMN from 'antd/lib/locale/mn_MN';
 import { BrowserRouter } from 'react-router-dom';
 // import { unstable_HistoryRouter as Router } from 'react-router-dom';
 // import history from './history'; if you want changes listener
@@ -20,8 +18,8 @@ window.urls = {
    auth: process.env.REACT_APP_URL_AUTH,
    notification: process.env.REACT_APP_URL_NOTIFICATION,
    mainservice: process.env.REACT_APP_URL_CONTENT,
-
    product: process.env.REACT_APP_URL_PRODUCT,
+   userservice: process.env.REACT_APP_URL_USERSERVICE
 };
 
 export const queryClient = new QueryClient({

@@ -4,20 +4,24 @@ import styled from 'styled-components';
 const status = {
    inactive: {
       // title: 'Идэвхгүй',
-      fontColor: '#0c75af',
+      fontcolor: '#0c75af',
       border: '#b8e1ff',
       bgColor: '#eaf5ff',
    },
    active: {
       // title: 'Идэвхтэй',
-      fontColor: '#328048',
+      fontcolor: '#328048',
       border: '#c6f0c2',
       bgColor: '#eafbe8',
    },
 };
 
-const TagActive = ({ isActive, children, fullRadius, className }) => {
-   return <StyledTag className={className} fullRadius={fullRadius} stat={isActive?`active`:`inactive`}>{children}</StyledTag>;
+const TagActive = ({ isActive, children, fullRadius, className, icon }) => {
+   return (
+      <StyledTag className={className} fullradius={fullRadius?.toString() ?? ''} stat={isActive ? `active` : `inactive`}>
+         {icon} {children}
+      </StyledTag>
+   );
 };
 
 export default TagActive;
@@ -25,11 +29,19 @@ export default TagActive;
 export const StyledTag = styled.span`
    // background-color: ${(props) => (props.theme.status === 'dark' ? '#181826' : props.color)};
    background-color: ${({ stat }) => status[stat]?.bgColor};
-   padding: 5px 8px;
-   border-radius: ${(props) => props.fullRadius? `50px`:props.theme.halfBorderRadius};
+   padding: 0px 8px;
+   border-radius: ${(props) => (props.fullradius ? `50px` : props.theme.halfBorderRadius)};
    border: 1px solid ${({ stat }) => status[stat]?.border};
-   color: ${({ stat }) => status[stat]?.fontColor};
+   color: ${({ stat }) => status[stat]?.fontcolor};
    font-size: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
-   letter-spacing:0.4px;
+   letter-spacing: 0.4px;
+   line-height: 19px;
+   display: flex;
+   align-items: center;
+   width: fit-content;
+   gap: 5px;
+   svg {
+      font-size: 12px;
+   }
 `;

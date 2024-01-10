@@ -7,6 +7,7 @@ import { Loading } from 'components/custom';
 import useClickInside from 'utils/hooks/useClickInside';
 import RichText from 'pages/storefront/content/components/RichText';
 import MediaIndex from 'siro-media-library';
+import placeholder from "components/assets/img/placeholder.jpeg"
 // import { TextInput } from 'components/custom'
 
 const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => {
@@ -15,7 +16,12 @@ const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => 
    useClickInside(boxref, (e) => setActive(e));
 
    return (
-      <Container ref={boxref} active={active} value={(props.value === '' || props.value === "null" || !props.value) ? null : props.value?.slice(0, 60)} pholder={props.pholder}>
+      <Container
+         ref={boxref}
+         active={active}
+         value={props.value === '' || props.value === 'null' || !props.value ? null : props.value?.slice(0, 60)}
+         pholder={props.pholder}
+      >
          {mutateLoading && active && <Loading load={true} inside />}
          <Content active={active} {...props} />
          <div data-state={active ? `active` : ``} className="action_parent">
@@ -154,36 +160,38 @@ const StyledTextArea = styled.textarea`
          : ``}
 `;
 
-export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) =>{
-   const [mediaOpen, setMediaOpen] = useState(false)
+export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) => {
+   const [mediaOpen, setMediaOpen] = useState(false);
 
-   function selectImage(data){
-      rowSaveAction(data)
-      setMediaOpen(false)
+   function selectImage(data) {
+      rowSaveAction(data);
+      setMediaOpen(false);
    }
 
-   return(
+   return (
       <StyledImage padding={padding}>
          {mutateLoading && <Loading load={true} inside />}
-         <img onClick={()=>setMediaOpen(true)} src={url &&url !==''?url:`/assets/images/placeholder.jpeg`} alt='url' />
-         <MediaIndex 
-            setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} 
+         <img
+            onClick={() => setMediaOpen(true)}
+            src={url && url !== '' ? url : placeholder}
+            alt="url"
          />
+         <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </StyledImage>
-   )
-}
+   );
+};
 
 const StyledImage = styled.div`
-   position:relative;
-   padding:${props=>props.padding??`0px 0px`};
-   img{
-      cursor:pointer;
-      width:36px;
-      height:36px;
-      object-fit:cover;
-      border-radius:50%;
+   position: relative;
+   padding: ${(props) => props.padding ?? `0px 0px`};
+   img {
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 50%;
    }
-`
+`;
 
 // export const ImageInput = ({ active, pholder, value, onChange }) => {
 //    const [mediaOpen, setMediaOpen] = useState(false);
@@ -201,8 +209,8 @@ const StyledImage = styled.div`
 
 //    return (
 //       <StyledMedia>
-//          <MediaIndex 
-//             setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} 
+//          <MediaIndex
+//             setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)}
 //          />
 //       </StyledMedia>
 //    );

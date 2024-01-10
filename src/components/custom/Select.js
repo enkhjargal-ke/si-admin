@@ -3,17 +3,23 @@ import * as Select from '@radix-ui/react-select';
 import styled, { keyframes } from 'styled-components';
 import { DownArrow, CheckOnly } from './assets/svgs';
 
-const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName = '', ...props }, forwardRef) => {
+const SelectInput = forwardRef(({ options, disabled, trigger, width, triggerClassName = '', ...props }, forwardRef) => {
    // saijruulaad buh gazar ashigla
+   // console.log(props.value, "props.value->")
    return (
-      <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value} onValueChange={props.onChange}>
+      <Select.Root
+         disabled={disabled}
+         defaultValue={props.defaultValue}
+         value={props.value || props.value?.length > 0 ? props.value : undefined}
+         onValueChange={props.onChange}
+      >
          {trigger ? (
             <Select.SelectTrigger asChild>
                <div>{trigger}</div>
             </Select.SelectTrigger>
          ) : (
-            <SelectTrigger className={triggerClassName}>
-               <Select.Value placeholder="Сонго..." />
+            <SelectTrigger width={width}  className={` input-${props.sizes??`md`} ${triggerClassName}`}>
+               <Select.Value className="values" placeholder="Сонго..." />
                <SelectIcon>
                   <DownArrow />
                </SelectIcon>
@@ -29,7 +35,7 @@ const SelectInput = forwardRef(({ options, disabled, trigger, triggerClassName =
                   {options?.map((el, ind) => {
                      return (
                         <Option key={ind} disabled={el.disabled} value={el.value}>
-                           {el.label??el.value}
+                           {el.label ?? el.value}
                         </Option>
                      );
                   })}
@@ -52,16 +58,25 @@ export const Option = ({ children, ...props }) => {
          <StyledItemIndicator>
             <CheckOnly />
          </StyledItemIndicator>
-         <Select.ItemText>{children}</Select.ItemText>
+         <StyledText>{children}</StyledText>
       </StyledItem>
    );
 };
 
+const StyledText = styled(Select.ItemText)`
+   // text-overflow: ellipsis;
+   // white-space: nowrap;
+   // overflow: hidden;
+   // max-width: 100%;
+   // width: 100%;
+`;
+
 const SelectIcon = styled(Select.SelectIcon)`
-   color: ${(props) => props.theme.textColor};
+   color: ${(props) => props.theme.lightTextColor};
    display: flex;
    svg {
-      fill: ${(props) => props.theme.textColor};
+      opacity: 0.5;
+      fill: ${(props) => props.theme.lightTextColor};
       height: 20px;
       width: 20px;
    }
@@ -75,29 +90,38 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    justify-content: space-between;
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding-left:10px;
-   padding-right:4px;
-   height: 30px;
+   padding-left: 10px;
+   padding-right: 4px;
+   // height: 36px;
    gap: 8px;
    background-color: ${(props) => props.theme.boxBackground};
-   color: ${(props) => props.theme.lightTextColor};
-   font-size:${(props) => props.theme.fs2};
+   color: ${(props) => props.theme.textColor};
+   font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
-   width: fit-content;
-   // width:100%:
-   min-width:60px;
+   width: ${(props) => props.width ?? `fit-content`};
+   // width:fit-content;
+   min-width: 60px;
    overflow: hidden;
+   letter-spaceing:0.3px;
+   .input-sm {
+      font-size: ${(props) => props.theme.fs};
+      height: ${(props) => props.theme.heightSm}px;
+   }
+   .input-md {
+      font-size: ${(props) => props.theme.fs2};
+      height: ${(props) => props.theme.heightMd}px;
+   }
+   &[data-placeholder] {
+      color: ${(props) => (props.theme.isDark ? `rgba(255,255,255, 0.4)` : `rgba(0,0,0, 0.4)`)} !important;
+   }
    svg {
-      width:19px;
-      height:19px;
+      width: 18px;
+      height: 18px;
       fill: ${(props) => props.theme.lightTextColor};
    }
    &:hover {
       background-color: ${(props) => props.theme.lightMainColor};
-   }
-   &:focus {
-      border:none;
    }
    &[data-placeholder] {
       color: ${(props) => props.theme.lightTextColor};
@@ -118,14 +142,14 @@ const contentClose = keyframes`
 `;
 
 const SelectContent = styled(Select.Content)`
+   letter-spaceing:0.3px;
    overflow: hidden;
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
    animation-duration: 200ms;
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-   // opacity: 1;
-   z-index:1003;
+   z-index: 1003;
    width: var(--radix-select-trigger-width);
    max-height: var(--radix-select-content-available-height);
    transform: scale(1);
@@ -164,12 +188,12 @@ const StyledItem = styled(Select.Item)`
    user-select: none;
    &[data-disabled] {
       opacity: 0.6;
-      pointer-events: none;
+      // pointer-events: none;
    }
    &[data-state='checked'] {
       background-color: ${(props) => props.theme.lightMainColor};
    }
-   &:hover{
+   &:hover {
       background-color: ${(props) => props.theme.lightMainColor};
    }
    &[data-highlighted] {

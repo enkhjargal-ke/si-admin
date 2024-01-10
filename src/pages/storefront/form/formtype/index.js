@@ -14,7 +14,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { useGetFT } from 'utils/hooks/useQueries';
 import { BsTrash3 } from 'react-icons/bs';
-// import { Tooltip } from 'antd';
 import SelectWithIcon from 'components/SelectWithIcon';
 import { columns, StyledItem, selectTypes, ftAssets } from '../components/SelectItems';
 
@@ -126,7 +125,7 @@ const Forms = () => {
          setConfirm({ isOpen: false });
          return;
       }
-      mutate({ url: `?id=${typeid}`, method: 'delete', data: {} });
+      mutate({ url: `?id=${typeid}`, method: 'delete', data: {} }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) });
       setConfirm({ isOpen: false });
    };
 

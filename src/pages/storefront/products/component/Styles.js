@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const StyledTrigger = styled.button`
    width: 100%;
    background-color: ${(props) => props.theme.boxBackground};
-   border: 1px solid ${(props) => (props.withError ? props.theme.dangerColor : props.theme.borderColor)};
+   border: 1px solid ${(props) => (props.witherror ? props.theme.dangerColor : props.theme.borderColor)};
    display: flex;
    align-items: center;
    justify-content: space-between;
@@ -22,11 +22,11 @@ export const StyledTrigger = styled.button`
    .text {
       margin-right: auto;
       font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => (props.withError ? props.theme.dangerColor : props.theme.textColor)};
+      color: ${(props) => (props.witherror ? props.theme.dangerColor : props.theme.textColor)};
       font-weight: ${(props) => props.theme.fontSemiBold};
    }
    .holder {
-      color: ${(props) => (props.withError ? props.theme.dangerColor : props.theme.lightTextColor)};
+      color: ${(props) => (props.witherror ? props.theme.dangerColor : props.theme.lightTextColor)};
       opacity: 0.7;
    }
 `;
@@ -92,6 +92,37 @@ export const StyledSelect = styled.div`
                }
             }
          }
+      }
+   }
+`;
+
+export const StyledAction = styled.div`
+   .actions {
+      position: relative;
+      overflow: hidden;
+      border-radius: 500px;
+      width: 25px;
+      height: 25px;
+      padding: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.boxBackground};
+      color: ${(props) => props.theme.mainColor};
+      svg {
+         font-size: 16px;
+      }
+      &:hover {
+         opacity: 0.8;
+      }
+   }
+   .v2 {
+      background-color: ${(props) => props.theme.lightMainColor};
+      &:disabled {
+         cursor: not-allowed;
+         background-color: ${(props) => props.theme.inputBackground};
+         color: ${(props) => props.theme.lightTextColor};
       }
    }
 `;

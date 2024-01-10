@@ -1,4 +1,3 @@
-import { Progress } from "antd";
 import React from "react";
 import styled from "styled-components";
 
@@ -32,7 +31,7 @@ const Chart = ({ chart }) => {
                 </div>
                 <div className="chart">
                     <div className="progress-wrap">
-                        <div className="progress">
+                        {/* <div className="progress">
                             <Progress percent={40} />
                             <p>Хүргэгдсэн</p>
                         </div>
@@ -43,7 +42,7 @@ const Chart = ({ chart }) => {
                         <div className="progress">
                             <Progress percent={5} />
                             <p>Буцаагдсан</p>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </div>

@@ -7,9 +7,8 @@ import MediaIndex from 'siro-media-library';
 import CkEditor from 'components/CkEditor';
 import { Button } from 'components/custom';
 import { BsImage } from 'react-icons/bs';
-// import { Drawer } from 'antd';
 
-const RichText = ({ setChange, name, label, value, width = null, labelClassName, ...props }) => {
+const RichText = ({ setChange, name, isHide, label, value, width = null, labelClassName, ...props }) => {
    const [mediaOpen, setMediaOpen] = useState(false);
 
    const selectImage = (data) => {
@@ -31,7 +30,7 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName,
                {label} {props?.action}
             </div>
             {/* {label ?? <div />} */}
-            {props.isHide ? null : (
+            {isHide ? null : (
                <div className="ck_header">
                   <Button icon={<BsImage />} type="text" sizes="sm" onClick={() => setMediaOpen(true)}>
                      Зураг оруулах
@@ -40,7 +39,7 @@ const RichText = ({ setChange, name, label, value, width = null, labelClassName,
             )}
          </LabelStyle>
 
-         {props?.isHide ? null : (
+         {isHide ? null : (
             <>
                <CkEditor pholder={props.pholder} value={value} setChange={setChange} name={name} width={width} />
                <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />

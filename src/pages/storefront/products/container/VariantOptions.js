@@ -2,14 +2,15 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Variant } from 'components/svgs/advanced';
 // import { v4 as uuidv4 } from 'uuid';
 import { CardTitle } from '../ProductAction';
-import { StyledTrigger } from 'components/custom/SelectWithSearch';
+import { StyledAction } from '../component/Styles';
 import { MdOutlineInvertColors } from 'react-icons/md';
 import { GoTrash } from 'react-icons/go';
-import { AddTextButton } from './AdditionalInfo';
+// import { AddTextButton } from './AdditionalInfo';
+import AddTextButton from '../component/AddTextButton';
 import { BsCardList, BsPencil } from 'react-icons/bs';
 import { useForm, useFieldArray, useWatch, Controller } from 'react-hook-form';
 import { IoCloseOutline, IoAdd } from 'react-icons/io5';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { VscListSelection } from 'react-icons/vsc';
 import DeleteContent from 'components/DeleteContent';
 import { Dialog, TooltipWithTrigger, Ripple, TextInput, Button, Popover } from 'components/custom';
@@ -95,21 +96,22 @@ const Variants = ({ setValue, variantData, product, setError }) => {
       const others = othersComb(usedOptions, action.data.key);
       setValue(
          'variants',
-         others.map((item) => ({ defualtValues, price:product.price, options: item }))
+         others.map((item) => ({ defualtValues, price: product.price, options: item }))
       );
       refetch();
       setAction({ isOpen: false, type: 'add' });
    };
 
+   // SelectInput - eeer soliod barag bugdiin bolgochihmoor ym bishu
+
    return (
       <StyledVariant>
-         {/* <h1 onClick={()=>refetch()}>bariant data</h1> */}
          {!variants?.at(0) ? (
             <Default
                icon={<Variant />}
                title="Бүтээгдэхүүний сонголт"
                description="Хэрэв таны бүтээгдэхүүн өөр өөр төрөлийн хэмжээ, өнгө болон материалтай бол энд дарж нэмнэ үү"
-               btnText="Сонголт нэмэх"
+               btntext="Сонголт нэмэх"
                onClick={() => {
                   if (!product?.price) {
                      setError('price', { type: 'focus', message: 'Үндсэн үнэ оруулна уу' }, { shouldFocus: true });
@@ -133,7 +135,7 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                         <div onClick={() => setAction({ isOpen: true, type: 'edit', data: el })} className="choices one_line">
                            {el.values?.map((item, ind) => (
                               <div key={ind} className="choice_item">
-                                 {el.type === 'color' && <Color colorCodes={el.colorCodes[item] ? `#${el.colorCodes[item]}` : `#FFF`} />}
+                                 {el.type === 'color' && <Color colorcodes={el.colorCodes[item] ? `#${el.colorCodes[item]}` : `#FFF`} />}
                                  {item}
                                  {el.values.length - 1 === ind ? `` : `,`}
                               </div>
@@ -151,9 +153,12 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                      </div>
                   );
                })}
-               <AddTextButton onClick={() => setAction({ isOpen: true, type: 'add' })}>
-                  <IoAdd /> Бүтээгдэхүүний сонголт нэмэх
-               </AddTextButton>
+               <AddTextButton
+                  padding="14px 25px"
+                  text="Бүтээгдэхүүний сонголт нэмэх"
+                  onClick={() => setAction({ isOpen: true, type: 'add' })}
+               />
+
                {/* <div className="action_show">
                   <Switch label="Бүтээгдэхүүний сонголтын дэлгэрэнгүй" />
                </div> */}
@@ -220,7 +225,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             // const variantSKU = slugify(`${product.sku}-${`${element.name}`}`)
             if (variantData?.length <= 0) {
                // hamgiin anhnii variant generate - option ni 1 baigaa
-               finalarr.push({ ...defualtValues,  price:product.price, options: { [variant.key]: element.name } });
+               finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } });
                finish(finalarr);
                return;
             }
@@ -232,12 +237,14 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             } else {
                // oorchlolt hiine ( zowhon - nemne, hasna ) - variant -iig
                if (Object.keys(usedOptions)?.filter((item) => item !== variant.key)?.length === 0) {
-                  finalarr.push({ ...defualtValues,  price:product.price, options: { [variant.key]: element.name } });
+                  finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } });
                   return;
                }
 
                const others = othersComb(usedOptions, variant.key);
-               finalarr.push(...others.map((item) => ({ ...defualtValues, price:product.price, options: { ...item, [variant.key]: element.name } })));
+               finalarr.push(
+                  ...others.map((item) => ({ ...defualtValues, price: product.price, options: { ...item, [variant.key]: element.name } }))
+               );
             }
          });
 
@@ -442,11 +449,17 @@ const Color = styled.div`
    width: 17px;
    height: 17px;
    border-radius: 50%;
-   background-color: ${(props) => props.colorCodes};
+   background-color: ${(props) => props.colorcodes};
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
 `;
 
+const contentShow = keyframes`
+    0% { opacity: 0; transform: translateY(-25px); }
+    100% { opacity: 1; transform: translateY(0px); }
+`;
+
 export const StyledVariant = styled.div`
+   animation: ${contentShow} 0.7s ease-out;
    .exist_parent {
       .action_show {
          border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
@@ -638,7 +651,7 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                         key={ind}
                      >
                         {filtered.type === 'color' ? (
-                           <Color colorCodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} />
+                           <Color colorcodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} />
                         ) : (
                            ``
                         )}{' '}
@@ -651,114 +664,6 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
       </StyledFields>
    );
 };
-
-export const StyledFields = styled.div`
-   margin-bottom: 35px;
-   .item_parent{
-      display:flex;
-      flex-wrap:wrap;
-      gap:15px;
-      margin-top:15px;
-      .items{
-         border-radius:50px;
-         border:1px solid ${(props) => props.theme.borderColor};
-         font-weight ${(props) => props.theme.fontSemiBold};
-         color:${(props) => props.theme.mainColor};
-         padding:3px 10px;
-         cursor:pointer;
-         display:flex;
-         gap:7px;
-         opacity:0.6;
-         &:hover{
-            background-color:${(props) => props.theme.bgHover};
-            opacity:1;
-         }
-      }
-   }
-   
-   .label {
-      font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.theme.lightTextColor};
-      margin-bottom: 10px;
-      display:flex;
-      align-items:center;
-      gap 10px;
-   }
-   .item {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      padding:10px 0px;
-      .value_parent {
-         flex-grow: 1;
-         display:flex;
-         align-items: center;
-         gap:14px;
-         .values{
-            flex-grow:1;
-         }
-         .color_inp {
-            cursor: pointer;
-            height: 20px;
-            width: 20px;
-            border: none;
-            outline: none;
-            padding: 0;
-            -webkit-appearance: none;
-            background-color:transparent;
-         }
-         .color_inp::-webkit-color-swatch-wrapper {
-            padding: 0;
-         }
-         .color_inp::-webkit-color-swatch {
-            border: none;
-            border-radius: 50%;
-         }
-      }
-      .withtext{
-         font-size: ${(props) => props.theme.fs3};
-      }
-      .index {
-         width:18px;
-         font-size: ${(props) => props.theme.fs4};
-         font-weight: ${(props) => props.theme.fontSemiBold};
-         color: ${(props) => props.theme.lightTextColor};
-         opacity: 0.6;
-      }
-      .styled_btn {
-         display: flex;
-         gap: 14px;
-      }
-   }
-`;
-
-const StyledTrig = styled(StyledTrigger)`
-   padding:-top:12px;
-   paddin-bottom:12px;
-`;
-
-export const StyledList = styled.div`
-   padding: 10px 0px;
-   max-height: 300px;
-   overflow-y: auto;
-   .item {
-      font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.theme.LightTextColor};
-      font-weight: ${(props) => props.theme.fontSemiBold};
-      padding: 12px 20px;
-      cursor: pointer;
-      display: flex;
-      algin-items: center;
-      gap: 15px;
-      svg {
-         font-size: 15px;
-         color: ${(props) => props.theme.mainColor};
-      }
-      &:hover {
-         background-color: ${(props) => props.theme.lightMainColor};
-      }
-   }
-`;
 
 export const StyledVariantAction = styled.form`
    .trigger {
@@ -849,33 +754,132 @@ export const StyledVariantAction = styled.form`
    }
 `;
 
-export const StyledAction = styled.div`
-   .actions {
-      position: relative;
-      overflow: hidden;
-      border-radius: 500px;
-      width: 29px;
-      height: 29px;
-      padding: 0px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid ${(props) => props.theme.borderColor};
-      background-color: ${(props) => props.theme.boxBackground};
-      color: ${(props) => props.theme.mainColor};
-      svg {
-         font-size: 16px;
-      }
-      &:hover {
-         opacity: 0.8;
+export const StyledFields = styled.div`
+   margin-bottom: 35px;
+   .item_parent{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-top:15px;
+      .items{
+         border-radius:50px;
+         border:1px solid ${(props) => props.theme.borderColor};
+         font-weight ${(props) => props.theme.fontSemiBold};
+         color:${(props) => props.theme.mainColor};
+         padding:3px 10px;
+         cursor:pointer;
+         display:flex;
+         gap:7px;
+         opacity:0.6;
+         &:hover{
+            background-color:${(props) => props.theme.bgHover};
+            opacity:1;
+         }
       }
    }
-   .v2 {
-      background-color: ${(props) => props.theme.lightMainColor};
-      &:disabled {
-         cursor: not-allowed;
-         background-color: ${(props) => props.theme.inputBackground};
+   
+   .label {
+      font-size: ${(props) => props.theme.fs2};
+      color: ${(props) => props.theme.lightTextColor};
+      margin-bottom: 10px;
+      display:flex;
+      align-items:center;
+      gap 10px;
+   }
+   .item {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding:10px 0px;
+      .value_parent {
+         flex-grow: 1;
+         display:flex;
+         align-items: center;
+         gap:14px;
+         .values{
+            flex-grow:1;
+         }
+         .color_inp {
+            cursor: pointer;
+            height: 20px;
+            width: 20px;
+            border: none;
+            outline: none;
+            padding: 0;
+            -webkit-appearance: none;
+            background-color:transparent;
+         }
+         .color_inp::-webkit-color-swatch-wrapper {
+            padding: 0;
+         }
+         .color_inp::-webkit-color-swatch {
+            border: none;
+            border-radius: 50%;
+         }
+      }
+      .withtext{
+         font-size: ${(props) => props.theme.fs3};
+      }
+      .index {
+         width:18px;
+         font-size: ${(props) => props.theme.fs4};
+         font-weight: ${(props) => props.theme.fontSemiBold};
          color: ${(props) => props.theme.lightTextColor};
+         opacity: 0.6;
+      }
+      .styled_btn {
+         display: flex;
+         gap: 14px;
+      }
+   }
+`;
+
+const StyledTrig = styled.button`
+   width: 100%;
+   background-color: ${(props) => props.theme.boxBackground};
+   border: 1px solid ${(props) => props.theme.borderColor};
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+   padding: 12px 14px;
+   .svgs {
+      display: flex;
+      svg {
+         font-size: 17px;
+      }
+   }
+   svg {
+      color: ${(props) => props.theme.mainColor};
+      font-size: 9px;
+   }
+   .text {
+      margin-right: auto;
+      font-size: ${(props) => props.theme.fs};
+      color: ${(props) => props.theme.textColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
+   }
+`;
+
+export const StyledList = styled.div`
+   padding: 10px 0px;
+   max-height: 300px;
+   overflow-y: auto;
+   .item {
+      font-size: ${(props) => props.theme.fs2};
+      color: ${(props) => props.theme.LightTextColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
+      padding: 12px 20px;
+      cursor: pointer;
+      display: flex;
+      algin-items: center;
+      gap: 15px;
+      svg {
+         font-size: 15px;
+         color: ${(props) => props.theme.mainColor};
+      }
+      &:hover {
+         background-color: ${(props) => props.theme.lightMainColor};
       }
    }
 `;

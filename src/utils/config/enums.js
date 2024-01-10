@@ -1,6 +1,6 @@
 import React from 'react';
 import { MdEdit } from 'react-icons/md';
-import { PlusOutlined } from '@ant-design/icons';
+import { IoAdd } from "react-icons/io5";
 
 export const saveType = Object.freeze({
    published: 'published',
@@ -23,16 +23,16 @@ export const ctypes = Object.freeze({
 
 export const saveTypeAsset = Object.freeze({
    published: {
-      btnText: 'Мэдээлэл хаах',
-      statusText: 'Нээлттэй',
-      fontColor: '#328048',
+      btntext: 'Мэдээлэл хаах',
+      statustext: 'Нээлттэй',
+      fontcolor: '#328048',
       border: '#c6f0c2',
       color: '#eafbe8',
    },
    draft: {
-      btnText: 'Мэдээлэл нээх',
-      statusText: 'Хаалттай',
-      fontColor: '#0c75af',
+      btntext: 'Мэдээлэл нээх',
+      statustext: 'Хаалттай',
+      fontcolor: '#0c75af',
       border: '#b8e1ff',
       color: '#eaf5ff',
    },
@@ -41,13 +41,13 @@ export const saveTypeAsset = Object.freeze({
 export const booleanType = Object.freeze({
    true: {
       ...saveTypeAsset.published,
-      btnText: '',
-      statusText: 'Тийм',
+      btntext: '',
+      statustext: 'Тийм',
    },
    false: {
       ...saveTypeAsset.draft,
-      btnText: '',
-      statusText: 'Үгүй',
+      btntext: '',
+      statustext: 'Үгүй',
    },
 });
 
@@ -62,7 +62,7 @@ export const actionTypes = {
    add: {
       button_text: 'Шинээр нэмэх',
       method: 'post',
-      icon: <PlusOutlined />,
+      icon: <IoAdd />,
    },
    edit: {
       button_text: 'Хадгалах',

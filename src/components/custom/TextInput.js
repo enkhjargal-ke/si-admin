@@ -2,98 +2,113 @@ import React, { forwardRef } from 'react';
 import { useId, useState } from 'react';
 import styled from 'styled-components';
 import { Controller } from 'react-hook-form';
-import { TooltipWithTrigger } from 'components/custom';
+import { Label, ErrorMessage } from 'components/custom';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+import { NumericFormat } from 'react-number-format';
+// import { Currency } from 'utils/CellRenders';
 // import { EyeOpenIcon, EyeNoneIcon } from '@radix-ui/react-icons'
 
-const TextInputComponent = forwardRef(function withRef({ sizes = 'md', width, field = {}, onChange, additionOnChange, radiusfull, error, ...props }, ref) {
-   const itemprops = {
-      // width,
-      ref,
-      autoComplete: 'on',
-      className: `input-default input-${sizes} input-status-${error ? `error` : ``}`,
-      onFocus: (e) => (props.type === 'number' ? e.target.select() : ''),
-      min: props.type === 'number' ? 0 : ``,
-      ...field,
-      ...props,
-      onChange: (e) => {
-         let value = props.type === 'number' ? parseFloat(e.target.value) : e.target.value;
-         if (props.type === 'number' && isNaN(value)) {
-            value = '';
-         }
-         if (field?.onChange) {
-            field?.onChange?.(value);
-            additionOnChange?.(value);
-            return;
-         }
-         onChange?.(e.target?.name, value);
-      },
-   };
-   return (
-      <InputStyle width={width} radiusfull={radiusfull}>
-         {props.type === 'textarea' ? <textarea {...itemprops} /> : <input {...itemprops} />}
-         {error && <div className="error_message">{error?.message}</div>}
-      </InputStyle>
-   );
-});
+const TextInputComponent = forwardRef(
+   ({ sizes = 'md', width, field = {}, isNumeric, onChange, areaheight, additionOnChange, radiusfull, error, ...props }, ref) => {
+      // field = delete field.ref
+      const itemprops = {
+         // width,
+         ref,
+         autoComplete: isNumeric ? 'off' : 'on',
+         className: `input-default input-${sizes} input-status-${error ? `error` : ``}`,
+         onFocus: (e) => (props.type === 'number' ? e.target.select() : ''),
+         min: props.type === 'number' ? 0 : ``,
+         ...{ ...field, [isNumeric ? 'getInputRef' : 'ref']: field.ref ?? ref },
+         ...props,
+         onChange: (e) => {
+            let value = props.type === 'number' ? parseFloat(e.target.value) : e.target.value;
+            if (props.type === 'number' && isNaN(value)) {
+               value = '';
+            }
+            if (field?.onChange) {
+               field?.onChange?.(value);
+               additionOnChange?.(value);
+               return;
+            }
+            onChange?.(e.target?.name, value);
+         },
+      };
 
-const TextInputCustom = forwardRef(function withRef(
-   { sizes = 'md', width, tooltip, addonBefore, addonAfter, label, className, onlyInp, error, ...props },
-   ref
-) {
-   const [toggleType, setToggleType] = useState(props.type);
-   const id = useId();
+      if (isNumeric) {
+         delete itemprops.ref;
+      }
 
-   const addonPadding = addonAfter ? 'right' : addonBefore ? 'left' : null;
-   const inputprops = { id, width, sizes, type: toggleType };
+      // const MIN_VAL = 0;
+      // const withValueLimit = ({ floatValue }) => floatValue >= MIN_VAL || "undefined" || "";
 
-   return (
-      <TextInputStyle onlyInp={onlyInp ?? ``} className={className} addonPadding={addonPadding}>
-         {label && (
-            <label htmlFor={id} className="label">
-               {label}
-               {props?.rules?.required ? <span className="req">*</span> : ``}
-               {tooltip && <TooltipWithTrigger insideInp content={tooltip} className="toooltipv2" />}
-            </label>
-         )}
-
-         <StyledInputParent>
-            {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
-            {props.control ? (
-               <Controller
-                  // {...controller}
-                  control={props.control}
-                  rules={props.rules}
-                  name={props.name}
-                  render={({ field, fieldState }) => {
-                     return (
-                        <TextInputComponent
-                           id={id}
-                           additionOnChange={props.onChange}
-                           field={field}
-                           {...props}
-                           {...inputprops}
-                           error={fieldState?.error}
-                           ref={field.ref}
-                        />
-                     );
-                  }}
-               />
+      return (
+         <InputStyle width={width} radiusfull={radiusfull ? radiusfull.toString() : ''} areaheight={areaheight}>
+            {props.type === 'textarea' ? (
+               <textarea {...itemprops} />
+            ) : isNumeric ? (
+               <NumericFormat {...itemprops} thousandSeparator={true} />
             ) : (
-               <TextInputComponent name={props.register?.name} {...props} {...inputprops} error={error} ref={ref} />
+               <input {...itemprops} />
             )}
+            {/* {error && <div className="error_message">{error?.message}</div>} */}
+            <ErrorMessage error={error} />
+         </InputStyle>
+      );
+   }
+);
 
-            {props.type === 'password' ? (
-               <div onClick={() => setToggleType((prev) => (prev === 'password' ? 'text' : 'password'))} className="password_inp">
-                  {toggleType !== 'password' ? <PiEyeLight /> : <PiEyeSlashLight />}
-               </div>
-            ) : null}
-            {addonAfter ? <div className="addon addonAfter">{addonAfter}</div> : null}
-         </StyledInputParent>
-      </TextInputStyle>
-   );
-});
+TextInputComponent.displayName = 'TextInputComponent';
 
+const TextInputCustom = forwardRef(
+   ({ sizes = 'md', width, tooltip, addonBefore, addonAfter, label, className, onlyInp, error, ...props }, ref) => {
+      const [toggleType, setToggleType] = useState(props.type);
+      const id = useId();
+
+      const addonPadding = addonAfter ? 'right' : addonBefore ? 'left' : null;
+      const inputprops = { id, width, sizes, type: toggleType };
+
+      return (
+         <TextInputStyle justinp={onlyInp ? onlyInp?.toString() : ``} className={className} addonpadding={addonPadding ?? ''}>
+            <Label {...{ id, label, tooltip }} required={props?.rules?.required} />
+
+            <StyledInputParent>
+               {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
+               {props.control ? (
+                  <Controller
+                     // {...controller}
+                     control={props.control}
+                     rules={props.rules}
+                     name={props.name}
+                     render={({ field, fieldState }) => {
+                        return (
+                           <TextInputComponent
+                              id={id}
+                              additionOnChange={props.onChange}
+                              field={field}
+                              {...props}
+                              {...inputprops}
+                              error={fieldState?.error}
+                              ref={field.ref}
+                           />
+                        );
+                     }}
+                  />
+               ) : (
+                  <TextInputComponent name={props.register?.name} {...props} {...inputprops} error={error} ref={ref} />
+               )}
+
+               {props.type === 'password' ? (
+                  <div onClick={() => setToggleType((prev) => (prev === 'password' ? 'text' : 'password'))} className="password_inp">
+                     {toggleType !== 'password' ? <PiEyeLight /> : <PiEyeSlashLight />}
+                  </div>
+               ) : null}
+               {addonAfter ? <div className="addon addonAfter">{addonAfter}</div> : null}
+            </StyledInputParent>
+         </TextInputStyle>
+      );
+   }
+);
+TextInputCustom.displayName = 'TextInputCustom';
 export default TextInputCustom;
 
 const StyledInputParent = styled.div`
@@ -141,49 +156,51 @@ const StyledInputParent = styled.div`
    }
 `;
 
-const TextInputStyle = styled.div`
+export const TextInputStyle = styled.div`
    position: relative;
-   margin-bottom: ${(props) => (props.onlyInp ? `0px` : `24px`)};
+   margin-bottom: ${(props) => (props.justinp ? `0px` : `24px`)};
    display: flex;
    width: 100%;
    flex-direction: column;
-   .label {
-      font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.theme.lightTextColor};
-      margin-bottom: 10px;
-      display: flex;
-      .toooltipv2 {
-         margin-left: 10px;
-      }
-      .req {
-         color: ${(props) => props.theme.dangerColor};
-      }
-   }
-   .error_message {
-      position: absolute;
-      top: 110%;
-      right: 0;
-      font-size: 11px;
-      color: ${(props) => props.theme.dangerColor};
-      text-align: right;
-   }
    .input-default {
       color: ${(props) => props.theme.textColor};
       background-color: ${(props) => props.theme.boxBackground};
       padding: 8px 14px;
-      ${(props) => (props.addonPadding ? `padding-${props.addonPadding}:40px;` : ``)}
+      ${(props) => (props.addonpadding ? `padding-${props.addonpadding}:40px;` : ``)}
    }
    .input-sm {
       font-size: ${(props) => props.theme.fs};
-      height: 29px;
+      height: ${(props) => props.theme.heightSm}px;
+      .custom_select__control,
+      .custom_select__value-container,
+      .custom_select__indicators {
+         font-size: ${(props) => props.theme.fs};
+         min-height: ${(props) => props.theme.heightSm}px;
+         height: ${(props) => props.theme.heightSm}px;
+      }
    }
+
    .input-md {
       font-size: ${(props) => props.theme.fs2};
-      height: 36px;
+      height: ${(props) => props.theme.heightMd}px;
+      .custom_select__control,
+      .custom_select__value-container,
+      .custom_select__indicators {
+         font-size: ${(props) => props.theme.fs};
+         height: ${(props) => props.theme.heightMd}px;
+         min-height: ${(props) => props.theme.heightMd}px;
+      }
    }
    .input-lg {
       font-size: ${(props) => props.theme.fs3};
-      height: 40px;
+      height: ${(props) => props.theme.heightLg}px;
+      .custom_select__control,
+      .custom_select__value-container,
+      .custom_select__indicators {
+         font-size: ${(props) => props.theme.fs3};
+         height: ${(props) => props.theme.heightLg}px;
+         min-height: ${(props) => props.theme.heightLg}px;
+      }
    }
    .input-status-error {
       border: 1px solid ${(props) => props.theme.dangerColor} !important;
@@ -195,7 +212,8 @@ const TextInputStyle = styled.div`
 
 const InputStyle = styled.div`
    width: ${(props) => props.width ?? `100%`};
-   input, textarea {
+   input,
+   textarea {
       border-radius: ${(props) => (props.radiusfull ? `50px` : props.theme.halfBorderRadius)};
       border: 1px solid ${(props) => props.theme.borderColor};
       transition: all 0.1s ease;
@@ -214,12 +232,12 @@ const InputStyle = styled.div`
          background-color: ${(props) => props.theme.boxBackground};
          outline: 1px solid ${(props) => props.theme.mainColor};
       }
-      ::placeholder {
+      &::placeholder {
          text-overflow: ellipsis;
-         color: ${(props) => (props.theme.isDark ? `rgba(255,255,255,0.3)` : `rgba(0,0,0,0.3)`)};
+         color: ${(props) => (props.theme.isDark ? `rgba(255,255,255,0.2)` : `rgba(0,0,0,0.2)`)};
       }
    }
-   textarea{
-      height: 80px !important;
+   textarea {
+      height: ${(props) => props.areaheight ?? `80px`} !important;
    }
 `;

@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useQuery } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
-import { Table, Button } from 'components/custom';
+import { Table } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import { CommaPrice } from 'utils/CellRenders';
@@ -11,22 +11,24 @@ import { ProductAdd } from 'components/svgs/advanced';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import styled from 'styled-components';
 
-const defaultpag = { pageSize: 10, pageIndex: 0 };
+const defaultpag = { pageSize: 8, pageIndex: 0 };
+
+// const formatter = Intl.DateTimeFormat('mn')
 
 const Products = ({ name }) => {
-   // const [pagination, setPagination] = useState(defaultpag);
+   const [pagination, setPagination] = useState(defaultpag);
    const { data, isLoading } = useQuery({
-      queryKey: [qKey.product], //JSON.stringify(pagination)
+      queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex])], //JSON.stringify(pagination)
       queryFn: () =>
          request({
             fullResponse: true,
             mainUrl: window.urls.product,
             url: 'product',
-            searchParams: { size: defaultpag?.pageSize, page: defaultpag?.pageIndex + 1 },
+            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1 },
          }),
-      // onSuccess:(resdata)=>{
-      //    console.log(resdata.meta, "resdatameta")
-      // }
+      onSuccess: (resdata) => {
+         setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
+      },
    });
    const navigate = useNavigate();
 
@@ -34,22 +36,9 @@ const Products = ({ name }) => {
       navigate(`${data.id}`);
    };
 
-   // console.log(data)
-
-   // console.log(pagination, "------------->pagination")
-
    return (
       <>
-         <Header
-            title={name}
-            onClick={() => navigate('new')}
-            btntext="Бүтээгдэхүүн оруулах"
-            headAction={
-               <Button  fullradius variant="secondary">
-                  Болих
-               </Button>
-            }
-         />
+         <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
          {data?.data?.length === 0 ? (
             <EmptyState
                icon={<ProductAdd />}
@@ -63,9 +52,9 @@ const Products = ({ name }) => {
                loading={isLoading}
                columns={columnDef}
                data={data?.data?.map((item) => ({ id: item._id, ...item?._source }))}
-               // manualPagination
-               // pagination={pagination}
-               // setPagination={setPagination}
+               manualPagination
+               pagination={pagination}
+               setPagination={setPagination}
             />
          )}
       </>
@@ -95,10 +84,11 @@ const columnDef = [
    {
       header: 'Үндсэн үнэ',
       accessorKey: 'price',
+      size: 100,
       cell: ({ getValue }) => {
          return (
             <StyledPrice>
-               <span className="price">₮</span> {CommaPrice(getValue())}{' '}
+               {CommaPrice(getValue())} <span className="price">₮</span>
             </StyledPrice>
          );
       },
@@ -136,12 +126,14 @@ const columnDef = [
 
 export const StyledPrice = styled.div`
    display: flex;
+   justify-content: flex-end;
    gap: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
    font-size: ${(props) => props.theme.fs2};
    .price {
       font-weight: 300;
       color: ${(props) => props.theme.lightTextColor};
+      opacity: 0.8;
    }
 `;
 
@@ -162,8 +154,8 @@ const StyledImage = styled.div`
    place-items: center;
    img {
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      width: 45px;
-      height: 45px;
+      width: 38px;
+      height: 38px;
       overflow: hidden;
       object-fit: cover;
    }

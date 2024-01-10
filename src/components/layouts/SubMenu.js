@@ -6,7 +6,7 @@ import { useParams, NavLink, useLocation } from 'react-router-dom';
 import { Design } from 'components/svgs/menu';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
-const SubLeftMenu = ({ data, subRef }) => {
+const SubLeftMenu = ({ data, subHeight }) => {
    const { pathname } = useLocation();
    const { storeid, typeid } = useParams();
    const [ aIndex, setAIndex ] = useState(0)
@@ -14,7 +14,7 @@ const SubLeftMenu = ({ data, subRef }) => {
    const props = { setAIndex, aIndex, pathname, storeid, typeid }
    
    return (
-      <Container ref={subRef}>
+      <Container subheight={subHeight}>
          <ul className="sub_parent">
             {data.subMenu?.map((El, ind) => {
                return <SubMenu parentPath={data.path} Data={El} key={ind} index={ind} {...props} />;
@@ -95,6 +95,7 @@ const Container = styled.nav`
       align-items: center;
       cursor: pointer;
       position: relative;
+      height:${props=>props.subheight}px;
       border-right: 0px solid ${(props) => props.theme.mainColor};
       transition: all 0.2s ease;
       border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -109,7 +110,7 @@ const Container = styled.nav`
       }
       .arrow{
          width:21px;
-         height:45px;
+         height:100%;
          display:flex;
          align-items:center;
          justify-content:center;

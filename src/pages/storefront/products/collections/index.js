@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Header from 'components/layouts/Header';
 import { StyledCategory, StyledCard } from '../category';
-import { initialAction } from 'utils/config/enums';
-import Action from './Action';
-import { Dialog, Skeleton } from 'components/custom';
+// import { initialAction } from 'utils/config/enums';
+// import Action from './Action';
+import { useNavigate } from 'react-router-dom';
+import { Skeleton } from 'components/custom';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { Empty as EmptySVG } from 'components/svgs/advanced';
 import { Empty } from 'components/custom/assets/svgs';
@@ -13,7 +14,8 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 
 const Collections = ({ name }) => {
-   const [select, setSelect] = useState(initialAction);
+   const navigate = useNavigate()
+   // const [select, setSelect] = useState(initialAction);
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.collection}/search`],
       queryFn: () =>
@@ -32,14 +34,16 @@ const Collections = ({ name }) => {
          <Header
             // title={`${name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
             title={name}
-            onClick={() => setSelect({ isOpen: true, type: 'add' })}
+            // onClick={() => setSelect({ isOpen: true, type: 'add' })}
+            onClick={() => navigate('new')}
             btntext={name + ' нэмэх'}
          />
 
          {!isLoading && data?.length === 0 ? (
             <EmptyState
                icon={<EmptySVG />}
-               action={() => setSelect({ isOpen: true, type: 'add' })}
+               // action={() => setSelect({ isOpen: true, type: 'add' })}
+               action={() => navigate('new')}
                title={`${name} байхгүй байна`}
                actionTitle={`Шинэ ${name}`}
             />
@@ -52,11 +56,12 @@ const Collections = ({ name }) => {
                      return (
                         <StyledCard bgImage={item._source?.image ?? null} key={ind} className="cards">
                            <div className="headers">
-                              <div className={`active_tag ${item._source.published ? `publish_true` : ``}`}>
-                                 {item._source.published ? `Нээлттэй` : `Хаалттай`}
+                              <div className={`active_tag ${item._source.isPublished ? `publish_true` : ``}`}>
+                                 {item._source.isPublished ? `Нээлттэй` : `Хаалттай`}
                               </div>
                               <div
-                                 onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id, ...item._source } })}
+                                 // onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id, ...item._source } })}
+                                 onClick={() => navigate(item._id)}
                                  className="action"
                               >
                                  <BiDotsHorizontalRounded />
@@ -64,7 +69,8 @@ const Collections = ({ name }) => {
                            </div>
                            <div className="body_parent">
                               <div
-                                 onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id, ...item._source } })}
+                                 // onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id, ...item._source } })}
+                                 onClick={() => navigate(item._id)}
                                  className="name_title"
                               >
                                  <span className="text one_line">{item._source?.name} </span>
@@ -81,9 +87,9 @@ const Collections = ({ name }) => {
             </div>
          )}
 
-         <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
+         {/* <Dialog padding="25px 0px" width={700} title={name} open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
             <Action {...{ setSelect, select }} />
-         </Dialog>
+         </Dialog> */}
       </StyledCategory>
    );
 };
