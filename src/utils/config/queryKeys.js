@@ -17,4 +17,5 @@ export const qKey = Object.freeze({
     variantoption:'variant-option',
     branch:'branch',
     staff:'staff',
+    room:'room',
 })

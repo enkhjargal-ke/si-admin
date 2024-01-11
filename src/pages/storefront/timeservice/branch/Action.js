@@ -9,12 +9,14 @@ import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import { TfiCheck } from 'react-icons/tfi';
 import RouteHeader from 'components/RouteHeader';
-import { Button, Dialog, Switch, TextInput } from 'components/custom';
+import { Button, Dialog, Switch, Table, TextInput } from 'components/custom';
 import { CiTrash } from 'react-icons/ci';
 import { GoArrowLeft } from 'react-icons/go';
 import { WrapperBox } from 'utils/elements/Styles';
 import ImagesAction from 'pages/storefront/products/container/ImagesAction';
 import DeleteContent from 'components/DeleteContent';
+import { CardTitle } from 'pages/storefront/products/ProductAction';
+import Room from '../room';
 
 const initial = {
    name: '',
@@ -142,7 +144,7 @@ const Action = () => {
                      name="email"
                      label="И-мэйл"
                      control={control}
-                     //  rules={{ required: 'И-мэйл аа оруулна уу' }}
+                     rules={{ required: 'И-мэйл ээ оруулна уу' }}
                      placeholder="И-мэйл..."
                   />
                   <TextInput
@@ -171,6 +173,9 @@ const Action = () => {
                         return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />;
                      }}
                   />
+               </WrapperBox>
+               <WrapperBox padding="25px">
+                  <Room branchid={branchid} />
                </WrapperBox>
             </div>
          </div>

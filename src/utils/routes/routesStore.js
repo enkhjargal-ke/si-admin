@@ -66,7 +66,7 @@ export default [
    },
    {
       name: 'Цаг захиалга',
-      path: 'branch',
+      path: 'timeservice',
       icon: Dashboard, // webbuilder
       subMenu: [
          { name: 'Салбар', path: '', Component: Branches },
