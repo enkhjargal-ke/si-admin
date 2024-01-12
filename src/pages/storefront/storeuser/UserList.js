@@ -7,7 +7,7 @@ import { qKey } from 'utils/config/queryKeys';
 import { Table } from 'components/custom';
 
 const UserList = () => {
-  const { isLoading, data } = useQuery({ queryKey: [qKey.storeuser], queryFn: () => request({ mainUrl:window.urls.userservice, url: `user` }) });
+  const { isLoading, data } = useQuery({ queryKey: [qKey.storeuser], queryFn: () => request({ mainUrl:window.urls.userservice, url: `admin/users` }) });
 
    return (
       <div>

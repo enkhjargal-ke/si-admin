@@ -6,7 +6,11 @@ import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 
 export const useCheckPlan = ({ id }) => {
-   const { data: checkPlan, isLoading: statusLoad, isError } = useQuery({
+   const {
+      data: checkPlan,
+      isLoading: statusLoad,
+      isError,
+   } = useQuery({
       enabled: !!id,
       queryKey: ['plan', id],
       queryFn: () => request({ mainUrl: window.urls.web, url: `plan?web_id=${id}` }),
@@ -20,7 +24,7 @@ export const getWeb = ({ storeid }) => {
    return useQuery({
       queryKey: [qKey.web, storeid],
       queryFn: () => request({ url: `web/${storeid}` }),
-      onSuccess:(resdata) =>{
+      onSuccess: (resdata) => {
          setCookie('defaultLang', resdata.defaultLang, {
             path: '/',
             expires: setDate(),
@@ -34,13 +38,13 @@ export const getWeb = ({ storeid }) => {
 };
 
 export const webAction = ({ storeid, onSuccess }) => {
-   return useMutation({ 
-      mutationFn: (body) => request({ url: `web/${storeid}`, method: "put", body: body }),
+   return useMutation({
+      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
       onSuccess: (data) => {
-         messageAlert("Хүсэлт амжилттай")
-         onSuccess(data)
-      }
-  })
+         messageAlert('Хүсэлт амжилттай');
+         onSuccess(data);
+      },
+   });
 };
 
 export const getWebList = () => {
