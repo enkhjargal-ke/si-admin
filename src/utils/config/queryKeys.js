@@ -16,4 +16,5 @@ export const qKey = Object.freeze({
     catAncestor:'category/tree/ancestor',
     variantoption:'variant-option',
     storeuser:'storeuser',
+    adminconfig:'adminconfig',
 })

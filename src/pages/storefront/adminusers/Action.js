@@ -31,7 +31,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
          useReFetch(qKey.user);
          handle(false);
       },
-      onError: (err) => SetErrorToInput(err, setError),
+      onError: (err) => SetErrorToInput(err, setError)
    });
 
    const { mutate: roleMutate, isLoading: roleLoad } = useMutation({
