@@ -38,7 +38,7 @@ const UseBardAi = () => {
                   {
                      parts: [
                         {
-                           text: 'can you gereate image?',
+                           text: 'tell me about iphone 14pro max with facts?',
                         },
                      ],
                   },

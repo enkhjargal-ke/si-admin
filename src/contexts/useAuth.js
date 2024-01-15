@@ -20,18 +20,20 @@ export const useLoad = () => {
 };
 
 export const ProvideAuth = ({ children }) => {
-   const [, setCookie, removeCookie] = useCookies(['jwt', 'webid']);
+   const [, setCookie, removeCookie] = useCookies(['jwt', 'webid', 'cUrl']);
    const [isAuthenticated, setIsAuthenticated] = useState(false);
    const [user, setUser] = useState(null);
    const [isLoading, setIsLoading] = useState(true);
 
    useEffect(() => {
-      setCookie('cUrl', process.env.REACT_APP_URL_CONTENT?.replace(`https://`, ''), {
-         path: '/',
-         expires: setDate(365),
-         domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
-         sameSite: 'Lax',
-      });
+      if (isAuthenticated) {
+         setCookie('cUrl', process.env.REACT_APP_URL_CONTENT?.replace(`https://`, ''), {
+            path: '/',
+            expires: setDate(365),
+            domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
+            sameSite: 'Lax',
+         });
+      }
    }, [isAuthenticated, isLoading]);
 
    const fetchMe = () => {
@@ -62,7 +64,7 @@ export const ProvideAuth = ({ children }) => {
       removeCookie('cUrl', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
       removeCookie('jwt', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
       removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
-      
+
       setIsAuthenticated(false);
       setUser(null);
       setIsLoading(false);
@@ -78,6 +80,7 @@ export const ProvideAuth = ({ children }) => {
          return { success: false, message: 'LOGOUT FAIL' };
       } finally {
          setIsLoading(false);
+         initialFunc();
       }
    };
 
@@ -88,7 +91,6 @@ export const ProvideAuth = ({ children }) => {
             AfterSign(res);
          })
          .catch(() => {
-            initialFunc()
             signOut();
          });
    }, []);

@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
-import { Table, Button, Checkbox, Dialog, TextInput } from 'components/custom';
-import { initialAction } from 'utils/config/enums';
+import { Table, Checkbox, TextInput } from 'components/custom';
+// import { initialAction } from 'utils/config/enums';
 import { CardTitle } from '../ProductAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { CommaPrice, CommaToPrice } from 'utils/CellRenders';
 
-// const
-
 const Variants = ({ setValue, data }) => {
-   const [select, setSelect] = useState(initialAction);
+   // const [select, setSelect] = useState(initialAction);
 
    const rowAction = (name, condition, rowIndex) => {
       if (name === 'isDefault' && condition) {
@@ -22,19 +20,39 @@ const Variants = ({ setValue, data }) => {
       setValue('variants', newOne);
    };
 
-   const rowClick = () => {
-      setSelect({ isOpen: true });
-   };
+   // const rowClick = () => {
+   //    setSelect({ isOpen: true });
+   // };
 
    return (
       <StyledVariants>
          <div className="variant_header">
             <CardTitle className="title"> {data.length > 0 ? `  ${data.length} /` : ``} Бүтээгдэхүүний төрөл </CardTitle>
-            <Button onClick={() => setSelect({ isOpen: true })} variant="secondary" sizes="sm">
+            {/* <Button onClick={() => setSelect({ isOpen: true })} variant="secondary" sizes="sm">
                Засварлах
-            </Button>
+            </Button> */}
          </div>
-         <Table
+
+         <StyledContent className="variant_parent">
+            <Table
+               editable
+               hideHead
+               hidePagination
+               data={data?.map((el) => ({
+                  ...el,
+                  rowAction: rowAction,
+                  vname: Object.keys(el.options)
+                     ?.map((item) => el.options[item])
+                     .join(' | '),
+               }))}
+               columns={columnDef}
+            />
+            {/* <div className="button_par">
+                  <Button onClick={() => setSelect((prev) => ({ ...prev, isOpen: false }))}> Дуусгах</Button>
+               </div> */}
+         </StyledContent>
+
+         {/* <Table
             hideHead
             hidePagination
             rowClick={rowClick}
@@ -45,8 +63,8 @@ const Variants = ({ setValue, data }) => {
                   .join(' | '),
             }))}
             columns={columnDef}
-         />
-         <Dialog
+         /> */}
+         {/* <Dialog
             title={`${data.length > 0 ? `  ${data.length} /` : ``} Бүтээгдэхүүний төрөл`}
             width={900}
             open={select.isOpen}
@@ -70,7 +88,7 @@ const Variants = ({ setValue, data }) => {
                   <Button onClick={() => setSelect((prev) => ({ ...prev, isOpen: false }))}> Дуусгах</Button>
                </div>
             </StyledContent>
-         </Dialog>
+         </Dialog> */}
       </StyledVariants>
    );
 };
@@ -150,7 +168,7 @@ const columnDef = [
          return (
             <StyledPrice>
                {' '}
-               {CommaPrice(getValue())} <span className='price'> ₮</span>
+               {CommaPrice(getValue())} <span className="price"> ₮</span>
             </StyledPrice>
          );
       },
@@ -213,8 +231,12 @@ const columnDef = [
          }
 
          return (
-            <StyledStatus isAction={row.original?.rowAction}>
-               {getValue() ? <PiEyeLight onClick={() => clickAction(false)} /> : <PiEyeSlashLight onClick={() => clickAction(true)} />}
+            <StyledStatus is_active={getValue() ? getValue()?.toString() : ``}>
+               {getValue() ? (
+                  <PiEyeLight className="active" onClick={() => clickAction(false)} />
+               ) : (
+                  <PiEyeSlashLight onClick={() => clickAction(true)} />
+               )}
             </StyledStatus>
          );
       },
@@ -224,7 +246,7 @@ const columnDef = [
 const StyledPrice = styled.div`
    display: flex;
    justify-content: flex-end;
-   gap:10px;
+   gap: 10px;
    .custom_inp {
       input {
          text-align: right;
@@ -233,7 +255,7 @@ const StyledPrice = styled.div`
    .price {
       font-weight: 300;
       color: ${(props) => props.theme.lightTextColor};
-      opacity:0.8;
+      opacity: 0.8;
    }
    // svg {
    //    color: ${(props) => props.theme.lightTextColor};
@@ -245,7 +267,7 @@ const StyledStatus = styled.div`
    display: flex;
    justify-content: center;
    svg {
-      color: ${(props) => (props.isAction ? props.theme.mainColor : props.theme.lightTextColor)};
+      color: ${(props) => (props.is_active ? props.theme.mainColor : props.theme.lightTextColor)};
       font-size: 19px;
       cursor: pointer;
       &:hover {
