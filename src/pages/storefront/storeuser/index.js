@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { Tabs } from 'components/custom';
 import UserList from './UserList';
 import UserConfig from './UserConfig';
+import SocialConfig from './SocialConfig';
 
 const index = (props) => {
    const [current, setCurrent] = useState('list');
@@ -15,7 +16,7 @@ const index = (props) => {
          <HeadTitle className="v2">
             <div className="text">{props.name}</div>
          </HeadTitle>
-         <Tabs size="small" activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
+         <Tabs activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
          <section className="section">
             <SectionComponent />
          </section>
@@ -46,5 +47,10 @@ const items = [
       label: 'Хэрэглэгчийн тохиргоо',
       key: 'config',
       Component: UserConfig,
+   },
+   {
+      label: 'Холболтын тохиргоо',
+      key: 'socialconfig',
+      Component: SocialConfig,
    },
 ];

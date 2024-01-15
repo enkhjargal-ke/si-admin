@@ -1,6 +1,6 @@
 import React from 'react';
 import { MdEdit } from 'react-icons/md';
-import { IoAdd } from "react-icons/io5";
+import { IoAdd } from 'react-icons/io5';
 
 export const saveType = Object.freeze({
    published: 'published',
@@ -21,35 +21,35 @@ export const ctypes = Object.freeze({
    boolean: 'boolean',
 });
 
-export const saveTypeAsset = Object.freeze({
-   published: {
-      btntext: 'Мэдээлэл хаах',
-      statustext: 'Нээлттэй',
-      fontcolor: '#328048',
-      border: '#c6f0c2',
-      color: '#eafbe8',
-   },
-   draft: {
-      btntext: 'Мэдээлэл нээх',
-      statustext: 'Хаалттай',
-      fontcolor: '#0c75af',
-      border: '#b8e1ff',
-      color: '#eaf5ff',
-   },
-});
+// export const saveTypeAsset = Object.freeze({
+//    published: {
+//       btntext: 'Мэдээлэл хаах',
+//       statustext: 'Нээлттэй',
+//       fontcolor: '#328048',
+//       border: '#c6f0c2',
+//       color: '#eafbe8',
+//    },
+//    draft: {
+//       btntext: 'Мэдээлэл нээх',
+//       statustext: 'Хаалттай',
+//       fontcolor: '#0c75af',
+//       border: '#b8e1ff',
+//       color: '#eaf5ff',
+//    },
+// });
 
-export const booleanType = Object.freeze({
-   true: {
-      ...saveTypeAsset.published,
-      btntext: '',
-      statustext: 'Тийм',
-   },
-   false: {
-      ...saveTypeAsset.draft,
-      btntext: '',
-      statustext: 'Үгүй',
-   },
-});
+// export const booleanType = Object.freeze({
+//    true: {
+//       ...saveTypeAsset.published,
+//       btntext: '',
+//       statustext: 'Тийм',
+//    },
+//    false: {
+//       ...saveTypeAsset.draft,
+//       btntext: '',
+//       statustext: 'Үгүй',
+//    },
+// });
 
 // export const coretypes = Object.freeze({
 //    ct:'collection',

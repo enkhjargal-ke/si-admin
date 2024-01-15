@@ -37,10 +37,10 @@ export default {
       description: 'Мэдээллүүдээ ангилах грүплэхэд ашиглана',
       type: ctypes.category,
    },
-   [ctypes.boolean]: {
-      icon: '/content/boolean.svg',
-      title: 'Тийм ба үгүй',
-      description: 'Зөвхөн тийм ба үгүй гэсэн утга сонгоно',
-      type: ctypes.boolean,
-   },
+   // [ctypes.boolean]: {
+   //    icon: '/content/boolean.svg',
+   //    title: 'Тийм ба үгүй',
+   //    description: 'Зөвхөн тийм ба үгүй гэсэн утга сонгоно',
+   //    type: ctypes.boolean,
+   // },
 };

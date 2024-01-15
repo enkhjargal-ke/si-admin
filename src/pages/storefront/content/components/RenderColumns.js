@@ -1,7 +1,6 @@
 import styled from 'styled-components';
 import { LineText } from 'utils/elements/Styles';
 import React from 'react';
-import placeholder from "components/assets/img/placeholder.jpeg"
 
 export const RenderText = (item) => {
    return (
@@ -14,7 +13,7 @@ export const RenderText = (item) => {
 export const RenderImage = (image) => {
    return (
       <Container url={image?.url}>
-         <img className="hover_img" src={image?.url ?? placeholder} alt={image?.alt ?? 'i'} />
+         <img className="hover_img" src={image?.url ?? process.env.PUBLIC_URL + `/img/placeholder.jpeg`} alt={image?.alt ?? 'i'} />
          {/* <div className="zoom_image">
             <img src={image?.url ?? window?.location?.origin + `/img/placeholder.jpeg`} alt={image?.alt ?? 'i'} />
          </div> */}

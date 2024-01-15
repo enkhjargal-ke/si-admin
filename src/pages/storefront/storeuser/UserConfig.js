@@ -5,7 +5,7 @@ import { useForm, Controller } from 'react-hook-form';
 import request from 'utils/request';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { WrapperBox } from 'utils/elements/Styles';
-import { SelectInput, Switch, Button } from 'components/custom';
+import { SelectInput, Switch, Button, Skeleton } from 'components/custom';
 import { qKey } from 'utils/config/queryKeys';
 
 const signin_method = Object.freeze([
@@ -43,7 +43,7 @@ const UserConfig = () => {
       formState: { isDirty },
    } = useForm({ defaultValues: initial });
 
-   const { refetch } = useQuery({
+   const { refetch, isLoading: fetchLoading } = useQuery({
       queryKey: [qKey.adminconfig, storeid],
       queryFn: () => request({ mainUrl: window.urls.userservice, url: 'admin/config' }),
       onSuccess: (resdata) => {
@@ -67,39 +67,51 @@ const UserConfig = () => {
    return (
       <StyledConfig padding="25px">
          <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="row">
-               <SelectInput
-                  control={control}
-                  rules={{ required: 'Нэвтрэх төрөл' }}
-                  name="signin_method"
-                  options={signin_method}
-                  label="Нэвтрэх төрөл"
-               />
-               <SelectInput
-                  control={control}
-                  rules={{ required: 'Бүртгүүлэх төрөл' }}
-                  name="signup_method"
-                  options={signup_method}
-                  label="Бүртгүүлэх төрөл"
-               />
-            </div>
-            <div className="row">
-               <SelectInput
-                  control={control}
-                  name="third_party_auth"
-                  rules={{ required: 'Бусад төрөл' }}
-                  options={third_party_auth}
-                  label="Бусад төрөл"
-               />
-               {/* <SelectInput label="Бүртгүүлэх төрөл" /> */}
-               <Controller
-                  name="auth_verification"
-                  control={control}
-                  render={({ field }) => {
-                     return <Switch label="auth_verification" checked={field.value} onChange={field.onChange} />;
-                  }}
-               />
-            </div>
+            {fetchLoading ? (
+               <div className="row">
+                  <Skeleton range={4} height="54px" />
+               </div>
+            ) : (
+               <>
+                  <div className="row">
+                     <SelectInput
+                        control={control}
+                        rules={{ required: 'Нэвтрэх төрөл' }}
+                        name="signin_method"
+                        options={signin_method}
+                        label="Нэвтрэх төрөл"
+                        isClearable={false}
+                     />
+                     <SelectInput
+                        control={control}
+                        rules={{ required: 'Бүртгүүлэх төрөл' }}
+                        name="signup_method"
+                        options={signup_method}
+                        label="Бүртгүүлэх төрөл"
+                        isClearable={false}
+                     />
+                  </div>
+                  <div className="row">
+                     <SelectInput
+                        control={control}
+                        name="third_party_auth"
+                        rules={{ required: 'Бусад төрөл' }}
+                        options={third_party_auth}
+                        label="Бусад төрөл"
+                        isClearable={false}
+                     />
+                     {/* <SelectInput label="Бүртгүүлэх төрөл" /> */}
+                     <Controller
+                        name="auth_verification"
+                        control={control}
+                        render={({ field }) => {
+                           return <Switch label="auth_verification" checked={field.value} onChange={field.onChange} />;
+                        }}
+                     />
+                  </div>
+               </>
+            )}
+
             <div className="btn_par">
                <Button disabled={!isDirty} loading={isLoading} type="submit">
                   Хадгалах

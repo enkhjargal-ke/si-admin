@@ -118,6 +118,7 @@ export const WrapperBox = styled.div`
    overflow: hidden;
    margin-bottom:20px;
    margin:${(props) => props.margin ?? `0px`};
+   transition:all .3s ease;
    .ant-table-row {
       cursor: pointer;
    }

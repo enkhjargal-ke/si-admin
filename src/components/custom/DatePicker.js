@@ -63,7 +63,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   error={props?.error}
                >
                   <span className="holder">{props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}</span>
-                  <input value={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`} />
+                  {/* <input value={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`} /> */}
                   <Date />
                   <ErrorMessage error={props?.error} />
                </StyledTrigger>

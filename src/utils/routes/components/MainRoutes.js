@@ -12,9 +12,8 @@ const ChangePasswordPage = React.lazy(() => import('pages/_auth/ChangePassword')
 // const Wrapper = React.lazy(() => import('components/layouts/Wrapper'));
 import routesGeneral from 'utils/routes/routesGeneral';
 import RoutesStore from 'utils/routes/routesStore';
-import NotFound  from 'components/custom/404';
+import NotFound from 'components/custom/404';
 import { LoadWithSkeleton } from 'components/custom';
-
 
 const StoreRoute = ({ path }) => {
    return (
@@ -47,15 +46,22 @@ const MainRoutes = () => {
                <Route path="/plan" element={<Plan />} />
                <Route path="/profile" element={<ProfilePage />} />
             </Route>
+            <Route path="*" element={<NotFound />} />
          </Route>
 
          <Route path="/" element={<PrivateRoute />}>
-            <Route path="/signin" element={<Suspense fallback={<LoadWithSkeleton type="middlecard" load={true} />}><Signin /></Suspense>} />
+            <Route
+               path="/signin"
+               element={
+                  <Suspense fallback={<LoadWithSkeleton type="middlecard" load={true} />}>
+                     <Signin />
+                  </Suspense>
+               }
+            />
             <Route path="/Signup" element={<Signup />} />
             <Route path="/changepassword" element={<ChangePasswordPage />} />
+            <Route path="*" element={<NotFound />} />
          </Route>
-         
-         <Route path="*" element={<NotFound />} />
       </Routes>
    );
 };
