@@ -7,6 +7,7 @@ import request, { useReFetch } from 'utils/request';
 import SetErrorToInput from 'utils/setErroToInput';
 import DeleteContent from 'components/DeleteContent';
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
+import { AiOutlineSend } from "react-icons/ai";
 import { TextInput, Button, Table, Checkbox, SelectInput } from 'components/custom';
 import { actionTypes as type } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
@@ -207,7 +208,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                   <Button
                      onClick={() => (handle(false), handleInvite(true))}
                      loading={isLoading}
-                     // icon={<SendOutlined />}
+                     icon={<AiOutlineSend />}
                      sizes="lg"
                      variant="default"
                   >

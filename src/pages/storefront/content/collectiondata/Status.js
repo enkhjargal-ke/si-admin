@@ -1,13 +1,8 @@
 import React, { useMemo, useEffect } from 'react';
-// import { useNavigate, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 import { ctypes as cts } from 'utils/config/enums';
-import { BsDot } from 'react-icons/bs';
-// import SelectInput, { Option } from 'components/library/Select';
-// import { MdModeEditOutline } from 'react-icons/md';
-// import { SiGooglesearchconsole } from 'react-icons/si';
-import { saveTypeAsset } from 'utils/config/enums';
-import { SelectInput } from 'components/custom';
+import { saveType } from 'utils/config/enums';
+import { SelectInput, Checkbox } from 'components/custom';
 
 // type davhtsaj bolohgui
 const seoSetup = {
@@ -23,11 +18,11 @@ const seoSetup = {
       title: 'Зураг',
       types: [cts.media],
    },
-};
+}
 
 // const initialSeo = Object.keys(seoSetup).reduce((a,v)=>({ ...a, [v]:'' }), {})
 
-const Status = ({ data, seo, setSeo, ct }) => {
+const Status = ({ data, seo, setSeo, ct, clickHandle, isLoading }) => {
    // const loc = useLocation();
    // const navigate = useNavigate();
 
@@ -60,62 +55,59 @@ const Status = ({ data, seo, setSeo, ct }) => {
       setSeo((prev) => ({ ...prev, [name]: value }));
    };
 
+   // console.log(data?._source?.status === saveType.published)
+   // clickHandle({ _status: collectiondata?._source?.status === saveType.draft ? saveType.published : saveType.draft })
+
    return (
       <Container>
          <div className="contents">
-            {/* <div onClick={pushModel} className="edit_model">
-               <MdModeEditOutline /> Контент засварлах
-            </div> */}
-            <StyleStatus {...saveTypeAsset[data?._source?.status ?? 'draft']}>
-               <BsDot /> {saveTypeAsset[data?._source?.status ?? 'draft']?.statustext}
-            </StyleStatus>
+            <div className="general_info">
+               <div className="section">
+                  <Checkbox
+                     isLoading={isLoading}
+                     onChange={(check) => clickHandle({ _status: check ? saveType.published : saveType.draft })}
+                     checked={data?._source?.status === saveType.published}
+                     label="Нээлттэй"
+                     tooltip={data?._source?.status === saveType.published ? null : 'Зөвхөн нээлттэй үед мэдээлэл харагдана'}
+                  />
+               </div>
+            </div>
 
             <div className="general_info">
                <div className="title">Мэдээлэл</div>
-               <div className="info">
-                  <span className="field">Оруулсан</span>
-                  <span className="value">{data?._source?.createdAt?.slice(0, 10) ?? 'Одоо'}</span>
-               </div>
-               <div className="info">
-                  <span className="field">Засварласан</span>
-                  <span className="value">{data?._source?.updatedAt?.slice(0, 10) ?? 'Одоо'}</span>
+               <div className="section">
+                  <div className="info">
+                     <span className="field">Оруулсан</span>
+                     <span className="value">{data?._source?.createdAt?.slice(0, 10) ?? 'Одоо'}</span>
+                  </div>
+                  <div className="info">
+                     <span className="field">Засварласан</span>
+                     <span className="value">{data?._source?.updatedAt?.slice(0, 10) ?? 'Одоо'}</span>
+                  </div>
                </div>
             </div>
 
             <div className="general_info select_parent">
                <div className="title"> Google - SEO</div>
-               {Object.keys(SetupSeo)?.map((item, ind) => {
-                  return (
-                     <div key={ind} className="item_list">
-                        <div className="field">{SetupSeo[item].title}</div>
-                        <SelectInput
-                           options={SetupSeo[item].options}
-                           value={seo[item]}
-                           onChange={(e) => onChange(item, e)}
-                           onlyInp
-                           selectValue="key"
-                           selectLabel="label"
-                           isClearable={false}
-                           sizes="sm"
-                        />
-                        {/* <SelectInput
-                           defaultstyle={true.toString()}
-                           value={seo[item]}
-                           onChange={(e) => onChange(item, e)}
-                           style={{ width: `60%` }}
-                           size="small"
-                        >
-                           {SetupSeo[item].options?.map((el, ind) => {
-                              return (
-                                 <Option key={ind} name={el.label} value={el.key}>
-                                    {el.label}
-                                 </Option>
-                              );
-                           })}
-                        </SelectInput> */}
-                     </div>
-                  );
-               })}
+               <div className="section">
+                  {Object.keys(SetupSeo)?.map((item, ind) => {
+                     return (
+                        <div key={ind} className="item_list">
+                           <div className="field">{SetupSeo[item].title}</div>
+                           <SelectInput
+                              options={SetupSeo[item].options}
+                              value={seo[item]}
+                              onChange={(e) => onChange(item, e)}
+                              onlyInp
+                              selectValue="key"
+                              selectLabel="label"
+                              isClearable={false}
+                              sizes="sm"
+                           />
+                        </div>
+                     );
+                  })}
+               </div>
             </div>
          </div>
       </Container>
@@ -143,15 +135,18 @@ const Container = styled.div`
          .item_list {
             padding-bottom: 16px;
             display: grid;
-            align-items:center;
+            align-items: center;
             grid-template-columns: 40% 1fr;
             grid-gap: 10px;
          }
       }
       .general_info {
          background-color: ${(props) => props.theme.boxBackground};
-         padding: 24px 16px 16px;
+         padding: 20px 0px;
          border-radius: 5px;
+         .section {
+            padding: 0px 16px;
+         }
          .info {
             padding-bottom: 16px;
             display: flex;
@@ -169,7 +164,7 @@ const Container = styled.div`
             font-weight: ${(props) => props.theme.fontBold};
             color: ${(props) => props.theme.lightTextColor};
             margin-bottom: 16px;
-            padding-bottom: 16px;
+            padding: 0px 16px 16px 16px;
             border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
          }
       }
@@ -194,23 +189,5 @@ const Container = styled.div`
             background-color: ${(props) => props.theme.boxBackground};
          }
       }
-   }
-`;
-
-const StyleStatus = styled.span`
-   background-color: ${(props) => props.color};
-   padding: 8px 16px;
-   border-radius: 5px;
-   border: 1px solid ${(props) => props.border};
-   color: ${(props) => props.fontcolor};
-   font-size: 12.3px;
-   font-weight: ${(props) => props.theme.fontBold};
-   width: 100%;
-   display: flex;
-   align-items: center;
-   gap: 2px;
-   svg {
-      font-size: 30px;
-      color: ${(props) => props.fontcolor};
    }
 `;

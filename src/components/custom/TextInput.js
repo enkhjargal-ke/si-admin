@@ -84,7 +84,7 @@ const TextInputCustom = forwardRef(
                            <TextInputComponent
                               id={id}
                               additionOnChange={props.onChange}
-                              field={field}
+                              field={{ ...field, value: field.value ?? '' }}
                               {...props}
                               {...inputprops}
                               error={fieldState?.error}
@@ -210,7 +210,7 @@ export const TextInputStyle = styled.div`
    }
 `;
 
-const InputStyle = styled.div`
+export const InputStyle = styled.div`
    width: ${(props) => props.width ?? `100%`};
    input,
    textarea {

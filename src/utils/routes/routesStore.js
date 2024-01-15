@@ -33,7 +33,7 @@ const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
    {
-      name: 'Вэб сайт',
+      name: 'Веб сайт',
       path: 'mainsetting',
       icon: Dashboard, // webbuilder
       subMenu: [

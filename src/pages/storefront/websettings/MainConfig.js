@@ -50,9 +50,9 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
          <form className="handle_body" id="hook-form" onSubmit={handleSubmit(submitHandle)}>
             <div>
                <TextInput
-                  label="Вэбийн гарчиг"
+                  label="Вебийн гарчиг"
                   name="title"
-                  rules={{ required: 'Вэбийн гарчиг' }}
+                  rules={{ required: 'Вебийн гарчиг' }}
                   control={control}
                   placeholder="example.com"
                />
@@ -70,9 +70,9 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
             <TextInput
                areaheight="120px"
                type="textarea"
-               label="Вэбийн тайлбар"
+               label="Вебийн тайлбар"
                name="description"
-               rules={{ required: 'Вэбийн тайлбар' }}
+               rules={{ required: 'Вебийн тайлбар' }}
                control={control}
             />
          </form>

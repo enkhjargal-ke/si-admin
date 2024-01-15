@@ -32,7 +32,7 @@ const Index = (props) => {
          <Container>
             <div className="row">
                <div className="delete_par">
-                  <div className="label">Вэбийг бүхэлд нь устгах</div>
+                  <div className="label">Вебийг бүхэлд нь устгах</div>
                   <Button loading={isLoading} onClick={() => setConfirm(true)} danger>
                      <div className="btn_text">
                         <GiDesertEagle /> <TbWorldWww /> Устгах
