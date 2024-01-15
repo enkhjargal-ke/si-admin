@@ -1,11 +1,12 @@
 import React from 'react';
 import { styled } from 'styled-components';
-import { useForm } from 'react-hook-form';
-// import request from 'utils/request';
-// import { useQuery } from '@tanstack/react-query';
+import { useParams } from 'react-router-dom';
+import { useForm, Controller } from 'react-hook-form';
+import request from 'utils/request';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import { WrapperBox } from 'utils/elements/Styles';
 import { SelectInput, Switch, Button } from 'components/custom';
-// import { qKey } from 'utils/config/queryKeys';
+import { qKey } from 'utils/config/queryKeys';
 
 const signin_method = Object.freeze([
    { label: 'PHONE_NUMBER', value: 'PHONE_NUMBER' },
@@ -30,22 +31,38 @@ const initial = {
    signin_method: '',
    signup_method: '',
    third_party_auth: '',
-   auth_verification: true,
+   auth_verification: false,
 };
 
 const UserConfig = () => {
-   // const { data } = useQuery({
-   //    queryKey: [qKey.adminconfig],
-   //    queryFn: () => request({ mainUrl: window.urls.userservice, url: 'admin/config' }),
-   //    onSuccess: (resdata) => {
-   //      console.log(resdata, "--------->resdata")
-   //    },
-   // });
-   const { control, handleSubmit } = useForm({ defaultValues: initial });
+   const { storeid } = useParams();
+   const {
+      control,
+      handleSubmit,
+      reset,
+      formState: { isDirty },
+   } = useForm({ defaultValues: initial });
 
-   const onSubmit = () => {
-      return;
+   const { refetch } = useQuery({
+      queryKey: [qKey.adminconfig, storeid],
+      queryFn: () => request({ mainUrl: window.urls.userservice, url: 'admin/config' }),
+      onSuccess: (resdata) => {
+         reset({ ...resdata, auth_verification: !!resdata?.auth_verification });
+      },
+   });
+
+   const { mutate, isLoading } = useMutation({
+      mutationKey: [qKey.adminconfig, storeid],
+      mutationFn: (body) =>
+         request({ mainUrl: window.urls.userservice, body: body, method: 'post', url: 'admin/config', successAlert: true }),
+      onSuccess: () => refetch(),
+   });
+
+   const onSubmit = (data) => {
+      mutate(data);
    };
+
+   // console.log(watch(), '------>watch');
 
    return (
       <StyledConfig padding="25px">
@@ -75,9 +92,19 @@ const UserConfig = () => {
                   label="Бусад төрөл"
                />
                {/* <SelectInput label="Бүртгүүлэх төрөл" /> */}
-               <Switch label="auth_verification" />
+               <Controller
+                  name="auth_verification"
+                  control={control}
+                  render={({ field }) => {
+                     return <Switch label="auth_verification" checked={field.value} onChange={field.onChange} />;
+                  }}
+               />
             </div>
-            <Button type="submit">Хадгалах</Button>
+            <div className="btn_par">
+               <Button disabled={!isDirty} loading={isLoading} type="submit">
+                  Хадгалах
+               </Button>
+            </div>
          </form>
       </StyledConfig>
    );
@@ -86,6 +113,11 @@ const UserConfig = () => {
 export default UserConfig;
 
 const StyledConfig = styled(WrapperBox)`
+   .btn_par {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 14px;
+   }
    .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
