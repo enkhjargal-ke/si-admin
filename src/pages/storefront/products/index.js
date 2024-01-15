@@ -10,6 +10,7 @@ import { CommaPrice } from 'utils/CellRenders';
 import { ProductAdd } from 'components/svgs/advanced';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import styled from 'styled-components';
+// import UseBardAi from 'components/UseBardAi';
 
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
@@ -39,6 +40,7 @@ const Products = ({ name }) => {
    return (
       <>
          <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
+         {/* <UseBardAi /> */}
          {data?.data?.length === 0 ? (
             <EmptyState
                icon={<ProductAdd />}

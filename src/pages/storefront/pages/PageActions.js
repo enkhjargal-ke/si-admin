@@ -60,7 +60,7 @@ const PageActions = ({ handle, selected }) => {
    }, []);
 
    const submitHandle = (data) => {
-      let body = { ...data, seoMedia:data.seoMedia?.url }
+      let body = { ...data, seoMedia: data.seoMedia?.url };
       if (selected.type === 'copy') {
          body = { ...selected.data, ...body };
       }
@@ -68,7 +68,7 @@ const PageActions = ({ handle, selected }) => {
    };
 
    if (selected.type === 'delete') {
-      return <DeleteContent isLoading={isLoading} modal={handle} handle={submitHandle} />;
+      return <DeleteContent isLoading={isLoading} modal={handle} handle={() => submitHandle(selected.data)} />;
    }
 
    const onChange = (name, value) => {
@@ -77,7 +77,7 @@ const PageActions = ({ handle, selected }) => {
       if (name === 'name') {
          setValue('slug', `/${value}`);
          setValue('seoTitle', value);
-      } 
+      }
    };
 
    return (
@@ -96,7 +96,7 @@ const PageActions = ({ handle, selected }) => {
                   control={control}
                   rules={{ required: 'Хуудасны нэр ээ оруулна уу' }}
                   // onChange={(e) => onChange({ ...e, name: 'name' })}
-                  onChange={(value)=>onChange('name', value)}
+                  onChange={(value) => onChange('name', value)}
                   placeholder="Хуудасны нэр"
                />
                <TextInput

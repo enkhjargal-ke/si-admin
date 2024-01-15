@@ -1,22 +1,21 @@
 import React, { useState } from 'react';
-import GroupBy from 'utils/GroupBy';
 import { IoMdArrowDropdown } from 'react-icons/io';
 import { Checkbox } from 'components/custom';
 import styled from 'styled-components';
 
 const GroupRoles = ({ data = [], setValue, selected = [] }) => {
    const [select, setSelect] = useState('');
-   let group = GroupBy(data, 'group');
+   let group = Object.groupBy(data, ({ group }) => group);
 
    return (
       <Container>
-         {group?.keys?.map((el, ind) => {
+         {Object.keys(group)?.map((el, ind) => {
             return (
                <div key={ind} className={`menu_item ${select === el ? `active` : ``}`}>
                   <div className="box_countainer" onClick={() => setSelect((prev) => (prev !== el ? el : ''))}>
                      <div className="text_sector">
                         <div className="title">{el}</div>
-                        <div className="description">Тайлбар...</div>
+                        {/* <div className="description">Тайлбар...</div> */}
                      </div>
                      <div className="right_icon">
                         <IoMdArrowDropdown />
@@ -25,7 +24,7 @@ const GroupRoles = ({ data = [], setValue, selected = [] }) => {
 
                   {select === el ? (
                      <div className="handle_container">
-                        {group?.group?.[el].map((item, ind) => {
+                        {group?.[el].map((item, ind) => {
                            return (
                               <div key={ind} className="items">
                                  <Checkbox
@@ -63,9 +62,9 @@ const Container = styled.div`
       .handle_container {
          color: ${(props) => props.theme.textColor};
          padding-top: 20px;
-         display:flex;
-         flex-direction:column;
-         gap:12px;
+         display: flex;
+         flex-direction: column;
+         gap: 12px;
       }
       &:hover {
          border: 1px solid ${(props) => props.theme.mainColor};
@@ -74,7 +73,7 @@ const Container = styled.div`
             color: ${(props) => props.theme.mainColor} !important;
          }
       }
-      :nth-child(odd) {
+      &:nth-child(odd) {
          background-color: rgba(0, 0, 100, 0.017);
       }
       .box_countainer {

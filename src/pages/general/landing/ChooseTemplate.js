@@ -7,7 +7,6 @@ import { Loading, QueueAnimate, Button } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
-import landholder from "components/assets/img/landing_placeholder.jpeg"
 // import { Result }
 
 const templates = [
@@ -50,9 +49,9 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
          {finish.cond ? (
             <ChooseButtons active={finish.active}>
                <div className="personal">
-                  {/* <Result status="success" title="Вэб хуудас амжилтай үүслээ!" /> */}
+                  {/* <Result status="success" title="Веб хуудас амжилтай үүслээ!" /> */}
                   {/* {daraa shine iig uusge} */}
-                  <h3>Вэб хуудас амжилтай үүслээ</h3>
+                  <h3>Веб хуудас амжилтай үүслээ</h3>
                   <div className="btns">
                      <Button sizes="lg" onClick={() => window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')}>
                         <RxExternalLink />
@@ -67,7 +66,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   <div className="btns template">
                      <img
                         onClick={() => window.open(`https://${data?.domain}`, '_blank')}
-                        src={landholder}
+                        src={process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`}
                         alt="zurag"
                      />
                      <Button
@@ -88,7 +87,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                   return (
                      <div key={i} className="items">
                         <div className="img_par">
-                           <img src={item.type === 'BLANK' ? landholder : `/temp/${item.type}.png`} alt="zurag" />
+                           <img src={item.type === 'BLANK' ? process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg` : `/temp/${item.type}.png`} alt="zurag" />
                            <div className="btns">
                               <Button loading={isLoading} onClick={() => submitAction(item.type)} style={{ minWidth: `130px` }}>
                                  Сонгох

@@ -5,7 +5,7 @@ import { qKey } from 'utils/config/queryKeys';
 import { FaEye } from 'react-icons/fa';
 import { ImLink } from 'react-icons/im';
 import EmptyState from 'components/EmptyState';
-import { CollectionList } from 'components/svgs/advanced';
+import { Empty } from 'components/svgs/advanced';
 import DeleteContent from 'components/DeleteContent';
 import request, { queryData } from 'utils/request';
 import { useGetCT } from 'utils/hooks/useQueries';
@@ -224,7 +224,7 @@ const CollectionData = ({ setCTActive }) => {
          />
          {!isLoading && !cdLoading && columns?.length === 0 ? (
             <EmptyState
-               icon={<CollectionList />}
+               icon={<Empty />}
                action={() => setCTActive((prev) => !prev)}
                actionTitle={`Контент удирдах`}
                title="Контент дээрээ шинэ талбар нэмэх"
@@ -251,7 +251,13 @@ const CollectionData = ({ setCTActive }) => {
                   }}
                   headAction={
                      <div className="table_header">
-                        <Button sizes="sm" variant="secondary" icon={<Storage />} className="v2" onClick={() => setCTActive((prev) => !prev)}>
+                        <Button
+                           sizes="sm"
+                           variant="secondary"
+                           icon={<Storage />}
+                           className="v2"
+                           onClick={() => setCTActive((prev) => !prev)}
+                        >
                            Контент удирдах
                         </Button>
                      </div>
@@ -261,11 +267,9 @@ const CollectionData = ({ setCTActive }) => {
                   manualPagination
                   pagination={pagination}
                   setPagination={setPagination}
-
                   manualSorting
                   sort={sort}
                   setSort={setSort}
-                  
                   searchValue={search.value}
                   setSearch={searchAction}
                />

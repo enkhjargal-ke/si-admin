@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { afterSuccess } from 'utils/request';
 import { Button, TextInput } from 'components/custom';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 // import { PlusOutlined } from '@ant-design/icons';
 import { webAction } from 'pages/general/components/useQueryFn';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
@@ -21,11 +21,14 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
       },
    });
 
-   const { handleSubmit, control, reset, setValue, watch } = useForm({
+   const {
+      handleSubmit,
+      control,
+      reset,
+      formState: { isDirty },
+   } = useForm({
       defaultValues: initial,
    });
-
-   const info = watch();
 
    useEffect(() => {
       if (parentData.renderData?.mainconfig) {
@@ -38,18 +41,18 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
       mutate(bodyData);
    };
 
-   const onChange = (name, data) => {
-      setValue(name, data?.url ?? '');
-   };
+   // const onChange = (name, data) => {
+   //    setValue(name, data?.url ?? '');
+   // };
 
    return (
       <Container>
          <form className="handle_body" id="hook-form" onSubmit={handleSubmit(submitHandle)}>
             <div>
                <TextInput
-                  label="Вэбийн гарчиг"
+                  label="Вебийн гарчиг"
                   name="title"
-                  rules={{ required: 'Вэбийн гарчиг' }}
+                  rules={{ required: 'Вебийн гарчиг' }}
                   control={control}
                   placeholder="example.com"
                />
@@ -67,29 +70,43 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
             <TextInput
                areaheight="120px"
                type="textarea"
-               label="Вэбийн тайлбар"
+               label="Вебийн тайлбар"
                name="description"
-               rules={{ required: 'Вэбийн тайлбар' }}
+               rules={{ required: 'Вебийн тайлбар' }}
                control={control}
             />
          </form>
          <div className="handle_body">
             <div className="image_par">
-               <MediaInp
-                  register={{ name: 'thumbnail' }}
-                  label="Үндсэн зураг"
-                  width={'100%'}
-                  value={{ url: info.thumbnail }}
-                  onChange={onChange}
+               <Controller
+                  control={control}
+                  name="thumbnail"
+                  render={({ field }) => {
+                     return (
+                        <MediaInp
+                           label="Үндсэн зураг"
+                           width={'100%'}
+                           value={{ url: field.value }}
+                           onChange={(_, val) => field.onChange(val?.url ?? '')}
+                        />
+                     );
+                  }}
                />
             </div>
             <div className="image_par image_par_half">
-               <MediaInp
-                  register={{ name: 'thumbnail_sm' }}
-                  label="Жижиг зураг"
-                  width={'60%'}
-                  value={{ url: info.thumbnail_sm }}
-                  onChange={onChange}
+               <Controller
+                  control={control}
+                  name="thumbnail_sm"
+                  render={({ field }) => {
+                     return (
+                        <MediaInp
+                           label="Жижиг зураг"
+                           width={'60%'}
+                           value={{ url: field.value }}
+                           onChange={(_, val) => field.onChange(val?.url ?? '')}
+                        />
+                     );
+                  }}
                />
             </div>
          </div>
@@ -99,6 +116,7 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                form="hook-form"
                loading={isLoading}
                type="submit"
+               disabled={!isDirty}
                // icon={<PlusOutlined />}
             >
                Хадгалах

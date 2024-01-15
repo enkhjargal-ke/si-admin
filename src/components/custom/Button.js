@@ -51,7 +51,7 @@ const Button = forwardRef(({ children, disabled = false, fullradius, variant = '
 Button.displayName = 'Button';
 export default Button;
 
-const rotate = keyframes`
+export const rotate = keyframes`
   from {
     transform: rotate(0deg);
   }

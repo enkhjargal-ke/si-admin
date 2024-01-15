@@ -30,10 +30,11 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) => {
       <button
          disabled={items.disabled}
          onClick={() => onChange(items.key)}
-         className={`tab_item ${items.disabled ? `disabled` : ``} ${currentTab === items.key ? `active_tab` : ``}`}
+         className={`tab_item ${items.disabled ? `disabled` : ``} ${currentTab === items.key ? `active_tab` : `inactive`}`}
       >
          <div ref={elementRef} className="text_item">
             {/* {items.label} */}
+            {items.icon}
             {items?.labelRender ?? items.label}
             <Ripple />
          </div>
@@ -46,26 +47,42 @@ const StyledTabs = styled.div`
    display: flex;
    gap: ${(props) => (props.fill ? `0px` : `30px`)};
    margin-bottom: ${(props) => (props.fill ? `0px` : `20px`)};
-   border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
+   border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    .tab_item {
       all: unset;
       cursor: pointer;
       line-height: 46px;
-      font-weight:  ${props=>props.theme.fontSemiBold};
+      font-weight: ${(props) => props.theme.fontSemiBold};
       font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.theme.textColor};
+      color: ${(props) => props.theme.lightTextColor};
       user-select: none;
       display: flex;
       justify-content: center;
       flex-grow: ${(props) => (props.fill ? `1` : `0`)};
       border-radius: 6px 6px 0px 0px;
       .text_item {
-         position:relative;
-         overflow:hidden;
-         padding: 0px 8px;
+         position: relative;
+         overflow: hidden;
+         padding: 0px 10px;
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         svg {
+            font-size: 18px;
+         }
       }
       &:hover {
          background-color: ${(props) => props.theme.inputBackground};
+      }
+   }
+   .inactive{
+      .text_item{
+         svg {
+            fill: ${(props) => props.theme.lightTextColor} !important;
+            path {
+               fill:${(props) => props.theme.lightTextColor} !important;
+            }
+         }
       }
    }
    .active_tab {
