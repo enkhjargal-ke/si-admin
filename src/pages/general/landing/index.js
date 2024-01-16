@@ -180,7 +180,11 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
          <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
             <div className={`img_par`}>
                {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-               <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`} alt="log" />
+               <img
+                  className="store_logo"
+                  src={data.renderData?.mainconfig?.thumbnail ?? process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`}
+                  alt="log"
+               />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">

@@ -48,6 +48,15 @@ export const useAuth = create((set) => {
    };
 });
 
+export const useFrame = create((set) => {
+   return {
+      isFrame: false,
+      setFrame: (prev) => {
+         return set({ isFrame: prev.isFrame });
+      },
+   };
+});
+
 export const setDate = () => {
    var d = new Date();
    d.setTime(d.getTime() + 365 * 24 * 60 * 60 * 1000); // 365 day one year
