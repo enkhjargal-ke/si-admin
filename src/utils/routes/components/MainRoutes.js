@@ -14,6 +14,7 @@ import routesGeneral from 'utils/routes/routesGeneral';
 import RoutesStore from 'utils/routes/routesStore';
 import NotFound from 'components/custom/404';
 import { LoadWithSkeleton } from 'components/custom';
+// import { useAuth } from 'utils/hooks/useZustand';
 
 const StoreRoute = ({ path }) => {
    return (
@@ -36,6 +37,9 @@ const StoreRoute = ({ path }) => {
 };
 
 const MainRoutes = () => {
+   // const { isAuthenticated } = useAuth();
+
+
    return (
       <Routes>
          <Route path="/" element={<PrivateRoute toSign={true} />}>
@@ -46,7 +50,6 @@ const MainRoutes = () => {
                <Route path="/plan" element={<Plan />} />
                <Route path="/profile" element={<ProfilePage />} />
             </Route>
-            <Route path="*" element={<NotFound />} />
          </Route>
 
          <Route path="/" element={<PrivateRoute />}>
@@ -60,8 +63,9 @@ const MainRoutes = () => {
             />
             <Route path="/Signup" element={<Signup />} />
             <Route path="/changepassword" element={<ChangePasswordPage />} />
-            <Route path="*" element={<NotFound />} />
          </Route>
+
+         <Route path="*" element={<NotFound />} />
       </Routes>
    );
 };

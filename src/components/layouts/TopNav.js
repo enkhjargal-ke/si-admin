@@ -2,27 +2,22 @@ import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { Popover, Ripple } from 'components/custom';
-import { useAuth } from 'contexts/useAuth';
-// import { getWebList, getWeb } from 'pages/general/components/useQueryFn';
-import { useThemeCtx } from 'contexts/theme';
+import { useTheme, useAuth } from 'utils/hooks/useZustand';
 import { Star } from 'components/svgs/menu';
 import { HiSun, HiMoon } from 'react-icons/hi2';
 import UserPopUp from './components/UserPopup';
 // import { MdKeyboardArrowDown } from 'react-icons/md';
 // import WebList from './components/WebList';
-// import Skeleton from 'components/custom/Skeleton';
-
 import { IoIosArrowDown } from 'react-icons/io';
 // import { Notification } from 'components/svgs';
 import NameLetter from './components/NameLetter';
 
 const TopNav = () => {
    const navigate = useNavigate();
-   const { darkMode, setDarkMode } = useThemeCtx();
-   const [ isOpen, setIsOpen ] = useState(false)
    const { user } = useAuth();
+   const { darkMode, setDarkMode } = useTheme();
+   const [isOpen, setIsOpen] = useState(false);
    const { storeid } = useParams();
-   // const { webData, isLoading } = getWeb({ storeid });
    // const { data: webs = [] } = getWebList();
 
    return (
@@ -50,11 +45,11 @@ const TopNav = () => {
          </div>
          <div className="sector right">
             <div className="switch_theme">
-               <button onClick={() => setDarkMode(false)} className={`switchbtn ${darkMode ? `` : `active`}`}>
+               <button onClick={() => setDarkMode({ darkMode: false })} className={`switchbtn ${darkMode ? `` : `active`}`}>
                   <HiSun />
                   <Ripple />
                </button>
-               <button onClick={() => setDarkMode(true)} className={`switchbtn ${darkMode ? `active` : ``}`}>
+               <button onClick={() => setDarkMode({ darkMode: true })} className={`switchbtn ${darkMode ? `active` : ``}`}>
                   <HiMoon />
                   <Ripple />
                </button>

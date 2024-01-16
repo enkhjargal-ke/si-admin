@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container } from './Style';
-import { useAuth } from 'contexts/useAuth';
+import useIninitalHook from 'contexts/useIninitalHook';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'utils/setErroToInput';
 // import Button from 'components/library/Button';
@@ -16,7 +16,7 @@ import { confirmHandle } from './Signin';
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: '', passwordrepeat: '' };
 
 const Signup = () => {
-   const auth = useAuth();
+   const auth = useIninitalHook();
    const [loading, setLoading] = useState(false);
    const [userData, setUser] = useState({});
    const [openModal, setOpenModal] = useState(false);

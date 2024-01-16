@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { useAuth } from 'contexts/useAuth';
+import useIninitalHook from 'contexts/useIninitalHook';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Siro } from 'components/svgs/menu'; //Signins
@@ -16,7 +16,7 @@ import { TextInput, Button } from 'components/custom';
 const SigninPage = () => {
    const [openModal, setOpenModal] = useState(false);
    const [loading, setLoading] = useState(false);
-   const auth = useAuth();
+   const auth = useIninitalHook();
    const navigate = useNavigate();
 
    const { handleSubmit, control, watch, setError } = useForm({

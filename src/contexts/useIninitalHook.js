@@ -1,42 +1,18 @@
+// import { useEffect } from 'react';
 import { Amplify, Auth } from 'aws-amplify';
 import { AwsConfigAuth } from 'utils/config/auth';
 import { useCookies } from 'react-cookie';
-// import messageAlert from 'miscs/MessageAlert';
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { getJwt } from 'utils/request';
 import axios from 'axios';
-// import { Hub, Logger } from 'aws-amplify';
-// const logger = new Logger('My-Logger');
+import { getJwt } from 'utils/request';
+import { useAuth, setDate } from 'utils/hooks/useZustand';
 
 Amplify.configure({ Auth: AwsConfigAuth });
-const authContext = createContext({});
 
-export const useAuth = () => {
-   return useContext(authContext);
-};
+const useIninitalHook = () => {
+   const [, setCookie] = useCookies(['jwt']);
+   const { setAuth, setInitial } = useAuth();
 
-export const useLoad = () => {
-   return useContext(authContext);
-};
-
-export const ProvideAuth = ({ children }) => {
-   const [, setCookie, removeCookie] = useCookies(['jwt', 'webid', 'cUrl']);
-   const [isAuthenticated, setIsAuthenticated] = useState(false);
-   const [user, setUser] = useState(null);
-   const [isLoading, setIsLoading] = useState(true);
-
-   useEffect(() => {
-      if (isAuthenticated) {
-         setCookie('cUrl', process.env.REACT_APP_URL_CONTENT?.replace(`https://`, ''), {
-            path: '/',
-            expires: setDate(365),
-            domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
-            sameSite: 'Lax',
-         });
-      }
-   }, [isAuthenticated, isLoading]);
-
-   const fetchMe = () => {
+   function fetchMe() {
       axios
          .get(window.urls.auth + 'user/me', { headers: { Authorization: `Bearer ${getJwt()}` } })
          .then((resMe) => {
@@ -44,14 +20,21 @@ export const ProvideAuth = ({ children }) => {
             //     messageAlert('Нэвтрэх боломжгүй хэрэглэгч байна!', 'error')
             //     signOut()
             // }
-            setUser(resMe?.data?.data ?? null);
+            // setUser(resMe?.data?.data ?? null);
+            setAuth((prev) => ({ ...prev, user: resMe?.data?.data ?? null }));
          })
-         .finally(() => setIsLoading(false));
-   };
+         .finally(() => setAuth((prev) => ({ ...prev, isLoading: false })));
+   }
 
    const AfterSign = (res) => {
-      setIsAuthenticated(true);
+      setAuth((prev) => ({ ...prev, isAuthenticated: true }));
       setCookie('jwt', res.signInUserSession.accessToken.jwtToken, {
+         path: '/',
+         expires: setDate(365),
+         domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
+         sameSite: 'Lax',
+      });
+      setCookie('cUrl', res.signInUserSession.accessToken.jwtToken, {
          path: '/',
          expires: setDate(365),
          domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
@@ -60,40 +43,20 @@ export const ProvideAuth = ({ children }) => {
       fetchMe();
    };
 
-   const initialFunc = () => {
-      removeCookie('cUrl', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
-      removeCookie('jwt', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
-      removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
-
-      setIsAuthenticated(false);
-      setUser(null);
-      setIsLoading(false);
-   };
-
    const signOut = async () => {
-      setIsLoading(true);
+      setAuth((prev) => ({ ...prev, isLoading: true }));
       try {
          await Auth.signOut({ global: true });
-         initialFunc();
+         setInitial();
          return { success: true, message: '' };
       } catch (error) {
          return { success: false, message: 'LOGOUT FAIL' };
       } finally {
-         setIsLoading(false);
-         initialFunc();
+         setAuth((prev) => ({ ...prev, isLoading: false }));
+         setInitial();
+         // window.location.reload();
       }
    };
-
-   useEffect(() => {
-      setIsLoading(true);
-      Auth.currentAuthenticatedUser()
-         .then((res) => {
-            AfterSign(res);
-         })
-         .catch(() => {
-            signOut();
-         });
-   }, []);
 
    const signIn = async (username, password) => {
       try {
@@ -134,24 +97,7 @@ export const ProvideAuth = ({ children }) => {
       }
    };
 
-   return (
-      <authContext.Provider
-         value={{
-            isLoading,
-            isAuthenticated,
-            signIn,
-            signOut,
-            completeNewPassword,
-            user,
-         }}
-      >
-         {children}
-      </authContext.Provider>
-   );
+   return { signOut, signIn, completeNewPassword, AfterSign };
 };
 
-export const setDate = () => {
-   var d = new Date();
-   d.setTime(d.getTime() + 365 * 24 * 60 * 60 * 1000); // 365 day one year
-   return d;
-};
+export default useIninitalHook;

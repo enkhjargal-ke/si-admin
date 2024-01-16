@@ -231,11 +231,11 @@ const ProductAction = () => {
                            control={control}
                            name="stock"
                            rules={{
-                              required: 'Үлдэгдэлийн тоо',
+                              required: 'Үлдэгдлийн тоо',
                               valueAsNumber: true,
                            }}
                            type="number"
-                           label="Үлдэгдэлийн тоо ширхэг"
+                           label="Үлдэгдлийн тоо ширхэг"
                            placeholder="0"
                         />
 

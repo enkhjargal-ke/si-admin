@@ -1,0 +1,55 @@
+// Log every time state is changed
+import { create } from 'zustand';
+import { getThemeSettings } from 'utils/config/themeSettings';
+import { Cookies } from 'react-cookie';
+
+// const log = (config) => (set, get, api) =>
+//    config(
+//       (...args) => {
+//          // console.log('  applying', args);
+//          console.log('  new state', get());
+//          localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(get()?.darkMode)));
+//          localStorage.setItem('dark', get()?.darkMode);
+//          return set(...args);
+//       },
+//       get,
+//       api
+//    );
+
+// const cookies = new Cookies();
+
+export const useTheme = create((set) => {
+   return {
+      darkMode: true,
+      setDarkMode: (prev) => {
+         localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(prev?.darkMode)));
+         localStorage.setItem('dark', prev?.darkMode);
+         return set({ darkMode: prev.darkMode });
+      },
+   };
+});
+
+export const useAuth = create((set) => {
+   const cookies = new Cookies();
+   return {
+      isAuthenticated: false,
+      user: null,
+      isLoading: true,
+      setAuth: (prev) => {
+         return set(prev);
+      },
+      setInitial: () => {
+         cookies.remove('cUrl');
+         cookies.remove('jwt');
+         cookies.remove('webid');
+         cookies.remove('defaultLang');
+         return set({ isAuthenticated: false, user: null, isLoading: false });
+      },
+   };
+});
+
+export const setDate = () => {
+   var d = new Date();
+   d.setTime(d.getTime() + 365 * 24 * 60 * 60 * 1000); // 365 day one year
+   return d;
+};

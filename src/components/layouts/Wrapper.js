@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Outlet } from 'react-router-dom';
-import { setDate } from 'contexts/useAuth';
+import { setDate } from 'utils/hooks/useZustand';
 import { useCookies } from 'react-cookie';
 import messageAlert from 'utils/MessageAlert';
 import { useCheckPlan } from 'pages/general/components/useQueryFn';
@@ -17,7 +17,7 @@ const Wrapper = ({ data, mainPath }) => {
    const [fullpage, setFullpage] = useState({ menuHide: false, sectorFull: false });
    const isMain = mainPath === 'webspaces';
    const { storeid, translateid } = useParams();
-   const [, setCookie, removeCookie] = useCookies(['webid']);
+   const [, setCookie, removeCookie] = useCookies(['webid', 'defaultLang']);
    // const { webData, isLoading:statusLoad } = getWeb({ storeid })
    const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid });
 
@@ -39,6 +39,7 @@ const Wrapper = ({ data, mainPath }) => {
          });
       } else {
          removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
+         removeCookie('defaultLang', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
       }
    }, [storeid]);
 
@@ -55,6 +56,8 @@ const Wrapper = ({ data, mainPath }) => {
    }
 
    const temp = storeid && !fullpage.sectorFull;
+
+   // main path ntr iig zasaad zustand aar hii
    return (
       <AppWrapperStyle storeid={temp ? temp?.toString() : ``} main={isMain ? isMain.toString() : ''}>
          <div className="container_main">
