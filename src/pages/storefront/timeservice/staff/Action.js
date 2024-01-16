@@ -19,6 +19,7 @@ import request, { useReFetch } from 'utils/request';
 const initial = {
    firstname: '',
    lastname: '',
+   username: '',
    email: '',
    phone: '',
    image: '',
@@ -156,7 +157,13 @@ const Action = () => {
                            placeholder="Нэр..."
                         />
                      </div>
-
+                     <TextInput
+                        name="username"
+                        label="Хэрэглэгчийн нэр"
+                        control={control}
+                        rules={{ required: 'Хэрэглэгчийн нэр ээ оруулна уу' }}
+                        placeholder="Хэрэглэгчийн нэр..."
+                     />
                      <TextInput
                         name="email"
                         label="И-мэйл"

@@ -28,6 +28,7 @@ const CollectionsAction = React.lazy(() => import('pages/storefront/products/col
 const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'));
 const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branch/Action'));
 const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'));
+const BookingCategory = React.lazy(() => import('pages/storefront/timeservice/category'));
 const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/Action'));
 
 const Category = React.lazy(() => import('pages/storefront/products/category'));
@@ -73,6 +74,7 @@ export default [
          { name: '#', path: ':branchid', Component: BranchAction },
          { name: 'Ажилтан', path: 'staff', Component: Staff },
          { name: '#', path: 'staff/:staffid', Component: StaffAction },
+         { name: 'Ангилал', path: 'category', Component: BookingCategory },
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
