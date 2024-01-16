@@ -14,37 +14,27 @@ import routesGeneral from 'utils/routes/routesGeneral';
 import RoutesStore from 'utils/routes/routesStore';
 import NotFound from 'components/custom/404';
 import { LoadWithSkeleton } from 'components/custom';
-// import { useAuth } from 'utils/hooks/useZustand';
-
-const StoreRoute = ({ path }) => {
-   return (
-      <Route path={`/${path}/:storeid`} element={<Wrapper data={RoutesStore} mainPath={path} />}>
-         {RoutesStore.map((El, ind) => {
-            return El.subMenu ? (
-               <Route key={ind} path={El.path} element={<ChildWrap />}>
-                  {El.subMenu?.map((Item, ind) => {
-                     if (Item.push) return;
-                     return <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />;
-                  })}
-               </Route>
-            ) : (
-               <Route path={El.path} key={ind} element={El.Component ? <El.Component {...El} /> : null} />
-            );
-         })}
-         <Route path="profile" element={<ProfilePage />} />
-      </Route>
-   );
-};
 
 const MainRoutes = () => {
-   // const { isAuthenticated } = useAuth();
-
-
    return (
       <Routes>
          <Route path="/" element={<PrivateRoute toSign={true} />}>
-            {StoreRoute({ path: 'webspaces' })}
-            {StoreRoute({ path: 'frame' })}
+            <Route path={`/webspaces/:storeid`} element={<Wrapper data={RoutesStore} />}>
+               {RoutesStore.map((El, ind) => {
+                  return El.subMenu ? (
+                     <Route key={ind} path={El.path} element={<ChildWrap />}>
+                        {El.subMenu?.map((Item, ind) => {
+                           if (Item.push) return;
+                           return <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />;
+                        })}
+                     </Route>
+                  ) : (
+                     <Route path={El.path} key={ind} element={El.Component ? <El.Component {...El} /> : null} />
+                  );
+               })}
+               <Route path="profile" element={<ProfilePage />} />
+            </Route>
+
             <Route path="/" element={<Wrapper data={routesGeneral} />}>
                <Route index element={<LandingPage />} />
                <Route path="/plan" element={<Plan />} />

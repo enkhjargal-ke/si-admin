@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet, useNavigate, useParams, useLocation, useOutletContext } from 'react-router-dom';
+import { Outlet, useNavigate, useParams, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 import { Form } from 'components/svgs/menu';
 import { BsArrowLeft } from 'react-icons/bs';
@@ -9,7 +9,6 @@ import { SlArrowRight } from 'react-icons/sl';
 import { StyledHeader } from 'components/RouteHeader';
 
 const ContentWrapper = ({ assets }) => {
-   const { mainPath } = useOutletContext();
    const { pathname } = useLocation();
    const isForm = assets.mainUrl === 'form';
    const { storeid, typeid, handle } = useParams();
@@ -28,14 +27,14 @@ const ContentWrapper = ({ assets }) => {
    return (
       <StyledContent>
          <StyledHeader>
-            <span onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}`)} className="item">
+            <span onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}`)} className="item">
                {assets.title}
             </span>
             <span className="line">
                <SlArrowRight />
             </span>
             <span
-               onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
+               onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
                data-state={isForm ? typeid : typeid && !handle}
                className="item"
             >
@@ -68,7 +67,7 @@ const ContentWrapper = ({ assets }) => {
                <div className="form_menu">
                   {pathname.includes('formdata') ? (
                      <Button
-                        onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
+                        onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/${assets.subUrl}/${typeid}`)}
                         variant="default"
                         className="action_item"
                      >
@@ -76,7 +75,7 @@ const ContentWrapper = ({ assets }) => {
                      </Button>
                   ) : (
                      <Button
-                        onClick={() => navigate(`/${mainPath}/${storeid}/${assets.mainUrl}/formdata/${typeid}`)}
+                        onClick={() => navigate(`/webspaces/${storeid}/${assets.mainUrl}/formdata/${typeid}`)}
                         variant="default"
                         className="action_item"
                      >
