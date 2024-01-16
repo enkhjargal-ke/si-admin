@@ -1,53 +1,5 @@
-// import request, { getDefaultLang } from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
-// import { qKey } from "utils/config/queryKeys";
 import { bfields } from 'utils/config/enums';
-// import { useQuery } from '@tanstack/react-query';
-
-// const convertToLang = (lang, data = undefined, names, nestName, nestFields) => {
-//    if (!data) return [];
-//    if (Array.isArray(data) && data?.length === 0) return;
-
-//    function con(dataitem) {
-//       names.forEach((item) => {
-//          dataitem[item] = dataitem?.[item]?.[lang ?? getDefaultLang()] ?? '';
-//          if (!nestName) return;
-//          let nestobj = dataitem?.[nestName] ?? undefined;
-//          if (!nestobj) return;
-//          function childConvert(isArray) {
-//             if (isArray) {
-//                dataitem[nestName] = nestobj.map((item) => {
-//                   let childobj = {};
-//                   nestFields.forEach((nest) => {
-//                      childobj[nest] = item?.[nest]?.[lang ?? getDefaultLang()] ?? '';
-//                   });
-//                   return { ...item, ...childobj };
-//                });
-//             } else {
-//                nestFields.forEach((nest) => {
-//                   nestobj[nest] = nestobj?.[nest]?.[lang ?? getDefaultLang()] ?? '';
-//                });
-//                dataitem[nestName] = nestobj;
-//             }
-//          }
-
-//          if (Array.isArray(nestobj)) {
-//             childConvert(true);
-//          }else{
-//             childConvert();
-//          }
-//       });
-
-//       return dataitem;
-//    }
-
-//    if (Array.isArray(data)) {
-//       return data?.map((element) => con(element)) ?? [];
-//    } else {
-//       return con(data);
-//    }
-// };
-
 
 const cLang = (secLang, data = undefined, names, nestName, nestFields) => {
    if (!data) return [];

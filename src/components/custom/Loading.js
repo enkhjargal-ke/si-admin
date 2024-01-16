@@ -1,10 +1,9 @@
 import React from 'react';
-import { useLoad } from 'contexts/theme';
+// import { useLoad } from 'contexts/theme';
 import styled, { keyframes } from 'styled-components';
 
 const Loading = ({ load, inside }) => {
-   const { loading } = useLoad();
-   if (!loading && !load) return;
+   if (!load) return;
    return (
       <MainLoadStyle className="loading" inside={inside ? inside?.toString() : ''}>
          <svg width="63" height="63" viewBox="0 0 63 63" fill="none" xmlns="http://www.w3.org/2000/svg">
