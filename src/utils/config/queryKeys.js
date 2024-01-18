@@ -18,5 +18,6 @@ export const qKey = Object.freeze({
     branch:'branch',
     staff:'staff',
     room:'room',
-    bookingCategory:'services/catlist'
+    bookingCategory:'services/catlist',
+    services:'services',
 })

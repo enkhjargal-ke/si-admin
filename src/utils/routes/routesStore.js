@@ -30,6 +30,8 @@ const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branc
 const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'));
 const BookingCategory = React.lazy(() => import('pages/storefront/timeservice/category'));
 const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/Action'));
+const Service = React.lazy(() => import('pages/storefront/timeservice/service'));
+const ServiceAction = React.lazy(() => import('pages/storefront/timeservice/service/Action'));
 
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
@@ -75,6 +77,8 @@ export default [
          { name: 'Ажилтан', path: 'staff', Component: Staff },
          { name: '#', path: 'staff/:staffid', Component: StaffAction },
          { name: 'Ангилал', path: 'category', Component: BookingCategory },
+         { name: 'Үйлчилгээ', path: 'service', Component: Service },
+         { name: '#', path: 'service/:serviceid', Component: ServiceAction },
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
