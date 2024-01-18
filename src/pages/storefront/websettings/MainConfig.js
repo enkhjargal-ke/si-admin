@@ -8,7 +8,8 @@ import { useForm, Controller } from 'react-hook-form';
 import { webAction } from 'pages/general/components/useQueryFn';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
-const initial = { title: '', containerWidth: '', description: '', thumbnail: '', thumbnail_sm: '' };
+const initial = { name: '',  description: '',  containerWidth: '',thumbnail: '', thumbnail_sm: '' };
+
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams();
 
@@ -32,12 +33,12 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
 
    useEffect(() => {
       if (parentData.renderData?.mainconfig) {
-         reset(parentData.renderData?.mainconfig);
+         reset({ ...parentData.renderData?.mainconfig, ...parentData });
       }
    }, [isSuccess]);
 
    const submitHandle = (data) => {
-      let bodyData = { renderData: { ...parentData.renderData, mainconfig: data } };
+      let bodyData = { name:data.name, description:data.description, renderData: { ...parentData.renderData, mainconfig: data } };
       mutate(bodyData);
    };
 
@@ -51,7 +52,7 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
             <div>
                <TextInput
                   label="Вебийн гарчиг"
-                  name="title"
+                  name="name"
                   rules={{ required: 'Вебийн гарчиг' }}
                   control={control}
                   placeholder="example.com"

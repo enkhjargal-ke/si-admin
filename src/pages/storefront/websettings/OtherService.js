@@ -1,54 +1,61 @@
-import { Button, Switch } from "components/custom"
+import { Button, Switch } from 'components/custom';
 import React, { useEffect, useState } from 'react';
 import messageAlert from 'utils/MessageAlert';
 import { useMutation } from '@tanstack/react-query';
 import styled from 'styled-components';
-import request, { queryData }  from 'utils/request';
+import request, { queryData } from 'utils/request';
 import { useParams } from 'react-router-dom';
+import DeleteWeb from './DeleteWeb';
 
 const OtherService = () => {
    const { storeid } = useParams();
-   const [ webData, setWebData ] = useState({})
-   const web = queryData('web', storeid)
+   const [webData, setWebData] = useState({});
+   const web = queryData('web', storeid);
    const { isLoading, mutate } = useMutation({
       mutationKey: ['redeploy'],
-      mutationFn: () => request({ mainUrl: window.urls.web, url: `web/redeploy/${storeid}`, method:"post" }),
-      onSuccess: () =>{
-        messageAlert('Хүсэлт амжилттай')
-      }
+      mutationFn: () => request({ mainUrl: window.urls.web, url: `web/redeploy/${storeid}`, method: 'post' }),
+      onSuccess: () => {
+         messageAlert('Хүсэлт амжилттай');
+      },
    });
 
-   const { mutate:webMutate } = useMutation({
+   const { mutate: webMutate } = useMutation({
       mutationKey: ['web'],
-      mutationFn: (body) => request({ mainUrl: window.urls.web, body:body, url: `web/${storeid}`, method:"put" }),
-      onSuccess: (resdata) =>{
-        setWebData(resdata)
-        messageAlert(`Preview mode ( ${resdata.previewModeOn?`ON`:`OFF`} )`)
-      }
+      mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, url: `web/${storeid}`, method: 'put' }),
+      onSuccess: (resdata) => {
+         setWebData(resdata);
+         messageAlert(`Preview mode ( ${resdata.previewModeOn ? `ON` : `OFF`} )`);
+      },
    });
 
-   useEffect(() =>{
-    setWebData(web)
-   },[])
+   useEffect(() => {
+      setWebData(web);
+   }, []);
 
-   const switchPreview = (e) =>{
-      webMutate({ ...webData, previewModeOn:e })
-   }
+   const switchPreview = (e) => {
+      webMutate({ ...webData, previewModeOn: e });
+   };
 
    return (
       <Container>
-         <div className="btn_par">
-            <div className="label">Redeploy</div>
-            <div>
-               <Button loading={isLoading} onClick={mutate}>Redeploy</Button>
+         <div className="row">
+            <div className="btn_par">
+               <div className="label">Redeploy</div>
+               <div>
+                  <Button loading={isLoading} onClick={mutate}>
+                     Redeploy
+                  </Button>
+               </div>
+            </div>
+            <div className="btn_par">
+               <div className="label">Preview mode</div>
+               <div>
+                  <Switch checked={webData.previewModeOn} onChange={switchPreview} />
+               </div>
             </div>
          </div>
-         <div className="btn_par">
-            <div className="label">Preview mode</div>
-            <div>
-               <Switch checked={webData.previewModeOn} onChange={switchPreview} />
-            </div>
-         </div>
+
+         <DeleteWeb />
       </Container>
    );
 };
@@ -60,7 +67,9 @@ const Container = styled.div`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
    padding: 30px 50px;
-   display: flex;
+   .row {
+      display: flex;
+   }
    .btn_par {
       width: 50%;
       display: flex;

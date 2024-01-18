@@ -34,7 +34,7 @@ const useIninitalHook = () => {
          domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
          sameSite: 'Lax',
       });
-      setCookie('cUrl', res.signInUserSession.accessToken.jwtToken, {
+      setCookie('cUrl', process.env.REACT_APP_URL_CONTENT.replace(`https://`, ''), {
          path: '/',
          expires: setDate(365),
          domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
