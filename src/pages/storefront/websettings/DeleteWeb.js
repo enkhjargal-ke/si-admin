@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Header from 'components/layouts/Header';
 import request from 'utils/request';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
 import { GiDesertEagle } from 'react-icons/gi';
@@ -10,33 +10,32 @@ import { TbWorldWww } from 'react-icons/tb';
 import DeleteContent from 'components/DeleteContent';
 
 // delete ni ajillahgui baigaa
-const Index = (props) => {
-   // const navigate = useNavigate()
+const DeleteWeb = (props) => {
+   const navigate = useNavigate()
    const { storeid } = useParams();
    const [confirm, setConfirm] = useState(false);
-   const { isLoading } = useMutation({
+   const { isLoading, mutate } = useMutation({
       mutationFn: () => request({ url: `web/${storeid}`, method: 'delete' }),
       onSuccess: () => {
-         // navigate('/')
+         navigate('/')
       },
    });
 
    const finalDelete = () => {
-      // mutate()
+      mutate()
    };
 
    return (
       <>
          <Header title={props.name} />
-         
          <Container>
             <div className="row">
                <div className="delete_par">
                   <div className="label">Вебийг бүхэлд нь устгах</div>
-                  <Button loading={isLoading} onClick={() => setConfirm(true)} danger>
-                     <div className="btn_text">
-                        <GiDesertEagle /> <TbWorldWww /> Устгах
-                     </div>
+                  <Button icon={<GiDesertEagle />} loading={isLoading} onClick={() => setConfirm(true)} danger>
+                     {/* <div className="btn_text"> */}
+                       <TbWorldWww /> Устгах
+                     {/* </div> */}
                   </Button>
                </div>
             </div>
@@ -52,28 +51,20 @@ const Index = (props) => {
    );
 };
 
-export default Index;
+export default DeleteWeb;
 
 const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
-   padding: 30px;
+   padding: 30px 0px;
    .label {
-      font-size: 14px;
       margin-bottom: 16px;
+      font-size: ${(props) => props.theme.fs2};
+      color: ${(props) => props.theme.lightTextColor};
       font-weight: ${(props) => props.theme.fontSemiBold};
    }
    .delete_par {
       button {
          width: 200px;
-      }
-      .btn_text {
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         gap: 10px;
-         svg {
-            font-size: 19px;
-         }
       }
    }
    .row {

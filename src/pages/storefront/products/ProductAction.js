@@ -194,7 +194,7 @@ const ProductAction = () => {
                            // }
                         />
                      </div>
-                     <MainDescription value={product?.description} onChange={onChange} />
+                     <MainDescription value={product?.description} onChange={onChange} isLoading={isFetching} />
                   </div>
                   <AdditionalInfo setValue={(items) => setValue('additionalDescs', items)} value={product.additionalDescs} />
                </WrapperBox>

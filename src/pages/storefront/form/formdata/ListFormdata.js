@@ -92,7 +92,7 @@ const List = (
 
    return (
       <div>
-         changed
+         {/* changed */}
          {/* <TableMiscs
             typeid={typeid}
             columns={columns}

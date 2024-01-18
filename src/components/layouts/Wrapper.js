@@ -5,7 +5,6 @@ import { setDate, useFrame } from 'utils/hooks/useZustand';
 import { useCookies } from 'react-cookie';
 import messageAlert from 'utils/MessageAlert';
 import { useCheckPlan } from 'pages/general/components/useQueryFn';
-// import TopNav from './TopNav';
 const TopNav = React.lazy(() => import('./TopNav'));
 const LeftMenu = React.lazy(() => import('components/layouts/LeftMenu'));
 // import { getWeb } from 'pages/general/components/useQueryFn';
@@ -115,15 +114,3 @@ const AppWrapperStyle = styled.div`
       }
    }
 `;
-
-// {
-//    name : "asd defname"
-//    trans: {
-//       "mn": {
-//          "name": "asd defname"
-//       },
-//       "en": {
-//          "name": "en_name"
-//       }
-//    }
-// }
