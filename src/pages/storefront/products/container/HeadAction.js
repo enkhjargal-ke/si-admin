@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { Popover, Dialog } from 'components/custom';
-import { CiTrash } from 'react-icons/ci';
 import DeleteContent from 'components/DeleteContent';
+import { CiTrash } from 'react-icons/ci';
 
 const HeadAction = ({ isLoading, mutate, addition, isUpdate }) => {
    const [confirm, setConfirm] = useState(false);
@@ -26,7 +26,6 @@ const HeadAction = ({ isLoading, mutate, addition, isUpdate }) => {
          {addition}
          <Dialog open={confirm} onCancel={(e) => setConfirm(e)}>
             <DeleteContent handle={() => mutate({ method: 'delete' })} modal={(e) => setConfirm(e)} isLoading={isLoading} />
-            {/* <DeleteContent handle={() => setConfirm(false)} modal={(e) =>setConfirm(e)} isLoading={isLoading} /> */}
          </Dialog>
       </StyledAddition>
    );

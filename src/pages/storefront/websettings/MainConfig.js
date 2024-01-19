@@ -8,7 +8,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { webAction } from 'pages/general/components/useQueryFn';
 import MediaInp from 'pages/storefront/content/components/MediaInp';
 
-const initial = { name: '',  description: '',  containerWidth: '',thumbnail: '', thumbnail_sm: '' };
+const initial = { name: '', description: '', containerWidth: '', thumbnail: '', thumbnail_sm: '' };
 
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams();
@@ -38,7 +38,7 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    }, [isSuccess]);
 
    const submitHandle = (data) => {
-      let bodyData = { name:data.name, description:data.description, renderData: { ...parentData.renderData, mainconfig: data } };
+      let bodyData = { name: data.name, description: data.description, renderData: { ...parentData.renderData, mainconfig: data } };
       mutate(bodyData);
    };
 
@@ -48,70 +48,72 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
 
    return (
       <Container>
-         <form className="handle_body" id="hook-form" onSubmit={handleSubmit(submitHandle)}>
-            <div>
-               <TextInput
-                  label="Вебийн гарчиг"
-                  name="name"
-                  rules={{ required: 'Вебийн гарчиг' }}
-                  control={control}
-                  placeholder="example.com"
-               />
-               <TextInput
-                  label="Ерөнхий өргөн"
-                  name="containerWidth"
-                  rules={{ required: 'Ерөнхий өргөн' }}
-                  control={control}
-                  placeholder="1450"
-                  type="number"
-                  addonAfter="px"
-               />
-            </div>
-
-            <TextInput
-               areaheight="120px"
-               type="textarea"
-               label="Вебийн тайлбар"
-               name="description"
-               rules={{ required: 'Вебийн тайлбар' }}
-               control={control}
-            />
-         </form>
-         <div className="handle_body">
-            <div className="image_par">
-               <Controller
-                  control={control}
-                  name="thumbnail"
-                  render={({ field }) => {
-                     return (
-                        <MediaInp
-                           label="Үндсэн зураг"
-                           width={'100%'}
-                           value={{ url: field.value }}
-                           onChange={(_, val) => field.onChange(val?.url ?? '')}
-                        />
-                     );
-                  }}
-               />
-            </div>
-            <div className="image_par image_par_half">
-               <Controller
-                  control={control}
-                  name="thumbnail_sm"
-                  render={({ field }) => {
-                     return (
-                        <MediaInp
-                           label="Жижиг зураг"
-                           width={'60%'}
-                           value={{ url: field.value }}
-                           onChange={(_, val) => field.onChange(val?.url ?? '')}
-                        />
-                     );
-                  }}
-               />
+         <div className="section">
+            <form id="hook-form" onSubmit={handleSubmit(submitHandle)}>
+               <div>
+                  <TextInput
+                     label="Вебийн гарчиг"
+                     name="name"
+                     rules={{ required: 'Вебийн гарчиг' }}
+                     control={control}
+                     placeholder="example.com"
+                  />
+                  <TextInput
+                     label="Ерөнхий өргөн"
+                     name="containerWidth"
+                     rules={{ required: 'Ерөнхий өргөн' }}
+                     control={control}
+                     placeholder="1450"
+                     type="number"
+                     addonAfter="px"
+                  />
+                  <TextInput
+                     areaheight="120px"
+                     type="textarea"
+                     label="Вебийн тайлбар"
+                     name="description"
+                     rules={{ required: 'Вебийн тайлбар' }}
+                     control={control}
+                  />
+               </div>
+            </form>
+            <div className="handle_body">
+               <div className="image_par">
+                  <Controller
+                     control={control}
+                     name="thumbnail"
+                     render={({ field }) => {
+                        return (
+                           <MediaInp
+                              label="Үндсэн зураг"
+                              width={'100%'}
+                              aspectRatio="1.7 / 1"
+                              value={{ url: field.value }}
+                              onChange={(_, val) => field.onChange(val?.url ?? '')}
+                           />
+                        );
+                     }}
+                  />
+               </div>
+               <div className="image_par image_par_half">
+                  <Controller
+                     control={control}
+                     name="thumbnail_sm"
+                     render={({ field }) => {
+                        return (
+                           <MediaInp
+                              label="Жижиг зураг"
+                              width={'100%'}
+                              aspectRatio="1.7 / 1"
+                              value={{ url: field.value }}
+                              onChange={(_, val) => field.onChange(val?.url ?? '')}
+                           />
+                        );
+                     }}
+                  />
+               </div>
             </div>
          </div>
-
          <div className="button_par">
             <Button
                form="hook-form"
@@ -134,9 +136,15 @@ const Container = styled.div`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
    padding: 30px 30px;
-   .handle_body {
+
+   .section {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 40px;
+   }
+   .handle_body {
+      display: grid;
+      grid-template-columns: 60% 1fr;
       gap: 40px;
    }
    .button_par {

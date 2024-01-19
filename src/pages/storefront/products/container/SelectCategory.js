@@ -24,6 +24,8 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    const [headNav, setHeadNav] = useState({ id: '0' });
    const [popover, setPopover] = useState(false);
 
+   const [initial, setInitial] = useState(false);
+
    const {
       field,
       fieldState: { error },
@@ -53,7 +55,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       isFetching,
    } = useQuery({
       enabled: Boolean(headNav?.id) && headNav?.id !== '0',
-      queryKey: [`${qKey.category}/${headNav?.id}`],
+      queryKey: [`${qKey.category}/one`, `${headNav?.id}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
@@ -68,6 +70,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
                ?.categories?.hits?.hits ?? []
          );
       }
+
       let temparr = [];
 
       if (dataOne?._source?.depth === 0) {
@@ -86,14 +89,22 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       if (dataOne?._source?.depth === 1) {
          temparr = cn(2);
       }
+      if (isSuccess && successOfOne) {
+         setInitial(true);
+      }
 
       return headNav?.id !== '0' ? temparr ?? [] : data?.data ?? [];
-   }, [isSuccess, isRefetching, successOfOne, headNav?.id]);
+   }, [isSuccess, isRefetching, successOfOne]);
    // isRefetching - zowhon category deer eniig sonsoj jagsaalta shinechilj baigaa
+
+   const selectedVal = useMemo(() => {
+      const value = renderData.find((item) => item._id === field.value)?._source?.name;
+      return value;
+   }, [field.value, initial]);
 
    useQuery({
       enabled: isUpdate && Boolean(field.value),
-      queryKey: [`${qKey.category}/${field.value}`],
+      queryKey: [`${qKey.category}/setDefault`, `${field.value}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
@@ -135,11 +146,12 @@ const SelectCategory = ({ name, control, isUpdate }) => {
                                     className={`item_cat one_line ${item?._id === field.value ? `active_item` : ``} `}
                                  >
                                     {item?._source?.name}
+                                    {/* {field.value} */}
                                  </div>
 
                                  {item?._source?.children?.data?.length > 0 ? (
                                     <div onClick={() => setHeadNav({ id: item._id })} className="arrow">
-                                       <MdOutlineKeyboardArrowRight />
+                                       <MdOutlineKeyboardArrowRight /> <div className="count">{item?._source?.children?.data?.length}</div>
                                     </div>
                                  ) : (
                                     <div />
@@ -153,9 +165,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
             }
          >
             <StyledTrigger witherror={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
-               <span className={`text ${field.value ? `` : `holder`}`}>
-                  {field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
-               </span>
+               <span className={`text ${field.value ? `` : `holder`}`}>{field.value ? selectedVal : `Ангилал сонгох..`}</span>
                <SlArrowDown />
             </StyledTrigger>
          </Popover>
@@ -175,6 +185,7 @@ const StyledSelectSearch = styled.div`
    padding-bottom: 15px;
    .select_input {
       margin-bottom: 10px;
+      height: 38px;
    }
 `;
 
