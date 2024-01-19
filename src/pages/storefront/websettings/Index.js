@@ -21,7 +21,7 @@ const Index = (props) => {
    const [modalOpen, setModalOpen] = useState(initalModal);
    const { storeid } = useParams();
    const { isLoading, isSuccess, data = {} } = getWeb({ storeid: storeid });
-   const [current, setCurrent] = useState('mainconfig');
+   const [current, setCurrent] = useState('mainconfig'); //mainconfig
 
    // console.log(data)
    // font deer link oruulah

@@ -1,0 +1,140 @@
+import React from 'react';
+import * as Accordion from '@radix-ui/react-accordion';
+import styled, { keyframes } from 'styled-components';
+import { ChevronDownArrow } from './assets/svgs';
+
+const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false }) => {
+   const rootProps = onValueChange ? { value: value, onValueChange: onValueChange } : {};
+
+   return (
+      <AccordionRoot
+         width={width}
+         withborder={withBorder ? withBorder?.toString() : ``}
+         type="single"
+         defaultValue={`value-${defaultValue}`}
+         collapsible
+         {...rootProps}
+      >
+         {opions?.map((item, index) => {
+            return (
+               <AccordionItem key={index} value={`value-${index}`}>
+                  <AccordionTrigger>{item.title}</AccordionTrigger>
+                  <AccordionContent>{item.content}</AccordionContent>
+               </AccordionItem>
+            );
+         })}
+      </AccordionRoot>
+   );
+};
+
+const AccordionTrigger = React.forwardRef(({ children, ...props }, forwardedRef) => (
+   <StyledHeader>
+      <StyledTrigger {...props} ref={forwardedRef}>
+         {children}
+         <StyledChevron aria-hidden className="AccordionChevron" />
+      </StyledTrigger>
+   </StyledHeader>
+));
+AccordionTrigger.displayName = 'AccordionTrigger';
+
+const AccordionContent = React.forwardRef(({ children, ...props }, forwardedRef) => (
+   <StyledContent {...props} ref={forwardedRef}>
+      <StyledContentText>{children}</StyledContentText>
+   </StyledContent>
+));
+
+AccordionContent.displayName = 'AccordionContent';
+
+const slideDown = keyframes`
+ from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+`;
+
+const slideUp = keyframes`
+    from {  height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+`;
+
+const StyledContentText = styled.div`
+   padding: 15px 20px;
+`;
+
+const StyledChevron = styled(ChevronDownArrow)`
+   color: ${(props) => props.theme.lightTextColor};
+   transition: transform 300ms cubic-bezier(0.87, 0, 0.13, 1);
+`;
+const StyledHeader = styled(Accordion.Header)`
+   display: flex;
+`;
+
+const StyledContent = styled(Accordion.Content)`
+   overflow: hidden;
+   font-size: ${(props) => props.theme.fs};
+   color: ${(props) => props.theme.textColor};
+   background-color: ${(props) => props.theme.bgHover};
+
+   &[data-state='open'] {
+      animation: ${slideDown} 250ms cubic-bezier(0.87, 0, 0.13, 1);
+      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+   }
+   &[data-state='closed'] {
+      animation: ${slideUp} 250ms cubic-bezier(0.87, 0, 0.13, 1);
+   }
+`;
+
+const StyledTrigger = styled(Accordion.Trigger)`
+   font-family: inherit;
+   padding: 15px 20px;
+   //    height: 45px;
+   flex: 1;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   font-size: ${(props) => props.theme.fs2};
+   line-height: 1;
+   color: ${(props) => props.theme.textColor};
+   background-color: ${(props) => props.theme.boxBackground};
+   border-radius: 0px;
+   border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+   &[data-state='open'] > .AccordionChevron {
+      transform: rotate(180deg);
+   }
+   &:hover {
+      background-color: ${(props) => props.theme.bgHover};
+   }
+`;
+
+const AccordionRoot = styled(Accordion.Root)`
+   border-radius: ${(props) => props.theme.halfBorderRadius};
+   width: ${(props) => props.width ?? `100%`};
+   background-color: ${(props) => props.theme.boxBackground};
+   ${(props) =>
+      props.withborder
+         ? `
+         border:1px solid ${props.theme.sectionBorderColor};
+         border-bottom:none;
+         `
+         : `
+   box-shadow: 0 2px 8px ${props.theme.sectionBorderColor};
+   `}
+`;
+
+const AccordionItem = styled(Accordion.Item)`
+   overflow: hidden;
+   margin-top: 1px;
+   &:first-child {
+      margin-top: 0;
+      border-top-left-radius: ${(props) => props.theme.halfBorderRadius};
+      border-top-right-radius: ${(props) => props.theme.halfBorderRadius};
+   }
+   &:last-child {
+      border-bottom-left-radius: ${(props) => props.theme.halfBorderRadius};
+      border-bottom-right-radius: ${(props) => props.theme.halfBorderRadius};
+   }
+   &:focus-within {
+      position: relative;
+      z-index: 1;
+   }
+`;
+
+export default Accordning;
