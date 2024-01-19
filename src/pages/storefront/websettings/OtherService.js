@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import request, { queryData } from 'utils/request';
 import { useParams } from 'react-router-dom';
 import DeleteWeb from './DeleteWeb';
+// import Accordning from 'components/custom/Accordning';
 
 const OtherService = () => {
    const { storeid } = useParams();
