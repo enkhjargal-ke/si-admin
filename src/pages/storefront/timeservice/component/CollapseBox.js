@@ -29,7 +29,7 @@ const CollapseBox = ({ title, text, isCollapsed, children, padding }) => {
          </div>
          {collapsed && (
             <div className="body">
-               <hr className="collapse-hr" />
+               <div className="collapse-hr" />
                <WrapperBox padding={padding ? padding : '0px'}>{children}</WrapperBox>
             </div>
          )}
@@ -88,8 +88,11 @@ const CollapseContainer = styled.div`
    .body {
    }
    .collapse-hr {
-      background-color: #dfe5eb;
-      min-height: 1px;
+      background-color: #dfe5f4;
+      max-height: 1px;
       width: 100%;
+      height: 1px;
+      padding: 0;
+      margin: 0;
    }
 `;

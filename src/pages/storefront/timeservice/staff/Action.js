@@ -60,7 +60,6 @@ const Action = () => {
          }),
    });
 
-   console.log(branchData);
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({

@@ -433,7 +433,7 @@ const Container = styled.div`
       width: 100%;
       background-color: ${(props) => props.theme.boxBackground};
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      box-shadow: ${(props) => props.theme.sectionBorderColor} 0px 2px 4px;
+      ${props=>props.hidehead?``:`box-shadow: ${props.theme.sectionBorderColor} 0px 2px 4px;`}
       ${({ isscroll }) => (isscroll ? `overflow-x:auto;` : ``)}
       .header_parent {
          border-radius: ${(props) => props.theme.halfBorderRadius};

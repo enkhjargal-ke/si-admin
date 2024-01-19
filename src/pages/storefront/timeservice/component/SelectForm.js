@@ -44,6 +44,14 @@ const SelectForm = ({ name, data, setValue }) => {
                handleSubmit((data) => onSubmit(data))(e);
             }}
          >
+            <TextInput name="name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
+            <TextInput
+               name="description"
+               label="Тайлбар"
+               control={control}
+               rules={{ required: 'Тайлбар оруулна уу' }}
+               placeholder="Тайлбар..."
+            />
             {fields?.map((item, index) => {
                return <FormField data={item} key={index} removeField={remove} appendField={append} updateField={update} index={index} />;
             })}

@@ -8,7 +8,7 @@ import { styled } from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import RouteHeader from 'components/RouteHeader';
-import { Button, TextInput } from 'components/custom';
+import { Button, SelectInput, TextInput } from 'components/custom';
 import { CiTrash } from 'react-icons/ci';
 import { TfiCheck } from 'react-icons/tfi';
 import { GoArrowLeft } from 'react-icons/go';
@@ -21,6 +21,9 @@ import SelectData from '../component/SelectData';
 import SelectBranches from '../component/SelectBranches';
 import SelectRooms from '../component/SelectRooms';
 import SelectStaffs from '../component/SelectStaffs';
+import SelectPolicy from '../component/SelectPolicy';
+import ChooseData from '../component/ChooseData';
+import SelectPrice from '../component/SelectPrice';
 const initial = {
    name: '',
    category: [],
@@ -28,7 +31,7 @@ const initial = {
    branches: [],
    rooms: [],
    service_options: [],
-   booking_limit_type: '',
+   booking_limit_type: 'unlimited',
    duration: '',
    duration_measure: '',
    buffer_duration: '',
@@ -43,7 +46,7 @@ const initial = {
       name: '',
       description: '',
       terms_of_service: '',
-      must_check: true,
+      must_check: false,
       cancellation: '',
       reschedule: '',
    },
@@ -52,10 +55,41 @@ const initial = {
       description: '',
       fields: [],
    },
-   price: '',
-   booking_request: '',
-   type: '',
+   price: {
+      price: 0,
+      type: 'fixed',
+      price_option_type: 'custom',
+      price_option_label: '',
+      price_options: [],
+   },
+   booking_request: 'auto',
+   type: 'appointment',
 };
+const limitTypeOptions = Object.freeze([
+   { value: 'limited', label: 'limited' },
+   { value: 'unlimited', label: 'unlimited' },
+]);
+const bookingRequestOptions = Object.freeze([
+   { value: 'auto', label: 'auto' },
+   { value: 'manual', label: 'manual' },
+]);
+const slotTimeTypeOptions = Object.freeze([
+   { value: 'based_duration', label: 'based_duration' },
+   { value: 'custom_interval', label: 'custom_interval' },
+]);
+const durationMeasureOptions = Object.freeze([
+   { value: 'min', label: 'min' },
+   { value: 'hour', label: 'hour' },
+   { value: 'day', label: 'day' },
+]);
+const typeOptions = Object.freeze([
+   { value: 'appointment', label: 'appointment' },
+   { value: 'event', label: 'event' },
+   { value: 'course', label: 'course' },
+   { value: 'rental', label: 'rental' },
+   { value: 'class', label: 'class' },
+   { value: 'other', label: 'other' },
+]);
 
 const Action = () => {
    const navigate = useNavigate();
@@ -150,26 +184,126 @@ const Action = () => {
          <div className="parent">
             <div className="main_sectors">
                <CollapseBox title="Үйлчилгээний төрөл" text={service?.type}>
-                  <ServiceType control={control}></ServiceType>
+                  {/* <ServiceType control={control}></ServiceType> */}
+                  <ChooseData name="type" control={control} optionsData={typeOptions} />
                </CollapseBox>
-               <CollapseBox title="Үйлчилгээний дэлгэрэнгүй" isCollapsed={true} padding="24px">
-                  <TextInput
-                     name="name"
-                     label="Нэр"
+               <CollapseBox title="Booking limit type" text={service?.booking_limit_type}>
+                  <ChooseData name="booking_limit_type" control={control} optionsData={limitTypeOptions} />
+               </CollapseBox>
+               <CollapseBox title="Booking request" text={service?.booking_request}>
+                  <ChooseData name="booking_request" control={control} optionsData={bookingRequestOptions} />
+               </CollapseBox>
+               <CollapseBox title="Үйлчилгээний дэлгэрэнгүй" isCollapsed={true}>
+                  <WrapperBox padding="24px">
+                     <TextInput
+                        name="name"
+                        label="Нэр"
+                        control={control}
+                        rules={{ required: 'Үйлчилгээний нэр оруулна уу' }}
+                        placeholder="Нэр"
+                     />
+                     <ImagesAction state={service} setValue={setValue} onChange={setValue} />
+                     <div className="half">
+                        <div className="half-item">
+                           <TextInput
+                              name="duration"
+                              type="number"
+                              label="Duration"
+                              control={control}
+                              rules={{ required: 'Duration' }}
+                              placeholder="Duration..."
+                              className="first"
+                           />
+                           <SelectInput
+                              control={control}
+                              name="duration_measure"
+                              options={durationMeasureOptions}
+                              label="Duration_measure"
+                              rules={{ required: 'Duration_measure сонгоно уу' }}
+                              className="second"
+                           />
+                        </div>
+                     </div>
+                     {service?.booking_limit_type === 'unlimited' && (
+                        <div className="half">
+                           <div className="half-item">
+                              <TextInput
+                                 name="custom_interval_duration"
+                                 type="number"
+                                 label="Custom_interval_duration"
+                                 control={control}
+                                 rules={{ required: 'Custom_interval_duration' }}
+                                 placeholder="Custom_interval_duration..."
+                                 className="first"
+                              />
+                              <SelectInput
+                                 control={control}
+                                 name="interval_measure"
+                                 options={durationMeasureOptions}
+                                 label="Interval_measure"
+                                 rules={{ required: 'Interval_measure сонгоно уу' }}
+                                 className="second"
+                              />
+                           </div>
+                        </div>
+                     )}
+
+                     <div className="half">
+                        <div className="half-item">
+                           <TextInput
+                              name="buffer_duration"
+                              type="number"
+                              label="Buffer_duration"
+                              control={control}
+                              rules={{ required: 'Buffer_duration' }}
+                              placeholder="Buffer_duration..."
+                              className="first"
+                           />
+                           <SelectInput
+                              control={control}
+                              name="buffer_duration_measure"
+                              options={durationMeasureOptions}
+                              label="Buffer_duration_measure"
+                              rules={{ required: 'Buffer_duration_measure сонгоно уу' }}
+                              className="second"
+                           />
+                        </div>
+                     </div>
+                  </WrapperBox>
+                  <WrapperBox>
+                     <TextInput
+                        name="available_slots"
+                        type="number"
+                        label="Available_slots"
+                        control={control}
+                        rules={{ required: 'Available_slots' }}
+                        placeholder="Available_slots..."
+                     />
+                  </WrapperBox>
+                  <ChooseData
+                     name="slot_time_type"
                      control={control}
-                     rules={{ required: 'Үйлчилгээний нэр оруулна уу' }}
-                     placeholder="Нэр"
+                     optionsData={slotTimeTypeOptions}
+                     title="Slot_time_type"
+                     padding="0px"
                   />
-                  <ImagesAction state={service} setValue={setValue} onChange={setValue} />
                </CollapseBox>
                <CollapseBox title="Салбар, Өрөө" isCollapsed={true} padding="24px">
                   <SelectBranches control={control} name="branches" />
                   <SelectRooms control={control} name="rooms" branches={service?.branches} />
                </CollapseBox>
-               <CollapseBox title="Ажилтан" isCollapsed={true} >
+               <CollapseBox title="Үнэ" isCollapsed={true} padding="24px">
+                  <SelectPrice control={control} name="price" />
+               </CollapseBox>
+               <CollapseBox title="Ажилтан" isCollapsed={true}>
                   <SelectStaffs control={control} name="staffs" />
                </CollapseBox>
-               <SelectForm name="booking_form" data={service?.booking_form} setValue={setValue} />
+               <CollapseBox title="Форм" isCollapsed={true}>
+                  <SelectForm name="booking_form" data={service?.booking_form} setValue={setValue} />
+               </CollapseBox>
+               <CollapseBox title="Policy" isCollapsed={true}>
+                  <SelectPolicy name="policy" data={service?.policy} setValue={setValue} />
+               </CollapseBox>
             </div>
             <div className="right_sector"></div>
          </div>
@@ -195,6 +329,21 @@ const StyledServiceAction = styled.div`
          display: flex;
          flex-direction: column;
          gap: ${(props) => props.theme.cardsGap}px;
+         .half {
+            display: flex;
+            width: 70%;
+            .half-item {
+               gap: 20px;
+               display: flex;
+               width: 100%;
+               .first {
+                  width: 60%;
+               }
+               .second {
+                  width: 40%;
+               }
+            }
+         }
       }
       .right_sector {
          grid-column: span 4 / auto;
