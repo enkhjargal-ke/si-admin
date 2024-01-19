@@ -3,17 +3,17 @@ import * as Accordion from '@radix-ui/react-accordion';
 import styled, { keyframes } from 'styled-components';
 import { ChevronDownArrow } from './assets/svgs';
 
-const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false }) => {
+const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false, ...rest }) => {
    const rootProps = onValueChange ? { value: value, onValueChange: onValueChange } : {};
 
    return (
       <AccordionRoot
          width={width}
          withborder={withBorder ? withBorder?.toString() : ``}
-         type="single"
          defaultValue={`value-${defaultValue}`}
          collapsible
          {...rootProps}
+         {...rest}
       >
          {opions?.map((item, index) => {
             return (
@@ -83,14 +83,14 @@ const StyledContent = styled(Accordion.Content)`
 `;
 
 const StyledTrigger = styled(Accordion.Trigger)`
-   font-family: inherit;
-   padding: 15px 20px;
+   padding: 16px 20px;
    //    height: 45px;
    flex: 1;
    display: flex;
    align-items: center;
    justify-content: space-between;
    font-size: ${(props) => props.theme.fs2};
+   font-weight: ${(props) => props.theme.fontSemiBold};
    line-height: 1;
    color: ${(props) => props.theme.textColor};
    background-color: ${(props) => props.theme.boxBackground};
@@ -99,7 +99,11 @@ const StyledTrigger = styled(Accordion.Trigger)`
    &[data-state='open'] > .AccordionChevron {
       transform: rotate(180deg);
    }
+ 
    &:hover {
+      background-color: ${(props) => props.theme.bgHover};
+   }
+   &:focus-within {
       background-color: ${(props) => props.theme.bgHover};
    }
 `;
@@ -134,6 +138,7 @@ const AccordionItem = styled(Accordion.Item)`
    &:focus-within {
       position: relative;
       z-index: 1;
+      // box-shadow: 0px 1px 0px 1px ${(props) => props.theme.mainColor};
    }
 `;
 
