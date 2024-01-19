@@ -24,6 +24,7 @@ import SelectStaffs from '../component/SelectStaffs';
 import SelectPolicy from '../component/SelectPolicy';
 import ChooseData from '../component/ChooseData';
 import SelectPrice from '../component/SelectPrice';
+import ServiceOptions from '../component/ServiceOptions';
 const initial = {
    name: '',
    category: [],
@@ -184,11 +185,13 @@ const Action = () => {
          <div className="parent">
             <div className="main_sectors">
                <CollapseBox title="Үйлчилгээний төрөл" text={service?.type}>
-                  {/* <ServiceType control={control}></ServiceType> */}
                   <ChooseData name="type" control={control} optionsData={typeOptions} />
                </CollapseBox>
                <CollapseBox title="Booking limit type" text={service?.booking_limit_type}>
                   <ChooseData name="booking_limit_type" control={control} optionsData={limitTypeOptions} />
+               </CollapseBox>
+               <CollapseBox title="Service Options" isCollapsed={true}>
+                  <ServiceOptions control={control} name="service_options" />
                </CollapseBox>
                <CollapseBox title="Booking request" text={service?.booking_request}>
                   <ChooseData name="booking_request" control={control} optionsData={bookingRequestOptions} />

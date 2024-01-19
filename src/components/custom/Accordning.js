@@ -30,8 +30,9 @@ const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, wi
 const AccordionTrigger = React.forwardRef(({ children, ...props }, forwardedRef) => (
    <StyledHeader>
       <StyledTrigger {...props} ref={forwardedRef}>
-         {children}
          <StyledChevron aria-hidden className="AccordionChevron" />
+
+         {children}
       </StyledTrigger>
    </StyledHeader>
 ));
@@ -56,12 +57,13 @@ const slideUp = keyframes`
 `;
 
 const StyledContentText = styled.div`
-   padding: 15px 20px;
+   padding: 18px 53px;
 `;
 
 const StyledChevron = styled(ChevronDownArrow)`
    color: ${(props) => props.theme.lightTextColor};
    transition: transform 300ms cubic-bezier(0.87, 0, 0.13, 1);
+   transform: rotate(-90deg);
 `;
 const StyledHeader = styled(Accordion.Header)`
    display: flex;
@@ -72,7 +74,6 @@ const StyledContent = styled(Accordion.Content)`
    font-size: ${(props) => props.theme.fs};
    color: ${(props) => props.theme.textColor};
    background-color: ${(props) => props.theme.bgHover};
-
    &[data-state='open'] {
       animation: ${slideDown} 250ms cubic-bezier(0.87, 0, 0.13, 1);
       border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
@@ -88,7 +89,8 @@ const StyledTrigger = styled(Accordion.Trigger)`
    flex: 1;
    display: flex;
    align-items: center;
-   justify-content: space-between;
+   gap:18px;
+   // justify-content: space-between;
    font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
    line-height: 1;
@@ -97,9 +99,8 @@ const StyledTrigger = styled(Accordion.Trigger)`
    border-radius: 0px;
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    &[data-state='open'] > .AccordionChevron {
-      transform: rotate(180deg);
+      transform: rotate(0deg);
    }
- 
    &:hover {
       background-color: ${(props) => props.theme.bgHover};
    }
