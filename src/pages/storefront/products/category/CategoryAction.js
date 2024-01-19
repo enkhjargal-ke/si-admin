@@ -211,7 +211,7 @@ export default CategoryAction;
 export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
    return (
       headNav?.length > 0 && (
-         <StyledHeader className="path_header" withSelect={withSelect}>
+         <StyledHeader className="path_header" withselect={withSelect}>
             {headNav?.map((item, index) => {
                return (
                   <React.Fragment key={index}>
@@ -257,7 +257,7 @@ const StyledHeader = styled.div`
       opacity: 0.5;
    }
    ${(props) =>
-      props.withSelect
+      props.withselect
          ? `
       border-bottom:1px solid ${props.theme.borderColor};
       background-color:${props.theme.bgHover};

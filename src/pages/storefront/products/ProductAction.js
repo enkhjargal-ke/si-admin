@@ -183,7 +183,7 @@ const ProductAction = () => {
                         <TextInput
                            control={control}
                            name="sku"
-                           rules={{ required: "SKU - код оруулна уу" }}
+                           rules={{ required: 'SKU - код оруулна уу' }}
                            label="SKU"
                            placeholder="SKU"
                            // tooltip={

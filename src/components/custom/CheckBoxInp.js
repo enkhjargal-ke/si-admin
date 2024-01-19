@@ -14,7 +14,6 @@ const Checkbox = ({ label, checked, onChange, size = 'md', tooltip, disabled = f
                <LoadingIcon />
             ) : (
                <CheckboxIndicator size={size}>
-                  {' '}
                   <Checksvg />
                </CheckboxIndicator>
             )}
