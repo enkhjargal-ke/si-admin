@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useLayoutEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import 'dayjs/locale/mn';
+// import 'dayjs/locale/mn';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'utils/config/themeSettings';
 import { Toaster } from 'sonner';
