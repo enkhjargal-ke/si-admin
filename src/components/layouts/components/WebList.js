@@ -10,8 +10,10 @@ const WebList = ({ data, selected, navigate }) => {
 
    return (
       <StyledWebList>
-         <div className="header" >
-            <span className='new' onClick={() => Actions(`/?create=true`)}><IoAdd /> Шинээр үүсгэх</span> 
+         <div className="header">
+            <span className="new" onClick={() => Actions(`/?create=true`)}>
+               <IoAdd /> Шинээр үүсгэх
+            </span>
          </div>
          <div className="weblist">
             {data?.map((item, i) => {
@@ -22,7 +24,14 @@ const WebList = ({ data, selected, navigate }) => {
                      className={`items ${item.id === selected.id ? `active` : ``}`}
                   >
                      <div className="image">
-                        <img src={item.renderData?.mainconfig?.thumbnail ?? window?.location?.origin + '/img/landing_placeholder.jpeg'} alt="logo" />
+                        <img
+                           src={
+                              item.renderData?.mainconfig?.thumbnail && item.renderData?.mainconfig?.thumbnail !== ''
+                                 ? item.renderData?.mainconfig?.thumbnail
+                                 : process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`
+                           }
+                           alt="logo"
+                        />
                      </div>
                      <div className="mainsector">
                         <div className="title">{item.name}</div>
@@ -39,8 +48,10 @@ const WebList = ({ data, selected, navigate }) => {
                );
             })}
          </div>
-         <div className="footer" >
-            <span onClick={() => Actions('/')} className='item'>Нүүр хуудас</span>
+         <div className="footer">
+            <span onClick={() => Actions('/')} className="item">
+               Нүүр хуудас
+            </span>
          </div>
       </StyledWebList>
    );
@@ -57,7 +68,7 @@ const StyledWebList = styled.div`
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      .new{
+      .new {
          cursor: pointer;
          display: flex;
          gap: 10px;
@@ -76,7 +87,7 @@ const StyledWebList = styled.div`
       text-align: center;
       padding: 15px 20px;
       border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
-      .item{
+      .item {
          cursor: pointer;
          &:hover {
             opacity: 0.7;
@@ -120,8 +131,8 @@ const StyledWebList = styled.div`
             aspect-ratio: 16 / 9;
             img {
                width: 100%;
-               height: auto;
-               object-fit: contain;
+               height: 100%;
+               object-fit: cover;
             }
          }
          &:hover {

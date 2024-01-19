@@ -129,6 +129,7 @@ export const GlobalStyles = createGlobalStyle`
         overflow: hidden;
         max-width:100%;
         width:100%;
+        line-height: normal;
     }
     .ant-input-affix-wrapper{
         padding: 10px 20px;

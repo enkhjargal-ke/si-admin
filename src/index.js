@@ -6,11 +6,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CookiesProvider } from 'react-cookie';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import ReactDOM from 'react-dom/client';
-import { CustomThemeContextProvider as ThemeProvider } from 'contexts/theme';
-import { ProvideAuth } from 'contexts/useAuth';
+import ThemeProvider from 'contexts/theme';
 import { Loading } from 'components/custom';
+import InitialWrapper from 'contexts/InitialWrapper';
 import StoreRoute from './utils/routes/components/MainRoutes';
-// import configJson from './utils/config/urlsConfig.json';
 
 window.urls = {
    builder: process.env.REACT_APP_URL_BUILDER,
@@ -19,6 +18,7 @@ window.urls = {
    notification: process.env.REACT_APP_URL_NOTIFICATION,
    mainservice: process.env.REACT_APP_URL_CONTENT,
    product: process.env.REACT_APP_URL_PRODUCT,
+   userservice: process.env.REACT_APP_URL_USERSERVICE,
 };
 
 export const queryClient = new QueryClient({
@@ -26,7 +26,6 @@ export const queryClient = new QueryClient({
       queries: {
          // staleTime: 12 * 60 * 60 * 1000, // 12h
          // cacheTime: 5000,
-         // networkMode: 'always',
          staleTime: 0,
          cacheTime: 0,
          refetchOnWindowFocus: false,
@@ -37,7 +36,7 @@ export const queryClient = new QueryClient({
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
-   <ProvideAuth>
+   <InitialWrapper>
       <CookiesProvider>
          <QueryClientProvider client={queryClient}>
             <BrowserRouter>
@@ -49,5 +48,5 @@ root.render(
             <ReactQueryDevtools position="bottom-right" initialIsOpen={false} />
          </QueryClientProvider>
       </CookiesProvider>
-   </ProvideAuth>
+   </InitialWrapper>
 );

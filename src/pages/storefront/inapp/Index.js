@@ -61,7 +61,7 @@ const Items = [
       cell: ({ getValue }) => getValue()?.slice(0, 10),
    },
    {
-      header: 'Төлөв',
+      header: 'Хуудас',
       accessorKey: 'pages',
       size: 120,
       cell: ({ getValue }) => {

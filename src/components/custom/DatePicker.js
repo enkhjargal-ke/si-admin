@@ -12,8 +12,9 @@ import { TextInputStyle } from './TextInput';
 
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
    const [isOpen, setIsOpen] = useState(false);
+
    return (
-      <TextInputStyle className={className} justinp={onlyInp ?? ``}>
+      <TextInputStyle className={className} justinp={onlyInp ? onlyInp?.toString() : ``}>
          <Label {...{ label, tooltip }} required={props?.rules?.required} />
          {props?.control ? (
             <Controller
@@ -61,7 +62,9 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   active={props?.value ? format(props?.value, 'yyyy-MM-dd') : undefined}
                   error={props?.error}
                >
-                  <span className="holder">{props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}</span> <Date />
+                  <span className="holder">{props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}</span>
+                  {/* <input value={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`} /> */}
+                  <Date />
                   <ErrorMessage error={props?.error} />
                </StyledTrigger>
             </Popover>

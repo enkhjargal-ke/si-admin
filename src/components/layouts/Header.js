@@ -2,8 +2,6 @@ import React from 'react';
 import { HeadTitle } from 'utils/elements/Styles';
 import { RiAddLine } from 'react-icons/ri';
 import styled from 'styled-components';
-// import theme from "contexts/theme"
-// import { useThemeCtx } from 'contexts/theme';
 import { Skeleton, Button } from 'components/custom';
 // import { FaSun, FaMoon } from 'react-icons/fa';
 

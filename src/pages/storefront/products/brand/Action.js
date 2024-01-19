@@ -3,7 +3,7 @@ import { slugify } from 'utils/Slugify';
 import { useForm } from 'react-hook-form';
 import request, { useReFetch } from 'utils/request';
 import { useMutation } from '@tanstack/react-query';
-import { TextInput, Button } from 'components/custom';
+import { TextInput, Button, TagActive } from 'components/custom';
 import { actionTypes } from 'utils/config/enums';
 import styled from 'styled-components';
 import ImagesAction from '../container/ImagesAction';
@@ -45,7 +45,7 @@ const Action = ({ selected, handle }) => {
          // onSubmit={handleSubmit(onSubmit)}
          onSubmit={(e) => {
             e.stopPropagation();
-            handleSubmit(data=>mutate(data))(e);
+            handleSubmit((data) => mutate(data))(e);
          }}
       >
          <TextInput
@@ -56,7 +56,16 @@ const Action = ({ selected, handle }) => {
             placeholder="Брэндийн нэр"
             label="Брэндийн нэр"
          />
-         <div className="slugify">Зам: {brand.slug}</div>
+
+         <div className="slugify">
+            <span className="text_value">
+               Холбоос (slug):{' '}
+               <TagActive className="custom" isActive={brand.slug}>
+                  {brand.slug}
+               </TagActive>
+            </span>
+         </div>
+
          <ImagesAction state={brand} setValue={setValue} onChange={setValue} />
          <div className="button_par">
             <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
@@ -70,11 +79,20 @@ const Action = ({ selected, handle }) => {
 export default Action;
 
 const StyledAction = styled.form`
-   padding:25px 30px;
+   padding: 25px 30px;
    .slugify {
-      margin-bottom: 25px;
+      padding-bottom: 55px;
       color: ${(props) => props.theme.lightTextColor};
       font-weight: ${(props) => props.theme.fontSemiBold};
+      .text_value {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         font-size: ${(props) => props.theme.fs2};
+         .custom {
+            font-size: ${(props) => props.theme.fs};
+         }
+      }
    }
    .button_par {
       display: flex;

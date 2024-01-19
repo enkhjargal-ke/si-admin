@@ -51,7 +51,7 @@ const Button = forwardRef(({ children, disabled = false, fullradius, variant = '
 Button.displayName = 'Button';
 export default Button;
 
-const rotate = keyframes`
+export const rotate = keyframes`
   from {
     transform: rotate(0deg);
   }
@@ -181,7 +181,7 @@ const ButtonStyle = styled.div`
    }
 
    .btn-danger {
-      border-color: ${(props) => props.theme.borderColor} !important;
+      border-color: ${(props) => props.theme.dangerColor} !important;
       color: ${(props) => props.theme.dangerColor} !important;
       background-color: ${(props) => props.theme.boxBackground} !important;
       svg {

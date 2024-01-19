@@ -2,7 +2,6 @@ import React, { forwardRef } from 'react';
 import * as Select from '@radix-ui/react-select';
 import styled, { keyframes } from 'styled-components';
 import { DownArrow } from './custom/assets/svgs';
-import groupBy from 'utils/GroupBy';
 // import { CheckOnly } from './assets/svgs';
 // import { styled } from '@stitches/react';
 // import { violet, mauve, blackA } from '@radix-ui/colors';
@@ -11,7 +10,8 @@ import groupBy from 'utils/GroupBy';
 const SelectWithIcon = forwardRef(({ options, disabled, trigger, isGroup, ...props }, forwardRef) => {
    let isGroped = {};
    if (isGroup) {
-      isGroped = groupBy(options, 'group');
+      // isGroped = groupBy(options, 'group');
+      isGroped = Object.groupBy(options, ({ group }) => group);
    }
 
    return (
@@ -37,12 +37,12 @@ const SelectWithIcon = forwardRef(({ options, disabled, trigger, isGroup, ...pro
                </ScrollButtonStyles>
                <SelectViewport>
                   {isGroup
-                     ? isGroped.keys?.map((item, index) => {
+                     ? Object.keys(isGroped)?.map((item, index) => {
                           return (
                              <React.Fragment key={index}>
                                 <SelectSeparator />
                                 <Select.Group>
-                                   {isGroped?.group[item]?.map((el, ind) => {
+                                   {isGroped?.[item]?.map((el, ind) => {
                                       return (
                                          <SelectItem key={ind} disabled={el.disabled} value={el.value}>
                                             {el.label}

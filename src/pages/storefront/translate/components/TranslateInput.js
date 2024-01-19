@@ -17,8 +17,8 @@ const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => 
    return (
       <Container
          ref={boxref}
-         active={active}
-         value={props.value === '' || props.value === 'null' || !props.value ? null : props.value?.slice(0, 60)}
+         active={active ? active?.toString() : ''}
+         value={props.value === '' || props.value === 'null' || !props.value ? '' : props.value?.slice(0, 60)}
          pholder={props.pholder}
       >
          {mutateLoading && active && <Loading load={true} inside />}
@@ -44,7 +44,7 @@ export default TranslateInput;
 const Container = styled.div`
    position: relative;
    &::before {
-      content: '${(props) => props.value ?? props.pholder ?? ``}';
+      content: ${(props) => props.value ?? props.pholder ?? ``};
       position: absolute;
       top: 50%;
       left: 12px;
@@ -52,7 +52,7 @@ const Container = styled.div`
       white-space: nowrap;
       color: ${(props) => (props.value ? props.theme.textColor : props.theme.lightTextColor)};
       font-size: ${(props) => props.theme.fs};
-      opacity: ${(props) => (props.value ? `1` : ` 0.4`)};
+      opacity: ${(props) => (props.value ? `1` : `0.1`)};
       overflow: hidden;
       width: 90%;
       max-width: 90%;
@@ -63,6 +63,7 @@ const Container = styled.div`
       align-items: center;
       cursor: text;
    }
+
    .action_parent {
       height: 0px;
       opacity: 0;
@@ -99,7 +100,7 @@ const Container = styled.div`
    }
 `;
 
-export const TextInput = ({ active, pholder, value, onChange }) => {
+export const TextInput = ({ active, value, onChange }) => {
    const inpref = useRef();
 
    useMemo(() => {
@@ -119,7 +120,7 @@ export const TextInput = ({ active, pholder, value, onChange }) => {
          onChange={(e) => onChange(e.target.value)}
          datastate={active ? `active` : ``}
          rows="1"
-         placeholder={pholder ?? ''}
+         placeholder={process.env.PUBLIC_URL + `/img/placeholder.jpeg` ?? ''}
       />
    );
 };
@@ -170,11 +171,7 @@ export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) => {
    return (
       <StyledImage padding={padding}>
          {mutateLoading && <Loading load={true} inside />}
-         <img
-            onClick={() => setMediaOpen(true)}
-            src={url && url !== '' ? url : window?.location?.origin + `/img/placeholder.jpeg`}
-            alt="url"
-         />
+         <img onClick={() => setMediaOpen(true)} src={url && url !== '' ? url : process.env.PUBLIC_URL + `/img/placeholder.jpeg`} alt="url" />
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </StyledImage>
    );

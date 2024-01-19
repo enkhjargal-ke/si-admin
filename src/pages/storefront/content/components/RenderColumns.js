@@ -13,10 +13,10 @@ export const RenderText = (item) => {
 export const RenderImage = (image) => {
    return (
       <Container url={image?.url}>
-         <img className="hover_img" src={image?.url ?? window?.location?.origin + `/img/placeholder.jpeg`} alt={image?.alt ?? 'i'} />
-         <div className="zoom_image">
+         <img className="hover_img" src={image?.url ?? process.env.PUBLIC_URL + `/img/placeholder.jpeg`} alt={image?.alt ?? 'i'} />
+         {/* <div className="zoom_image">
             <img src={image?.url ?? window?.location?.origin + `/img/placeholder.jpeg`} alt={image?.alt ?? 'i'} />
-         </div>
+         </div> */}
       </Container>
    );
 };
@@ -27,18 +27,18 @@ const Container = styled.div`
    position: relative;
    border-radius: 50%;
    ${(props) => (props.url ? `` : `padding:0px;`)}
-   .zoom_image {
-      border-radius: 50%;
-      transition: all 0.12s ease;
-      width: 60px;
-      height: 60px;
-      position: absolute;
-      top: 0%;
-      left: 50%;
-      transform: translate(-50%, -100%) scale(0);
-      z-index: 1000;
-      opacity: 1;
-   }
+   // .zoom_image {
+   //    border-radius: 50%;
+   //    transition: all 0.12s ease;
+   //    width: 60px;
+   //    height: 60px;
+   //    position: absolute;
+   //    top: 0%;
+   //    left: 50%;
+   //    transform: translate(-50%, -100%) scale(0);
+   //    z-index: 1000;
+   //    opacity: 1;
+   // }
    img {
       ${(props) => (props.url ? `border-radius:50%;` : `opacity:0.6;`)}
       width:100%;

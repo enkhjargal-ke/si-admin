@@ -2,11 +2,11 @@ import React from 'react';
 import './svg.css'
 import styled from 'styled-components';
 
-const CheckboxIcon = () => {
+const CheckboxIcon = ({className}) => {
    return (
       <StyledSvg>
          <svg
-            className='checksvg'
+            className={`checksvg ${className}`}
             width="35px"
             height="35px"
             viewBox="0 0 133 133"

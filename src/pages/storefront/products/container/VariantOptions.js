@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Variant } from 'components/svgs/advanced';
 // import { v4 as uuidv4 } from 'uuid';
 import { CardTitle } from '../ProductAction';
-import { StyledTrigger } from 'components/custom/SelectWithSearch';
 import { StyledAction } from '../component/Styles';
 import { MdOutlineInvertColors } from 'react-icons/md';
 import { GoTrash } from 'react-icons/go';
@@ -136,7 +135,7 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                         <div onClick={() => setAction({ isOpen: true, type: 'edit', data: el })} className="choices one_line">
                            {el.values?.map((item, ind) => (
                               <div key={ind} className="choice_item">
-                                 {el.type === 'color' && <Color colorCodes={el.colorCodes[item] ? `#${el.colorCodes[item]}` : `#FFF`} />}
+                                 {el.type === 'color' && <Color colorcodes={el.colorCodes[item] ? `#${el.colorCodes[item]}` : `#FFF`} />}
                                  {item}
                                  {el.values.length - 1 === ind ? `` : `,`}
                               </div>
@@ -450,7 +449,7 @@ const Color = styled.div`
    width: 17px;
    height: 17px;
    border-radius: 50%;
-   background-color: ${(props) => props.colorCodes};
+   background-color: ${(props) => props.colorcodes};
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
 `;
 
@@ -652,7 +651,7 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                         key={ind}
                      >
                         {filtered.type === 'color' ? (
-                           <Color colorCodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} />
+                           <Color colorcodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} />
                         ) : (
                            ``
                         )}{' '}
@@ -835,9 +834,31 @@ export const StyledFields = styled.div`
    }
 `;
 
-const StyledTrig = styled(StyledTrigger)`
-   padding:-top:12px;
-   paddin-bottom:12px;
+const StyledTrig = styled.button`
+   width: 100%;
+   background-color: ${(props) => props.theme.boxBackground};
+   border: 1px solid ${(props) => props.theme.borderColor};
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+   padding: 12px 14px;
+   .svgs {
+      display: flex;
+      svg {
+         font-size: 17px;
+      }
+   }
+   svg {
+      color: ${(props) => props.theme.mainColor};
+      font-size: 9px;
+   }
+   .text {
+      margin-right: auto;
+      font-size: ${(props) => props.theme.fs};
+      color: ${(props) => props.theme.textColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
+   }
 `;
 
 export const StyledList = styled.div`

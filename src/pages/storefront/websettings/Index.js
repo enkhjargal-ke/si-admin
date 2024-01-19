@@ -21,7 +21,7 @@ const Index = (props) => {
    const [modalOpen, setModalOpen] = useState(initalModal);
    const { storeid } = useParams();
    const { isLoading, isSuccess, data = {} } = getWeb({ storeid: storeid });
-   const [current, setCurrent] = useState('mainconfig');
+   const [current, setCurrent] = useState('mainconfig'); //mainconfig
 
    // console.log(data)
    // font deer link oruulah
@@ -29,7 +29,7 @@ const Index = (props) => {
 
    const handle = (isOpen, type, data) => {
       setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
-   }
+   };
 
    return (
       <Container>
@@ -106,7 +106,7 @@ const Items = {
                accessorKey: 'value',
                cell: ({ row }) => {
                   return (
-                     <StyledCoolor bgColor={row?.original?.value}>
+                     <StyledCoolor bgcolor={row?.original?.value}>
                         <div className="color" /> {row?.original?.value}
                      </StyledCoolor>
                   );
@@ -154,7 +154,7 @@ const StyledCoolor = styled.div`
    .color {
       width: 20px;
       height: 20px;
-      background-color: ${(props) => props?.bgColor ?? '#000'};
+      background-color: ${(props) => props.bgcolor ?? '#000'};
       border-radius: 50%;
    }
 `;
@@ -256,7 +256,7 @@ const items = [
       key: 'font',
    },
    {
-      label: 'Вэбийн нэмэлт сан',
+      label: 'Вебийн нэмэлт сан',
       key: 'resource',
    },
    {

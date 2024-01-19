@@ -1,23 +1,28 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
-import { Table } from 'components/custom';
+import { Table, Dialog } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
+import DeleteContent from 'components/DeleteContent';
 import { CommaPrice } from 'utils/CellRenders';
 import { ProductAdd } from 'components/svgs/advanced';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+import messageAlert from 'utils/MessageAlert';
 import styled from 'styled-components';
+// import UseBardAi from 'components/UseBardAi';
 
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
 // const formatter = Intl.DateTimeFormat('mn')
 
 const Products = ({ name }) => {
+   const [confirm, setConfirm] = useState({ isOpen: false, id: '' });
    const [pagination, setPagination] = useState(defaultpag);
-   const { data, isLoading } = useQuery({
+
+   const { data, isLoading, refetch } = useQuery({
       queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex])], //JSON.stringify(pagination)
       queryFn: () =>
          request({
@@ -30,9 +35,27 @@ const Products = ({ name }) => {
          setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
       },
    });
+
+   const { mutate, isLoading: updateLoad } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.product,
+            method: 'delete',
+            url: `product/${body.id}`,
+         }),
+      onSuccess: () => {
+         refetch();
+         messageAlert('Хүсэлт амжилттай');
+         setConfirm({ isOpen: false, id: '' });
+      },
+   });
    const navigate = useNavigate();
 
-   const handle = (_, __, data) => {
+   const handle = (isOpen, type, data) => {
+      if (type === 'delete') {
+         setConfirm({ isOpen: isOpen, id: data.id });
+         return;
+      }
       navigate(`${data.id}`);
    };
 
@@ -48,6 +71,7 @@ const Products = ({ name }) => {
             />
          ) : (
             <Table
+               hideHead
                action={handle}
                loading={isLoading}
                columns={columnDef}
@@ -57,6 +81,13 @@ const Products = ({ name }) => {
                setPagination={setPagination}
             />
          )}
+         <Dialog open={confirm.isOpen} onCancel={(e) => setConfirm((prev) => ({ ...prev, isOpen: e }))}>
+            <DeleteContent
+               handle={() => mutate({ id: confirm.id })}
+               modal={(e) => setConfirm({ id: '', isOpen: e })}
+               isLoading={updateLoad}
+            />
+         </Dialog>
       </>
    );
 };

@@ -3,17 +3,26 @@ import { Root, Indicator } from '@radix-ui/react-checkbox';
 import styled, { keyframes } from 'styled-components';
 import { TooltipWithTrigger } from 'components/custom';
 import Checksvg from './utils/CheckboxIcon';
+import LoadingIcon from './form/LoadingIcon';
 
-const Checkbox = ({ label, checked, onChange, size = 'md', tooltip }) => {
+const Checkbox = ({ label, checked, onChange, size = 'md', tooltip, disabled = false, isLoading }) => {
    const id = useId();
    return (
       <StyledCheck>
-         <CheckboxRoot checked={checked ?? false} onCheckedChange={e=>onChange?.(e)} id={id} size={size}>
-            <CheckboxIndicator size={size}>
-               <Checksvg />
-            </CheckboxIndicator>
+         <CheckboxRoot disabled={disabled} checked={checked ?? false} onCheckedChange={(e) => onChange?.(e)} id={id} size={size}>
+            {isLoading ? (
+               <LoadingIcon />
+            ) : (
+               <CheckboxIndicator size={size}>
+                  <Checksvg />
+               </CheckboxIndicator>
+            )}
          </CheckboxRoot>
-         {label && <LabelStyle htmlFor={id}>{label ?? ``} { tooltip && <TooltipWithTrigger content={tooltip} className="toooltipv2" />}</LabelStyle>}
+         {label && (
+            <LabelStyle htmlFor={id}>
+               {label ?? ``} {tooltip && <TooltipWithTrigger content={tooltip} className="toooltipv2" />}
+            </LabelStyle>
+         )}
       </StyledCheck>
    );
 };
@@ -38,7 +47,7 @@ const CheckboxRoot = styled(Root)`
    &:hover {
       background-color: ${(props) => props.theme.bgHover};
    }
-   position:relative;
+   position: relative;
 
    ${(props) =>
       props.size === 'md'
@@ -67,7 +76,6 @@ const CheckboxIndicator = styled(Indicator)`
    &[data-state='unchecked'] {
       animation: ${contentShow2} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
-   
    svg {
       position: absolute;
       left: 50%;
@@ -90,7 +98,7 @@ const LabelStyle = styled.label`
    font-weight: ${(props) => props.theme.fontSemiBold};
    user-select: none;
    cursor: pointer;
-   display:flex;
-   align-items:center;
-   gap:10px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
 `;

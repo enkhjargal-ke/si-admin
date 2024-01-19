@@ -1,11 +1,10 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Outlet } from 'react-router-dom';
-import { setDate } from 'contexts/useAuth';
+import { setDate, useFrame } from 'utils/hooks/useZustand';
 import { useCookies } from 'react-cookie';
 import messageAlert from 'utils/MessageAlert';
 import { useCheckPlan } from 'pages/general/components/useQueryFn';
-// import TopNav from './TopNav';
 const TopNav = React.lazy(() => import('./TopNav'));
 const LeftMenu = React.lazy(() => import('components/layouts/LeftMenu'));
 // import { getWeb } from 'pages/general/components/useQueryFn';
@@ -13,11 +12,11 @@ import { LoadWithSkeleton } from 'components/custom';
 import styled from 'styled-components';
 // import { AppWrapperStyle } from 'miscs/elements/Styles'
 
-const Wrapper = ({ data, mainPath }) => {
+const Wrapper = ({ data }) => {
+   const { isFrame } = useFrame();
    const [fullpage, setFullpage] = useState({ menuHide: false, sectorFull: false });
-   const isMain = mainPath === 'webspaces';
    const { storeid, translateid } = useParams();
-   const [, setCookie, removeCookie] = useCookies(['webid']);
+   const [, setCookie, removeCookie] = useCookies(['webid', 'defaultLang']);
    // const { webData, isLoading:statusLoad } = getWeb({ storeid })
    const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid });
 
@@ -39,6 +38,7 @@ const Wrapper = ({ data, mainPath }) => {
          });
       } else {
          removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
+         removeCookie('defaultLang', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
       }
    }, [storeid]);
 
@@ -55,19 +55,21 @@ const Wrapper = ({ data, mainPath }) => {
    }
 
    const temp = storeid && !fullpage.sectorFull;
+
+   // main path ntr iig zasaad zustand aar hii
    return (
-      <AppWrapperStyle storeid={temp ? temp?.toString() : ``} main={isMain ? isMain.toString() : ''}>
+      <AppWrapperStyle storeid={temp ? 'true' : ``} main={!isFrame ? 'true' : ''}>
          <div className="container_main">
             <Suspense fallback={<LoadWithSkeleton type="withtoptmenu" load={true} />}>
                {!storeid && <TopNav />}
                <div className="main_parent">
                   {/* <LoadWithSkeleton type="withlefttmenu" load={true} /> */}
                   <Suspense fallback={<LoadWithSkeleton type="withlefttmenu" load={true} />}>
-                     {storeid && isMain && <LeftMenu menuData={data} hideMenu={fullpage.menuHide} />}
+                     {storeid && !isFrame && <LeftMenu menuData={data} hideMenu={fullpage.menuHide} />}
                      <div className={`main_sector`}>
                         <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
-                           <Outlet context={{ mainPath: mainPath, setHideMenu: setFullpage }} />
-                           {/* <Outlet context={[mainPath]} /> */}
+                           {/* <Outlet context={{  setHideMenu: setFullpage }} /> */}
+                           <Outlet />
                         </Suspense>
                      </div>
                   </Suspense>
@@ -112,15 +114,3 @@ const AppWrapperStyle = styled.div`
       }
    }
 `;
-
-// {
-//    name : "asd defname"
-//    trans: {
-//       "mn": {
-//          "name": "asd defname"
-//       },
-//       "en": {
-//          "name": "en_name"
-//       }
-//    }
-// }

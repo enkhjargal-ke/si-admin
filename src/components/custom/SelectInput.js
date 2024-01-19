@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import Select from 'react-select';
-import CreatableSelect from 'react-select/creatable';
+// import CreatableSelect from 'react-select/creatable';
 import { styled } from 'styled-components';
 import { TextInputStyle } from './TextInput';
 import { Label, ErrorMessage } from 'components/custom';
@@ -28,27 +28,27 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
       getOptionLabel: (option) => option[s_label],
       getOptionValue: (option) => option[s_value],
       width: width,
+      // menuIsOpen:true,
+      onInputChange: props.onInputChange ?? undefined,
       components: props.components,
+
       // zowhon onCreateOption baigaa ued
-      onCreateOption: props.onCreateOption,
-      getNewOptionData: (_, optionLabel) => ({ key: optionLabel }), // zowhon onCreateOption baigaa ued
-      formatCreateLabel: (inputVal) => `${inputVal} - Нэмэх`, // zowhon onCreateOption baigaa ued
+      // onCreateOption: props.onCreateOption,
+      // getNewOptionData: (_, optionLabel) => ({ key: optionLabel }), // zowhon onCreateOption baigaa ued
+      // formatCreateLabel: (inputVal) => `${inputVal} - Нэмэх`, // zowhon onCreateOption baigaa ued
    };
 
-   function Action(value, onChange, danger) {
+   function Action(value, danger) {
       return {
          value: props.isMulti
             ? props.options?.filter((c) => value?.includes(c[s_value]))
             : props.options?.find((c) => c[s_value] === value),
-         onChange: (val) => {
-            props.isMulti ? onChange?.(val.map((c) => c[s_value])) : onChange?.(val?.[s_value] ?? null);
-         },
          danger: danger ? true : false,
       };
    }
 
    return (
-      <TextInputStyle className={props.className} justinp={props.onlyInp ?? ``}>
+      <TextInputStyle className={props.className} justinp={props.onlyInp ? props.onlyInp?.toString() : ``}>
          <Label {...{ label, tooltip }} required={props?.rules?.required} />
          {props?.control ? (
             <Controller
@@ -61,7 +61,12 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
                         <StyledSelect
                            {...selectprops}
                            {...field}
-                           {...Action(field.value, field.onChange, fieldState?.error)}
+                           {...Action(field.value, fieldState?.error)}
+                           onChange={(val) =>
+                              props.isMulti
+                                 ? (field.onChange?.(val.map((c) => c[s_value])), props.onChange?.(val))
+                                 : field.onChange?.(val?.[s_value], props.onChange?.(val)) ?? null
+                           }
                            ref={field.ref}
                         />
                         <ErrorMessage error={fieldState?.error} />
@@ -71,7 +76,15 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
             />
          ) : (
             <>
-               <StyledSelect {...selectprops} {...props} {...Action(props.value, props.onChange, props?.error)} ref={ref} />
+               <StyledSelect
+                  {...selectprops}
+                  {...props}
+                  onChange={(val) =>
+                     props.isMulti ? props.onChange?.(val.map((c) => c[s_value])) : props.onChange?.(val?.[s_value] ?? null)
+                  }
+                  {...Action(props.value, props?.error)}
+                  ref={ref}
+               />
                <ErrorMessage error={props?.error} />
             </>
          )}
@@ -82,9 +95,10 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
 SelectInput.displayName = 'SelectInput';
 export default SelectInput;
 
-const WithForward = forwardRef((props, ref) =>
-   props.onCreateOption ? <CreatableSelect {...props} ref={ref} /> : <Select {...props} ref={ref} />
-);
+const WithForward = forwardRef((props, ref) => (
+   // props.onCreateOption ? <CreatableSelect {...props} ref={ref} /> :
+   <Select {...props} ref={ref} />
+));
 WithForward.displayName = 'WithForward';
 
 const StyledSelect = styled(WithForward)`

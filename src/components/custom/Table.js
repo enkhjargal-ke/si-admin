@@ -108,7 +108,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
 
    return (
       <Container
-         hidehead={props.hideHead}
+         hidehead={props.hideHead?.toString()}
          isscroll={isScroll ? isScroll?.toString() : ``}
          editable={props.editable}
          hideth={hideTh ? hideTh?.toString() : ``}

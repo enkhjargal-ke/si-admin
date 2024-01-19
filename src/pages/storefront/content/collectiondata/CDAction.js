@@ -7,11 +7,10 @@ import { qKey } from 'utils/config/queryKeys';
 import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
-import { HiCheck, HiOutlineLockClosed } from 'react-icons/hi';
 import { useGetCT } from 'utils/hooks/useQueries';
 import CD, { ttypes, _blank, addType } from 'pages/storefront/content/components/assets/CD';
 import { Button } from 'components/custom';
-import { saveType, saveTypeAsset } from 'utils/config/enums';
+import { saveType } from 'utils/config/enums';
 import { useForm } from 'react-hook-form';
 import Status from './Status';
 
@@ -136,24 +135,6 @@ const CDAction = () => {
          <HeadTitle className="main_head">
             <div className="text">Мэдээлэл</div>
             <div className="addition">
-               {collectiondata?._source && (
-                  <Button
-                     icon={collectiondata?._source?.status === saveType.draft ? <HiOutlineLockClosed /> : <HiCheck />}
-                     onClick={() =>
-                        clickHandle({ _status: collectiondata?._source?.status === saveType.draft ? saveType.published : saveType.draft })
-                     }
-                     style={
-                        collectiondata?._source?.status === saveType.draft
-                           ? {}
-                           : { color: `#328048`, borderColor: `#c6f0c2`, backgroundColor: `#eafbe8` }
-                     }
-                     loading={isLoading}
-                     // ghost
-                  >
-                     {saveTypeAsset?.[collectiondata?._source?.status]?.statustext}
-                  </Button>
-               )}
-
                <Button icon={<BsDatabaseUp />} loading={isLoading || isRefetching} onClick={clickHandle}>
                   Хадгалах
                </Button>
@@ -189,7 +170,14 @@ const CDAction = () => {
                   );
                })}
             </WrapperBox>
-            <Status data={collectiondata} seo={seo} setSeo={setSeo} ct={data} />
+            <Status
+               data={collectiondata}
+               seo={seo}
+               setSeo={setSeo}
+               ct={data}
+               clickHandle={clickHandle}
+               isLoading={isLoading || isRefetching}
+            />
          </div>
       </Container>
    );
@@ -224,7 +212,7 @@ export default CDAction;
 // `
 
 const Container = styled.div`
-   margin-bottom: 200px;
+   padding-bottom: 200px;
    .ant-btn-background-ghost {
       background-color: ${(props) => props.theme.lightMainColor};
    }

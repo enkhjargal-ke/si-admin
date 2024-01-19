@@ -7,9 +7,12 @@ import request, { useReFetch } from 'utils/request';
 import SetErrorToInput from 'utils/setErroToInput';
 import DeleteContent from 'components/DeleteContent';
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
+import { AiOutlineSend } from "react-icons/ai";
 import { TextInput, Button, Table, Checkbox, SelectInput } from 'components/custom';
 import { actionTypes as type } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
+
+// ?search="name"
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: '', roleIds: [] };
 
@@ -29,7 +32,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
          useReFetch(qKey.user);
          handle(false);
       },
-      onError: (err) => SetErrorToInput(err, setError),
+      onError: (err) => SetErrorToInput(err, setError)
    });
 
    const { mutate: roleMutate, isLoading: roleLoad } = useMutation({
@@ -157,7 +160,13 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                               accessorKey: 'id',
                               size: 50,
                               cell: ({ row }) => {
-                                 return <Checkbox checked={!!row.original?.selected} onChange={(e) => roleAction(e, row.original)} />;
+                                 return (
+                                    <Checkbox
+                                       disabled={row.original.type === 'GENERATED'}
+                                       checked={!!row.original?.selected}
+                                       onChange={(e) => roleAction(e, row.original)}
+                                    />
+                                 );
                               },
                            },
                            ...ColumnDef,
@@ -199,7 +208,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                   <Button
                      onClick={() => (handle(false), handleInvite(true))}
                      loading={isLoading}
-                     // icon={<SendOutlined />}
+                     icon={<AiOutlineSend />}
                      sizes="lg"
                      variant="default"
                   >
