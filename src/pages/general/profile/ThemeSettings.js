@@ -1,11 +1,11 @@
-import React, { useContext } from 'react';
-import theme from 'contexts/theme';
+import React from 'react';
+import { useTheme } from 'utils/hooks/useZustand';
 import styled from 'styled-components';
 import { InputStyle } from 'utils/elements/Styles';
 import { Switch } from 'components/custom';
 
 const ThemeSettings = () => {
-   const { darkMode, setDarkMode } = useContext(theme);
+   const { darkMode, setDarkMode } = useTheme();
 
    return (
       <Container>
@@ -13,10 +13,7 @@ const ThemeSettings = () => {
          <div className="input_style">
             <InputStyle>
                <div className="label">Шөнийн горим</div>
-               <Switch
-                  checked={darkMode}
-                  onChange={(e) => setDarkMode(e)}
-               />
+               <Switch checked={darkMode} onChange={(e) => setDarkMode({ darkMode: e })} />
             </InputStyle>
          </div>
       </Container>
@@ -34,15 +31,15 @@ const Container = styled.div`
    gap: 30px;
    background: ${(props) => props.theme.boxBackground};
    .input_style {
-      .label{
-        margin-bottom:18px;
+      .label {
+         margin-bottom: 18px;
       }
       .ant-switch {
          height: 35px;
-         &[aria-checked=false]{
-            background-color:${(props) => props.theme.inputBackground};
-            .contain2{
-                color:${(props) => props.theme.textColor};
+         &[aria-checked='false'] {
+            background-color: ${(props) => props.theme.inputBackground};
+            .contain2 {
+               color: ${(props) => props.theme.textColor};
             }
          }
          .ant-switch-handle {

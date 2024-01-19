@@ -32,7 +32,7 @@ const RichText = ({ setChange, name, isHide, label, value, width = null, labelCl
             {/* {label ?? <div />} */}
             {isHide ? null : (
                <div className="ck_header">
-                  <Button icon={<BsImage />} type="text" sizes="sm" onClick={() => setMediaOpen(true)}>
+                  <Button icon={<BsImage />} type="button" sizes="sm" onClick={() => setMediaOpen(true)}>
                      Зураг оруулах
                   </Button>
                </div>

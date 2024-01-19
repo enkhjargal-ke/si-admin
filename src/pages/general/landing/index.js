@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { FaRegCircleCheck } from 'react-icons/fa6';
+// import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
-import { MdOutlineDangerous, MdWorkspacePremium, MdAdminPanelSettings } from 'react-icons/md';
-import { Skeleton, QueueAnimate, TextInput, Button, Dialog, TagActive } from 'components/custom';
+import { MdAdminPanelSettings } from 'react-icons/md'; // MdOutlineDangerous, MdWorkspacePremium, 
+import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/custom'; // TagActive
 import { rotate } from 'components/custom/Loading';
 import { getWebList } from 'pages/general/components/useQueryFn';
 import { StickyHeader } from 'components/layouts/Header';
@@ -149,38 +149,46 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
       link();
    };
 
-   function checkStatus() {
-      if (data?.plan?.id) {
-         return (
-            <>
-               <div className="fieldtext">
-                  <MdWorkspacePremium /> {data?.plan?.name}:
-               </div>
-               <div className="status">
-                  <TagActive icon={<FaRegCircleCheck />} isActive>
-                     Идэвхтэй
-                  </TagActive>
-                  {/* <Tag icon={<FaRegCircleCheck />} color="green">
-                     Идэвхтэй
-                  </Tag> */}
-               </div>
-            </>
-         );
-      }
+   // function checkStatus() {
+   //    if (data?.plan?.id) {
+   //       return (
+   //          <>
+   //             <div className="fieldtext">
+   //                <MdWorkspacePremium /> {data?.plan?.name}:
+   //             </div>
+   //             <div className="status">
+   //                <TagActive icon={<FaRegCircleCheck />} isActive>
+   //                   Идэвхтэй
+   //                </TagActive>
+   //                {/* <Tag icon={<FaRegCircleCheck />} color="green">
+   //                   Идэвхтэй
+   //                </Tag> */}
+   //             </div>
+   //          </>
+   //       );
+   //    }
 
-      return (
-         <div className="status">
-            <TagActive icon={<MdOutlineDangerous />}>Хугацаа дууссан</TagActive>
-         </div>
-      );
-   }
+   //    return (
+   //       <div className="status">
+   //          <TagActive icon={<MdOutlineDangerous />}>Хугацаа дууссан</TagActive>
+   //       </div>
+   //    );
+   // }
 
    return (
       <StoreCardStyle {...animprop}>
          <div onClick={() => setSearch?.({ webid: data?.id })} className={`card_parent ${setSearch ? `` : `cp_active_hover`}`}>
             <div className={`img_par`}>
                {/* <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? '/img/siro.svg'} alt="logo" /> */}
-               <img className="store_logo" src={data.renderData?.mainconfig?.thumbnail ?? process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`} alt="log" />
+               <img
+                  className="store_logo"
+                  src={
+                     data.renderData?.mainconfig?.thumbnail && data.renderData?.mainconfig?.thumbnail !== ""
+                        ? data.renderData?.mainconfig?.thumbnail
+                        : process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`
+                  }
+                  alt="log"
+               />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
@@ -206,8 +214,9 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
             </div>
 
             <div className="bottom">
-               <div className="title">{data?.name}</div>
-               <StyledStatus>{checkStatus()}</StyledStatus>
+               <div className="title one_line">{data?.name}</div>
+               <a  href={`https://${data?.domain?.replace(`.siro.mn`, '')}.siro.mn`} rel="noreferrer" target="_blank" className="domain one_line">https://{data?.domain?.replace(`.siro.mn`, '')}.siro.mn</a>
+               {/* <StyledStatus>{checkStatus()}</StyledStatus> */}
             </div>
          </div>
       </StoreCardStyle>
@@ -291,23 +300,28 @@ const StoreCardStyle = styled.div`
          overflow: hidden;
          img {
             width: 100%;
-            height: auto;
+            height: 100%;
             object-fit: cover;
          }
       }
-      // .img_par_padding {
-      //    padding: 50px;
-      // }
       .bottom {
          display: flex;
          flex-direction: column;
          gap: 5px;
          padding: 14px 18px;
+         .domain{
+            color: ${(props) => props.theme.lightTextColor};
+            text-decoration: none;
+            &:hover{
+               text-decoration: underline;
+               color: ${(props) => props.theme.textColor};
+            }
+         }
          .title {
-            font-size: ${(props) => props.theme.fs3};
+            font-size: ${(props) => props.theme.fs4};
             font-weight: ${(props) => props.theme.fontSemiBold};
             color: ${(props) => props.theme.textColor};
-            padding-bottom: 5px;
+            padding-bottom: 2px;
          }
       }
    }

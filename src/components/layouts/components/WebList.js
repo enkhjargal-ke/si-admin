@@ -25,7 +25,11 @@ const WebList = ({ data, selected, navigate }) => {
                   >
                      <div className="image">
                         <img
-                           src={item.renderData?.mainconfig?.thumbnail ?? process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`}
+                           src={
+                              item.renderData?.mainconfig?.thumbnail && item.renderData?.mainconfig?.thumbnail !== ''
+                                 ? item.renderData?.mainconfig?.thumbnail
+                                 : process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`
+                           }
                            alt="logo"
                         />
                      </div>
@@ -127,8 +131,8 @@ const StyledWebList = styled.div`
             aspect-ratio: 16 / 9;
             img {
                width: 100%;
-               height: auto;
-               object-fit: contain;
+               height: 100%;
+               object-fit: cover;
             }
          }
          &:hover {

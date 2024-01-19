@@ -1,7 +1,7 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
 import messageAlert from 'utils/MessageAlert';
 import { useCookies } from 'react-cookie';
-import { setDate } from 'contexts/useAuth';
+import { setDate } from 'utils/hooks/useZustand';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 
@@ -20,9 +20,11 @@ export const useCheckPlan = ({ id }) => {
 };
 
 export const getWeb = ({ storeid }) => {
-   const [, setCookie] = useCookies(['defaultLang']);
+   const [, setCookie ] = useCookies(['defaultLang']);
+
    return useQuery({
       queryKey: [qKey.web, storeid],
+      enabled: !!storeid,
       queryFn: () => request({ url: `web/${storeid}` }),
       onSuccess: (resdata) => {
          setCookie('defaultLang', resdata.defaultLang, {
@@ -32,7 +34,7 @@ export const getWeb = ({ storeid }) => {
             sameSite: 'Lax',
          });
       },
-      enabled: !!storeid,
+      // onError:() => removeCookie('defaultLang'),
       // refetchOnWindowFocus: true,
    });
 };

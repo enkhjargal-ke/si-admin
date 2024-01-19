@@ -74,15 +74,31 @@ export const StyledSelect = styled.div`
             }
          }
          .arrow {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             cursor: pointer;
             background-color: ${(props) => props.theme.bgHover};
             display: grid;
             place-items: center;
+            position:relative;
+            .count{
+               position:absolute;
+               z-index:1;
+               bottom:0px;
+               right:-6px;
+               background-color: ${(props) => props.theme.bgHover};
+               width:18px;
+               height:18px;
+               display:grid;
+               place-items:center;
+               border-radius:50%;
+               font-size:11px;
+               font-weight: ${(props) => props.theme.fontSemiBold};
+               color: ${(props) => props.theme.lightTextColor};
+            }
             svg {
-               font-size: 20px;
+               font-size: 18px;
                color: ${(props) => props.theme.lightTextColor};
             }
             &:hover {
