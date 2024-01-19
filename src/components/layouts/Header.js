@@ -110,7 +110,7 @@ const StyledHead = styled(Sticky)`
    .header {
       padding-top: 25px;
       padding-bottom: 20px;
-      width: 1200px;
+      width: 1300px;
       align-self: flex-start;
    }
    .inscroll {

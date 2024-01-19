@@ -10,34 +10,52 @@ import EmptyState from 'components/EmptyState';
 import { Empty } from 'components/svgs/advanced';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
+const defaultpag = { pageSize: 8, pageIndex: 0 };
 
 const Brand = (props) => {
+   const [pagination, setPagination] = useState(defaultpag);
    const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data } = useQuery({
-      queryKey: [qKey.brand],
-      queryFn: () => request({ url: `brand`, mainUrl: window.urls.product })
+   const { isLoading, data, refetch } = useQuery({
+      queryKey: [qKey.brand, JSON.stringify([pagination.pageSize, pagination.pageIndex])],
+      queryFn: () =>
+         request({
+            url: `brand`,
+            fullResponse: true,
+            mainUrl: window.urls.product,
+            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1 },
+         }),
+      onSuccess: (resdata) => {
+         setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
+      },
    });
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
    };
 
+   function defaultFunc(){
+      if(pagination.pageIndex > 0){
+         setPagination(defaultpag)
+         return
+      }
+      refetch()
+   }
+
    return (
       <>
          <Header onClick={() => handle(true, 'add', {})} title={props.name} />
          {data?.length === 0 ? (
-            <EmptyState
-               icon={<Empty />}
-               action={() => handle(true, 'add', {})}
-               title="Анхны брэнд үүсгэх"
-               actionTitle={`Шинэ брэнд`}
-            />
+            <EmptyState icon={<Empty />} action={() => handle(true, 'add', {})} title="Анхны брэнд үүсгэх" actionTitle={`Шинэ брэнд`} />
          ) : (
             <Table
+               hideHead
+               action={handle}
                loading={isLoading}
                columns={columnDef}
-               action={handle}
-               data={data?.map((item) => ({ id: item?._id, ...item?._source }))}
+               data={data?.data?.map((item) => ({ id: item._id, ...item?._source }))}
+               manualPagination
+               pagination={pagination}
+               setPagination={setPagination}
             />
          )}
 
@@ -48,7 +66,7 @@ const Brand = (props) => {
             drawer
             onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
          >
-            <Action handle={handle} selected={selectData} />
+            <Action handle={handle} selected={selectData} refetch={defaultFunc} />
          </Dialog>
       </>
    );
