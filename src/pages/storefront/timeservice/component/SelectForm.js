@@ -75,7 +75,7 @@ const SelectForm = ({ name, data, setValue }) => {
 
 const FormField = ({ removeField, updateField, data, index }) => {
    const { handleSubmit, control, reset } = useForm({ defaultValues: data });
-   const { fields, append, remove, update } = useFieldArray({ control, name: 'choices' });
+   // const { fields, append, remove, update } = useFieldArray({ control, name: 'choices' });
    const [edit, setEdit] = useState(true);
    const submitField = (data) => {
       updateField(index, data);
