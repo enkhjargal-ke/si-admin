@@ -102,10 +102,6 @@ const StyledHead = styled(Sticky)`
       width: 100%;
       display: flex;
       justify-content: center;
-      .ant-input {
-         background-color: ${(props) => props.theme.boxBackground};
-         border: 1px solid ${(props) => props.theme.lightMainColor};
-      }
    }
    .header {
       padding-top: 25px;
@@ -122,9 +118,6 @@ const StyledHead = styled(Sticky)`
          .text {
             transition: all 0.3s ease;
             font-size: ${(props) => props.theme.fs3};
-         }
-         .ant-input {
-            background-color: ${(props) => props.theme.inputBackground};
          }
       }
    }

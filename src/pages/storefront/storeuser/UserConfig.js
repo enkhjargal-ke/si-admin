@@ -1,5 +1,5 @@
 import React from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { useParams } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 import request from 'utils/request';

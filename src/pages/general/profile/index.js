@@ -8,6 +8,7 @@ import ThemeSettings from './ThemeSettings';
 // import { usePrompt } from 'miscs/useBlocker'
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
 import { useForm } from 'react-hook-form';
+import AuthInstructions from './CreateAuthInstructions';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' };
 
@@ -122,6 +123,7 @@ const ProfilePage = () => {
          </form>
 
          <ThemeSettings />
+         {user.type === 'SUPER' && <AuthInstructions />}
       </Container>
    );
 };
