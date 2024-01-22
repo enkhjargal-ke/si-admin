@@ -14,7 +14,8 @@ const TextInputComponent = forwardRef(
       const itemprops = {
          // width,
          ref,
-         autoComplete: isNumeric ? 'off' : 'on',
+         // autoComplete: isNumeric ? 'off' : 'on',
+         autoComplete:'off',
          className: `input-default input-${sizes} input-status-${error ? `error` : ``}`,
          onFocus: (e) => (props.type === 'number' ? e.target.select() : ''),
          min: props.type === 'number' ? 0 : ``,

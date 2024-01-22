@@ -9,13 +9,9 @@ export const getThemeSettings = (darkMode) => {
       bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
       boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
       maskBackground: darkMode ? 'rgba(255, 255, 255, 0.18)' : '#162d3d7a',
-      // textColor: darkMode ? '#E4E4E5' : "#4A5360",
       textColor: darkMode ? '#FFFFFF' : '#162d3d',
       lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#577083', //344b80
-      // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-      // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
       lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
-      // borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#b6c9e8', // '#c1e4fe',
       borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
       sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
       inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
@@ -52,7 +48,6 @@ export const getThemeSettings = (darkMode) => {
       fs5: '20px',
       fs6: '24px',
       xl: '30px',
-      oneLineText: '',
    };
 };
 
@@ -110,12 +105,6 @@ export const GlobalStyles = createGlobalStyle`
         animation:${animate} .6s ease;
     }
 
-    .ant-input, .ant-input-number{
-        padding: 8px 20px;
-        &:focus{
-            background: none;
-        }
-    }
     .padding_wrapper{
         padding:0px 25px;
     }
@@ -130,9 +119,6 @@ export const GlobalStyles = createGlobalStyle`
         max-width:100%;
         width:100%;
         line-height: normal;
-    }
-    .ant-input-affix-wrapper{
-        padding: 10px 20px;
     }
     div[class*="-MenuPortal"] {
         z-index: 9999 !important;
@@ -244,16 +230,6 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
    
-    // .ant-table-content{
-    //     .ant-table-thead{
-    //         th{
-    //             font-weight:800 !important;
-    //         }
-    //     }
-    // }
-    // .ant-select{
-    //     width:100%;
-    // }
     .styled_select:not(.ant-select-customize-input) .ant-select-selector{
         border-radius: ${(props) => props.theme.halfBorderRadius};
         background-color:${(props) => props.theme.boxBackground};
