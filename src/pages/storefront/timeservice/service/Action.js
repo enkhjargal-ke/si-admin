@@ -26,30 +26,30 @@ import ChooseData from '../component/ChooseData';
 import SelectPrice from '../component/SelectPrice';
 import ServiceOptions from '../component/ServiceOptions';
 const initial = {
-   name: '',
+   name: 'dada',
    category: [],
    staffs: [],
    branches: [],
    rooms: [],
    service_options: [],
    booking_limit_type: 'unlimited',
-   duration: '',
+   duration: 10,
    duration_measure: '',
-   buffer_duration: '',
-   buffer_duration_measure: '',
+   buffer_duration: 10,
+   buffer_duration_measure: 'min',
    custom_interval_duration: 60,
-   interval_measure: '',
-   slot_time_type: '',
+   interval_measure: 'min',
+   slot_time_type: 'based_duration',
    available_slots: 10,
    image: '',
    images: [],
    policy: {
-      name: '',
-      description: '',
-      terms_of_service: '',
-      must_check: false,
-      cancellation: '',
-      reschedule: '',
+      // name: '',
+      // description: '',
+      // terms_of_service: '',
+      // must_check: false,
+      // cancellation: '',
+      // reschedule: '',
    },
    booking_form: {
       name: '',
@@ -104,7 +104,9 @@ const Action = () => {
       reset,
       watch,
       setValue,
-      formState: { isDirty },
+      setError,
+      clearErrors,
+      formState: { isDirty, errors },
    } = useForm({ defaultValues: initial });
    const service = watch();
    console.log(service);
@@ -125,22 +127,29 @@ const Action = () => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
-            method: body.method,
+            // method: body.method,
+            method: !isNew ? 'put' : 'post',
             url: `services${!isNew ? `/${serviceid}` : ``}`,
-            body: body.data ?? {},
+            body: body ?? {},
          }),
       onSuccess: () => {
          useReFetch(`${qKey.services}/search`);
-         navigate(`/webspaces/${storeid}/timeservice`);
+         navigate(`/webspaces/${storeid}/timeservice/services`);
       },
    });
+   const finalSubmit = (data) => {
+      console.log(service.policy);
+      // if(!service.policy.name){
+      //    setError('policy', { message:true })
+      //    setError('policy.name', { message:true })
+      //    return
+      // }
+      console.log({ data });
+
+      mutate(data);
+   };
    return (
-      <StyledServiceAction
-      //  onSubmit={(e) => {
-      //     e.stopPropagation();
-      //     handleSubmit((data) => mutate(data))(e);
-      //  }}
-      >
+      <StyledServiceAction onSubmit={handleSubmit(finalSubmit)}>
          <Sticky stuckClasses="inscroll_header">
             <Header
                initialLoad={isFetching}
@@ -196,7 +205,12 @@ const Action = () => {
                <CollapseBox title="Booking request" text={service?.booking_request}>
                   <ChooseData name="booking_request" control={control} optionsData={bookingRequestOptions} />
                </CollapseBox>
-               <CollapseBox title="Үйлчилгээний дэлгэрэнгүй" isCollapsed={true}>
+               <CollapseBox
+                  title="Үйлчилгээний дэлгэрэнгүй"
+                  isCollapsed={true}
+                  isError={Object.keys(errors).length !== 0}
+                  clearErrors={clearErrors}
+               >
                   <WrapperBox padding="24px">
                      <TextInput
                         name="name"
@@ -301,11 +315,11 @@ const Action = () => {
                <CollapseBox title="Ажилтан" isCollapsed={true}>
                   <SelectStaffs control={control} name="staffs" />
                </CollapseBox>
-               <CollapseBox title="Форм" isCollapsed={true}>
-                  <SelectForm name="booking_form" data={service?.booking_form} setValue={setValue} />
+               <CollapseBox title="Форм" isCollapsed={true} isError={Object.keys(errors).length !== 0} clearErrors={clearErrors}>
+                  <SelectForm name="booking_form" control={control} data={service?.booking_form} />
                </CollapseBox>
-               <CollapseBox title="Policy" isCollapsed={true}>
-                  <SelectPolicy name="policy" data={service?.policy} setValue={setValue} />
+               <CollapseBox title="Policy" isCollapsed={true} isError={Object.keys(errors).length !== 0} clearErrors={clearErrors}>
+                  <SelectPolicy control={control} name="policy" data={service?.policy} setValue={setValue} />
                </CollapseBox>
             </div>
             <div className="right_sector"></div>
@@ -315,7 +329,7 @@ const Action = () => {
 };
 
 export default Action;
-const StyledServiceAction = styled.div`
+const StyledServiceAction = styled.form`
    margin-bottom: 80px;
    .service-body {
       display: flex;

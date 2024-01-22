@@ -1,10 +1,13 @@
 import { Button } from 'components/custom';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 
-const CollapseBox = ({ title, text, isCollapsed, children, padding }) => {
+const CollapseBox = ({ title, text, isCollapsed, isError, children, padding, clearErrors, name }) => {
    const [collapsed, setCollapsed] = useState(isCollapsed ?? false);
+   useEffect(() => {
+      if (isError) setCollapsed(isError);
+   }, [isError]);
    return (
       <CollapseContainer>
          <div className="header">
@@ -12,7 +15,7 @@ const CollapseBox = ({ title, text, isCollapsed, children, padding }) => {
                <span className="title">{title}</span>
                {!collapsed && <span className="text">{text}</span>}
             </div>
-            <Button className="collapse-button" onClick={() => setCollapsed((prev) => !prev)}>
+            <Button className="collapse-button" onClick={() => (setCollapsed((prev) => !prev), clearErrors?.())}>
                <span>
                   {!collapsed && (
                      <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -27,12 +30,15 @@ const CollapseBox = ({ title, text, isCollapsed, children, padding }) => {
                </span>
             </Button>
          </div>
-         {collapsed && (
-            <div className="body">
-               <div className="collapse-hr" />
-               <WrapperBox padding={padding ? padding : '0px'}>{children}</WrapperBox>
-            </div>
-         )}
+         {/* {collapsed && ( */}
+         <div className="body">
+            <div className="collapse-hr" />
+            {/* <WrapperBox className='' padding={padding ? padding : '0px'}>{children}</WrapperBox> */}
+            <Parent data-state={collapsed} collapsed={collapsed}>
+               {children}
+            </Parent>
+         </div>
+         {/* )} */}
       </CollapseContainer>
    );
 };
@@ -95,4 +101,16 @@ const CollapseContainer = styled.div`
       padding: 0;
       margin: 0;
    }
+`;
+const Parent = styled.div`
+   ${(props) =>
+      !props.collapsed
+         ? `
+   height:0;
+   overflow: hidden;
+`
+         : `
+         height:auto;
+   overflow: unset;
+         `}
 `;

@@ -8,73 +8,28 @@ import { styled } from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import SelectServiceOptions from './SelectServiceOption';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-const initial = {
-   name: 'Service Option Combination 1',
-   level: 1,
-   branch: 'branch1',
-   room: 'room1',
-   key: 'string',
-   parent_key: 'string',
-};
+import { IoIosAdd } from 'react-icons/io';
 const ServiceOptions = ({ name, control }) => {
-   // const { field } = useController({ name: 'service_options', defaultValue: [], control });
-   const { fields, append, remove, update } = useFieldArray({ control, name: 'service_options' });
-   // console.log(fields)
+   const { fields, append, remove, update } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
-
-   // const fields = [
-   //    {
-   //       name: 'Combination 1',
-   //       level: 1,
-   //       branch: 'branch1',
-   //       room: 'room1',
-   //       key: 'neg',
-   //       parent_key: '',
-   //    },
-   //    {
-   //       name: 'Combination 2',
-   //       level: 1,
-   //       branch: 'branch1',
-   //       room: 'room1',
-   //       key: 'hoyor',
-   //       parent_key: '',
-   //    },
-   //    {
-   //       name: 'Combination 3',
-   //       level: 2,
-   //       branch: 'branch1',
-   //       room: 'room1',
-   //       key: 'guraw',
-   //       parent_key: 'neg',
-   //    },
-   // ];
+   console.log(fields);
    const handle = (cond, type, data, index) => {
-      if (type === 'edit' || type === 'delete') {
-         setSelectData({ isOpen: false, type: type, data: data, index });
-         setTypeModal(true);
-      } else {
-         setSelectData({ isOpen: cond, type: type, data: data });
-      }
+      setSelectData({ isOpen: cond, type: type, data: data, index });
+      setTypeModal(true);
    };
    return (
       <ServiceOptionsC>
          <Table
-            // loading={isLoading}
             columns={columnDef}
-            data={
-               fields
-                  // ?.filter((item) => field.value.find((value) => value.id === item._id))
-                  ?.map((item, index) => ({ ...item, index, handle })) ?? []
-            }
+            data={fields?.map((item, index) => ({ ...item, data: item, index, handle })) ?? []}
             hidePagination
             hideHead
-            // hideTh
          />
          <div
             className="new-field-action"
             onClick={() => {
-               append(initial);
+               handle(true, 'add');
             }}
          >
             <AddTextButton text="Нэмэх" />
@@ -82,9 +37,11 @@ const ServiceOptions = ({ name, control }) => {
          <Dialog
             title={
                <ModalHeader>
-                  kk
-                  {/* <img src={CT[selectedInp?.data?.type]?.icon} alt="svgs" className="mdl_img" />
-                  {CT[selectedInp?.data?.type]?.title} */}
+                  {selectData.type === 'edit'
+                     ? `${selectData.data.name} засах`
+                     : selectData.type === 'delete'
+                     ? selectData.data.name
+                     : 'Option үүсгэх'}
                </ModalHeader>
             }
             width={500}
@@ -98,17 +55,6 @@ const ServiceOptions = ({ name, control }) => {
 };
 
 export default ServiceOptions;
-// const HandleContent = ({ setModalOpen, selected, append, update, remove }) => {
-//    const { handleSubmit, control, setError, reset } = useForm({ defaultValues: initial });
-//    useEffect(() => {
-//       if (selected?.data) return reset(selected?.data);
-//       reset(initial);
-//    }, []);
-
-//    return <StyledContent>
-
-//    </StyledContent>;
-// };
 const ServiceOptionsC = styled.form`
    padding: 24px;
    .new-field-action {
@@ -138,16 +84,6 @@ const columnDef = [
    {
       header: 'Level',
       accessorKey: 'level',
-      // size: 50,
-      cell: ({ getValue }) => {
-         return (
-            <>{getValue()}</>
-            // <StyledImage>
-            //    {' '}
-            //    <img src={getValue() ? getValue() : holder} alt="img" />
-            // </StyledImage>
-         );
-      },
    },
    {
       header: '',
@@ -158,7 +94,7 @@ const columnDef = [
             <Popover
                side="left"
                align="center"
-               content={<Actions data={row.original} action={row.original?.handle} index={row.original?.index} />}
+               content={<Actions data={row.original?.data} action={row.original?.handle} index={row.original?.index} />}
             >
                <div className="action">
                   <BsThreeDotsVertical />
@@ -179,6 +115,12 @@ const Actions = ({ data, action, index }) => {
             <GoTrash />
             Устгах
          </div>
+         {data.level < 3 && (
+            <div className="items" onClick={() => action(true, 'addOption', data, index)}>
+               <IoIosAdd />
+               Дотор option нэмэх
+            </div>
+         )}
       </StyledAction>
    );
 };

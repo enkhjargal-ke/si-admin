@@ -26,27 +26,29 @@ const typeOptions = Object.freeze([
    { value: 'number', label: 'number' },
 ]);
 
-const SelectForm = ({ name, data, setValue }) => {
-   const {
-      handleSubmit,
-      control,
-      formState: { isDirty },
-   } = useForm({ defaultValues: data });
-   const { fields, append, remove, update } = useFieldArray({ control, name: 'fields' });
+const SelectForm = ({ control, name, data, setValue }) => {
+   // const {
+   //    handleSubmit,
+   //    control,
+   //    formState: { isDirty },
+   // } = useForm({ defaultValues: data });
+   const { fields, append, remove, update } = useFieldArray({ control, name: 'booking_form.fields' });
+
    const onSubmit = (data) => {
       console.log(data);
    };
+
    return (
       <WrapperBox padding="24px" className="wrap_box">
          <SelectFormContainer
-            onSubmit={(e) => {
-               e.stopPropagation();
-               handleSubmit((data) => onSubmit(data))(e);
-            }}
+         // onSubmit={(e) => {
+         //    e.stopPropagation();
+         //    // handleSubmit((data) => onSubmit(data))(e);
+         // }}
          >
-            <TextInput name="name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
+            <TextInput name="booking_form.name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
             <TextInput
-               name="description"
+               name="booking_form.description"
                label="Тайлбар"
                control={control}
                rules={{ required: 'Тайлбар оруулна уу' }}
@@ -63,11 +65,11 @@ const SelectForm = ({ name, data, setValue }) => {
             >
                <AddTextButton text="Талбар нэмэх" />
             </div>
-            <div className="form-action">
+            {/* <div className="form-action">
                <Button disabled={!isDirty} type="submit" className="main">
                   Хадгалах
                </Button>
-            </div>
+            </div> */}
          </SelectFormContainer>
       </WrapperBox>
    );

@@ -1,6 +1,6 @@
 import { Button, Checkbox, SelectInput, TextInput } from 'components/custom';
 import React from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useController, useForm } from 'react-hook-form';
 import { styled } from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 
@@ -22,41 +22,53 @@ const initial = {
    cancellation: '',
    reschedule: '',
 };
-const SelectPolicy = ({ name, data, setValue }) => {
-   const {
-      handleSubmit,
-      control,
-      formState: { isDirty },
-   } = useForm({ defaultValues: data ?? initial });
-   console.log(data)
-   const onSubmit = (data) => {
-      setValue('policy', data);
-   };
+const SelectPolicy = ({ name, data, setValue, control }) => {
+   // const { field } = useController({ control, name:'policy' })
+   // const {
+   //    handleSubmit,
+   //    control,
+   //    formState: { isDirty },
+   // } = useForm({ defaultValues: data ?? initial });
+   // console.log(data)
+   // const onSubmit = (data) => {
+   //    console.log("data, --->", data)
+   //    setValue('policy', data);
+   // };
+   // const handleSubmitWithoutPropagation = (e) => {
+   //    e.preventDefault();
+   //    e.stopPropagation();
+   //    handleSubmit(onSubmit)(e);
+   //  };
+
    return (
       <WrapperBox padding="24px">
          <SelectPolicyC
-            onSubmit={(e) => {
-               e.stopPropagation();
-               handleSubmit((data) => onSubmit(data))(e);
-            }}
+         // onSubmit={handleSubmitWithoutPropagation}
          >
-            <TextInput name="name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
             <TextInput
-               name="description"
+               autoFocus={true}
+               name="policy.name"
+               label="Нэр"
+               control={control}
+               rules={{ required: 'Нэр оруулна уу' }}
+               placeholder="Нэр..."
+            />
+            <TextInput
+               name="policy.description"
                label="Тайлбар"
                control={control}
                rules={{ required: 'Тайлбар оруулна уу' }}
                placeholder="Тайлбар..."
             />
             <TextInput
-               name="terms_of_service"
+               name="policy.terms_of_service"
                label="Үйлчилгээний нөхцөл"
                control={control}
                rules={{ required: 'Үйлчилгээний нөхцөл оруулна уу' }}
                placeholder="Үйлчилгээний нөхцөл..."
             />
             <SelectInput
-               name="cancellation"
+               name="policy.cancellation"
                rules={{ required: 'Cancellation' }}
                control={control}
                label="Cancellation"
@@ -67,7 +79,7 @@ const SelectPolicy = ({ name, data, setValue }) => {
                selectLabel="label"
             />
             <SelectInput
-               name="reschedule"
+               name="policy.reschedule"
                rules={{ required: 'Reschedule' }}
                control={control}
                label="Reschedule"
@@ -79,14 +91,14 @@ const SelectPolicy = ({ name, data, setValue }) => {
             <div className="bottom">
                <Controller
                   control={control}
-                  name={`must_check`}
+                  name={`policy.must_check`}
                   render={({ field }) => {
                      return <Checkbox onChange={(e) => field.onChange(e)} checked={field.value} label="Заавал бөглөх" />;
                   }}
                />
-               <Button disabled={!isDirty} type="submit" className="main">
+               {/* <p onClick={handleSubmitWithoutPropagation} disabled={!isDirty} type="button" className="main">
                   Хадгалах
-               </Button>
+               </p> */}
             </div>
          </SelectPolicyC>
       </WrapperBox>
@@ -94,7 +106,8 @@ const SelectPolicy = ({ name, data, setValue }) => {
 };
 
 export default SelectPolicy;
-const SelectPolicyC = styled.form`
+const SelectPolicyC = styled.div`
+   height: auto;
    .bottom {
       display: flex;
       justify-content: space-between;
