@@ -1,0 +1,1 @@
+"build": "cd ckeditor5 && npm install && npm run build && cd .. && export NODE_OPTIONS=--max_old_space_size=8198 && react-scripts build",

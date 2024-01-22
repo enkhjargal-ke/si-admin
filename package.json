@@ -41,7 +41,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "cd ckeditor5 && npm install && npm run build && cd .. && export NODE_OPTIONS=--max_old_space_size=8198 && react-scripts build",
+    "build": "export NODE_OPTIONS=--max_old_space_size=8198 && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
