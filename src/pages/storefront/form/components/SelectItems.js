@@ -61,7 +61,7 @@ export const ftAssets = {
    },
    checkbox: {
       ellipsis: true,
-      render: (item) => cellCheck(item),
+      cell: (item) => cellCheck(item),
       icon: <BiCheckSquare />,
       group: 'select',
       label:"Checkbox"
@@ -69,7 +69,7 @@ export const ftAssets = {
    radio: {
       className:"center",
       ellipsis: true,
-      render: (item) => customRender(item),
+      cell: (item) => customRender(item),
       icon: <MdRadioButtonChecked />,
       group: 'select',
       label:"Radio"
@@ -77,7 +77,7 @@ export const ftAssets = {
    dropdownSelect: {
       className:"center",
       ellipsis: true,
-      render: (item) => customRender(item),
+      cell: (item) => customRender(item),
       icon: <MdOutlineArrowDropDownCircle />,
       group: 'select',
       label:"Сонголттой"
@@ -85,14 +85,14 @@ export const ftAssets = {
    number: {
       ellipsis: true,
       className: 'flex_right',
-      render: (item) => Comma(item),
+      cell: (item) => Comma(item),
       icon: <PiListNumbers />,
       group: 'advanced',
       label:"Тоо"
    },
    date: {
       ellipsis: true,
-      render: (item) => DateRender(item),
+      cell: (item) => DateRender(item),
       icon: <BsCalendar2Date />,
       group: 'advanced',
       label:"Огноо"
@@ -133,7 +133,7 @@ const StyledCheck = styled.div`
 `
 
 export const tableAddition = {
-   createdAt: { title: 'Оруулсан огноо', key: 'createdAt', type:'date', render: (item) => item?.slice(0, 10), ellipsis: true },
+   createdAt: { header: 'Оруулсан огноо', accessorKey: 'createdAt', type:'date', cell: (item) => item?.slice(0, 10), ellipsis: true },
 };
 
 

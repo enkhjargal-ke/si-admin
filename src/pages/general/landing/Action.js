@@ -68,8 +68,8 @@ const WebAction = ({ mutate, isLoading }) => {
       const res = await axios.post(
          `${window.urls.web}domain/check`,
          // { domain: `${data.domain}.siro.mn` },
-         // { domain: `${data.domain}.siro.mn` },
-         { domain: data.domain },
+         { domain: `${data.domain}.siro.mn` },
+         // { domain: data.domain },
          { headers: { Authorization: `Bearer ${getJwt()}` } }
       );
       setLoading(false);
@@ -147,10 +147,10 @@ const WebAction = ({ mutate, isLoading }) => {
                      value: 3,
                      message: 'Үсэгний урт 3-аас багагүй байх',
                   },
-                  // pattern: {
-                  //    value: /^[a-z0-9]+$/,
-                  //    message: 'Зөвхөн жижиг энгийн англи текст болон тоо ашиглана зай авалгүйгээр',
-                  // },
+                  pattern: {
+                     value: /^[a-z0-9]+$/,
+                     message: 'Зөвхөн жижиг энгийн англи текст болон тоо ашиглана зай авалгүйгээр',
+                  },
                }}
                placeholder="Домайн нэр оруулах. Жнь: "
             />
