@@ -79,17 +79,21 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
             enableSorting: false,
             action: !!isScroll,
             header: '',
-            size: additionalBtn ? 140 : 70,
+            size: additionalBtn && !props.hideAction ? 140 : 70,
             // maxSize: 130,
             cell: ({ row }) => (
                <Actionstyle>
                   {additionalBtn?.({ data: row.original })}
-                  <div onClick={() => action?.(true, 'edit', row.original)} className="action">
-                     <MdEdit />
-                  </div>
-                  <div onClick={() => action?.(true, 'delete', row.original)} className="action">
-                     <MdDelete />
-                  </div>
+                  {!props.hideAction && (
+                     <>
+                        <div onClick={() => action?.(true, 'edit', row.original)} className="action">
+                           <MdEdit />
+                        </div>
+                        <div onClick={() => action?.(true, 'delete', row.original)} className="action">
+                           <MdDelete />
+                        </div>
+                     </>
+                  )}
                </Actionstyle>
             ),
          },
@@ -99,7 +103,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
    const table = useReactTable({
       data: data ?? defaultData,
       // columnResizeMode: 'onChange',
-      columns: column[!action ? `col` : `colwithaction`],
+      columns: column[!action && !additionalBtn ? `col` : `colwithaction`],
       getCoreRowModel: getCoreRowModel(),
       getFilteredRowModel: getFilteredRowModel(),
       initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize } },
