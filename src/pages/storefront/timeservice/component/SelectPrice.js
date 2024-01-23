@@ -39,7 +39,7 @@ const typeOptions = Object.freeze([
 ]);
 const optionTypeOptions = Object.freeze([{ value: 'custom', label: 'custom' }]);
 
-const SelectPrice = ({ name, control }) => {
+const SelectPrice = ({ control, data }) => {
    const [selectData, setSelectData] = useState(initialAction);
    const { field } = useController({ name: 'price', defaultValue: initial, control });
    const handleData = (data) => {
@@ -58,22 +58,26 @@ const SelectPrice = ({ name, control }) => {
                options={typeOptions}
                label="Үнийн төрөл"
                rules={{ required: 'Үнийн төрөл сонгоно уу' }}
-               value={field.value.type}
-               onChange={(e) => {
-                  field.onChange({ ...field.value, type: e });
-               }}
+               // value={field.value.type}
+               control={control}
+               name="price.type"
+               // onChange={(e) => {
+               //    field.onChange({ ...field.value, type: e });
+               // }}
             />
             <TextInput
-               name="price"
+               name="price.price"
+               control={control}
                label="Үнэ"
-               value={field.value.price}
-               onChange={(e) => field.onChange({ ...field.value, price: e })}
+               type="number"
+               // value={field.value.price}
+               // onChange={(e) => field.onChange({ ...field.value, price: e })}
                rules={{ required: 'Үнэ оруулна уу' }}
                placeholder="Үнэ..."
             />
          </div>
-         {field.value?.type === 'varied' &&
-            (field.value.price_options?.length === 0 ? (
+         {data?.type === 'varied' &&
+            (data.price_options?.length === 0 ? (
                <div className="varied-container">
                   <div className="head">Add price options to your service</div>
                   <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Нэмэх" />
@@ -82,7 +86,7 @@ const SelectPrice = ({ name, control }) => {
                <Table
                   hideHead
                   hidePagination
-                  data={field.value.price_options?.map((el) => ({
+                  data={data.price_options?.map((el) => ({
                      show: true,
                      rowAction: rowAction,
                      ...el,
@@ -92,7 +96,7 @@ const SelectPrice = ({ name, control }) => {
             ))}
          <Dialog title="Manage price options" width={800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
             {/* <SelectComponent setSelectedInp={setSelectedInp} setTypeModal={setTypeModal} /> */}
-            <SelectOption handleData={handleData} setSelectData={setSelectData} data={field.value}></SelectOption>
+            <SelectOption handleData={handleData} setSelectData={setSelectData} data={data}></SelectOption>
          </Dialog>
       </SelectPriceC>
    );

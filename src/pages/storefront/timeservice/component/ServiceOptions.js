@@ -13,7 +13,6 @@ const ServiceOptions = ({ name, control }) => {
    const { fields, append, remove, update } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
-   console.log(fields);
    const handle = (cond, type, data, index) => {
       setSelectData({ isOpen: cond, type: type, data: data, index });
       setTypeModal(true);

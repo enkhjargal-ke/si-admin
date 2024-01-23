@@ -1,14 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyledCard, StyledCategory } from 'pages/storefront/products/category';
 import Header from 'components/layouts/Header';
 import { useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import request, { useReFetch } from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
-import { Table } from 'components/custom';
+import { Dialog, Table } from 'components/custom';
+import { initialAction } from 'utils/config/enums';
+import DeleteContent from 'components/DeleteContent';
+import styled from 'styled-components';
+import { holder } from 'pages/storefront/products';
 
 const index = ({ name }) => {
    const navigate = useNavigate();
+   const [selectData, setSelectData] = useState(initialAction);
+
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.service}/search`],
       queryFn: () =>
@@ -22,25 +28,50 @@ const index = ({ name }) => {
             },
          }),
    });
+   const { mutate, isLoading: updateLoad } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.product,
+            method: 'delete',
+            url: `services/${body.id}`,
+         }),
+      onSuccess: () => {
+         useReFetch();
+         // messageAlert('Хүсэлт амжилттай');
+         setSelectData({ isOpen: false });
+      },
+   });
+   const handle = (isOpen, type, data) => {
+      if (type === 'delete') {
+         setSelectData({ isOpen: isOpen, id: data.id });
+         return;
+      }
+      navigate(`${data.id}`);
+   };
 
    return (
       <StyledCategory>
          <Header title={name} onClick={() => navigate('new')} btntext={name + ' нэмэх'} />
-         {/* <Table
+         <Table
             loading={isLoading}
             columns={columnDef}
             action={handle}
-            data={data}
-            additionalBtn={({ data }) => (
-               <div onClick={() => handle(true, 'copy', data)} className="action">
-                  <BiDuplicate />
-               </div>
-            )}
+            data={data?.map((item) => ({ id: item._id, ...item?._source }))}
+            // additionalBtn={
+            //    ({ data }) => console.log(data)
+            //    // <div onClick={() => navigate(item._id)} className="action">
+            //    //    <BiDuplicate />
+            //    // </div>
+            // }
             // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
-         /> */}
-         {/* <Dialog title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
-            <PageActions handle={handle} selected={selectData} />
-         </Dialog> */}
+         />
+         <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
+            <DeleteContent
+               handle={() => mutate({ id: selectData?.data.id })}
+               modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
+               isLoading={updateLoad}
+            />
+         </Dialog>
       </StyledCategory>
    );
 };
@@ -48,11 +79,38 @@ const index = ({ name }) => {
 export default index;
 const columnDef = [
    {
-      header: 'Хуудасны нэр',
-      accessorKey: 'name'
+      header: '',
+      accessorKey: 'image',
+      size: 50,
+      cell: ({ getValue }) => {
+         return (
+            <StyledImage>
+               {' '}
+               <img src={getValue() ? getValue() : holder} alt="img" />
+            </StyledImage>
+         );
+      },
    },
    {
-      header: 'Холбоос (slug)',
-      accessorKey: 'slug'
-   }
+      header: 'Үйлчилгээ',
+      accessorKey: 'name',
+   },
+   {
+      header: 'Үнэ',
+      accessorKey: 'price',
+      cell: ({ getValue }) => {
+         return <>{getValue().price} MNT </>;
+      },
+   },
 ];
+const StyledImage = styled.div`
+   display: grid;
+   place-items: center;
+   img {
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      width: 38px;
+      height: 38px;
+      overflow: hidden;
+      object-fit: cover;
+   }
+`;

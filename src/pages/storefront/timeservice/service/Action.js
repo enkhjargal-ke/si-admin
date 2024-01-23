@@ -110,7 +110,6 @@ const Action = () => {
       formState: { isDirty, errors },
    } = useForm({ defaultValues: initial });
    const service = watch();
-   console.log(serviceid);
    const { isFetching } = useQuery({
       enabled: !isNew,
       queryKey: [qKey.services, serviceid],
@@ -135,17 +134,10 @@ const Action = () => {
          }),
       onSuccess: () => {
          useReFetch(`${qKey.services}/search`);
-         navigate(`/webspaces/${storeid}/timeservice/services`);
+         navigate(`/webspaces/${storeid}/timeservice/service`);
       },
    });
    const finalSubmit = (data) => {
-      console.log(service.policy);
-      // if(!service.policy.name){
-      //    setError('policy', { message:true })
-      //    setError('policy.name', { message:true })
-      //    return
-      // }
-      console.log({ data });
 
       mutate(data);
    };
@@ -194,10 +186,6 @@ const Action = () => {
 
          <div className="parent">
             <div className="main_sectors">
-               <WrapperBox>
-                  <WorkingHours serviceid={serviceid} />
-               </WrapperBox>
-
                <CollapseBox title="Үйлчилгээний төрөл" text={service?.type}>
                   <ChooseData name="type" control={control} optionsData={typeOptions} />
                </CollapseBox>
@@ -315,7 +303,7 @@ const Action = () => {
                   <SelectRooms control={control} name="rooms" branches={service?.branches} />
                </CollapseBox>
                <CollapseBox title="Үнэ" isCollapsed={true} padding="24px">
-                  <SelectPrice control={control} name="price" />
+                  <SelectPrice control={control} name="price" data={service?.price} />
                </CollapseBox>
                <CollapseBox title="Ажилтан" isCollapsed={true}>
                   <SelectStaffs control={control} name="staffs" />
@@ -326,6 +314,9 @@ const Action = () => {
                <CollapseBox title="Policy" isCollapsed={true} isError={Object.keys(errors).length !== 0} clearErrors={clearErrors}>
                   <SelectPolicy control={control} />
                </CollapseBox>
+               <WrapperBox>
+                  <WorkingHours serviceid={serviceid} />
+               </WrapperBox>
             </div>
             <div className="right_sector"></div>
          </div>
