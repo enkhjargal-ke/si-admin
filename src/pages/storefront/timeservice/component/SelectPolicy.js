@@ -22,24 +22,7 @@ const initial = {
    cancellation: '',
    reschedule: '',
 };
-const SelectPolicy = ({ name, data, setValue, control }) => {
-   // const { field } = useController({ control, name:'policy' })
-   // const {
-   //    handleSubmit,
-   //    control,
-   //    formState: { isDirty },
-   // } = useForm({ defaultValues: data ?? initial });
-   // console.log(data)
-   // const onSubmit = (data) => {
-   //    console.log("data, --->", data)
-   //    setValue('policy', data);
-   // };
-   // const handleSubmitWithoutPropagation = (e) => {
-   //    e.preventDefault();
-   //    e.stopPropagation();
-   //    handleSubmit(onSubmit)(e);
-   //  };
-
+const SelectPolicy = ({ control }) => {
    return (
       <WrapperBox padding="24px">
          <SelectPolicyC

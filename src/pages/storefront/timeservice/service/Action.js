@@ -25,6 +25,7 @@ import SelectPolicy from '../component/SelectPolicy';
 import ChooseData from '../component/ChooseData';
 import SelectPrice from '../component/SelectPrice';
 import ServiceOptions from '../component/ServiceOptions';
+import WorkingHours from '../workschedule';
 const initial = {
    name: 'dada',
    category: [],
@@ -109,7 +110,7 @@ const Action = () => {
       formState: { isDirty, errors },
    } = useForm({ defaultValues: initial });
    const service = watch();
-   console.log(service);
+   console.log(serviceid);
    const { isFetching } = useQuery({
       enabled: !isNew,
       queryKey: [qKey.services, serviceid],
@@ -193,6 +194,10 @@ const Action = () => {
 
          <div className="parent">
             <div className="main_sectors">
+               <WrapperBox>
+                  <WorkingHours serviceid={serviceid} />
+               </WrapperBox>
+
                <CollapseBox title="Үйлчилгээний төрөл" text={service?.type}>
                   <ChooseData name="type" control={control} optionsData={typeOptions} />
                </CollapseBox>
@@ -319,7 +324,7 @@ const Action = () => {
                   <SelectForm name="booking_form" control={control} data={service?.booking_form} />
                </CollapseBox>
                <CollapseBox title="Policy" isCollapsed={true} isError={Object.keys(errors).length !== 0} clearErrors={clearErrors}>
-                  <SelectPolicy control={control} name="policy" data={service?.policy} setValue={setValue} />
+                  <SelectPolicy control={control} />
                </CollapseBox>
             </div>
             <div className="right_sector"></div>

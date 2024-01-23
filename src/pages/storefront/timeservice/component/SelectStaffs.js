@@ -30,6 +30,7 @@ const SelectStaffs = ({ control, name }) => {
             <div className="header_search"></div>
             <div className="list_parent">
                {data?.map((item, index) => {
+                  const backColor = Math.floor(Math.random() * 16777215).toString(16);
                   return (
                      <div
                         key={index}
@@ -42,9 +43,7 @@ const SelectStaffs = ({ control, name }) => {
                      >
                         <Checkbox className="square" checked={field.value?.includes(item._id)} />
                         {item._source?.image === '' ? (
-                           <ColorName backColor={Math.floor(Math.random() * 16777215).toString(16)}>
-                              {item._source?.firstname.charAt(0).toUpperCase()}
-                           </ColorName>
+                           <ColorName backgcolor={backColor}>{item._source?.firstname.charAt(0).toUpperCase()}</ColorName>
                         ) : (
                            <img src={item._source?.image ?? holder} alt="img" />
                         )}
@@ -127,11 +126,7 @@ const ColorName = styled.div`
    border-radius: 50%;
 
    color: #fff;
-   ${(props) =>
-      props.backColor === 'ffffff'
-         ? `color: #000;`
-         : `
-   `}
-   background: #${(props) => props.backColor};
+   ${(props) => (props.backgcolor === 'ffffff' ? `color: #000;` : ``)}
+   background: #${(props) => props?.backgcolor};
    border-radius: 50%;
 `;

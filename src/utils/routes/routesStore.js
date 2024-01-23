@@ -32,6 +32,7 @@ const BookingCategory = React.lazy(() => import('pages/storefront/timeservice/ca
 const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/Action'));
 const Service = React.lazy(() => import('pages/storefront/timeservice/service'));
 const ServiceAction = React.lazy(() => import('pages/storefront/timeservice/service/Action'));
+const Calendar = React.lazy(() => import('pages/storefront/timeservice/calendar'));
 
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
@@ -79,6 +80,7 @@ export default [
          { name: 'Ангилал', path: 'category', Component: BookingCategory },
          { name: 'Үйлчилгээ', path: 'service', Component: Service },
          { name: '#', path: 'service/:serviceid', Component: ServiceAction },
+         { name: 'Календарь', path: 'calendar', Component: Calendar },
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },

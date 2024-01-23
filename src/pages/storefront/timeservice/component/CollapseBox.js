@@ -1,9 +1,8 @@
 import { Button } from 'components/custom';
 import React, { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
-import { WrapperBox } from 'utils/elements/Styles';
 
-const CollapseBox = ({ title, text, isCollapsed, isError, children, padding, clearErrors, name }) => {
+const CollapseBox = ({ title, text, isCollapsed, isError, children, clearErrors }) => {
    const [collapsed, setCollapsed] = useState(isCollapsed ?? false);
    useEffect(() => {
       if (isError) setCollapsed(isError);
@@ -34,9 +33,7 @@ const CollapseBox = ({ title, text, isCollapsed, isError, children, padding, cle
          <div className="body">
             <div className="collapse-hr" />
             {/* <WrapperBox className='' padding={padding ? padding : '0px'}>{children}</WrapperBox> */}
-            <Parent data-state={collapsed} collapsed={collapsed}>
-               {children}
-            </Parent>
+            <Parent collapsed={`${collapsed}`}>{children}</Parent>
          </div>
          {/* )} */}
       </CollapseContainer>
@@ -104,7 +101,7 @@ const CollapseContainer = styled.div`
 `;
 const Parent = styled.div`
    ${(props) =>
-      !props.collapsed
+      props.collapsed !== 'true'
          ? `
    height:0;
    overflow: hidden;

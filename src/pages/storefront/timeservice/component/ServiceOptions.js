@@ -25,6 +25,7 @@ const ServiceOptions = ({ name, control }) => {
             data={fields?.map((item, index) => ({ ...item, data: item, index, handle })) ?? []}
             hidePagination
             hideHead
+            // width="100px"
          />
          <div
             className="new-field-action"
@@ -55,7 +56,8 @@ const ServiceOptions = ({ name, control }) => {
 };
 
 export default ServiceOptions;
-const ServiceOptionsC = styled.form`
+const ServiceOptionsC = styled.div`
+   width: 100%;
    padding: 24px;
    .new-field-action {
       background-color: #fff;
@@ -76,7 +78,7 @@ const columnDef = [
    {
       header: 'Service Option name',
       accessorKey: 'name',
-      size: 120,
+      // size: '120px',
       cell: ({ row, getValue }) => {
          return <StyledIndex>{getValue()}</StyledIndex>;
       },
@@ -84,11 +86,12 @@ const columnDef = [
    {
       header: 'Level',
       accessorKey: 'level',
+      size: 50,
    },
    {
       header: '',
       accessorKey: 'name',
-      size: 300,
+      // size: 300,
       cell: ({ row, getValue }) => {
          return (
             <Popover
