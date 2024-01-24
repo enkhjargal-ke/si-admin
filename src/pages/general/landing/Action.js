@@ -67,7 +67,9 @@ const WebAction = ({ mutate, isLoading }) => {
       setLoading(true);
       const res = await axios.post(
          `${window.urls.web}domain/check`,
+         // { domain: `${data.domain}.siro.mn` },
          { domain: `${data.domain}.siro.mn` },
+         // { domain: data.domain },
          { headers: { Authorization: `Bearer ${getJwt()}` } }
       );
       setLoading(false);
@@ -138,8 +140,8 @@ const WebAction = ({ mutate, isLoading }) => {
                rules={{
                   required: 'Домайн нэр ээ оруулна уу',
                   maxLength: {
-                     value: 15,
-                     message: 'Үсэгний урт 15-аас ихгүй байх',
+                     value: 20,
+                     message: 'Үсэгний урт 20-аас ихгүй байх',
                   },
                   minLength: {
                      value: 3,

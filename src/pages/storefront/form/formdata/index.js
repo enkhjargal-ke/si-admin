@@ -75,6 +75,7 @@ export const width = 700;
 
 const Container = styled.div`
    padding-top: 30px;
+   padding-bottom:30px;
    display: flex;
    flex-direction: column;
    align-items: center;
@@ -122,6 +123,7 @@ const Container = styled.div`
          }
       }
       .body_sector {
+         width:100%;
          .select_body {
             .chart_parent {
                padding: 25px;

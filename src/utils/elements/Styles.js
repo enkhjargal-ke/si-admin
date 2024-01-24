@@ -189,8 +189,7 @@ export const InputStyle = styled.div`
          color: ${(props) => props.theme.mainColor};
       }
    }
-   input,
-   .ant-input-number {
+   input {
       width: 100%;
       border-radius: ${(props) => props.theme.borderRadius};
       background: ${(props) => props.theme.inputBackground};
@@ -198,21 +197,6 @@ export const InputStyle = styled.div`
       &:focus {
          background: none;
       }
-      .ant-input-number-prefix {
-         color: ${(props) => props.theme.lightTextColor};
-         font-size: ${(props) => props.theme.fs4};
-         padding: 0px 2px;
-      }
-      input {
-         background: none;
-         &:focus {
-            background: none;
-         }
-      }
-   }
-
-   .ant-select {
-      width: 100%;
    }
 
    svg {

@@ -44,11 +44,16 @@ const Products = ({ name }) => {
             url: `product/${body.id}`,
          }),
       onSuccess: () => {
-         refetch();
-         messageAlert('Хүсэлт амжилттай');
          setConfirm({ isOpen: false, id: '' });
+         messageAlert('Хүсэлт амжилттай');
+         if(pagination.pageIndex > 0){
+            setPagination(defaultpag)
+            return
+         }
+         refetch();
       },
    });
+
    const navigate = useNavigate();
 
    const handle = (isOpen, type, data) => {
@@ -58,7 +63,6 @@ const Products = ({ name }) => {
       }
       navigate(`${data.id}`);
    };
-
    return (
       <>
          <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />

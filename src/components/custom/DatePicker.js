@@ -11,7 +11,10 @@ import { Controller } from 'react-hook-form';
 import { TextInputStyle } from './TextInput';
 
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
+   // const [tempValue, setTempValue] = useState(undefined);
    const [isOpen, setIsOpen] = useState(false);
+
+   // console.log(tempValue === '' && tempValue);
 
    return (
       <TextInputStyle className={className} justinp={onlyInp ? onlyInp?.toString() : ``}>
@@ -22,14 +25,30 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                name={props.name}
                rules={props.rules}
                render={({ field, fieldState }) => {
-                  delete field.ref;
+                  // delete field.ref;
+                  // console.log(field)
                   return (
                      <Popover
                         sideOffset={10}
                         open={isOpen}
                         onOpenChange={setIsOpen}
-                        content={<DateContent {...field} setIsOpen={setIsOpen} />}
+                        content={<DateContent {...field} onChange={(event) => field.onChange(event)} setIsOpen={setIsOpen} />}
                      >
+                        {/* <TextInput
+                           error={fieldState?.error}
+                           onlyInp
+                           name={field.name}
+                           ref={field.ref}
+                           value={tempValue === '' || tempValue ? tempValue : field?.value ? format(field?.value, 'yyyy-MM-dd') : ''}
+                           onChange={(_, event) => setTempValue(event)}
+                           // {...field}
+                           onBlur={() => setTempValue(field?.value ? format(field?.value, 'yyyy-MM-dd') : '')}
+                           onFocus={() => setTempValue('')}
+                           // onBlur={() => this.inputField.value = ""}
+                           addonAfter={<Date />}
+                           placeholder={field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}
+                        /> */}
+                        {/* <ErrorMessage error={fieldState?.error} /> */}
                         <StyledTrigger
                            width={width}
                            type="button"
@@ -63,7 +82,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   error={props?.error}
                >
                   <span className="holder">{props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}</span>
-                  {/* <input value={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`} /> */}
+
                   <Date />
                   <ErrorMessage error={props?.error} />
                </StyledTrigger>
@@ -78,6 +97,10 @@ export default DatePicker;
 // const StyledInput = styled(TextInputStyle)`
 //    font-size: ${(props) => props.theme.fs2};
 // `;
+
+// const StyledTriggerInput = styled.div`
+
+// `
 
 const StyledTrigger = styled.button`
    position: relative;

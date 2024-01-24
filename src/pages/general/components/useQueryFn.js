@@ -20,7 +20,7 @@ export const useCheckPlan = ({ id }) => {
 };
 
 export const getWeb = ({ storeid }) => {
-   const [, setCookie ] = useCookies(['defaultLang']);
+   const [, setCookie] = useCookies(['defaultLang']);
 
    return useQuery({
       queryKey: [qKey.web, storeid],
@@ -41,7 +41,12 @@ export const getWeb = ({ storeid }) => {
 
 export const webAction = ({ storeid, onSuccess }) => {
    return useMutation({
-      mutationFn: (body) => request({ url: `web/${storeid}`, method: 'put', body: body }),
+      mutationFn: (body) => {
+         const newrender = body.renderData.mainconfig;
+         delete newrender.pages;
+         const newbody = { ...body, renderData: { ...body.renderData, mainconfig: newrender } };
+         return request({ url: `web/${storeid}`, method: 'put', body: newbody });
+      },
       onSuccess: (data) => {
          messageAlert('Хүсэлт амжилттай');
          onSuccess(data);
