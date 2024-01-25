@@ -2,19 +2,18 @@ import React, { useState } from 'react';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import Label from '../component/Label';
 import { initialAction } from 'utils/config/enums';
 import { Checkbox, Dialog, Skeleton } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import Action from 'pages/storefront/products/brand/Action';
 
-
 const Brands = ({ setValue, product }) => {
    const [select, setSelect] = useState(initialAction);
    const { data = [], isLoading } = useQuery({
       queryKey: [qKey.brand],
-      queryFn: () => request({ url: `brand`, mainUrl: window.urls.product }),
+      queryFn: () => request({ url: `brand`, mainUrl: window.urls.product, searchParams: { size: 50, page: 1 }  }),
    });
 
    return (
@@ -56,19 +55,29 @@ const Brands = ({ setValue, product }) => {
 };
 
 export default Brands;
+// animation: linear ${contentShow};
+
+const contentShow = keyframes`
+    0% { opacity: 0; transform: translateX(10px); }
+    100% { opacity: 1; transform: translateX(0%); }
+`;
 
 const StyledBrand = styled.div`
-   padding:25px;
+   padding: 25px;
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 15px;
    .brand_list {
-      max-height: 156px;
+      max-height: 160px;
       overflow-y: auto;
+      padding-bottom:50px;
       .brand_item {
          display: flex;
          align-items: center;
          gap: 10px;
          margin: 10px 0px;
+         animation: linear ${contentShow};
+         animation-timeline:view();
+         animation-range:entry cover 40%;
       }
    }
 `;

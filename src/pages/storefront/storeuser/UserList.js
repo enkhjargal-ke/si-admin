@@ -7,7 +7,10 @@ import { qKey } from 'utils/config/queryKeys';
 import { Table } from 'components/custom';
 
 const UserList = () => {
-  const { isLoading, data } = useQuery({ queryKey: [qKey.storeuser], queryFn: () => request({ mainUrl:window.urls.userservice, url: `admin/users` }) });
+   const { isLoading, data } = useQuery({
+      queryKey: [qKey.storeuser],
+      queryFn: () => request({ mainUrl: window.urls.userservice, url: `admin/users` }),
+   });
 
    return (
       <div>
@@ -15,7 +18,7 @@ const UserList = () => {
             loading={isLoading}
             columns={columnDef}
             // action={handle}
-            data={data??[]}
+            data={data?.users ?? []}
             // additionalBtn={({ data }) => (
             //    <div onClick={() => handle(true, 'copy', data)} className="action">
             //       <BiDuplicate />
@@ -29,18 +32,22 @@ const UserList = () => {
 
 export default UserList;
 
-
 const columnDef = [
-  {
-     header: 'Нэр',
-     accessorKey: 'firstName'
-  },
-  {
-     header: 'Утасны дугаар',
-     accessorKey: 'phoneNumber'
-  },
-  {
-     header: 'Е-mail',
-     accessorKey: 'email'
-  },
+   {
+      header: 'Нэр',
+      accessorKey: 'firstName',
+   },
+   {
+      header: 'Утасны дугаар',
+      accessorKey: 'phoneNumber',
+   },
+   {
+      header: 'Е-mail',
+      accessorKey: 'email',
+   },
+   {
+      header: 'Бүртгүүлсэн огноо',
+      accessorKey: 'createdAt',
+      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace("T", " / ")??'',
+   },
 ];
