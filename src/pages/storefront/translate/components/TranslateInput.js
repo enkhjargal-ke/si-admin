@@ -44,7 +44,7 @@ export default TranslateInput;
 const Container = styled.div`
    position: relative;
    &::before {
-      content: ${(props) => props.value ?? props.pholder ?? ``};
+      content: '${(props) => (props.value ? props.value : props.pholder)}';
       position: absolute;
       top: 50%;
       left: 12px;
@@ -171,7 +171,11 @@ export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) => {
    return (
       <StyledImage padding={padding}>
          {mutateLoading && <Loading load={true} inside />}
-         <img onClick={() => setMediaOpen(true)} src={url && url !== '' ? url : process.env.PUBLIC_URL + `/img/placeholder.jpeg`} alt="url" />
+         <img
+            onClick={() => setMediaOpen(true)}
+            src={url && url !== '' ? url : process.env.PUBLIC_URL + `/img/placeholder.jpeg`}
+            alt="url"
+         />
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </StyledImage>
    );

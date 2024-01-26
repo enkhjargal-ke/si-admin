@@ -18,4 +18,4 @@ export const useNavigateSearch = () => {
       }
       navigate({ pathname, search: `?${createSearchParams(params)}` });
    };
-};
+}

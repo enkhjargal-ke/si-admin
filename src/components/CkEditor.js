@@ -15,6 +15,7 @@ const CkEditorComponent = ({ setChange, name, value, width = '180px' }) => {
             editor={CustomEditor}
             data={value}
             // onReady={(editor) => {
+            //    console.log(editor, "============>")
             //    // editor.ui.view.editable.element.style.minHeight = '500px';
             //    // You can store the "editor" and use when it is needed.
             //    // console.log('Editor is ready to use!', editor);
@@ -45,9 +46,9 @@ const CkEditorStyle = styled.div`
    }
 
    .ck {
-      ${props=>props.theme.isDark ?`color:#577083;`:`color:${(props) => props.theme.lightTextColor} !important;`}
+      ${(props) => (props.theme.isDark ? `color:#577083;` : `color:${(props) => props.theme.lightTextColor} !important;`)}
    }
-   
+
    // .ck-editor {
    //    .ck-editor__main {
    //       .ck-content {
