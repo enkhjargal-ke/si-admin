@@ -178,7 +178,7 @@ const SelectOption = ({ data, setSelectData, handleData }) => {
       </SelectOptionsC>
    );
 };
-const SelectPriceC = styled.form`
+const SelectPriceC = styled.div`
    .top {
       display: flex;
       gap: 20px;

@@ -10,8 +10,7 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
 const ChooseData = ({ control, name, optionsData, title, padding }) => {
-   const { field } = useController({ control: control, name: name, defaultValue: [] });
-
+   const { field } = useController({ control, name });
    return (
       <StyledSelect padding={padding}>
          <StyledList title={title}>
@@ -21,12 +20,16 @@ const ChooseData = ({ control, name, optionsData, title, padding }) => {
                   return (
                      <div
                         key={index}
-                        onClick={() => {
-                           field.onChange(item.value);
+                        id="targetdiv"
+                        onClick={(event) => {
+                           if (event.target.id === 'targetdiv') {
+                              field.onChange(item.value);
+                           }
                         }}
                         className="items"
                      >
-                        <Checkbox className="square" checked={field.value === item.value} />
+                        <Checkbox checked={field.value === item.value} />
+
                         <span className="name">{item.label}</span>
                      </div>
                   );

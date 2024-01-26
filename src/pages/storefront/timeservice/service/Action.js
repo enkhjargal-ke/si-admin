@@ -138,7 +138,6 @@ const Action = () => {
       },
    });
    const finalSubmit = (data) => {
-
       mutate(data);
    };
    return (
@@ -314,9 +313,13 @@ const Action = () => {
                <CollapseBox title="Policy" isCollapsed={true} isError={Object.keys(errors).length !== 0} clearErrors={clearErrors}>
                   <SelectPolicy control={control} />
                </CollapseBox>
-               <WrapperBox>
-                  <WorkingHours serviceid={serviceid} />
-               </WrapperBox>
+               {!isNew && (
+                  <>
+                     <WrapperBox padding="0px">
+                        <WorkingHours serviceid={serviceid} />
+                     </WrapperBox>
+                  </>
+               )}
             </div>
             <div className="right_sector"></div>
          </div>

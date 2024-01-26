@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { DayPicker, useNavigation } from 'react-day-picker';
 import { mn } from 'date-fns/locale';
-import { format, parseISO } from 'date-fns';
+import { addHours, format, parseISO } from 'date-fns';
 import { Popover } from '.';
 import styled from 'styled-components';
 import { Date, RightArrow } from './assets/svgs';
@@ -36,7 +36,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                            active={field?.value ? format(field?.value, 'yyyy-MM-dd') : undefined}
                            error={fieldState?.error}
                         >
-                           <span className="holder">{field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}</span> <Date />
+                           <span className="holder">{field?.value ? format(addHours(field?.value, -8), 'yyyy-MM-dd', { locale: mn }) : `Сонгох`}</span> <Date />
                            <ErrorMessage error={fieldState?.error} />
                         </StyledTrigger>
                      </Popover>
@@ -122,6 +122,7 @@ const DateContent = ({ setIsOpen, ...props }) => {
    const [selected, setSelected] = React.useState('');
 
    const clickHandle = (value) => {
+      console.log(value)
       // setSelected(value);
       props.onChange?.(format(value, "yyyy-MM-dd'T'HH:mm:ss'Z'"));
       setIsOpen(false);

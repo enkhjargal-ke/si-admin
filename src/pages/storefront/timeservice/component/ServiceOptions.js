@@ -13,6 +13,7 @@ const ServiceOptions = ({ name, control }) => {
    const { fields, append, remove, update } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
+
    const handle = (cond, type, data, index) => {
       setSelectData({ isOpen: cond, type: type, data: data, index });
       setTypeModal(true);
@@ -89,7 +90,7 @@ const columnDef = [
    },
    {
       header: '',
-      accessorKey: 'name',
+      accessorKey: 'actions',
       // size: 300,
       cell: ({ row, getValue }) => {
          return (

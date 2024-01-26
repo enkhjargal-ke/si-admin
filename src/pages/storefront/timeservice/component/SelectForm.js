@@ -40,12 +40,7 @@ const SelectForm = ({ control, name, data, setValue }) => {
 
    return (
       <WrapperBox padding="24px" className="wrap_box">
-         <SelectFormContainer
-         // onSubmit={(e) => {
-         //    e.stopPropagation();
-         //    // handleSubmit((data) => onSubmit(data))(e);
-         // }}
-         >
+         <SelectFormContainer>
             <TextInput name="booking_form.name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
             <TextInput
                name="booking_form.description"
@@ -187,7 +182,7 @@ const Actions = ({ setEdit, remove, index }) => {
    );
 };
 export default SelectForm;
-const SelectFormContainer = styled.form`
+const SelectFormContainer = styled.div`
    .new-field-action {
       background-color: #fff;
       border: dashed 1px #3899ec;
@@ -209,7 +204,7 @@ const SelectFormContainer = styled.form`
       max-width: 100%;
    }
 `;
-const StyledField = styled.form`
+const StyledField = styled.div`
    box-sizing: border-box;
    max-width: 100%;
    .view-mode-container {

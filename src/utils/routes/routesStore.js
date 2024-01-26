@@ -33,6 +33,8 @@ const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/
 const Service = React.lazy(() => import('pages/storefront/timeservice/service'));
 const ServiceAction = React.lazy(() => import('pages/storefront/timeservice/service/Action'));
 const Calendar = React.lazy(() => import('pages/storefront/timeservice/calendar'));
+const Slot = React.lazy(() => import('pages/storefront/timeservice/slot'));
+const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Action'));
 
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
@@ -81,6 +83,8 @@ export default [
          { name: 'Үйлчилгээ', path: 'service', Component: Service },
          { name: '#', path: 'service/:serviceid', Component: ServiceAction },
          { name: 'Календарь', path: 'calendar', Component: Calendar },
+         { name: 'Slot', path: 'slot', Component: Slot },
+         { name: '#', path: 'slot/:slotid', Component: SlotAction },
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },

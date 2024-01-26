@@ -10,7 +10,7 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
 const SelectStaffs = ({ control, name }) => {
-   const { field } = useController({ control: control, name: 'staffs', defaultValue: [] });
+   const { field } = useController({ control: control, name: name, defaultValue: [] });
    const { data, isLoading } = useQuery({
       queryKey: [`${qKey.staff}/search`],
       queryFn: () =>
@@ -34,14 +34,18 @@ const SelectStaffs = ({ control, name }) => {
                   return (
                      <div
                         key={index}
-                        onClick={() => {
-                           field.value?.includes(item._id)
-                              ? field.onChange(field.value?.filter((element) => element !== item._id))
-                              : field.onChange([...(field.value ?? []), item._id]);
+                        id={`targetdiv${index}`}
+                        onClick={(e) => {
+                           if (e.target.id === `targetdiv${index}`) {
+                              field.value?.includes(item._id)
+                                 ? field.onChange(field.value?.filter((element) => element !== item._id))
+                                 : field.onChange([...(field.value ?? []), item._id]);
+                           }
                         }}
                         className="items"
                      >
-                        <Checkbox className="square" checked={field.value?.includes(item._id)} />
+                        {/* <input type='checkbox' checked={field.value?.includes(item._id)} /> */}
+                        <Checkbox checked={field.value?.includes(item._id)} />
                         {item._source?.image === '' ? (
                            <ColorName backgcolor={backColor}>{item._source?.firstname.charAt(0).toUpperCase()}</ColorName>
                         ) : (
