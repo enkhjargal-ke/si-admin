@@ -154,9 +154,9 @@ const CollectionContent = ({ translateid }) => {
             <Skeleton height="220px" />
          ) : (
             defData.map((item, ind) => {
+               if(item.data?.length === 0) return
                return (
                   <WrapperBox key={ind} padding="0px" margin={`${ind > 0 ? `28` : `0`}px 0px 0px 0px`} className="content_wrapper">
-                     {/* <div className="title">{ind + 1}</div> */}
                      <div className="table_parent">
                         <table>
                            <TableHeader />

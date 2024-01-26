@@ -21,15 +21,16 @@ const defaultpag = { pageSize: 8, pageIndex: 0 };
 const Products = ({ name }) => {
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' });
    const [pagination, setPagination] = useState(defaultpag);
+   const [search, setSearch] = useState('');
 
    const { data, isLoading, refetch } = useQuery({
-      queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex])], //JSON.stringify(pagination)
+      queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex, search])], //JSON.stringify(pagination)
       queryFn: () =>
          request({
             fullResponse: true,
             mainUrl: window.urls.product,
-            url: 'product',
-            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1 },
+            url: 'product/search',
+            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, search: search },
          }),
       onSuccess: (resdata) => {
          setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
@@ -46,9 +47,9 @@ const Products = ({ name }) => {
       onSuccess: () => {
          setConfirm({ isOpen: false, id: '' });
          messageAlert('Хүсэлт амжилттай');
-         if(pagination.pageIndex > 0){
-            setPagination(defaultpag)
-            return
+         if (pagination.pageIndex > 0) {
+            setPagination(defaultpag);
+            return;
          }
          refetch();
       },
@@ -63,10 +64,11 @@ const Products = ({ name }) => {
       }
       navigate(`${data.id}`);
    };
+
    return (
       <>
          <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
-         {data?.data?.length === 0 ? (
+         {!search && data?.data?.hits?.hits?.length === 0 ? (
             <EmptyState
                icon={<ProductAdd />}
                action={() => navigate('new')}
@@ -75,11 +77,13 @@ const Products = ({ name }) => {
             />
          ) : (
             <Table
-               hideHead
+               // hideHead
                action={handle}
                loading={isLoading}
                columns={columnDef}
-               data={data?.data?.map((item) => ({ id: item._id, ...item?._source }))}
+               data={data?.data?.hits?.hits?.map((item) => ({ id: item._id, ...item?._source })) ?? []}
+               setSearch={(val) => (setSearch(val), setPagination((prev) => ({ ...prev, pageIndex: 0 })))}
+               searchValue={search}
                manualPagination
                pagination={pagination}
                setPagination={setPagination}
@@ -178,8 +182,8 @@ const StyledImages = styled.div`
    gap: 5px;
    img {
       border-radius: 50%;
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       overflow: hidden;
       object-fit: cover;
    }
@@ -189,8 +193,8 @@ const StyledImage = styled.div`
    place-items: center;
    img {
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      width: 38px;
-      height: 38px;
+      width: 35px;
+      height: 35px;
       overflow: hidden;
       object-fit: cover;
    }
