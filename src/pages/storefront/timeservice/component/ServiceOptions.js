@@ -1,5 +1,5 @@
 import { Dialog, Popover, Table } from 'components/custom';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useFieldArray } from 'react-hook-form';
 import { BsThreeDotsVertical } from 'react-icons/bs';
 import { GoTrash } from 'react-icons/go';
@@ -10,22 +10,34 @@ import SelectServiceOptions from './SelectServiceOption';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { IoIosAdd } from 'react-icons/io';
 const ServiceOptions = ({ name, control }) => {
-   const { fields, append, remove, update } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
+   const { fields, insert, remove, update,append } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
-
    const handle = (cond, type, data, index) => {
       setSelectData({ isOpen: cond, type: type, data: data, index });
       setTypeModal(true);
    };
+   const [tableData, setTableData]= useState([]);
+
+   useEffect(() =>{
+      setTableData(fields?.map((item, index) => ({ ...item, data: item, index, handle, isCollapsed: item.isCollapsed ?? false })))
+   },[fields])
    return (
       <ServiceOptionsC>
          <Table
             columns={columnDef}
-            data={fields?.map((item, index) => ({ ...item, data: item, index, handle })) ?? []}
+            data={tableData ?? []}
             hidePagination
             hideHead
-            // width="100px"
+            rowClick={(row) => {
+               const collapsedItems = fields?.filter((item) => item?.parent_key === row?.key);
+               const newArr = [...tableData];
+               collapsedItems.map((item) => {
+                  const findItem = newArr.find((it) => it.key === item.key);
+                  findItem.isCollapsed = !findItem.isCollapsed;
+               });
+               setTableData(newArr);
+            }}
          />
          <div
             className="new-field-action"
@@ -49,7 +61,7 @@ const ServiceOptions = ({ name, control }) => {
             open={typeModal}
             onCancel={() => setTypeModal(false)}
          >
-            <SelectServiceOptions selected={selectData} setModalOpen={setTypeModal} append={append} update={update} remove={remove} />
+            <SelectServiceOptions selected={selectData} setModalOpen={setTypeModal} insert={insert} append={append} update={update} remove={remove} />
          </Dialog>
       </ServiceOptionsC>
    );
@@ -78,9 +90,13 @@ const columnDef = [
    {
       header: 'Service Option name',
       accessorKey: 'name',
-      // size: '120px',
       cell: ({ row, getValue }) => {
-         return <StyledIndex>{getValue()}</StyledIndex>;
+         return (
+            <StyledIndex level={row?.original?.level}>
+               {' '}
+               {row.original.isCollapsed ? 'true' : 'false'} {getValue()}
+            </StyledIndex>
+         );
       },
    },
    {
@@ -160,4 +176,5 @@ const StyledAction = styled.div`
 const StyledIndex = styled.div`
    font-weight: ${(props) => props.theme.fontSemiBold};
    color: ${(props) => props.theme.lightTextColor};
+   padding-left: ${(props) => (props.level !== 1 ? `${props.level * 10}px` : '')};
 `;

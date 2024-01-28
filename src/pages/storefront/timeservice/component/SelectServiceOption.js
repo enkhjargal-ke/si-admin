@@ -16,7 +16,7 @@ const initial = {
    room: '',
    parent_key: '',
 };
-const SelectServiceOptions = ({ setModalOpen, selected, append, update, remove }) => {
+const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, remove }) => {
    const { handleSubmit, control, reset, watch } = useForm({ defaultValues: initial });
    useEffect(() => {
       if (selected?.type === 'addOption') return reset(initial);
@@ -51,7 +51,7 @@ const SelectServiceOptions = ({ setModalOpen, selected, append, update, remove }
       } else if (selected.type === 'edit') {
          update(selected.index, data);
       } else if (selected.type === 'addOption') {
-         append({ ...data, level: selected.data.level + 1, parent_key: selected.data.key });
+         insert(selected.index + 1, { ...data, level: selected.data.level + 1, parent_key: selected.data.key });
       }
       setModalOpen(false);
    };
@@ -66,7 +66,7 @@ const SelectServiceOptions = ({ setModalOpen, selected, append, update, remove }
          <SelectInput
             isLoading={isLoadingBranch}
             name="branch"
-            rules={{ required: 'Салбар сонгоно уу' }}
+            // rules={{ required: 'Салбар сонгоно уу' }}
             control={control}
             label="Салбар"
             //  isMulti
@@ -113,7 +113,7 @@ const SelectRoom = ({ control, name, branch }) => {
       <SelectInput
          isLoading={isLoadingRooms}
          name={name}
-         rules={{ required: 'Өрөө сонгоно уу' }}
+         // rules={{ required: 'Өрөө сонгоно уу' }}
          control={control}
          label="Өрөө"
          //  isMulti

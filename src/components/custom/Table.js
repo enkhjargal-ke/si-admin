@@ -249,7 +249,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                         return (
                            <tr
                               key={row.id}
-                              className={props.editable ? `` : `td_rows`}
+                              className={props.editable ? `` : `td_rows ${row.original.isCollapsed ? 'collapsed' : ''}`}
                               onClick={() => props?.rowClick?.(row.original)}
                               onDoubleClick={() => action?.(true, 'edit', row.original)}
                            >
@@ -520,6 +520,11 @@ const Container = styled.div`
                }
             }
             .td_rows {
+               * {
+                  transition:  max-height 0.3s, line-height 0.3s, padding 0.3s ;
+                  max-height:200px;
+                  line-height:100%;
+               }
                cursor: pointer;
                ${(props) => (props.hideth ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                ${(props) => (props.hideth ? `border-left: 1px solid ${props.theme.sectionBorderColor};` : ``)}
@@ -530,6 +535,13 @@ const Container = styled.div`
                   td {
                      ${(props) => (props.hideth ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                   }
+               }
+            }
+            .collapsed {
+               * {
+                  padding:0 !important;
+                  line-height: 0;
+                  max-height:0;
                }
             }
             td {
