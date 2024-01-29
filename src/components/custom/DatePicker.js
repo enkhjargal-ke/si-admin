@@ -82,42 +82,42 @@ export default DatePicker;
 
 // `
 
-const StyledTrigger = styled.button`
-   position: relative;
-   background-color: ${(props) => props.theme.boxBackground};
-   padding: 0px 14px;
-   height: 36px;
-   border: 1px solid ${(props) => props.theme.borderColor};
-   border-radius: ${(props) => props.theme.halfBorderRadius};
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   gap: 10px;
-   .holder {
-      color: ${(props) => props.theme.lightTextColor};
-      opacity: 0.7;
-   }
-   width: ${(props) => props.width ?? `220px`};
-   ${(props) => (props.error ? `border: 1px solid ${props.theme.dangerColor} !important;` : ``)}
-   ${(props) =>
-      props.active
-         ? `
-         .holder{
-            color: ${props.theme.textColor};
-            font-weight: ${props.theme.fontSemiBold};
-            opacity: 1;
-         }
+// const StyledTrigger = styled.button`
+//    position: relative;
+//    background-color: ${(props) => props.theme.boxBackground};
+//    padding: 0px 14px;
+//    height: 36px;
+//    border: 1px solid ${(props) => props.theme.borderColor};
+//    border-radius: ${(props) => props.theme.halfBorderRadius};
+//    display: flex;
+//    align-items: center;
+//    justify-content: space-between;
+//    gap: 10px;
+//    .holder {
+//       color: ${(props) => props.theme.lightTextColor};
+//       opacity: 0.7;
+//    }
+//    width: ${(props) => props.width ?? `220px`};
+//    ${(props) => (props.error ? `border: 1px solid ${props.theme.dangerColor} !important;` : ``)}
+//    ${(props) =>
+//       props.active
+//          ? `
+//          .holder{
+//             color: ${props.theme.textColor};
+//             font-weight: ${props.theme.fontSemiBold};
+//             opacity: 1;
+//          }
    
-   `
-         : ``}
-   svg {
-      color: ${(props) => props.theme.mainColor};
-   }
-   &:hover {
-      background-color: ${(props) => props.theme.lightMainColor};
-      color: ${(props) => props.theme.textColor};
-   }
-`;
+//    `
+//          : ``}
+//    svg {
+//       color: ${(props) => props.theme.mainColor};
+//    }
+//    &:hover {
+//       background-color: ${(props) => props.theme.lightMainColor};
+//       color: ${(props) => props.theme.textColor};
+//    }
+// `;
 
 // const NU_LOCALE = 'ar-u-nu-arab';
 
