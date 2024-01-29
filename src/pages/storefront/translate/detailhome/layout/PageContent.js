@@ -112,7 +112,7 @@ const MainContent = ({ translateid }) => {
                         {Object.keys(pageAsset)?.map((item, ind) => {
                            const defValue = data?.[item];
                            const secondValue = secondLang?.[item];
-
+                           // console.log(defValue, "------------>defValue")
                            return (
                               <tr key={ind}>
                                  <td>{pageAsset[item].title}</td>

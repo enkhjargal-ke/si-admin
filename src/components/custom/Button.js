@@ -85,7 +85,6 @@ const ButtonStyle = styled.div`
       background-color: ${(props) => props.theme.boxBackground};
       letter-spacing: 0.4px;
       height: 34px;
-
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;

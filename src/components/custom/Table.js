@@ -575,7 +575,7 @@ const Container = styled.div`
 `;
 
 // A debounced input react component
-function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...props }) {
+function DebouncedInput({ value: initialValue, onChange, debounce = 700, ...props }) {
    const [value, setValue] = useState(initialValue);
 
    useEffect(() => {
