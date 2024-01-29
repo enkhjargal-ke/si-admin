@@ -5,16 +5,13 @@ import { format, parseISO } from 'date-fns';
 import { Popover } from '.';
 import styled from 'styled-components';
 import { Date, RightArrow } from './assets/svgs';
-import { Label, ErrorMessage } from 'components/custom';
+import { Label, TextInput } from 'components/custom';
 import 'react-day-picker/dist/style.css';
 import { Controller } from 'react-hook-form';
 import { TextInputStyle } from './TextInput';
 
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
-   // const [tempValue, setTempValue] = useState(undefined);
    const [isOpen, setIsOpen] = useState(false);
-
-   // console.log(tempValue === '' && tempValue);
 
    return (
       <TextInputStyle className={className} justinp={onlyInp ? onlyInp?.toString() : ``}>
@@ -25,8 +22,6 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                name={props.name}
                rules={props.rules}
                render={({ field, fieldState }) => {
-                  // delete field.ref;
-                  // console.log(field)
                   return (
                      <Popover
                         sideOffset={10}
@@ -34,30 +29,16 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                         onOpenChange={setIsOpen}
                         content={<DateContent {...field} onChange={(event) => field.onChange(event)} setIsOpen={setIsOpen} />}
                      >
-                        {/* <TextInput
+                        <TextInput
                            error={fieldState?.error}
                            onlyInp
                            name={field.name}
                            ref={field.ref}
-                           value={tempValue === '' || tempValue ? tempValue : field?.value ? format(field?.value, 'yyyy-MM-dd') : ''}
-                           onChange={(_, event) => setTempValue(event)}
-                           // {...field}
-                           onBlur={() => setTempValue(field?.value ? format(field?.value, 'yyyy-MM-dd') : '')}
-                           onFocus={() => setTempValue('')}
-                           // onBlur={() => this.inputField.value = ""}
+                           value={field?.value ? format(field?.value, 'yyyy-MM-dd') : ''}
+                           onChange={() => setIsOpen(true)}
                            addonAfter={<Date />}
                            placeholder={field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}
-                        /> */}
-                        {/* <ErrorMessage error={fieldState?.error} /> */}
-                        <StyledTrigger
-                           width={width}
-                           type="button"
-                           active={field?.value ? format(field?.value, 'yyyy-MM-dd') : undefined}
-                           error={fieldState?.error}
-                        >
-                           <span className="holder">{field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}</span> <Date />
-                           <ErrorMessage error={fieldState?.error} />
-                        </StyledTrigger>
+                        />
                      </Popover>
                   );
                }}
@@ -75,17 +56,16 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   />
                }
             >
-               <StyledTrigger
+               <TextInput
                   width={width}
-                  type="button"
-                  active={props?.value ? format(props?.value, 'yyyy-MM-dd') : undefined}
                   error={props?.error}
-               >
-                  <span className="holder">{props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}</span>
-
-                  <Date />
-                  <ErrorMessage error={props?.error} />
-               </StyledTrigger>
+                  onlyInp
+                  name={props.name}
+                  value={props?.value ? format(props?.value, 'yyyy-MM-dd') : ''}
+                  onChange={() => setIsOpen(true)}
+                  addonAfter={<Date />}
+                  placeholder={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}
+               />
             </Popover>
          )}
       </TextInputStyle>
