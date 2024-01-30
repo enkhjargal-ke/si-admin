@@ -16,6 +16,12 @@ import styled from 'styled-components';
 
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
+export const prodFetchBody = {
+   fullResponse: true,
+   mainUrl: window.urls.product,
+   url: 'product/search',
+};
+
 // const formatter = Intl.DateTimeFormat('mn')
 
 const Products = ({ name }) => {
@@ -27,9 +33,7 @@ const Products = ({ name }) => {
       queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex, search])], //JSON.stringify(pagination)
       queryFn: () =>
          request({
-            fullResponse: true,
-            mainUrl: window.urls.product,
-            url: 'product/search',
+            ...prodFetchBody,
             searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, search: search },
          }),
       onSuccess: (resdata) => {

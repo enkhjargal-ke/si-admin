@@ -98,6 +98,7 @@ const SocialConfig = () => {
             <div className="title">Тохиргоо хийх заавар</div>
             {!instLoad && (
                <div
+                  className='section_item'
                   dangerouslySetInnerHTML={{
                      __html:
                         data?.find((item) =>
@@ -116,6 +117,9 @@ export default SocialConfig;
 const StyledConfig = styled(WrapperBox)`
    .section {
       padding: 20px 0px;
+      .section_item{
+         padding:15px 40px;
+      }
       .title {
          margin-bottom: 15px;
          padding-bottom: 15px;

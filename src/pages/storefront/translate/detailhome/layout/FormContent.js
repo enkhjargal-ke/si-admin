@@ -46,7 +46,7 @@ const FormContent = () => {
       onSettled: () => setAutoLoading(false),
    });
 
-   const { isLoading } = useGetFT({
+   const { isLoading, data } = useGetFT({
       qId: search.id,
       options: {
          onSuccess: (resdata) => {
@@ -105,7 +105,7 @@ const FormContent = () => {
             <Skeleton height="220px" />
          ) : (
             <WrapperBox padding="0px" className="content_wrapper">
-               <div className="title">{secLang?.title}</div>
+               <div className="title">{data?._source?.title}</div>
                <div className="table_parent">
                   <table>
                      <TableHeader />

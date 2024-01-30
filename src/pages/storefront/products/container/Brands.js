@@ -67,6 +67,8 @@ const StyledBrand = styled.div`
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 15px;
    .brand_list {
+      width:100%;
+      overflow-x:hidden;
       max-height: 160px;
       overflow-y: auto;
       padding-bottom:50px;
