@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import TopMenu from './layout/TopMenu';
 import { useQuery } from '@tanstack/react-query';
-import request  from 'utils/request';
+import request from 'utils/request';
 import EmptyState from 'components/EmptyState';
 import { Empty } from 'components/svgs/advanced';
 import { localRoutes, fetchLanguages } from '..';
@@ -10,9 +10,10 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import MainContent from './layout/MainContent';
 import styled from 'styled-components';
 import MenuList from './layout/MenuList';
-import { qKey } from 'utils/config/queryKeys';
+// import { qKey } from 'utils/config/queryKeys';
 
 const Detailpage = () => {
+   const [menuData, setMenuData] = useState({});
    const [search, setSearch] = useCustomSearchParams();
    const navigate = useNavigate();
    const { translateid, storeid } = useParams();
@@ -22,7 +23,6 @@ const Detailpage = () => {
       return <h1>Хуудас олдсонгүй</h1>;
    }
 
-   const [menuData, setMenuData] = useState({});
 
    function settle(resdata, formatteddata) {
       const addition = { isLoading: isLoading, translateid: translateid };
@@ -36,29 +36,7 @@ const Detailpage = () => {
       queryKey: [translateid],
       queryFn: () => request(localRoutes[translateid]?.fetchBody),
       onSuccess: (resdata) => {
-         if (translateid === qKey.pages) {
-            // settle(resdata, c[qKey.pages](resdata));
-            settle(resdata, resdata);
-            return;
-         }
-         if (translateid === qKey.ct) {
-            settle(
-               resdata,
-               resdata.map((item) => ({ id: item?._id, name: item._source?.name }))
-            );
-            return;
-         }
-         if (translateid === qKey.ft) {
-            // resdata?.map((item=> ({ ...item, _source: c[qKey.ft](item._source) })))
-            resdata.map((item) => ({ id: item?._id, name: item._source?.title }));
-            settle(
-               resdata,
-               resdata
-                  // ?.map((item) => ({ ...item, _source: c[qKey.ft](item._source) }))
-                  .map((item) => ({ id: item?._id, name: item._source?.title }))
-            );
-            return;
-         }
+         localRoutes[translateid]?.afterSuccess(resdata, settle)
       },
    });
 
@@ -67,12 +45,12 @@ const Detailpage = () => {
    return (
       <Container>
          <TopMenu {...{ localRoutes, translateid, storeid }} />
-         {!isLoading && !menuData?.data || menuData?.data?.length === 0 ? (
+         {(!isLoading && !menuData?.data) || menuData?.data?.length === 0 ? (
             <EmptyState margin="25px" icon={<Empty />} title={`Орчуулах контент байхгүй байна`} />
          ) : (
             <div className="body_section">
                <MenuList {...{ menuData, isLoading }} />
-               <Component {...{ translateid }} />
+               <Component {...{ translateid, }} assets={localRoutes[translateid]?.assets??undefined} values={localRoutes[translateid]?.values??undefined} />
             </div>
          )}
       </Container>
@@ -94,7 +72,7 @@ const Container = styled.div`
    // background: radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%);
 `;
 
-export const TableHeader = () => {
+export const TableHeader = ({ blank }) => {
    const [search] = useCustomSearchParams();
    const { storeid } = useParams();
    // const langlist = queryData('storelangs', storeid);
@@ -109,20 +87,24 @@ export const TableHeader = () => {
             <col />
             <col width="110px" />
          </colgroup>
-         <StyledTableHead>
+         <StyledTableHead blank={blank ? blank.toString() : ``}>
             <tr>
                <th></th>
                <th>
-                  <StyledHead>
-                     <img src={`https://static-storage.siro.mn/country-flags/mn.svg`} alt="" />
-                     Монгол
-                  </StyledHead>
+                  {!blank && (
+                     <StyledHead>
+                        <img src={`https://static-storage.siro.mn/country-flags/mn.svg`} alt="" />
+                        Монгол
+                     </StyledHead>
+                  )}
                </th>
                <th>
-                  <StyledHead>
-                     <img src={found?.img ?? `https://static-storage.siro.mn/country-flags/mn.svg`} alt={found?.name ?? `image`} />
-                     {found?.name}
-                  </StyledHead>
+                  {!blank && (
+                     <StyledHead>
+                        <img src={found?.img ?? `https://static-storage.siro.mn/country-flags/mn.svg`} alt={found?.name ?? `image`} />
+                        {found?.name}
+                     </StyledHead>
+                  )}
                </th>
                <th></th>
             </tr>
@@ -133,6 +115,9 @@ export const TableHeader = () => {
 
 const StyledTableHead = styled.thead`
    background-color: ${(props) => props.theme.bgHover};
+   th {
+      ${(props) => (props.blank ? `padding:0px !important; border:none !important;` : ``)}
+   }
 `;
 
 const StyledHead = styled.div`

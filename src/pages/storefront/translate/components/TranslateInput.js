@@ -100,7 +100,7 @@ const Container = styled.div`
    }
 `;
 
-export const TextInput = ({ active, value, onChange }) => {
+export const TextInput = ({ active, value, onChange, ...props }) => {
    const inpref = useRef();
 
    useMemo(() => {
@@ -120,7 +120,8 @@ export const TextInput = ({ active, value, onChange }) => {
          onChange={(e) => onChange(e.target.value)}
          datastate={active ? `active` : ``}
          rows="1"
-         placeholder={process.env.PUBLIC_URL + `/img/placeholder.jpeg` ?? ''}
+         // placeholder={process.env.PUBLIC_URL + `/img/placeholder.jpeg` ?? ''}
+         placeholder={props.pholder}
       />
    );
 };
