@@ -180,7 +180,14 @@ export const TextInputStyle = styled.div`
          height: ${(props) => props.theme.heightSm}px;
       }
    }
-
+   .rdp-button{
+      &:hover{
+         background-color: ${props=>props.theme.bgHover} !important;
+      }
+   }
+   .rdp-day_selected{
+      background-color: ${props=>props.theme.mainColor} !important;
+   }
    .input-md {
       font-size: ${(props) => props.theme.fs2};
       height: ${(props) => props.theme.heightMd}px;

@@ -56,6 +56,7 @@ const CategoryAction = ({ setSelect, select }) => {
             method: isUpdate ? body.method ?? 'put' : 'post',
             url: `category${isUpdate ? `/${select.data.id}` : ``}`,
             body: isUpdate ? body : { ...body, parentId: headNav?.parentId },
+            successAlert:true
          }),
       onSuccess: () => {
          useReFetch(`${qKey.category}/search`);

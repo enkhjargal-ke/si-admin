@@ -117,91 +117,92 @@ const OtherContents = ({ translateid, assets, values }) => {
             {isLoading ? (
                <Skeleton height="220px" />
             ) : (
-               <div className="table_parent">
-                  <table>
-                     <TableHeader />
-                     <tbody>
-                        {Object.keys(pageAsset)?.map((item, ind) => {
-                           const defValue = data?._source[item];
-                           const secondValue = secondLang?.[item];
-                           return (
-                              <tr key={ind}>
-                                 <td>{pageAsset[item].title}</td>
-                                 <td className="with_content withpadding content_disabled">
-                                    <div className="disabled one_line">{defValue}</div>
-                                    <div className="ghost" />
-                                 </td>
+               <>
+                  <div className="table_parent">
+                     <table>
+                        <TableHeader />
+                        <tbody>
+                           {Object.keys(pageAsset)?.map((item, ind) => {
+                              const defValue = data?._source[item];
+                              const secondValue = secondLang?.[item];
+                              return (
+                                 <tr key={ind}>
+                                    <td>{pageAsset[item].title}</td>
+                                    <td className="with_content withpadding content_disabled">
+                                       <div className="disabled one_line">{defValue}</div>
+                                       <div className="ghost" />
+                                    </td>
 
-                                 <td className="with_content">
-                                    <TranslateInput
-                                       value={secondValue}
-                                       mutateLoading={autoLoading}
-                                       onChange={(value) => onChange(value, item)}
-                                       rowSaveAction={(type) => rowSaveAction(type, defValue, item)}
-                                       pholder={defValue}
-                                       Content={TextInput}
-                                    />
-                                 </td>
-                                 <td>
-                                    <div className={`status ${secondValue ? `active` : ``}`}>
-                                       {secondValue ? `Орчуулагдсан` : `Орчуулаагүй`}
-                                    </div>
-                                    {/* <div className={`status `}>Орчуулаагүй</div> */}
-                                 </td>
-                              </tr>
-                           );
-                        })}
-                     </tbody>
-                  </table>
-               </div>
+                                    <td className="with_content">
+                                       <TranslateInput
+                                          value={secondValue}
+                                          mutateLoading={autoLoading}
+                                          onChange={(value) => onChange(value, item)}
+                                          rowSaveAction={(type) => rowSaveAction(type, defValue, item)}
+                                          pholder={defValue}
+                                          Content={TextInput}
+                                       />
+                                    </td>
+                                    <td>
+                                       <div className={`status ${secondValue ? `active` : ``}`}>
+                                          {secondValue ? `Орчуулагдсан` : `Орчуулаагүй`}
+                                       </div>
+                                       {/* <div className={`status `}>Орчуулаагүй</div> */}
+                                    </td>
+                                 </tr>
+                              );
+                           })}
+                        </tbody>
+                     </table>
+                  </div>
+                  {values &&
+                     secAddition?.length > 0 &&
+                     secAddition?.map((element, index) => {
+                        // const defValue = element.value;
+                        const secondValue = element.translation;
+                        return (
+                           <WrapperBox
+                              key={index}
+                              padding="0px"
+                              margin={`${index === 0 ? `28` : `0`}px 0px 0px 0px`}
+                              className={`content_wrapper none-${index === 0 ? `bottom` : `top`}`}
+                           >
+                              {index === 0 && <div className="title">Нэмэлт утга</div>}
+                              <div className="table_parent">
+                                 <table>
+                                    <TableHeader blank={index !== 0} />
+                                    <tbody>
+                                       <tr>
+                                          <td>{index + 1}.</td>
+                                          <td className="with_content withpadding content_disabled">
+                                             <div className="disabled one_line">{element.value}</div>
+                                             <div className="ghost" />
+                                          </td>
+                                          <td className="with_content">
+                                             <TranslateInput
+                                                value={secondValue}
+                                                mutateLoading={autoLoading}
+                                                onChange={(value) => onChangeAddition(value, element.value)}
+                                                rowSaveAction={(type) => onSaveAddition(element.value, element.value, type)}
+                                                pholder={element.value}
+                                                Content={TextInput}
+                                             />
+                                          </td>
+                                          <td>
+                                             <div className={`status ${secondValue ? `active` : ``}`}>
+                                                {secondValue ? `Орчуулагдсан` : `Орчуулаагүй`}
+                                             </div>
+                                          </td>
+                                       </tr>
+                                    </tbody>
+                                 </table>
+                              </div>
+                           </WrapperBox>
+                        );
+                     })}
+               </>
             )}
          </WrapperBox>
-
-         {values &&
-            secAddition?.length > 0 &&
-            secAddition?.map((element, index) => {
-               // const defValue = element.value;
-               const secondValue = element.translation;
-               return (
-                  <WrapperBox
-                     key={index}
-                     padding="0px"
-                     margin={`${index === 0 ? `28` : `0`}px 0px 0px 0px`}
-                     className={`content_wrapper none-${index === 0 ? `bottom` : `top`}`}
-                  >
-                     {index === 0 && <div className="title">Нэмэлт утга</div>}
-                     <div className="table_parent">
-                        <table>
-                           <TableHeader blank={index !== 0} />
-                           <tbody>
-                              <tr>
-                                 <td>{index + 1}.</td>
-                                 <td className="with_content withpadding content_disabled">
-                                    <div className="disabled one_line">{element.value}</div>
-                                    <div className="ghost" />
-                                 </td>
-                                 <td className="with_content">
-                                    <TranslateInput
-                                       value={secondValue}
-                                       mutateLoading={autoLoading}
-                                       onChange={(value) => onChangeAddition(value, element.value)}
-                                       rowSaveAction={(type) => onSaveAddition(element.value, element.value, type)}
-                                       pholder={element.value}
-                                       Content={TextInput}
-                                    />
-                                 </td>
-                                 <td>
-                                    <div className={`status ${secondValue ? `active` : ``}`}>
-                                       {secondValue ? `Орчуулагдсан` : `Орчуулаагүй`}
-                                    </div>
-                                 </td>
-                              </tr>
-                           </tbody>
-                        </table>
-                     </div>
-                  </WrapperBox>
-               );
-            })}
       </StyledContainer>
    );
 };

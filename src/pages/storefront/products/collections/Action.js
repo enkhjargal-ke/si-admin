@@ -120,6 +120,7 @@ const Action = () => {
             method: body.method,
             url: `collection${!isNew ? `/${collectid}` : ``}`,
             body: body.data ?? {},
+            successAlert:true
          }),
       onSuccess: () => {
          useReFetch(`${qKey.collection}/search`);
