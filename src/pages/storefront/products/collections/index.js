@@ -13,6 +13,7 @@ import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 
+
 const Collections = ({ name }) => {
    const navigate = useNavigate()
    // const [select, setSelect] = useState(initialAction);

@@ -16,26 +16,180 @@ import { IoIosArrowForward } from 'react-icons/io';
 import LangActions from './components/LangActions';
 import { getCTBody } from '../content';
 import { formBody } from '../form';
+import { prodFetchBody } from '../products';
 import PageContent from './detailhome/layout/PageContent';
 import CollectionContent from './detailhome/layout/CollectionContent';
 import FormContent from './detailhome/layout/FormContent';
+import ProductContent from './detailhome/layout/ProductContent';
+import OtherContents from './detailhome/layout/product/OtherContents';
+import { fecthBodyCategory } from '../products/category';
 
 export const localRoutes = {
+   [qKey.product]: {
+      name: 'Бүтээгдэхүүн',
+      Component: ProductContent,
+      afterSuccess: (resdata, settle) => {
+         const resdatas = resdata?.data?.hits?.hits;
+         settle(
+            resdatas,
+            resdatas.map((item) => ({ id: item?._id, name: item._source?.name }))
+         );
+      },
+      fetchBody: prodFetchBody,
+   },
+   [qKey.collection]: {
+      group: qKey.product,
+      name: 'Коллекц',
+      Component: OtherContents,
+      afterSuccess: (resdata, settle) => {
+         settle(
+            resdata,
+            resdata.map((item) => ({ id: item?._id, name: item._source?.name }))
+         );
+      },
+      fetchBody: {
+         mainUrl: window.urls.product,
+         url: 'collection/search',
+         method: 'post',
+      },
+   },
+
+   [qKey.brand]: {
+      group: qKey.product,
+      name: 'Брэнд',
+      Component: OtherContents,
+      afterSuccess: (resdata, settle) => {
+         settle(
+            resdata,
+            resdata.map((item) => ({ id: item?._id, name: item._source?.name }))
+         );
+      },
+      fetchBody: {
+         mainUrl: window.urls.product,
+         url: 'brand',
+      },
+   },
+
+   [qKey.category]: {
+      group: qKey.product,
+      name: 'Ангилал',
+      Component: OtherContents,
+      // angilal deer description button nemeh
+      // ableToTranslate:{
+      //    description:{
+      //       title: 'Тайлбар',
+      //    }
+      // },
+      afterSuccess: (resdata, settle) => {
+         settle(
+            resdata?.data,
+            resdata?.data?.map((item) => ({ id: item?._id, name: item._source?.name }))
+         );
+      },
+      fetchBody: fecthBodyCategory,
+   },
+
+   [qKey.discount]: {
+      group: qKey.product,
+      name: 'Хөнгөлөлт',
+      Component: OtherContents,
+      assets: {
+         name:{
+            title:'Нэр'
+         },
+         description: {
+            title: 'Тайлбар',
+         },
+      },
+      afterSuccess: (resdata, settle) => {
+         settle(
+            resdata,
+            resdata?.map((item) => ({ id: item?._id, name: item._source?.name }))
+         );
+      },
+      fetchBody: {
+         mainUrl: window.urls.product,
+         url: 'discount',
+      },
+   },
+   // ene 2 deer list data tai orj irj bgaa ( with variant option )
+   [qKey.property]: {
+      group: qKey.product,
+      name: 'Бүтээгдэхүүний үзүүлэлтүүд',
+      Component: OtherContents,
+      values:true,
+      assets: {
+         label: {
+            title: 'Нэр',
+         },
+      },
+      afterSuccess: (resdata, settle) => {
+         settle(
+            resdata,
+            resdata?.map((item) => ({ id: item?._id, name: item._source?.label }))
+         );
+      },
+      fetchBody: {
+         mainUrl: window.urls.product,
+         url: 'property',
+      },
+   },
+
+   [qKey.variantoption]: {
+      group: qKey.product,
+      name: 'Сонголтын үзүүлэлтүүд',
+      Component: OtherContents,
+      values:true,
+      assets: {
+         label: {
+            title: 'Нэр',
+         },
+      },
+      afterSuccess: (resdata, settle) => {
+         settle(
+            resdata,
+            resdata?.map((item) => ({ id: item?._id, name: item._source?.label }))
+         );
+      },
+      fetchBody: {
+         mainUrl: window.urls.product,
+         url: 'variant-option',
+      },
+   },
+
    [qKey.pages]: {
       name: 'Хуудас удирдлага',
-      Component:PageContent,
-      fetchBody:{
-         url:'page'
-      }
+      Component: PageContent,
+      afterSuccess: (resdata, settle) => {
+         settle(resdata, resdata);
+      },
+      fetchBody: {
+         url: 'page',
+      },
    },
    [qKey.ct]: {
       name: 'Контент дата',
       fetchBody: getCTBody,
+      afterSuccess: (resdata, settle) => {
+         settle(
+            resdata,
+            resdata.map((item) => ({ id: item?._id, name: item._source?.name }))
+         );
+      },
       Component: CollectionContent,
    },
    [qKey.ft]: {
       name: 'Форм удирдлага',
       fetchBody: formBody,
+      afterSuccess: (resdata, settle) => {
+         resdata.map((item) => ({ id: item?._id, name: item._source?.title }));
+         settle(
+            resdata,
+            resdata
+               // ?.map((item) => ({ ...item, _source: c[qKey.ft](item._source) }))
+               .map((item) => ({ id: item?._id, name: item._source?.title }))
+         );
+      },
       Component: FormContent,
    },
 };
@@ -83,7 +237,11 @@ const Translate = ({ name }) => {
                         <div className="list_items header">Орчуулах боломжтой контентууд</div>
                         {Object.keys(localRoutes).map((item, ind) => {
                            return (
-                              <div key={ind} onClick={() => navigateSearch(item, search)} className="list_items">
+                              <div
+                                 key={ind}
+                                 onClick={() => navigateSearch(item, search)}
+                                 className={`list_items ${localRoutes[item]?.group ? `children` : ``}`}
+                              >
                                  {localRoutes[item]?.name} <IoIosArrowForward />
                               </div>
                            );
@@ -138,7 +296,7 @@ const Container = styled.div`
          .wrapper_custom {
             display: flex;
             align-items: center;
-            justify-content:space-between;
+            justify-content: space-between;
             gap: 14px;
             .settings {
                cursor: pointer;
@@ -170,6 +328,9 @@ const Container = styled.div`
                &:hover {
                   background-color: ${(props) => props.theme.bgHover};
                }
+            }
+            .children{
+               padding-left:54px;
             }
             .header {
                background-color: ${(props) => props.theme.bgHover};

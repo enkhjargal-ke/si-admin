@@ -9,7 +9,7 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
    return (
       <HeadTitle className={className}>
          {initialLoad ? (
-            <Skeleton height="40px" />
+            <Skeleton height="40px" width="300px" />
          ) : (
             <div className="text">
                {backAction} {title}

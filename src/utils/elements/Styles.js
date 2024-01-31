@@ -354,6 +354,15 @@ export const StyledContainer = styled.div`
          }
       }
    }
+   .none-top{
+      border-top-left-radius: 0px;
+      border-top-right-radius: 0px;
+      border-top: none;
+   }
+   .none-bottom{
+      border-bottom-left-radius: 0px;
+      border-bottom-right-radius: 0px;
+   }
    .header_v2 {
       padding-top: 0px;
    }

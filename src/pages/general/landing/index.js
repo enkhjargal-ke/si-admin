@@ -12,6 +12,7 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import { IoSearchOutline } from 'react-icons/io5';
+// import TestDrag from "components/TestDrag"
 
 const Status = Object.freeze({
    ACTIVE: 'ACTIVE',
@@ -44,6 +45,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
    return (
       <Container>
+         {/* <TestDrag /> */}
          <StickyHeader
             btntext="Шинээр сайт үүсгэх"
             className="container"
