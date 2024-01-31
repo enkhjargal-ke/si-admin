@@ -74,7 +74,8 @@ const PageActions = ({ handle, selected }) => {
    const onChange = (name, value) => {
       // if(name === "media") return  setValue(name, data);
       setValue(name, value);
-      if (name === 'name') {
+
+      if (name === 'name' && selected.type === 'add') {
          setValue('slug', `/${value}`);
          setValue('seoTitle', value);
       }

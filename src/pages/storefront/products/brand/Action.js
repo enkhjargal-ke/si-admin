@@ -28,11 +28,12 @@ const Action = ({ selected, handle, refetch }) => {
             mainUrl: window.urls.product,
             url: `brand${selected.data?.id ? `/${selected.data?.id}` : ``}`,
             method: actionTypes[selected.type]?.method,
+            successAlert:true,
             body: body,
          }),
       // onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
-         refetch();
+         refetch?.();
          handle(false, handle.type);
       },
    });
