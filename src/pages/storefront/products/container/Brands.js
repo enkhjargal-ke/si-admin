@@ -11,7 +11,7 @@ import Action from 'pages/storefront/products/brand/Action';
 
 const Brands = ({ setValue, product }) => {
    const [select, setSelect] = useState(initialAction);
-   const { data = [], isLoading } = useQuery({
+   const { data = [], isLoading, refetch } = useQuery({
       queryKey: [qKey.brand],
       queryFn: () => request({ url: `brand`, mainUrl: window.urls.product, searchParams: { size: 50, page: 1 }  }),
    });
@@ -48,7 +48,7 @@ const Brands = ({ setValue, product }) => {
             open={select.isOpen}
             onCancel={() => setSelect((prev) => ({ ...prev, isOpen: false }))}
          >
-            <Action handle={(e) => setSelect({ isOpen: e, type: 'add' })} selected={select} />
+            <Action handle={() => setSelect(initialAction)} selected={select} refetch={refetch} />
          </Dialog>
       </StyledBrand>
    );

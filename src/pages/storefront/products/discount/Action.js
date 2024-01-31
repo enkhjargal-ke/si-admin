@@ -28,6 +28,7 @@ const Action = ({ selected, handle }) => {
             url: `discount${selected.data?.id ? `/${selected.data?.id}` : ``}`,
             method: actionTypes[selected.type]?.method,
             body: body,
+            successAlert:true
          }),
       onSuccess: () => {
          useReFetch(qKey.discount);

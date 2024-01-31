@@ -19,12 +19,10 @@ const FormRoutes = React.lazy(() => import('utils/routes/components/FormRoutes')
 const DynamicForms = React.lazy(() => import('pages/storefront/form'));
 const Translate = React.lazy(() => import('pages/storefront/translate'));
 const TranslateDetail = React.lazy(() => import('pages/storefront/translate/detailhome/Detailpage'));
-
 const Products = React.lazy(() => import('pages/storefront/products'));
 const ProductAction = React.lazy(() => import('pages/storefront/products/ProductAction'));
 const Collections = React.lazy(() => import('pages/storefront/products/collections'));
 const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'));
-
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));

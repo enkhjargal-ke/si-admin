@@ -1,22 +1,25 @@
 import { createGlobalStyle, keyframes } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
-   const config_main = { mainColor: darkMode ? '#0496ff' : '#0f62e6' }; //#4945ff  #0496ff
+   const config_main = { mainColor: darkMode ? '#0f62e6' : '#0f62e6' }; //#4945ff  #0496ff
    // const config_main = { mainColor: darkMode ? '#0496ff' : '#4945ff' } //#4945ff  #0496ff
    const config = {
       // background: darkMode ? '#212134' : '#fcfcfc',
       status: darkMode ? 'dark' : 'light',
-      bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
-      boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
+      bodyBackground: darkMode ? '#0f172a' : '#eceff3', //#f6fafe
+      boxBackground: darkMode ? '#1e293b' : '#fff',
+    //   bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
+    //   boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
       maskBackground: darkMode ? 'rgba(255, 255, 255, 0.18)' : '#162d3d7a',
-      textColor: darkMode ? '#FFFFFF' : '#162d3d',
-      lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#577083', //344b80
+      textColor: darkMode ? '#F1F5F9' : '#162d3d',
+      lightTextColor: darkMode ? '#94a3b8' : '#577083', //344b80
       lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
       borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
       sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
-      inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
       dangerColor: darkMode ? '#dc3c1e' : '#ee5951',
-      bgHover: darkMode ? '#343541' : '#f4f7ff', //#e3e7ed - left menu bg
+      
+      inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
+      bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
       isDark: darkMode,
       leftMenuWidth: 280,
