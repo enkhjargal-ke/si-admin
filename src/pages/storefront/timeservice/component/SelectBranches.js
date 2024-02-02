@@ -9,13 +9,10 @@ import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const SelectBranches = ({ control, name }) => {
+const SelectBranches = ({ control, name, roomname, multiple, padding }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: 'branches', defaultValue: [] });
-   const { field: roomField } = useController({ control: control, name: 'rooms', defaultValue: [] });
-   useEffect(() => {
-      roomField.onChange(roomField.value?.filter((element) => field.value.find((value) => element.branch === value.id)));
-   }, [field.value]);
+   const { field } = useController({ control: control, name: name });
+
    const { data: branches, isLoading } = useQuery({
       queryKey: [`${qKey.branch}/list`],
       queryFn: () =>
@@ -30,7 +27,7 @@ const SelectBranches = ({ control, name }) => {
          }),
    });
    return (
-      <StyledSelect padding={24}>
+      <StyledSelect padding={padding}>
          <div className="table_head">
             <span className="text">Салбарууд</span>
             <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Салбар нэмэх, хасах" />
@@ -40,7 +37,7 @@ const SelectBranches = ({ control, name }) => {
             columns={columnDef}
             data={
                branches
-                  ?.filter((item) => field.value.find((value) => value.id === item._id))
+                  ?.filter((item) => (multiple ? field.value?.find((value) => value.id === item._id) : field.value === item._id))
                   ?.map((item) => ({ id: item?._id, ...item?._source })) ?? []
             }
             hidePagination
@@ -57,8 +54,8 @@ const SelectBranches = ({ control, name }) => {
             onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
          >
             <ProductList
+               multiple={multiple}
                field={field}
-               roomField={roomField}
                data={branches?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
                selected={selectData}
             />
@@ -68,7 +65,7 @@ const SelectBranches = ({ control, name }) => {
 };
 
 export default SelectBranches;
-const ProductList = ({ data, field, roomField }) => {
+const ProductList = ({ data, field, multiple }) => {
    return (
       <StyledList>
          <div className="header_search"></div>
@@ -78,14 +75,22 @@ const ProductList = ({ data, field, roomField }) => {
                   <div
                      key={index}
                      onClick={() => {
-                        field.value?.find((value) => item.id === value.id)
-                           ? field.onChange(field.value?.filter((element) => element.id !== item.id))
-                           : field.onChange([...(field.value ?? []), { id: item.id, name: item.name }]);
+                        if (multiple) {
+                           field.value?.find((value) => item.id === value.id)
+                              ? field.onChange(field.value?.filter((element) => element.id !== item.id))
+                              : field.onChange([...(field.value ?? []), { id: item.id, name: item.name }]);
+                        } else {
+                           field.onChange(item.id);
+                        }
                      }}
                      className="items"
                   >
-                     <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} />
-                     <img src={item?.image ?? holder} alt="img" />
+                     {multiple ? (
+                        <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} />
+                     ) : (
+                        <Checkbox checked={field.value === item.id ? true : false} />
+                     )}
+                     <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
                      <span className="name">{item?.name}</span>
                   </div>
                );

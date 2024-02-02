@@ -3,8 +3,8 @@ import { Button, DatePicker, SelectInput, Table, TextInput } from 'components/cu
 import Sticky from 'components/custom/utils/Sticky';
 import Header from 'components/layouts/Header';
 import RouteHeader from 'components/RouteHeader';
-import { addHours, format, formatISO9075, formatRFC3339 } from 'date-fns';
-import React, { useEffect, useState } from 'react';
+import { addMinutes, format, formatISO } from 'date-fns';
+import React, { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { CiTrash } from 'react-icons/ci';
 import { GoArrowLeft } from 'react-icons/go';
@@ -16,6 +16,8 @@ import { WrapperBox } from 'utils/elements/Styles';
 import request, { useReFetch } from 'utils/request';
 import { mn } from 'date-fns/locale';
 import { getDayName } from '../workschedule';
+import SelectBranches from '../component/SelectBranches';
+import SelectRooms from '../component/SelectRooms';
 
 const initial = {
    start_date: '',
@@ -35,7 +37,8 @@ const Action = () => {
    const { slotid, storeid } = useParams();
    const isNew = slotid === 'new';
    const [confirm, setConfirm] = useState(false);
-   const { handleSubmit, control, reset, watch, setValue, setError, clearErrors } = useForm({ defaultValues: initial });
+   const checkedDataWrapperRef = useRef();
+   const { handleSubmit, control, reset, watch, setValue, setError, clearErrors, unregister } = useForm({ defaultValues: initial });
    const slot = watch();
    const [serviceData, setServiceData] = useState();
    const [chekedData, setChekedData] = useState([]);
@@ -74,11 +77,11 @@ const Action = () => {
          request({
             mainUrl: window.urls.product,
             method: body.method,
-            url: `slot/check/${serviceData?.booking_limit_type}`,
-            body: body ?? {},
+            url: `slot/${serviceData?.booking_limit_type}`,
+            body: body.data ?? {},
          }),
       onSuccess: () => {
-         //  useReFetch(`${qKey.slot}/search`);
+         useReFetch(`${qKey.slot}/${serviceData?.booking_limit_type}/list`);
          navigate(`/webspaces/${storeid}/timeservice/slot`);
       },
    });
@@ -97,30 +100,35 @@ const Action = () => {
    });
 
    useEffect(() => {
-      setServiceData(serviceDatas?.find((item) => item._id === slot.service_id)?._source);
-      request({
-         mainUrl: window.urls.product,
-         url: `schedule/list`,
-         method: 'post',
-         body: {
-            service_id: slot?.service_id,
-         },
-      }).then((resdata) => {
-         const data = resdata.map((item) => item?._source);
-         const dd = { ...weekday, ...Object.groupBy(data, (item) => item.week_day) };
-         console.log(Object.entries(dd));
-         setWorkingSchedule(Object.entries(dd));
-      });
+      if (slot?.service_id) {
+         setServiceData(serviceDatas?.find((item) => item._id === slot.service_id)?._source);
+         request({
+            mainUrl: window.urls.product,
+            url: `schedule/list`,
+            method: 'post',
+            body: {
+               service_id: slot?.service_id,
+            },
+         }).then((resdata) => {
+            const data = resdata.map((item) => item?._source);
+            const dd = { ...weekday, ...Object.groupBy(data, (item) => item.week_day) };
+            setWorkingSchedule(Object.entries(dd));
+         });
+      }
    }, [slot?.service_id]);
+   useEffect(() => {
+      if (slot?.interval_type === 'based_duration') {
+         unregister('interval_duration_minute');
+      }
+   }, [slot?.interval_type]);
 
    const onSubmit = (data) => {
       console.log(data);
-      // mutate({ data: data, method: isNew ? `post` : `put` });
+      mutate({ data: data, method: isNew ? `post` : `put` });
    };
-   console.log(serviceData?.booking_limit_type);
    const handleCheckForm = (data) => {
-      console.log(data);
       mutateCheck(data);
+      checkedDataWrapperRef.current.focus();
    };
    return (
       <StyledAction>
@@ -163,9 +171,9 @@ const Action = () => {
          </Sticky>
 
          <div className="parent">
-            <WrapperBox padding="25px 25px">
-               <div className="main_sectors">
-                  <div className="left_side">
+            <div className="main_sectors">
+               <div className="left_side">
+                  <WrapperBox padding="25px 25px">
                      <div className="items">
                         <SelectInput
                            isLoading={isLoadingService}
@@ -191,16 +199,16 @@ const Action = () => {
                            />
                            <TextInput
                               label="Эхлэх цаг"
-                              value={slot?.start_date ? format(addHours(slot.start_date, -8), 'HH:mm', { locale: mn }) : '00:00'}
+                              value={slot?.start_date ? format(slot.start_date, 'HH:mm', { locale: mn }) : '00:00'}
                               onChange={(e, value) => {
                                  if (!slot?.start_date) {
                                     setError('start_date', { message: 'Эхлэх огноо оруулна уу' }, { shouldFocus: true });
                                     return;
                                  }
-                                 const datetime = new Date(`${slot?.start_date?.split('T')[0]} ${value}`).toLocaleString('en-US', {
-                                    hour12: false,
-                                 });
-                                 setValue('start_date', format(datetime, "yyyy-MM-dd'T'HH:mm'Z'", { locale: mn }));
+                                 setValue(
+                                    'start_date',
+                                    formatISO(new Date(`${slot?.start_date?.split('T')[0]} ${value}`), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+                                 );
                               }}
                               // width="100px"
                               type="time"
@@ -216,17 +224,17 @@ const Action = () => {
                            />
                            <TextInput
                               label="Дуусах цаг"
-                              value={slot?.end_date ? format(addHours(slot.end_date, -8), 'HH:mm', { locale: mn }) : '00:00'}
+                              value={slot?.end_date ? format(slot.end_date, 'HH:mm', { locale: mn }) : '00:00'}
                               onChange={(e, value) => {
                                  if (!slot?.end_date) {
                                     setError('end_date', { message: 'Дуусах огноо оруулна уу' }, { shouldFocus: true });
                                     return;
                                  }
                                  clearErrors('end_date');
-                                 const datetime = new Date(`${slot?.end_date?.split('T')[0]} ${value}`).toLocaleString('en-US', {
-                                    hour12: false,
-                                 });
-                                 setValue('end_date', format(datetime, "yyyy-MM-dd'T'HH:mm'Z'", { locale: mn }));
+                                 setValue(
+                                    'end_date',
+                                    formatISO(new Date(`${slot?.end_date?.split('T')[0]} ${value}`), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+                                 );
                               }}
                               // width="100px"
                               type="time"
@@ -277,22 +285,36 @@ const Action = () => {
                            </div>
                         )}
                      </div>
+                     <div className="items">
+                        <SelectBranches control={control} name="branch_id" />
+                     </div>
+                     <div className="items">
+                        <SelectRooms control={control} name="room_id" branches={slot?.branch_id} />
+                     </div>
 
                      <div className="check">
-                        <Button isLoading={isLoadingCheck} onClick={handleSubmit(handleCheckForm)} className="main">
+                        <Button loading={isLoadingCheck} onClick={handleSubmit(handleCheckForm)} className="main">
                            Шалгах
                         </Button>
                      </div>
+                  </WrapperBox>
+                  <WrapperBox padding="0px" margin="30px 0 0 0">
+                     <div className="title">Үүсэх хуваарь</div>
 
                      <div className="table">
+                        <input className="hidden" ref={checkedDataWrapperRef} />
                         <Table loading={isLoadingCheck} columns={columnDef} data={chekedData} hidePagination hideHead />
                      </div>
-                  </div>
-                  <div className="right_side">
-                     <Table columns={columnDefSchedule} data={workingSchedule} hidePagination hideHead />
-                  </div>
+                  </WrapperBox>
                </div>
-            </WrapperBox>
+               <div className="right_side">
+                  <WrapperBox padding="0px">
+                     <div className="title">7 хоногийн хуваарь</div>
+                     <Table columns={columnDefSchedule} data={workingSchedule} hidePagination hideHead />
+                  </WrapperBox>
+               </div>
+            </div>
+            {/* </WrapperBox> */}
          </div>
       </StyledAction>
    );
@@ -303,8 +325,6 @@ const StyledAction = styled.div`
    margin-bottom: 80px;
    .parent {
       width: 100%;
-      //   display: grid;
-      //   grid-template-columns: repeat(12, 1fr);
       gap: ${(props) => props.theme.cardsGap}px;
       .main_sectors {
          width: 100%;
@@ -327,6 +347,7 @@ const StyledAction = styled.div`
                }
             }
             .check {
+               margin-top: 24px;
                display: flex;
                justify-content: flex-end;
             }
@@ -335,6 +356,9 @@ const StyledAction = styled.div`
             display: flex;
             flex-direction: column;
             grid-column: span 4 / auto;
+            position: sticky;
+            top: 70px;
+            align-self: start;
             .half {
                display: flex;
                gap: 20px;
@@ -342,51 +366,81 @@ const StyledAction = styled.div`
             }
          }
       }
-      //   .right_sector {
-      //      grid-column: span 4 / auto;
-      //      display: flex;
-      //      flex-direction: column;
-      //      gap: 25px;
-      //   }
    }
-   .select_type {
-      border-bottom: 1px solid ${(props) => props.theme.borderColor};
-      // background-color: ${(props) => props.theme.bgHover};
-      margin-bottom: 25px;
-      padding: 20px 30px;
-      .parent_label {
-         display: flex;
-         align-items: center;
-         gap: 12px;
-         font-size: ${(props) => props.theme.fs2};
-         margin-bottom: 16px;
-      }
-      .select_section {
-         display: grid;
-         grid-template-columns: 1fr 1fr;
-         grid-gap: 15px;
-      }
+   .title {
+      padding: 15px;
+      font-size: ${(props) => props.theme.fs2};
+      font-weight: 500;
+   }
+   .hidden {
+      height: 0;
+      padding: 0;
+      border: none;
    }
 `;
 const columnDef = [
    {
       header: '',
       accessorKey: 'index',
-      size: 20,
+      size: 100,
       cell: ({ row }) => {
          return <StyledIndex>{row.index + 1}.</StyledIndex>;
       },
    },
    {
-      header: '',
-      accessorKey: 'date',
-      size: 300,
+      header: 'Өдөр',
+      accessorKey: 'week_day',
+      size: 100,
+      cell: ({ row, getValue }) => {
+         return <StyledIndex>{getDayName(parseInt(getValue()))}</StyledIndex>;
+      },
+   },
+   {
+      header: 'Эхлэх хугацаа',
+      accessorKey: 'date_with_time_zone',
+      size: 200,
+      cell: ({ row, getValue }) => {
+         return (
+            <StyledCont>
+               {
+                  <div className="dd">
+                     <div className="box">{format(new Date(getValue()), 'yyyy-MM-dd')}</div>
+                     <div className="box">{format(new Date(getValue()), 'HH:mm')}</div>
+                  </div>
+               }
+            </StyledCont>
+         );
+      },
+   },
+   {
+      header: 'Дуусах хугацаа',
+      accessorKey: 'end_date',
+      size: 200,
+      cell: ({ row, getValue }) => {
+         const startDate = row.original.date_with_time_zone;
+         // const result = addMinutes(new Date(2014, 6, 10, 12, 0), 30);
+         return (
+            <StyledCont>
+               {
+                  <div className="dd">
+                     <div className="box">
+                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}
+                     </div>
+                     <div className="box">
+                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}
+                     </div>
+                  </div>
+               }
+            </StyledCont>
+         );
+      },
    },
 ];
 const columnDefSchedule = [
    {
       header: 'Өдөр',
       accessorKey: '0',
+      size: 60,
       cell: ({ row, getValue }) => {
          return (
             <StyledCont>
@@ -405,8 +459,9 @@ const columnDefSchedule = [
                {getValue().length === 0
                   ? 'Ажиллахгүй'
                   : getValue().map((item, index) => (
-                       <div key={index} className="box">
-                          {`${item.start} - ${item.end}`}
+                       <div className="dd" key={index}>
+                          <div className="box">{`${item.start} - ${item.end}`}</div>
+                          <div className="box">{`${item.type}`}</div>
                        </div>
                     ))}
             </StyledCont>
@@ -418,6 +473,10 @@ const StyledCont = styled.div`
    display: flex;
    flex-direction: column;
    gap: 10px;
+   .dd {
+      display: flex;
+      gap: 10px;
+   }
    .box {
       padding: 10px;
       background: #e7f0ff;

@@ -34,24 +34,15 @@ const initial = {
    rooms: [],
    service_options: [],
    booking_limit_type: 'unlimited',
-   duration: 10,
-   duration_measure: '',
+   duration: 60,
+   duration_measure: 'min',
    buffer_duration: 10,
    buffer_duration_measure: 'min',
-   custom_interval_duration: 60,
-   interval_measure: 'min',
-   slot_time_type: 'based_duration',
-   available_slots: 10,
+   // custom_interval_duration: 60,
+   // interval_measure: 'min',
    image: '',
    images: [],
-   policy: {
-      // name: '',
-      // description: '',
-      // terms_of_service: '',
-      // must_check: false,
-      // cancellation: '',
-      // reschedule: '',
-   },
+   policy: {},
    booking_form: {
       name: '',
       description: '',
@@ -233,7 +224,7 @@ const Action = () => {
                            />
                         </div>
                      </div>
-                     {service?.booking_limit_type === 'unlimited' && (
+                     {/* {service?.booking_limit_type === 'unlimited' && (
                         <div className="half">
                            <div className="half-item">
                               <TextInput
@@ -255,7 +246,7 @@ const Action = () => {
                               />
                            </div>
                         </div>
-                     )}
+                     )} */}
 
                      <div className="half">
                         <div className="half-item">
@@ -279,27 +270,10 @@ const Action = () => {
                         </div>
                      </div>
                   </WrapperBox>
-                  <WrapperBox>
-                     <TextInput
-                        name="available_slots"
-                        type="number"
-                        label="Available_slots"
-                        control={control}
-                        rules={{ required: 'Available_slots' }}
-                        placeholder="Available_slots..."
-                     />
-                  </WrapperBox>
-                  <ChooseData
-                     name="slot_time_type"
-                     control={control}
-                     optionsData={slotTimeTypeOptions}
-                     title="Slot_time_type"
-                     padding="0px"
-                  />
                </CollapseBox>
                <CollapseBox title="Салбар, Өрөө" isCollapsed={true} padding="24px">
-                  <SelectBranches control={control} name="branches" />
-                  <SelectRooms control={control} name="rooms" branches={service?.branches} />
+                  <SelectBranches control={control} multiple name="branches" padding={'24px'} />
+                  <SelectRooms control={control} name="rooms" multiple branches={service?.branches} padding={'24px'} />
                </CollapseBox>
                <CollapseBox title="Үнэ" isCollapsed={true} padding="24px">
                   <SelectPrice control={control} name="price" data={service?.price} />

@@ -179,6 +179,7 @@ const SelectOption = ({ data, setSelectData, handleData }) => {
    );
 };
 const SelectPriceC = styled.div`
+   padding: 25px;
    .top {
       display: flex;
       gap: 20px;

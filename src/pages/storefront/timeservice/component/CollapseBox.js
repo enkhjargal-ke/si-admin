@@ -2,7 +2,7 @@ import { Button } from 'components/custom';
 import React, { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
 
-const CollapseBox = ({ title, text, isCollapsed, isError, children, clearErrors }) => {
+const CollapseBox = ({ title, text, isCollapsed, isError, children, clearErrors, padding }) => {
    const [collapsed, setCollapsed] = useState(isCollapsed ?? false);
    useEffect(() => {
       if (isError) setCollapsed(isError);
@@ -11,8 +11,8 @@ const CollapseBox = ({ title, text, isCollapsed, isError, children, clearErrors 
       <CollapseContainer>
          <div className="header">
             <div className="header-left">
-               <span className="title">{title}</span>
-               {!collapsed && <span className="text">{text}</span>}
+               {title && <span className="title">{title}</span>}
+               {!collapsed && text && <span className="text">{text}</span>}
             </div>
             <Button className="collapse-button" onClick={() => (setCollapsed((prev) => !prev), clearErrors?.())}>
                <span>
@@ -29,13 +29,10 @@ const CollapseBox = ({ title, text, isCollapsed, isError, children, clearErrors 
                </span>
             </Button>
          </div>
-         {/* {collapsed && ( */}
-         <div className="body">
+         <Parent className="body" height={`${collapsed ? '100%' : '0px'}`}>
             <div className="collapse-hr" />
-            {/* <WrapperBox className='' padding={padding ? padding : '0px'}>{children}</WrapperBox> */}
-            <Parent collapsed={`${collapsed}`}>{children}</Parent>
-         </div>
-         {/* )} */}
+            {children}
+         </Parent>
       </CollapseContainer>
    );
 };
@@ -100,14 +97,20 @@ const CollapseContainer = styled.div`
    }
 `;
 const Parent = styled.div`
-   ${(props) =>
-      props.collapsed !== 'true'
-         ? `
-   height:0;
+   transition: linear 0.5s;
+   height: ${(props) => props.height ?? '100%'};
    overflow: hidden;
-`
-         : `
-         height:auto;
-   overflow: unset;
-         `}
+   padding: ${(props) => props.padding ?? '0px'};
 `;
+
+//    ${(props) =>
+//       props.collapsed !== 'true'
+//          ? `
+//    height:0;
+//    overflow: hidden;
+// `
+//          : `
+//    height:${props.height ?? '100%'};
+//    overflow: unset;
+//    padding: ${props.padding ?? '0px'}
+//          `}

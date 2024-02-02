@@ -14,7 +14,7 @@ const ChooseData = ({ control, name, optionsData, title, padding }) => {
    return (
       <StyledSelect padding={padding}>
          <StyledList title={title}>
-            <div className="header">{title}</div>
+            {title && <div className="header">{title}</div>}
             <div className="list_parent">
                {optionsData?.map((item, index) => {
                   return (

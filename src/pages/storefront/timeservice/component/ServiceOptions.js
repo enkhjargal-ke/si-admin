@@ -9,19 +9,32 @@ import { initialAction } from 'utils/config/enums';
 import SelectServiceOptions from './SelectServiceOption';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { IoIosAdd } from 'react-icons/io';
+import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 const ServiceOptions = ({ name, control }) => {
-   const { fields, insert, remove, update,append } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
+   const { fields, insert, remove, update, append } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
    const handle = (cond, type, data, index) => {
       setSelectData({ isOpen: cond, type: type, data: data, index });
       setTypeModal(true);
    };
-   const [tableData, setTableData]= useState([]);
+   const [tableData, setTableData] = useState([]);
 
-   useEffect(() =>{
-      setTableData(fields?.map((item, index) => ({ ...item, data: item, index, handle, isCollapsed: item.isCollapsed ?? false })))
-   },[fields])
+   useEffect(() => {
+      setTableData(
+         fields?.map((item, index) => {
+            return {
+               ...item,
+               data: item,
+               index,
+               handle,
+               isCollapsed: false,
+               isActive: fields.find((it) => it.parent_key === item.key) ? true : false,
+               childLength: fields.filter((it) => it.parent_key === item.key).length,
+            };
+         })
+      );
+   }, [fields]);
    return (
       <ServiceOptionsC>
          <Table
@@ -36,6 +49,8 @@ const ServiceOptions = ({ name, control }) => {
                   const findItem = newArr.find((it) => it.key === item.key);
                   findItem.isCollapsed = !findItem.isCollapsed;
                });
+               const currentRow = newArr.find((item) => item.key === row?.key);
+               currentRow.isActive = !currentRow?.isActive;
                setTableData(newArr);
             }}
          />
@@ -61,7 +76,14 @@ const ServiceOptions = ({ name, control }) => {
             open={typeModal}
             onCancel={() => setTypeModal(false)}
          >
-            <SelectServiceOptions selected={selectData} setModalOpen={setTypeModal} insert={insert} append={append} update={update} remove={remove} />
+            <SelectServiceOptions
+               selected={selectData}
+               setModalOpen={setTypeModal}
+               insert={insert}
+               append={append}
+               update={update}
+               remove={remove}
+            />
          </Dialog>
       </ServiceOptionsC>
    );
@@ -92,9 +114,11 @@ const columnDef = [
       accessorKey: 'name',
       cell: ({ row, getValue }) => {
          return (
-            <StyledIndex level={row?.original?.level}>
-               {' '}
-               {row.original.isCollapsed ? 'true' : 'false'} {getValue()}
+            <StyledIndex isactive={`${row.original.isActive}`} level={row?.original?.level}>
+               <div className={`arrow_icon ${row.original.childLength === 0 ? 'hidden' : ''}`}>
+                  <MdOutlineKeyboardArrowRight />
+               </div>
+               {getValue()}
             </StyledIndex>
          );
       },
@@ -177,4 +201,20 @@ const StyledIndex = styled.div`
    font-weight: ${(props) => props.theme.fontSemiBold};
    color: ${(props) => props.theme.lightTextColor};
    padding-left: ${(props) => (props.level !== 1 ? `${props.level * 10}px` : '')};
+   position: relative;
+   display: flex;
+   align-items: center;
+   gap: 5px;
+   .arrow_icon {
+      transition: all 0.2s ease;
+      transform-origin: center;
+      transform: rotate(${(props) => (props.isactive === 'true' ? `90` : `0`)}deg);
+      svg {
+         font-size: 20px;
+         color: ${(props) => props.theme.lightTextColor};
+      }
+   }
+   .hidden {
+      visibility: hidden;
+   }
 `;

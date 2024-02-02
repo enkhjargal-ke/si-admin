@@ -66,7 +66,7 @@ const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, 
          <SelectInput
             isLoading={isLoadingBranch}
             name="branch"
-            // rules={{ required: 'Салбар сонгоно уу' }}
+            rules={{ required: 'Салбар сонгоно уу' }}
             control={control}
             label="Салбар"
             //  isMulti
@@ -113,7 +113,7 @@ const SelectRoom = ({ control, name, branch }) => {
       <SelectInput
          isLoading={isLoadingRooms}
          name={name}
-         // rules={{ required: 'Өрөө сонгоно уу' }}
+         rules={{ required: 'Өрөө сонгоно уу' }}
          control={control}
          label="Өрөө"
          //  isMulti

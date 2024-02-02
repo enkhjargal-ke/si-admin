@@ -318,19 +318,19 @@ const StyledHours = styled.div`
 export const getDayName = (index) => {
    switch (index) {
       case 0:
-         return 'Sunday';
+         return 'Ням';
       case 1:
-         return 'Monday';
+         return 'Даваа';
       case 2:
-         return 'Tuesday';
+         return 'Мягмар';
       case 3:
-         return 'Wednesday';
+         return 'Лхагва';
       case 4:
-         return 'Thursday';
+         return 'Пүрэв';
       case 5:
-         return 'Friday';
+         return 'Баасан';
       case 6:
-         return 'Saturday';
+         return 'Бямба';
    }
 };
 const renderData = ({ row, getValue }) => {

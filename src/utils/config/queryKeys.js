@@ -19,6 +19,7 @@ export const qKey = Object.freeze({
    room: 'room',
    schedule: 'schedule',
    slot: 'slot',
+   calendar: 'calendar',
    bookingCategory: 'services/catlist',
    services: 'services',
    storeuser: 'storeuser',

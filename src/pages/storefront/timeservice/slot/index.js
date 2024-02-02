@@ -1,71 +1,266 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Dialog, Table } from 'components/custom';
+import DeleteContent from 'components/DeleteContent';
 import EmptyState from 'components/EmptyState';
 import Header from 'components/layouts/Header';
 import { Empty } from 'components/svgs/advanced';
+import { addMinutes, format } from 'date-fns';
+import { holder } from 'pages/storefront/products';
 import React, { useState } from 'react';
+import { MdDelete, MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
+import { styled } from 'styled-components';
+import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import { WrapperBox } from 'utils/elements/Styles';
-import request from 'utils/request';
+import request, { useReFetch } from 'utils/request';
+import { getDayName } from '../workschedule';
 import Action from './Action';
-const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const index = (props) => {
    const navigate = useNavigate();
+   const [selectData, setSelectData] = useState(initialAction);
 
-   const { data = [], isLoading } = useQuery({
-      queryKey: [qKey.slot],
+   const { data: dataLimited, isLimitedLoading } = useQuery({
+      queryKey: [`${qKey.slot}/limited/list`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `slot/list`,
+            url: 'slot/limited/list',
             method: 'post',
             body: {
-               //    service_id: serviceid,
+               pagination: {
+                  page: 1,
+                  pageSize: 50,
+               },
+            },
+         }),
+   });
+   const { data: dataUnlimited, isUnlimitedLoading } = useQuery({
+      queryKey: [`${qKey.slot}/unlimited/list`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'slot/unlimited/list',
+            method: 'post',
+            body: {
+               page: 1,
+               pageSize: 10,
             },
          }),
    });
 
-   return (
-      <>
-         <Header onClick={() => navigate('new')} title={props.name} />
-         {data?.length === 0 ? (
-            <EmptyState icon={<Empty />} action={() => navigate('new')} title="Анхны slot үүсгэх" actionTitle={`Slot үүсгэх`} />
-         ) : (
-            <>
-               <Table
-                  loading={isLoading}
-                  columns={columnDef}
-                  action={(item) => {
-                     console.log(item);
-                  }}
-                  data={data?.map((item) => ({ id: item?._id, ...item?._source }))}
-               />
-            </>
-         )}
+   const { mutate, isLoading: updateLoad } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.product,
+            method: 'delete',
+            url: `slot/${body.type}/${body.id}`,
+         }),
+      onSuccess: () => {
+         useReFetch(`${qKey.slot}/limited/list`);
+         useReFetch(`${qKey.slot}/unlimited/list`);
+         // messageAlert('Хүсэлт амжилттай');
+         setSelectData({ isOpen: false });
+      },
+   });
 
-         {/* <Dialog
-            width={550}
-            title={'Slot'}
-            open={selectData.isOpen}
-            drawer
-            onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
-         >
-            <Action handle={handle} selected={selectData} />
-         </Dialog> */}
-      </>
+   const action = (isOpen, type, data) => {
+      console.log({ isOpen, type, data });
+      if (type === 'delete') {
+         setSelectData({ isOpen, type, data });
+         return;
+      }
+      navigate(`${data.id}`);
+   };
+   return (
+      <StyledContainer>
+         <Header onClick={() => navigate('new')} title={props.name} />
+         <div className="body-wrapper">
+            {dataLimited?.length === 0 ? (
+               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Limited slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
+            ) : (
+               <div className="wrapper">
+                  <span className="header">Limited</span>
+                  <Table
+                     loading={isLimitedLoading}
+                     columns={columnDef}
+                     // action={handle}
+                     data={dataLimited?.map((item) => ({ id: item?._id, ...item?._source, action: action }))}
+                  />
+               </div>
+            )}
+            {dataUnlimited?.length === 0 ? (
+               <EmptyState
+                  icon={<Empty />}
+                  action={() => navigate('new')}
+                  title="Unlimited slot байхгүй байна"
+                  actionTitle={`Slot үүсгэх`}
+               />
+            ) : (
+               <div className="wrapper">
+                  <span className="header">Unlimited</span>
+                  <Table
+                     loading={isUnlimitedLoading}
+                     columns={columnDef}
+                     data={dataUnlimited?.map((item) => ({ id: item?._id, ...item?._source, action: action }))}
+                  />
+               </div>
+            )}
+         </div>
+         <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
+            {console.log(selectData)}
+            <DeleteContent
+               handle={() => mutate({ id: selectData?.data.id, type: selectData?.data?.service_data?.booking_limit_type ?? 'limited' })}
+               modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
+               isLoading={updateLoad}
+            />
+         </Dialog>
+      </StyledContainer>
    );
 };
 
 export default index;
 const columnDef = [
    {
-      header: 'Хуудасны нэр',
-      accessorKey: 'name',
+      header: 'Service name',
+      accessorKey: 'service_data',
+      // size: 50,
+      cell: ({ row, getValue }) => {
+         return <StyledCont>{getValue()?.name}</StyledCont>;
+      },
    },
    {
-      header: 'Холбоос (slug)',
-      accessorKey: 'slug',
+      header: 'Өдөр',
+      accessorKey: 'week_day',
+      size: 100,
+      cell: ({ row, getValue }) => {
+         return <>{getDayName(parseInt(getValue()))}</>;
+      },
+   },
+   {
+      header: 'Эхлэх хугацаа',
+      accessorKey: 'date_with_time_zone',
+      size: 200,
+      cell: ({ row, getValue }) => {
+         return (
+            <StyledCont>
+               {
+                  <div className="dd">
+                     <div className="box">{format(new Date(getValue()), 'yyyy-MM-dd')}</div>
+                     <div className="box">{format(new Date(getValue()), 'HH:mm')}</div>
+                  </div>
+               }
+            </StyledCont>
+         );
+      },
+   },
+   {
+      header: 'Дуусах хугацаа',
+      accessorKey: 'end_date',
+      size: 200,
+      cell: ({ row, getValue }) => {
+         const startDate = row.original.date_with_time_zone;
+         return (
+            <StyledCont>
+               {
+                  <div className="dd">
+                     <div className="box">
+                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}
+                     </div>
+                     <div className="box">
+                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}
+                     </div>
+                  </div>
+               }
+            </StyledCont>
+         );
+      },
+   },
+   {
+      header: 'Interval_type',
+      accessorKey: 'interval_type',
+      cell: ({ getValue }) => {
+         return <>{getValue()} </>;
+      },
+   },
+   {
+      header: '',
+      accessorKey: 'action',
+      size: 70,
+      // maxSize: 130,
+      cell: ({ row }) => (
+         <Actionstyle>
+            {/* <div onClick={() => row.original?.action?.(true, 'edit', row.original)} className="action">
+               <MdEdit />
+            </div> */}
+            <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
+               <MdDelete />
+            </div>
+         </Actionstyle>
+      ),
    },
 ];
+const StyledImage = styled.div`
+   display: grid;
+   place-items: center;
+   img {
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      width: 38px;
+      height: 38px;
+      overflow: hidden;
+      object-fit: cover;
+   }
+`;
+const StyledContainer = styled.div`
+   .body-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      .wrapper {
+         display: flex;
+         flex-direction: column;
+         gap: 20px;
+         .header {
+            font-size: ${(props) => props.theme.fs4};
+            font-weight: 500;
+         }
+      }
+   }
+`;
+const Container = styled.div``;
+const StyledCont = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   .dd {
+      display: flex;
+      gap: 10px;
+   }
+   .box {
+      padding: 10px;
+      background: #e7f0ff;
+      border-radius: 4px;
+   }
+`;
+const Actionstyle = styled.div`
+   display: flex;
+   width: 100%;
+   align-items: center;
+   justify-content: center;
+   gap: 6.5px;
+   .action {
+      cursor: pointer;
+      svg {
+         transition: all 0.2s ease;
+         color: ${(props) => props.theme.lightTextColor};
+         font-size: 16px;
+      }
+      &:hover {
+         svg {
+            transform: scale(1.4);
+            color: ${(props) => props.theme.mainColor};
+         }
+      }
+   }
+`;

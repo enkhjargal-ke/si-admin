@@ -2,16 +2,16 @@ import { useQuery } from '@tanstack/react-query';
 import { Checkbox, Dialog, SelectInput, Table } from 'components/custom';
 import { holder } from 'pages/storefront/products';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useController } from 'react-hook-form';
 import { styled } from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const SelectRooms = ({ control, name, branches }) => {
+const SelectRooms = ({ control, name, multiple, branches, padding }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: 'rooms', defaultValue: [] });
+   const { field } = useController({ control: control, name: name, defaultValue: [] });
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.room}/search`],
       queryFn: () =>
@@ -25,9 +25,16 @@ const SelectRooms = ({ control, name, branches }) => {
             },
          }),
    });
-
+   useEffect(() => {
+      if (multiple) {
+         const activeRoom = data.filter((item) => branches.find((it) => it.id === item._source.branch));
+         field.onChange(field.value.filter((item) => activeRoom.find((it) => it._id === item.id)));
+      } else {
+         field.onChange('');
+      }
+   }, [branches]);
    return (
-      <StyledSelect padding={24}>
+      <StyledSelect padding={padding}>
          <div className="table_head">
             <span className="text">Өрөөнүүд</span>
             <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Өрөө нэмэх, хасах" />
@@ -37,7 +44,7 @@ const SelectRooms = ({ control, name, branches }) => {
             columns={columnDef}
             data={
                data
-                  ?.filter((item) => field.value.find((value) => value.id === item._id))
+                  ?.filter((item) => (multiple ? field.value?.find((value) => value.id === item._id) : field.value === item._id))
                   ?.map((item) => ({ id: item?._id, ...item?._source })) ?? []
             }
             hidePagination
@@ -58,6 +65,7 @@ const SelectRooms = ({ control, name, branches }) => {
                field={field}
                data={data?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
                selected={selectData}
+               multiple={multiple}
             />
          </Dialog>
       </StyledSelect>
@@ -65,39 +73,59 @@ const SelectRooms = ({ control, name, branches }) => {
 };
 
 export default SelectRooms;
-const ProductList = ({ data, field, branches }) => {
+const ProductList = ({ data, field, branches, multiple }) => {
    return (
       <StyledList>
-         {branches?.map((branch, index) => {
-            return (
-               <div key={index} className="branch-container">
-                  <div className="header_search">
-                     <div className="head">{branch.name}</div>
-                  </div>
-                  <div className="list_parent">
-                     {data?.map((item, index) => {
-                        return (
-                           branch.id === item.branch && (
-                              <div
-                                 key={index}
-                                 onClick={() =>
-                                    field.value?.find((value) => item.id === value.id)
-                                       ? field.onChange(field.value?.filter((element) => element.id !== item.id))
-                                       : field.onChange([...(field.value ?? []), { id: item.id, name: item.name, branch: branch.id }])
-                                 }
-                                 className="items"
-                              >
-                                 <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} />
-                                 <img src={item?.image ?? holder} alt="img" />
-                                 <span className="name">{item?.name}</span>
-                              </div>
-                           )
-                        );
-                     })}
-                  </div>
+         {multiple ? (
+            <>
+               {branches?.map((branch, index) => {
+                  return (
+                     <div key={index} className="branch-container">
+                        <div className="header_search">
+                           <div className="head">{branch.name}</div>
+                        </div>
+                        <div className="list_parent">
+                           {data?.map((item, index) => {
+                              return (
+                                 branch.id === item.branch && (
+                                    <div
+                                       key={index}
+                                       onClick={() =>
+                                          field.value?.find((value) => item.id === value.id)
+                                             ? field.onChange(field.value?.filter((element) => element.id !== item.id))
+                                             : field.onChange([...(field.value ?? []), { id: item.id, name: item.name, branch: branch.id }])
+                                       }
+                                       className="items"
+                                    >
+                                       <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} />
+                                       <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
+                                       <span className="name">{item?.name}</span>
+                                    </div>
+                                 )
+                              );
+                           })}
+                        </div>
+                     </div>
+                  );
+               })}
+            </>
+         ) : (
+            <>
+               <div className="list_parent">
+                  {data?.map((item, index) => {
+                     return (
+                        branches === item.branch && (
+                           <div key={index} onClick={() => field.onChange(item.id)} className="items">
+                              <Checkbox checked={field.value === item.id ? true : false} />
+                              <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
+                              <span className="name">{item?.name}</span>
+                           </div>
+                        )
+                     );
+                  })}
                </div>
-            );
-         })}
+            </>
+         )}
       </StyledList>
    );
 };
