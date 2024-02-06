@@ -69,6 +69,7 @@ const Products = ({ name }) => {
       navigate(`${data.id}`);
    };
 
+   //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
       <>
          <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
@@ -169,6 +170,7 @@ const columnDef = [
 
 export const StyledPrice = styled.div`
    display: flex;
+   align-items:flex-end;
    justify-content: flex-end;
    gap: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
@@ -176,6 +178,7 @@ export const StyledPrice = styled.div`
    .price {
       font-weight: 300;
       color: ${(props) => props.theme.lightTextColor};
+      font-size: ${(props) => props.theme.fs3};
       opacity: 0.8;
    }
 `;

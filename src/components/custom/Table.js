@@ -575,7 +575,7 @@ const Container = styled.div`
 `;
 
 // A debounced input react component
-function DebouncedInput({ value: initialValue, onChange, debounce = 700, ...props }) {
+export function DebouncedInput({ value: initialValue, onChange, debounce = 700, ...props }) {
    const [value, setValue] = useState(initialValue);
 
    useEffect(() => {
@@ -593,11 +593,11 @@ function DebouncedInput({ value: initialValue, onChange, debounce = 700, ...prop
    return (
       <TextInput
          onlyInp
-         {...props}
          addonBefore={<IoSearchOutline />}
          width={`250px`}
          sizes="sm"
          radiusfull
+         {...props}
          value={value}
          onChange={(_, value) => setValue(value)}
       />
