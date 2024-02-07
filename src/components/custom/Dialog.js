@@ -10,10 +10,10 @@ const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, w
       <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
             <DialogOverlay depth={depth} />
-            <DialogContent padding={padding} width={width} asChild drawer={drawer?drawer.toString():null} depth={depth}>
+            <DialogContent padding={padding} width={width} asChild drawer={drawer ? drawer.toString() : null} depth={depth}>
                {/* data-radix-focus-guard */}
                <div>
-                  <div className="dialog_head">
+                  <DialogHeader>
                      <Dialog.Title className="dialog_title">{title ?? ''}</Dialog.Title>
                      <Dialog.Close asChild>
                         <button className="IconButton">
@@ -27,7 +27,7 @@ const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, w
                            </svg>
                         </button>
                      </Dialog.Close>
-                  </div>
+                  </DialogHeader>
                   <div className="body_content">{children}</div>
                </div>
             </DialogContent>
@@ -82,7 +82,7 @@ const DialogContent = styled(Dialog.Content)`
       .body_content {
          height:calc(100dvh - 47px);
          width: 100%;
-         padding: ${props.padding??`0px`};
+         padding: ${props.padding ?? `0px`};
          max-height: 100%;
          max-width: 100%;
       }
@@ -93,7 +93,7 @@ const DialogContent = styled(Dialog.Content)`
       transform: translate(-50%, -50%);
       .body_content {
          width: 100%;
-         padding: ${props.padding??`25px`};
+         padding: ${props.padding ?? `25px`};
          max-height: 80dvh;
          max-width: 90dwh;
       }
@@ -116,47 +116,48 @@ const DialogContent = styled(Dialog.Content)`
       overflow-x: hidden;
       position: relative;
    }
-   .dialog_head {
-      height: 47px;
-      padding: 0px 25px;
-      // padding: 18px 30px 10px 25px;
+`;
+
+export const DialogHeader = styled.div`
+   user-select:none;
+   height: 47px;
+   padding: 0px 25px;
+   border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   position: relative;
+   .dialog_title {
+      margin: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      max-width: 100%;
+      width: 100%;
+      font-size: ${(props) => props.theme.fs3};
+      color: ${(props) => props.theme.textColor};
+      font-weight: ${(props) => props.theme.fontBold};
+   }
+   .IconButton {
+      cursor: pointer;
+      border-radius: 50px;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      position: relative;
-      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
-      .dialog_title {
-         margin: 0;
-         text-overflow: ellipsis;
-         white-space: nowrap;
-         overflow: hidden;
-         max-width: 100%;
-         width: 100%;
-         font-size: ${(props) => props.theme.fs3};
-         color: ${(props) => props.theme.textColor};
-         font-weight: ${(props) => props.theme.fontBold};
+      padding: 5px;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background-color: ${(props) => props.theme.bgHover};
+      svg {
+         width: 17px;
+         height: 17px;
+         color: ${(props) => props.theme.lightTextColor};
       }
-      .IconButton {
-         cursor: pointer;
-         border-radius: 50px;
-         display: flex;
-         justify-content: center;
-         align-items: center;
-         padding: 3px;
-         position: absolute;
-         top: 8px;
-         right: 8px;
-         background-color: ${(props) => props.theme.bgHover};
+      &:hover {
+         background-color: ${(props) => props.theme.inputBackground};
          svg {
-            width: 19px;
-            height: 19px;
-            color: ${(props) => props.theme.lightTextColor};
-         }
-         &:hover {
-            background-color: ${(props) => props.theme.inputBackground};
-            svg {
-               color: ${(props) => props.theme.textColor};
-            }
+            color: ${(props) => props.theme.textColor};
          }
       }
    }

@@ -8,8 +8,8 @@ export const getThemeSettings = (darkMode) => {
       status: darkMode ? 'dark' : 'light',
       bodyBackground: darkMode ? '#0f172a' : '#eceff3', //#f6fafe
       boxBackground: darkMode ? '#1e293b' : '#fff',
-    //   bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
-    //   boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
+      //   bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
+      //   boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
       maskBackground: darkMode ? 'rgba(255, 255, 255, 0.18)' : '#162d3d7a',
       textColor: darkMode ? '#F1F5F9' : '#162d3d',
       lightTextColor: darkMode ? '#94a3b8' : '#577083', //344b80
@@ -17,7 +17,7 @@ export const getThemeSettings = (darkMode) => {
       borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
       sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
       dangerColor: darkMode ? '#dc3c1e' : '#ee5951',
-      
+
       inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
       bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff

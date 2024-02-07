@@ -31,7 +31,7 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
       // menuIsOpen:true,
       onInputChange: props.onInputChange ?? undefined,
       components: props.components,
-
+      
       // zowhon onCreateOption baigaa ued
       // onCreateOption: props.onCreateOption,
       // getNewOptionData: (_, optionLabel) => ({ key: optionLabel }), // zowhon onCreateOption baigaa ued

@@ -1,6 +1,6 @@
 import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
-import { Media, Settings, Storage, Form, Dashboard, Products as ProductIcon } from 'components/svgs/menu';
+import { Media, Settings, Storage, Form, Dashboard, Products as ProductIcon, Shipping } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
@@ -25,6 +25,9 @@ const Collections = React.lazy(() => import('pages/storefront/products/collectio
 const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'));
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
+const Order = React.lazy(() => import('pages/storefront/orders'));
+const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'));
+const OrderStatus = React.lazy(() => import('pages/storefront/orders/OrderStatus'));
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
 
@@ -55,6 +58,18 @@ export default [
          { name: 'Коллекц', path: 'collections', Component: Collections },
          { name: '#', path: 'collections/:collectid', Component: CollectionsAction },
          { name: 'Хөнгөлөлт', path: 'discount', Component: Discount },
+      ],
+   },
+
+   {
+      name: 'Захиалга',
+      path: 'order',
+      icon: Shipping,
+      //  subHide:true,
+      subMenu: [
+         { name: 'Захиалгын жагсаалт', path: '', Component: Order },
+         { name: '#', path: ':typeid', Component: OrderDetail },
+         { name: 'Захиалгын төлөв', path: 'status', Component: OrderStatus }
       ],
    },
 

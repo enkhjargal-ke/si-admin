@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { Container } from './Style';
-import SetErrorToInput, { validPhoneNum } from 'utils/setErroToInput';
+import SetErrorToInput, { validPhoneNum, validPassword } from 'utils/setErroToInput';
 import messageAlert from 'utils/MessageAlert';
 import { TextInput, Button } from 'components/custom';
 import styled from 'styled-components';
@@ -43,6 +43,7 @@ const EnterNewPassword = ({ current }) => {
       // formState: { errors },
       reset,
    } = useForm({
+      mode:"onChange",
       defaultValues: initial,
    });
 
@@ -59,7 +60,7 @@ const EnterNewPassword = ({ current }) => {
          messageAlert(res.data.data);
          navigate('/signin');
       } catch (err) {
-         messageAlert(err.response?.data.message, 'error');
+         messageAlert(err.response?.data.message.at(0).message, 'error');
       } finally {
          setLoading(false);
       }
@@ -91,10 +92,7 @@ const EnterNewPassword = ({ current }) => {
             label="Шинэ нууц үг"
             name="password"
             type="password"
-            rules={{
-               required: true,
-               pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
-            }}
+            rules={validPassword}
             placeholder="Нууц үг"
          />
 
@@ -104,7 +102,7 @@ const EnterNewPassword = ({ current }) => {
             label="Шинэ нууц үг давтах"
             type="password"
             rules={{
-               required: 'Нууц үгээ давтаж оруулна уу',
+               ...validPassword,
                validate: (value, { password }) => (value !== password ? 'Нууц үг адил биш байна' : null),
             }}
             placeholder="Нууц үг давтах"

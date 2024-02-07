@@ -1,9 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const Label = ({ title, required }) => {
+const Label = ({  className = '', title, required }) => {
    return (
-      <StyledLabel>
+      <StyledLabel className={className}>
          {title ?? ''} {required ? <span className="red">*</span> : ''}
       </StyledLabel>
    );
