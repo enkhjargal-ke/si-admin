@@ -382,10 +382,10 @@ const Container = styled.div`
                gap: 10px;
                .item {
                   cursor: pointer;
-                  min-width: 24px;
-                  height: 24px;
+                  min-width: 23px;
+                  height: 23px;
                   margin: 0;
-                  line-height: 22px;
+                  line-height: 23px;
                   border: 1px solid transparent;
                   border-radius: ${(props) => props.theme.halfBorderRadius};
                   font-weight: ${(props) => props.theme.fontSemiBold};
@@ -415,8 +415,8 @@ const Container = styled.div`
                height: 25px;
                svg {
                   fill: ${(props) => props.theme.textColor};
-                  width: 13px;
-                  height: 13px;
+                  width: 12px;
+                  height: 12px;
                }
                &:disabled {
                   opacity: 0.4;
@@ -446,7 +446,7 @@ const Container = styled.div`
          justify-content: space-between;
          align-items: center;
          padding: 0px 24px;
-         min-height: 60px;
+         min-height: 70px;
          position: sticky;
          left: 0;
          top: 0;

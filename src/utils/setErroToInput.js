@@ -15,6 +15,22 @@ const SetErrorToInput = (data, setError) => {
 
 export default SetErrorToInput;
 
+export const validPassword = {
+   required: 'Утга оруулна уу',
+   maxLength: {
+      value: 255,
+      message: 'Нууц үгийн урт 255-аас ихгүй байх',
+   },
+   minLength: {
+      value: 8,
+      message: 'Нууц үгийн урт 8-аас багагүй байх',
+   },
+   pattern: {
+      value: /^(?!\s+)(?!.*\s+$)(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[$^*.[\]{}()?"!@#%&/\\,><':;|_~`=+\- ])[A-Za-z0-9$^*.[\]{}()?"!@#%&/\\,><':;|_~`=+\- ]{8,256}$/,
+      message: 'Багадаа 1 тэмдэгт болон 1 Том үсэг бас Тоо ашиглах!',
+   },
+};
+
 export const olyMnText = {
    pattern: {
       value: /^[-а-яА-ЯЁёҮүӨө ]*$/,

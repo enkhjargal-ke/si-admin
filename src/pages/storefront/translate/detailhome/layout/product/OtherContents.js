@@ -10,7 +10,7 @@ import { TableHeader } from '../../Detailpage';
 import { WrapperBox, StyledContainer } from 'utils/elements/Styles';
 import TranslateInput, { TextInput, autoTranslate } from '../../../components/TranslateInput';
 
-const OtherContents = ({ translateid, assets, values }) => {
+const OtherContents = ({ translateid, assets = {}, values }) => {
    const [search] = useCustomSearchParams();
    const [secondLang, setSecondLang] = useState({});
    const [autoLoading, setAutoLoading] = useState(false);
@@ -32,7 +32,7 @@ const OtherContents = ({ translateid, assets, values }) => {
 
    function setReset(resdata) {
       setSecondLang({ id: resdata?._id, ...resdata?._source, ...conv(resdata?._source?.translations) });
-      const newarr = Object.keys(resdata._source?.valueTranslations?.[getDefaultLang()])?.map((item) => {
+      const newarr = Object.keys(resdata._source?.valueTranslations?.[getDefaultLang()]??{})?.map((item) => {
          return { value: item, translation: resdata._source?.valueTranslations?.[search.secLang]?.[item] ?? '' };
       });
       setSecAddition(newarr);

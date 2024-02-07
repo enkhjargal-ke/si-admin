@@ -26,6 +26,7 @@ const CollectionsAction = React.lazy(() => import('pages/storefront/products/col
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
 const Order = React.lazy(() => import('pages/storefront/orders'));
+const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'));
 const OrderStatus = React.lazy(() => import('pages/storefront/orders/OrderStatus'));
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
@@ -67,6 +68,7 @@ export default [
       //  subHide:true,
       subMenu: [
          { name: 'Захиалгын жагсаалт', path: '', Component: Order },
+         { name: '#', path: ':typeid', Component: OrderDetail },
          { name: 'Захиалгын төлөв', path: 'status', Component: OrderStatus }
       ],
    },

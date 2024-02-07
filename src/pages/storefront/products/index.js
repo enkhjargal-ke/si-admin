@@ -132,7 +132,7 @@ const columnDef = [
       cell: ({ getValue }) => {
          return (
             <StyledPrice>
-               {CommaPrice(getValue())} <span className="price">₮</span>
+              <span className="price">₮</span> {CommaPrice(getValue())} 
             </StyledPrice>
          );
       },
@@ -171,7 +171,7 @@ const columnDef = [
 export const StyledPrice = styled.div`
    display: flex;
    align-items:flex-end;
-   justify-content: flex-end;
+   // justify-content: flex-end;
    gap: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
    font-size: ${(props) => props.theme.fs2};

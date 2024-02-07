@@ -6,7 +6,7 @@ import { useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import SetErrorToInput from 'utils/setErroToInput';
 import DeleteContent from 'components/DeleteContent';
-import { validEmail, validPhoneNum } from 'utils/setErroToInput';
+import { validEmail, validPhoneNum, validPassword } from 'utils/setErroToInput';
 import { AiOutlineSend } from "react-icons/ai";
 import { TextInput, Button, Table, Checkbox, SelectInput } from 'components/custom';
 import { actionTypes as type } from 'utils/config/enums';
@@ -192,10 +192,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                   <TextInput
                      name="password"
                      type="password"
-                     rules={{
-                        required: 'Нууц үг оруулна уу',
-                        pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
-                     }}
+                     rules={validPassword}
                      control={control}
                      // disabled={selected.type !== "add"}
                      label="Нууц үг"

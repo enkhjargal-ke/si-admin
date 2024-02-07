@@ -2,12 +2,14 @@ import React, { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
 import EmptyState from 'components/EmptyState';
+import { useNavigate } from 'react-router-dom';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 import { qKey } from 'utils/config/queryKeys';
 import Header from 'components/layouts/Header';
 import { CommaPrice } from 'utils/CellRenders';
+import { FaEye } from 'react-icons/fa';
 import { Button, Table, TagActive, SelectInput } from 'components/custom';
-import { DebouncedInput } from 'components/custom/Table';
+// import { DebouncedInput } from 'components/custom/Table';
 import { StyledPrice } from '../products';
 import styled from 'styled-components';
 import { LuListFilter } from 'react-icons/lu';
@@ -15,12 +17,13 @@ import { DialogHeader } from 'components/custom/Dialog';
 import { AiOutlineClose } from 'react-icons/ai';
 
 const OrderIndex = ({ name }) => {
+   const navigate = useNavigate();
    const selectRef = useRef();
    const [search, setSearch] = useCustomSearchParams({});
    const [filterShow, setFilterShow] = useState(false);
 
    const { data: StatusData = [], isLoading: statusLoading } = useQuery({
-      queryKey: [qKey.orderstatus], //JSON.stringify(pagination)
+      queryKey: [qKey.orderstatus],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
@@ -29,21 +32,18 @@ const OrderIndex = ({ name }) => {
    });
 
    const { data = [], isLoading } = useQuery({
-      queryKey: [qKey.order, search], //JSON.stringify(search)
+      queryKey: [qKey.order, search],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: 'order',
-            // searchParams: { dt_created_at:'desc' },
-            // searchParams: { order_number:'BBX2500194309' },
-            // searchParams: { [`user_phone:contains`]:'99801' },
-            // searchParams: { sort:'dt_created_at:desc' },
             searchParams: { sort: 'dt_updated_at:desc', ...search },
          }),
-        //  keepPreviousData: true, 
-        staleTime: 1000
    });
 
+   const tableAction = (_, __, rowData) =>{
+      navigate(rowData.id)
+   }
 
    return (
       <StyledOrder active={filterShow ? `400` : `0`}>
@@ -53,6 +53,15 @@ const OrderIndex = ({ name }) => {
                <EmptyState title="Захиалга байхгүй байна" />
             ) : (
                <Table
+                  action={tableAction}
+                  additionalBtn={(rowdata) => {
+                     return (
+                        <div onClick={() => tableAction(true, 'to_web', rowdata?.data)} className="action">
+                           <FaEye />
+                        </div>
+                     );
+                  }}
+                  hideAction
                   headAction={
                      <Button
                         onClick={() => setFilterShow((prev) => !prev)}
@@ -93,18 +102,24 @@ const OrderIndex = ({ name }) => {
             </DialogHeader>
             <div className="filter_body">
                <SelectInput
-                  isSearchable={false}
+                  // isSearchable={false}
                   value={search.status ?? false}
-                  onChange={(value) => (value ? setSearch((prev) => ({ ...prev, ['status']: value })) : null)}
+                  onChange={(value) => (value ? setSearch((prev) => ({ ...prev, ['status']: value })) : setSearch({}))}
                   options={StatusData}
                   selectValue="status_key"
-                  isClearable={false}
+                  // isClearable={false}
                   selectLabel="status_name"
                   label="Төлөв"
                   ref={selectRef}
                />
 
-               <DebouncedInput
+               {/* <DatePicker
+                  value={search.dt_created_at}
+                  onChange={(_,value) => setSearch((prev) => ({ ...prev, ['dt_created_at:contains']: value?.slice(0,10) }))}
+                  label="Огноо"
+               /> */}
+
+               {/* <DebouncedInput
                   value={search.user_phone}
                   onChange={(value) => setSearch((prev) => ({ ...prev, ['user_phone:contains']: value }))}
                   label="Утасны дугаараар"
@@ -113,7 +128,7 @@ const OrderIndex = ({ name }) => {
                   width={"100%"}
                   sizes="md"
                   radiusfull={false}
-               />
+               /> */}
 
             </div>
             <div className={`footer ${Object.keys(search)?.length > 0 ? `footer_active` : ``}`}>
@@ -150,6 +165,7 @@ const StyledFilter = styled.div`
    height: 100dvh;
    overflow: hidden;
    position: sticky;
+   z-index:3;
    top: 0;
    right: 0;
    background-color: ${(props) => props.theme.boxBackground};
@@ -194,7 +210,7 @@ const columnDef = [
       cell: ({ getValue }) => {
          return (
             <StyledPrice>
-               {CommaPrice(getValue())} <span className="price">₮</span>
+               <span className="price">₮</span> {CommaPrice(getValue())}
             </StyledPrice>
          );
       },
