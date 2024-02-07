@@ -6,8 +6,6 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Label from '../component/Label';
 import { StyledTrigger, StyledSelect } from '../component/Styles';
-// import { IoAdd, IoCloseOutline } from 'react-icons/io5';
-// import { SlArrowRight } from "react-icons/sl";
 import CategoryAction from '../category/CategoryAction';
 import { useController } from 'react-hook-form';
 import { SlArrowDown } from 'react-icons/sl';
@@ -16,6 +14,8 @@ import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { EmptySm } from 'components/EmptyState';
+// import { IoAdd, IoCloseOutline } from 'react-icons/io5';
+// import { SlArrowRight } from "react-icons/sl";
 // const initial = { isOpen: false, value: '' };
 
 const SelectCategory = ({ name, control, isUpdate }) => {
@@ -23,8 +23,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    const [select, setSelect] = useState(initialAction);
    const [headNav, setHeadNav] = useState({ id: '0' });
    const [popover, setPopover] = useState(false);
-
-   const [initial, setInitial] = useState(false);
+   // const [initial, setInitial] = useState(false);
 
    const {
       field,
@@ -89,18 +88,20 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       if (dataOne?._source?.depth === 1) {
          temparr = cn(2);
       }
-      if (isSuccess && successOfOne) {
-         setInitial(true);
-      }
+
+      // if (isSuccess && successOfOne) {
+      //    setInitial(true);
+      // }
 
       return headNav?.id !== '0' ? temparr ?? [] : data?.data ?? [];
    }, [isSuccess, isRefetching, successOfOne]);
-   // isRefetching - zowhon category deer eniig sonsoj jagsaalta shinechilj baigaa
 
-   const selectedVal = useMemo(() => {
-      const value = renderData.find((item) => item._id === field.value)?._source?.name;
-      return value;
-   }, [field.value, initial]);
+   //zarim ued set hiihguin ulmaas shuud ashiglav find iig
+   // const selectedVal = useMemo(() => {
+   //    const value = renderData.find((item) => item._id === field.value)?._source?.name;
+   //    return value;
+   // }, [field.value, initial]);
+
 
    useQuery({
       enabled: isUpdate && Boolean(field.value),
@@ -165,7 +166,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
             }
          >
             <StyledTrigger witherror={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
-               <span className={`text ${field.value ? `` : `holder`}`}>{field.value ? selectedVal : `Ангилал сонгох..`}</span>
+               <span className={`text ${field.value ? `` : `holder`}`}>{field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}</span>
                <SlArrowDown />
             </StyledTrigger>
          </Popover>
