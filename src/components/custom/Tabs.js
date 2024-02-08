@@ -35,7 +35,7 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) => {
          <div ref={elementRef} className="text_item">
             {/* {items.label} */}
             {items.icon}
-            {items?.labelRender ?? items.label}
+            {items.label}
             <Ripple />
          </div>
       </button>

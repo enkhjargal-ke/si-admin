@@ -90,13 +90,14 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    justify-content: space-between;
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-radius: ${(props) => props.theme.halfBorderRadius};
+   padding:7px 10px;
    padding-left: 10px;
-   padding-right: 4px;
+   padding-right: 5px;
    // height: 36px;
    gap: 8px;
    background-color: ${(props) => props.theme.boxBackground};
-   color: ${(props) => props.theme.textColor};
-   font-size: ${(props) => props.theme.fs2};
+   color: ${(props) => props.theme.lightTextColor};
+   font-size: ${(props) => props.theme.fs};
    font-weight: ${(props) => props.theme.fontSemiBold};
    box-shadow: 0 1px 5px -2px rgba(0, 0, 0, 0.057);
    width: ${(props) => props.width ?? `fit-content`};

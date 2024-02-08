@@ -19,6 +19,7 @@ window.urls = {
    mainservice: process.env.REACT_APP_URL_CONTENT,
    product: process.env.REACT_APP_URL_PRODUCT,
    userservice: process.env.REACT_APP_URL_USERSERVICE,
+   order: process.env.REACT_APP_URL_ORDER,
 };
 
 export const queryClient = new QueryClient({

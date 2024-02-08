@@ -2,7 +2,11 @@
 import { toast } from 'sonner';
 const messageAlert = (message, type) => {
     if(type){
-        toast[type](message);
+        if('object' === typeof message){
+            toast.error('Хүсэлт амжилтгүй type:{}')
+        }else{
+         toast[type](message);
+        }
     }else{
         toast.success(message);
     }
