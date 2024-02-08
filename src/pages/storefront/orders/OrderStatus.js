@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
 import EmptyState from 'components/EmptyState';
 import { qKey } from 'utils/config/queryKeys';
 import Header from 'components/layouts/Header';
-import { Table, TagActive } from 'components/custom';
+import { Table, TagActive, Dialog } from 'components/custom';
+import { initialAction } from 'utils/config/enums';
+import StatusAction from './StatusAction';
+import { MdEdit } from 'react-icons/md';
 
 const OrderStatus = ({ name }) => {
-   
+   const [select, setSelect] = useState(initialAction);
    const { data: StatusData = [], isLoading } = useQuery({
       queryKey: [qKey.orderstatus], //JSON.stringify(pagination)
       queryFn: () =>
@@ -17,14 +20,38 @@ const OrderStatus = ({ name }) => {
          }),
    });
 
+   const tableAction = (cond, _, rowData) => {
+      setSelect({ isOpen: cond, type: 'edit', data: rowData });
+   };
+
    return (
       <>
          <Header title={name} />
          {StatusData.length === 0 && !isLoading ? (
             <EmptyState title="Төлөв олдсонгүй" />
          ) : (
-            <Table loading={isLoading} columns={columnDef} data={StatusData} />
+            <Table
+               action={tableAction}
+               hideAction
+               additionalBtn={(rowdata) => {
+                  return (
+                     <div onClick={() => tableAction(true, 'edit', rowdata?.data)} className="action">
+                        <MdEdit />
+                     </div>
+                  );
+               }}
+               loading={isLoading}
+               columns={columnDef}
+               data={StatusData}
+            />
          )}
+         <Dialog
+            title={`Төлөв - ${select.data?.status_key}`}
+            open={select.isOpen}
+            onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}
+         >
+            <StatusAction selected={select} setSelect={setSelect} />
+         </Dialog>
       </>
    );
 };
