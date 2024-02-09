@@ -19,7 +19,7 @@ const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, wi
             return (
                <AccordionItem key={index} value={`value-${index}`}>
                   <AccordionTrigger>{item.title}</AccordionTrigger>
-                  <AccordionContent>{item.content}</AccordionContent>
+                  <AccordionContent padding={rest.padding}>{item.content}</AccordionContent>
                </AccordionItem>
             );
          })}
@@ -40,7 +40,7 @@ AccordionTrigger.displayName = 'AccordionTrigger';
 
 const AccordionContent = React.forwardRef(({ children, ...props }, forwardedRef) => (
    <StyledContent {...props} ref={forwardedRef}>
-      <StyledContentText>{children}</StyledContentText>
+      <StyledContentText {...props}>{children}</StyledContentText>
    </StyledContent>
 ));
 
@@ -57,7 +57,7 @@ const slideUp = keyframes`
 `;
 
 const StyledContentText = styled.div`
-   padding: 18px 53px;
+   padding: ${(props) => props.padding ?? '18px 53px'};
 `;
 
 const StyledChevron = styled(ChevronDownArrow)`

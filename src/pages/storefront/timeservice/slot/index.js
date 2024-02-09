@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Dialog, Table } from 'components/custom';
+import { Button, Checkbox, Dialog, Table } from 'components/custom';
 import DeleteContent from 'components/DeleteContent';
 import EmptyState from 'components/EmptyState';
 import Header from 'components/layouts/Header';
@@ -20,8 +20,8 @@ import Action from './Action';
 const index = (props) => {
    const navigate = useNavigate();
    const [selectData, setSelectData] = useState(initialAction);
-
-   const { data: dataLimited, isLimitedLoading } = useQuery({
+   const [rowSelection, setRowSelection] = useState({});
+   const { data: dataLimited, isFetching: isLimitedLoading } = useQuery({
       queryKey: [`${qKey.slot}/limited/list`],
       queryFn: () =>
          request({
@@ -54,25 +54,36 @@ const index = (props) => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
-            method: 'delete',
-            url: `slot/${body.type}/${body.id}`,
+            method: body?.method,
+            url: body?.url,
+            body: body?.data,
          }),
       onSuccess: () => {
          useReFetch(`${qKey.slot}/limited/list`);
          useReFetch(`${qKey.slot}/unlimited/list`);
          // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false });
+         setRowSelection({});
       },
    });
 
    const action = (isOpen, type, data) => {
-      console.log({ isOpen, type, data });
-      if (type === 'delete') {
-         setSelectData({ isOpen, type, data });
-         return;
-      }
-      navigate(`${data.id}`);
+      // if (type === 'delete') {
+      //    setSelectData({ isOpen, type, data });
+      //    return;
+      // }
+      // navigate(`${data.id}`);
+      console.log(rowSelection);
+      // if (type === 'select') {
+      //    rowSelection.find((item) => item.id === data.id)
+      //       ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
+      //       : setRowSelection((prev) => [...prev, data]);
+      //    // data?.select
+      //    //    ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
+      //    //    : setRowSelection((prev) => [...prev.filter((item) => item.id !== data.id), { ...data, select: !data?.select }]);
+      // }
    };
+
    return (
       <StyledContainer>
          <Header onClick={() => navigate('new')} title={props.name} />
@@ -83,10 +94,61 @@ const index = (props) => {
                <div className="wrapper">
                   <span className="header">Limited</span>
                   <Table
-                     loading={isLimitedLoading}
+                     loading={updateLoad}
                      columns={columnDef}
-                     // action={handle}
-                     data={dataLimited?.map((item) => ({ id: item?._id, ...item?._source, action: action }))}
+                     isScroll
+                     data={dataLimited?.map((item) => ({
+                        id: item?._id,
+                        ...item?._source,
+                        action: action,
+                        // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
+                     }))}
+                     setRowSelection={setRowSelection}
+                     rowSelection={rowSelection}
+                     // getSelectedRows={setRowSelection}
+                     headAction={
+                        <div className="actions">
+                           <Button
+                              sizes="sm"
+                              variant="secondary"
+                              disabled={rowSelection?.length === 0}
+                              // icon={<Storage />}
+                              className="v2"
+                              onClick={() => {
+                                 mutate({
+                                    method: 'post',
+                                    url: 'slot/bulk/update',
+                                    data: {
+                                       slot_type: 'limited',
+                                       slot_ids: Object.keys(rowSelection).map((item) => dataLimited[item]?._id),
+                                       action: 'block',
+                                    },
+                                 });
+                              }}
+                           >
+                              Block
+                           </Button>
+                           <Button
+                              sizes="sm"
+                              variant="secondary"
+                              // icon={<Storage />}
+                              className="v2"
+                              onClick={() => {
+                                 mutate({
+                                    method: 'post',
+                                    url: 'slot/bulk/update',
+                                    data: {
+                                       slot_type: 'limited',
+                                       slot_ids: Object.keys(rowSelection).map((item) => dataLimited[item]?._id),
+                                       action: 'unblock',
+                                    },
+                                 });
+                              }}
+                           >
+                              Unblock
+                           </Button>
+                        </div>
+                     }
                   />
                </div>
             )}
@@ -100,16 +162,44 @@ const index = (props) => {
             ) : (
                <div className="wrapper">
                   <span className="header">Unlimited</span>
-                  <Table
+                  {/* <Table
+                     isScroll
                      loading={isUnlimitedLoading}
-                     columns={columnDef}
+                     columns={[
+                        {
+                           header: () => (
+                              <Actionstyle>
+                                 <div
+                                    onClick={() =>
+                                       rowSelection?.length === 0
+                                          ? setRowSelection(dataLimited.map((item) => ({ id: item?._id, ...item?.source })))
+                                          : setRowSelection([])
+                                    }
+                                    className="action"
+                                 >
+                                    <MdEdit />
+                                 </div>
+                              </Actionstyle>
+                           ),
+                           accessorKey: 'select_item',
+                           size: 100,
+                           cell: ({ row, getValue }) => {
+                              return (
+                                 <Checkbox
+                                    checked={row.original?.select}
+                                    onChange={() => row.original?.action?.(true, 'select', row.original)}
+                                 />
+                              );
+                           },
+                        },
+                        ...columnDef,
+                     ]}
                      data={dataUnlimited?.map((item) => ({ id: item?._id, ...item?._source, action: action }))}
-                  />
+                  /> */}
                </div>
             )}
          </div>
          <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
-            {console.log(selectData)}
             <DeleteContent
                handle={() => mutate({ id: selectData?.data.id, type: selectData?.data?.service_data?.booking_limit_type ?? 'limited' })}
                modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
@@ -122,6 +212,20 @@ const index = (props) => {
 
 export default index;
 const columnDef = [
+   {
+      accessorKey: 'select',
+      size: 80,
+      header: ({ table }) => {
+         return (
+            <div className="dd" onClick={table.getToggleAllRowsSelectedHandler()}>
+               <Checkbox checked={table.getIsAllRowsSelected()} />
+            </div>
+         );
+      },
+      cell: ({ row }) => {
+         return <Checkbox checked={row.getIsSelected()} disabled={!row.getCanSelect()} onChange={row.getToggleSelectedHandler()} />;
+      },
+   },
    {
       header: 'Service name',
       accessorKey: 'service_data',
@@ -185,18 +289,46 @@ const columnDef = [
       },
    },
    {
+      header: 'Available_slot',
+      accessorKey: 'available_slot',
+      cell: ({ getValue }) => {
+         return <>{getValue()} </>;
+      },
+   },
+   {
+      header: 'Blocked_slot',
+      accessorKey: 'blocked_slot',
+      cell: ({ getValue }) => {
+         return <>{getValue()} </>;
+      },
+   },
+   {
+      header: 'Booked_slot',
+      accessorKey: 'booked_slot',
+      cell: ({ getValue }) => {
+         return <>{getValue()} </>;
+      },
+   },
+   {
+      header: 'Total_slot',
+      accessorKey: 'total_slot',
+      cell: ({ getValue }) => {
+         return <>{getValue()} </>;
+      },
+   },
+   {
       header: '',
       accessorKey: 'action',
       size: 70,
       // maxSize: 130,
       cell: ({ row }) => (
          <Actionstyle>
-            {/* <div onClick={() => row.original?.action?.(true, 'edit', row.original)} className="action">
+            <div onClick={() => row.original?.action?.(true, 'edit', row.original)} className="action">
                <MdEdit />
-            </div> */}
-            <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
-               <MdDelete />
             </div>
+            {/* <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
+               <MdDelete />
+            </div> */}
          </Actionstyle>
       ),
    },
@@ -224,6 +356,10 @@ const StyledContainer = styled.div`
          .header {
             font-size: ${(props) => props.theme.fs4};
             font-weight: 500;
+         }
+         .actions {
+            display: flex;
+            gap: 10px;
          }
       }
    }

@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Root, Trigger, Content, Arrow, Anchor } from '@radix-ui/react-popover';
 import styled, { keyframes } from 'styled-components';
 
-const PopoverComponent = ({ content, children, anchor, ...props }) => {
+const PopoverComponent = ({ content, children, anchor,triggerClass, ...props }) => {
    const trigger = useRef();
    const rootProps = props?.onOpenChange ? { open: props.open, onOpenChange: props.onOpenChange } : {};
    // props.triggerOnlyOpen
@@ -22,7 +22,7 @@ const PopoverComponent = ({ content, children, anchor, ...props }) => {
                <div ref={trigger}>{children}</div>
             </Anchor>
          ) : (
-            <StyledTrigger asChild>
+            <StyledTrigger asChild className={triggerClass}>
                {children ? (
                   <div ref={trigger} {...clickable[props.triggerOnlyOpen ? 'clickable' : ['blank']]}>
                      {children}

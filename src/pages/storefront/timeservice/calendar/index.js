@@ -13,6 +13,12 @@ import { MonthHeader, WeekHeader } from './components/Header';
 import { qKey } from 'utils/config/queryKeys';
 import { useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
+import './css/index.css';
+import Event from './components/Event';
+import SelectSlot from './components/SelectSlot';
+import Accordning from 'components/custom/Accordning';
+import Services from './components/Services';
+
 moment.locale('mn', {
    week: {
       dow: 1,
@@ -22,63 +28,61 @@ moment.locale('mn', {
 const localizer = momentLocalizer(moment);
 
 const ReactBigCalendar = () => {
-   const [eventsData, setEventsData] = useState([]);
-   const [selectedDate, setSelectedDate] = React.useState(new Date());
-   const [view, setView] = React.useState('week');
-   const [selectedRange, setSelectedRangeDate] = React.useState();
+   const [selectedDate, setSelectedDate] = useState(new Date());
+   const [view, setView] = useState('week');
+   const [selectedEvent, setSelectedEvent] = useState('');
+   const [filter, setFilter] = useState({});
+
    const formats = {
       timeGutterFormat: 'HH:mm',
    };
    useEffect(() => {
-      setSelectedRangeDate({
-         start: moment(selectedDate).startOf(view).format(),
-         end: moment(selectedDate).endOf(view).format(),
-      });
+      setFilter((prev) => ({
+         ...prev,
+         range: {
+            start: moment(selectedDate).startOf(view).format(),
+            end: moment(selectedDate).endOf(view).format(),
+         },
+      }));
    }, [view]);
+
    const onNavigate = (date) => {
       setSelectedDate(date);
-      setSelectedRangeDate({
-         start: moment(date).startOf(view).format(),
-         end: moment(date).endOf(view).format(),
-      });
+      setFilter((prev) => ({
+         ...prev,
+         range: {
+            start: moment(date).startOf(view).format(),
+            end: moment(date).endOf(view).format(),
+         },
+      }));
    };
 
-   const { data: dataCalendar, isLoading: isLimitedLoading } = useQuery({
-      queryKey: [`${qKey.calendar}/list`, selectedRange],
-      enabled: selectedRange ? true : false,
+   const {
+      data: dataCalendar,
+      isLoading: isLimitedLoading,
+      refetch,
+   } = useQuery({
+      queryKey: [`${qKey.calendar}/list`, filter],
+      enabled: Object.keys(filter).length !== 0 ? true : false,
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
             url: 'calendar/list',
             method: 'post',
-            body: {
-               range: {
-                  start: selectedRange?.start,
-                  end: selectedRange?.end,
-               },
-            },
+            body: filter,
          }),
    });
-
-   const handleSelect = ({ start, end }) => {
-      const title = window.prompt('New Event name');
-      if (title)
-         setEventsData([
-            ...eventsData,
-            {
-               start,
-               end,
-               title,
-            },
-         ]);
-   };
    const setEvents = () => {
       const limited = dataCalendar?.limited_slot?.hits.map((item) => ({
+         id: item?._id,
+         data: item?._source,
          title: item?._source?.service_data?.name,
          start: new Date(item?._source?.date_with_time_zone),
          end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
       }));
       const unlimited = dataCalendar?.unlimited_slot?.hits.map((item) => ({
+         id: item?._id,
+         data: item?._source,
          title: item?._source?.service_data?.name,
          start: new Date(item?._source?.date_with_time_zone),
          end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
@@ -89,7 +93,7 @@ const ReactBigCalendar = () => {
    return (
       <StyledContainer>
          <div className="left-side">
-            <WrapperBox padding="5px" className="wrapper-box">
+            <WrapperBox padding="5px" className="">
                <DayPicker
                   mode="single"
                   locale={mn}
@@ -100,10 +104,9 @@ const ReactBigCalendar = () => {
                   selected={selectedDate}
                   onSelect={onNavigate}
                   styles={dayStyles}
-
-                  // footer={<FooterAction />}
                />
             </WrapperBox>
+            <Services setFilter={setFilter} service_id={filter?.service_id} />
          </div>
          <div className="right-side">
             <WrapperBox padding="5px" className="wrapper-box">
@@ -115,16 +118,15 @@ const ReactBigCalendar = () => {
                   date={selectedDate}
                   events={setEvents()}
                   style={{ height: '100vh' }}
-                  onSelectEvent={(event) => alert(event.title)}
-                  onSelectSlot={handleSelect}
+                  onSelectEvent={({ id }) => setSelectedEvent(id)}
                   formats={formats}
-                  step={15}
-                  timeslots={4}
+                  step={10}
+                  timeslots={6}
                   culture="fr"
                   onNavigate={onNavigate}
                   onView={() => {}}
-                  min={new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 8)}
-                  max={new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 17)}
+                  // min={new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 1)}
+                  // max={new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 24)}
                   components={{
                      toolbar: (props) => CalendarToolbar({ ...props, setView }),
                      week: {
@@ -133,6 +135,9 @@ const ReactBigCalendar = () => {
                      month: {
                         header: MonthHeader,
                      },
+                     event: ({ event }) => (
+                        <Event event={event} refetch={refetch} selectedEvent={selectedEvent} setSelectedEvent={setSelectedEvent} />
+                     ),
                   }}
                />
             </WrapperBox>
@@ -141,23 +146,20 @@ const ReactBigCalendar = () => {
    );
 };
 export default ReactBigCalendar;
-export const events = [
-   {
-      id: 0,
-      title: 'All Day Event very long title',
-      allDay: true,
-      start: new Date(2024, 3, 0),
-      end: new Date(2024, 3, 1),
-   },
-];
 const StyledContainer = styled.div`
    display: grid;
-   grid-template-columns: repeat(14, 1fr);
+   grid-template-columns: 280px repeat(12, 1fr);
+   gap: 30px;
+   padding: 20px 0;
    .left-side {
-      grid-column: span 4 / auto;
+      // grid-column: span 4 / auto;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
    }
    .right-side {
-      grid-column: span 10 / auto;
+      grid-column: span 12 / auto;
    }
    .wrapper-box {
       border-radius: 0;
@@ -168,7 +170,7 @@ const StyledContainer = styled.div`
 `;
 const dayStyles = {
    table: {
-      maxWidth: '100%',
+      maxWidth: '300px',
       maxHeight: '100%',
       width: '100%',
    },
@@ -177,8 +179,6 @@ const dayStyles = {
       height: '100%',
    },
    day: {
-      margin: 'auto',
       width: '100%',
-      // height: '100%',
    },
 };

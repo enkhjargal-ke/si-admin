@@ -52,7 +52,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
             // pageCount: props.pagination?.total ?? -1,
             manualPagination: !!props.manualPagination,
             pageCount: Math.ceil(props.pagination?.total / props.pagination?.pageSize) ?? -1,
-            state: { pagination: pagState, sorting: props.sort },
+            state: { pagination: pagState, sorting: props.sort, rowSelection : props?.rowSelection ?? {} },
             onPaginationChange: props.setPagination,
             manualSorting: !!props.manualSorting,
             // enableMultiSort:true,
@@ -63,7 +63,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
          };
       }
       return {
-         state: { globalFilter },
+         state: { globalFilter ,rowSelection : props?.rowSelection ?? {}},
          getPaginationRowModel: getPaginationRowModel(),
          getSortedRowModel: getSortedRowModel(),
          onGlobalFilterChange: setGlobalFilter,
@@ -102,7 +102,9 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
       columns: column[!action ? `col` : `colwithaction`],
       getCoreRowModel: getCoreRowModel(),
       getFilteredRowModel: getFilteredRowModel(),
-      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize } },
+      enableRowSelection: true,
+      onRowSelectionChange: props?.setRowSelection,
+      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize }, rowSelection : props?.rowSelection ?? {}},
       ...tableType(!!props.manualPagination),
    });
 
