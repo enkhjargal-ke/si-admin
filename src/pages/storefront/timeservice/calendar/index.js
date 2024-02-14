@@ -18,6 +18,8 @@ import Event from './components/Event';
 import SelectSlot from './components/SelectSlot';
 import Accordning from 'components/custom/Accordning';
 import Services from './components/Services';
+import { Dialog } from 'components/custom';
+const initalModal = { isOpen: false, type: 'view', data: {} };
 
 moment.locale('mn', {
    week: {
@@ -30,12 +32,16 @@ const localizer = momentLocalizer(moment);
 const ReactBigCalendar = () => {
    const [selectedDate, setSelectedDate] = useState(new Date());
    const [view, setView] = useState('week');
-   const [selectedEvent, setSelectedEvent] = useState('');
+   const [selectedEvent, setSelectedEvent] = useState(initalModal);
    const [filter, setFilter] = useState({});
-
    const formats = {
       timeGutterFormat: 'HH:mm',
    };
+
+   const handle = (isOpen, type, data) => {
+      setSelectedEvent({ isOpen: isOpen, type: type ?? 'view', data: data ?? {} });
+   };
+
    useEffect(() => {
       setFilter((prev) => ({
          ...prev,
@@ -74,15 +80,15 @@ const ReactBigCalendar = () => {
    });
    const setEvents = () => {
       const limited = dataCalendar?.limited_slot?.hits.map((item) => ({
+         ...item?._source,
          id: item?._id,
-         data: item?._source,
          title: item?._source?.service_data?.name,
          start: new Date(item?._source?.date_with_time_zone),
          end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
       }));
       const unlimited = dataCalendar?.unlimited_slot?.hits.map((item) => ({
+         ...item?._source,
          id: item?._id,
-         data: item?._source,
          title: item?._source?.service_data?.name,
          start: new Date(item?._source?.date_with_time_zone),
          end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
@@ -118,7 +124,7 @@ const ReactBigCalendar = () => {
                   date={selectedDate}
                   events={setEvents()}
                   style={{ height: '100vh' }}
-                  onSelectEvent={({ id }) => setSelectedEvent(id)}
+                  onSelectEvent={(data) => handle(true, 'view', data)}
                   formats={formats}
                   step={10}
                   timeslots={6}
@@ -135,13 +141,15 @@ const ReactBigCalendar = () => {
                      month: {
                         header: MonthHeader,
                      },
-                     event: ({ event }) => (
-                        <Event event={event} refetch={refetch} selectedEvent={selectedEvent} setSelectedEvent={setSelectedEvent} />
-                     ),
+                     event: ({ event }) => <Event event={event} />,
                   }}
                />
             </WrapperBox>
          </div>
+
+         <Dialog title="Контент" width={500} open={selectedEvent.isOpen} onCancel={() => setSelectedEvent({ isOpen: false })}>
+            <SelectSlot handle={handle} selected={selectedEvent} refetch={refetch} />
+         </Dialog>
       </StyledContainer>
    );
 };

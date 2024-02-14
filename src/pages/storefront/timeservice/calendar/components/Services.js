@@ -26,7 +26,6 @@ const Services = ({ service_id = [], setFilter }) => {
             defaultValue={0}
             className="services"
             padding="10px"
-            isloading={isLoading}
             opions={[
                {
                   title: 'Services',

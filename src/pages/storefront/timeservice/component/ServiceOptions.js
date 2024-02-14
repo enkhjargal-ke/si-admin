@@ -11,15 +11,16 @@ import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { IoIosAdd } from 'react-icons/io';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 const ServiceOptions = ({ name, control }) => {
-   const { fields, insert, remove, update, append } = useFieldArray({ control, name: 'service_options', keyName: 'key' });
+   const { fields, insert, remove, update, append } = useFieldArray({ control, name, keyName: 'key' });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
    const handle = (cond, type, data, index) => {
       setSelectData({ isOpen: cond, type: type, data: data, index });
       setTypeModal(true);
    };
-   const [tableData, setTableData] = useState([]);
+   console.log(fields)
 
+   const [tableData, setTableData] = useState([]);
    useEffect(() => {
       setTableData(
          fields?.map((item, index) => {

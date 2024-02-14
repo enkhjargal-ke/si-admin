@@ -15,6 +15,7 @@ const initial = {
    branch: '',
    room: '',
    parent_key: '',
+   // key : ''
 };
 const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, remove }) => {
    const { handleSubmit, control, reset, watch } = useForm({ defaultValues: initial });
@@ -47,6 +48,7 @@ const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, 
    });
    const submit = (data) => {
       if (selected.type === 'add') {
+         console.log(data)
          append(data);
       } else if (selected.type === 'edit') {
          update(selected.index, data);
