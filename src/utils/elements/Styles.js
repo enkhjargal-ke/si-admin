@@ -119,12 +119,6 @@ export const WrapperBox = styled.div`
    margin-bottom:20px;
    margin:${(props) => props.margin ?? `0px`};
    transition:all .3s ease;
-   .ant-table-row {
-      cursor: pointer;
-   }
-   .ant-table-column-sorter {
-      ${(props) => (props.custom_icon ? `display: none` : ``)};
-   }
    .no_padding{
       padding:10px !important;
    }

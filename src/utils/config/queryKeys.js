@@ -9,6 +9,7 @@ export const qKey = Object.freeze({
    product: 'product',
    order: 'order',
    orderstatus: 'orderstatus',
+   publicstatus: 'publicstatus',
    brand: 'brand',
    collection: 'collection',
    category: 'category',
