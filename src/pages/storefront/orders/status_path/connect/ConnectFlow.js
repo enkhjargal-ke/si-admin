@@ -4,21 +4,16 @@ import ReactFlow, {
    Background,
    useNodesState,
    useEdgesState,
-   // addEdge,
    ConnectionMode,
-   // getOutgoers,
-   // getIncomers,
-   // getConnectedEdges,
    applyNodeChanges,
    useReactFlow,
 } from 'reactflow';
 import 'reactflow/dist/style.css';
 import styled from 'styled-components';
-import CustomNode from './CustomNode';
+import CustomNode from '../statusUtils/CustomNode';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
-// import StatusList from './StatusLists';
-// import CustomEdge from './CustomEdge';
+import request, { useReFetch } from 'utils/request';
+import { qKey } from 'utils/config/queryKeys';
 // import { Editor } from 'novel-lightweight'; / daraa sudlaj nemj oruul
 
 // const initialNodes = [
@@ -36,13 +31,11 @@ const nodeTypes = {
 // let id = 0;
 // const getId = () => `dndnode_${id++}`;
 
-function ActionIndex({ combination }) {
+function ConnectFlow({ combination }) {
    const { setViewport } = useReactFlow();
    const FlowRef = useRef(null);
-   // const edgeUpdateSuccessful = useRef(true);
    const [nodes, setNodes] = useNodesState([]); // setNodes
    const [edges, setEdges, onEdgesChange] = useEdgesState([]); // onEdgesChange
-   // const [reactFlowInstance, setReactFlowInstance] = useState(null);
 
    useEffect(() => {
       const grouped = Object.groupBy(combination, (item) => item.status_level);
@@ -76,7 +69,7 @@ function ActionIndex({ combination }) {
       });
 
       setNodes(temp);
-   }, [combination]);
+   }, [combination, FlowRef.current]);
 
    // const onNodesDelete = useCallback(
    //    (deleted) => {
@@ -104,36 +97,6 @@ function ActionIndex({ combination }) {
    //    event.dataTransfer.dropEffect = 'move';
    // }, []);
 
-   // const onDrop = useCallback(
-   //    (event) => {
-   //       event.preventDefault();
-   //       const type = event.dataTransfer.getData('application/reactflow');
-
-   //       // check if the dropped element is valid
-   //       if (typeof type === 'undefined' || !type) {
-   //          return;
-   //       }
-
-   //       // reactFlowInstance.project was renamed to reactFlowInstance.screenToFlowPosition
-   //       // and you don't need to subtract the reactFlowBounds.left/top anymore
-   //       // details: https://reactflow.dev/whats-new/2023-11-10
-
-   //       const position = reactFlowInstance.screenToFlowPosition({
-   //          x: event.clientX,
-   //          y: event.clientY,
-   //       });
-   //       const newNode = {
-   //          id: getId(),
-   //          type,
-   //          position,
-   //          data: { label: `${type} node` },
-   //       };
-
-   //       setNodes((nds) => nds.concat(newNode));
-   //    },
-   //    [reactFlowInstance]
-   // );
-
    const onNodesChange = useCallback((changes) => {
       setNodes((nds) => {
          const parsedChanges = changes.map((change) => {
@@ -157,7 +120,6 @@ function ActionIndex({ combination }) {
                      x: 0,
                   };
                }
-
                if (change.positionAbsolute.x > FlowRef.current?.offsetWidth - foundNode.width) {
                   change.position = { y: change.position.y, x: FlowRef.current?.offsetWidth - foundNode.width };
                   change.positionAbsolute = {
@@ -182,11 +144,11 @@ function ActionIndex({ combination }) {
       });
    }, []);
 
-   const { refetch } = useQuery({
-      queryKey: ['local-status-path'],
+   useQuery({
+      queryKey: [qKey.localStatusPath],
       queryFn: () => request({ mainUrl: window.urls.order, url: 'local-status-path' }),
       onSuccess: (resdata) => {
-         setEdges(resdata.map((item) => ({ id: item.id, source: item.from_status_key, target: item.to_status_key, animated: true })));
+         setEdges(resdata.map((item) => ({ source: item.from_status_key, target: item.to_status_key, ...item, animated: true })));
       },
    });
 
@@ -198,7 +160,18 @@ function ActionIndex({ combination }) {
             url: `local-status-path${body.method !== 'post' ? `/${body.data.id}` : ``}`,
             body: body.data,
          }),
-      onSuccess: () => refetch(),
+      onSuccess: (resdata, request) => {
+         useReFetch(qKey.localStatusPath, 'list');
+         if (request.method === 'post') {
+            useReFetch(qKey.orderstatus)
+            setEdges((prev) => [...prev, { source: resdata.from_status_key, target: resdata.to_status_key, ...resdata, animated: true }]);
+            return;
+         }
+         if (request.method === 'delete') {
+            setEdges((prev) => prev.filter((item) => item.id !== request.data.id));
+            return;
+         }
+      },
    });
 
    const onConnect = useCallback(
@@ -212,12 +185,6 @@ function ActionIndex({ combination }) {
                permitted_roles: ['1c222b80-a0dd-4194-a0d3-2d1b37e02371'],
             },
          });
-         // setEdges((eds) =>
-         //    addEdge(
-         //       params,
-         //       eds.map((item) => ({ ...item, animated: true }))
-         //    )
-         // );
       },
       [setEdges]
    );
@@ -259,7 +226,6 @@ function ActionIndex({ combination }) {
 
    return (
       <StyledStatusPath>
-         {/* <h1 onClick={()=>setNodes(prev=>[...prev,  { id: '4', position: { x: 0, y: 300 }, data: { label: '101010s' } },])}>add</h1> */}
          <ReactFlowStyled
             nodes={nodes}
             ref={FlowRef}
@@ -277,7 +243,7 @@ function ActionIndex({ combination }) {
             panOnScroll={false}
             nodesFocusable={false}
             edgesFocusable={false}
-            panOnScrollMode="vertical"
+            // panOnScrollMode="vertical"
             panOnDrag={false}
             onMove={(_, data) => {
                if (data.x !== 0 || data.y !== 0) {
@@ -306,9 +272,6 @@ function ActionIndex({ combination }) {
                showZoom={false}
                showFitView={false}
                position="bottom-right"
-               // onInteractiveChange={(event) => {
-               //    console.log(event, 'event ----------->');
-               // }}
             />
             <Background
                // variant='cross'
@@ -319,19 +282,24 @@ function ActionIndex({ combination }) {
    );
 }
 
-export default ActionIndex;
+export default ConnectFlow;
 
 const StyledStatusPath = styled.div`
-   .react-flow__edge{
-      .react-flow__edge-path{
-         stroke:${(props) => props.theme.mainColor} !important;
+   width:100%;
+   height:100%;
+   .react-flow {
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+   }
+   .react-flow__edge {
+      .react-flow__edge-path {
+         stroke: ${(props) => props.theme.mainColor} !important;
          stroke-width: 2 !important;
       }
    }
-   .selected{
-      .react-flow__edge-path{
-         stroke:${(props) => props.theme.lightTextColor} !important;
-         opacity:0.7;
+   .selected {
+      .react-flow__edge-path {
+         stroke: ${(props) => props.theme.lightTextColor} !important;
+         opacity: 0.7;
       }
    }
 `;

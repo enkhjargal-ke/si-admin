@@ -44,7 +44,7 @@ const TopNav = () => {
             )}
          </div>
          <div className="sector right">
-            <div className="switch_theme">
+            <SwitchTab>
                <button onClick={() => setDarkMode({ darkMode: false })} className={`switchbtn ${darkMode ? `` : `active`}`}>
                   <HiSun />
                   <Ripple />
@@ -53,7 +53,7 @@ const TopNav = () => {
                   <HiMoon />
                   <Ripple />
                </button>
-            </div>
+            </SwitchTab>
 
             {/* <div className='notif'><Notification /></div> */}
 
@@ -71,6 +71,37 @@ const TopNav = () => {
 };
 
 export default TopNav;
+
+export const SwitchTab = styled.div`
+   border-radius: ${(props) => props.theme.halfBorderRadius};
+   border: 1px solid ${(props) => props.theme.sectionBorderColor};
+   color: ${(props) => props.theme.lightTextColor};
+   display: flex;
+   width: min-content;
+   background-color:${(props) => props.theme.boxBackground};
+   .switchbtn {
+      position: relative;
+      overflow: hidden;
+      height: 28px;
+      width: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: ${(props) => props.theme.boxBackground};
+      cursor: pointer;
+      padding: 0px 0px;
+      svg {
+         font-size: 14px;
+      }
+   }
+   .active {
+      background-color: ${(props) => props.theme.lightMainColor};
+      cursor: initial;
+      svg {
+         color:${(props) => props.theme.mainColor};
+      }
+   }
+`;
 
 const StyledTopNav = styled.div`
    position: relative;
@@ -92,31 +123,7 @@ const StyledTopNav = styled.div`
          cursor: pointer;
          fill: ${(props) => props.theme.lightTextColor};
       }
-      .switch_theme {
-         border-radius: ${(props) => props.theme.halfBorderRadius};
-         border: 1px solid ${(props) => props.theme.sectionBorderColor};
-         color: ${(props) => props.theme.lightTextColor};
-         display: flex;
-         .switchbtn {
-            position: relative;
-            overflow: hidden;
-            height: 28px;
-            width: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: transparent;
-            cursor: pointer;
-            padding: 0px 0px;
-            svg {
-               font-size: 14px;
-            }
-         }
-         .active {
-            background-color: ${(props) => props.theme.inputBackground};
-            cursor: initial;
-         }
-      }
+
       .profile {
          display: flex;
          align-items: center;
