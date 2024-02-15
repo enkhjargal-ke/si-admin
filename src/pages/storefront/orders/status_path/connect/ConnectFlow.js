@@ -1,19 +1,12 @@
 import React, { useRef, useCallback, useEffect } from 'react';
-import ReactFlow, {
-   Controls,
-   Background,
-   useNodesState,
-   useEdgesState,
-   ConnectionMode,
-   applyNodeChanges,
-   useReactFlow,
-} from 'reactflow';
+import ReactFlow, { Controls, Background, useNodesState, useEdgesState, ConnectionMode, applyNodeChanges, useReactFlow } from 'reactflow';
 import 'reactflow/dist/style.css';
 import styled from 'styled-components';
 import CustomNode from '../statusUtils/CustomNode';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
+import { useAuth } from 'utils/hooks/useZustand';
 // import { Editor } from 'novel-lightweight'; / daraa sudlaj nemj oruul
 
 // const initialNodes = [
@@ -32,6 +25,7 @@ const nodeTypes = {
 // const getId = () => `dndnode_${id++}`;
 
 function ConnectFlow({ combination }) {
+   const { user } = useAuth();
    const { setViewport } = useReactFlow();
    const FlowRef = useRef(null);
    const [nodes, setNodes] = useNodesState([]); // setNodes
@@ -163,7 +157,7 @@ function ConnectFlow({ combination }) {
       onSuccess: (resdata, request) => {
          useReFetch(qKey.localStatusPath, 'list');
          if (request.method === 'post') {
-            useReFetch(qKey.orderstatus)
+            useReFetch(qKey.orderstatus);
             setEdges((prev) => [...prev, { source: resdata.from_status_key, target: resdata.to_status_key, ...resdata, animated: true }]);
             return;
          }
@@ -182,7 +176,8 @@ function ConnectFlow({ combination }) {
                from_status_key: params.source,
                to_status_key: params.target,
                note: 'note1',
-               permitted_roles: ['1c222b80-a0dd-4194-a0d3-2d1b37e02371'],
+               // permitted_roles: ['1c222b80-a0dd-4194-a0d3-2d1b37e02371'],
+               permitted_roles: user?.roles?.map((item) => item.id) ?? [],
             },
          });
       },
@@ -268,14 +263,12 @@ function ConnectFlow({ combination }) {
             // onDragOver={onDragOver}
             attributionPosition="bottom-left"
          >
-            <ControlsStyled
-               showZoom={false}
-               showFitView={false}
-               position="bottom-right"
-            />
+            <ControlsStyled showZoom={false} showFitView={false} position="bottom-right" />
             <Background
                // variant='cross'
-               variant="lines"
+               // variant="lines"
+               // color="red"
+               // gap={100}
             />
          </ReactFlowStyled>
       </StyledStatusPath>
@@ -285,8 +278,8 @@ function ConnectFlow({ combination }) {
 export default ConnectFlow;
 
 const StyledStatusPath = styled.div`
-   width:100%;
-   height:100%;
+   width: 100%;
+   height: 100%;
    .react-flow {
       border-radius: ${(props) => props.theme.halfBorderRadius};
    }

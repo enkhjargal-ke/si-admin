@@ -14,6 +14,7 @@ import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { EmptySm } from 'components/EmptyState';
+
 // import { IoAdd, IoCloseOutline } from 'react-icons/io5';
 // import { SlArrowRight } from "react-icons/sl";
 // const initial = { isOpen: false, value: '' };
@@ -102,7 +103,6 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    //    return value;
    // }, [field.value, initial]);
 
-
    useQuery({
       enabled: isUpdate && Boolean(field.value),
       queryKey: [`${qKey.category}/setDefault`, `${field.value}`],
@@ -116,10 +116,19 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       },
    });
 
+   const catPats = useMemo(() => {
+      return {
+         headNav: [...(dataOne?._source?.parents ?? []), dataOne?._source?.name] ?? [],
+         parentCat: renderData.find((item) => item?._id === field.value)?._source,
+      };
+   }, [field.value, dataOne]);
+
    // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
       <StyledSelectSearch>
          <Label title="Ангилал" required />
+         <div className="custom_path">{!!field.value && headNav?.id !== '0' && <ParentPath {...catPats} />}</div>
+
          <Popover
             open={popover}
             onOpenChange={setPopover}
@@ -166,7 +175,9 @@ const SelectCategory = ({ name, control, isUpdate }) => {
             }
          >
             <StyledTrigger witherror={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
-               <span className={`text ${field.value ? `` : `holder`}`}>{field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}</span>
+               <span className={`text ${field.value ? `` : `holder`}`}>
+                  {field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
+               </span>
                <SlArrowDown />
             </StyledTrigger>
          </Popover>
@@ -184,6 +195,13 @@ const StyledSelectSearch = styled.div`
    padding: 25px;
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 15px;
+   .custom_path {
+      .path_header {
+         padding: 6px;
+         margin-bottom: 18px;
+         border-bottom: 0px;
+      }
+   }
    .select_input {
       margin-bottom: 10px;
       height: 38px;

@@ -33,7 +33,7 @@ function othersComb(usedOptions, selfKey) {
    while (keys.length > 0) {
       const tmpKey = keys.pop();
       if (!combs.length) {
-         usedOptions[tmpKey].forEach((val) => {
+         usedOptions[tmpKey]?.forEach((val) => {
             combs.push({ [tmpKey]: val });
          });
       } else {
@@ -42,7 +42,7 @@ function othersComb(usedOptions, selfKey) {
          combs = [];
          while (values.length > 0) {
             const val = values.pop();
-            tmpCombs.forEach((comb) => {
+            tmpCombs?.forEach((comb) => {
                combs.push({ ...comb, [tmpKey]: val });
             });
          }
@@ -53,7 +53,7 @@ function othersComb(usedOptions, selfKey) {
 
 function convertTo(variantData) {
    let newobj = {};
-   variantData.forEach((item) => {
+   variantData?.forEach((item) => {
       Object.keys(item.options).map((el) => {
          newobj[el] = [...new Set([...(Array.isArray(newobj[el]) ? newobj[el] : []), item.options[el]])];
       });
@@ -220,7 +220,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
       onSuccess: () => {
          let finalarr = [];
          // sku zowhon create product deer l uilchilne
-         variant.values.forEach((element) => {
+         variant?.values?.forEach((element) => {
             // daraa auto bolgo
             // const variantSKU = slugify(`${product.sku}-${`${element.name}`}`)
             if (variantData?.length <= 0) {

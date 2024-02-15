@@ -108,6 +108,7 @@ const ProductAction = () => {
    }, [product.variants]);
 
    const onSubmit = (data) => {
+      delete data.slug;
       if (!data.image) {
          setError('image', { message: 'Үндсэн зурагаа оруулна уу' });
          return;
