@@ -51,6 +51,12 @@ const ReactBigCalendar = () => {
          },
       }));
    }, [view]);
+   const handleFilter = (name, data) => {
+      setFilter((prev) => ({
+         ...prev,
+         [name]: data,
+      }));
+   };
 
    const onNavigate = (date) => {
       setSelectedDate(date);
@@ -112,7 +118,7 @@ const ReactBigCalendar = () => {
                   styles={dayStyles}
                />
             </WrapperBox>
-            <Services setFilter={setFilter} service_id={filter?.service_id} />
+            <Services onChange={(data) => handleFilter('service_id', data)} serviceIds={filter?.service_id} isMulti />
          </div>
          <div className="right-side">
             <WrapperBox padding="5px" className="wrapper-box">

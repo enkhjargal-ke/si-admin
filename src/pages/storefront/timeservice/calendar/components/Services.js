@@ -6,7 +6,7 @@ import { styled } from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const Services = ({ service_id = [], setFilter }) => {
+const Services = ({ serviceIds = [], serviceId = '', onChange, ...props }) => {
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.service}/search`],
       queryFn: () =>
@@ -14,10 +14,10 @@ const Services = ({ service_id = [], setFilter }) => {
             mainUrl: window.urls.product,
             url: 'services/search',
             method: 'post',
-            body: {
-               page: 1,
-               pageSize: 10,
-            },
+            // body: {
+            //    page: 1,
+            //    pageSize: 10,
+            // },
          }),
    });
    return (
@@ -34,18 +34,27 @@ const Services = ({ service_id = [], setFilter }) => {
                         {data?.map((item, ind) => {
                            return (
                               <div key={ind} className="items">
-                                 <Checkbox
-                                    label={item._source.name}
-                                    checked={service_id?.find((id) => id === item._id) ? true : false}
-                                    onChange={() => {
-                                       setFilter((prev) => ({
-                                          ...prev,
-                                          service_id: service_id?.find((id) => id === item._id)
-                                             ? [...service_id.filter((s) => s !== item._id)]
-                                             : [...service_id, item._id],
-                                       }));
-                                    }}
-                                 />
+                                 {props?.isMulti ? (
+                                    <Checkbox
+                                       label={item._source.name}
+                                       checked={serviceIds?.find((id) => id === item._id) ? true : false}
+                                       onChange={() => {
+                                          onChange(
+                                             serviceIds?.find((id) => id === item._id)
+                                                ? [...serviceIds.filter((s) => s !== item._id)]
+                                                : [...serviceIds, item._id]
+                                          );
+                                       }}
+                                    />
+                                 ) : (
+                                    <Checkbox
+                                       label={item._source.name}
+                                       checked={serviceId?.includes(item._id)}
+                                       onChange={() => {
+                                          onChange({ ...item._source, id: item._id });
+                                       }}
+                                    />
+                                 )}
                               </div>
                            );
                         })}

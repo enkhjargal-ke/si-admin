@@ -14,6 +14,7 @@ import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import { WrapperBox } from 'utils/elements/Styles';
 import request, { useReFetch } from 'utils/request';
+import Services from '../calendar/components/Services';
 import { getDayName } from '../workschedule';
 import Action from './Action';
 
@@ -21,34 +22,33 @@ const index = (props) => {
    const navigate = useNavigate();
    const [selectData, setSelectData] = useState(initialAction);
    const [rowSelection, setRowSelection] = useState({});
-   const { data: dataLimited, isFetching: isLimitedLoading } = useQuery({
-      queryKey: [`${qKey.slot}/limited/list`],
+   const [service, setService] = useState({});
+   const { data = [], isLoading } = useQuery({
+      queryKey: [`${qKey.slot}/${service?.booking_limit_type}/list`],
+      enabled: service?.id ? true : false,
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: 'slot/limited/list',
+            url: `slot/${service?.booking_limit_type}/list`,
             method: 'post',
             body: {
-               pagination: {
-                  page: 1,
-                  pageSize: 50,
-               },
+               service_id: service?.id,
             },
          }),
    });
-   const { data: dataUnlimited, isUnlimitedLoading } = useQuery({
-      queryKey: [`${qKey.slot}/unlimited/list`],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: 'slot/unlimited/list',
-            method: 'post',
-            body: {
-               page: 1,
-               pageSize: 10,
-            },
-         }),
-   });
+   // const { data: dataUnlimited, isUnlimitedLoading } = useQuery({
+   //    queryKey: [`${qKey.slot}/unlimited/list`],
+   //    queryFn: () =>
+   //       request({
+   //          mainUrl: window.urls.product,
+   //          url: 'slot/unlimited/list',
+   //          method: 'post',
+   //          body: {
+   //             page: 1,
+   //             pageSize: 10,
+   //          },
+   //       }),
+   // });
 
    const { mutate, isLoading: updateLoad } = useMutation({
       mutationFn: (body) =>
@@ -59,8 +59,8 @@ const index = (props) => {
             body: body?.data,
          }),
       onSuccess: () => {
-         useReFetch(`${qKey.slot}/limited/list`);
-         useReFetch(`${qKey.slot}/unlimited/list`);
+         useReFetch(`${qKey.slot}/${service?.booking_limit_type}/list`);
+         // useReFetch(`${qKey.slot}/unlimited/list`);
          // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false });
          setRowSelection({});
@@ -88,16 +88,18 @@ const index = (props) => {
       <StyledContainer>
          <Header onClick={() => navigate('new')} title={props.name} />
          <div className="body-wrapper">
-            {dataLimited?.length === 0 ? (
-               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Limited slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
+            <Services onChange={setService} serviceId={service?.id} />
+
+            {data?.length === 0 ? (
+               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
             ) : (
                <div className="wrapper">
-                  <span className="header">Limited</span>
+                  {/* <span className="header">Limited</span> */}
                   <Table
-                     loading={updateLoad}
+                     loading={isLoading}
                      columns={columnDef}
                      isScroll
-                     data={dataLimited?.map((item) => ({
+                     data={data?.map((item) => ({
                         id: item?._id,
                         ...item?._source,
                         action: action,
@@ -119,8 +121,8 @@ const index = (props) => {
                                     method: 'post',
                                     url: 'slot/bulk/update',
                                     data: {
-                                       slot_type: 'limited',
-                                       slot_ids: Object.keys(rowSelection).map((item) => dataLimited[item]?._id),
+                                       slot_type: service?.booking_limit_type,
+                                       slot_ids: Object.keys(rowSelection).map((item) => data[item]?._id),
                                        action: 'block',
                                     },
                                  });
@@ -138,8 +140,8 @@ const index = (props) => {
                                     method: 'post',
                                     url: 'slot/bulk/update',
                                     data: {
-                                       slot_type: 'limited',
-                                       slot_ids: Object.keys(rowSelection).map((item) => dataLimited[item]?._id),
+                                       slot_type: service?.booking_limit_type,
+                                       slot_ids: Object.keys(rowSelection).map((item) => data[item]?._id),
                                        action: 'unblock',
                                     },
                                  });
@@ -152,7 +154,7 @@ const index = (props) => {
                   />
                </div>
             )}
-            {dataUnlimited?.length === 0 ? (
+            {/* {dataUnlimited?.length === 0 ? (
                <EmptyState
                   icon={<Empty />}
                   action={() => navigate('new')}
@@ -161,8 +163,8 @@ const index = (props) => {
                />
             ) : (
                <div className="wrapper">
-                  <span className="header">Unlimited</span>
-                  {/* <Table
+                  <span className="header">Unlimited</span> */}
+            {/* <Table
                      isScroll
                      loading={isUnlimitedLoading}
                      columns={[
@@ -172,7 +174,7 @@ const index = (props) => {
                                  <div
                                     onClick={() =>
                                        rowSelection?.length === 0
-                                          ? setRowSelection(dataLimited.map((item) => ({ id: item?._id, ...item?.source })))
+                                          ? setRowSelection(data.map((item) => ({ id: item?._id, ...item?.source })))
                                           : setRowSelection([])
                                     }
                                     className="action"
@@ -196,8 +198,8 @@ const index = (props) => {
                      ]}
                      data={dataUnlimited?.map((item) => ({ id: item?._id, ...item?._source, action: action }))}
                   /> */}
-               </div>
-            )}
+            {/* </div>
+            )} */}
          </div>
          <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent

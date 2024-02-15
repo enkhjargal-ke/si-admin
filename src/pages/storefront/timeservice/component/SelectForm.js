@@ -2,36 +2,39 @@ import React, { useEffect, useState } from 'react';
 import { useController, useForm, Controller, useFieldArray, useWatch } from 'react-hook-form';
 import { GoTrash } from 'react-icons/go';
 import { LuSettings } from 'react-icons/lu';
-import { styled } from 'styled-components';
+import { keyframes, styled } from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import { MdClose, MdDone, MdEdit } from 'react-icons/md';
 import { HiOutlineDuplicate } from 'react-icons/hi';
 import { Button, Checkbox, SelectInput, TextInput } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
+import { BiCheckSquare } from 'react-icons/bi';
+// import { StyledSelectBody } from '../components/Styles';
+
+import { MdShortText, MdRadioButtonChecked, MdOutlineArrowDropDownCircle } from 'react-icons/md';
+import { BsCalendar2Date, BsTextParagraph } from 'react-icons/bs';
+import { PiListNumbers } from 'react-icons/pi';
+import { IoClose } from 'react-icons/io5';
+
 const initialField = {
-   label: '',
-   type: '',
-   placeholder: '',
+   label: 'Талбарын нэр',
+   type: 'text',
+   placeholder: 'Талбарын нэр',
    required: false,
    choices: [],
 };
 
 const typeOptions = Object.freeze([
-   { value: 'text', label: 'text' },
-   { value: 'textarea', label: 'textarea' },
-   { value: 'radio', label: 'radio' },
-   { value: 'checkbox', label: 'checkbox' },
-   { value: 'select', label: 'select' },
-   { value: 'date', label: 'date' },
-   { value: 'number', label: 'number' },
+   { value: 'text', label: 'text', icon: <MdShortText /> },
+   { value: 'textarea', label: 'textarea', icon: <BsTextParagraph /> },
+   { value: 'radio', label: 'radio', group: 'select', icon: <MdRadioButtonChecked /> },
+   { value: 'checkbox', label: 'checkbox', group: 'select', icon: <BiCheckSquare /> },
+   { value: 'select', label: 'select', group: 'select', icon: <MdOutlineArrowDropDownCircle /> },
+   { value: 'date', label: 'date', icon: <BsCalendar2Date /> },
+   { value: 'number', label: 'number', icon: <PiListNumbers /> },
 ]);
 
 const SelectForm = ({ control, name, data, setValue }) => {
-   // const {
-   //    handleSubmit,
-   //    control,
-   //    formState: { isDirty },
-   // } = useForm({ defaultValues: data });
    const { fields, append, remove, update } = useFieldArray({ control, name: 'booking_form.fields' });
 
    const onSubmit = (data) => {
@@ -50,7 +53,7 @@ const SelectForm = ({ control, name, data, setValue }) => {
                placeholder="Тайлбар..."
             />
             {fields?.map((item, index) => {
-               return <FormField data={item} key={index} removeField={remove} appendField={append} updateField={update} index={index} />;
+               return <FormField data={item} key={index} removeField={remove} updateField={update} index={index} />;
             })}
             <div
                className="new-field-action"
@@ -71,37 +74,62 @@ const SelectForm = ({ control, name, data, setValue }) => {
 };
 
 const FormField = ({ removeField, updateField, data, index }) => {
-   const { handleSubmit, control, reset } = useForm({ defaultValues: data });
-   // const { fields, append, remove, update } = useFieldArray({ control, name: 'choices' });
-   const [edit, setEdit] = useState(true);
+   const { handleSubmit, control, reset, watch, setValue } = useForm({ defaultValues: data });
+   // const { fields: choices, append, remove, update } = useFieldArray({ control, name: 'choices' });
+   const field = watch();
+   const [collapse, setCollapse] = useState(false);
+   const findedCol = typeOptions?.find((el) => el.value === field?.type);
+
+   const chAction = (length) => {
+      return `Сонголт ${length + 1}`;
+   };
+   useEffect(() => {
+      if (findedCol.group === 'select' && field.choices.length === 0) {
+         setValue('choices', [chAction(0)]);
+      }
+   }, [findedCol]);
+
+   const handleChoice = (type, index, value) => {
+      if (type === 'add') {
+         setValue('choices', [...field.choices, chAction(field.choices.length)]);
+      } else if (type === 'remove') {
+         setValue(
+            'choices',
+            field.choices.filter((item, ind) => index !== ind)
+         );
+      } else if (type === 'update') {
+         let arr = field.choices;
+         arr.splice(index, 1, value);
+         setValue('choices', arr);
+      }
+   };
    const submitField = (data) => {
       updateField(index, data);
-      setEdit(false);
+      setCollapse(false);
    };
    useEffect(() => {
       reset(data);
-   }, [edit]);
+   }, [collapse]);
    return (
       <StyledField>
-         {!edit && (
+         {!collapse && (
             <div className="view-mode-container">
                <div className="mandatory-star">{data.required ? '*' : ''}</div>
                <div>{data.label}</div>
+               {/* {findedCol.group === 'select' && <div className="choices">{data.choices}</div>} */}
                <div className="view-mode-action">
-                  <Actions setEdit={setEdit} remove={removeField} index={index} />
+                  <Actions setCollapse={setCollapse} remove={removeField} index={index} />
                </div>
             </div>
          )}
-         {edit && (
+         {collapse && (
             <div className="edit-mode-container">
                <div className="edit-mode-container">
                   <SelectInput
                      control={control}
-                     //  name={`fields[${index}].type`}
                      name={`type`}
                      options={typeOptions}
                      label="Талбарын төрөл"
-                     //  isClearable={false}
                      rules={{ required: 'Талбарын төрөл сонгоно уу' }}
                   />
 
@@ -120,6 +148,48 @@ const FormField = ({ removeField, updateField, data, index }) => {
                      label="Placeholder"
                      placeholder="Placeholder"
                   />
+
+                  {findedCol?.group === 'select' && (
+                     <StyledSelectBody>
+                        <div className="title">Сонголтууд</div>
+                        {field.choices.map((el, ind) => {
+                           return (
+                              <div className="choice_items" key={ind}>
+                                 <div className="tag_svg">{findedCol?.icon}</div>
+                                 <TextInput
+                                    name="label"
+                                    type="text"
+                                    value={el}
+                                    onChange={(e, value) => {
+                                       handleChoice('update', ind, value);
+                                    }}
+                                    className="nomargin"
+                                 />
+                                 <Button
+                                    disabled={field.choices?.length < 2}
+                                    onClick={() => handleChoice('remove', ind)}
+                                    className={`close_button ${field.choices?.length < 2 ? `hide` : ``}`}
+                                    variant="default"
+                                 >
+                                    <IoClose />
+                                 </Button>
+                              </div>
+                           );
+                        })}
+                        <div className="choice_items last_one">
+                           <div className="tag_svg">{findedCol?.icon}</div>
+                           <Button
+                              sizes="sm"
+                              onClick={() => {
+                                 handleChoice('add');
+                              }}
+                              variant="default"
+                           >
+                              Сонголт нэмэх
+                           </Button>
+                        </div>
+                     </StyledSelectBody>
+                  )}
 
                   <div className="edit-mode-footer">
                      <Controller
@@ -141,7 +211,7 @@ const FormField = ({ removeField, updateField, data, index }) => {
                         <Button
                            icon={<MdClose />}
                            onClick={() => {
-                              setEdit(false);
+                              setCollapse(false);
                            }}
                            width="100%"
                            variant="default"
@@ -164,7 +234,7 @@ const FormField = ({ removeField, updateField, data, index }) => {
    );
 };
 
-const Actions = ({ setEdit, remove, index }) => {
+const Actions = ({ setCollapse, remove, index }) => {
    return (
       <StyledAction>
          <div className="items" onClick={() => remove(index)}>
@@ -175,7 +245,7 @@ const Actions = ({ setEdit, remove, index }) => {
             <HiOutlineDuplicate />
          </div>
 
-         <div className="items" onClick={() => setEdit(true)}>
+         <div className="items" onClick={() => setCollapse(true)}>
             <MdEdit />
          </div>
       </StyledAction>
@@ -265,6 +335,60 @@ const StyledAction = styled.div`
             color: ${(props) => props.theme.mainColor};
          }
          border-radius: 50%;
+      }
+   }
+`;
+const fadeInUp = keyframes`
+0% { transform:translateY(25px); opacity:0; }
+100% { transform:translateY(0px); opacity:1; }
+`;
+
+const StyledSelectBody = styled.div`
+   padding-bottom: 24px;
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+   .nomargin {
+      margin-bottom: 0;
+   }
+   .choice_items {
+      animation: ${fadeInUp} 0.4s ease;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      // padding: 12px 0px;
+      svg {
+         color: ${(props) => props.theme.lightTextColor};
+         font-size: 25px;
+      }
+      .close_button {
+         all: unset;
+         cursor: pointer;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border: 1px solid transparent;
+         border-radius: 50px;
+         height: 100%;
+         padding: 5px;
+         margin-top: 10px;
+         scale: 1;
+         transition: all 0.3s ease;
+         &:hover {
+            border: 1px solid ${(props) => props.theme.sectionBorderColor};
+         }
+      }
+      .hide {
+         opacity: 0;
+         scale: 0;
+      }
+      .tag_svg {
+         height: 100%;
+         display: flex;
+         align-items: center;
+         svg {
+            opacity: 0.5;
+         }
       }
    }
 `;

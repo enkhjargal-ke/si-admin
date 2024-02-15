@@ -1,14 +1,14 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button, SelectInput, Table, TextInput } from 'components/custom';
 import React, { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { styled } from 'styled-components';
 import { CommaPrice } from 'utils/CellRenders';
 import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
+import request, { useReFetch } from 'utils/request';
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
-import SelectTimeSlot from './SelectTimeSlot';
 import moment from 'moment';
+import FillFormService from './FillFormService';
 
 const initial = {
    service_id: '',
@@ -27,7 +27,13 @@ const initial = {
 const Appointment = ({ selected, handle }) => {
    const [slotData, setSlotData] = useState(selected);
    const { handleSubmit, control, watch, setValue } = useForm({
-      defaultValues: { ...initial, service_id: slotData?.service_id, slot_id: slotData?.id },
+      defaultValues: {
+         ...initial,
+         service_id: slotData?.service_id,
+         slot_id: slotData?.id,
+         service_branch: slotData?.branch_id,
+         service_room: slotData?.room_id,
+      },
    });
    useEffect(() => {
       setValue(
@@ -41,7 +47,6 @@ const Appointment = ({ selected, handle }) => {
       );
    }, [slotData]);
    const book = watch();
-
    const { data: allSlotDatas, isLoading: isLoadingSlots } = useQuery({
       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/list`],
       queryFn: () =>
@@ -66,24 +71,29 @@ const Appointment = ({ selected, handle }) => {
          setSlotData({ ...resdata?._source, id: resdata?._id });
       },
    });
-   console.log(slotData);
-   const rowAction = (name, condition, rowIndex) => {};
+   const rowAction = (name, condition, rowIndex) => {
+      if (name === 'count') {
+         const newOne = book?.price_options?.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : item));
+         setValue('price_options', newOne);
+      }
+   };
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl: window.urls.product,
+            mainUrl: window.urls.order,
             method: 'post',
             url: `appointment/admin`,
             body: body ?? {},
          }),
       onSuccess: () => {
-         //  useReFetch(`${qKey.branch}/search`);
+         handle(false);
+         useReFetch(`${qKey.calendar}/list`);
          //  navigate(`/webspaces/${storeid}/timeservice`);
       },
    });
 
    const submit = (data) => {
-      console.log(data);
+      mutate(data);
    };
 
    return (
@@ -153,7 +163,7 @@ const Appointment = ({ selected, handle }) => {
                <StyledSlot>Боломжит Slot: {slotData?.available_slot}</StyledSlot>
             </div>
             <Table
-               editable
+               editable={true}
                hideHead
                hidePagination
                data={book?.price_options.map((el) => ({
@@ -166,7 +176,17 @@ const Appointment = ({ selected, handle }) => {
                columns={columnDef}
             />
          </div>
-
+         <div className="box">
+            <div className="title">
+               <span>Форм бөглөх</span>
+            </div>
+            <FillFormService
+               setValue={setValue}
+               control={control}
+               name="booking_form_data"
+               formdata={slotData?.service_data?.booking_form}
+            />
+         </div>
          <div className="footer">
             <Button loading={isLoading} type="submit">
                Цаг захиалах
@@ -237,7 +257,9 @@ const columnDef = [
                      sizes="sm"
                      onlyInp
                      value={getValue()}
-                     onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
+                     onChange={(name, value) => {
+                        row.original?.rowAction(name, value, row.index);
+                     }}
                   />{' '}
                </StyledPrice>
             );
