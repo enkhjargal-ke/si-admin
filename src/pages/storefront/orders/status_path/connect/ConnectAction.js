@@ -16,7 +16,7 @@ const ConnectAction = ({ selected, setSelect, Roles }) => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.order,
-            url: `local-status-path${selected.data.id ? `/${selected.data.id}` : ``}`, // status_id gej yu ym bol ?
+            url: `local-status-path${selected?.data?.id ? `/${selected?.data?.id}` : ``}`, // status_id gej yu ym bol ?
             method: actionTypes[selected.type]?.method,
             body: body,
             successAlert: true,
@@ -37,7 +37,7 @@ const ConnectAction = ({ selected, setSelect, Roles }) => {
          <DeleteContent
             isLoading={isLoading}
             modal={() => setSelect({ isOpen: false, type: 'delete' })}
-            handle={() => submitHandle(selected.data)}
+            handle={() => submitHandle(selected?.data)}
          />
       );
    }
@@ -47,7 +47,7 @@ const ConnectAction = ({ selected, setSelect, Roles }) => {
       <StyledAction>
          <form onSubmit={handleSubmit(submitHandle)} className="handle_body">
             <div className='name_parent'>
-               <ConnectComponent from_status_name={selected.data.from_status_name} to_status_name={selected.data.to_status_name} />
+               <ConnectComponent from_status_name={selected?.data?.from_status_name} to_status_name={selected?.data?.to_status_name} />
             </div>
 
             <SelectInput
