@@ -15,6 +15,7 @@ export const qKey = Object.freeze({
    category: 'category',
    discount: 'discount',
    property: 'property',
+   localStatusPath: 'local-status-path',
    catAncestor: 'category/tree/ancestor',
    variantoption: 'variant-option',
    storeuser: 'storeuser',

@@ -27,10 +27,10 @@ const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
 const Order = React.lazy(() => import('pages/storefront/orders'));
 const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'));
-const OrderStatus = React.lazy(() => import('pages/storefront/orders/OrderStatus'));
-const StatusAction = React.lazy(() => import('pages/storefront/orders/StatusAction'));
+const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'));
+const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'));
 
-const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPath'));
+const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'));
 
 
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));

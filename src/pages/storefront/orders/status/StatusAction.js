@@ -16,7 +16,7 @@ const StatusAction = ({ selected, setSelect }) => {
             url: `local-status/${selected.data.id}`, // status_id gej yu ym bol ?
             method: 'put',
             body: body,
-            successAlert:true
+            successAlert: true,
          }),
       onSuccess: () => {
          useReFetch(qKey.orderstatus);
@@ -36,7 +36,13 @@ const StatusAction = ({ selected, setSelect }) => {
                label="Төлөвийн нэр"
                name="status_name"
                control={control}
-               rules={{ required: 'Төлөвийн нэр ээ оруулна уу' }}
+               rules={{
+                  required: 'Төлөвийн нэр ээ оруулна уу',
+                  maxLength: {
+                     value: 30,
+                     message: 'Үсэгний урт 30-аас ихгүй байх',
+                  },
+               }}
                placeholder="Төлөвийн нэр"
             />
             <TextInput
