@@ -183,7 +183,7 @@ const Action = () => {
                   <ChooseData name="booking_limit_type" control={control} optionsData={limitTypeOptions} />
                </CollapseBox>
                <CollapseBox title="Service Options" isCollapsed={true}>
-                  <ServiceOptions control={control} name="service_options" />
+                  <ServiceOptions control={control} name="service_options" branches={service?.branches} rooms={service?.rooms} />
                </CollapseBox>
                <CollapseBox title="Booking request" text={service?.booking_request}>
                   <ChooseData name="booking_request" control={control} optionsData={bookingRequestOptions} />

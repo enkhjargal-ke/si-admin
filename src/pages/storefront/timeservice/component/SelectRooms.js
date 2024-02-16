@@ -11,7 +11,7 @@ import request from 'utils/request';
 
 const SelectRooms = ({ control, name, multiple, branches, padding }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: name, defaultValue: [] });
+   const { field } = useController({ control: control, name: name });
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.room}/search`],
       queryFn: () =>
@@ -28,7 +28,9 @@ const SelectRooms = ({ control, name, multiple, branches, padding }) => {
    useEffect(() => {
       if (multiple) {
          const activeRoom = data.filter((item) => branches.find((it) => it.id === item._source.branch));
-         field.onChange(field.value.filter((item) => activeRoom.find((it) => it._id === item.id)));
+         if (field.value.length !== 0) {
+            field.onChange(field.value.filter((item) => activeRoom.find((it) => it._id === item.id)));
+         }
       } else {
          field.onChange('');
       }

@@ -2,13 +2,13 @@ import { useQuery } from '@tanstack/react-query';
 import { SelectInput, TextInput } from 'components/custom';
 import DeleteContent from 'components/DeleteContent';
 import React, { useEffect } from 'react';
-import { useController, useForm } from 'react-hook-form';
+import { Controller, useController, useForm } from 'react-hook-form';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import ChooseData from './ChooseData';
 import FooterActions from './FooterActions';
-
+import { v4 as uuidv4 } from 'uuid';
 const initial = {
    name: '',
    level: 1,
@@ -17,8 +17,9 @@ const initial = {
    parent_key: '',
    // key : ''
 };
-const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, remove }) => {
-   const { handleSubmit, control, reset, watch } = useForm({ defaultValues: initial });
+const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, remove, branches, rooms }) => {
+   const { handleSubmit, control, reset, watch, setValue } = useForm({ defaultValues: initial });
+   // const { field: roomField } = useController({ control: control, name: 'room' });
    useEffect(() => {
       if (selected?.type === 'addOption') return reset(initial);
       else if (selected?.data) return reset(selected?.data);
@@ -31,29 +32,19 @@ const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, 
    if (selected.type === 'delete') {
       return <DeleteContent modal={(e) => setModalOpen(e)} handle={() => deleteAction()} />;
    }
-
    const option = watch();
-   const { data: branches, isLoadingBranch } = useQuery({
-      queryKey: [`${qKey.branch}/list`],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: 'branch/list',
-            method: 'post',
-            body: {
-               page: 1,
-               pageSize: 10,
-            },
-         }),
-   });
+   useEffect(() => {
+      setValue('room', '');
+   }, [option.branch]);
+   console.log(option.room);
+
    const submit = (data) => {
       if (selected.type === 'add') {
-         console.log(data)
-         append(data);
+         append({ ...data, key: uuidv4() });
       } else if (selected.type === 'edit') {
          update(selected.index, data);
       } else if (selected.type === 'addOption') {
-         insert(selected.index + 1, { ...data, level: selected.data.level + 1, parent_key: selected.data.key });
+         insert(selected.index + 1, { ...data, level: selected.data.level + 1, parent_key: selected.data.key, key: uuidv4() });
       }
       setModalOpen(false);
    };
@@ -66,18 +57,28 @@ const SelectServiceOptions = ({ setModalOpen, selected, append, insert, update, 
       >
          <TextInput name="name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
          <SelectInput
-            isLoading={isLoadingBranch}
+            // isLoading={isLoadingBranch}
             name="branch"
             rules={{ required: 'Салбар сонгоно уу' }}
             control={control}
             label="Салбар"
             //  isMulti
             placeholder="Салбар"
-            options={branches?.map((el) => ({ id: el._id, ...el._source }))}
+            options={branches}
             selectValue="id"
             selectLabel="name"
          />
-         <SelectRoom key={option.branch} name="room" control={control} branch={option.branch} />
+         <SelectInput
+            name={'room'}
+            control={control}
+            label="Өрөө"
+            placeholder="Өрөө"
+            rules={{ required: 'Өрөө сонгоно уу' }}
+            options={rooms?.filter((item) => item.branch === option.branch)}
+            selectValue="id"
+            selectLabel="name"
+            key={option.branch}
+         />
          <FooterActions
             cancel={() => {
                setModalOpen(false);

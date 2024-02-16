@@ -1,11 +1,11 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, DatePicker, SelectInput, Table, TextInput } from 'components/custom';
+import { Button, Checkbox, DatePicker, SelectInput, Table, TextInput } from 'components/custom';
 import Sticky from 'components/custom/utils/Sticky';
 import Header from 'components/layouts/Header';
 import RouteHeader from 'components/RouteHeader';
 import { addMinutes, format, formatISO } from 'date-fns';
 import React, { useEffect, useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useController, useForm } from 'react-hook-form';
 import { CiTrash } from 'react-icons/ci';
 import { GoArrowLeft } from 'react-icons/go';
 import { TfiCheck } from 'react-icons/tfi';
@@ -18,6 +18,7 @@ import { mn } from 'date-fns/locale';
 import { getDayName } from '../workschedule';
 import SelectBranches from '../component/SelectBranches';
 import SelectRooms from '../component/SelectRooms';
+import { holder } from 'pages/storefront/products';
 
 const initial = {
    start_date: '',
@@ -130,6 +131,7 @@ const Action = () => {
       mutateCheck(data);
       checkedDataWrapperRef.current.focus();
    };
+   console.log(serviceData);
    return (
       <StyledAction>
          <Sticky stuckClasses="inscroll_header">
@@ -287,6 +289,8 @@ const Action = () => {
                      </div>
                      <div className="items">
                         <SelectBranches control={control} name="branch_id" />
+                        {/* <SelectBox control={control} name="branch_id"></SelectBox> */}
+                        {/* <SelectBranch control={control} name="branch_id" branches={serviceData?.branches} /> */}
                      </div>
                      <div className="items">
                         <SelectRooms control={control} name="room_id" branches={slot?.branch_id} />
@@ -319,7 +323,43 @@ const Action = () => {
       </StyledAction>
    );
 };
-
+const SelectBranch = ({ branches, control, name }) => {
+   const { field } = useController({ control, name: name });
+   console.log(branches);
+   return (
+      <StyledList>
+         <div className="header_search"></div>
+         <div className="list_parent">
+            {branches?.map((item, index) => {
+               return (
+                  <div
+                     key={index}
+                     // onClick={() => {
+                     //    if (multiple) {
+                     //       field.value?.find((value) => item.id === value.id)
+                     //          ? field.onChange(field.value?.filter((element) => element.id !== item.id))
+                     //          : field.onChange([...(field.value ?? []), { id: item.id, name: item.name }]);
+                     //    } else {
+                     //       field.onChange(item.id);
+                     //    }
+                     // }}
+                     className="items"
+                  >
+                     <Checkbox
+                        onChange={() => {
+                           field.onChange(item.id);
+                        }}
+                        checked={field.value === item.id ? true : false}
+                     />
+                     <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
+                     <span className="name">{item?.name}</span>
+                  </div>
+               );
+            })}
+         </div>
+      </StyledList>
+   );
+};
 export default Action;
 const StyledAction = styled.div`
    margin-bottom: 80px;
@@ -496,3 +536,30 @@ const weekday = {
    5: [],
    6: [],
 };
+const StyledList = styled.div`
+   padding: 25px 0px;
+   .list_parent {
+      .items {
+         padding: 14px 30px;
+         display: grid;
+         align-items: center;
+         grid-template-columns: 40px 40px 1fr;
+         gap: 18px;
+         font-size: ${(props) => props.theme.fs2};
+         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+         cursor: pointer;
+         &:last-child {
+            border-bottom: none;
+         }
+         img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 50%;
+         }
+         &:hover {
+            background-color: ${(props) => props.theme.bgHover};
+         }
+      }
+   }
+`;

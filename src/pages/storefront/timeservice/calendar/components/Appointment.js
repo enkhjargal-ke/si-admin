@@ -9,6 +9,7 @@ import request, { useReFetch } from 'utils/request';
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
 import moment from 'moment';
 import FillFormService from './FillFormService';
+import SelectOptions from './SelectOptions';
 
 const initial = {
    service_id: '',
@@ -47,6 +48,7 @@ const Appointment = ({ selected, handle }) => {
       );
    }, [slotData]);
    const book = watch();
+   console.log(book);
    const { data: allSlotDatas, isLoading: isLoadingSlots } = useQuery({
       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/list`],
       queryFn: () =>
@@ -95,7 +97,7 @@ const Appointment = ({ selected, handle }) => {
    const submit = (data) => {
       mutate(data);
    };
-
+   console.log(slotData?.service_data);
    return (
       <StyledContainer onSubmit={handleSubmit(submit)}>
          <div className="box">
@@ -186,6 +188,18 @@ const Appointment = ({ selected, handle }) => {
                name="booking_form_data"
                formdata={slotData?.service_data?.booking_form}
             />
+         </div>
+         <div className="box">
+            <div className="title">
+               <span>Үйлчилгээний төрөл сонгох</span>
+            </div>
+            <SelectOptions control={control} name="service_options" data={slotData?.service_data?.service_options} setValue={setValue} />
+            {/* <FillFormService
+               setValue={setValue}
+               control={control}
+               name="booking_form_data"
+               formdata={slotData?.service_data?.booking_form}
+            /> */}
          </div>
          <div className="footer">
             <Button loading={isLoading} type="submit">

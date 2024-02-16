@@ -10,15 +10,16 @@ import SelectServiceOptions from './SelectServiceOption';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { IoIosAdd } from 'react-icons/io';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-const ServiceOptions = ({ name, control }) => {
-   const { fields, insert, remove, update, append } = useFieldArray({ control, name, keyName: 'key' });
+const ServiceOptions = ({ name, control, branches, rooms }) => {
+   // const { fields, insert, remove, update, append } = useFieldArray({ control, name, keyName: 'key' });
+   const { fields, insert, remove, update, append } = useFieldArray({ control, name });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
    const handle = (cond, type, data, index) => {
       setSelectData({ isOpen: cond, type: type, data: data, index });
       setTypeModal(true);
    };
-   console.log(fields)
+   console.log(fields);
 
    const [tableData, setTableData] = useState([]);
    useEffect(() => {
@@ -84,6 +85,8 @@ const ServiceOptions = ({ name, control }) => {
                append={append}
                update={update}
                remove={remove}
+               branches={branches}
+               rooms={rooms}
             />
          </Dialog>
       </ServiceOptionsC>
