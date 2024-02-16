@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { TextInput, Button, Switch, Dialog, Skeleton } from 'components/custom';
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify';
 import { useForm, Controller } from 'react-hook-form';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
@@ -12,7 +13,7 @@ import { HiMiniChevronRight } from 'react-icons/hi2';
 import { qKey } from 'utils/config/queryKeys';
 import DeleteContent from 'components/DeleteContent';
 
-const initial = { name: '', image: '', icon: '', published: true };
+const initial = { name: '', image: '', icon: '', slug: '', published: true };
 const CategoryAction = ({ setSelect, select }) => {
    // const fromRef = useRef();
    const [headNav, setHeadNav] = useState({ paths: [], parentId: '0' });
@@ -24,8 +25,9 @@ const CategoryAction = ({ setSelect, select }) => {
       control,
       reset,
       watch,
+      setValue,
       formState: { isDirty },
-   } = useForm({ defaultValues: initial });
+   } = useForm({ mode: 'onChange', defaultValues: initial });
 
    const parentCat = watch();
 
@@ -56,7 +58,7 @@ const CategoryAction = ({ setSelect, select }) => {
             method: isUpdate ? body.method ?? 'put' : 'post',
             url: `category${isUpdate ? `/${select.data.id}` : ``}`,
             body: isUpdate ? body : { ...body, parentId: headNav?.parentId },
-            successAlert:true
+            successAlert: true,
          }),
       onSuccess: () => {
          useReFetch(`${qKey.category}/search`);
@@ -66,7 +68,6 @@ const CategoryAction = ({ setSelect, select }) => {
             return;
          }
          setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parentId } });
-         
       },
    });
 
@@ -110,6 +111,11 @@ const CategoryAction = ({ setSelect, select }) => {
                         onlyInp
                         name="name"
                         control={control}
+                        onChange={(value) => {
+                           if (!isUpdate) {
+                              setValue('slug', slugify(value));
+                           }
+                        }}
                         rules={{ required: 'Ангилалын нэр ээ оруулна уу' }}
                         placeholder="Ангилалын нэр..."
                      />
@@ -123,6 +129,18 @@ const CategoryAction = ({ setSelect, select }) => {
                         }}
                      />
                   </div>
+
+                  <TextInput
+                     control={control}
+                     name="slug"
+                     disabled={isUpdate}
+                     rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+                     label="Холбоос (slug):"
+                     placeholder="Slug"
+                     tooltipStyle="max-width:100%; padding:5px;"
+                     tooltip={<SlugOnContent route="category" slug={parentCat.slug} />}
+                  />
+
                   <Controller
                      name="image"
                      control={control}
@@ -223,7 +241,7 @@ export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
                      >
                         {item}
                      </div>
-                     {index + 1 < headNav?.length ? <span className="slash">/</span>:<span className="slash">{`<`}</span>}
+                     {index < headNav?.length ? <span className="slash">/</span> : <span className="slash">{`<`}</span>}
                      {/* {withSelect === item ? `...` : ''} */}
                   </React.Fragment>
                );

@@ -40,6 +40,7 @@ export const getThemeSettings = (darkMode) => {
       heightMd: 36,
       heightSm: 29,
       heightLg: 40,
+      ...StatusPathTheme(darkMode),
    };
    return {
       ...config,
@@ -244,3 +245,52 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
 `;
+
+export const StatusPathTheme = (darkMode) => {
+   return {
+      bg: darkMode ? '#343541' : '#E9ECEFA6',
+      //   nodeBorder: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
+      nodeBorder: darkMode ? '#888' : '#222',
+      //   nodeBg: darkMode ? '#334155' : '#f4f7ff',
+      nodeBg: darkMode ? '#1e293b' : '#fff',
+
+      primary: darkMode ? '#0f62e6' : '#0f62e6',
+      nodeColor: darkMode ? '#F1F5F9' : '#162d3d',
+      controlsBg: darkMode ? '#555' : '#fefefe',
+      controlsBgHover: darkMode ? '#676768' : '#eee',
+      controlsColor: darkMode ? '#dddddd' : '#222',
+      controlsBorder: darkMode ? '#676768' : '#ddd',
+   };
+};
+
+// export const lightTheme = {
+//    bg: '#fff',
+//    primary: '#ff0072',
+
+//    nodeBg: '#f2f2f5',
+//    nodeColor: '#222',
+//    nodeBorder: '#222',
+
+//    minimapMaskBg: '#f2f2f5',
+
+//    controlsBg: '#fefefe',
+//    controlsBgHover: '#eee',
+//    controlsColor: '#222',
+//    controlsBorder: '#ddd',
+// };
+
+// export const darkTheme = {
+//    bg: '#000',
+//    primary: '#ff0072',
+
+//    nodeBg: '#343435',
+//    nodeColor: '#f9f9f9',
+//    nodeBorder: '#888',
+
+//    minimapMaskBg: '#343435',
+
+//    controlsBg: '#555',
+//    controlsBgHover: '#676768',
+//    controlsColor: '#dddddd',
+//    controlsBorder: '#676768',
+// };

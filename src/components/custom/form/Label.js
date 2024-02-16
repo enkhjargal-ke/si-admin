@@ -8,7 +8,7 @@ const Label = (props) => {
       <StyledLabel htmlFor={props.id} className="label">
          {props.label}
          {props.required ? <span className="req">*</span> : ``}
-         {props.tooltip && <TooltipWithTrigger insideInp content={props.tooltip} className="toooltipv2" />}
+         {props.tooltip && <TooltipWithTrigger contentStyle={props.tooltipStyle} insideInp content={props.tooltip} className="toooltipv2" />}
       </StyledLabel>
    );
 };
@@ -22,7 +22,7 @@ const StyledLabel = styled.label`
    display: flex;
    gap:2px;
    .toooltipv2 {
-      margin-left: 10px;
+      margin-left: auto;
    }
    .req {
       color: ${(props) => props.theme.dangerColor};

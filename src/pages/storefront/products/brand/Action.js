@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { slugify } from 'utils/Slugify';
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify';
 import { useForm } from 'react-hook-form';
 import request from 'utils/request';
 import { useMutation } from '@tanstack/react-query';
@@ -13,7 +13,7 @@ import DeleteContent from 'components/DeleteContent';
 const initial = { name: '', slug: '', image: '', images: [], icon: '' };
 
 const Action = ({ selected, handle, refetch }) => {
-   const { handleSubmit, control, watch, setValue, reset } = useForm({ defaultValues: initial });
+   const { handleSubmit, control, watch, setValue, reset } = useForm({ mode:"onChange", defaultValues: initial });
    const brand = watch();
 
    useEffect(() => {
@@ -28,7 +28,7 @@ const Action = ({ selected, handle, refetch }) => {
             mainUrl: window.urls.product,
             url: `brand${selected.data?.id ? `/${selected.data?.id}` : ``}`,
             method: actionTypes[selected.type]?.method,
-            successAlert:true,
+            successAlert: true,
             body: body,
          }),
       // onError: (err) => SetErrorToInput(err, setError),
@@ -59,10 +59,20 @@ const Action = ({ selected, handle, refetch }) => {
             label="Брэндийн нэр"
          />
 
+         <TextInput
+            control={control}
+            name="slug"
+            rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+            label="Холбоос (slug):"
+            placeholder="Slug"
+            tooltipStyle="max-width:100%; padding:5px;"
+            tooltip={<SlugOnContent route="brands" slug={brand.slug} />}
+         />
+
          <div className="slugify">
             <span className="text_value">
                Холбоос (slug):{' '}
-               <TagActive className="custom" isActive={brand.slug}>
+               <TagActive className="custom" >
                   {brand.slug}
                </TagActive>
             </span>

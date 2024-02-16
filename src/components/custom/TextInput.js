@@ -61,7 +61,7 @@ const TextInputComponent = forwardRef(
 TextInputComponent.displayName = 'TextInputComponent';
 
 const TextInputCustom = forwardRef(
-   ({ sizes = 'md', width, tooltip, addonBefore, addonAfter, label, className, onlyInp, error, ...props }, ref) => {
+   ({ sizes = 'md', width, tooltip, tooltipStyle, addonBefore, addonAfter, label, className, onlyInp, error, ...props }, ref) => {
       const [toggleType, setToggleType] = useState(props.type);
       const id = useId();
 
@@ -70,7 +70,7 @@ const TextInputCustom = forwardRef(
 
       return (
          <TextInputStyle justinp={onlyInp ? onlyInp?.toString() : ``} className={className} addonpadding={addonPadding ?? ''}>
-            <Label {...{ id, label, tooltip }} required={props?.rules?.required} />
+            <Label {...{ id, label, tooltip, tooltipStyle }} required={props?.rules?.required} />
 
             <StyledInputParent>
                {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
@@ -230,8 +230,12 @@ export const InputStyle = styled.div`
       height: 100%;
       width: 100%;
       &[disabled] {
-         opacity: 0.8;
+         background-color: ${(props) => props.theme.inputBackground};
+         opacity: 0.7;
          cursor: not-allowed;
+         &:hover{
+            background-color: ${(props) => props.theme.inputBackground};
+         }
       }
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};

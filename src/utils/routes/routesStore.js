@@ -27,8 +27,12 @@ const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
 const Order = React.lazy(() => import('pages/storefront/orders'));
 const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'));
-const OrderStatus = React.lazy(() => import('pages/storefront/orders/OrderStatus'));
-const StatusAction = React.lazy(() => import('pages/storefront/orders/StatusAction'));
+const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'));
+const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'));
+
+const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'));
+
+
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
 
@@ -70,8 +74,9 @@ export default [
       subMenu: [
          { name: 'Захиалгын жагсаалт', path: '', Component: Order },
          { name: '#', path: ':typeid', Component: OrderDetail },
-         { name: 'Захиалгын төлөв', path: 'status', Component: OrderStatus },
+         { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
          { name: '#', path: 'status/:statuskey', Component: StatusAction },
+         { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
       ],
    },
 
