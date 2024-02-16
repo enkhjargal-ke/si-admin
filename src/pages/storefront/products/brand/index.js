@@ -8,13 +8,13 @@ import { Dialog, Table } from 'components/custom';
 import Action from './Action';
 import EmptyState from 'components/EmptyState';
 import { Empty } from 'components/svgs/advanced';
+import { initialAction } from 'utils/config/enums';
 
-const initalModal = { isOpen: false, type: 'add', data: {} };
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
 const Brand = (props) => {
    const [pagination, setPagination] = useState(defaultpag);
-   const [selectData, setSelectData] = useState(initalModal);
+   const [selectData, setSelectData] = useState(initialAction);
    const { isLoading, data, refetch } = useQuery({
       queryKey: [qKey.brand, JSON.stringify([pagination.pageSize, pagination.pageIndex])],
       queryFn: () =>
