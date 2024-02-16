@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Label from '../component/Label';
+import { WrapperBox } from 'utils/elements/Styles';
 import { StyledTrigger, StyledSelect } from '../component/Styles';
 import CategoryAction from '../category/CategoryAction';
 import { useController } from 'react-hook-form';
@@ -14,7 +15,7 @@ import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { EmptySm } from 'components/EmptyState';
-
+// import { CardTitle } from '../ProductAction';
 // import { IoAdd, IoCloseOutline } from 'react-icons/io5';
 // import { SlArrowRight } from "react-icons/sl";
 // const initial = { isOpen: false, value: '' };
@@ -127,6 +128,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    return (
       <StyledSelectSearch>
          <Label title="Ангилал" required />
+
          <div className="custom_path">{!!field.value && headNav?.id !== '0' && <ParentPath {...catPats} />}</div>
 
          <Popover
@@ -182,6 +184,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
             </StyledTrigger>
          </Popover>
          <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Ангилал нэмэх" />
+
          <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
             <CategoryAction {...{ setSelect, select }} />
          </Dialog>
@@ -191,13 +194,14 @@ const SelectCategory = ({ name, control, isUpdate }) => {
 
 export default SelectCategory;
 
-const StyledSelectSearch = styled.div`
+const StyledSelectSearch = styled(WrapperBox)`
    padding: 25px;
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 15px;
    .custom_path {
       .path_header {
-         padding: 6px;
+         padding:0px;
+         padding-top: 10px;
          margin-bottom: 18px;
          border-bottom: 0px;
       }
