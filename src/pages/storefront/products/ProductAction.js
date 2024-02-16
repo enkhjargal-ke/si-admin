@@ -49,6 +49,7 @@ const initial = {
    properties: {},
    description: '', // required - iig avah
    taglist: [], // required - iig avah
+
    metaTitle: '',
    metaDescription: '',
    metaImage: '',
@@ -60,6 +61,7 @@ const ProductAction = () => {
    const { typeid, storeid } = useParams();
    const isUpdate = typeid !== 'new';
    const navigate = useNavigate();
+
    const {
       setValue,
       watch,
@@ -98,11 +100,11 @@ const ProductAction = () => {
 
    const onChange = (name, value) => {
       clearErrors();
-      if (name === 'description') {
-         setValue(name, value);
-         setValue('metaDescription', value);
-         return;
-      }
+      // if (name === 'description') {
+      //    setValue(name, value);
+      //    setValue('metaDescription', value);
+      //    return;
+      // }
       setValue(name, value);
    };
 
@@ -177,9 +179,9 @@ const ProductAction = () => {
                         <TextInput
                            control={control}
                            onChange={(value) => {
-                              setValue('metaTitle', value)
-                              if(!isUpdate){
-                                 setValue('slug', slugify(value))
+                              // setValue('metaTitle', value);
+                              if (!isUpdate) {
+                                 setValue('slug', slugify(value));
                               }
                            }}
                            name="name"
@@ -282,26 +284,14 @@ const ProductAction = () => {
 
                <WrapperBox padding="0px" className="wrap_box">
                   <div className="wrappers">
-                     <SEO product={product} />
+                     <SEO product={product} setValue={setValue} />
                   </div>
                </WrapperBox>
             </div>
 
             <div className="right_sector">
                <WrapperBox padding="25px">
-                  <TextInput
-                     control={control}
-                     name="sku"
-                     rules={{ required: 'SKU - код оруулна уу' }}
-                     label="SKU"
-                     placeholder="SKU"
-                     // tooltip={
-                     //    <div>
-                     //       {' '}
-                     //       <img src="/images/ribbon.png" alt="place" />{' '}
-                     //    </div>
-                     // }
-                  />
+                  <TextInput control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
 
                   <Checkbox
                      onChange={(e) => setValue('isPublished', e)}
@@ -310,6 +300,7 @@ const ProductAction = () => {
                      tooltip={product.isPublished ? null : 'Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй'}
                   />
                </WrapperBox>
+
                <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
 
                <WrapperBox padding="0px">

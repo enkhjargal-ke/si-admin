@@ -1,22 +1,17 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useParams } from 'react-router-dom';
-import { HtmlToText } from 'utils/CellRenders';
 import { FcGoogle } from 'react-icons/fc';
 import { getWeb } from 'pages/general/components/useQueryFn';
 import { GoogleSearch } from 'components/svgs/advanced';
-// import { Button } from 'components/custom';
-// import { Design } from 'components/svgs/menu';
+import { useForm, Controller } from 'react-hook-form';
+import { Button, Dialog, TextInput } from 'components/custom';
+import MediaInp from 'pages/storefront/content/components/MediaInp';
 
-const SEO = ({ product }) => {
+const SEO = ({ product, setValue }) => {
+   const [isOpen, setIsOpen] = useState(false);
    const { storeid } = useParams();
    const { data: webData } = getWeb({ storeid });
-   // const webData = queryData(qKey.web, storeid)
-
-   // let title = product?.name ? product?.name : `Бүтээгдэхүүний нэр`
-   // console.log(console.log(new Date().toLocaleString( 'mn', { timeZoneName: 'short' } ) , "123date"))
-
-   // console.log(product.metaTitle);
 
    return (
       <StyledSeo>
@@ -27,7 +22,7 @@ const SEO = ({ product }) => {
                   <FcGoogle />
                </div>
                <div className="text_parent">
-                  <div className="title_big">{webData?.name}</div>
+                  <div className="title_big">Google - Хайлтын илэрц</div>
                   <div className="urls">https://{webData?.domain}.mn</div>
                </div>
             </div>
@@ -35,16 +30,28 @@ const SEO = ({ product }) => {
             {/* <p className="item link">https://siro-shop.mn/products/{product.metaTitle ?? 'Бүтээгдэхүүний нэр'}</p> */}
             <p className="description">
                {product.metaDescription
-                  ? HtmlToText(product?.metaDescription.slice(0, 200))
+                  ? // ? HtmlToText(product?.metaDescription.slice(0, 200))
+                    product?.metaDescription.slice(0, 200)
                   : `Шинээр ирсэн бараа бүтээгдэхүүний мэдээллийг хүлээн авах, урьдчилсан захиалга хийх`}
 
                {product?.metaDescription?.length >= 200 ? `...` : ``}
             </p>
+            <div className="actions_sector">
+               {/* <Switch onChange={(event) => setMetaType(event ? `manual` : `auto`)} label="Гараар оруулах" /> */}
+               {/* {metaType === 'manual' && ( */}
+               <Button onClick={() => setIsOpen(true)} sizes="sm">
+                  Мэдээлэл оруулах
+               </Button>
+               {/* )} */}
+            </div>
          </div>
          <div className="icon">
             {/* <Button icon={<Design />} width="100%" variant="secondary">Засах</Button> */}
             <GoogleSearch className="custom_svg" />
          </div>
+         <Dialog width={550} title={'Google SEO'} open={isOpen} drawer onCancel={() => setIsOpen(false)}>
+            <SeoAction setIsOpen={setIsOpen} setValue={setValue} product={product} />
+         </Dialog>
       </StyledSeo>
    );
 };
@@ -107,10 +114,86 @@ const StyledSeo = styled.div`
       .link {
          color: #006621;
       }
+      .actions_sector {
+         display: flex;
+         justify-content: space-between;
+      }
       .description {
          word-wrap: break-word;
          color: ${(props) => props.theme.lightTextColor};
          line-height: 1.5rem;
+         margin-bottom: 30px;
+      }
+   }
+`;
+
+const initial = { metaTitle: '', metaDescription: '', metaImage: '' };
+
+const SeoAction = ({ setIsOpen, setValue, product }) => {
+   const { handleSubmit, control, reset } = useForm({ mode: 'onChange', defaultValues: initial });
+
+   useEffect(() => {
+      reset({ metaTitle: product.metaTitle, metaDescription: product.metaDescription, metaImage: product.metaImage });
+   }, []);
+
+   const saveAction = (data) => {
+      Object.keys(initial)?.forEach((item) => {
+         setValue(item, data[item] ?? '');
+      });
+      setIsOpen(false);
+   };
+
+   return (
+      <StyledAction
+         onSubmit={(e) => {
+            e.stopPropagation();
+            handleSubmit((data) => saveAction(data))(e);
+         }}
+      >
+         <TextInput rules={{ required: 'Гарчиг аа оруулна уу' }} name="metaTitle" control={control} placeholder="Гарчиг" label="Гарчиг" />
+
+         <TextInput
+            type="textarea"
+            rules={{ required: false }}
+            name="metaDescription"
+            control={control}
+            placeholder="Тайлбар"
+            label="Тайлбар"
+         />
+
+         <Controller
+            control={control}
+            name="metaImage"
+            render={({ field }) => {
+               return (
+                  <MediaInp
+                     label="Үндсэн зураг"
+                     width={'100%'}
+                     aspectRatio="1.7 / 1"
+                     value={{ url: field.value }}
+                     onChange={(_, val) => field.onChange(val?.url ?? '')}
+                  />
+               );
+            }}
+         />
+
+         <div className="button_par">
+            <Button type="submit">Хадгалах</Button>
+         </div>
+      </StyledAction>
+   );
+};
+
+const StyledAction = styled.form`
+   padding: 25px 30px;
+   .button_par {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      padding-top: 30px;
+      button {
+         display: flex;
+         align-items: center;
       }
    }
 `;
