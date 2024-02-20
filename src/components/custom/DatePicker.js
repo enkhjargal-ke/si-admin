@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { DayPicker, useNavigation } from 'react-day-picker';
 import { mn } from 'date-fns/locale';
-import { format, parseISO } from 'date-fns';
+import { format, formatISO, parseISO } from 'date-fns';
 import { Popover } from '.';
 import styled from 'styled-components';
 import { Date, RightArrow } from './assets/svgs';
@@ -126,7 +126,7 @@ const DateContent = ({ setIsOpen, ...props }) => {
 
    const clickHandle = (value) => {
       // setSelected(value);
-      props.onChange?.(format(value, "yyyy-MM-dd'T'HH:mm:ss'Z'"));
+      props.onChange?.(formatISO(value, "yyyy-MM-dd'T'HH:mm:ss'Z'"));
       setIsOpen(false);
    };
 
@@ -152,7 +152,7 @@ const DateContent = ({ setIsOpen, ...props }) => {
    );
 };
 
-function CustomCaption(props) {
+export function CustomCaption(props) {
    const { goToMonth, nextMonth, previousMonth } = useNavigation();
 
    return (

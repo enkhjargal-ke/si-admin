@@ -23,6 +23,20 @@ const Products = React.lazy(() => import('pages/storefront/products'));
 const ProductAction = React.lazy(() => import('pages/storefront/products/ProductAction'));
 const Collections = React.lazy(() => import('pages/storefront/products/collections'));
 const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'));
+
+const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'));
+const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branch/Action'));
+const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'));
+const BookingCategory = React.lazy(() => import('pages/storefront/timeservice/category'));
+const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/Action'));
+const Service = React.lazy(() => import('pages/storefront/timeservice/service'));
+const ServiceAction = React.lazy(() => import('pages/storefront/timeservice/service/Action'));
+const Calendar = React.lazy(() => import('pages/storefront/timeservice/calendar'));
+const OrderList = React.lazy(() => import('pages/storefront/timeservice/order'));
+const OrderAction = React.lazy(() => import('pages/storefront/timeservice/order/Action'));
+const Slot = React.lazy(() => import('pages/storefront/timeservice/slot'));
+const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Action'));
+
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
 const Order = React.lazy(() => import('pages/storefront/orders'));
@@ -65,6 +79,26 @@ export default [
          { name: 'Коллекц', path: 'collections', Component: Collections },
          { name: '#', path: 'collections/:collectid', Component: CollectionsAction },
          { name: 'Хөнгөлөлт', path: 'discount', Component: Discount },
+      ],
+   },
+   {
+      name: 'Цаг захиалга',
+      path: 'timeservice',
+      icon: Dashboard, // webbuilder
+      subMenu: [
+         { name: 'Салбар', path: '', Component: Branches },
+         { name: '#', path: ':branchid', Component: BranchAction },
+         { name: 'Ажилтан', path: 'staff', Component: Staff },
+         { name: '#', path: 'staff/:staffid', Component: StaffAction },
+         { name: 'Ангилал', path: 'category', Component: BookingCategory },
+         { name: 'Үйлчилгээ', path: 'service', Component: Service },
+         { name: '#', path: 'service/:serviceid', Component: ServiceAction },
+         { name: 'Календарь', path: 'calendar', Component: Calendar },
+         { name: 'Slot', path: 'slot', Component: Slot },
+         { name: '#', path: 'slot/:slotid', Component: SlotAction },
+         { name: 'Захиалга', path: 'order', Component: OrderList },
+         { name: '#', path: 'order/:orderid', Component: OrderAction },
+         
       ],
    },
 

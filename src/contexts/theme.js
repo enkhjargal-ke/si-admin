@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import 'dayjs/locale/mn';
+// import 'dayjs/locale/mn';
 import { ThemeProvider } from 'styled-components';
 import { getThemeSettings, getToastSettings, GlobalStyles } from 'utils/config/themeSettings';
 import { Toaster } from 'sonner';

@@ -1,0 +1,8 @@
+.rbc-event {
+   padding: 0 !important;
+   background: none !important;
+   border: 1px solid #ddd !important;
+}
+.rbc-event-label {
+   display: none !important;
+}
