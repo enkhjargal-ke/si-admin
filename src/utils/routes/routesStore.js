@@ -1,6 +1,6 @@
 import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
-import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront } from 'components/svgs/menu';
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
@@ -84,7 +84,7 @@ export default [
    {
       name: 'Цаг захиалга',
       path: 'timeservice',
-      icon: Dashboard, // webbuilder
+      icon: TimeOrder, // webbuilder
       subMenu: [
          { name: 'Салбар', path: '', Component: Branches },
          { name: '#', path: ':branchid', Component: BranchAction },

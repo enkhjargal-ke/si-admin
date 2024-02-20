@@ -17,3 +17,4 @@ export { ReactComponent as TooltipIcon } from './tooltip.svg';
 export { ReactComponent as Shipping } from './shipping.svg';
 
 export { ReactComponent as Storefront } from './storefront.svg';
+export { ReactComponent as TimeOrder } from './time_enja.svg';
