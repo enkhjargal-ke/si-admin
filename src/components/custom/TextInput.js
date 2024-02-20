@@ -14,7 +14,8 @@ const TextInputComponent = forwardRef(
       const itemprops = {
          // width,
          ref,
-         autoComplete: isNumeric ? 'off' : 'on',
+         // autoComplete: isNumeric ? 'off' : 'on',
+         autoComplete:'off',
          className: `input-default input-${sizes} input-status-${error ? `error` : ``}`,
          onFocus: (e) => (props.type === 'number' ? e.target.select() : ''),
          min: props.type === 'number' ? 0 : ``,
@@ -60,7 +61,7 @@ const TextInputComponent = forwardRef(
 TextInputComponent.displayName = 'TextInputComponent';
 
 const TextInputCustom = forwardRef(
-   ({ sizes = 'md', width, tooltip, addonBefore, addonAfter, label, className, onlyInp, error, ...props }, ref) => {
+   ({ sizes = 'md', width, tooltip, tooltipStyle, addonBefore, addonAfter, label, className, onlyInp, error, ...props }, ref) => {
       const [toggleType, setToggleType] = useState(props.type);
       const id = useId();
 
@@ -69,7 +70,7 @@ const TextInputCustom = forwardRef(
 
       return (
          <TextInputStyle justinp={onlyInp ? onlyInp?.toString() : ``} className={className} addonpadding={addonPadding ?? ''}>
-            <Label {...{ id, label, tooltip }} required={props?.rules?.required} />
+            <Label {...{ id, label, tooltip, tooltipStyle }} required={props?.rules?.required} />
 
             <StyledInputParent>
                {addonBefore ? <div className="addon addonBefore">{addonBefore}</div> : null}
@@ -179,7 +180,14 @@ export const TextInputStyle = styled.div`
          height: ${(props) => props.theme.heightSm}px;
       }
    }
-
+   .rdp-button{
+      &:hover{
+         background-color: ${props=>props.theme.bgHover} !important;
+      }
+   }
+   .rdp-day_selected{
+      background-color: ${props=>props.theme.mainColor} !important;
+   }
    .input-md {
       font-size: ${(props) => props.theme.fs2};
       height: ${(props) => props.theme.heightMd}px;
@@ -222,8 +230,12 @@ export const InputStyle = styled.div`
       height: 100%;
       width: 100%;
       &[disabled] {
-         opacity: 0.8;
+         background-color: ${(props) => props.theme.inputBackground};
+         opacity: 0.7;
          cursor: not-allowed;
+         &:hover{
+            background-color: ${(props) => props.theme.inputBackground};
+         }
       }
       &:hover {
          background-color: ${(props) => props.theme.lightMainColor};

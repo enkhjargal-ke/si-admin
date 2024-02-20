@@ -9,7 +9,7 @@ const Theme = (props) => {
    const { darkMode, setDarkMode } = useTheme();
    useEffect(() => {
       const dark = localStorage.getItem('dark');
-      setDarkMode({ darkMode: dark === 'true' });
+      setDarkMode({ darkMode: JSON.parse(dark) === null ? true : dark === 'true' });
    }, []);
 
    return (

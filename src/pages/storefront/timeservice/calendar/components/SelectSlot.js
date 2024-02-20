@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { Button, Dialog, TextInput } from 'components/custom';
 import { useMutation } from '@tanstack/react-query';
-import request, { useReFetch } from 'utils/request';
+import request from 'utils/request';
 import { holder } from 'pages/storefront/products';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import moment from 'moment';
-import { qKey } from 'utils/config/queryKeys';
 import Appointment from './Appointment';
 
 const SelectSlot = ({ selected, handle, refetch, filter }) => {

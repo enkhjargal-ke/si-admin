@@ -17,21 +17,17 @@ import TranslateInput, { TextInput, autoTranslate, ImageHolder } from '../../com
 const pageAsset = {
    name: {
       title: 'Хуудасны нэр',
-      key: 'name',
    },
    seoTitle: {
       title: 'seo title',
-      key: 'seoTitle',
       // childKey: 'title',
    },
    seoDescription: {
       title: 'seo description',
-      key: 'seoDescription',
       // childKey: 'description',
    },
    seoMedia: {
       title: 'seo media',
-      key: 'seoMedia',
       // childKey: 'media',
    },
 };
@@ -112,7 +108,6 @@ const MainContent = ({ translateid }) => {
                         {Object.keys(pageAsset)?.map((item, ind) => {
                            const defValue = data?.[item];
                            const secondValue = secondLang?.[item];
-
                            return (
                               <tr key={ind}>
                                  <td>{pageAsset[item].title}</td>
@@ -131,15 +126,15 @@ const MainContent = ({ translateid }) => {
                                           url={secondValue}
                                           rowSaveAction={(data) => {
                                              // onChange(data.url, pageAsset[item].key, pageAsset[item].childKey);
-                                             rowSaveAction('image', defValue, pageAsset[item].key, data.url);
+                                             rowSaveAction('image', defValue, item, data.url);
                                           }}
                                        />
                                     ) : (
                                        <TranslateInput
                                           value={secondValue}
                                           mutateLoading={autoLoading}
-                                          onChange={(value) => onChange(value, pageAsset[item].key)}
-                                          rowSaveAction={(type) => rowSaveAction(type, defValue, pageAsset[item].key)}
+                                          onChange={(value) => onChange(value, item)}
+                                          rowSaveAction={(type) => rowSaveAction(type, defValue, item)}
                                           pholder={defValue}
                                           Content={TextInput}
                                        />

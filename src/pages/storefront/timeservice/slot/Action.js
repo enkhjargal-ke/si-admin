@@ -1,16 +1,16 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, Checkbox, DatePicker, SelectInput, Table, TextInput } from 'components/custom';
-import Sticky from 'components/custom/utils/Sticky';
-import Header from 'components/layouts/Header';
-import RouteHeader from 'components/RouteHeader';
+import { Button, DatePicker, SelectInput, Table, TextInput } from 'components/custom';
+// import Sticky from 'components/custom/utils/Sticky';
+// import Header from 'components/layouts/Header';
+// import RouteHeader from 'components/RouteHeader';
 import { addMinutes, format, formatISO } from 'date-fns';
 import React, { useEffect, useRef, useState } from 'react';
-import { useController, useForm } from 'react-hook-form';
-import { CiTrash } from 'react-icons/ci';
-import { GoArrowLeft } from 'react-icons/go';
-import { TfiCheck } from 'react-icons/tfi';
+import { useForm } from 'react-hook-form';
+// import { CiTrash } from 'react-icons/ci';
+// import { GoArrowLeft } from 'react-icons/go';
+// import { TfiCheck } from 'react-icons/tfi';
 import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import { WrapperBox } from 'utils/elements/Styles';
 import request, { useReFetch } from 'utils/request';
@@ -18,7 +18,6 @@ import { mn } from 'date-fns/locale';
 import { getDayName } from '../workschedule';
 import SelectBranches from '../component/SelectBranches';
 import SelectRooms from '../component/SelectRooms';
-import { holder } from 'pages/storefront/products';
 
 const initial = {
    start_date: '',
@@ -37,7 +36,7 @@ const Action = () => {
    const navigate = useNavigate();
    const { slotid, storeid } = useParams();
    const isNew = slotid === 'new';
-   const [confirm, setConfirm] = useState(false);
+   // const [confirm, setConfirm] = useState(false);
    const checkedDataWrapperRef = useRef();
    const { handleSubmit, control, reset, watch, setValue, setError, clearErrors, unregister } = useForm({ defaultValues: initial });
    const slot = watch();
@@ -45,7 +44,7 @@ const Action = () => {
    const [chekedData, setChekedData] = useState([]);
    const [workingSchedule, setWorkingSchedule] = useState([]);
 
-   const { isFetching } = useQuery({
+   useQuery({
       enabled: !isNew,
       queryKey: [qKey.slot, slotid],
       queryFn: () =>
@@ -67,13 +66,12 @@ const Action = () => {
             body: body ?? {},
          }),
       onSuccess: (data) => {
-         console.log(data);
          setChekedData(data);
          //  useReFetch(`${qKey.slot}/search`);
          //  navigate(`/webspaces/${storeid}/timeservice/slot`);
       },
    });
-   const { mutate, isLoading } = useMutation({
+   useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
@@ -123,18 +121,16 @@ const Action = () => {
       }
    }, [slot?.interval_type]);
 
-   const onSubmit = (data) => {
-      console.log(data);
-      mutate({ data: data, method: isNew ? `post` : `put` });
-   };
+   // const onSubmit = (data) => {
+   //    mutate({ data: data, method: isNew ? `post` : `put` });
+   // };
    const handleCheckForm = (data) => {
       mutateCheck(data);
       checkedDataWrapperRef.current.focus();
    };
-   console.log(serviceData);
    return (
       <StyledAction>
-         <Sticky stuckClasses="inscroll_header">
+         {/* <Sticky stuckClasses="inscroll_header">
             <Header
                initialLoad={isFetching}
                isLoading={isLoading}
@@ -170,7 +166,7 @@ const Action = () => {
                }
                onClick={handleSubmit(onSubmit)}
             />
-         </Sticky>
+         </Sticky> */}
 
          <div className="parent">
             <div className="main_sectors">
@@ -323,43 +319,43 @@ const Action = () => {
       </StyledAction>
    );
 };
-const SelectBranch = ({ branches, control, name }) => {
-   const { field } = useController({ control, name: name });
-   console.log(branches);
-   return (
-      <StyledList>
-         <div className="header_search"></div>
-         <div className="list_parent">
-            {branches?.map((item, index) => {
-               return (
-                  <div
-                     key={index}
-                     // onClick={() => {
-                     //    if (multiple) {
-                     //       field.value?.find((value) => item.id === value.id)
-                     //          ? field.onChange(field.value?.filter((element) => element.id !== item.id))
-                     //          : field.onChange([...(field.value ?? []), { id: item.id, name: item.name }]);
-                     //    } else {
-                     //       field.onChange(item.id);
-                     //    }
-                     // }}
-                     className="items"
-                  >
-                     <Checkbox
-                        onChange={() => {
-                           field.onChange(item.id);
-                        }}
-                        checked={field.value === item.id ? true : false}
-                     />
-                     <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
-                     <span className="name">{item?.name}</span>
-                  </div>
-               );
-            })}
-         </div>
-      </StyledList>
-   );
-};
+// const SelectBranch = ({ branches, control, name }) => {
+//    const { field } = useController({ control, name: name });
+//    console.log(branches);
+//    return (
+//       <StyledList>
+//          <div className="header_search"></div>
+//          <div className="list_parent">
+//             {branches?.map((item, index) => {
+//                return (
+//                   <div
+//                      key={index}
+//                      // onClick={() => {
+//                      //    if (multiple) {
+//                      //       field.value?.find((value) => item.id === value.id)
+//                      //          ? field.onChange(field.value?.filter((element) => element.id !== item.id))
+//                      //          : field.onChange([...(field.value ?? []), { id: item.id, name: item.name }]);
+//                      //    } else {
+//                      //       field.onChange(item.id);
+//                      //    }
+//                      // }}
+//                      className="items"
+//                   >
+//                      <Checkbox
+//                         onChange={() => {
+//                            field.onChange(item.id);
+//                         }}
+//                         checked={field.value === item.id ? true : false}
+//                      />
+//                      <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
+//                      <span className="name">{item?.name}</span>
+//                   </div>
+//                );
+//             })}
+//          </div>
+//       </StyledList>
+//    );
+// };
 export default Action;
 const StyledAction = styled.div`
    margin-bottom: 80px;
@@ -431,7 +427,7 @@ const columnDef = [
       header: 'Өдөр',
       accessorKey: 'week_day',
       size: 100,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return <StyledIndex>{getDayName(parseInt(getValue()))}</StyledIndex>;
       },
    },
@@ -439,7 +435,7 @@ const columnDef = [
       header: 'Эхлэх хугацаа',
       accessorKey: 'date_with_time_zone',
       size: 200,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return (
             <StyledCont>
                {
@@ -456,7 +452,7 @@ const columnDef = [
       header: 'Дуусах хугацаа',
       accessorKey: 'end_date',
       size: 200,
-      cell: ({ row, getValue }) => {
+      cell: ({ row }) => {
          const startDate = row.original.date_with_time_zone;
          // const result = addMinutes(new Date(2014, 6, 10, 12, 0), 30);
          return (
@@ -481,7 +477,7 @@ const columnDefSchedule = [
       header: 'Өдөр',
       accessorKey: '0',
       size: 60,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return (
             <StyledCont>
                <span>{getDayName(parseInt(getValue()))}</span>
@@ -493,7 +489,7 @@ const columnDefSchedule = [
       header: 'Ажиллах хуваарь',
       accessorKey: '1',
       // size: 20,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return (
             <StyledCont>
                {getValue().length === 0
@@ -536,30 +532,3 @@ const weekday = {
    5: [],
    6: [],
 };
-const StyledList = styled.div`
-   padding: 25px 0px;
-   .list_parent {
-      .items {
-         padding: 14px 30px;
-         display: grid;
-         align-items: center;
-         grid-template-columns: 40px 40px 1fr;
-         gap: 18px;
-         font-size: ${(props) => props.theme.fs2};
-         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
-         cursor: pointer;
-         &:last-child {
-            border-bottom: none;
-         }
-         img {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            border-radius: 50%;
-         }
-         &:hover {
-            background-color: ${(props) => props.theme.bgHover};
-         }
-      }
-   }
-`;

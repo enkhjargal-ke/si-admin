@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import Select from 'react-select';
 // import CreatableSelect from 'react-select/creatable';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { TextInputStyle } from './TextInput';
 import { Label, ErrorMessage } from 'components/custom';
 import { Controller } from 'react-hook-form';
@@ -31,7 +31,7 @@ const SelectInput = forwardRef(({ width, tooltip, label, ...props }, ref) => {
       // menuIsOpen:true,
       onInputChange: props.onInputChange ?? undefined,
       components: props.components,
-
+      
       // zowhon onCreateOption baigaa ued
       // onCreateOption: props.onCreateOption,
       // getNewOptionData: (_, optionLabel) => ({ key: optionLabel }), // zowhon onCreateOption baigaa ued

@@ -2,9 +2,9 @@ import { Button } from 'components/custom';
 import React from 'react';
 import { GoArrowLeft } from 'react-icons/go';
 import { MdCheck } from 'react-icons/md';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
-const FooterActions = ({ cancel, submit }) => {
+const FooterActions = ({ cancel }) => {
    return (
       <StyledActions>
          <Button

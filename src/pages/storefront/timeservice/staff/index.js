@@ -7,7 +7,7 @@ import { Empty as EmptySVG } from 'components/svgs/advanced';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import { Skeleton } from 'components/custom';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { CustomUser } from 'components/svgs/advanced';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { AiOutlineMail } from 'react-icons/ai';

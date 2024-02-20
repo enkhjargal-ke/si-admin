@@ -35,6 +35,7 @@ export default MenuList;
 const Container = styled.div`
    max-height: 100%;
    height: 100%;
+   overflow-y:auto;
    background-color: ${(props) => props.theme.boxBackground};
    padding: 20px 0px;
    .listitem {

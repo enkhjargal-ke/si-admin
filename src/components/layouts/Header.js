@@ -9,7 +9,7 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
    return (
       <HeadTitle className={className}>
          {initialLoad ? (
-            <Skeleton height="40px" />
+            <Skeleton height="40px" width="300px" />
          ) : (
             <div className="text">
                {backAction} {title}
@@ -102,15 +102,11 @@ const StyledHead = styled(Sticky)`
       width: 100%;
       display: flex;
       justify-content: center;
-      .ant-input {
-         background-color: ${(props) => props.theme.boxBackground};
-         border: 1px solid ${(props) => props.theme.lightMainColor};
-      }
    }
    .header {
       padding-top: 25px;
       padding-bottom: 20px;
-      width: 1200px;
+      width: 1300px;
       align-self: flex-start;
    }
    .inscroll {
@@ -122,9 +118,6 @@ const StyledHead = styled(Sticky)`
          .text {
             transition: all 0.3s ease;
             font-size: ${(props) => props.theme.fs3};
-         }
-         .ant-input {
-            background-color: ${(props) => props.theme.inputBackground};
          }
       }
    }

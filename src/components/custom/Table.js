@@ -13,8 +13,9 @@ import Loading from './Loading';
 // import Popover, { PopoverContent } from './Popover3'
 import { RightArrow, ToTopArrow, Empty } from './assets/svgs';
 import { Select, TextInput } from 'components/custom';
-import { MdEdit, MdDelete } from 'react-icons/md';
 import { IoSearchOutline } from 'react-icons/io5';
+import { SlPencil } from 'react-icons/sl';
+import { GoTrash } from 'react-icons/go';
 
 // interface ReactTableProps<TData, TValue> {
 //    data: TData[]
@@ -75,21 +76,27 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
       colwithaction: [
          ...columns,
          {
+            // action - gesen key iig oorchilj bolohgui
             accessorKey: 'action',
             enableSorting: false,
             action: !!isScroll,
             header: '',
-            size: additionalBtn ? 140 : 70,
+            size: additionalBtn && !props.hideAction ? 140 : 70,
+            rawStyle: 'padding:5px 0px !important;',
             // maxSize: 130,
             cell: ({ row }) => (
-               <Actionstyle>
+               <Actionstyle className="table_actions">
                   {additionalBtn?.({ data: row.original })}
-                  <div onClick={() => action?.(true, 'edit', row.original)} className="action">
-                     <MdEdit />
-                  </div>
-                  <div onClick={() => action?.(true, 'delete', row.original)} className="action">
-                     <MdDelete />
-                  </div>
+                  {!props.hideAction && (
+                     <>
+                        <div onClick={() => action?.(true, 'edit', row.original)} className="action">
+                           <SlPencil />
+                        </div>
+                        <div onClick={() => action?.(true, 'delete', row.original)} className="action">
+                           <GoTrash />
+                        </div>
+                     </>
+                  )}
                </Actionstyle>
             ),
          },
@@ -99,7 +106,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
    const table = useReactTable({
       data: data ?? defaultData,
       // columnResizeMode: 'onChange',
-      columns: column[!action ? `col` : `colwithaction`],
+      columns: column[!action && !additionalBtn ? `col` : `colwithaction`],
       getCoreRowModel: getCoreRowModel(),
       getFilteredRowModel: getFilteredRowModel(),
       enableRowSelection: true,
@@ -252,14 +259,20 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                            <tr
                               key={row.id}
                               className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
-                              onClick={() => props?.rowClick?.(row.original)}
-                              onDoubleClick={() => action?.(true, 'edit', row.original)}
+                              // onClick={() => {
+                              //    props?.rowClick?.(row.original);
+                              // }}
+                              // onDoubleClick={() => action?.(true, 'edit', row.original)}
                            >
                               {row.getVisibleCells().map((cell) => {
-                                 // console.log(cell.column.id === "action", "cell")
                                  return (
                                     <TableData
                                        key={cell.id}
+                                       onClick={() => {
+                                          if (cell.column.columnDef.accessorKey !== 'action') {
+                                             action?.(true, 'edit', row.original);
+                                          }
+                                       }}
                                        {...{
                                           className: cell.column.id === 'action' ? `` : 'one_line_row',
                                           key: cell.id,
@@ -267,6 +280,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                           //    width: `${cell.column.getSize()}px`,
                                           // }}
                                           // actionSector: cell.column.id === 'action' ?? undefined,
+                                          rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
                                           action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
                                           style: {
                                              width: `${cell.column.getSize()}px`,
@@ -343,6 +357,7 @@ const TableData = styled.td`
    width: ${(props) => `${props.width}px` ?? `100%`};
    max-width: ${(props) => `${props.width}px` ?? `100%`};
    ${(props) => (props.action === 'true' ? `position:sticky; right:0; background-color:${props.theme.boxBackground}; ` : ``)}
+   ${(props) => props.rawStyle}
 `;
 
 // const PopoverContentStyle = styled(PopoverContent)`
@@ -380,10 +395,10 @@ const Container = styled.div`
                gap: 10px;
                .item {
                   cursor: pointer;
-                  min-width: 24px;
-                  height: 24px;
+                  min-width: 23px;
+                  height: 23px;
                   margin: 0;
-                  line-height: 22px;
+                  line-height: 23px;
                   border: 1px solid transparent;
                   border-radius: ${(props) => props.theme.halfBorderRadius};
                   font-weight: ${(props) => props.theme.fontSemiBold};
@@ -413,8 +428,8 @@ const Container = styled.div`
                height: 25px;
                svg {
                   fill: ${(props) => props.theme.textColor};
-                  width: 13px;
-                  height: 13px;
+                  width: 12px;
+                  height: 12px;
                }
                &:disabled {
                   opacity: 0.4;
@@ -444,7 +459,7 @@ const Container = styled.div`
          justify-content: space-between;
          align-items: center;
          padding: 0px 24px;
-         min-height: 60px;
+         min-height: 70px;
          position: sticky;
          left: 0;
          top: 0;
@@ -538,6 +553,11 @@ const Container = styled.div`
                      ${(props) => (props.hideth ? `border-top: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                   }
                }
+               &:hover {
+                  .table_actions {
+                     opacity: 1 !important;
+                  }
+               }
             }
             .collapsed {
                * {
@@ -585,7 +605,7 @@ const Container = styled.div`
 `;
 
 // A debounced input react component
-function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...props }) {
+export function DebouncedInput({ value: initialValue, onChange, debounce = 700, ...props }) {
    const [value, setValue] = useState(initialValue);
 
    useEffect(() => {
@@ -603,11 +623,11 @@ function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...prop
    return (
       <TextInput
          onlyInp
-         {...props}
          addonBefore={<IoSearchOutline />}
          width={`250px`}
          sizes="sm"
          radiusfull
+         {...props}
          value={value}
          onChange={(_, value) => setValue(value)}
       />
@@ -616,21 +636,30 @@ function DebouncedInput({ value: initialValue, onChange, debounce = 600, ...prop
 
 const Actionstyle = styled.div`
    display: flex;
-   width: 100%;
    align-items: center;
    justify-content: center;
-   gap: 6.5px;
+   gap: 8px;
+   opacity: 0;
    .action {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.boxBackground};
       cursor: pointer;
+      display: grid;
+      place-items: center;
       svg {
          transition: all 0.2s ease;
-         color: ${(props) => props.theme.lightTextColor};
+         // color: ${(props) => props.theme.lightTextColor};
+         color: ${(props) => props.theme.mainColor};
          font-size: 16px;
       }
       &:hover {
+         background-color: ${(props) => props.theme.mainColor};
          svg {
-            transform: scale(1.4);
-            color: ${(props) => props.theme.mainColor};
+            transform: scale(1.1);
+            color: #fff;
          }
       }
    }

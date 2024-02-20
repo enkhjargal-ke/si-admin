@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyledCard, StyledCategory } from 'pages/storefront/products/category';
+import { StyledCategory } from 'pages/storefront/products/category';
 import Header from 'components/layouts/Header';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import moment from 'moment';
@@ -33,7 +33,7 @@ const Action = () => {
       },
       onError: () => navigate(`/webspaces/${storeid}/timeservice/order`),
    });
-   const { data: servicedata, isFetching: isFetchingService } = useQuery({
+   const { data: servicedata } = useQuery({
       enabled: data?.service_id ? true : false,
       queryKey: [qKey.product, data?.service_id],
       queryFn: () =>

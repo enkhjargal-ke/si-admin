@@ -8,7 +8,6 @@ import SocialConfig from './SocialConfig';
 
 const index = (props) => {
    const [current, setCurrent] = useState('list');
-
    const SectionComponent = items?.find((item) => item.key === current)?.Component;
 
    return (

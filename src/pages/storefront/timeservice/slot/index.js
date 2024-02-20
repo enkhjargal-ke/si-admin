@@ -5,18 +5,15 @@ import EmptyState from 'components/EmptyState';
 import Header from 'components/layouts/Header';
 import { Empty } from 'components/svgs/advanced';
 import { addMinutes, format } from 'date-fns';
-import { holder } from 'pages/storefront/products';
 import React, { useState } from 'react';
-import { MdDelete, MdEdit } from 'react-icons/md';
+import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
-import { WrapperBox } from 'utils/elements/Styles';
 import request, { useReFetch } from 'utils/request';
 import Services from '../calendar/components/Services';
 import { getDayName } from '../workschedule';
-import Action from './Action';
 
 const index = (props) => {
    const navigate = useNavigate();
@@ -67,22 +64,22 @@ const index = (props) => {
       },
    });
 
-   const action = (isOpen, type, data) => {
-      // if (type === 'delete') {
-      //    setSelectData({ isOpen, type, data });
-      //    return;
-      // }
-      // navigate(`${data.id}`);
-      console.log(rowSelection);
-      // if (type === 'select') {
-      //    rowSelection.find((item) => item.id === data.id)
-      //       ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
-      //       : setRowSelection((prev) => [...prev, data]);
-      //    // data?.select
-      //    //    ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
-      //    //    : setRowSelection((prev) => [...prev.filter((item) => item.id !== data.id), { ...data, select: !data?.select }]);
-      // }
-   };
+   // const action = (isOpen, type, data) => {
+   //    // if (type === 'delete') {
+   //    //    setSelectData({ isOpen, type, data });
+   //    //    return;
+   //    // }
+   //    // navigate(`${data.id}`);
+   //    console.log(rowSelection);
+   //    // if (type === 'select') {
+   //    //    rowSelection.find((item) => item.id === data.id)
+   //    //       ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
+   //    //       : setRowSelection((prev) => [...prev, data]);
+   //    //    // data?.select
+   //    //    //    ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
+   //    //    //    : setRowSelection((prev) => [...prev.filter((item) => item.id !== data.id), { ...data, select: !data?.select }]);
+   //    // }
+   // };
 
    return (
       <StyledContainer>
@@ -102,7 +99,7 @@ const index = (props) => {
                      data={data?.map((item) => ({
                         id: item?._id,
                         ...item?._source,
-                        action: action,
+                        // action: action,
                         // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
                      }))}
                      setRowSelection={setRowSelection}
@@ -232,7 +229,7 @@ const columnDef = [
       header: 'Service name',
       accessorKey: 'service_data',
       // size: 50,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return <StyledCont>{getValue()?.name}</StyledCont>;
       },
    },
@@ -240,7 +237,7 @@ const columnDef = [
       header: 'Өдөр',
       accessorKey: 'week_day',
       size: 100,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return <>{getDayName(parseInt(getValue()))}</>;
       },
    },
@@ -248,7 +245,7 @@ const columnDef = [
       header: 'Эхлэх хугацаа',
       accessorKey: 'date_with_time_zone',
       size: 200,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return (
             <StyledCont>
                {
@@ -265,7 +262,7 @@ const columnDef = [
       header: 'Дуусах хугацаа',
       accessorKey: 'end_date',
       size: 200,
-      cell: ({ row, getValue }) => {
+      cell: ({ row }) => {
          const startDate = row.original.date_with_time_zone;
          return (
             <StyledCont>
@@ -335,17 +332,17 @@ const columnDef = [
       ),
    },
 ];
-const StyledImage = styled.div`
-   display: grid;
-   place-items: center;
-   img {
-      border-radius: ${(props) => props.theme.halfBorderRadius};
-      width: 38px;
-      height: 38px;
-      overflow: hidden;
-      object-fit: cover;
-   }
-`;
+// const StyledImage = styled.div`
+//    display: grid;
+//    place-items: center;
+//    img {
+//       border-radius: ${(props) => props.theme.halfBorderRadius};
+//       width: 38px;
+//       height: 38px;
+//       overflow: hidden;
+//       object-fit: cover;
+//    }
+// `;
 const StyledContainer = styled.div`
    .body-wrapper {
       display: flex;
@@ -366,7 +363,6 @@ const StyledContainer = styled.div`
       }
    }
 `;
-const Container = styled.div``;
 const StyledCont = styled.div`
    display: flex;
    flex-direction: column;

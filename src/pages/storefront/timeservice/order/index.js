@@ -1,20 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
-import { Dialog, Table, TagActive } from 'components/custom';
-import React, { useState } from 'react';
-import { styled } from 'styled-components';
-import { initialAction } from 'utils/config/enums';
+import { Table, TagActive } from 'components/custom';
+import React from 'react';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import moment from 'moment';
 import request from 'utils/request';
-// import { MdEdit } from 'react-icons/md';
 import { GrView } from 'react-icons/gr';
 import { useNavigate } from 'react-router-dom';
-import Action from './Action';
 import Header from 'components/layouts/Header';
 moment.locale('mn');
 
 const index = ({ name }) => {
-   const [selectData, setSelectData] = useState(initialAction);
+   // const [selectData, setSelectData] = useState(initialAction);
    const navigate = useNavigate();
 
    const { data = [], isLoading } = useQuery({
@@ -32,10 +29,8 @@ const index = ({ name }) => {
             },
          }),
    });
-   console.log(data);
 
-   const handle = (isOpen, type, data) => {
-      console.log(data);
+   const handle = (data) => {
       //   if (type === 'delete') {
       //      setSelectData({ isOpen: isOpen, id: data.id });
       //      return;

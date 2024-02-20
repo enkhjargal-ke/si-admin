@@ -4,7 +4,7 @@ import { useFieldArray } from 'react-hook-form';
 import { BsThreeDotsVertical } from 'react-icons/bs';
 import { GoTrash } from 'react-icons/go';
 import { LuSettings } from 'react-icons/lu';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import SelectServiceOptions from './SelectServiceOption';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
@@ -47,7 +47,7 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
             isScroll
             hidePagination
             hideHead
-            rowClick={(row, dd) => {
+            rowClick={(row) => {
                const collapsedItems = fields?.filter((item) => item?.parent_key === row?.key);
                const newArr = [...tableData];
                collapsedItems.map((item) => {
@@ -156,7 +156,7 @@ const columnDef = [
       header: '',
       accessorKey: 'actions',
       // size: 300,
-      cell: ({ row, getValue }) => {
+      cell: ({ row }) => {
          return (
             <Popover
                side="left"
@@ -174,16 +174,16 @@ const columnDef = [
 const Actions = ({ data, action, index }) => {
    return (
       <StyledAction>
-         <div className="items" onClick={(e) => action(true, 'edit', data, index)}>
+         <div className="items" onClick={() => action(true, 'edit', data, index)}>
             <LuSettings />
             Засах
          </div>
-         <div className="items" onClick={(e) => action(true, 'delete', data, index)}>
+         <div className="items" onClick={() => action(true, 'delete', data, index)}>
             <GoTrash />
             Устгах
          </div>
          {data.level < 3 && (
-            <div className="items" onClick={(e) => action(true, 'addOption', data, index)}>
+            <div className="items" onClick={() => action(true, 'addOption', data, index)}>
                <IoIosAdd />
                Дотор option нэмэх
             </div>

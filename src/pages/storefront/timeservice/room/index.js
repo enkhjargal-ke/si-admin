@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { Button, Checkbox, Dialog, Table, Label } from 'components/custom';
+import { Button, Dialog, Table } from 'components/custom';
 import { holder } from 'pages/storefront/products';
 import { CardTitle } from 'pages/storefront/products/ProductAction';
 import React, { useState } from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
@@ -11,10 +11,9 @@ import RoomAction from './Action';
 
 const defPag = { page: 1, pageSize: 10 };
 const Room = ({ branchid }) => {
-   console.log(branchid);
    const [select, setSelect] = useState(initialAction);
-   const [pagination, setPagination] = useState(defPag);
-   const { data = [], isLoading } = useQuery({
+   // const [pagination, setPagination] = useState(defPag);
+   const { data = [] } = useQuery({
       queryKey: [`${qKey.room}/search`],
       queryFn: () =>
          request({
@@ -22,7 +21,7 @@ const Room = ({ branchid }) => {
             url: `room/search`,
             method: 'post',
             // body: branchid ? { ...pagination, ...{ branch: branchid } } : pagination,
-            body: { ...pagination, branch: branchid },
+            body: { ...defPag, branch: branchid },
          }),
       //   onSuccess: (resdata) => {
       //      reset({ ...resdata?._source, id: resdata?._id });
@@ -87,7 +86,7 @@ const columnDef = [
       accessorKey: 'branch',
       size: 80,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
+      cell: ({ row }) => {
          return row.original?.branchData?.name;
       },
    },

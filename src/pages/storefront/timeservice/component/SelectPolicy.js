@@ -1,7 +1,7 @@
-import { Button, Checkbox, SelectInput, TextInput } from 'components/custom';
+import { Checkbox, SelectInput, TextInput } from 'components/custom';
 import React from 'react';
-import { Controller, useController, useForm } from 'react-hook-form';
-import { styled } from 'styled-components';
+import { Controller } from 'react-hook-form';
+import styled from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 
 const cancellationOptions = Object.freeze([

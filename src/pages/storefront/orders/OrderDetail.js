@@ -1,0 +1,252 @@
+import React from 'react';
+import styled from 'styled-components';
+import { useParams, useNavigate } from 'react-router-dom';
+import RouteHeader from 'components/RouteHeader';
+import Header from 'components/layouts/Header';
+import { useQuery } from '@tanstack/react-query';
+import request from 'utils/request';
+import { CommaPrice } from 'utils/CellRenders';
+import { WrapperBox } from 'utils/elements/Styles';
+import { qKey } from 'utils/config/queryKeys';
+import { Table, TagActive } from 'components/custom';
+import Label from '../products/component/Label';
+//daraa ene 2 iig 1 gazraas avdag bolgo
+import { StyledPrice } from '../products';
+import { CardTitle } from '../products/ProductAction';
+
+const mainDetail = {
+   order_number: {
+      label: 'Захиалгын дугаар',
+      cell: (data) => data?.order_number,
+   },
+   dt_created_at: {
+      label: 'Үүсгэсэн огноо',
+      cell: (data) => data?.dt_created_at?.slice(0, 10),
+   },
+   pmnt_method: {
+      label: 'Төлбөрийн төрөл',
+      cell: (data) => data?.pmnt_method,
+   },
+
+   pmnt_total: {
+      label: 'Төлөх дүн',
+      cell: (data) => CommaPrice(data?.pmnt_total),
+   },
+
+   delivery_price: {
+      label: 'Хүргэлтийн дүн',
+      cell: (data) => CommaPrice(data?.delivery_price),
+   },
+   discount_amount: {
+      label: 'Хөнгөлөлтийн дүн',
+      cell: (data) => CommaPrice(data?.discount_amount),
+   },
+};
+
+const OrderDetail = () => {
+   const { typeid, storeid } = useParams();
+   const navigate = useNavigate();
+
+   const { data: StatusData = [] } = useQuery({
+      queryKey: [qKey.orderstatus],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.order,
+            url: 'local-status',
+         }),
+   });
+
+   const { data, isLoading } = useQuery({
+      queryKey: [qKey.order, typeid],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.order,
+            url: `order/${typeid}`,
+         }),
+   });
+
+   return (
+      <StyledOrderDetail>
+         <Header
+            // backAction={()=>Actions()}
+            initialLoad={isLoading}
+            className="header_v2"
+            title={
+               <RouteHeader
+                  height="auto"
+                  data={[
+                     { title: 'Захиалга', onClick: () => navigate(`/webspaces/${storeid}/order`) },
+                     {
+                        title: `Захиалгын задаргаа / ${data?.order?.order_number}`,
+                        isActive: true,
+                     },
+                  ]}
+               />
+            }
+         />
+         <div className="parent">
+            <div className="main_sectors">
+               <Table
+                  loading={isLoading}
+                  columns={columnDef}
+                  data={data?.order_items ?? []}
+                  headAction={
+                     <StyledHeader className="one_line">
+                        Бүтээгдэхүүний жагсаалт{' '}
+                        <div className="count">
+                           <div className="line">/</div> {data?.order_items?.length ?? 0}
+                        </div>
+                     </StyledHeader>
+                  }
+               />
+            </div>
+            <div className="right_sector">
+               <WrapperBox padding="0px">
+                  <div className="info_body">
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Үндсэн төлөв:" />
+                        <div className="info_sector one_line">
+                           <TagActive>
+                              {StatusData.find((item) => item.status_key === data?.order?.status ?? 'Алдаатай!')?.status_name}
+                           </TagActive>
+                        </div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Төлбөр төлсөн эсэхs:" />
+                        <div className="info_sector one_line">
+                           <TagActive isActive={data?.order?.is_paid}>{data?.order?.is_paid ? `Тийм` : `Үгүй`}</TagActive>{' '}
+                        </div>
+                     </div>
+                  </div>
+               </WrapperBox>
+
+               <WrapperBox padding="0px">
+                  <CardTitle>Захиалгын задаргаа</CardTitle>
+                  <div className="info_body">
+                     {Object.keys(mainDetail)?.map((item, index) => {
+                        return (
+                           <div key={index} className="info_parent">
+                              <Label className="label_v2" title={`${mainDetail[item]?.label}:`} />
+                              <div className="info_sector one_line">{mainDetail[item]?.cell(data?.order)}</div>
+                           </div>
+                        );
+                     })}
+                  </div>
+               </WrapperBox>
+
+               <WrapperBox padding="0px">
+                  <CardTitle>Захиалагчийн мэдээлэл</CardTitle>
+                  <div className="info_body">
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Нэр:" />
+                        <div className="info_sector one_line">{data?.order?.user_name}</div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Утасны дугаар:" />
+                        <div className="info_sector one_line">{data?.order?.user_phone}</div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Е-мэйл хаяг:" />
+                        <div className="info_sector one_line">{data?.order?.user_email}</div>
+                     </div>
+                  </div>
+               </WrapperBox>
+            </div>
+         </div>
+      </StyledOrderDetail>
+   );
+};
+
+export default OrderDetail;
+
+const StyledHeader = styled.div`
+   font-size: ${(props) => props.theme.fs2};
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   display: flex;
+   align-items: end;
+   gap: 10px;
+   .count {
+      color: ${(props) => props.theme.lightTextColor};
+      font-weight: ${(props) => props.theme.fontBold};
+      font-size: ${(props) => props.theme.fs3};
+      opacity: 0.7;
+      display: flex;
+      gap: 8px;
+      .line {
+         font-weight: normal;
+      }
+   }
+`;
+
+const StyledOrderDetail = styled.div`
+   .parent {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: ${(props) => props.theme.cardsGap}px;
+      .main_sectors {
+         grid-column: span 8 / auto;
+         display: flex;
+         flex-direction: column;
+         gap: ${(props) => props.theme.cardsGap}px;
+      }
+      .right_sector {
+         grid-column: span 4 / auto;
+         display: flex;
+         flex-direction: column;
+         gap: 25px;
+         .info_body {
+            padding: 25px;
+            padding-bottom: 15px;
+            .info_parent {
+               display: grid;
+               grid-template-columns: 50% 1fr;
+               align-items: center;
+               gap: 12px;
+               font-size: ${(props) => props.theme.fs2};
+               margin-bottom: 16px;
+               .label_v2 {
+                  color: ${(props) => props.theme.lightTextColor};
+                  margin: 0px;
+               }
+               .info_sector {
+                  font-weight: ${(props) => props.theme.fontSemiBold};
+               }
+            }
+         }
+      }
+   }
+`;
+
+const columnDef = [
+   {
+      header: 'Нэр',
+      accessorKey: 'product_name',
+   },
+   {
+      header: 'Тоо ширхэг',
+      accessorKey: 'quantity',
+   },
+   {
+      header: 'Нийт үнэ',
+      accessorKey: 'pmnt_total_amount',
+      cell: ({ getValue }) => {
+         return (
+            <StyledPrice>
+               <span className="price">₮</span> {CommaPrice(getValue())}
+            </StyledPrice>
+         );
+      },
+   },
+   {
+      header: 'Хөнгөлөлтийн дүн',
+      accessorKey: 'pmnt_discount_amount',
+      cell: ({ getValue }) => {
+         return (
+            <StyledPrice>
+               <span className="price">₮</span> {CommaPrice(getValue())}
+            </StyledPrice>
+         );
+      },
+   },
+];

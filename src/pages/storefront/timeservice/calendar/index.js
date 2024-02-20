@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Calendar, momentLocalizer } from 'react-big-calendar';
 import moment from 'moment';
 import 'moment/locale/mn';
@@ -6,7 +6,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { DayPicker } from 'react-day-picker';
 import { mn } from 'date-fns/locale';
 import { CustomCaption } from 'components/custom/DatePicker';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import CalendarToolbar from './components/CalendarToolbar';
 import { MonthHeader, WeekHeader } from './components/Header';
@@ -16,7 +16,6 @@ import request from 'utils/request';
 import './css/index.css';
 import Event from './components/Event';
 import SelectSlot from './components/SelectSlot';
-import Accordning from 'components/custom/Accordning';
 import Services from './components/Services';
 import { Dialog } from 'components/custom';
 const initalModal = { isOpen: false, type: 'view', data: {} };
@@ -71,7 +70,6 @@ const ReactBigCalendar = () => {
 
    const {
       data: dataCalendar,
-      isLoading: isLimitedLoading,
       refetch,
    } = useQuery({
       queryKey: [`${qKey.calendar}/list`, filter],

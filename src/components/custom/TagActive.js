@@ -28,15 +28,15 @@ export default TagActive;
 
 export const StyledTag = styled.span`
    // background-color: ${(props) => (props.theme.status === 'dark' ? '#181826' : props.color)};
-   background-color: ${({ stat }) => status[stat]?.bgColor};
-   padding: 0px 8px;
+   background-color: ${({ stat, theme }) => theme.status === 'dark'? '#181826': status[stat]?.bgColor};
+   padding: 0px 10px;
    border-radius: ${(props) => (props.fullradius ? `50px` : props.theme.halfBorderRadius)};
    border: 1px solid ${({ stat }) => status[stat]?.border};
    color: ${({ stat }) => status[stat]?.fontcolor};
    font-size: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
    letter-spacing: 0.4px;
-   line-height: 20px;
+   line-height: 18px;
    display: flex;
    align-items: center;
    width: fit-content;

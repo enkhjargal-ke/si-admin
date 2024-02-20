@@ -1,6 +1,6 @@
 import { SelectInput } from 'components/custom';
 import React from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 const initial = Object.freeze([
    { value: 'appointment', label: 'appointment' },
    { value: 'event', label: 'event' },

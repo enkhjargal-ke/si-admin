@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import request from 'utils/request';
@@ -25,6 +25,10 @@ const initial = {
 const SocialConfig = () => {
    const [type, setType] = useState('facebook');
    const { storeid } = useParams();
+   const { isLoading: instLoad, data } = useQuery({
+      queryKey: ['instr'],
+      queryFn: () => request({ mainUrl: window.urls.userservice, url: 'admin/auth_instructions' }),
+   });
 
    const {
       control,
@@ -90,6 +94,20 @@ const SocialConfig = () => {
                </Button>
             </div>
          </form>
+         <div className="section">
+            <div className="title">Тохиргоо хийх заавар</div>
+            {!instLoad && (
+               <div
+                  className='section_item'
+                  dangerouslySetInnerHTML={{
+                     __html:
+                        data?.find((item) =>
+                           type === 'facebook' ? item.key === 'facebook_instruction' : item.key === 'google_instruction'
+                        )?.value ?? '',
+                  }}
+               />
+            )}
+         </div>
       </StyledConfig>
    );
 };
@@ -97,6 +115,19 @@ const SocialConfig = () => {
 export default SocialConfig;
 
 const StyledConfig = styled(WrapperBox)`
+   .section {
+      padding: 20px 0px;
+      .section_item{
+         padding:15px 40px;
+      }
+      .title {
+         margin-bottom: 15px;
+         padding-bottom: 15px;
+         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+         font-size: ${(props) => props.theme.fs4};
+         font-weight: ${(props) => props.theme.fontSemiBold};
+      }
+   }
    .custom_tab {
       margin-bottom: 34px;
    }
@@ -112,7 +143,7 @@ const StyledConfig = styled(WrapperBox)`
    }
 `;
 import { BsFacebook } from 'react-icons/bs';
-import { FcGoogle } from "react-icons/fc";
+import { FcGoogle } from 'react-icons/fc';
 const items = [
    {
       label: 'Facebook',

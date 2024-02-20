@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useController, useForm, Controller, useFieldArray, useWatch } from 'react-hook-form';
+import { useForm, Controller, useFieldArray } from 'react-hook-form';
 import { GoTrash } from 'react-icons/go';
-import { LuSettings } from 'react-icons/lu';
-import { keyframes, styled } from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import { MdClose, MdDone, MdEdit } from 'react-icons/md';
 import { HiOutlineDuplicate } from 'react-icons/hi';
 import { Button, Checkbox, SelectInput, TextInput } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { BiCheckSquare } from 'react-icons/bi';
-// import { StyledSelectBody } from '../components/Styles';
 
 import { MdShortText, MdRadioButtonChecked, MdOutlineArrowDropDownCircle } from 'react-icons/md';
 import { BsCalendar2Date, BsTextParagraph } from 'react-icons/bs';
@@ -34,12 +32,12 @@ const typeOptions = Object.freeze([
    { value: 'number', label: 'number', icon: <PiListNumbers /> },
 ]);
 
-const SelectForm = ({ control, name, data, setValue }) => {
+const SelectForm = ({ control }) => {
    const { fields, append, remove, update } = useFieldArray({ control, name: 'booking_form.fields' });
 
-   const onSubmit = (data) => {
-      console.log(data);
-   };
+   // const onSubmit = (data) => {
+   //    console.log(data);
+   // };
 
    return (
       <WrapperBox padding="24px" className="wrap_box">

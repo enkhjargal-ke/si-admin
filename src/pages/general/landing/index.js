@@ -12,6 +12,7 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import { IoSearchOutline } from 'react-icons/io5';
+// import TestDrag from "components/TestDrag"
 
 const Status = Object.freeze({
    ACTIVE: 'ACTIVE',
@@ -44,6 +45,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
    return (
       <Container>
+         {/* <TestDrag /> */}
          <StickyHeader
             btntext="Шинээр сайт үүсгэх"
             className="container"
@@ -189,6 +191,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                   }
                   alt="log"
                />
+               <div className='withdark' />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
@@ -241,6 +244,16 @@ const StoreCardStyle = styled.div`
    .cp_active_hover {
       transition: transform 0.3s ease;
       position: relative;
+      .withdark{
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background-color:rgba(0,0,0,.4);
+         display:${props=>props.theme.isDark?`block`:`none`};
+      }
+     
       .hover_sector {
          position: absolute;
          top: 0;

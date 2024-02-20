@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TextInput, Button, Switch, Dialog, Skeleton } from 'components/custom';
+import { TextInput, Button, Dialog, Skeleton } from 'components/custom';
 import { useForm, Controller } from 'react-hook-form';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';

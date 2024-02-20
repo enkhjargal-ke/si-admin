@@ -7,6 +7,9 @@ export const qKey = Object.freeze({
    role: 'role',
    user: 'user',
    product: 'product',
+   order: 'order',
+   orderstatus: 'orderstatus',
+   publicstatus: 'publicstatus',
    brand: 'brand',
    collection: 'collection',
    category: 'category',
@@ -24,5 +27,6 @@ export const qKey = Object.freeze({
    services: 'services',
    storeuser: 'storeuser',
    appointment: 'appointment',
+   localStatusPath: 'local-status-path',
    adminconfig: 'adminconfig',
 });

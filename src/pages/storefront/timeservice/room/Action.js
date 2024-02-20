@@ -6,12 +6,12 @@ import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { CiTrash } from 'react-icons/ci';
 import { MdCheck } from 'react-icons/md';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import { WrapperBox } from 'utils/elements/Styles';
 import request, { useReFetch } from 'utils/request';
 
-const defPag = { page: 1, pageSize: 10 };
+// const defPag = { page: 1, pageSize: 10 };
 const initial = { name: '', description: '', branch: '', image: '', images: [] };
 
 const Action = ({ setSelect, select, branch }) => {
@@ -33,7 +33,7 @@ const Action = ({ setSelect, select, branch }) => {
       }
    }, [select?.type]);
 
-   const { isLoading: fetchLoad, data: dataOne } = useQuery({
+   const { isLoading: fetchLoad } = useQuery({
       enabled: Boolean(select?.data?.id),
       queryKey: [`${qKey.room}/${select?.data?.id}`],
       queryFn: () =>

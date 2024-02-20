@@ -9,7 +9,6 @@ import { StyledCard, StyledCategory } from 'pages/storefront/products/category';
 import { Skeleton } from 'components/custom';
 import EmptyState from 'components/EmptyState';
 import { Empty as EmptySVG } from 'components/svgs/advanced';
-// import { Empty } from 'components/custom/assets/svgs';
 
 const Branches = ({ name }) => {
    const navigate = useNavigate();

@@ -14,23 +14,23 @@ import { qKey } from 'utils/config/queryKeys';
 import CategoryAction from './CategoryAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 
+export const fecthBodyCategory = {
+   mainUrl: window.urls.product,
+   url: 'category/search',
+   method: 'post',
+   body: {
+      parentId: '0',
+      sort: {
+         field: 'createdAt',
+         order: 'desc',
+      },
+   },
+};
 const Category = ({ name }) => {
    const [select, setSelect] = useState(initialAction);
    const { data, isLoading } = useQuery({
       queryKey: [`${qKey.category}/search`],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: 'category/search',
-            method: 'post',
-            body: {
-               parentId: '0',
-               sort: {
-                  field: 'createdAt',
-                  order: 'desc',
-               },
-            },
-         }),
+      queryFn: () => request(fecthBodyCategory),
    });
 
    return (

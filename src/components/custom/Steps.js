@@ -1,5 +1,5 @@
 import React from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { CheckThin } from './assets/svgs';
 
 // status ="finish | process | wait"

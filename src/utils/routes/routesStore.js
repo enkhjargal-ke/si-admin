@@ -1,6 +1,6 @@
 import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
-import { Media, Settings, Storage, Form, Dashboard, Products as ProductIcon } from 'components/svgs/menu';
+import { Media, Settings, Storage, Form, Dashboard, Products as ProductIcon, Shipping } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
@@ -19,7 +19,6 @@ const FormRoutes = React.lazy(() => import('utils/routes/components/FormRoutes')
 const DynamicForms = React.lazy(() => import('pages/storefront/form'));
 const Translate = React.lazy(() => import('pages/storefront/translate'));
 const TranslateDetail = React.lazy(() => import('pages/storefront/translate/detailhome/Detailpage'));
-
 const Products = React.lazy(() => import('pages/storefront/products'));
 const ProductAction = React.lazy(() => import('pages/storefront/products/ProductAction'));
 const Collections = React.lazy(() => import('pages/storefront/products/collections'));
@@ -40,6 +39,14 @@ const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Ac
 
 const Category = React.lazy(() => import('pages/storefront/products/category'));
 const Discount = React.lazy(() => import('pages/storefront/products/discount'));
+const Order = React.lazy(() => import('pages/storefront/orders'));
+const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'));
+const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'));
+const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'));
+
+const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'));
+
+
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
 
@@ -92,6 +99,21 @@ export default [
          
       ],
    },
+
+   {
+      name: 'Захиалга',
+      path: 'order',
+      icon: Shipping,
+      //  subHide:true,
+      subMenu: [
+         { name: 'Захиалгын жагсаалт', path: '', Component: Order },
+         { name: '#', path: ':typeid', Component: OrderDetail },
+         { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
+         { name: '#', path: 'status/:statuskey', Component: StatusAction },
+         { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
+      ],
+   },
+
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
    { name: 'Форм удирдах', path: 'form/*', icon: Form, Component: FormRoutes },
    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },

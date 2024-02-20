@@ -1,16 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, SelectInput, Table } from 'components/custom';
+import { Checkbox } from 'components/custom';
 import { holder } from 'pages/storefront/products';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useController } from 'react-hook-form';
-import { styled } from 'styled-components';
-import { initialAction } from 'utils/config/enums';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
 const SelectStaffs = ({ control, name }) => {
    const { field } = useController({ control: control, name: name });
-   const { data, isLoading } = useQuery({
+   const { data } = useQuery({
       queryKey: [`${qKey.staff}/search`],
       queryFn: () =>
          request({

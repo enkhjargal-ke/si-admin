@@ -1,14 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { Button, Checkbox, Dialog, SelectInput, Table, TextInput } from 'components/custom';
 import EmptyState from 'components/EmptyState';
-import Header from 'components/layouts/Header';
 import { Empty } from 'components/svgs/advanced';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import React, { useEffect, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { GoTrash } from 'react-icons/go';
-import { MdCheck, MdEdit } from 'react-icons/md';
-import { styled } from 'styled-components';
+import { MdEdit } from 'react-icons/md';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 
@@ -48,14 +47,11 @@ const index = ({ serviceid }) => {
             },
          }),
       onSuccess: (resdata) => {
-         console.log(resdata);
          const data = resdata.map((item) => ({ ...item?._source, id: item._id }));
          const dd = { ...weekday, ...Object.groupBy(data, (item) => item.week_day) };
          setSelectData((prev) => ({ ...prev, data: Object.entries(dd) }));
       },
-      onError: (e) => {
-         console.log(e);
-      },
+      onError: () => {},
    });
    return (
       <StyledContainer>
@@ -93,7 +89,7 @@ const index = ({ serviceid }) => {
 
 export default index;
 const ActionSchedule = ({ data, setSelectData, serviceid }) => {
-   const { handleSubmit, control, reset, watch } = useForm({ defaultValues: data });
+   const { handleSubmit, control } = useForm({ defaultValues: data });
    const handleForm = (newData) => {
       let addItems = [];
       let removeIds = [];
@@ -119,15 +115,13 @@ const ActionSchedule = ({ data, setSelectData, serviceid }) => {
             })
          );
       Promise.allSettled([promiseArray(removeIds, 'delete'), promiseArray(addItems, 'post')])
-         .then((data) => {
+         .then(() => {
             setSelectData((prev) => ({ ...prev, isOpen: false }));
             setTimeout(() => {
                useReFetch(qKey.schedule, serviceid);
             }, 1000);
          })
-         .catch((err) => {
-            console.log(err);
-         });
+         .catch(() => {});
    };
    return (
       <StyledHours>
@@ -324,23 +318,12 @@ export const getDayName = (index) => {
          return 'Бямба';
    }
 };
-const renderData = ({ row, getValue }) => {
-   return (
-      <StyledCont>
-         {getValue()?.map((item, index) => (
-            <div key={index} className="box">
-               {`${item.data.start} - ${item.data.end}`}
-            </div>
-         ))}
-      </StyledCont>
-   );
-};
 const columnDef = [
    {
       header: 'Өдөр',
       accessorKey: '0',
       size: 60,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return (
             <StyledCont>
                <span>{getDayName(parseInt(getValue()))}</span>
@@ -352,7 +335,7 @@ const columnDef = [
       header: 'Хуваарь',
       accessorKey: '1',
       // size: 20,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return (
             <StyledCont>
                {getValue().length === 0

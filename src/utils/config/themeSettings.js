@@ -1,26 +1,25 @@
 import { createGlobalStyle, keyframes } from 'styled-components';
 
 export const getThemeSettings = (darkMode) => {
-   const config_main = { mainColor: darkMode ? '#0496ff' : '#0f62e6' }; //#4945ff  #0496ff
+   const config_main = { mainColor: darkMode ? '#0f62e6' : '#0f62e6' }; //#4945ff  #0496ff
    // const config_main = { mainColor: darkMode ? '#0496ff' : '#4945ff' } //#4945ff  #0496ff
    const config = {
       // background: darkMode ? '#212134' : '#fcfcfc',
       status: darkMode ? 'dark' : 'light',
-      bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
-      boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
+      bodyBackground: darkMode ? '#0f172a' : '#eceff3', //#f6fafe
+      boxBackground: darkMode ? '#1e293b' : '#fff', //#1b1d1eb3 - only dark mode
+      //   bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
+      //   boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
       maskBackground: darkMode ? 'rgba(255, 255, 255, 0.18)' : '#162d3d7a',
-      // textColor: darkMode ? '#E4E4E5' : "#4A5360",
-      textColor: darkMode ? '#FFFFFF' : '#162d3d',
-      lightTextColor: darkMode ? 'rgba(252, 252, 252, 0.7)' : '#577083', //344b80
-      // lightMainColor: darkMode ? '#4DB9AA1A' : '#4DB9AA1A',
-      // lightMainColor: darkMode ? `color-mix(in srgb, ${config_main.mainColor} 18%, black)` : `color-mix(in srgb, ${config_main.mainColor} 10%, white)`,
+      textColor: darkMode ? '#F1F5F9' : '#162d3d',
+      lightTextColor: darkMode ? '#94a3b8' : '#577083', //344b80
       lightMainColor: darkMode ? `rgba(255,255,255,0.067)` : `#e8f1ff`,
-      // borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#b6c9e8', // '#c1e4fe',
       borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
       sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
-      inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
       dangerColor: darkMode ? '#dc3c1e' : '#ee5951',
-      bgHover: darkMode ? '#343541' : '#f4f7ff', //#e3e7ed - left menu bg
+
+      inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
+      bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
       isDark: darkMode,
       leftMenuWidth: 280,
@@ -41,6 +40,7 @@ export const getThemeSettings = (darkMode) => {
       heightMd: 36,
       heightSm: 29,
       heightLg: 40,
+      ...StatusPathTheme(darkMode),
    };
    return {
       ...config,
@@ -52,7 +52,6 @@ export const getThemeSettings = (darkMode) => {
       fs5: '20px',
       fs6: '24px',
       xl: '30px',
-      oneLineText: '',
    };
 };
 
@@ -110,12 +109,6 @@ export const GlobalStyles = createGlobalStyle`
         animation:${animate} .6s ease;
     }
 
-    .ant-input, .ant-input-number{
-        padding: 8px 20px;
-        &:focus{
-            background: none;
-        }
-    }
     .padding_wrapper{
         padding:0px 25px;
     }
@@ -130,9 +123,6 @@ export const GlobalStyles = createGlobalStyle`
         max-width:100%;
         width:100%;
         line-height: normal;
-    }
-    .ant-input-affix-wrapper{
-        padding: 10px 20px;
     }
     div[class*="-MenuPortal"] {
         z-index: 9999 !important;
@@ -225,7 +215,7 @@ export const GlobalStyles = createGlobalStyle`
     .container{
         // padding-left: 15px;
         // padding-right: 15px;
-        max-width:1200px;
+        max-width:1300px;
         width:100%;
     }
 
@@ -244,16 +234,6 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
    
-    // .ant-table-content{
-    //     .ant-table-thead{
-    //         th{
-    //             font-weight:800 !important;
-    //         }
-    //     }
-    // }
-    // .ant-select{
-    //     width:100%;
-    // }
     .styled_select:not(.ant-select-customize-input) .ant-select-selector{
         border-radius: ${(props) => props.theme.halfBorderRadius};
         background-color:${(props) => props.theme.boxBackground};
@@ -265,3 +245,52 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
 `;
+
+export const StatusPathTheme = (darkMode) => {
+   return {
+      bg: darkMode ? '#343541' : '#E9ECEFA6',
+      //   nodeBorder: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
+      nodeBorder: darkMode ? '#888' : '#222',
+      //   nodeBg: darkMode ? '#334155' : '#f4f7ff',
+      nodeBg: darkMode ? '#1e293b' : '#fff',
+
+      primary: darkMode ? '#0f62e6' : '#0f62e6',
+      nodeColor: darkMode ? '#F1F5F9' : '#162d3d',
+      controlsBg: darkMode ? '#555' : '#fefefe',
+      controlsBgHover: darkMode ? '#676768' : '#eee',
+      controlsColor: darkMode ? '#dddddd' : '#222',
+      controlsBorder: darkMode ? '#676768' : '#ddd',
+   };
+};
+
+// export const lightTheme = {
+//    bg: '#fff',
+//    primary: '#ff0072',
+
+//    nodeBg: '#f2f2f5',
+//    nodeColor: '#222',
+//    nodeBorder: '#222',
+
+//    minimapMaskBg: '#f2f2f5',
+
+//    controlsBg: '#fefefe',
+//    controlsBgHover: '#eee',
+//    controlsColor: '#222',
+//    controlsBorder: '#ddd',
+// };
+
+// export const darkTheme = {
+//    bg: '#000',
+//    primary: '#ff0072',
+
+//    nodeBg: '#343435',
+//    nodeColor: '#f9f9f9',
+//    nodeBorder: '#888',
+
+//    minimapMaskBg: '#343435',
+
+//    controlsBg: '#555',
+//    controlsBgHover: '#676768',
+//    controlsColor: '#dddddd',
+//    controlsBorder: '#676768',
+// };

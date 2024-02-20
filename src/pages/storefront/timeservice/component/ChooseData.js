@@ -1,13 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, SelectInput, Table } from 'components/custom';
-import { holder } from 'pages/storefront/products';
-import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useState } from 'react';
+import { Checkbox } from 'components/custom';
+import React from 'react';
 import { useController } from 'react-hook-form';
-import { styled } from 'styled-components';
-import { initialAction } from 'utils/config/enums';
-import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
+import styled from 'styled-components';
 
 const ChooseData = ({ control, name, optionsData, title, padding }) => {
    const { field } = useController({ control, name });
@@ -89,18 +83,3 @@ const StyledSelect = styled.div`
       justify-content: space-between;
    }
 `;
-// const StyledIndex = styled.div`
-//    font-weight: ${(props) => props.theme.fontSemiBold};
-//    color: ${(props) => props.theme.lightTextColor};
-// `;
-// const StyledImage = styled.div`
-//    display: grid;
-//    place-items: center;
-//    img {
-//       border-radius: ${(props) => props.theme.halfBorderRadius};
-//       width: 28px;
-//       height: 28px;
-//       overflow: hidden;
-//       object-fit: cover;
-//    }
-// `;

@@ -3,9 +3,6 @@ import DeleteContent from 'components/DeleteContent';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
-// import { qKey } from 'utils/config/queryKeys';
-// import request from 'utils/request';
-// import ChooseData from './ChooseData';
 import FooterActions from './FooterActions';
 import { v4 as uuidv4 } from 'uuid';
 const initial = {

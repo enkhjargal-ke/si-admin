@@ -1,8 +1,8 @@
 import { Button } from 'components/custom';
 import React, { useEffect, useState } from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
-const CollapseBox = ({ title, text, isCollapsed, isError, children, clearErrors, padding }) => {
+const CollapseBox = ({ title, text, isCollapsed, isError, children, clearErrors }) => {
    const [collapsed, setCollapsed] = useState(isCollapsed ?? false);
    useEffect(() => {
       if (isError) setCollapsed(isError);

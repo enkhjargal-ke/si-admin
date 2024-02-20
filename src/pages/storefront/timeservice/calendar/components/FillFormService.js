@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import { styled } from 'styled-components';
-import { TextInput, Button, Checkbox, SelectInput, DatePicker } from 'components/custom';
-import { Controller, useFieldArray } from 'react-hook-form';
+import styled from 'styled-components';
+import { TextInput, Checkbox, SelectInput, DatePicker } from 'components/custom';
+import { Controller } from 'react-hook-form';
 
 const FillFormService = ({ formdata, control, setValue }) => {
    useEffect(() => {

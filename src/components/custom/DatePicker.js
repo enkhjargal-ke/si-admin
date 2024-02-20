@@ -5,7 +5,7 @@ import { format, formatISO, parseISO } from 'date-fns';
 import { Popover } from '.';
 import styled from 'styled-components';
 import { Date, RightArrow } from './assets/svgs';
-import { Label, ErrorMessage } from 'components/custom';
+import { Label, TextInput } from 'components/custom';
 import 'react-day-picker/dist/style.css';
 import { Controller } from 'react-hook-form';
 import { TextInputStyle } from './TextInput';
@@ -22,24 +22,23 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                name={props.name}
                rules={props.rules}
                render={({ field, fieldState }) => {
-                  delete field.ref;
                   return (
                      <Popover
                         sideOffset={10}
                         open={isOpen}
                         onOpenChange={setIsOpen}
-                        content={<DateContent {...field} setIsOpen={setIsOpen} />}
+                        content={<DateContent {...field} onChange={(event) => field.onChange(event)} setIsOpen={setIsOpen} />}
                      >
-                        <StyledTrigger
-                           width={width}
-                           type="button"
-                           active={field?.value ? format(field?.value, 'yyyy-MM-dd') : undefined}
+                        <TextInput
                            error={fieldState?.error}
-                        >
-                           <span className="holder">{field?.value ? format(field?.value, 'yyyy-MM-dd', { locale: mn }) : `Сонгох`}</span>{' '}
-                           <Date />
-                           <ErrorMessage error={fieldState?.error} />
-                        </StyledTrigger>
+                           onlyInp
+                           name={field.name}
+                           ref={field.ref}
+                           value={field?.value ? format(field?.value, 'yyyy-MM-dd') : ''}
+                           onChange={() => setIsOpen(true)}
+                           addonAfter={<Date />}
+                           placeholder={field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}
+                        />
                      </Popover>
                   );
                }}
@@ -57,17 +56,16 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   />
                }
             >
-               <StyledTrigger
+               <TextInput
                   width={width}
-                  type="button"
-                  active={props?.value ? format(props?.value, 'yyyy-MM-dd') : undefined}
                   error={props?.error}
-               >
-                  <span className="holder">{props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}</span>
-                  {/* <input value={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`} /> */}
-                  <Date />
-                  <ErrorMessage error={props?.error} />
-               </StyledTrigger>
+                  onlyInp
+                  name={props.name}
+                  value={props?.value ? format(props?.value, 'yyyy-MM-dd') : ''}
+                  onChange={() => setIsOpen(true)}
+                  addonAfter={<Date />}
+                  placeholder={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}
+               />
             </Popover>
          )}
       </TextInputStyle>
@@ -80,42 +78,46 @@ export default DatePicker;
 //    font-size: ${(props) => props.theme.fs2};
 // `;
 
-const StyledTrigger = styled.button`
-   position: relative;
-   background-color: ${(props) => props.theme.boxBackground};
-   padding: 0px 14px;
-   height: 36px;
-   border: 1px solid ${(props) => props.theme.borderColor};
-   border-radius: ${(props) => props.theme.halfBorderRadius};
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   gap: 10px;
-   .holder {
-      color: ${(props) => props.theme.lightTextColor};
-      opacity: 0.7;
-   }
-   width: ${(props) => props.width ?? `220px`};
-   ${(props) => (props.error ? `border: 1px solid ${props.theme.dangerColor} !important;` : ``)}
-   ${(props) =>
-      props.active
-         ? `
-         .holder{
-            color: ${props.theme.textColor};
-            font-weight: ${props.theme.fontSemiBold};
-            opacity: 1;
-         }
+// const StyledTriggerInput = styled.div`
+
+// `
+
+// const StyledTrigger = styled.button`
+//    position: relative;
+//    background-color: ${(props) => props.theme.boxBackground};
+//    padding: 0px 14px;
+//    height: 36px;
+//    border: 1px solid ${(props) => props.theme.borderColor};
+//    border-radius: ${(props) => props.theme.halfBorderRadius};
+//    display: flex;
+//    align-items: center;
+//    justify-content: space-between;
+//    gap: 10px;
+//    .holder {
+//       color: ${(props) => props.theme.lightTextColor};
+//       opacity: 0.7;
+//    }
+//    width: ${(props) => props.width ?? `220px`};
+//    ${(props) => (props.error ? `border: 1px solid ${props.theme.dangerColor} !important;` : ``)}
+//    ${(props) =>
+//       props.active
+//          ? `
+//          .holder{
+//             color: ${props.theme.textColor};
+//             font-weight: ${props.theme.fontSemiBold};
+//             opacity: 1;
+//          }
    
-   `
-         : ``}
-   svg {
-      color: ${(props) => props.theme.mainColor};
-   }
-   &:hover {
-      background-color: ${(props) => props.theme.lightMainColor};
-      color: ${(props) => props.theme.textColor};
-   }
-`;
+//    `
+//          : ``}
+//    svg {
+//       color: ${(props) => props.theme.mainColor};
+//    }
+//    &:hover {
+//       background-color: ${(props) => props.theme.lightMainColor};
+//       color: ${(props) => props.theme.textColor};
+//    }
+// `;
 
 // const NU_LOCALE = 'ar-u-nu-arab';
 

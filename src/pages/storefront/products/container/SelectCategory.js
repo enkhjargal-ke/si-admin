@@ -5,9 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import Label from '../component/Label';
+import { WrapperBox } from 'utils/elements/Styles';
 import { StyledTrigger, StyledSelect } from '../component/Styles';
-// import { IoAdd, IoCloseOutline } from 'react-icons/io5';
-// import { SlArrowRight } from "react-icons/sl";
 import CategoryAction from '../category/CategoryAction';
 import { useController } from 'react-hook-form';
 import { SlArrowDown } from 'react-icons/sl';
@@ -16,6 +15,9 @@ import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { ParentPath } from '../category/CategoryAction';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { EmptySm } from 'components/EmptyState';
+// import { CardTitle } from '../ProductAction';
+// import { IoAdd, IoCloseOutline } from 'react-icons/io5';
+// import { SlArrowRight } from "react-icons/sl";
 // const initial = { isOpen: false, value: '' };
 
 const SelectCategory = ({ name, control, isUpdate }) => {
@@ -23,14 +25,14 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    const [select, setSelect] = useState(initialAction);
    const [headNav, setHeadNav] = useState({ id: '0' });
    const [popover, setPopover] = useState(false);
-
-   const [initial, setInitial] = useState(false);
+   // const [initial, setInitial] = useState(false);
 
    const {
       field,
       fieldState: { error },
    } = useController({ name, control, rules: { required: 'Ангилалаа сонгоно уу' } });
 
+   // hamgiin deed taliig ni avahdaa l ashiglana
    const { data, isSuccess, isLoading, isRefetching } = useQuery({
       enabled: headNav?.id === '0',
       queryKey: [`${qKey.category}/search`],
@@ -64,10 +66,18 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    });
 
    const renderData = useMemo(() => {
-      function cn(key) {
+      function cn(key, parentId) {
+         let filtered = dataOne?._source?.children?.categories_by_depth?.buckets?.find((item) => item.key === key)?.categories_by_parent?.buckets
+
+         if (parentId) {
+            // zowhon nested childrens iin toog avahiin tuld ashiglaj baigaa
+            filtered = filtered?.find(item => item.key === parentId)
+         }else{
+            filtered = filtered?.at(0)
+         }
+
          return (
-            dataOne?._source?.children?.categories_by_depth?.buckets?.find((item) => item.key === key)?.categories_by_parent?.buckets?.at(0)
-               ?.categories?.hits?.hits ?? []
+            filtered?.categories?.hits?.hits ?? []
          );
       }
 
@@ -77,11 +87,12 @@ const SelectCategory = ({ name, control, isUpdate }) => {
          temparr =
             cn(1)?.map((item) => {
                let child = [];
-               cn(2)?.forEach((element) => {
+               cn(2, item._id)?.forEach((element) => {
                   if (element._source.parentId === item._id) {
                      child.push(element);
                   }
                });
+
                return { ...item, _source: { ...item._source, children: { data: child } } };
             }) ?? [];
       }
@@ -89,18 +100,19 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       if (dataOne?._source?.depth === 1) {
          temparr = cn(2);
       }
-      if (isSuccess && successOfOne) {
-         setInitial(true);
-      }
+
+      // if (isSuccess && successOfOne) {
+      //    setInitial(true);
+      // }
 
       return headNav?.id !== '0' ? temparr ?? [] : data?.data ?? [];
    }, [isSuccess, isRefetching, successOfOne]);
-   // isRefetching - zowhon category deer eniig sonsoj jagsaalta shinechilj baigaa
 
-   const selectedVal = useMemo(() => {
-      const value = renderData.find((item) => item._id === field.value)?._source?.name;
-      return value;
-   }, [field.value, initial]);
+   //zarim ued set hiihguin ulmaas shuud ashiglav find iig
+   // const selectedVal = useMemo(() => {
+   //    const value = renderData.find((item) => item._id === field.value)?._source?.name;
+   //    return value;
+   // }, [field.value, initial]);
 
    useQuery({
       enabled: isUpdate && Boolean(field.value),
@@ -115,10 +127,20 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       },
    });
 
+   const catPats = useMemo(() => {
+      return {
+         headNav: [...(dataOne?._source?.parents ?? []), dataOne?._source?.name] ?? [],
+         parentCat: renderData.find((item) => item?._id === field.value)?._source,
+      };
+   }, [field.value, dataOne]);
+
    // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
       <StyledSelectSearch>
          <Label title="Ангилал" required />
+
+         <div className="custom_path">{!!field.value && headNav?.id !== '0' && <ParentPath {...catPats} />}</div>
+
          <Popover
             open={popover}
             onOpenChange={setPopover}
@@ -165,11 +187,14 @@ const SelectCategory = ({ name, control, isUpdate }) => {
             }
          >
             <StyledTrigger witherror={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
-               <span className={`text ${field.value ? `` : `holder`}`}>{field.value ? selectedVal : `Ангилал сонгох..`}</span>
+               <span className={`text ${field.value ? `` : `holder`}`}>
+                  {field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
+               </span>
                <SlArrowDown />
             </StyledTrigger>
          </Popover>
          <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Ангилал нэмэх" />
+
          <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
             <CategoryAction {...{ setSelect, select }} />
          </Dialog>
@@ -179,10 +204,28 @@ const SelectCategory = ({ name, control, isUpdate }) => {
 
 export default SelectCategory;
 
-const StyledSelectSearch = styled.div`
+const StyledSelectSearch = styled(WrapperBox)`
    padding: 25px;
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 15px;
+   .custom_path {
+      opacity:0.7;
+      user-select:none;
+      .path_header {
+         padding:0px;
+         padding-top: 6px;
+         margin-bottom: 10px;
+         border-bottom: 0px;
+         gap:5px;
+         .list_item {
+            font-size:11px;
+            cursor:initial;
+            &:hover {
+               color: ${(props) => props.theme.lightTextColor};
+            }
+         }
+      }
+   }
    .select_input {
       margin-bottom: 10px;
       height: 38px;

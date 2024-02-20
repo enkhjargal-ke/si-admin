@@ -11,7 +11,7 @@ import { CiTrash } from 'react-icons/ci';
 import { GoArrowLeft } from 'react-icons/go';
 import { TfiCheck } from 'react-icons/tfi';
 import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import { WrapperBox } from 'utils/elements/Styles';
 import request, { useReFetch } from 'utils/request';
@@ -46,7 +46,7 @@ const Action = () => {
       onError: () => navigate(`/webspaces/${storeid}/timeservice/staff`),
    });
 
-   const { isLoading: isLoadingBranch, data: branchData } = useQuery({
+   const { data: branchData } = useQuery({
       queryKey: [qKey.branch],
       queryFn: () =>
          request({
@@ -74,7 +74,6 @@ const Action = () => {
       },
    });
    const onSubmit = (data) => {
-      console.log(data);
       mutate({ data: data, method: isNew ? `post` : `put` });
    };
    return (
@@ -124,9 +123,6 @@ const Action = () => {
                         control={control}
                         rules={{ required: false }}
                         render={({ field }) => {
-                           {
-                              console.log(field);
-                           }
                            return (
                               <MediaInp
                                  label="Зураг"

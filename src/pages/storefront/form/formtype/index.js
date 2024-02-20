@@ -292,6 +292,7 @@ const Forms = () => {
                                        )}
                                     </div>
                                  </div>
+
                                  <div className="content_body">
                                     {findedCol.group === 'select' ? (
                                        <StyledSelectBody>
@@ -363,6 +364,8 @@ const Forms = () => {
                                        </StyledContent>
                                     )}
                                  </div>
+
+                                 
                                  {item.focus && (
                                     <div className="content_footer">
                                        {/* <Tooltip title="Хуулах"> */}

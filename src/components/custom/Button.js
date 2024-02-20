@@ -85,12 +85,10 @@ const ButtonStyle = styled.div`
       background-color: ${(props) => props.theme.boxBackground};
       letter-spacing: 0.4px;
       height: 34px;
-
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
       max-width: 100%;
-
       &:hover {
          opacity: 0.8;
          background-color: ${(props) => props.theme.bgHover};
@@ -156,8 +154,8 @@ const ButtonStyle = styled.div`
       font-size: 11px;
       height: 27px;
       svg {
-         width: 15px;
-         height: 15px;
+         width: 14px;
+         height: 14px;
          font-size: 13px;
       }
    }

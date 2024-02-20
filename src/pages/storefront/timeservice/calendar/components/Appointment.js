@@ -1,8 +1,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button, Checkbox, SelectInput, Table, TextInput } from 'components/custom';
 import React, { useEffect, useState } from 'react';
-import { useFieldArray, useForm } from 'react-hook-form';
-import { styled } from 'styled-components';
+import { useForm } from 'react-hook-form';
+import styled from 'styled-components';
 import { CommaPrice } from 'utils/CellRenders';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
@@ -26,7 +26,6 @@ const initial = {
 };
 const Appointment = ({ selected, handle, filter }) => {
    const [slotData, setSlotData] = useState(selected);
-   console.log(filter);
    const { handleSubmit, control, watch, setValue } = useForm({
       defaultValues: {
          ...initial,
@@ -67,7 +66,7 @@ const Appointment = ({ selected, handle, filter }) => {
          }),
    });
 
-   const { isLoading: isLoadingSlot } = useQuery({
+   useQuery({
       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/${book?.slot_id}`],
       queryFn: () =>
          request({
@@ -104,7 +103,6 @@ const Appointment = ({ selected, handle, filter }) => {
    const submit = (data) => {
       mutate(data);
    };
-   console.log(slotData?.service_data);
    return (
       <StyledContainer onSubmit={handleSubmit(submit)}>
          <div className="box">
@@ -214,7 +212,7 @@ const Appointment = ({ selected, handle, filter }) => {
                <div className="title">
                   <span>Үйлчилгээний төрөл сонгох</span>
                </div>
-               <SelectOptions control={control} name="service_option" data={slotData?.service_data?.service_options} setValue={setValue} />
+               <SelectOptions control={control} name="service_option" data={slotData?.service_data?.service_options} />
                {/* <FillFormService
                   setValue={setValue}
                   control={control}
@@ -272,7 +270,7 @@ const columnDef = [
       accessorKey: 'check',
       size: 30,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
+      cell: ({ row }) => {
          return (
             <StyledCheck>
                <Checkbox
@@ -301,7 +299,7 @@ const columnDef = [
       accessorKey: 'count',
       size: 50,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          //  if (row.original?.rowAction) {
          //     return (
          //        <StyledPrice>

@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo } from 'react';
-import { styled } from 'styled-components';
+import React from 'react';
+import styled from 'styled-components';
 import { GrLinkPrevious, GrLinkNext } from 'react-icons/gr';
 import { Button, SelectInput } from 'components/custom';
 const CalendarToolbar = ({ label, view, views, onNavigate, setView }) => {

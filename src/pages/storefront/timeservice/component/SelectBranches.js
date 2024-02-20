@@ -1,15 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, SelectInput, Table } from 'components/custom';
+import { Checkbox, Dialog, Table } from 'components/custom';
 import { holder } from 'pages/storefront/products';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useController } from 'react-hook-form';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const SelectBranches = ({ control, name, roomname, multiple, padding }) => {
+const SelectBranches = ({ control, name, multiple, padding }) => {
    const [selectData, setSelectData] = useState(initialAction);
    const { field } = useController({ control: control, name: name });
 

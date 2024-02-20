@@ -1,19 +1,19 @@
 import React, { useEffect } from 'react';
-import { slugify } from 'utils/Slugify';
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify';
 import { useForm } from 'react-hook-form';
-import request, { useReFetch } from 'utils/request';
+import request from 'utils/request';
 import { useMutation } from '@tanstack/react-query';
 import { TextInput, Button, TagActive } from 'components/custom';
 import { actionTypes } from 'utils/config/enums';
 import styled from 'styled-components';
 import ImagesAction from '../container/ImagesAction';
-import { qKey } from 'utils/config/queryKeys';
 import DeleteContent from 'components/DeleteContent';
+// import SetErrorToInput from 'utils/setErroToInput';
 
 const initial = { name: '', slug: '', image: '', images: [], icon: '' };
 
-const Action = ({ selected, handle }) => {
-   const { handleSubmit, control, watch, setValue, reset } = useForm({ defaultValues: initial });
+const Action = ({ selected, handle, refetch }) => {
+   const { handleSubmit, control, watch, setValue, reset } = useForm({ mode: "onChange", defaultValues: initial });
    const brand = watch();
 
    useEffect(() => {
@@ -28,10 +28,12 @@ const Action = ({ selected, handle }) => {
             mainUrl: window.urls.product,
             url: `brand${selected.data?.id ? `/${selected.data?.id}` : ``}`,
             method: actionTypes[selected.type]?.method,
+            successAlert: true,
             body: body,
          }),
+      // onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
-         useReFetch(qKey.brand);
+         refetch?.();
          handle(false, handle.type);
       },
    });
@@ -52,15 +54,31 @@ const Action = ({ selected, handle }) => {
             rules={{ required: 'Брэндийн нэр ээ оруулна уу' }}
             name="name"
             control={control}
-            onChange={(value) => setValue('slug', slugify(value))}
+            onChange={(value) => {
+               setValue('slug', slugify(value))
+               if (selected.type !== 'add') {
+                  setValue('slug', slugify(value));
+               }
+            }}
             placeholder="Брэндийн нэр"
             label="Брэндийн нэр"
+         />
+
+         <TextInput
+            control={control}
+            name="slug"
+            disabled={selected.type !== 'add'}
+            rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+            label="Холбоос (slug):"
+            placeholder="Slug"
+            tooltipStyle="max-width:100%; padding:5px;"
+            tooltip={<SlugOnContent route="brands" slug={brand.slug} />}
          />
 
          <div className="slugify">
             <span className="text_value">
                Холбоос (slug):{' '}
-               <TagActive className="custom" isActive={brand.slug}>
+               <TagActive className="custom" >
                   {brand.slug}
                </TagActive>
             </span>

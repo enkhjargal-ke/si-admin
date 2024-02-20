@@ -1,10 +1,10 @@
-import { Button, Dialog, Popover, SelectInput, Table, TextInput } from 'components/custom';
+import { Button, Dialog, SelectInput, Table, TextInput } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useState } from 'react';
-import { Controller, useController, useFieldArray, useForm } from 'react-hook-form';
+import React, { useState } from 'react';
+import { useController, useFieldArray, useForm } from 'react-hook-form';
 import { GoArrowLeft, GoTrash } from 'react-icons/go';
-import { MdCheck, MdClose, MdDone, MdEdit } from 'react-icons/md';
-import { styled } from 'styled-components';
+import { MdCheck, MdEdit } from 'react-icons/md';
+import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 
 const initial = {
@@ -46,7 +46,7 @@ const SelectPrice = ({ control, data }) => {
       field.onChange(data);
       setSelectData({ isOpen: false });
    };
-   const rowAction = (name, condition, rowIndex) => {
+   const rowAction = (name, condition) => {
       if (name === 'action' && condition === 'edit') {
          setSelectData({ isOpen: true });
       }
@@ -104,7 +104,7 @@ const SelectPrice = ({ control, data }) => {
 
 export default SelectPrice;
 const SelectOption = ({ data, setSelectData, handleData }) => {
-   const { handleSubmit, control, reset, watch, setValue: setValueOptions } = useForm({ defaultValues: data ?? initialOption });
+   const { handleSubmit, control } = useForm({ defaultValues: data ?? initialOption });
    const { fields: priceOptionsFields, append, remove, update } = useFieldArray({ control, name: 'price_options' });
    const rowAction = (name, condition, rowIndex) => {
       if (name === 'action' && condition === 'remove') {
@@ -261,7 +261,7 @@ const columnDef = [
       accessorKey: 'action',
       size: 60,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
+      cell: ({ row }) => {
          return (
             <StyledAction>
                {row.original.show ? (

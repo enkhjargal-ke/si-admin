@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 import Header from 'components/layouts/Header';
-import request, { queryData } from 'utils/request';
-import { qKey } from 'utils/config/queryKeys';
+import request from 'utils/request';
+// import { qKey } from 'utils/config/queryKeys';
 import { Skeleton } from 'components/custom';
 import { initial } from 'pages/storefront/content/collectiondata';
 import EmptyState from 'components/EmptyState';
@@ -16,12 +16,12 @@ import { Empty } from 'components/svgs/advanced';
 import { ttypes, addType, _blank } from 'pages/storefront/content/components/assets/CD';
 
 const CollectionContent = ({ translateid }) => {
-   const collectiontype = queryData(qKey.ct);
    const [search] = useCustomSearchParams();
    const [autoLoading, setAutoLoading] = useState(false);
    const [defData, setDefData] = useState([]);
    const { data } = useGetCT({ qId: search.id });
-   const ctdata = collectiontype?.find?.((item) => item?._id === search.id);
+   // const collectiontype = queryData(qKey.ct);
+   // const ctdata = collectiontype?.find?.((item) => item?._id === search.id);
 
    const { mutate } = useMutation({
       mutationFn: (body) =>
@@ -53,15 +53,27 @@ const CollectionContent = ({ translateid }) => {
       const newdata = data
          ?.filter((el) => ttypes.includes(el.type))
          ?.map((item) => {
-            const secl = item.value?.[bfields.tr]?.[search.secLang]?.[item.type]
+            const secl = item.value?.[bfields.tr]?.[search.secLang]?.[item.type];
             return {
                ...item,
-               [`${item.key}_${search.secLang}`]:  secl ? secl : item.type === "media" ? item.value[item.type] : null,
+               [`${item.key}_${search.secLang}`]: secl ? secl : item.type === 'media' ? item.value[item.type] : null,
                [item.key]: item.value[item.type],
-            }
+            };
          });
-         return newdata
+      return newdata;
    }
+
+   const { data: ctdata, isLoading: ctLoading } = useQuery({
+      enabled: !!search.id,
+      queryKey: [`${translateid}`, search.id],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/collection/ct/getCt`,
+            method: 'post',
+            body: { _id: search.id },
+         }),
+   });
 
    const { isLoading } = useQuery({
       enabled: !!search.id,
@@ -71,7 +83,7 @@ const CollectionContent = ({ translateid }) => {
             mainUrl: window.urls.mainservice,
             url: `/collection/cd/listCd`,
             method: 'post',
-            body: { ctId: search.id, ...{ ...initial, pagination: { number:1, size: 100 } } },
+            body: { ctId: search.id, ...{ ...initial, pagination: { number: 1, size: 100 } } },
          }),
       onSuccess: (resdata) => {
          setDefData(
@@ -147,19 +159,27 @@ const CollectionContent = ({ translateid }) => {
 
    return (
       <StyledContainer>
-         <Header className="header_v2" title={ctdata?._source?.name ?? 'Орчуулга'} />
+         <Header className="header_v2" title={ctdata?._source?.name ?? 'Орчуулга'} initialLoad={ctLoading} />
          {!isLoading && defData?.length === 0 ? (
             <EmptyState icon={<Empty />} title={`Орчуулах контент байхгүй байна`} />
          ) : isLoading ? (
             <Skeleton height="220px" />
          ) : (
             defData.map((item, ind) => {
+               if (item.data?.length === 0) return;
                return (
-                  <WrapperBox key={ind} padding="0px" margin={`${ind > 0 ? `28` : `0`}px 0px 0px 0px`} className="content_wrapper">
-                     {/* <div className="title">{ind + 1}</div> */}
+                  <WrapperBox
+                     key={ind}
+                     padding="0px"
+                     margin={`${ind === 0 ? `28` : ``}px 0px 0px 0px`}
+                     // className="content_wrapper"
+                     // margin={`${ind > 0 ? `28` : `0`}px 0px 0px 0px`}
+                     className={`content_wrapper none-${ind === 0 ? `bottom` : `top`}`}
+                  >
+                     <div className="title">{ind + 1}.</div>
                      <div className="table_parent">
                         <table>
-                           <TableHeader />
+                           <TableHeader blank={ind !== 0} />
                            <tbody>
                               {item.data.map((element, index) => {
                                  // const seclangValue = element?.value?.[bfields?.tr]?.[search.secLang]?.[element.type];

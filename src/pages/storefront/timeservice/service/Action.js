@@ -1,23 +1,21 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Sticky from 'components/custom/utils/Sticky';
 import Header from 'components/layouts/Header';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import RouteHeader from 'components/RouteHeader';
-import { Button, SelectInput, TextInput } from 'components/custom';
+import { Button, Dialog, SelectInput, TextInput } from 'components/custom';
 import { CiTrash } from 'react-icons/ci';
 import { TfiCheck } from 'react-icons/tfi';
 import { GoArrowLeft } from 'react-icons/go';
 import SelectForm from '../component/SelectForm';
 import { WrapperBox } from 'utils/elements/Styles';
 import CollapseBox from '../component/CollapseBox';
-import ServiceType from '../component/ServiceType';
 import ImagesAction from 'pages/storefront/products/container/ImagesAction';
-import SelectData from '../component/SelectData';
 import SelectBranches from '../component/SelectBranches';
 import SelectRooms from '../component/SelectRooms';
 import SelectStaffs from '../component/SelectStaffs';
@@ -76,10 +74,10 @@ const bookingRequestOptions = Object.freeze([
    { value: 'auto', label: 'auto' },
    { value: 'manual', label: 'manual' },
 ]);
-const slotTimeTypeOptions = Object.freeze([
-   { value: 'based_duration', label: 'based_duration' },
-   { value: 'custom_interval', label: 'custom_interval' },
-]);
+// const slotTimeTypeOptions = Object.freeze([
+//    { value: 'based_duration', label: 'based_duration' },
+//    { value: 'custom_interval', label: 'custom_interval' },
+// ]);
 const durationMeasureOptions = Object.freeze([
    { value: 'min', label: 'min' },
    { value: 'hour', label: 'hour' },
@@ -106,9 +104,8 @@ const Action = () => {
       reset,
       watch,
       setValue,
-      setError,
       clearErrors,
-      formState: { isDirty, errors },
+      formState: { errors },
    } = useForm({ defaultValues: initial });
    const service = watch();
    const { isFetching } = useQuery({
@@ -308,6 +305,9 @@ const Action = () => {
                )}
             </div>
          </div>
+         <Dialog open={confirm} onCancel={() => setConfirm(false)}>
+            {/* <DeleteContent isLoading={isLoading} modal={setConfirm} handle={() => mutate({ method: 'delete' })} /> */}
+         </Dialog>
       </StyledServiceAction>
    );
 };

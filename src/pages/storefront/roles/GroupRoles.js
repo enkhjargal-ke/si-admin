@@ -1,14 +1,14 @@
 import React from 'react';
 import { Checkbox } from 'components/custom';
 import styled from 'styled-components';
-import Accordning from 'components/custom/Accordning';
+import { Accordian } from 'components/custom';
 
 const GroupRoles = ({ data = [], setValue, selected = [] }) => {
    let group = Object.groupBy(data, ({ group }) => group);
 
    return (
       <Container>
-         <Accordning
+         <Accordian
             defaultValue={0}
             opions={Object.keys(group)?.map((element) => ({
                title: element,

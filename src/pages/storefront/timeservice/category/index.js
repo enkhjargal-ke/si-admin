@@ -12,7 +12,6 @@ import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import CategoryAction from './Action';
-import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 
 const Category = ({ name }) => {
    const [select, setSelect] = useState(initialAction);

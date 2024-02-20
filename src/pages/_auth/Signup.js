@@ -9,7 +9,7 @@ import messageAlert from 'utils/MessageAlert';
 import { useNavigate } from 'react-router-dom';
 import Confirm from './Confirm';
 import styled from 'styled-components';
-import { validEmail, validPhoneNum } from 'utils/setErroToInput';
+import { validEmail, validPhoneNum, validPassword } from 'utils/setErroToInput';
 import axios from 'axios';
 import { confirmHandle } from './Signin';
 
@@ -115,10 +115,7 @@ const Signup = () => {
                         control={control}
                         name="password"
                         type="password"
-                        rules={{
-                           required: true,
-                           pattern: { value: /^(?=.{6,}$).*/, message: '6 ба түүнээс дээш урттай байх ёстой' },
-                        }}
+                        rules={validPassword}
                         placeholder="Нууц үг"
                      />
 
@@ -127,7 +124,7 @@ const Signup = () => {
                         name="passwordrepeat"
                         type="password"
                         rules={{
-                           required: 'Нууц үгээ давтаж оруулна уу',
+                           ...validPassword,
                            validate: (value, { password }) => (value !== password ? 'Нууц үг адил биш байна' : null),
                         }}
                         placeholder="Нууц үг давтах"

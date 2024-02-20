@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { Checkbox } from 'components/custom';
 import Accordning from 'components/custom/Accordning';
-import React, { useState } from 'react';
-import { styled } from 'styled-components';
+import React from 'react';
+import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
 const Services = ({ serviceIds = [], serviceId = '', onChange, ...props }) => {
-   const { data = [], isLoading } = useQuery({
+   const { data = [] } = useQuery({
       queryKey: [`${qKey.service}/search`],
       queryFn: () =>
          request({
@@ -20,7 +20,6 @@ const Services = ({ serviceIds = [], serviceId = '', onChange, ...props }) => {
             // },
          }),
    });
-   console.log(data);
    return (
       <StyledServices>
          <Accordning

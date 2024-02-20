@@ -20,10 +20,10 @@ const LangActions = ({ langlist, onChange, foundLang, setSearch, withAction, ref
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) => request({ url: `web/language/${foundLang.key}`, method: 'delete', body: body, successAlert: true }),
       onSuccess: () => {
-         useReFetch(qKey.web, storeid)
+         useReFetch(qKey.web, storeid);
          setActionPop({ isOpen: false, delete: false });
          setSearch({});
-         refetch()
+         refetch();
       },
    });
 
@@ -38,7 +38,15 @@ const LangActions = ({ langlist, onChange, foundLang, setSearch, withAction, ref
             <Popover
                open={open}
                onOpenChange={setOpen}
-               content={<PopoverContent options={langlist?.languages} foundLang={foundLang} onChange={onChange} setOpen={setOpen} />}
+               content={
+                  <PopoverContent
+                     options={langlist?.languages}
+                     foundLang={foundLang}
+                     onChange={onChange}
+                     setSearch={setSearch}
+                     setOpen={setOpen}
+                  />
+               }
             >
                <div className="select_lang">
                   <img src={foundLang?.img} alt="zurag" />
@@ -50,7 +58,7 @@ const LangActions = ({ langlist, onChange, foundLang, setSearch, withAction, ref
       );
    }
 
-   if(!withAction) return <SelectAction />
+   if (!withAction) return <SelectAction />;
 
    return (
       <WrapperBox padding="20px 25px">
@@ -112,13 +120,13 @@ const StyledSelected = styled.div`
    }
 `;
 
-const PopoverContent = ({ options, foundLang, onChange, setOpen }) => {
+const PopoverContent = ({ options, foundLang, onChange, setOpen, setSearch }) => {
    return (
       <StyledContent>
          {options.map((item, ind) => {
             return (
                <div
-                  onClick={() => (onChange(item), setOpen(false))}
+                  onClick={() => (onChange(item), setSearch({ secLang: item.key }), setOpen(false))}
                   key={ind}
                   className={`items ${foundLang?.key === item.key ? `active` : ``}`}
                >
@@ -173,7 +181,7 @@ const LangAction = ({ foundLang, setActionPop }) => {
             <img src={foundLang?.img} alt="" />
             <div className="text">{foundLang?.name}</div>
          </div>
-         <Button onClick={() => setActionPop({ isOpen:false, delete: true })} icon={<AiOutlineDelete />} danger sizes="sm">
+         <Button onClick={() => setActionPop({ isOpen: false, delete: true })} icon={<AiOutlineDelete />} danger sizes="sm">
             Устгах
          </Button>
       </StyledDelete>

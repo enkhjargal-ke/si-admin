@@ -1,12 +1,11 @@
 import { Checkbox } from 'components/custom';
 import React from 'react';
 import { useController } from 'react-hook-form';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
-const SelectOptions = ({ control, name, setValue, data = [] }) => {
+const SelectOptions = ({ control, name, data = [] }) => {
    const { field } = useController({ control: control, name: name, defaultValue: [] });
    const levels = Object.groupBy(data, ({ level }) => level);
-   console.log(levels, field.value);
    return (
       <StyledOptions>
          {Object.keys(levels).map((item, index) =>
@@ -57,6 +56,3 @@ const StyledOptions = styled.div`
       gap: 10px;
    }
 `;
-const myCallback = ({ level, key }) => {
-   return level === 1 ? 'level1' : 'level';
-};

@@ -119,12 +119,6 @@ export const WrapperBox = styled.div`
    margin-bottom:20px;
    margin:${(props) => props.margin ?? `0px`};
    transition:all .3s ease;
-   .ant-table-row {
-      cursor: pointer;
-   }
-   .ant-table-column-sorter {
-      ${(props) => (props.custom_icon ? `display: none` : ``)};
-   }
    .no_padding{
       padding:10px !important;
    }
@@ -189,8 +183,7 @@ export const InputStyle = styled.div`
          color: ${(props) => props.theme.mainColor};
       }
    }
-   input,
-   .ant-input-number {
+   input {
       width: 100%;
       border-radius: ${(props) => props.theme.borderRadius};
       background: ${(props) => props.theme.inputBackground};
@@ -198,21 +191,6 @@ export const InputStyle = styled.div`
       &:focus {
          background: none;
       }
-      .ant-input-number-prefix {
-         color: ${(props) => props.theme.lightTextColor};
-         font-size: ${(props) => props.theme.fs4};
-         padding: 0px 2px;
-      }
-      input {
-         background: none;
-         &:focus {
-            background: none;
-         }
-      }
-   }
-
-   .ant-select {
-      width: 100%;
    }
 
    svg {
@@ -369,6 +347,15 @@ export const StyledContainer = styled.div`
             }
          }
       }
+   }
+   .none-top{
+      border-top-left-radius: 0px;
+      border-top-right-radius: 0px;
+      border-top: none;
+   }
+   .none-bottom{
+      border-bottom-left-radius: 0px;
+      border-bottom-right-radius: 0px;
    }
    .header_v2 {
       padding-top: 0px;

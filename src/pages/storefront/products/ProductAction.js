@@ -7,6 +7,7 @@ import request from 'utils/request';
 import messageAlert from 'utils/MessageAlert';
 import { CommaToPrice } from 'utils/CellRenders';
 import Brands from './container/Brands';
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify';
 import Sticky from 'components/custom/utils/Sticky';
 import { TfiCheck } from 'react-icons/tfi';
 import {
@@ -48,15 +49,19 @@ const initial = {
    properties: {},
    description: '', // required - iig avah
    taglist: [], // required - iig avah
+
    metaTitle: '',
    metaDescription: '',
    metaImage: '',
+
+   slug: '',
 };
 
 const ProductAction = () => {
    const { typeid, storeid } = useParams();
    const isUpdate = typeid !== 'new';
    const navigate = useNavigate();
+
    const {
       setValue,
       watch,
@@ -95,11 +100,11 @@ const ProductAction = () => {
 
    const onChange = (name, value) => {
       clearErrors();
-      if (name === 'description') {
-         setValue(name, value);
-         setValue('metaDescription', value);
-         return;
-      }
+      // if (name === 'description') {
+      //    setValue(name, value);
+      //    setValue('metaDescription', value);
+      //    return;
+      // }
       setValue(name, value);
    };
 
@@ -173,7 +178,12 @@ const ProductAction = () => {
                      <div className="row">
                         <TextInput
                            control={control}
-                           onChange={(value) => setValue('metaTitle', value)}
+                           onChange={(value) => {
+                              // setValue('metaTitle', value);
+                              if (!isUpdate) {
+                                 setValue('slug', slugify(value));
+                              }
+                           }}
                            name="name"
                            rules={{ required: 'Бүтээгдэхүүний нэр' }}
                            label="Бүтээгдэхүүний нэр"
@@ -182,16 +192,13 @@ const ProductAction = () => {
 
                         <TextInput
                            control={control}
-                           name="sku"
-                           rules={{ required: 'SKU - код оруулна уу' }}
-                           label="SKU"
-                           placeholder="SKU"
-                           // tooltip={
-                           //    <div>
-                           //       {' '}
-                           //       <img src="/images/ribbon.png" alt="place" />{' '}
-                           //    </div>
-                           // }
+                           disabled={isUpdate}
+                           name="slug"
+                           rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+                           label="Slug"
+                           placeholder="Slug"
+                           tooltipStyle="max-width:100%; padding:0px; overflow:hidden;"
+                           tooltip={<SlugOnContent route="product" slug={product.slug} />}
                         />
                      </div>
                      <MainDescription value={product?.description} onChange={onChange} isLoading={isFetching} />
@@ -277,13 +284,15 @@ const ProductAction = () => {
 
                <WrapperBox padding="0px" className="wrap_box">
                   <div className="wrappers">
-                     <SEO product={product} />
+                     <SEO product={product} setValue={setValue} />
                   </div>
                </WrapperBox>
             </div>
 
             <div className="right_sector">
                <WrapperBox padding="25px">
+                  <TextInput control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
+
                   <Checkbox
                      onChange={(e) => setValue('isPublished', e)}
                      checked={product.isPublished}
@@ -292,9 +301,9 @@ const ProductAction = () => {
                   />
                </WrapperBox>
 
+               <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
+
                <WrapperBox padding="0px">
-                  <CardTitle>Бүтээгдэхүүний бүрдэл</CardTitle>
-                  <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
                   <Brands {...{ setValue, product }} />
                   <TagList control={control} />
                </WrapperBox>
@@ -326,7 +335,7 @@ const StyledAction = styled.form`
          gap: ${(props) => props.theme.cardsGap}px;
          .row {
             display: grid;
-            grid-template-columns: 65% 1fr;
+            grid-template-columns: 60% 1fr;
             grid-gap: 25px;
          }
          .rowv2 {
