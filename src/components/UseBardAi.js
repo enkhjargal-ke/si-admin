@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { TextInput } from 'components/custom';
 import { WrapperBox } from 'utils/elements/Styles';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 async function autoTranslate(value) {
    // setAutoLoading(true);

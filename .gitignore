@@ -12,6 +12,7 @@
 # production
 /build
 /deployment/*
+/package-lock.json
 
 # misc
 .DS_Store

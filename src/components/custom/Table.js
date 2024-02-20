@@ -53,7 +53,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
             // pageCount: props.pagination?.total ?? -1,
             manualPagination: !!props.manualPagination,
             pageCount: Math.ceil(props.pagination?.total / props.pagination?.pageSize) ?? -1,
-            state: { pagination: pagState, sorting: props.sort },
+            state: { pagination: pagState, sorting: props.sort, rowSelection : props?.rowSelection ?? {} },
             onPaginationChange: props.setPagination,
             manualSorting: !!props.manualSorting,
             // enableMultiSort:true,
@@ -64,7 +64,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
          };
       }
       return {
-         state: { globalFilter },
+         state: { globalFilter ,rowSelection : props?.rowSelection ?? {}},
          getPaginationRowModel: getPaginationRowModel(),
          getSortedRowModel: getSortedRowModel(),
          onGlobalFilterChange: setGlobalFilter,
@@ -109,7 +109,9 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
       columns: column[!action && !additionalBtn ? `col` : `colwithaction`],
       getCoreRowModel: getCoreRowModel(),
       getFilteredRowModel: getFilteredRowModel(),
-      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize } },
+      enableRowSelection: true,
+      onRowSelectionChange: props?.setRowSelection,
+      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize }, rowSelection : props?.rowSelection ?? {}},
       ...tableType(!!props.manualPagination),
    });
 
@@ -256,7 +258,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                         return (
                            <tr
                               key={row.id}
-                              className={props.editable ? `` : `td_rows`}
+                              className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
                               // onClick={() => {
                               //    props?.rowClick?.(row.original);
                               // }}
@@ -448,7 +450,7 @@ const Container = styled.div`
       width: 100%;
       background-color: ${(props) => props.theme.boxBackground};
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      box-shadow: ${(props) => props.theme.sectionBorderColor} 0px 2px 4px;
+      ${props=>props.hidehead?``:`box-shadow: ${props.theme.sectionBorderColor} 0px 2px 4px;`}
       ${({ isscroll }) => (isscroll ? `overflow-x:auto;` : ``)}
       .header_parent {
          border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -535,6 +537,11 @@ const Container = styled.div`
                }
             }
             .td_rows {
+               * {
+                  transition:  max-height 0.3s, line-height 0.3s, padding 0.3s ;
+                  max-height:200px;
+                  line-height:100%;
+               }
                cursor: pointer;
                ${(props) => (props.hideth ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
                ${(props) => (props.hideth ? `border-left: 1px solid ${props.theme.sectionBorderColor};` : ``)}
@@ -550,6 +557,13 @@ const Container = styled.div`
                   .table_actions {
                      opacity: 1 !important;
                   }
+               }
+            }
+            .collapsed {
+               * {
+                  padding:0 !important;
+                  line-height: 0;
+                  max-height:0;
                }
             }
             td {
