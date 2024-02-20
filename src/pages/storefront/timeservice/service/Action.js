@@ -27,29 +27,39 @@ import SelectPrice from '../component/SelectPrice';
 import ServiceOptions from '../component/ServiceOptions';
 import WorkingHours from '../workschedule';
 const initial = {
-   name: 'dada',
+   name: '',
    category: [],
-   staffs: [],
+   staff_ids: [],
    branches: [],
    rooms: [],
    service_options: [],
-   booking_limit_type: 'unlimited',
+   booking_limit_type: 'limited',
    duration: 60,
    duration_measure: 'min',
    buffer_duration: 10,
    buffer_duration_measure: 'min',
+
+   //ustgah eseh
    // custom_interval_duration: 60,
    // interval_measure: 'min',
+
    image: '',
    images: [],
-   policy: {},
+   policy: {
+      name: '',
+      description: '',
+      terms_of_service: '',
+      must_check: false,
+      cancellation: '',
+      reschedule: '',
+   },
    booking_form: {
       name: '',
       description: '',
       fields: [],
    },
    price: {
-      price: 0,
+      price: 100,
       type: 'fixed',
       price_option_type: 'custom',
       price_option_label: '',
@@ -182,9 +192,6 @@ const Action = () => {
                <CollapseBox title="Booking limit type" text={service?.booking_limit_type}>
                   <ChooseData name="booking_limit_type" control={control} optionsData={limitTypeOptions} />
                </CollapseBox>
-               <CollapseBox title="Service Options" isCollapsed={true}>
-                  <ServiceOptions control={control} name="service_options" branches={service?.branches} rooms={service?.rooms} />
-               </CollapseBox>
                <CollapseBox title="Booking request" text={service?.booking_request}>
                   <ChooseData name="booking_request" control={control} optionsData={bookingRequestOptions} />
                </CollapseBox>
@@ -275,6 +282,9 @@ const Action = () => {
                   <SelectBranches control={control} multiple name="branches" padding={'24px'} />
                   <SelectRooms control={control} name="rooms" multiple branches={service?.branches} padding={'24px'} />
                </CollapseBox>
+               <CollapseBox title="Service Options" isCollapsed={true}>
+                  <ServiceOptions control={control} name="service_options" branches={service?.branches} rooms={service?.rooms} />
+               </CollapseBox>
                <CollapseBox title="Үнэ" isCollapsed={true} padding="24px">
                   <SelectPrice control={control} name="price" data={service?.price} />
                </CollapseBox>
@@ -287,6 +297,8 @@ const Action = () => {
                <CollapseBox title="Policy" isCollapsed={true} isError={Object.keys(errors).length !== 0} clearErrors={clearErrors}>
                   <SelectPolicy control={control} />
                </CollapseBox>
+            </div>
+            <div className="right_sector">
                {!isNew && (
                   <>
                      <WrapperBox padding="0px">
@@ -295,7 +307,6 @@ const Action = () => {
                   </>
                )}
             </div>
-            <div className="right_sector"></div>
          </div>
       </StyledServiceAction>
    );

@@ -8,10 +8,8 @@ import moment from 'moment';
 import { qKey } from 'utils/config/queryKeys';
 import Appointment from './Appointment';
 
-const SelectSlot = ({ selected, handle, refetch }) => {
+const SelectSlot = ({ selected, handle, refetch, filter }) => {
    const [appointment, setAppointment] = useState(false);
-
-   console.log(selected);
    const { mutate, isLoading } = useMutation({
       mutationFn: (type) =>
          request({
@@ -108,7 +106,7 @@ const SelectSlot = ({ selected, handle, refetch }) => {
             </div>
          </div>
          <Dialog padding="0px" depth={1} title="Цаг захиалах" width={500} open={appointment} onCancel={() => setAppointment(false)}>
-            <Appointment handle={setAppointment} selected={selected?.data} />
+            <Appointment filter={filter} handle={setAppointment} selected={selected?.data} />
          </Dialog>
       </StyledContent>
    );

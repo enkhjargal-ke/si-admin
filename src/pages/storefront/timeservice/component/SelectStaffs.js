@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Checkbox, Dialog, SelectInput, Table } from 'components/custom';
 import { holder } from 'pages/storefront/products';
-import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import React, { useEffect, useState } from 'react';
 import { useController } from 'react-hook-form';
 import { styled } from 'styled-components';
@@ -10,7 +9,7 @@ import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
 const SelectStaffs = ({ control, name }) => {
-   const { field } = useController({ control: control, name: name, defaultValue: [] });
+   const { field } = useController({ control: control, name: name });
    const { data, isLoading } = useQuery({
       queryKey: [`${qKey.staff}/search`],
       queryFn: () =>

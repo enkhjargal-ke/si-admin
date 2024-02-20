@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, SelectInput, Table, TextInput } from 'components/custom';
+import { Button, Checkbox, SelectInput, Table, TextInput } from 'components/custom';
 import React, { useEffect, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { styled } from 'styled-components';
@@ -21,12 +21,12 @@ const initial = {
    service_branch: '',
    service_room: '',
    slot_id: '',
-   price_options: [],
    service_option: [],
    booking_form_data: [],
 };
-const Appointment = ({ selected, handle }) => {
+const Appointment = ({ selected, handle, filter }) => {
    const [slotData, setSlotData] = useState(selected);
+   console.log(filter);
    const { handleSubmit, control, watch, setValue } = useForm({
       defaultValues: {
          ...initial,
@@ -37,18 +37,19 @@ const Appointment = ({ selected, handle }) => {
       },
    });
    useEffect(() => {
-      setValue(
-         'price_options',
-         slotData?.service_data?.price?.price_options?.map((item) => ({
-            key: item.key,
-            name: item.label,
-            price: item.price,
-            count: 0,
-         }))
-      );
+      if (slotData?.service_data?.price.type !== 'fixed') {
+         setValue(
+            'price_options',
+            slotData?.service_data?.price?.price_options?.map((item, index) => ({
+               key: item.key,
+               name: item.label,
+               price: item.price,
+               count: index === 0 ? 1 : 0,
+            }))
+         );
+      }
    }, [slotData]);
    const book = watch();
-   console.log(book);
    const { data: allSlotDatas, isLoading: isLoadingSlots } = useQuery({
       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/list`],
       queryFn: () =>
@@ -58,6 +59,10 @@ const Appointment = ({ selected, handle }) => {
             method: 'post',
             body: {
                service_id: slotData?.service_id,
+               range_date: {
+                  start_date: filter?.range?.start,
+                  end_date: filter?.range?.end,
+               },
             },
          }),
    });
@@ -75,7 +80,9 @@ const Appointment = ({ selected, handle }) => {
    });
    const rowAction = (name, condition, rowIndex) => {
       if (name === 'count') {
-         const newOne = book?.price_options?.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : item));
+         const newOne = book?.price_options?.map((item, index) =>
+            index === rowIndex ? { ...item, [name]: condition } : { ...item, count: 0 }
+         );
          setValue('price_options', newOne);
       }
    };
@@ -164,19 +171,32 @@ const Appointment = ({ selected, handle }) => {
                <span>Үнэ</span>
                <StyledSlot>Боломжит Slot: {slotData?.available_slot}</StyledSlot>
             </div>
-            <Table
-               editable={true}
-               hideHead
-               hidePagination
-               data={book?.price_options.map((el) => ({
-                  ...el,
-                  rowAction: rowAction,
-                  //   vname: Object.keys(el.options)
-                  //      ?.map((item) => el.options[item])
-                  //      .join(' | '),
-               }))}
-               columns={columnDef}
-            />
+            {slotData?.service_data?.price.type !== 'fixed' && (
+               <Table
+                  hideHead
+                  hidePagination
+                  data={book?.price_options?.map((el) => ({
+                     ...el,
+                     rowAction: rowAction,
+                     //   vname: Object.keys(el.options)
+                     //      ?.map((item) => el.options[item])
+                     //      .join(' | '),
+                  }))}
+                  columns={columnDef}
+               />
+            )}
+            {slotData?.service_data?.price.type === 'fixed' && (
+               <TextInput
+                  name="price"
+                  addonAfter="₮"
+                  isNumeric
+                  sizes="sm"
+                  onlyInp
+                  value={slotData?.service_data?.price?.price}
+                  disabled
+                  //    onChange={(name, value) => row.original?.rowAction(name, CommaToPrice(value), row.index)}
+               />
+            )}
          </div>
          <div className="box">
             <div className="title">
@@ -189,18 +209,21 @@ const Appointment = ({ selected, handle }) => {
                formdata={slotData?.service_data?.booking_form}
             />
          </div>
-         <div className="box">
-            <div className="title">
-               <span>Үйлчилгээний төрөл сонгох</span>
+         {slotData?.service_data?.service_options?.length !== 0 && (
+            <div className="box">
+               <div className="title">
+                  <span>Үйлчилгээний төрөл сонгох</span>
+               </div>
+               <SelectOptions control={control} name="service_option" data={slotData?.service_data?.service_options} setValue={setValue} />
+               {/* <FillFormService
+                  setValue={setValue}
+                  control={control}
+                  name="booking_form_data"
+                  formdata={slotData?.service_data?.booking_form}
+               /> */}
             </div>
-            <SelectOptions control={control} name="service_options" data={slotData?.service_data?.service_options} setValue={setValue} />
-            {/* <FillFormService
-               setValue={setValue}
-               control={control}
-               name="booking_form_data"
-               formdata={slotData?.service_data?.booking_form}
-            /> */}
-         </div>
+         )}
+
          <div className="footer">
             <Button loading={isLoading} type="submit">
                Цаг захиалах
@@ -245,6 +268,22 @@ const StyledSlot = styled.div`
 `;
 const columnDef = [
    {
+      header: '',
+      accessorKey: 'check',
+      size: 30,
+      enableSorting: false,
+      cell: ({ row, getValue }) => {
+         return (
+            <StyledCheck>
+               <Checkbox
+                  checked={row.original?.count === 1}
+                  onChange={(e) => (row.original?.rowAction ? row.original?.rowAction('count', e ? 1 : 0, row.index) : null)}
+               />
+            </StyledCheck>
+         );
+      },
+   },
+   {
       header: 'Нэр',
       accessorKey: 'name',
       size: 60,
@@ -263,28 +302,28 @@ const columnDef = [
       size: 50,
       enableSorting: false,
       cell: ({ row, getValue }) => {
-         if (row.original?.rowAction) {
-            return (
-               <StyledPrice>
-                  <TextInput
-                     name="count"
-                     sizes="sm"
-                     onlyInp
-                     value={getValue()}
-                     onChange={(name, value) => {
-                        row.original?.rowAction(name, value, row.index);
-                     }}
-                  />{' '}
-               </StyledPrice>
-            );
-         }
+         //  if (row.original?.rowAction) {
+         //     return (
+         //        <StyledPrice>
+         //           <TextInput
+         //              name="count"
+         //              sizes="sm"
+         //              onlyInp
+         //              value={getValue()}
+         //             //  onChange={(name, value) => {
+         //             //     row.original?.rowAction(name, value, row.index);
+         //             //  }}
+         //           />{' '}
+         //        </StyledPrice>
+         //     );
+         //  }
          return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
       },
    },
 ];
 const StyledPrice = styled.div`
    display: flex;
-   justify-content: flex-end;
+   justify-content: center;
    gap: 10px;
    .custom_inp {
       input {
@@ -296,4 +335,8 @@ const StyledPrice = styled.div`
       color: ${(props) => props.theme.lightTextColor};
       opacity: 0.8;
    }
+`;
+const StyledCheck = styled.div`
+   display: flex;
+   justify-content: center;
 `;

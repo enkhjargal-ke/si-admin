@@ -23,5 +23,6 @@ export const qKey = Object.freeze({
    bookingCategory: 'services/catlist',
    services: 'services',
    storeuser: 'storeuser',
+   appointment: 'appointment',
    adminconfig: 'adminconfig',
 });

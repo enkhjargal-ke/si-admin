@@ -33,6 +33,8 @@ const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/
 const Service = React.lazy(() => import('pages/storefront/timeservice/service'));
 const ServiceAction = React.lazy(() => import('pages/storefront/timeservice/service/Action'));
 const Calendar = React.lazy(() => import('pages/storefront/timeservice/calendar'));
+const OrderList = React.lazy(() => import('pages/storefront/timeservice/order'));
+const OrderAction = React.lazy(() => import('pages/storefront/timeservice/order/Action'));
 const Slot = React.lazy(() => import('pages/storefront/timeservice/slot'));
 const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Action'));
 
@@ -85,6 +87,9 @@ export default [
          { name: 'Календарь', path: 'calendar', Component: Calendar },
          { name: 'Slot', path: 'slot', Component: Slot },
          { name: '#', path: 'slot/:slotid', Component: SlotAction },
+         { name: 'Захиалга', path: 'order', Component: OrderList },
+         { name: '#', path: 'order/:orderid', Component: OrderAction },
+         
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },

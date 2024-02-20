@@ -19,7 +19,6 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
       setSelectData({ isOpen: cond, type: type, data: data, index });
       setTypeModal(true);
    };
-   console.log(fields);
 
    const [tableData, setTableData] = useState([]);
    useEffect(() => {
@@ -31,20 +30,24 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
                index,
                handle,
                isCollapsed: false,
+               branches,
+               rooms,
                isActive: fields.find((it) => it.parent_key === item.key) ? true : false,
                childLength: fields.filter((it) => it.parent_key === item.key).length,
             };
          })
       );
    }, [fields]);
+
    return (
       <ServiceOptionsC>
          <Table
             columns={columnDef}
             data={tableData ?? []}
+            isScroll
             hidePagination
             hideHead
-            rowClick={(row) => {
+            rowClick={(row, dd) => {
                const collapsedItems = fields?.filter((item) => item?.parent_key === row?.key);
                const newArr = [...tableData];
                collapsedItems.map((item) => {
@@ -56,14 +59,17 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
                setTableData(newArr);
             }}
          />
-         <div
-            className="new-field-action"
-            onClick={() => {
-               handle(true, 'add');
-            }}
-         >
-            <AddTextButton text="Нэмэх" />
+         <div className="wrapper">
+            <div
+               className="new-field-action"
+               onClick={() => {
+                  handle(true, 'add');
+               }}
+            >
+               <AddTextButton text="Нэмэх" />
+            </div>
          </div>
+
          <Dialog
             title={
                <ModalHeader>
@@ -96,25 +102,26 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
 export default ServiceOptions;
 const ServiceOptionsC = styled.div`
    width: 100%;
-   padding: 24px;
-   .new-field-action {
-      background-color: #fff;
-      border: dashed 1px #3899ec;
-      border-radius: 6px;
-      cursor: pointer;
-      height: 60px;
-      margin-top: 12px;
-      width: 100%;
+   .wrapper {
+      padding: 24px;
+      .new-field-action {
+         background-color: #fff;
+         border: dashed 1px #3899ec;
+         border-radius: 6px;
+         cursor: pointer;
+         height: 60px;
+         width: 100%;
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         cursor: pointer;
+      }
    }
 `;
 const columnDef = [
    {
-      header: 'Service Option name',
+      header: 'Үйлчилгээний төрлийн нэр',
       accessorKey: 'name',
       cell: ({ row, getValue }) => {
          return (
@@ -128,9 +135,22 @@ const columnDef = [
       },
    },
    {
-      header: 'Level',
+      header: 'Түвшин',
       accessorKey: 'level',
-      size: 50,
+   },
+   {
+      header: 'Салбар',
+      accessorKey: 'branch',
+      cell: ({ row, getValue }) => {
+         return <>{row.original?.branches.find((item) => item.id === getValue())?.name}</>;
+      },
+   },
+   {
+      header: 'Өрөө',
+      accessorKey: 'room',
+      cell: ({ row, getValue }) => {
+         return <>{row.original?.rooms.find((item) => item.id === getValue())?.name}</>;
+      },
    },
    {
       header: '',
@@ -154,16 +174,16 @@ const columnDef = [
 const Actions = ({ data, action, index }) => {
    return (
       <StyledAction>
-         <div className="items" onClick={() => action(true, 'edit', data, index)}>
+         <div className="items" onClick={(e) => action(true, 'edit', data, index)}>
             <LuSettings />
             Засах
          </div>
-         <div className="items" onClick={() => action(true, 'delete', data, index)}>
+         <div className="items" onClick={(e) => action(true, 'delete', data, index)}>
             <GoTrash />
             Устгах
          </div>
          {data.level < 3 && (
-            <div className="items" onClick={() => action(true, 'addOption', data, index)}>
+            <div className="items" onClick={(e) => action(true, 'addOption', data, index)}>
                <IoIosAdd />
                Дотор option нэмэх
             </div>

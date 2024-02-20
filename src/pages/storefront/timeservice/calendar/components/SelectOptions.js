@@ -9,29 +9,28 @@ const SelectOptions = ({ control, name, setValue, data = [] }) => {
    console.log(levels, field.value);
    return (
       <StyledOptions>
-         {Object.keys(levels).map(
-            (item, index) =>
-               console.log(field.value[index]) ||
-               (index === 0 ? (
-                  <div className="box">
-                     {levels[item].map((it, ind) => (
-                        <div key={ind} className="">
-                           <Checkbox
-                              onChange={() => {
-                                 field.onChange([...field.value.toSpliced(index, field.value.length, it.key)]);
-                              }}
-                              checked={field.value[index] === it.key}
-                              label={it.name}
-                           />
-                        </div>
-                     ))}
-                  </div>
-               ) : (
+         {Object.keys(levels).map((item, index) =>
+            index === 0 ? (
+               <div className="box" key={index}>
+                  {levels[item].map((it, ind) => (
+                     <div key={ind} className="item">
+                        <Checkbox
+                           onChange={() => {
+                              field.onChange([...field.value.toSpliced(index, field.value.length, it.key)]);
+                           }}
+                           checked={field.value[index] === it.key}
+                           label={it.name}
+                        />
+                     </div>
+                  ))}
+               </div>
+            ) : (
+               data.filter((it) => it.parent_key === field.value[index - 1]).length !== 0 && (
                   <div key={index} className="box">
                      {levels[item].map(
                         (it, ind) =>
                            it.parent_key === field.value[index - 1] && (
-                              <div key={ind} className="">
+                              <div key={ind} className="item">
                                  <Checkbox
                                     onChange={() => {
                                        field.onChange([...field.value.toSpliced(index, field.value.length, it.key)]);
@@ -43,13 +42,21 @@ const SelectOptions = ({ control, name, setValue, data = [] }) => {
                            )
                      )}
                   </div>
-               ))
+               )
+            )
          )}
       </StyledOptions>
    );
 };
 export default SelectOptions;
-const StyledOptions = styled.div``;
+const StyledOptions = styled.div`
+   .box {
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+   }
+`;
 const myCallback = ({ level, key }) => {
    return level === 1 ? 'level1' : 'level';
 };

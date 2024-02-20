@@ -20,6 +20,7 @@ const Services = ({ serviceIds = [], serviceId = '', onChange, ...props }) => {
             // },
          }),
    });
+   console.log(data);
    return (
       <StyledServices>
          <Accordning
@@ -28,7 +29,7 @@ const Services = ({ serviceIds = [], serviceId = '', onChange, ...props }) => {
             padding="10px"
             opions={[
                {
-                  title: 'Services',
+                  title: 'Үйлчилгээнүүд',
                   content: (
                      <div className="handle_container">
                         {data?.map((item, ind) => {

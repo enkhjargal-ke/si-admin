@@ -14,14 +14,6 @@ const rescheduleOptions = Object.freeze([
    { value: 'moderate', label: 'moderate' },
    { value: 'strict', label: 'strict' },
 ]);
-const initial = {
-   name: '',
-   description: '',
-   terms_of_service: '',
-   must_check: false,
-   cancellation: '',
-   reschedule: '',
-};
 const SelectPolicy = ({ control }) => {
    return (
       <WrapperBox padding="24px">

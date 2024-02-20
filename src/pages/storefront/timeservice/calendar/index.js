@@ -84,7 +84,7 @@ const ReactBigCalendar = () => {
             body: filter,
          }),
    });
-   const setEvents = () => {
+   const getSlots = () => {
       const limited = dataCalendar?.limited_slot?.hits.map((item) => ({
          ...item?._source,
          id: item?._id,
@@ -128,7 +128,7 @@ const ReactBigCalendar = () => {
                   // selectable
                   localizer={localizer}
                   date={selectedDate}
-                  events={setEvents()}
+                  events={getSlots()}
                   style={{ height: '100vh' }}
                   onSelectEvent={(data) => handle(true, 'view', data)}
                   formats={formats}
@@ -154,7 +154,7 @@ const ReactBigCalendar = () => {
          </div>
 
          <Dialog title="Контент" width={500} open={selectedEvent.isOpen} onCancel={() => setSelectedEvent({ isOpen: false })}>
-            <SelectSlot handle={handle} selected={selectedEvent} refetch={refetch} />
+            <SelectSlot handle={handle} selected={selectedEvent} refetch={refetch} filter={filter} />
          </Dialog>
       </StyledContainer>
    );

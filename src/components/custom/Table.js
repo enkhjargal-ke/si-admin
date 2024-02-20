@@ -251,7 +251,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                         return (
                            <tr
                               key={row.id}
-                              className={props.editable ? `` : `td_rows ${row.original.isCollapsed ? 'collapsed' : ''}`}
+                              className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
                               onClick={() => props?.rowClick?.(row.original)}
                               onDoubleClick={() => action?.(true, 'edit', row.original)}
                            >
