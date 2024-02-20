@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify';
+import { slugify, SlugOnContent } from 'utils/Slugify';
 import { useForm } from 'react-hook-form';
 import request from 'utils/request';
 import { useMutation } from '@tanstack/react-query';
@@ -68,7 +68,7 @@ const Action = ({ selected, handle, refetch }) => {
             control={control}
             name="slug"
             disabled={selected.type !== 'add'}
-            rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+            rules={{ required: 'Slug - оруулна уу' }}
             label="Холбоос (slug):"
             placeholder="Slug"
             tooltipStyle="max-width:100%; padding:5px;"
