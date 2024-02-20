@@ -246,6 +246,7 @@ export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
                   </React.Fragment>
                );
             })}
+            
             {parentCat?.name && <div className="list_item active_item">{parentCat?.name}</div>}
          </StyledHeader>
       )

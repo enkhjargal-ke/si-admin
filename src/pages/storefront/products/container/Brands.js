@@ -13,12 +13,12 @@ const Brands = ({ setValue, product }) => {
    const [select, setSelect] = useState(initialAction);
    const { data = [], isLoading, refetch } = useQuery({
       queryKey: [qKey.brand],
-      queryFn: () => request({ url: `brand`, mainUrl: window.urls.product, searchParams: { size: 50, page: 1 }  }),
+      queryFn: () => request({ url: `brand`, mainUrl: window.urls.product, searchParams: { size: 50, page: 1 } }),
    });
 
    return (
       <StyledBrand>
-         <Label title="Брэндүүд" />
+         <Label title="Брэндүүд" action={<AddTextButton size="sm" padding="3px 10px" onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Брэнд нэмэх" />} />
          <div className="brand_list">
             {isLoading ? (
                <Skeleton range={3} styles="margin-bottom:10px;" />
@@ -39,7 +39,6 @@ const Brands = ({ setValue, product }) => {
                   })
             )}
          </div>
-         <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Брэнд нэмэх" />
 
          <Dialog
             width={550}
@@ -65,13 +64,13 @@ const contentShow = keyframes`
 const StyledBrand = styled.div`
    padding: 25px;
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
-   padding-bottom: 15px;
+   // padding-bottom: 15px;
    .brand_list {
       width:100%;
       overflow-x:hidden;
-      max-height: 160px;
+      max-height: 180px;
       overflow-y: auto;
-      padding-bottom:50px;
+      padding-bottom:40px;
       .brand_item {
          display: flex;
          align-items: center;

@@ -2,9 +2,9 @@ import React from 'react';
 import styled from 'styled-components';
 import { IoAddOutline } from 'react-icons/io5';
 
-const AddTextButton = ({ padding, text, onClick }) => {
+const AddTextButton = ({ padding, text, onClick, size = "md" }) => {
    return (
-      <StyledAddBtn padding={padding} onClick={onClick}>
+      <StyledAddBtn padding={padding} onClick={onClick} size={size}>
          <IoAddOutline /> {text ?? `Нэмэх`}
       </StyledAddBtn>
    );
@@ -16,11 +16,11 @@ const StyledAddBtn = styled.div`
    display: flex;
    align-items: center;
    gap: 10px;
-   font-size: ${(props) => props.theme.fs2};
+   font-size: ${(props) => props.size === 'sm' ? props.theme.fs : props.theme.fs2};
    color: ${(props) => props.theme.mainColor};
    cursor: pointer;
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding: ${props=>props.padding??`8px 2px`};
+   padding: ${props => props.padding ?? `8px 2px`};
    &:hover {
       opacity: 0.8;
       background-color: ${(props) => props.theme.bgHover};
