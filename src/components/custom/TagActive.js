@@ -36,7 +36,7 @@ export const StyledTag = styled.span`
    font-size: 10px;
    font-weight: ${(props) => props.theme.fontSemiBold};
    letter-spacing: 0.4px;
-   line-height: 18px;
+   line-height: 18px !important;
    display: flex;
    align-items: center;
    width: fit-content;

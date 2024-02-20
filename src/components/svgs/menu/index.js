@@ -12,6 +12,9 @@ export { ReactComponent as Star } from './star.svg';
 export { ReactComponent as DownToRight } from './DownToRight.svg';
 export { ReactComponent as DownOnly } from './DownOnly.svg';
 export { ReactComponent as SmArrow } from './SmArrow.svg';
-export { ReactComponent as Products } from './products.svg';
+export { ReactComponent as PaymentIcon } from './payment.svg';
 export { ReactComponent as TooltipIcon } from './tooltip.svg';
 export { ReactComponent as Shipping } from './shipping.svg';
+
+export { ReactComponent as Storefront } from './storefront.svg';
+export { ReactComponent as TimeOrder } from './time_enja.svg';
