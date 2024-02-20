@@ -30,12 +30,12 @@ export function slugify(str) {
       .replace(/-+/g, '-'); // remove consecutive hyphens
 }
 
-export const onlySlug = {
-   pattern: {
-      value: /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/,
-      message: 'Slug - дээр ашиглах боломжгүй тэмдэгт байна',
-   },
-};
+// export const onlySlug = {
+//    pattern: {
+//       value: /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/,
+//       message: 'Slug - дээр ашиглах боломжгүй тэмдэгт байна',
+//    },
+// };
 
 export const SlugOnContent = ({ route, slug }) => {
    return (
