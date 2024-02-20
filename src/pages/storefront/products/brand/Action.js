@@ -13,7 +13,7 @@ import DeleteContent from 'components/DeleteContent';
 const initial = { name: '', slug: '', image: '', images: [], icon: '' };
 
 const Action = ({ selected, handle, refetch }) => {
-   const { handleSubmit, control, watch, setValue, reset } = useForm({ mode:"onChange", defaultValues: initial });
+   const { handleSubmit, control, watch, setValue, reset } = useForm({ mode: "onChange", defaultValues: initial });
    const brand = watch();
 
    useEffect(() => {
@@ -54,7 +54,12 @@ const Action = ({ selected, handle, refetch }) => {
             rules={{ required: 'Брэндийн нэр ээ оруулна уу' }}
             name="name"
             control={control}
-            onChange={(value) => setValue('slug', slugify(value))}
+            onChange={(value) => {
+               setValue('slug', slugify(value))
+               if (selected.type !== 'add') {
+                  setValue('slug', slugify(value));
+               }
+            }}
             placeholder="Брэндийн нэр"
             label="Брэндийн нэр"
          />
@@ -62,6 +67,7 @@ const Action = ({ selected, handle, refetch }) => {
          <TextInput
             control={control}
             name="slug"
+            disabled={selected.type !== 'add'}
             rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
             label="Холбоос (slug):"
             placeholder="Slug"
