@@ -17,7 +17,7 @@ const SelectProduct = ({ control, padding }) => {
       queryKey: [`${qKey.product}/search`],
       queryFn: () => request({ url: `product/search`, mainUrl: window.urls.product }),
    });
-   
+
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
@@ -58,7 +58,7 @@ const SelectProduct = ({ control, padding }) => {
 export default SelectProduct;
 
 const StyledSelect = styled.div`
-   padding:${props=>props.padding??`0px`};
+   padding:${props => props.padding ?? `0px`};
    .table_head {
       padding-bottom: 12px;
       font-size: ${(props) => props.theme.fs2};
@@ -117,7 +117,6 @@ const StyledImage = styled.div`
 `;
 
 const ProductList = ({ data, field }) => {
-   console.log(data,field)
    return (
       <StyledList>
          <div className="header_search"></div>

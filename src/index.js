@@ -20,6 +20,7 @@ window.urls = {
    product: process.env.REACT_APP_URL_PRODUCT,
    userservice: process.env.REACT_APP_URL_USERSERVICE,
    order: process.env.REACT_APP_URL_ORDER,
+   payment: process.env.REACT_APP_URL_PAYMENT,
 };
 
 export const queryClient = new QueryClient({
