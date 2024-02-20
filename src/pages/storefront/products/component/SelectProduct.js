@@ -17,6 +17,7 @@ const SelectProduct = ({ control, padding }) => {
       queryKey: [`${qKey.product}/search`],
       queryFn: () => request({ url: `product/search`, mainUrl: window.urls.product }),
    });
+   
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
