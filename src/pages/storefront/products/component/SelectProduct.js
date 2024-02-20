@@ -116,7 +116,6 @@ const StyledImage = styled.div`
 `;
 
 const ProductList = ({ data, field }) => {
-   console.log(data,field)
    return (
       <StyledList>
          <div className="header_search"></div>
