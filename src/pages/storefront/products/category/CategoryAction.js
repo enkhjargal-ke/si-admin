@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { TextInput, Button, Switch, Dialog, Skeleton } from 'components/custom';
-import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify';
+import { slugify, SlugOnContent } from 'utils/Slugify';
 import { useForm, Controller } from 'react-hook-form';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
@@ -134,7 +134,7 @@ const CategoryAction = ({ setSelect, select }) => {
                      control={control}
                      name="slug"
                      disabled={isUpdate}
-                     rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+                     rules={{ required: 'Slug - оруулна уу' }}
                      label="Холбоос (slug):"
                      placeholder="Slug"
                      tooltipStyle="max-width:100%; padding:5px;"

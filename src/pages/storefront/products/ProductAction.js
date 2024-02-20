@@ -7,7 +7,7 @@ import request from 'utils/request';
 import messageAlert from 'utils/MessageAlert';
 import { CommaToPrice } from 'utils/CellRenders';
 import Brands from './container/Brands';
-import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify';
+import { slugify, SlugOnContent } from 'utils/Slugify';
 import Sticky from 'components/custom/utils/Sticky';
 import { TfiCheck } from 'react-icons/tfi';
 import {
@@ -130,6 +130,20 @@ const ProductAction = () => {
       mutate({ ...data, price: CommaToPrice(data.price) });
    };
 
+   // console.log("source-map-explorerasd123")
+
+   // const Hello = () => {
+
+   //     if('rfr'){
+
+   //     }
+
+       
+   // }
+
+
+   // console.log("heheheheh")
+
    return (
       <StyledAction
          onSubmit={(e) => {
@@ -194,7 +208,7 @@ const ProductAction = () => {
                            control={control}
                            disabled={isUpdate}
                            name="slug"
-                           rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+                           rules={{ required: 'Slug - оруулна уу' }}
                            label="Slug"
                            placeholder="Slug"
                            tooltipStyle="max-width:100%; padding:0px; overflow:hidden;"
