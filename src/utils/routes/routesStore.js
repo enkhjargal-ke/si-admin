@@ -1,6 +1,6 @@
 import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
-import { Media, Settings, Storage, Form, Dashboard, Products as ProductIcon, Shipping } from 'components/svgs/menu';
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
@@ -29,12 +29,14 @@ const Order = React.lazy(() => import('pages/storefront/orders'));
 const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'));
 const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'));
 const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'));
-
 const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'));
-
 
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
+
+
+
+const Payment = React.lazy(() => import('pages/storefront/payment'));
 
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -53,7 +55,7 @@ export default [
    {
       name: 'Дэлгүүр',
       path: 'products',
-      icon: ProductIcon,
+      icon: Storefront,
       //  subHide:true,
       subMenu: [
          { name: 'Бүтээгдэхүүн', path: '', Component: Products },
@@ -80,6 +82,16 @@ export default [
       ],
    },
 
+   {
+      name: 'Төлбөр, тооцоо',
+      path: 'payment',
+      icon: PaymentIcon,
+      //  subHide:true,
+      subMenu: [
+         { name: 'Төлбөрийн тохиргоо', path: '', Component: Payment },
+         { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
+      ],
+   },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
    { name: 'Форм удирдах', path: 'form/*', icon: Form, Component: FormRoutes },
    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },

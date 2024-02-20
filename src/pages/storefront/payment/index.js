@@ -17,7 +17,7 @@ const Payment = () => {
 
     return (
         <div>
-            hhehehehsdgjsdg;ljsd;gjsk;djhgklsdjgh klsdhgkl sdhkls ghklsdg hklsdgklhsdklgh sdklgh skldgh ksldgh klsdghkl sdghlks kldgh
+            hhehe
         </div>
     )
 }
