@@ -5,11 +5,11 @@ import { TooltipWithTrigger } from 'components/custom';
 import Checksvg from './utils/CheckboxIcon';
 import LoadingIcon from './form/LoadingIcon';
 
-const Checkbox = ({ label, checked, onChange, size = 'md', tooltip, disabled = false, isLoading }) => {
+const Checkbox = ({ label, checked, onChange, size = 'md', tooltip, disabled = false, isLoading, padding="" }) => {
    const id = useId();
    return (
-      <StyledCheck>
-         <CheckboxRoot disabled={disabled} checked={checked ?? false} onCheckedChange={(e) => onChange?.(e)} id={id} size={size}>
+      <StyledCheck padding={padding}>
+         <CheckboxRoot disabled={disabled} checked={checked ?? false} onCheckedChange={(e) => onChange?.(e)} id={id} size={size} padding={padding}>
             {isLoading ? (
                <LoadingIcon />
             ) : (
@@ -33,6 +33,7 @@ const StyledCheck = styled.div`
    display: flex;
    align-items: center;
    gap: 12px;
+   padding: ${(props) => props.padding??'0px'};
 `;
 
 const contentShow2 = keyframes`
