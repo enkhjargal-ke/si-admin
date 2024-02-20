@@ -32,6 +32,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
       fieldState: { error },
    } = useController({ name, control, rules: { required: 'Ангилалаа сонгоно уу' } });
 
+   // hamgiin deed taliig ni avahdaa l ashiglana
    const { data, isSuccess, isLoading, isRefetching } = useQuery({
       enabled: headNav?.id === '0',
       queryKey: [`${qKey.category}/search`],
@@ -65,10 +66,18 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    });
 
    const renderData = useMemo(() => {
-      function cn(key) {
+      function cn(key, parentId) {
+         let filtered = dataOne?._source?.children?.categories_by_depth?.buckets?.find((item) => item.key === key)?.categories_by_parent?.buckets
+
+         if (parentId) {
+            // zowhon nested childrens iin toog avahiin tuld ashiglaj baigaa
+            filtered = filtered?.find(item => item.key === parentId)
+         }else{
+            filtered = filtered?.at(0)
+         }
+
          return (
-            dataOne?._source?.children?.categories_by_depth?.buckets?.find((item) => item.key === key)?.categories_by_parent?.buckets?.at(0)
-               ?.categories?.hits?.hits ?? []
+            filtered?.categories?.hits?.hits ?? []
          );
       }
 
@@ -78,11 +87,12 @@ const SelectCategory = ({ name, control, isUpdate }) => {
          temparr =
             cn(1)?.map((item) => {
                let child = [];
-               cn(2)?.forEach((element) => {
+               cn(2, item._id)?.forEach((element) => {
                   if (element._source.parentId === item._id) {
                      child.push(element);
                   }
                });
+
                return { ...item, _source: { ...item._source, children: { data: child } } };
             }) ?? [];
       }
@@ -199,11 +209,21 @@ const StyledSelectSearch = styled(WrapperBox)`
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 15px;
    .custom_path {
+      opacity:0.7;
+      user-select:none;
       .path_header {
          padding:0px;
-         padding-top: 10px;
-         margin-bottom: 18px;
+         padding-top: 6px;
+         margin-bottom: 10px;
          border-bottom: 0px;
+         gap:5px;
+         .list_item {
+            font-size:11px;
+            cursor:initial;
+            &:hover {
+               color: ${(props) => props.theme.lightTextColor};
+            }
+         }
       }
    }
    .select_input {
