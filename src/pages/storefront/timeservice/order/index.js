@@ -143,7 +143,7 @@ const columnDef = [
       // maxSize: 130,
       cell: ({ row }) => (
          <Actionstyle>
-            <div onClick={() => row.original?.action?.(true, 'view', row.original)} className="action">
+            <div onClick={() => row.original?.action?.(row.original)} className="action">
                <GrView />
             </div>
             {/* <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
