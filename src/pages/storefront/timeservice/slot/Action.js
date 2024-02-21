@@ -1,14 +1,13 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button, DatePicker, SelectInput, Table, TextInput } from 'components/custom';
-// import Sticky from 'components/custom/utils/Sticky';
-// import Header from 'components/layouts/Header';
-// import RouteHeader from 'components/RouteHeader';
+import Sticky from 'components/custom/utils/Sticky';
+import Header from 'components/layouts/Header';
+import RouteHeader from 'components/RouteHeader';
 import { addMinutes, format, formatISO } from 'date-fns';
 import React, { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-// import { CiTrash } from 'react-icons/ci';
-// import { GoArrowLeft } from 'react-icons/go';
-// import { TfiCheck } from 'react-icons/tfi';
+import { GoArrowLeft } from 'react-icons/go';
+import { TfiCheck } from 'react-icons/tfi';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
@@ -71,7 +70,7 @@ const Action = () => {
          //  navigate(`/webspaces/${storeid}/timeservice/slot`);
       },
    });
-   useMutation({
+   const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
@@ -121,18 +120,18 @@ const Action = () => {
       }
    }, [slot?.interval_type]);
 
-   // const onSubmit = (data) => {
-   //    mutate({ data: data, method: isNew ? `post` : `put` });
-   // };
+   const onSubmit = (data) => {
+      mutate({ data: data, method: isNew ? `post` : `put` });
+   };
    const handleCheckForm = (data) => {
       mutateCheck(data);
       checkedDataWrapperRef.current.focus();
    };
    return (
       <StyledAction>
-         {/* <Sticky stuckClasses="inscroll_header">
+         <Sticky stuckClasses="inscroll_header">
             <Header
-               initialLoad={isFetching}
+               // initialLoad={isFetching}
                isLoading={isLoading}
                className="header_v2"
                htmlType="submit"
@@ -152,13 +151,13 @@ const Action = () => {
                btntext="Хадгалах"
                headAction={
                   <>
-                     {!isNew ? (
+                     {/* {!isNew ? (
                         <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
                            Устгах
                         </Button>
                      ) : (
                         <div />
-                     )}
+                     )} */}
                      <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/timeservice/staff`)} variant="secondary">
                         Болих
                      </Button>
@@ -166,7 +165,7 @@ const Action = () => {
                }
                onClick={handleSubmit(onSubmit)}
             />
-         </Sticky> */}
+         </Sticky>
 
          <div className="parent">
             <div className="main_sectors">
@@ -284,12 +283,12 @@ const Action = () => {
                         )}
                      </div>
                      <div className="items">
-                        <SelectBranches control={control} name="branch_id" />
+                        <SelectBranches control={control} name="branch_id" defaultBranches={serviceData?.branches} />
                         {/* <SelectBox control={control} name="branch_id"></SelectBox> */}
                         {/* <SelectBranch control={control} name="branch_id" branches={serviceData?.branches} /> */}
                      </div>
                      <div className="items">
-                        <SelectRooms control={control} name="room_id" branches={slot?.branch_id} />
+                        <SelectRooms control={control} name="room_id" branches={slot?.branch_id} defaultRooms={serviceData?.rooms} />
                      </div>
 
                      <div className="check">

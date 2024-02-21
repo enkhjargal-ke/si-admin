@@ -6,7 +6,7 @@ import Header from 'components/layouts/Header';
 import { Empty } from 'components/svgs/advanced';
 import { addMinutes, format } from 'date-fns';
 import React, { useState } from 'react';
-import { MdEdit } from 'react-icons/md';
+// import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
@@ -315,22 +315,22 @@ const columnDef = [
          return <>{getValue()} </>;
       },
    },
-   {
-      header: '',
-      accessorKey: 'action',
-      size: 70,
-      // maxSize: 130,
-      cell: ({ row }) => (
-         <Actionstyle>
-            <div onClick={() => row.original?.action?.(true, 'edit', row.original)} className="action">
-               <MdEdit />
-            </div>
-            {/* <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
-               <MdDelete />
-            </div> */}
-         </Actionstyle>
-      ),
-   },
+   // {
+   //    header: '',
+   //    accessorKey: 'action',
+   //    size: 70,
+   //    // maxSize: 130,
+   //    cell: ({ row }) => (
+   //       <Actionstyle>
+   //          <div onClick={() => row.original?.action?.(true, 'edit', row.original)} className="action">
+   //             <MdEdit />
+   //          </div>
+   //          {/* <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
+   //             <MdDelete />
+   //          </div> */}
+   //       </Actionstyle>
+   //    ),
+   // },
 ];
 // const StyledImage = styled.div`
 //    display: grid;
@@ -377,24 +377,24 @@ const StyledCont = styled.div`
       border-radius: 4px;
    }
 `;
-const Actionstyle = styled.div`
-   display: flex;
-   width: 100%;
-   align-items: center;
-   justify-content: center;
-   gap: 6.5px;
-   .action {
-      cursor: pointer;
-      svg {
-         transition: all 0.2s ease;
-         color: ${(props) => props.theme.lightTextColor};
-         font-size: 16px;
-      }
-      &:hover {
-         svg {
-            transform: scale(1.4);
-            color: ${(props) => props.theme.mainColor};
-         }
-      }
-   }
-`;
+// const Actionstyle = styled.div`
+//    display: flex;
+//    width: 100%;
+//    align-items: center;
+//    justify-content: center;
+//    gap: 6.5px;
+//    .action {
+//       cursor: pointer;
+//       svg {
+//          transition: all 0.2s ease;
+//          color: ${(props) => props.theme.lightTextColor};
+//          font-size: 16px;
+//       }
+//       &:hover {
+//          svg {
+//             transform: scale(1.4);
+//             color: ${(props) => props.theme.mainColor};
+//          }
+//       }
+//    }
+// `;

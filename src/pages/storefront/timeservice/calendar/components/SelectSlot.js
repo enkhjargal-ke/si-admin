@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import moment from 'moment';
 import Appointment from './Appointment';
 
-const SelectSlot = ({ selected, handle, refetch, filter }) => {
+const SelectSlot = ({ selected, handle, refetch }) => {
    const [appointment, setAppointment] = useState(false);
    const { mutate, isLoading } = useMutation({
       mutationFn: (type) =>
@@ -27,18 +27,24 @@ const SelectSlot = ({ selected, handle, refetch, filter }) => {
          // refetch();
       },
    });
+   const closeDialog = () => {
+      handle(false);
+      setAppointment(false);
+   };
    return (
       <StyledContent>
          <div className="header">
-            <div className="title">{selected?.data?.service_data?.name}</div>
+            {/* <div className="title">{selected?.data?.service_data?.name}</div> */}
             <div className="cc">
                <div className="time">
                   {moment(selected?.data?.start).format('YYYY MMM Do, HH:mm')} - {moment(selected?.data?.end).format('HH:mm')}
                </div>
                <div className="button">
-                  <Button loading={isLoading} onClick={() => setAppointment(true)}>
-                     Цаг захиалах
-                  </Button>
+                  {selected?.data?.available_slot > 0 && (
+                     <Button loading={isLoading} onClick={() => setAppointment(true)}>
+                        Цаг захиалах
+                     </Button>
+                  )}
                </div>
             </div>
          </div>
@@ -91,11 +97,10 @@ const SelectSlot = ({ selected, handle, refetch, filter }) => {
                   </div>
                </div>
             </div>
-
             <div className="actions">
-               {selected?.data?.blocked_slot === selected?.data?.total_slot ? (
+               {selected?.data?.blocked_slot > 0 ? (
                   <Button loading={isLoading} onClick={() => mutate('unblock')}>
-                     Unlock
+                     Unblock
                   </Button>
                ) : (
                   <Button loading={isLoading} onClick={() => mutate('block')}>
@@ -104,8 +109,15 @@ const SelectSlot = ({ selected, handle, refetch, filter }) => {
                )}
             </div>
          </div>
-         <Dialog padding="0px" depth={1} title="Цаг захиалах" width={500} open={appointment} onCancel={() => setAppointment(false)}>
-            <Appointment filter={filter} handle={setAppointment} selected={selected?.data} />
+         <Dialog
+            padding="0px"
+            depth={1}
+            title={`${moment(selected?.data?.start).format('YYYY MMM Do, HH:mm')} - ${moment(selected?.data?.end).format('HH:mm')}`}
+            width={500}
+            open={appointment}
+            onCancel={() => setAppointment(false)}
+         >
+            <Appointment closeDialog={closeDialog} selected={selected?.data} refetch={refetch} />
          </Dialog>
       </StyledContent>
    );

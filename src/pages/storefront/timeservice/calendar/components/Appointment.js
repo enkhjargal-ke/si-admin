@@ -1,13 +1,12 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, Checkbox, SelectInput, Table, TextInput } from 'components/custom';
+import { Button, Checkbox, Table, TextInput } from 'components/custom';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 import { CommaPrice } from 'utils/CellRenders';
 import { qKey } from 'utils/config/queryKeys';
-import request, { useReFetch } from 'utils/request';
+import request from 'utils/request';
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
-import moment from 'moment';
 import FillFormService from './FillFormService';
 import SelectOptions from './SelectOptions';
 
@@ -24,7 +23,7 @@ const initial = {
    service_option: [],
    booking_form_data: [],
 };
-const Appointment = ({ selected, handle, filter }) => {
+const Appointment = ({ selected, closeDialog, refetch }) => {
    const [slotData, setSlotData] = useState(selected);
    const { handleSubmit, control, watch, setValue } = useForm({
       defaultValues: {
@@ -49,22 +48,22 @@ const Appointment = ({ selected, handle, filter }) => {
       }
    }, [slotData]);
    const book = watch();
-   const { data: allSlotDatas, isLoading: isLoadingSlots } = useQuery({
-      queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/list`],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: `slot/${slotData?.service_data?.booking_limit_type}/list`,
-            method: 'post',
-            body: {
-               service_id: slotData?.service_id,
-               range_date: {
-                  start_date: filter?.range?.start,
-                  end_date: filter?.range?.end,
-               },
-            },
-         }),
-   });
+   //    const { data: allSlotDatas, isLoading: isLoadingSlots } = useQuery({
+   //       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/list`],
+   //       queryFn: () =>
+   //          request({
+   //             mainUrl: window.urls.product,
+   //             url: `slot/${slotData?.service_data?.booking_limit_type}/list`,
+   //             method: 'post',
+   //             body: {
+   //                service_id: slotData?.service_id,
+   //                range_date: {
+   //                   start_date: filter?.range?.start,
+   //                   end_date: filter?.range?.end,
+   //                },
+   //             },
+   //          }),
+   //    });
 
    useQuery({
       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/${book?.slot_id}`],
@@ -94,9 +93,8 @@ const Appointment = ({ selected, handle, filter }) => {
             body: body ?? {},
          }),
       onSuccess: () => {
-         handle(false);
-         useReFetch(`${qKey.calendar}/list`);
-         //  navigate(`/webspaces/${storeid}/timeservice`);
+         closeDialog();
+         refetch();
       },
    });
 
@@ -149,7 +147,7 @@ const Appointment = ({ selected, handle, filter }) => {
                servicetype={slotData?.service_data?.booking_limit_type}
                serviceid={slotData?.service_id}
             /> */}
-            <SelectInput
+            {/* <SelectInput
                name="slot_id"
                rules={{ required: 'Slot id' }}
                control={control}
@@ -164,7 +162,7 @@ const Appointment = ({ selected, handle, filter }) => {
                      .format('MMM Do YY, ddd , HH:mm')}`,
                   value: item._id,
                }))}
-            />
+            /> */}
             <div className="title">
                <span>Үнэ</span>
                <StyledSlot>Боломжит Slot: {slotData?.available_slot}</StyledSlot>
