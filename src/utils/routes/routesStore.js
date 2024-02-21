@@ -123,7 +123,7 @@ export default [
       //  subHide:true,
       subMenu: [
          { name: 'Төлбөрийн тохиргоо', path: '', Component: Payment },
-         { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
+         // { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
