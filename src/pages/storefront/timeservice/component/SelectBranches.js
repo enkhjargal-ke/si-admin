@@ -2,18 +2,18 @@ import { useQuery } from '@tanstack/react-query';
 import { Checkbox, Dialog, Table } from 'components/custom';
 import { holder } from 'pages/storefront/products';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useController } from 'react-hook-form';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const SelectBranches = ({ control, name, multiple, padding }) => {
+const SelectBranches = ({ control, name, multiple, padding, defaultBranches }) => {
    const [selectData, setSelectData] = useState(initialAction);
    const { field } = useController({ control: control, name: name });
-
-   const { data: branches, isLoading } = useQuery({
+   const [branches, setBranches] = useState([]);
+   const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.branch}/list`],
       queryFn: () =>
          request({
@@ -25,7 +25,16 @@ const SelectBranches = ({ control, name, multiple, padding }) => {
                pageSize: 10,
             },
          }),
+      onSuccess: (resdata) => {
+         setBranches(resdata.map((item) => ({ ...item._source, id: item?._id })));
+      },
    });
+   useEffect(() => {
+      if (defaultBranches) {
+         const dd = data.filter((item) => defaultBranches.find((it) => it.id === item._id));
+         setBranches(dd.map((item) => ({ ...item._source, id: item?._id })));
+      }
+   }, [defaultBranches]);
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
@@ -35,11 +44,7 @@ const SelectBranches = ({ control, name, multiple, padding }) => {
          <Table
             loading={isLoading}
             columns={columnDef}
-            data={
-               branches
-                  ?.filter((item) => (multiple ? field.value?.find((value) => value.id === item._id) : field.value === item._id))
-                  ?.map((item) => ({ id: item?._id, ...item?._source })) ?? []
-            }
+            data={branches?.filter((item) => (multiple ? field.value?.find((value) => value.id === item.id) : field.value === item.id))}
             hidePagination
             hideHead
             hideTh
@@ -56,7 +61,8 @@ const SelectBranches = ({ control, name, multiple, padding }) => {
             <ProductList
                multiple={multiple}
                field={field}
-               data={branches?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
+               // data={branches?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
+               data={branches}
                selected={selectData}
             />
          </Dialog>

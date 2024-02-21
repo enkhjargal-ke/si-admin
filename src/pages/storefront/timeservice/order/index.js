@@ -41,7 +41,7 @@ const index = ({ name }) => {
 
    return (
       <StyledContainer>
-         <Header title={name} onClick={() => navigate('new')} btntext={name + ' нэмэх'} />
+         <Header title={name} />
 
          <Table
             loading={isLoading}

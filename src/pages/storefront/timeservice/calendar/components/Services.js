@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const Services = ({ serviceIds = [], serviceId = '', onChange, ...props }) => {
+const Services = ({ serviceIds = [], serviceId = '', onChange, selectFirst, ...props }) => {
    const { data = [] } = useQuery({
       queryKey: [`${qKey.service}/search`],
       queryFn: () =>
@@ -19,7 +19,13 @@ const Services = ({ serviceIds = [], serviceId = '', onChange, ...props }) => {
             //    pageSize: 10,
             // },
          }),
+      onSuccess: (resdata) => {
+         if (resdata.length > 0 && selectFirst) {
+            onChange({ ...resdata[0]?._source, id: resdata[0]?._id });
+         }
+      },
    });
+
    return (
       <StyledServices>
          <Accordning
