@@ -118,7 +118,7 @@ const StyledConfig = styled(WrapperBox)`
    .section {
       padding: 20px 0px;
       .section_item{
-         padding:15px 40px;
+         padding:15px 100px;
       }
       .title {
          margin-bottom: 15px;
@@ -142,6 +142,7 @@ const StyledConfig = styled(WrapperBox)`
       gap: 50px;
    }
 `;
+
 import { BsFacebook } from 'react-icons/bs';
 import { FcGoogle } from 'react-icons/fc';
 const items = [

@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox } from 'components/custom';
-import { holder } from 'pages/storefront/products';
+import { Checkbox, ImageHolder } from 'components/custom';
 import React from 'react';
 import { useController } from 'react-hook-form';
 import styled from 'styled-components';
@@ -47,7 +46,7 @@ const SelectStaffs = ({ control, name }) => {
                         {item._source?.image === '' ? (
                            <ColorName backgcolor={backColor}>{item._source?.firstname.charAt(0).toUpperCase()}</ColorName>
                         ) : (
-                           <img src={item._source?.image ?? holder} alt="img" />
+                           <img src={item._source?.image ?? ImageHolder} alt="img" />
                         )}
 
                         <span className="name">

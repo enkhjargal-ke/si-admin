@@ -4,7 +4,7 @@
 }
 
 #check-group #check {
-    animation: 0.1s cubic-bezier(0.65, 0, 1, 1) 0.2s forwards check;
+    animation: 0.2s cubic-bezier(0.65, 0, 1, 1) 0.2s forwards check;
     stroke-dasharray: 0, 75px;
     stroke-linecap: round;
     stroke-linejoin: round;

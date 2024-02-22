@@ -10,8 +10,7 @@ import { TfiCheck } from 'react-icons/tfi';
 import RouteHeader from 'components/RouteHeader';
 import Header from 'components/layouts/Header';
 import { WrapperBox } from 'utils/elements/Styles';
-import { holder } from 'pages/storefront/products';
-import { TagActive, TextInput } from 'components/custom';
+import { TagActive, TextInput, ImageHolder } from 'components/custom';
 import { CommaPrice } from 'utils/CellRenders';
 moment.locale('mn');
 
@@ -92,7 +91,7 @@ const Action = () => {
                   <div className="content">
                      <div className="left">
                         <div className="image">
-                           <img src={servicedata?._source.image ? servicedata?._source.image : holder} alt="img" />
+                           <img src={servicedata?._source.image ? servicedata?._source.image : ImageHolder} alt="img" />
                         </div>
                         <div className="desc">
                            <div className="name">{servicedata?._source.name}</div>

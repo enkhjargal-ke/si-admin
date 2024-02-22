@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Button, Dialog, Table } from 'components/custom';
-import { holder } from 'pages/storefront/products';
+import { Button, Dialog, Table, ImageHolder } from 'components/custom';
 import { CardTitle } from 'pages/storefront/products/ProductAction';
 import React, { useState } from 'react';
 import styled from 'styled-components';
@@ -70,7 +69,7 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : holder} alt="img" />
+               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
          );
       },

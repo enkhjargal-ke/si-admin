@@ -26,6 +26,8 @@ const ConnectList = () => {
       setSelect({ isOpen: cond, type: type, data: rowData });
    };
 
+   console.log(data)
+
    return (
       <>
          <Header title="Холбоос жагсаалт" />

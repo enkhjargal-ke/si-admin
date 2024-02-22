@@ -53,7 +53,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
             // pageCount: props.pagination?.total ?? -1,
             manualPagination: !!props.manualPagination,
             pageCount: Math.ceil(props.pagination?.total / props.pagination?.pageSize) ?? -1,
-            state: { pagination: pagState, sorting: props.sort, rowSelection : props?.rowSelection ?? {} },
+            state: { pagination: pagState, sorting: props.sort, rowSelection: props?.rowSelection ?? {} },
             onPaginationChange: props.setPagination,
             manualSorting: !!props.manualSorting,
             // enableMultiSort:true,
@@ -64,7 +64,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
          };
       }
       return {
-         state: { globalFilter ,rowSelection : props?.rowSelection ?? {}},
+         state: { globalFilter, rowSelection: props?.rowSelection ?? {} },
          getPaginationRowModel: getPaginationRowModel(),
          getSortedRowModel: getSortedRowModel(),
          onGlobalFilterChange: setGlobalFilter,
@@ -111,17 +111,12 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
       getFilteredRowModel: getFilteredRowModel(),
       enableRowSelection: true,
       onRowSelectionChange: props?.setRowSelection,
-      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize }, rowSelection : props?.rowSelection ?? {}},
+      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize }, rowSelection: props?.rowSelection ?? {} },
       ...tableType(!!props.manualPagination),
    });
 
    return (
-      <Container
-         hidehead={props.hideHead?.toString()}
-         isscroll={isScroll ? isScroll?.toString() : ``}
-         editable={props.editable}
-         hideth={hideTh ? hideTh?.toString() : ``}
-      >
+      <Container hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
          <div className="table_container">
             {!props.hideHead && (
                <div className="header_parent">
@@ -205,19 +200,13 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                        right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
                                     }}
                                     {...{
-                                       className: header.column.getCanSort()
-                                          ? `${header.column.getIsSorted() ? `sorted_head` : ``}`
-                                          : 'normal_th',
+                                       className: header.column.getCanSort() ? `${header.column.getIsSorted() ? `sorted_head` : ``}` : 'normal_th',
                                        onClick: header.column.getToggleSortingHandler(),
                                     }}
                                  >
                                     {header.isPlaceholder ? null : (
                                        <>
-                                          <div
-                                             className={`${
-                                                header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`
-                                             } thead_item`}
-                                          >
+                                          <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
                                              {flexRender(header.column.columnDef.header, header.getContext())}
                                              <div className="sort_svg">
                                                 {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
@@ -269,7 +258,8 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                     <TableData
                                        key={cell.id}
                                        onClick={() => {
-                                          if (cell.column.columnDef.accessorKey !== 'action') {
+                                          const accKey = cell.column.columnDef.accessorKey;
+                                          if (accKey !== 'action' && accKey !== 'asAction') {
                                              action?.(true, 'edit', row.original);
                                           }
                                        }}
@@ -450,7 +440,7 @@ const Container = styled.div`
       width: 100%;
       background-color: ${(props) => props.theme.boxBackground};
       border-radius: ${(props) => props.theme.halfBorderRadius};
-      ${props=>props.hidehead?``:`box-shadow: ${props.theme.sectionBorderColor} 0px 2px 4px;`}
+      ${(props) => (props.hidehead ? `` : `box-shadow: ${props.theme.sectionBorderColor} 0px 2px 4px;`)}
       ${({ isscroll }) => (isscroll ? `overflow-x:auto;` : ``)}
       .header_parent {
          border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -538,9 +528,9 @@ const Container = styled.div`
             }
             .td_rows {
                * {
-                  transition:  max-height 0.3s, line-height 0.3s, padding 0.3s ;
-                  max-height:200px;
-                  line-height:100%;
+                  transition: max-height 0.3s, line-height 0.3s, padding 0.3s;
+                  max-height: 200px;
+                  line-height: 100%;
                }
                cursor: pointer;
                ${(props) => (props.hideth ? `border-right: 1px solid ${props.theme.sectionBorderColor};` : ``)}
@@ -561,9 +551,9 @@ const Container = styled.div`
             }
             .collapsed {
                * {
-                  padding:0 !important;
+                  padding: 0 !important;
                   line-height: 0;
-                  max-height:0;
+                  max-height: 0;
                }
             }
             td {
@@ -620,18 +610,7 @@ export function DebouncedInput({ value: initialValue, onChange, debounce = 700, 
       return () => clearTimeout(timeout);
    }, [debounce, value]);
 
-   return (
-      <TextInput
-         onlyInp
-         addonBefore={<IoSearchOutline />}
-         width={`250px`}
-         sizes="sm"
-         radiusfull
-         {...props}
-         value={value}
-         onChange={(_, value) => setValue(value)}
-      />
-   );
+   return <TextInput onlyInp addonBefore={<IoSearchOutline />} width={`250px`} sizes="sm" radiusfull {...props} value={value} onChange={(_, value) => setValue(value)} />;
 }
 
 const Actionstyle = styled.div`
