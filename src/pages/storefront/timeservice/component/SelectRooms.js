@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, Table } from 'components/custom';
-import { holder } from 'pages/storefront/products';
+import { Checkbox, Dialog, Table, ImageHolder } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import React, { useEffect, useState } from 'react';
 import { useController } from 'react-hook-form';
@@ -109,7 +108,7 @@ const ProductList = ({ data, field, branches, multiple }) => {
                                        className="items"
                                     >
                                        <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} />
-                                       <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
+                                       <img src={!item?.image || item?.image === '' ? ImageHolder : item?.image} alt="img" />
                                        <span className="name">{item?.name}</span>
                                     </div>
                                  )
@@ -128,7 +127,7 @@ const ProductList = ({ data, field, branches, multiple }) => {
                         branches === item.branch && (
                            <div key={index} onClick={() => field.onChange(item.id)} className="items">
                               <Checkbox checked={field.value === item.id ? true : false} />
-                              <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
+                              <img src={!item?.image || item?.image === '' ? ImageHolder : item?.image} alt="img" />
                               <span className="name">{item?.name}</span>
                            </div>
                         )
@@ -200,7 +199,7 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : holder} alt="img" />
+               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
          );
       },

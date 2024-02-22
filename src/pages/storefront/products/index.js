@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
-import { Table, Dialog } from 'components/custom';
+import { Table, Dialog, ImageHolder } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import DeleteContent from 'components/DeleteContent';
@@ -116,7 +116,7 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : holder} alt="img" />
+               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
          );
       },
@@ -145,7 +145,7 @@ const columnDef = [
          return (
             <StyledImages>
                {getValue()?.length === 0 ? (
-                  <img src={holder} alt="img" />
+                  <img src={ImageHolder} alt="img" />
                ) : (
                   getValue()
                      ?.slice(0, 4)
@@ -195,6 +195,7 @@ const StyledImages = styled.div`
       object-fit: cover;
    }
 `;
+
 const StyledImage = styled.div`
    display: grid;
    place-items: center;
@@ -207,7 +208,7 @@ const StyledImage = styled.div`
    }
 `;
 
-export const holder = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='120' viewBox='0 0 164 120'%3E%3Cg fill='none'%3E%3Crect width='164' height='120' fill='%23DAEFFE'/%3E%3Cpath fill='%23B9E3FF' d='M-8.52651283e-14,120 L49.0917544,74.9616932 C52.151039,72.1550101 56.848961,72.1550101 59.9082456,74.9616932 L71.293,85.4057534 L96.9019846,59.8591624 C100.0299,56.7386931 105.095216,56.744729 108.215685,59.8726439 C108.284098,59.9412201 108.35126,60.0110332 108.417137,60.0820486 L164,120 L-8.52651283e-14,120 Z'/%3E%3Ccircle cx='67.5' cy='43.5' r='10.5' fill='%23F5FBFF'/%3E%3C/g%3E%3C/svg%3E%0A`;
+
 
 const StyledStatus = styled.div`
    display: flex;

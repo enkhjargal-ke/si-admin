@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Button, Dialog, TextInput } from 'components/custom';
+import { Button, Dialog, TextInput, ImageHolder } from 'components/custom';
 import { useMutation } from '@tanstack/react-query';
 import request from 'utils/request';
-import { holder } from 'pages/storefront/products';
 import styled from 'styled-components';
 import moment from 'moment';
 import Appointment from './Appointment';
@@ -71,7 +70,7 @@ const SelectSlot = ({ selected, handle, refetch }) => {
                               src={
                                  selected?.data?.branch_data?.image !== '' && selected?.data?.branch_data?.image
                                     ? selected?.data?.branch_data?.image
-                                    : holder
+                                    : ImageHolder
                               }
                               alt="img"
                            />
@@ -88,7 +87,7 @@ const SelectSlot = ({ selected, handle, refetch }) => {
                               src={
                                  selected?.data?.room_data?.image !== '' && selected?.data?.room_data?.image
                                     ? selected?.data?.room_data?.image
-                                    : holder
+                                    : ImageHolder
                               }
                               alt="img"
                            />

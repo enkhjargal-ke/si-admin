@@ -5,11 +5,10 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
-import { Dialog, Table } from 'components/custom';
+import { Dialog, Table, ImageHolder } from 'components/custom';
 import { initialAction } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
 import styled from 'styled-components';
-import { holder } from 'pages/storefront/products';
 
 const index = ({ name }) => {
    const navigate = useNavigate();
@@ -86,7 +85,7 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : holder} alt="img" />
+               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
          );
       },

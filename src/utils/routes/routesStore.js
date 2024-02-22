@@ -117,12 +117,12 @@ export default [
    },
 
    {
-      name: 'Төлбөр, тооцоо',
+      name: 'Төлбөрийн тохиргоо',
       path: 'payment',
       icon: PaymentIcon,
       //  subHide:true,
       subMenu: [
-         { name: 'Төлбөрийн тохиргоо', path: '', Component: Payment },
+         { name: 'Төлбөрийн холболт', path: '', Component: Payment },
          // { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
       ],
    },
