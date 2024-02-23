@@ -42,7 +42,7 @@ const ConnectAction = ({ selected, setSelect, Roles }) => {
       );
    }
 
-   // begin here
+   // status iin ner soligdohod - status-path deer ner ni soligdohgui baigaa
    return (
       <StyledAction>
          <form onSubmit={handleSubmit(submitHandle)} className="handle_body">

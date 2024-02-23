@@ -6,11 +6,12 @@ import GroupRoles from './GroupRoles';
 import DeleteContent from 'components/DeleteContent';
 import SetErrorToInput from 'utils/setErroToInput';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import request, { afterSuccess } from 'utils/request';
+import request, { useReFetch } from 'utils/request';
 import { actionTypes as type } from 'utils/config/enums';
 // import TextAreaInput from 'components/Inputs/TextAreaInput';
 import { TextInput, Button } from 'components/custom';
 import { qKey } from 'utils/config/queryKeys';
+
 const initial = { name: '', description: '', permission_ids: [] };
 
 const HandleRole = ({ handle, selected }) => {
@@ -18,6 +19,7 @@ const HandleRole = ({ handle, selected }) => {
       queryKey: ['permission'],
       queryFn: () => request({ mainUrl: window.urls.auth, url: `permission?type=NORMAL` }),
    });
+
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -26,8 +28,9 @@ const HandleRole = ({ handle, selected }) => {
             url: selected.data?.id ? `role/${selected.data?.id}` : `role`,
             body: body,
          }),
-      onSuccess: (resdata) => {
-         afterSuccess({ id: qKey.role, resdata: resdata, type: selected.type, dataid: selected.data.id });
+      onSuccess: () => {
+         useReFetch(qKey.role);
+         // afterSuccess({ id: qKey.role, resdata: resdata, type: selected.type, dataid: selected.data.id });
          handle(false);
          reset(initial);
       },
@@ -66,18 +69,12 @@ const HandleRole = ({ handle, selected }) => {
       setValue(name, value);
       // setValue(pernamen, pername)
    };
-
+   // Хэрэглэгчийн эрхийн нэр - ner ni soligdohgui bn
    return (
       <Container>
          <form onSubmit={handleSubmit(userHandle)}>
             <div className="rows">
-               <TextInput
-                  name="name"
-                  label="Хэрэглэгчийн эрхийн нэр"
-                  control={control}
-                  rules={{ required: 'Хэрэглэгчийн эрхийн нэр' }}
-                  placeholder="Хэрэглэгчийн эрхийн нэр"
-               />
+               <TextInput name="name" label="Хэрэглэгчийн эрхийн нэр" control={control} rules={{ required: 'Хэрэглэгчийн эрхийн нэр' }} placeholder="Хэрэглэгчийн эрхийн нэр" />
                <TextInput
                   type="textarea"
                   name="description"

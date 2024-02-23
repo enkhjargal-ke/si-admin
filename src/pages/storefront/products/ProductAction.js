@@ -130,20 +130,6 @@ const ProductAction = () => {
       mutate({ ...data, price: CommaToPrice(data.price) });
    };
 
-   // console.log("source-map-explorerasd123")
-
-   // const Hello = () => {
-
-   //     if('rfr'){
-
-   //     }
-
-       
-   // }
-
-
-   // console.log("heheheheh")
-
    return (
       <StyledAction
          onSubmit={(e) => {
@@ -305,20 +291,26 @@ const ProductAction = () => {
 
             <div className="right_sector">
                <WrapperBox padding="25px">
-                  <TextInput control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
-
                   <Checkbox
                      onChange={(e) => setValue('isPublished', e)}
                      checked={product.isPublished}
                      label="Дэлгүүр дээр харагдана"
                      tooltip={product.isPublished ? null : 'Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй'}
+                     padding='0px 0px 30px 0px'
                   />
+
+                  <TextInput onlyInp control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
+
                </WrapperBox>
 
                <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
 
                <WrapperBox padding="0px">
                   <Brands {...{ setValue, product }} />
+                  {/* <TagList control={control} /> */}
+               </WrapperBox>
+               <WrapperBox padding="0px">
+                  {/* <Brands {...{ setValue, product }} /> */}
                   <TagList control={control} />
                </WrapperBox>
                {/* <WrapperBox padding="0px">

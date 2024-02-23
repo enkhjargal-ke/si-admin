@@ -26,7 +26,7 @@ const WebCreateAction = ({ setModalOpen, select }) => {
          // reset(initial);
          // setModalOpen(false);
       },
-   });
+   })
 
 
    return (

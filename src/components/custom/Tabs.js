@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import Ripple from './utils/Ripple';
+import PropTypes from 'prop-types';
 
 const Tabs = ({ items, activeKey, onChange, className, fill }) => {
    const [activeBorder, setActiveBorder] = useState({ width: 0, offsetleft: 0 });
@@ -12,6 +13,12 @@ const Tabs = ({ items, activeKey, onChange, className, fill }) => {
          <ActiveBorder {...activeBorder} fill={fill ? 'true' : null} className="active_line" />
       </StyledTabs>
    );
+};
+
+Tabs.propTypes = {
+   activeKey: PropTypes.string,
+   fill: PropTypes.bool,
+   className: PropTypes.string,
 };
 
 export default Tabs;
@@ -75,12 +82,12 @@ const StyledTabs = styled.div`
          background-color: ${(props) => props.theme.inputBackground};
       }
    }
-   .inactive{
-      .text_item{
+   .inactive {
+      .text_item {
          svg {
             fill: ${(props) => props.theme.lightTextColor} !important;
             path {
-               fill:${(props) => props.theme.lightTextColor} !important;
+               fill: ${(props) => props.theme.lightTextColor} !important;
             }
          }
       }

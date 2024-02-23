@@ -1,0 +1,15 @@
+.rbc-event {
+   padding: 0 !important;
+   background: none !important;
+   /* border: 1px solid #ddd !important; */
+   border: none !important;
+}
+.rbc-event-label {
+   display: none !important;
+}
+.rbc-day-slot .rbc-events-container {
+   margin-right: 0px !important;
+}
+.rbc-time-view .rbc-allday-cell {
+   display: none;
+}

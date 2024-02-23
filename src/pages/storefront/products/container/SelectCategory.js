@@ -52,9 +52,22 @@ const SelectCategory = ({ name, control, isUpdate }) => {
    });
 
    const {
+      data: findSelected,
+      isSuccess: successSelect,
+   } = useQuery({
+      enabled: !!field.value,
+      queryKey: [`${qKey.category}/find`, field.value],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `category/${field.value}`,
+         }),
+   });
+
+   const {
       data: dataOne,
       isSuccess: successOfOne,
-      isFetching,
+      isFetching
    } = useQuery({
       enabled: Boolean(headNav?.id) && headNav?.id !== '0',
       queryKey: [`${qKey.category}/one`, `${headNav?.id}`],
@@ -72,7 +85,7 @@ const SelectCategory = ({ name, control, isUpdate }) => {
          if (parentId) {
             // zowhon nested childrens iin toog avahiin tuld ashiglaj baigaa
             filtered = filtered?.find(item => item.key === parentId)
-         }else{
+         } else {
             filtered = filtered?.at(0)
          }
 
@@ -129,17 +142,15 @@ const SelectCategory = ({ name, control, isUpdate }) => {
 
    const catPats = useMemo(() => {
       return {
-         headNav: [...(dataOne?._source?.parents ?? []), dataOne?._source?.name] ?? [],
-         parentCat: renderData.find((item) => item?._id === field.value)?._source,
+         headNav: findSelected?._source?.parents ?? [],
+         parentCat: { name: findSelected?._source?.name },
       };
-   }, [field.value, dataOne]);
+   }, [successSelect]);
 
    // product iin update deer shuud item aa olj orj irj baival duusaa
    return (
       <StyledSelectSearch>
-         <Label title="Ангилал" required />
-
-         <div className="custom_path">{!!field.value && headNav?.id !== '0' && <ParentPath {...catPats} />}</div>
+         <Label title="Ангилал" required action={<AddTextButton size="sm" padding="3px 10px" onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Ангилал нэмэх" />} />
 
          <Popover
             open={popover}
@@ -188,12 +199,15 @@ const SelectCategory = ({ name, control, isUpdate }) => {
          >
             <StyledTrigger witherror={error?.message ?? ''} type="button" ref={refs} className={`select_input`}>
                <span className={`text ${field.value ? `` : `holder`}`}>
-                  {field.value ? renderData.find((item) => item._id === field.value)?._source?.name : `Ангилал сонгох..`}
+                  {findSelected?._source?.name ?? `Ангилал сонгох..`}
                </span>
                <SlArrowDown />
             </StyledTrigger>
          </Popover>
-         <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Ангилал нэмэх" />
+
+         <div className="custom_path">{catPats.headNav?.length > 0 ? <ParentPath {...catPats} /> : ''}</div>
+
+         {/* <AddTextButton onClick={() => setSelect({ isOpen: true, type: 'add' })} text="Ангилал нэмэх" /> */}
 
          <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
             <CategoryAction {...{ setSelect, select }} />
@@ -227,7 +241,7 @@ const StyledSelectSearch = styled(WrapperBox)`
       }
    }
    .select_input {
-      margin-bottom: 10px;
+      margin: 10px 0px;
       height: 38px;
    }
 `;

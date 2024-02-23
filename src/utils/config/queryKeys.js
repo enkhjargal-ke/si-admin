@@ -15,9 +15,21 @@ export const qKey = Object.freeze({
    category: 'category',
    discount: 'discount',
    property: 'property',
-   localStatusPath: 'local-status-path',
    catAncestor: 'category/tree/ancestor',
    variantoption: 'variant-option',
+   branch: 'branch',
+   staff: 'staff',
+   room: 'room',
+   schedule: 'schedule',
+   slot: 'slot',
+   calendar: 'calendar',
+   bookingCategory: 'services/catlist',
+   services: 'services',
    storeuser: 'storeuser',
+   appointment: 'appointment',
+   localStatusPath: 'local-status-path',
    adminconfig: 'adminconfig',
+
+   methodlist:'method/list',
+   credential:'credential'
 });

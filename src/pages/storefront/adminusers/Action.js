@@ -79,7 +79,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
       roleMutate({ body: { roleId: data.id }, method: 'delete' });
    };
 
-   if (selected.type === 'delete') return <DeleteContent handle={DeleteHandle} isLoading={isLoading} />;
+   if (selected.type === 'delete') return <DeleteContent modal={handle} handle={DeleteHandle} isLoading={isLoading} />;
 
    return (
       <Container>
