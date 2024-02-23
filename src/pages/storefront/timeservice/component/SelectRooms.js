@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, Table } from 'components/custom';
+import { Checkbox, Dialog, ErrorMessage, Table } from 'components/custom';
 import { holder } from 'pages/storefront/products';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useController } from 'react-hook-form';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
@@ -11,9 +11,9 @@ import request from 'utils/request';
 
 const SelectRooms = ({ control, name, multiple, branches, padding, defaultRooms }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: name });
-   // const [data, setData] = useState([]);
+   const { field, fieldState } = useController({ control: control, name: name, rules: { required: 'Өрөө оруулна уу' } });
    const [rooms, setRooms] = useState([]);
+   const mainRef = useRef();
 
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.room}/search`],
@@ -54,20 +54,29 @@ const SelectRooms = ({ control, name, multiple, branches, padding, defaultRooms 
       }
    }, [branches]);
 
+   useEffect(() => {
+      if (fieldState.error) {
+         mainRef.current.scrollIntoView();
+      }
+   }, [fieldState.error]);
+
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
             <span className="text">Өрөөнүүд</span>
             <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Өрөө нэмэх, хасах" />
          </div>
-         <Table
-            loading={isLoading}
-            columns={columnDef}
-            data={rooms?.filter((item) => (multiple ? field.value?.find((value) => value.id === item?.id) : field.value === item.id))}
-            hidePagination
-            hideHead
-            hideTh
-         />
+         <div className="content" ref={mainRef}>
+            <Table
+               loading={isLoading}
+               columns={columnDef}
+               data={rooms?.filter((item) => (multiple ? field.value?.find((value) => value.id === item?.id) : field.value === item.id))}
+               hidePagination
+               hideHead
+               hideTh
+            />
+            <ErrorMessage error={fieldState.error} />
+         </div>
 
          <Dialog
             depth={1}
@@ -181,6 +190,9 @@ const StyledSelect = styled.div`
       display: flex;
       align-items: center;
       justify-content: space-between;
+   }
+   .content {
+      position: relative;
    }
 `;
 const columnDef = [

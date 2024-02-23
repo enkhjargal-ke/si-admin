@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, Table } from 'components/custom';
+import { Checkbox, Dialog, ErrorMessage, Table } from 'components/custom';
 import { holder } from 'pages/storefront/products';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useController } from 'react-hook-form';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
@@ -11,8 +11,9 @@ import request from 'utils/request';
 
 const SelectBranches = ({ control, name, multiple, padding, defaultBranches }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: name });
+   const { field, fieldState } = useController({ control: control, name: name, rules: { required: 'Салбар оруулна уу' } });
    const [branches, setBranches] = useState([]);
+   const mainRef = useRef();
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.branch}/list`],
       queryFn: () =>
@@ -35,20 +36,29 @@ const SelectBranches = ({ control, name, multiple, padding, defaultBranches }) =
          setBranches(dd.map((item) => ({ ...item._source, id: item?._id })));
       }
    }, [defaultBranches]);
+
+   useEffect(() => {
+      if (fieldState.error) {
+         mainRef.current.scrollIntoView();
+      }
+   }, [fieldState.error]);
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
             <span className="text">Салбарууд</span>
             <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Салбар нэмэх, хасах" />
          </div>
-         <Table
-            loading={isLoading}
-            columns={columnDef}
-            data={branches?.filter((item) => (multiple ? field.value?.find((value) => value.id === item.id) : field.value === item.id))}
-            hidePagination
-            hideHead
-            hideTh
-         />
+         <div className="content" ref={mainRef}>
+            <Table
+               loading={isLoading}
+               columns={columnDef}
+               data={branches?.filter((item) => (multiple ? field.value?.find((value) => value.id === item.id) : field.value === item.id))}
+               hidePagination
+               hideHead
+               hideTh
+            />
+            <ErrorMessage error={fieldState.error} />
+         </div>
 
          <Dialog
             depth={1}
@@ -134,6 +144,9 @@ const StyledList = styled.div`
 `;
 const StyledSelect = styled.div`
    padding: ${(props) => props.padding ?? `0px`};
+   .content {
+      position: relative;
+   }
    .table_head {
       padding-bottom: 12px;
       font-size: ${(props) => props.theme.fs2};

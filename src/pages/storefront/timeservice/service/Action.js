@@ -1,14 +1,14 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Sticky from 'components/custom/utils/Sticky';
 import Header from 'components/layouts/Header';
-import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import RouteHeader from 'components/RouteHeader';
-import { Button, Dialog, SelectInput, TextInput } from 'components/custom';
+import { Button, Checkbox, Dialog, SelectInput, TextInput } from 'components/custom';
 import { CiTrash } from 'react-icons/ci';
 import { TfiCheck } from 'react-icons/tfi';
 import { GoArrowLeft } from 'react-icons/go';
@@ -20,10 +20,11 @@ import SelectBranches from '../component/SelectBranches';
 import SelectRooms from '../component/SelectRooms';
 import SelectStaffs from '../component/SelectStaffs';
 import SelectPolicy from '../component/SelectPolicy';
-import ChooseData from '../component/ChooseData';
+// import ChooseData from '../component/ChooseData';
 import SelectPrice from '../component/SelectPrice';
 import ServiceOptions from '../component/ServiceOptions';
 import WorkingHours from '../workschedule';
+import Accordning from 'components/custom/Accordning';
 const initial = {
    name: '',
    category: [],
@@ -104,8 +105,7 @@ const Action = () => {
       reset,
       watch,
       setValue,
-      clearErrors,
-      formState: { errors },
+      formState: { errors, isValid },
    } = useForm({ defaultValues: initial });
    const service = watch();
    const { isFetching } = useQuery({
@@ -121,6 +121,14 @@ const Action = () => {
       },
       onError: () => navigate(`/webspaces/${storeid}/timeservice/service`),
    });
+   const [accordions, setAccordions] = useState({ data: { service: 'value-0', branches: 'value-0' }, event: null });
+
+   useEffect(() => {
+      if (accordions.event) {
+         handleSubmit((data) => mutate(data))(accordions.event);
+      }
+   }, [accordions]);
+
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -135,11 +143,26 @@ const Action = () => {
          navigate(`/webspaces/${storeid}/timeservice/service`);
       },
    });
-   const finalSubmit = (data) => {
-      mutate(data);
+
+   const finalSubmit = (event) => {
+      let cusdata = {};
+      for (const key in accordions?.data) {
+         cusdata[key] = accordions?.data[key];
+         if (accordions?.data[key] === '') {
+            cusdata[key] = 'value-0';
+         }
+      }
+      setAccordions({ event: event, data: cusdata });
    };
+
    return (
-      <StyledServiceAction onSubmit={handleSubmit(finalSubmit)}>
+      <StyledServiceAction
+         onSubmit={(e) => {
+            e.stopPropagation();
+            finalSubmit(e);
+            // handleSubmit(() => finalSubmit(e));
+         }}
+      >
          <Sticky stuckClasses="inscroll_header">
             <Header
                initialLoad={isFetching}
@@ -183,102 +206,180 @@ const Action = () => {
 
          <div className="parent">
             <div className="main_sectors">
-               <CollapseBox title="Үйлчилгээний төрөл" text={service?.type}>
-                  <ChooseData name="type" control={control} optionsData={typeOptions} />
-               </CollapseBox>
-               <CollapseBox title="Booking limit type" text={service?.booking_limit_type}>
-                  <ChooseData name="booking_limit_type" control={control} optionsData={limitTypeOptions} />
-               </CollapseBox>
-               <CollapseBox title="Booking request" text={service?.booking_request}>
-                  <ChooseData name="booking_request" control={control} optionsData={bookingRequestOptions} />
-               </CollapseBox>
-               <CollapseBox
-                  title="Үйлчилгээний дэлгэрэнгүй"
-                  isCollapsed={true}
-                  isError={Object.keys(errors).length !== 0}
-                  clearErrors={clearErrors}
-               >
-                  <WrapperBox padding="24px">
-                     <TextInput
-                        name="name"
-                        label="Нэр"
-                        control={control}
-                        rules={{ required: 'Үйлчилгээний нэр оруулна уу' }}
-                        placeholder="Нэр"
-                     />
-                     <ImagesAction state={service} setValue={setValue} onChange={setValue} />
-                     <div className="half">
-                        <div className="half-item">
-                           <TextInput
-                              name="duration"
-                              type="number"
-                              label="Duration"
-                              control={control}
-                              rules={{ required: 'Duration' }}
-                              placeholder="Duration..."
-                              className="first"
-                           />
-                           <SelectInput
-                              control={control}
-                              name="duration_measure"
-                              options={durationMeasureOptions}
-                              label="Duration_measure"
-                              rules={{ required: 'Duration_measure сонгоно уу' }}
-                              className="second"
-                           />
-                        </div>
-                     </div>
-                     {/* {service?.booking_limit_type === 'unlimited' && (
-                        <div className="half">
-                           <div className="half-item">
-                              <TextInput
-                                 name="custom_interval_duration"
-                                 type="number"
-                                 label="Custom_interval_duration"
-                                 control={control}
-                                 rules={{ required: 'Custom_interval_duration' }}
-                                 placeholder="Custom_interval_duration..."
-                                 className="first"
-                              />
-                              <SelectInput
-                                 control={control}
-                                 name="interval_measure"
-                                 options={durationMeasureOptions}
-                                 label="Interval_measure"
-                                 rules={{ required: 'Interval_measure сонгоно уу' }}
-                                 className="second"
-                              />
-                           </div>
-                        </div>
-                     )} */}
+               <Accordning
+                  defaultValue={0}
+                  className="service_items"
+                  padding="0"
+                  opions={[
+                     {
+                        title: <div className="">Үйлчилгээний төрөл</div>,
+                        content: (
+                           <Content>
+                              <div className="accord_wrapper">
+                                 {typeOptions.map((item, index) => (
+                                    <div key={index}>
+                                       <Checkbox
+                                          onChange={() => setValue('type', item.value)}
+                                          label={item.label}
+                                          checked={service?.type === item.value}
+                                       ></Checkbox>
+                                    </div>
+                                 ))}
+                              </div>
+                           </Content>
+                        ),
+                     },
+                  ]}
+                  withBorder
+               />
 
-                     <div className="half">
-                        <div className="half-item">
-                           <TextInput
-                              name="buffer_duration"
-                              type="number"
-                              label="Buffer_duration"
-                              control={control}
-                              rules={{ required: 'Buffer_duration' }}
-                              placeholder="Buffer_duration..."
-                              className="first"
-                           />
-                           <SelectInput
-                              control={control}
-                              name="buffer_duration_measure"
-                              options={durationMeasureOptions}
-                              label="Buffer_duration_measure"
-                              rules={{ required: 'Buffer_duration_measure сонгоно уу' }}
-                              className="second"
-                           />
-                        </div>
-                     </div>
-                  </WrapperBox>
-               </CollapseBox>
-               <CollapseBox title="Салбар, Өрөө" isCollapsed={true} padding="24px">
-                  <SelectBranches control={control} multiple name="branches" padding={'24px'} />
-                  <SelectRooms control={control} name="rooms" multiple branches={service?.branches} padding={'24px'} />
-               </CollapseBox>
+               <Accordning
+                  defaultValue={0}
+                  className="service_items"
+                  padding=""
+                  opions={[
+                     {
+                        title: <div className="">Booking limit type</div>,
+                        content: (
+                           <Content>
+                              <div className="accord_wrapper">
+                                 {limitTypeOptions.map((item, index) => (
+                                    <div key={index}>
+                                       <Checkbox
+                                          onChange={() => setValue('booking_limit_type', item.value)}
+                                          label={item.label}
+                                          checked={service?.booking_limit_type === item.value}
+                                       ></Checkbox>
+                                    </div>
+                                 ))}
+                              </div>
+                           </Content>
+                        ),
+                     },
+                  ]}
+                  withBorder
+               />
+               <Accordning
+                  defaultValue={0}
+                  className="service_items"
+                  padding="0"
+                  opions={[
+                     {
+                        title: <div className="">Booking request</div>,
+                        content: (
+                           <Content>
+                              <div className="accord_wrapper">
+                                 {bookingRequestOptions.map((item, index) => (
+                                    <div key={index}>
+                                       <Checkbox
+                                          onChange={() => setValue('booking_request', item.value)}
+                                          label={item.label}
+                                          checked={service?.booking_request === item.value}
+                                       ></Checkbox>
+                                    </div>
+                                 ))}
+                              </div>
+                           </Content>
+                        ),
+                     },
+                  ]}
+                  withBorder
+               />
+               <Accordning
+                  defaultValue={0}
+                  className="service_items"
+                  padding="0"
+                  value={accordions?.data?.service}
+                  onValueChange={(value) => {
+                     setAccordions((prev) => ({ event: null, data: { ...prev.data, service: value } }));
+                  }}
+                  opions={[
+                     {
+                        title: <div className="">Үйлчилгээний дэлгэрэнгүй</div>,
+                        content: (
+                           <Content>
+                              <TextInput
+                                 name="name"
+                                 label="Нэр"
+                                 control={control}
+                                 rules={{ required: 'Үйлчилгээний нэр оруулна уу' }}
+                                 placeholder="Нэр"
+                              />
+                              <ImagesAction state={service} setValue={setValue} onChange={setValue} />
+                              <div className="half">
+                                 <div className="half-item">
+                                    <TextInput
+                                       name="duration"
+                                       type="number"
+                                       label="Duration"
+                                       control={control}
+                                       rules={{ required: 'Duration' }}
+                                       placeholder="Duration..."
+                                       className="first"
+                                    />
+                                    <SelectInput
+                                       control={control}
+                                       isClearable={false}
+                                       name="duration_measure"
+                                       options={durationMeasureOptions}
+                                       label="Duration_measure"
+                                       rules={{ required: 'Duration_measure сонгоно уу' }}
+                                       className="second"
+                                    />
+                                 </div>
+                              </div>
+
+                              <div className="half">
+                                 <div className="half-item">
+                                    <TextInput
+                                       name="buffer_duration"
+                                       type="number"
+                                       label="Buffer_duration"
+                                       control={control}
+                                       rules={{ required: 'Buffer_duration' }}
+                                       placeholder="Buffer_duration..."
+                                       className="first"
+                                    />
+                                    <SelectInput
+                                       control={control}
+                                       name="buffer_duration_measure"
+                                       isClearable={false}
+                                       options={durationMeasureOptions}
+                                       label="Buffer_duration_measure"
+                                       rules={{ required: 'Buffer_duration_measure сонгоно уу' }}
+                                       className="second"
+                                    />
+                                 </div>
+                              </div>
+                           </Content>
+                        ),
+                     },
+                  ]}
+                  withBorder
+               />
+               <Accordning
+                  defaultValue={0}
+                  className="service_items"
+                  padding="0"
+                  value={accordions?.data?.branches}
+                  onValueChange={(value) => {
+                     setAccordions((prev) => ({ event: null, data: { ...prev.data, branches: value } }));
+                  }}
+                  opions={[
+                     {
+                        title: <div className="">Салбар, Өрөө</div>,
+                        content: (
+                           <Content>
+                              <SelectBranches control={control} multiple name="branches" padding={'24px'} />
+                              <SelectRooms control={control} name="rooms" multiple branches={service?.branches} padding={'24px'} />
+                           </Content>
+                        ),
+                     },
+                  ]}
+                  withBorder
+               />
+
+               {/* 
                <CollapseBox title="Service Options" isCollapsed={true}>
                   <ServiceOptions control={control} name="service_options" branches={service?.branches} rooms={service?.rooms} />
                </CollapseBox>
@@ -293,7 +394,7 @@ const Action = () => {
                </CollapseBox>
                <CollapseBox title="Policy" isCollapsed={true} isError={Object.keys(errors).length !== 0} clearErrors={clearErrors}>
                   <SelectPolicy control={control} />
-               </CollapseBox>
+               </CollapseBox> */}
             </div>
             <div className="right_sector">
                {!isNew && (
@@ -370,5 +471,17 @@ const StyledServiceAction = styled.form`
          grid-template-columns: 1fr 1fr;
          grid-gap: 15px;
       }
+   }
+   // .service_items {
+
+   // }
+`;
+const Content = styled.div`
+   padding: 24px;
+   background: #fff;
+   .accord_wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
    }
 `;

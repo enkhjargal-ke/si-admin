@@ -28,6 +28,7 @@ const index = ({ name }) => {
             },
          }),
    });
+   
    const { mutate, isLoading: updateLoad } = useMutation({
       mutationFn: (body) =>
          request({
@@ -48,7 +49,6 @@ const index = ({ name }) => {
       }
       navigate(`${data.id}`);
    };
-
    return (
       <StyledCategory>
          <Header title={name} onClick={() => navigate('new')} btntext={name + ' нэмэх'} />
