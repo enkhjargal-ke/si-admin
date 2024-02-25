@@ -168,7 +168,7 @@ const ReactBigCalendar = () => {
          </div>
          <Dialog
             title={selectedEvent?.data?.title}
-            width={500}
+            width={600}
             open={selectedEvent.isOpen}
             onCancel={() => setSelectedEvent({ isOpen: false })}
          >

@@ -1,52 +1,35 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button, Checkbox, Dialog, Table } from 'components/custom';
 import DeleteContent from 'components/DeleteContent';
-import EmptyState from 'components/EmptyState';
 import Header from 'components/layouts/Header';
-import { Empty } from 'components/svgs/advanced';
 import { addMinutes, format } from 'date-fns';
 import React, { useState } from 'react';
-// import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
-import Services from '../calendar/components/Services';
 import { getDayName } from '../workschedule';
+import Filters from '../calendar/components/Filters';
 
 const index = (props) => {
    const navigate = useNavigate();
    const [selectData, setSelectData] = useState(initialAction);
    const [rowSelection, setRowSelection] = useState({});
-   const [service, setService] = useState({});
+   const [bookingLimitType, setBookingLimitType] = useState();
+   const [filter, setFilter] = useState({});
+
    const { data = [], isLoading } = useQuery({
-      queryKey: [`${qKey.slot}/${service?.booking_limit_type}/list`],
-      enabled: service?.id ? true : false,
+      queryKey: [`${qKey.slot}/${bookingLimitType}/list`, filter],
+      enabled: bookingLimitType ? true : false,
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `slot/${service?.booking_limit_type}/list`,
+            url: `slot/${bookingLimitType}/list`,
             method: 'post',
-            body: {
-               service_id: service?.id,
-            },
+            body: { ...filter, service_id: filter?.service_id[0] },
          }),
    });
-   // const { data: dataUnlimited, isUnlimitedLoading } = useQuery({
-   //    queryKey: [`${qKey.slot}/unlimited/list`],
-   //    queryFn: () =>
-   //       request({
-   //          mainUrl: window.urls.product,
-   //          url: 'slot/unlimited/list',
-   //          method: 'post',
-   //          body: {
-   //             page: 1,
-   //             pageSize: 10,
-   //          },
-   //       }),
-   // });
-
    const { mutate, isLoading: updateLoad } = useMutation({
       mutationFn: (body) =>
          request({
@@ -56,7 +39,7 @@ const index = (props) => {
             body: body?.data,
          }),
       onSuccess: () => {
-         useReFetch(`${qKey.slot}/${service?.booking_limit_type}/list`);
+         useReFetch(`${qKey.slot}/${bookingLimitType}/list`);
          // useReFetch(`${qKey.slot}/unlimited/list`);
          // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false });
@@ -64,34 +47,15 @@ const index = (props) => {
       },
    });
 
-   // const action = (isOpen, type, data) => {
-   //    // if (type === 'delete') {
-   //    //    setSelectData({ isOpen, type, data });
-   //    //    return;
-   //    // }
-   //    // navigate(`${data.id}`);
-   //    console.log(rowSelection);
-   //    // if (type === 'select') {
-   //    //    rowSelection.find((item) => item.id === data.id)
-   //    //       ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
-   //    //       : setRowSelection((prev) => [...prev, data]);
-   //    //    // data?.select
-   //    //    //    ? setRowSelection((prev) => prev.filter((item) => item.id !== data.id))
-   //    //    //    : setRowSelection((prev) => [...prev.filter((item) => item.id !== data.id), { ...data, select: !data?.select }]);
-   //    // }
-   // };
-
    return (
       <StyledContainer>
          <Header onClick={() => navigate('new')} title={props.name} />
          <div className="body-wrapper">
-            <Services onChange={setService} serviceId={service?.id} />
-
-            {data?.length === 0 ? (
+            {/* {data?.length === 0 ? (
                <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
-            ) : (
-               <div className="wrapper">
-                  {/* <span className="header">Limited</span> */}
+            ) : ( */}
+            <div className="wrapper">
+               <div className="left_side">
                   <Table
                      loading={isLoading}
                      columns={columnDef}
@@ -118,7 +82,7 @@ const index = (props) => {
                                     method: 'post',
                                     url: 'slot/bulk/update',
                                     data: {
-                                       slot_type: service?.booking_limit_type,
+                                       slot_type: bookingLimitType,
                                        slot_ids: Object.keys(rowSelection).map((item) => data[item]?._id),
                                        action: 'block',
                                     },
@@ -137,7 +101,7 @@ const index = (props) => {
                                     method: 'post',
                                     url: 'slot/bulk/update',
                                     data: {
-                                       slot_type: service?.booking_limit_type,
+                                       slot_type: bookingLimitType,
                                        slot_ids: Object.keys(rowSelection).map((item) => data[item]?._id),
                                        action: 'unblock',
                                     },
@@ -150,53 +114,11 @@ const index = (props) => {
                      }
                   />
                </div>
-            )}
-            {/* {dataUnlimited?.length === 0 ? (
-               <EmptyState
-                  icon={<Empty />}
-                  action={() => navigate('new')}
-                  title="Unlimited slot байхгүй байна"
-                  actionTitle={`Slot үүсгэх`}
-               />
-            ) : (
-               <div className="wrapper">
-                  <span className="header">Unlimited</span> */}
-            {/* <Table
-                     isScroll
-                     loading={isUnlimitedLoading}
-                     columns={[
-                        {
-                           header: () => (
-                              <Actionstyle>
-                                 <div
-                                    onClick={() =>
-                                       rowSelection?.length === 0
-                                          ? setRowSelection(data.map((item) => ({ id: item?._id, ...item?.source })))
-                                          : setRowSelection([])
-                                    }
-                                    className="action"
-                                 >
-                                    <MdEdit />
-                                 </div>
-                              </Actionstyle>
-                           ),
-                           accessorKey: 'select_item',
-                           size: 100,
-                           cell: ({ row, getValue }) => {
-                              return (
-                                 <Checkbox
-                                    checked={row.original?.select}
-                                    onChange={() => row.original?.action?.(true, 'select', row.original)}
-                                 />
-                              );
-                           },
-                        },
-                        ...columnDef,
-                     ]}
-                     data={dataUnlimited?.map((item) => ({ id: item?._id, ...item?._source, action: action }))}
-                  /> */}
-            {/* </div>
-            )} */}
+               <div className="right_side">
+                  {/* <Services onChange={setService} serviceId={service?.id} /> */}
+                  <Filters setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
+               </div>
+            </div>
          </div>
          <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent
@@ -226,11 +148,27 @@ const columnDef = [
       },
    },
    {
-      header: 'Service name',
+      header: 'Үйлчилгээний нэр',
       accessorKey: 'service_data',
       // size: 50,
       cell: ({ getValue }) => {
          return <StyledCont>{getValue()?.name}</StyledCont>;
+      },
+   },
+   {
+      header: 'Салбар',
+      accessorKey: 'branch',
+      // size: 50,
+      cell: ({ row }) => {
+         return <StyledCont>{row.original?.branch_data?.name}</StyledCont>;
+      },
+   },
+   {
+      header: 'Өрөө',
+      accessorKey: 'room',
+      // size: 50,
+      cell: ({ row }) => {
+         return <StyledCont>{row.original?.room_data?.name}</StyledCont>;
       },
    },
    {
@@ -281,38 +219,31 @@ const columnDef = [
       },
    },
    {
-      header: 'Interval_type',
-      accessorKey: 'interval_type',
+      header: 'Нийт захиалгийн тоо',
+      accessorKey: 'total_slot',
       cell: ({ getValue }) => {
          return <>{getValue()} </>;
       },
    },
+   // {
+   //    header: 'Blocked_slot',
+   //    accessorKey: 'blocked_slot',
+   //    cell: ({ getValue }) => {
+   //       return <>{getValue()} </>;
+   //    },
+   // },
    {
-      header: 'Available_slot',
-      accessorKey: 'available_slot',
-      cell: ({ getValue }) => {
-         return <>{getValue()} </>;
-      },
-   },
-   {
-      header: 'Blocked_slot',
-      accessorKey: 'blocked_slot',
-      cell: ({ getValue }) => {
-         return <>{getValue()} </>;
-      },
-   },
-   {
-      header: 'Booked_slot',
+      header: 'Захиалсан захиалгийн тоо',
       accessorKey: 'booked_slot',
       cell: ({ getValue }) => {
          return <>{getValue()} </>;
       },
    },
    {
-      header: 'Total_slot',
-      accessorKey: 'total_slot',
-      cell: ({ getValue }) => {
-         return <>{getValue()} </>;
+      header: 'Үлдсэн захиалгийн тоо',
+      accessorKey: 'action',
+      cell: ({ row }) => {
+         return <>{row.original?.available_slot} </>;
       },
    },
    // {
@@ -332,29 +263,21 @@ const columnDef = [
    //    ),
    // },
 ];
-// const StyledImage = styled.div`
-//    display: grid;
-//    place-items: center;
-//    img {
-//       border-radius: ${(props) => props.theme.halfBorderRadius};
-//       width: 38px;
-//       height: 38px;
-//       overflow: hidden;
-//       object-fit: cover;
-//    }
-// `;
 const StyledContainer = styled.div`
    .body-wrapper {
       display: flex;
       flex-direction: column;
       gap: 30px;
       .wrapper {
-         display: flex;
-         flex-direction: column;
-         gap: 20px;
-         .header {
-            font-size: ${(props) => props.theme.fs4};
-            font-weight: 500;
+         width: 100%;
+         display: grid;
+         grid-template-columns: repeat(12, 1fr);
+         gap: ${(props) => props.theme.cardsGap}px;
+         .left_side {
+            grid-column: span 8 / auto;
+         }
+         .right_side {
+            grid-column: span 4 / auto;
          }
          .actions {
             display: flex;

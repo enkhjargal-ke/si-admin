@@ -12,8 +12,8 @@ import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 
 const typeOptions = Object.freeze([
-   { value: 'work', label: 'work' },
-   { value: 'break', label: 'break' },
+   { value: 'work', label: 'Ажиллана' },
+   { value: 'break', label: 'Амарна' },
 ]);
 
 const initialSchedule = {
@@ -343,7 +343,7 @@ const columnDef = [
                   : getValue().map((item, index) => (
                        <div className="dd" key={index}>
                           <div className="box">{`${item.start} - ${item.end}`}</div>
-                          <div className="box">{`${item.type}`}</div>
+                          <div className="box">{typeOptions.find((it) => it.value === item.type)?.label}</div>
                        </div>
                     ))}
             </StyledCont>

@@ -17,6 +17,7 @@ import { mn } from 'date-fns/locale';
 import { getDayName } from '../workschedule';
 import SelectBranches from '../component/SelectBranches';
 import SelectRooms from '../component/SelectRooms';
+import { RiAddLine } from 'react-icons/ri';
 
 const initial = {
    start_date: '',
@@ -27,20 +28,19 @@ const initial = {
 };
 
 const initialType = Object.freeze([
-   { value: 'based_duration', label: 'based_duration' },
-   { value: 'custom_interval', label: 'custom_interval' },
+   { value: 'based_duration', label: 'Үндсэн цагаар' },
+   { value: 'custom_interval', label: 'Шинээр оруулах' },
 ]);
 
 const Action = () => {
    const navigate = useNavigate();
    const { slotid, storeid } = useParams();
    const isNew = slotid === 'new';
-   // const [confirm, setConfirm] = useState(false);
    const checkedDataWrapperRef = useRef();
    const { handleSubmit, control, reset, watch, setValue, setError, clearErrors, unregister } = useForm({ defaultValues: initial });
    const slot = watch();
    const [serviceData, setServiceData] = useState();
-   const [chekedData, setChekedData] = useState([]);
+   const [chekedData, setChekedData] = useState({ checked: false, data: [] });
    const [workingSchedule, setWorkingSchedule] = useState([]);
 
    useQuery({
@@ -65,7 +65,7 @@ const Action = () => {
             body: body ?? {},
          }),
       onSuccess: (data) => {
-         setChekedData(data);
+         setChekedData({ checked: true, data });
          //  useReFetch(`${qKey.slot}/search`);
          //  navigate(`/webspaces/${storeid}/timeservice/slot`);
       },
@@ -134,36 +134,40 @@ const Action = () => {
                // initialLoad={isFetching}
                isLoading={isLoading}
                className="header_v2"
-               htmlType="submit"
+               // htmlType="submit"
                Icon={isNew ? null : TfiCheck}
                title={
                   <RouteHeader
                      height="auto"
                      data={[
-                        { title: 'Slot', onClick: () => navigate(`/webspaces/${storeid}/timeservice/slot`) },
+                        { title: 'Цагийн хуваарь', onClick: () => navigate(`/webspaces/${storeid}/timeservice/slot`) },
                         {
-                           title: isNew ? 'Slot үүсгэх' : slot?.firstname + ' ' + slot?.lastname ?? '...',
+                           title: isNew ? 'Цагийн хуваарь үүсгэх' : slot?.firstname + ' ' + slot?.lastname ?? '...',
                            isActive: true,
                         },
                      ]}
                   />
                }
-               btntext="Хадгалах"
+               // btntext="Хадгалах"
+               disabled={true}
                headAction={
                   <>
-                     {/* {!isNew ? (
-                        <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
-                           Устгах
-                        </Button>
-                     ) : (
-                        <div />
-                     )} */}
                      <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/timeservice/staff`)} variant="secondary">
                         Болих
                      </Button>
+                     <Button
+                        loading={isLoading}
+                        disabled={!chekedData?.checked && chekedData?.data?.length === 0}
+                        variant="primary"
+                        icon={<RiAddLine />}
+                        type={'submit'}
+                        onClick={handleSubmit(onSubmit)}
+                     >
+                        Хадгалах
+                     </Button>
                   </>
                }
-               onClick={handleSubmit(onSubmit)}
+               // onClick={handleSubmit(onSubmit)}
             />
          </Sticky>
 
@@ -177,9 +181,9 @@ const Action = () => {
                            name="service_id"
                            rules={{ required: 'Service сонгоно уу' }}
                            control={control}
-                           label="Service"
+                           label="Үйлчилгээ"
                            //  isMulti
-                           placeholder="Service"
+                           placeholder="Үйлчилгээ сонгоно уу"
                            options={serviceDatas?.map((el) => ({ id: el._id, ...el._source }))}
                            selectValue="id"
                            selectLabel="name"
@@ -245,11 +249,11 @@ const Action = () => {
                                  control={control}
                                  name="total_slot"
                                  rules={{
-                                    required: 'Total Slot оруулна уу',
+                                    required: 'Захиалгийн тоо оруулна уу',
                                  }}
                                  type="number"
-                                 placeholder="Total Slot"
-                                 label="Total Slot"
+                                 placeholder="Захиалгийн тоо оруулна уу"
+                                 label="Захиалгийн тоо"
                                  // width="100px"
                               />
                            </div>
@@ -259,11 +263,11 @@ const Action = () => {
                         <div className="item">
                            <SelectInput
                               name="interval_type"
-                              rules={{ required: 'Type сонгоно уу' }}
+                              rules={{ required: 'Үргэлжлэх хугацааны төрөл сонгоно уу' }}
                               control={control}
-                              label="Type"
+                              label="Үргэлжлэх хугацааны төрөл"
                               //  isMulti
-                              placeholder="Type"
+                              placeholder="Үргэлжлэх хугацааны төрөл сонгоно уу"
                               options={initialType}
                               selectValue="value"
                               selectLabel="label"
@@ -274,9 +278,10 @@ const Action = () => {
                               <TextInput
                                  control={control}
                                  name="interval_duration_minute"
+                                 rules={{ required: 'Үргэлжлэх хугацаа оруулна уу' }}
                                  type="number"
-                                 placeholder="Interval Duration"
-                                 label="Interval Duration"
+                                 placeholder="Үргэлжлэх хугацаа"
+                                 label="Үргэлжлэх хугацаа(минутаар)"
                                  // width="100px"
                               />
                            </div>
@@ -302,7 +307,7 @@ const Action = () => {
 
                      <div className="table">
                         <input className="hidden" ref={checkedDataWrapperRef} />
-                        <Table loading={isLoadingCheck} columns={columnDef} data={chekedData} hidePagination hideHead />
+                        <Table loading={isLoadingCheck} columns={columnDef} data={chekedData?.data} hidePagination hideHead />
                      </div>
                   </WrapperBox>
                </div>

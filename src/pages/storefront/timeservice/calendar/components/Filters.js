@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const Filters = ({ setFilter, filter }) => {
+const Filters = ({ setFilter, filter, setBookingLimitType }) => {
    const [service, setService] = useState();
    const handleFilter = (name, data) => {
       setFilter((prev) => ({ ...prev, [name]: data }));
@@ -16,6 +16,7 @@ const Filters = ({ setFilter, filter }) => {
          const serv = data.find((item) => item?._id === filter?.service_id[0]);
          if (serv) {
             setService({ ...serv?._source, id: serv?._id });
+            setBookingLimitType && setBookingLimitType(serv?._source?.booking_limit_type);
             handleFilter('branch_id', serv?._source.branches[0]?.id);
          }
       }

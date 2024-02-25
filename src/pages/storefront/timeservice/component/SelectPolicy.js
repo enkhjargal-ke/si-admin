@@ -5,14 +5,14 @@ import styled from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 
 const cancellationOptions = Object.freeze([
-   { value: 'flexible', label: 'flexible' },
-   { value: 'moderate', label: 'moderate' },
-   { value: 'strict', label: 'strict' },
+   { value: 'flexible', label: 'Уян хатан' },
+   { value: 'moderate', label: 'Дунд' },
+   { value: 'strict', label: 'Хатуу' },
 ]);
 const rescheduleOptions = Object.freeze([
-   { value: 'flexible', label: 'flexible' },
-   { value: 'moderate', label: 'moderate' },
-   { value: 'strict', label: 'strict' },
+   { value: 'flexible', label: 'Уян хатан' },
+   { value: 'moderate', label: 'Дунд' },
+   { value: 'strict', label: 'Хатуу' },
 ]);
 const SelectPolicy = ({ control }) => {
    return (
@@ -20,14 +20,7 @@ const SelectPolicy = ({ control }) => {
          <SelectPolicyC
          // onSubmit={handleSubmitWithoutPropagation}
          >
-            <TextInput
-               autoFocus={true}
-               name="policy.name"
-               label="Нэр"
-               control={control}
-               rules={{ required: 'Нэр оруулна уу' }}
-               placeholder="Нэр..."
-            />
+            <TextInput name="policy.name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
             <TextInput
                name="policy.description"
                label="Тайлбар"
@@ -44,21 +37,23 @@ const SelectPolicy = ({ control }) => {
             />
             <SelectInput
                name="policy.cancellation"
-               rules={{ required: 'Cancellation' }}
+               rules={{ required: 'Цуцлалт оруулна уу' }}
                control={control}
-               label="Cancellation"
+               label="Цуцлалт"
                // isMulti
-               placeholder="Cancellation"
+               isClearable={false}
+               placeholder="Цуцлалт"
                options={cancellationOptions}
                selectValue="value"
                selectLabel="label"
             />
             <SelectInput
                name="policy.reschedule"
-               rules={{ required: 'Reschedule' }}
+               rules={{ required: 'Хуваарь өөрчлөлт оруулна уу' }}
                control={control}
-               label="Reschedule"
-               placeholder="Reschedule..."
+               isClearable={false}
+               label="Хуваарь өөрчлөлт"
+               placeholder="Хуваарь өөрчлөлт..."
                options={rescheduleOptions}
                selectValue="value"
                selectLabel="label"

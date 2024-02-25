@@ -15,9 +15,9 @@ import { PiListNumbers } from 'react-icons/pi';
 import { IoClose } from 'react-icons/io5';
 
 const initialField = {
-   label: 'Талбарын нэр',
+   label: 'Талбар 1',
    type: 'text',
-   placeholder: 'Талбарын нэр',
+   placeholder: 'Талбар 1',
    required: false,
    choices: [],
 };
@@ -34,11 +34,6 @@ const typeOptions = Object.freeze([
 
 const SelectForm = ({ control }) => {
    const { fields, append, remove, update } = useFieldArray({ control, name: 'booking_form.fields' });
-
-   // const onSubmit = (data) => {
-   //    console.log(data);
-   // };
-
    return (
       <WrapperBox padding="24px" className="wrap_box">
          <SelectFormContainer>
@@ -56,16 +51,11 @@ const SelectForm = ({ control }) => {
             <div
                className="new-field-action"
                onClick={() => {
-                  append(initialField);
+                  append({ ...initialField, label: `Талбар ${fields.length + 1}`, placeholder: `Талбар ${fields.length + 1}` });
                }}
             >
                <AddTextButton text="Талбар нэмэх" />
             </div>
-            {/* <div className="form-action">
-               <Button disabled={!isDirty} type="submit" className="main">
-                  Хадгалах
-               </Button>
-            </div> */}
          </SelectFormContainer>
       </WrapperBox>
    );
@@ -73,11 +63,12 @@ const SelectForm = ({ control }) => {
 
 const FormField = ({ removeField, updateField, data, index }) => {
    const { handleSubmit, control, reset, watch, setValue } = useForm({ defaultValues: data });
-   // const { fields: choices, append, remove, update } = useFieldArray({ control, name: 'choices' });
    const field = watch();
    const [collapse, setCollapse] = useState(false);
    const findedCol = typeOptions?.find((el) => el.value === field?.type);
-
+   useEffect(() => {
+      setValue('placeholder', field.label);
+   }, [field.label]);
    const chAction = (length) => {
       return `Сонголт ${length + 1}`;
    };
@@ -139,13 +130,13 @@ const FormField = ({ removeField, updateField, data, index }) => {
                      placeholder="Талбарын нэр"
                   />
 
-                  <TextInput
+                  {/* <TextInput
                      control={control}
                      name={`placeholder`}
                      rules={{ required: 'Placeholder оруулна уу' }}
                      label="Placeholder"
                      placeholder="Placeholder"
-                  />
+                  /> */}
 
                   {findedCol?.group === 'select' && (
                      <StyledSelectBody>

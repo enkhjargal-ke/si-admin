@@ -155,6 +155,9 @@ const StyledSelect = styled.div`
       display: flex;
       align-items: center;
       justify-content: space-between;
+      .text {
+         font-weight: 600;
+      }
    }
 `;
 const columnDef = [

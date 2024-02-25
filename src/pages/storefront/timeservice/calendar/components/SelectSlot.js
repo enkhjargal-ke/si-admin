@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Dialog, TextInput } from 'components/custom';
+import { Button, Dialog, Tabs, TextInput } from 'components/custom';
 import { useMutation } from '@tanstack/react-query';
 import request from 'utils/request';
 import { holder } from 'pages/storefront/products';
@@ -8,7 +8,8 @@ import moment from 'moment';
 import Appointment from './Appointment';
 
 const SelectSlot = ({ selected, handle, refetch }) => {
-   const [appointment, setAppointment] = useState(false);
+   const [modalOpen, setModalOpen] = useState(false);
+   const [current, setCurrent] = useState('main'); //mainconfig
    const { mutate, isLoading } = useMutation({
       mutationFn: (type) =>
          request({
@@ -29,93 +30,99 @@ const SelectSlot = ({ selected, handle, refetch }) => {
    });
    const closeDialog = () => {
       handle(false);
-      setAppointment(false);
+      setModalOpen(false);
    };
    return (
       <StyledContent>
-         <div className="header">
-            {/* <div className="title">{selected?.data?.service_data?.name}</div> */}
-            <div className="cc">
-               <div className="time">
-                  {moment(selected?.data?.start).format('YYYY MMM Do, HH:mm')} - {moment(selected?.data?.end).format('HH:mm')}
-               </div>
-               <div className="button">
-                  {selected?.data?.available_slot > 0 && (
-                     <Button loading={isLoading} onClick={() => setAppointment(true)}>
-                        Цаг захиалах
-                     </Button>
-                  )}
-               </div>
-            </div>
-         </div>
-         <div className="content-body">
-            <div className="slots">
-               <div className="half-items">
-                  <TextInput className="item" disabled label="Total_slot" value={selected?.data?.total_slot} />
-                  <TextInput className="item" disabled label="Available_slot" value={selected?.data?.available_slot} />
-               </div>
-               <div className="half-items">
-                  <TextInput className="item" disabled label="Blocked_slot" value={selected?.data?.blocked_slot} />
-                  <TextInput className="item" disabled label="Booked_slot" value={selected?.data?.booked_slot} />
-               </div>
-            </div>
-            <div className="content">
-               <div className="wrapper">
-                  <div className="items">
-                     <div className="title">Салбар</div>
-                     <div className="item-wrapper">
-                        <TextInput className="item" disabled label="Нэр" value={selected?.data?.branch_data?.name} />
-                        <div className="item">
-                           <img
-                              className="image"
-                              src={
-                                 selected?.data?.branch_data?.image !== '' && selected?.data?.branch_data?.image
-                                    ? selected?.data?.branch_data?.image
-                                    : holder
-                              }
-                              alt="img"
-                           />
-                        </div>
+         <Tabs size="small" activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
+         {current === 'main' && (
+            <>
+               <div className="header">
+                  {/* <div className="title">{selected?.data?.service_data?.name}</div> */}
+                  <div className="cc">
+                     <div className="time">
+                        {moment(selected?.data?.start).format('YYYY MMM Do, HH:mm')} - {moment(selected?.data?.end).format('HH:mm')}
                      </div>
-                  </div>
-                  <div className="items">
-                     <div className="title">Өрөө</div>
-                     <div className="item-wrapper">
-                        <TextInput className="item" disabled label="Нэр" value={selected?.data?.room_data?.name} />
-                        <div className="item">
-                           <img
-                              className="image"
-                              src={
-                                 selected?.data?.room_data?.image !== '' && selected?.data?.room_data?.image
-                                    ? selected?.data?.room_data?.image
-                                    : holder
-                              }
-                              alt="img"
-                           />
-                        </div>
+                     <div className="button">
+                        {selected?.data?.available_slot > 0 && (
+                           <Button loading={isLoading} onClick={() => setModalOpen(true)}>
+                              Цаг захиалах
+                           </Button>
+                        )}
                      </div>
                   </div>
                </div>
-            </div>
-            <div className="actions">
-               {selected?.data?.blocked_slot > 0 ? (
-                  <Button loading={isLoading} onClick={() => mutate('unblock')}>
-                     Unblock
-                  </Button>
-               ) : (
-                  <Button loading={isLoading} onClick={() => mutate('block')}>
-                     Block
-                  </Button>
-               )}
-            </div>
-         </div>
+               <div className="content-body">
+                  <div className="slots">
+                     <div className="half-items">
+                        <TextInput className="item" disabled label="Нийт захиалга" value={selected?.data?.total_slot} />
+                        <TextInput className="item" disabled label="Үлдсэн захиалга" value={selected?.data?.available_slot} />
+                     </div>
+                     <div className="half-items">
+                        <TextInput className="item" disabled label="Идэвхигүй захиалга" value={selected?.data?.blocked_slot} />
+                        <TextInput className="item" disabled label="Захиалсан захиалга" value={selected?.data?.booked_slot} />
+                     </div>
+                  </div>
+                  <div className="content">
+                     <div className="wrapper">
+                        <div className="items">
+                           <div className="title">Салбар</div>
+                           <div className="item-wrapper">
+                              <TextInput className="item" disabled label="Нэр" value={selected?.data?.branch_data?.name} />
+                              <div className="item">
+                                 <img
+                                    className="image"
+                                    src={
+                                       selected?.data?.branch_data?.image !== '' && selected?.data?.branch_data?.image
+                                          ? selected?.data?.branch_data?.image
+                                          : holder
+                                    }
+                                    alt="img"
+                                 />
+                              </div>
+                           </div>
+                        </div>
+                        <div className="items">
+                           <div className="title">Өрөө</div>
+                           <div className="item-wrapper">
+                              <TextInput className="item" disabled label="Нэр" value={selected?.data?.room_data?.name} />
+                              <div className="item">
+                                 <img
+                                    className="image"
+                                    src={
+                                       selected?.data?.room_data?.image !== '' && selected?.data?.room_data?.image
+                                          ? selected?.data?.room_data?.image
+                                          : holder
+                                    }
+                                    alt="img"
+                                 />
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div className="actions">
+                     {selected?.data?.blocked_slot > 0 ? (
+                        <Button loading={isLoading} onClick={() => mutate('unblock')}>
+                           Идэвхитэй болгох
+                        </Button>
+                     ) : (
+                        <Button loading={isLoading} onClick={() => mutate('block')}>
+                           Идэвхигүй болгох
+                        </Button>
+                     )}
+                  </div>
+               </div>
+            </>
+         )}
+
          <Dialog
             padding="0px"
             depth={1}
             title={`${moment(selected?.data?.start).format('YYYY MMM Do, HH:mm')} - ${moment(selected?.data?.end).format('HH:mm')}`}
             width={500}
-            open={appointment}
-            onCancel={() => setAppointment(false)}
+            open={modalOpen}
+            onCancel={() => setModalOpen(false)}
          >
             <Appointment closeDialog={closeDialog} selected={selected?.data} refetch={refetch} />
          </Dialog>
@@ -124,6 +131,18 @@ const SelectSlot = ({ selected, handle, refetch }) => {
 };
 
 export default SelectSlot;
+
+const items = [
+   {
+      label: 'Ерөнхий мэдээлэл',
+      key: 'main',
+   },
+   {
+      label: 'Захиалгууд',
+      key: 'orders',
+   },
+];
+
 const StyledContent = styled.div`
    display: flex;
    flex-direction: column;

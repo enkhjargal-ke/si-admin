@@ -3,45 +3,29 @@ import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import React, { useState } from 'react';
 import { useController, useFieldArray, useForm } from 'react-hook-form';
 import { GoArrowLeft, GoTrash } from 'react-icons/go';
+import { IoAddOutline } from 'react-icons/io5';
 import { MdCheck, MdEdit } from 'react-icons/md';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
-
-const initial = {
-   price: 0,
-   type: 'fixed',
-   price_option_type: 'custom',
-   price_option_label: '',
-   price_options: [
-      {
-         label: '',
-         price: 0,
-      },
-   ],
-};
 const initialOption = {
    price_option_type: 'custom',
    price_option_label: '',
    price_options: [
       {
-         label: '',
+         label: 'Сонголт 1',
          price: 0,
       },
    ],
 };
-const initialPriceIptions = {
-   label: '',
-   price: 0,
-};
 const typeOptions = Object.freeze([
-   { value: 'fixed', label: 'fixed' },
-   { value: 'varied', label: 'varied' },
+   { value: 'fixed', label: 'Тогтмол' },
+   { value: 'varied', label: 'Сонголттой' },
 ]);
 const optionTypeOptions = Object.freeze([{ value: 'custom', label: 'custom' }]);
 
 const SelectPrice = ({ control, data }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ name: 'price', defaultValue: initial, control });
+   const { field } = useController({ name: 'price', control });
    const handleData = (data) => {
       field.onChange(data);
       setSelectData({ isOpen: false });
@@ -58,29 +42,26 @@ const SelectPrice = ({ control, data }) => {
                options={typeOptions}
                label="Үнийн төрөл"
                rules={{ required: 'Үнийн төрөл сонгоно уу' }}
-               // value={field.value.type}
                control={control}
                name="price.type"
-               // onChange={(e) => {
-               //    field.onChange({ ...field.value, type: e });
-               // }}
             />
             <TextInput
+               addonAfter="₮"
                name="price.price"
                control={control}
-               label="Үнэ"
-               type="number"
-               // value={field.value.price}
-               // onChange={(e) => field.onChange({ ...field.value, price: e })}
-               rules={{ required: 'Үнэ оруулна уу' }}
+               isNumeric
                placeholder="Үнэ..."
+               label="Үнэ"
+               rules={{ required: 'Үнэ оруулна уу' }}
             />
          </div>
          {data?.type === 'varied' &&
-            (data.price_options?.length === 0 ? (
+            (!data.price_options || data.price_options.length === 0 ? (
                <div className="varied-container">
-                  <div className="head">Add price options to your service</div>
-                  <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Нэмэх" />
+                  <div className="head">Үйлчилгээндээ сонголт нэмнэ үү</div>
+                  <Button icon={<IoAddOutline />} className="add-btn" onClick={() => setSelectData({ isOpen: true })}>
+                     Нэмэх
+                  </Button>
                </div>
             ) : (
                <Table
@@ -94,8 +75,7 @@ const SelectPrice = ({ control, data }) => {
                   columns={columnDef}
                />
             ))}
-         <Dialog title="Manage price options" width={800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
-            {/* <SelectComponent setSelectedInp={setSelectedInp} setTypeModal={setTypeModal} /> */}
+         <Dialog title="Үнийн сонголт өөрчлөх" width={800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
             <SelectOption handleData={handleData} setSelectData={setSelectData} data={data}></SelectOption>
          </Dialog>
       </SelectPriceC>
@@ -104,7 +84,7 @@ const SelectPrice = ({ control, data }) => {
 
 export default SelectPrice;
 const SelectOption = ({ data, setSelectData, handleData }) => {
-   const { handleSubmit, control } = useForm({ defaultValues: data ?? initialOption });
+   const { handleSubmit, control } = useForm({ defaultValues: { ...initialOption, ...data } });
    const { fields: priceOptionsFields, append, remove, update } = useFieldArray({ control, name: 'price_options' });
    const rowAction = (name, condition, rowIndex) => {
       if (name === 'action' && condition === 'remove') {
@@ -113,28 +93,28 @@ const SelectOption = ({ data, setSelectData, handleData }) => {
          update(rowIndex, { ...priceOptionsFields[rowIndex], [name]: condition });
       }
    };
-   const submitField = (data) => {
-      handleData(data);
-   };
+   const submitField = (data) => handleData(data);
    return (
       <SelectOptionsC>
-         <div className="top">
+         <div className="top padding">
             <SelectInput
                control={control}
                name="price_option_type"
                options={optionTypeOptions}
-               label="Price_option_type"
-               //  isClearable={false}
-               rules={{ required: 'Price_option_type' }}
+               label="Төрөл"
+               isClearable={false}
+               rules={{ required: 'Төрөл оруулна уу' }}
             />
             <TextInput
                name="price_option_label"
-               label="Price_option_label"
+               label="Төрлийн нэр"
                control={control}
-               rules={{ required: 'Price_option_label оруулна уу' }}
-               placeholder="Price_option_label..."
+               rules={{ required: 'Төрлийн нэр оруулна уу' }}
+               placeholder="Төрлийн нэр..."
             />
          </div>
+
+         <div className="title">Сонголтууд</div>
          <Table
             editable
             hideHead
@@ -148,7 +128,7 @@ const SelectOption = ({ data, setSelectData, handleData }) => {
          <div
             className="new-field-action"
             onClick={() => {
-               append(initialPriceIptions);
+               append({ label: `Сонголт ${priceOptionsFields.length + 1}`, price: 0 });
             }}
          >
             <AddTextButton text="Нэмэх" />
@@ -179,7 +159,7 @@ const SelectOption = ({ data, setSelectData, handleData }) => {
    );
 };
 const SelectPriceC = styled.div`
-   padding: 25px;
+   padding: 24px;
    .top {
       display: flex;
       gap: 20px;
@@ -194,12 +174,25 @@ const SelectPriceC = styled.div`
       text-align: center;
       border: solid 1px #dfe5eb;
       border-radius: 8px;
+      .head {
+         font-weight: 600;
+      }
+      .add-btn {
+         justify-content: center;
+      }
    }
 `;
 const SelectOptionsC = styled.div`
    .top {
       display: flex;
       gap: 40px;
+   }
+   .title {
+      font-weight: 500;
+      padding-bottom: 20px;
+   }
+   .inputs {
+      margin-bottom: 0;
    }
    .new-field-action {
       background-color: #fff;
@@ -233,7 +226,12 @@ const columnDef = [
          return row.original?.show ? (
             <span>{getValue()}</span>
          ) : (
-            <TextInput name="label" value={getValue()} onChange={(name, value) => row.original?.rowAction(name, value, row.index)} />
+            <TextInput
+               name="label"
+               value={getValue()}
+               className="inputs"
+               onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
+            />
          );
       },
    },
@@ -251,6 +249,7 @@ const columnDef = [
                name="price"
                addonAfter="₮"
                value={getValue()}
+               className="inputs"
                onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
             />
          );
@@ -269,7 +268,7 @@ const columnDef = [
                      <MdEdit />
                   </div>
                ) : (
-                  <div className="cont margin" onClick={() => row.original?.rowAction('action', 'remove', row.index)}>
+                  <div className="cont" onClick={() => row.original?.rowAction('action', 'remove', row.index)}>
                      <GoTrash />
                   </div>
                )}
@@ -298,8 +297,5 @@ const StyledAction = styled.div`
          width: 100%;
          height: 100%;
       }
-   }
-   .margin {
-      margin-bottom: 24px;
    }
 `;
