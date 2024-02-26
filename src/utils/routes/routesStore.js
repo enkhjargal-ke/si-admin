@@ -97,7 +97,7 @@ export default [
          { name: 'Цагийн хуваарь', path: 'slot', Component: Slot },
          { name: '#', path: 'slot/:slotid', Component: SlotAction },
          { name: 'Захиалга', path: 'order', Component: OrderList },
-         { name: '#', path: 'order/:orderid', Component: OrderAction },
+         { name: '#', path: 'order/:app_number', Component: OrderAction },
          
       ],
    },

@@ -37,7 +37,6 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
          })
       );
    }, [fields]);
-
    return (
       <ServiceOptionsC>
          <Table
@@ -155,7 +154,7 @@ const columnDef = [
    },
    {
       header: '',
-      accessorKey: 'actions',
+      accessorKey: 'action',
       // size: 300,
       cell: ({ row }) => {
          return (

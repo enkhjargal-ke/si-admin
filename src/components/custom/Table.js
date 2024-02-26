@@ -270,6 +270,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                                        key={cell.id}
                                        onClick={() => {
                                           if (cell.column.columnDef.accessorKey !== 'action') {
+                                             props?.rowClick?.(row.original);
                                              action?.(true, 'edit', row.original);
                                           }
                                        }}

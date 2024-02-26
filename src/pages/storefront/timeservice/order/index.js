@@ -1,60 +1,88 @@
 import { useQuery } from '@tanstack/react-query';
 import { Table, TagActive } from 'components/custom';
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import moment from 'moment';
 import request from 'utils/request';
-import { GrView } from 'react-icons/gr';
 import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
+import Filters from '../calendar/components/Filters';
+import { MdEdit } from 'react-icons/md';
 moment.locale('mn');
 
+const defaultpag = { pageSize: 8, pageIndex: 0 };
+
 const index = ({ name }) => {
-   // const [selectData, setSelectData] = useState(initialAction);
+   const [pagination, setPagination] = useState(defaultpag);
    const navigate = useNavigate();
+   const [filter, setFilter] = useState({});
 
    const { data = [], isLoading } = useQuery({
-      queryKey: [`${qKey.appointment}/list`],
+      queryKey: [`${qKey.appointment}/list`, { ...filter, ...pagination }],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: 'appointment/list',
             method: 'post',
             body: {
+               filter: [
+                  {
+                     field: 'service_id',
+                     operator: 'eq',
+                     value: filter?.service_id[0] ?? '',
+                  },
+                  {
+                     field: 'service_branch',
+                     operator: 'eq',
+                     value: filter?.branch_id ?? '',
+                  },
+                  {
+                     field: 'service_room',
+                     operator: 'eq',
+                     value: filter?.room_id ?? '',
+                  },
+               ],
                pagination: {
-                  page: 1,
-                  pageSize: 10,
+                  page_size: pagination?.pageSize,
+                  page: pagination?.pageIndex + 1,
                },
             },
+            fullResponse: true,
          }),
+      onSuccess: (resdata) => {
+         setPagination({ pageSize: resdata.meta?.page_size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.total });
+      },
    });
 
    const handle = (data) => {
-      //   if (type === 'delete') {
-      //      setSelectData({ isOpen: isOpen, id: data.id });
-      //      return;
-      //   }
-      navigate(`${data.id}`);
-      //   setSelectData({ isOpen: isOpen, data: data });
+      navigate(`${data.app_number}`);
    };
 
    return (
       <StyledContainer>
          <Header title={name} />
+         <div className="wrapper">
+            <div className="left_side">
+               <Table
+                  loading={isLoading}
+                  columns={columnDef}
+                  isScroll
+                  manualPagination
+                  pagination={pagination}
+                  setPagination={setPagination}
+                  data={data?.data?.map((item) => ({
+                     ...item,
+                     action: handle,
+                     // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
+                  }))}
+               />
+            </div>
+            <div className="right_side">
+               <Filters setFilter={setFilter} filter={filter} />
+            </div>
+         </div>
 
-         <Table
-            loading={isLoading}
-            columns={columnDef}
-            isScroll
-            // action={handle}
-            // data={data?.map((item) => ({ id: item._id, ...item?._source }))}
-            data={data?.map((item) => ({
-               ...item,
-               action: handle,
-               // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
-            }))}
-         />
          {/* <Dialog drawer title="Захиалгийн мэдээлэл" open={selectData.isOpen} onCancel={(e) => setSelectData({ isOpen: e })}>
             <Action {...{ setSelectData, selectData }} />
          </Dialog> */}
@@ -64,39 +92,24 @@ const index = ({ name }) => {
 
 export default index;
 const StyledContainer = styled.div`
-   .body-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-      .wrapper {
+   .wrapper {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: ${(props) => props.theme.cardsGap}px;
+      .left_side {
+         grid-column: span 8 / auto;
+      }
+      .right_side {
+         grid-column: span 4 / auto;
+      }
+      .actions {
          display: flex;
-         flex-direction: column;
-         gap: 20px;
-         .header {
-            font-size: ${(props) => props.theme.fs4};
-            font-weight: 500;
-         }
-         .actions {
-            display: flex;
-            gap: 10px;
-         }
+         gap: 10px;
       }
    }
 `;
 const columnDef = [
-   //    {
-   //       header: '',
-   //       accessorKey: 'image',
-   //       size: 50,
-   //       cell: ({ getValue }) => {
-   //          return (
-   //             <StyledImage>
-   //                {' '}
-   //                <img src={getValue() ? getValue() : holder} alt="img" />
-   //             </StyledImage>
-   //          );
-   //       },
-   //    },
    {
       header: 'Захиалгийн дугаар',
       accessorKey: 'app_number',
@@ -144,21 +157,11 @@ const columnDef = [
       cell: ({ row }) => (
          <Actionstyle>
             <div onClick={() => row.original?.action?.(row.original)} className="action">
-               <GrView />
+               <MdEdit />
             </div>
-            {/* <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
-             <MdDelete />
-          </div> */}
          </Actionstyle>
       ),
    },
-   //    {
-   //       header: 'Үнэ',
-   //       accessorKey: 'price',
-   //       cell: ({ getValue }) => {
-   //          return <>{getValue().price} MNT </>;
-   //       },
-   //    },
 ];
 const Actionstyle = styled.div`
    display: flex;

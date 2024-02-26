@@ -150,7 +150,6 @@ const ReactBigCalendar = () => {
                   timeslots={1}
                   culture="fr"
                   onNavigate={onNavigate}
-                  onView={() => {}}
                   min={options?.min}
                   max={options?.max}
                   components={{

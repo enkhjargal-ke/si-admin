@@ -6,6 +6,7 @@ import { holder } from 'pages/storefront/products';
 import styled from 'styled-components';
 import moment from 'moment';
 import Appointment from './Appointment';
+import SlotOrders from './SlotOrders';
 
 const SelectSlot = ({ selected, handle, refetch }) => {
    const [modalOpen, setModalOpen] = useState(false);
@@ -36,7 +37,7 @@ const SelectSlot = ({ selected, handle, refetch }) => {
       <StyledContent>
          <Tabs size="small" activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
          {current === 'main' && (
-            <>
+            <div className="content">
                <div className="header">
                   {/* <div className="title">{selected?.data?.service_data?.name}</div> */}
                   <div className="cc">
@@ -59,8 +60,8 @@ const SelectSlot = ({ selected, handle, refetch }) => {
                         <TextInput className="item" disabled label="Үлдсэн захиалга" value={selected?.data?.available_slot} />
                      </div>
                      <div className="half-items">
-                        <TextInput className="item" disabled label="Идэвхигүй захиалга" value={selected?.data?.blocked_slot} />
-                        <TextInput className="item" disabled label="Захиалсан захиалга" value={selected?.data?.booked_slot} />
+                        <TextInput className="item" disabled label="Баталгаажаагүй захиалга" value={selected?.data?.locked_slot} />
+                        <TextInput className="item" disabled label="Баталгаажсан захиалга" value={selected?.data?.booked_slot} />
                      </div>
                   </div>
                   <div className="content">
@@ -113,14 +114,15 @@ const SelectSlot = ({ selected, handle, refetch }) => {
                      )}
                   </div>
                </div>
-            </>
+            </div>
          )}
+         {current === 'orders' && <SlotOrders id={selected?.data?.id} />}
 
          <Dialog
             padding="0px"
             depth={1}
             title={`${moment(selected?.data?.start).format('YYYY MMM Do, HH:mm')} - ${moment(selected?.data?.end).format('HH:mm')}`}
-            width={500}
+            width={600}
             open={modalOpen}
             onCancel={() => setModalOpen(false)}
          >
@@ -147,12 +149,13 @@ const StyledContent = styled.div`
    display: flex;
    flex-direction: column;
    color: #000;
-   // min-width: 300px;
-   // max-width: 400px;
-   // max-height: 80vh;
    overflow: auto;
    position: relative;
-   gap: 20px;
+   .content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+   }
    .header {
       display: flex;
       flex-direction: column;

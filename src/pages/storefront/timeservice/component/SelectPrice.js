@@ -58,7 +58,7 @@ const SelectPrice = ({ control, data }) => {
          {data?.type === 'varied' &&
             (!data.price_options || data.price_options.length === 0 ? (
                <div className="varied-container">
-                  <div className="head">Үйлчилгээндээ сонголт нэмнэ үү</div>
+                  <div className="head">Үнийн сонголт нэмнэ үү</div>
                   <Button icon={<IoAddOutline />} className="add-btn" onClick={() => setSelectData({ isOpen: true })}>
                      Нэмэх
                   </Button>

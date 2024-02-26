@@ -5,16 +5,9 @@ import { ChevronDownArrow } from './assets/svgs';
 
 const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false, ...rest }) => {
    const rootProps = onValueChange ? { value: value, onValueChange: onValueChange } : {};
-
+   const defaultV = defaultValue ? { defaultValue: `value-${defaultValue}` } : {};
    return (
-      <AccordionRoot
-         width={width}
-         withborder={withBorder ? withBorder?.toString() : ``}
-         defaultValue={`value-${defaultValue}`}
-         collapsible
-         {...rootProps}
-         {...rest}
-      >
+      <AccordionRoot width={width} withborder={withBorder ? withBorder?.toString() : ``} collapsible {...defaultV} {...rootProps} {...rest}>
          {opions?.map((item, index) => {
             return (
                <AccordionItem key={index} value={`value-${index}`}>
@@ -89,7 +82,7 @@ const StyledTrigger = styled(Accordion.Trigger)`
    flex: 1;
    display: flex;
    align-items: center;
-   gap:18px;
+   gap: 18px;
    // justify-content: space-between;
    font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
