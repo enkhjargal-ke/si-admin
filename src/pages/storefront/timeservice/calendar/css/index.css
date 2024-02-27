@@ -13,3 +13,11 @@
 .rbc-time-view .rbc-allday-cell {
    display: none;
 }
+/* .rbc-month-row {
+   display: inline-table !important;
+   flex: 0 0 0 !important;
+   min-height: 50px !important;
+ } */
+ .rbc-timeslot-group {
+   min-height: 120px;
+ }

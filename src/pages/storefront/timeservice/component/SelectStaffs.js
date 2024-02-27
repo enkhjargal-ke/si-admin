@@ -29,30 +29,26 @@ const SelectStaffs = ({ control, name }) => {
                {data?.map((item, index) => {
                   const backColor = Math.floor(Math.random() * 16777215).toString(16);
                   return (
-                     <div
+                     <Checkbox
                         key={index}
-                        id={`targetdiv${index}`}
-                        onClick={(e) => {
-                           if (e.target.id === `targetdiv${index}`) {
-                              field.value?.includes(item._id)
-                                 ? field.onChange(field.value?.filter((element) => element !== item._id))
-                                 : field.onChange([...(field.value ?? []), item._id]);
-                           }
+                        onChange={() => {
+                           field.value?.includes(item._id) ? field.onChange(field.value?.filter((element) => element !== item._id)) : field.onChange([...(field.value ?? []), item._id]);
                         }}
-                        className="items"
-                     >
-                        {/* <input type='checkbox' checked={field.value?.includes(item._id)} /> */}
-                        <Checkbox checked={field.value?.includes(item._id)} />
-                        {item._source?.image === '' ? (
-                           <ColorName backgcolor={backColor}>{item._source?.firstname.charAt(0).toUpperCase()}</ColorName>
-                        ) : (
-                           <img src={item._source?.image ?? ImageHolder} alt="img" />
-                        )}
+                        checked={field.value?.includes(item._id)}
+                        label={
+                           <div className="items">
+                              {item._source?.image === '' ? (
+                                 <ColorName backgcolor={backColor}>{item._source?.firstname.charAt(0).toUpperCase()}</ColorName>
+                              ) : (
+                                 <img src={item._source?.image ?? ImageHolder} alt="img" />
+                              )}
 
-                        <span className="name">
-                           {item._source?.firstname} {item._source?.lastname}{' '}
-                        </span>
-                     </div>
+                              <span className="name">
+                                 {item._source?.firstname} {item._source?.lastname}{' '}
+                              </span>
+                           </div>
+                        }
+                     />
                   );
                })}
             </div>
@@ -63,8 +59,11 @@ const SelectStaffs = ({ control, name }) => {
 export default SelectStaffs;
 const StyledList = styled.div`
    .list_parent {
+      padding: 10px 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
       .items {
-         padding: 10px 25px;
          display: grid;
          align-items: center;
          grid-template-columns: 40px 40px 40px 1fr;
@@ -72,6 +71,9 @@ const StyledList = styled.div`
          font-size: ${(props) => props.theme.fs2};
          border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
          cursor: pointer;
+         // &:hover {
+         //    background-color: ${(props) => props.theme.bgHover};
+         // }
          &:last-child {
             border-bottom: none;
          }
@@ -80,9 +82,6 @@ const StyledList = styled.div`
             aspect-ratio: 1/1;
             object-fit: cover;
             border-radius: 50%;
-         }
-         &:hover {
-            background-color: ${(props) => props.theme.bgHover};
          }
          .square {
             border-radius: 6px !important;
@@ -102,21 +101,6 @@ const StyledSelect = styled.div`
       justify-content: space-between;
    }
 `;
-// const StyledIndex = styled.div`
-//    font-weight: ${(props) => props.theme.fontSemiBold};
-//    color: ${(props) => props.theme.lightTextColor};
-// `;
-// const StyledImage = styled.div`
-//    display: grid;
-//    place-items: center;
-//    img {
-//       border-radius: ${(props) => props.theme.halfBorderRadius};
-//       width: 28px;
-//       height: 28px;
-//       overflow: hidden;
-//       object-fit: cover;
-//    }
-// `;
 const ColorName = styled.div`
    display: flex;
    align-items: center;

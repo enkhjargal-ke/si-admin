@@ -1,32 +1,46 @@
 import { useQuery } from '@tanstack/react-query';
 import { Checkbox } from 'components/custom';
-import Accordning from 'components/custom/Accordning';
+import Accordion from 'components/custom/Accordion';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const Filters = ({ setFilter, filter }) => {
+const Filters = ({ setFilter, filter, setBookingLimitType }) => {
    const [service, setService] = useState();
+   const [custFilter, setCustFilter] = useState(filter);
+   const [accordionValue, setAccordion] = useState(['value-0', 'value-1', 'value-2']);
    const handleFilter = (name, data) => {
-      setFilter((prev) => ({ ...prev, [name]: data }));
+      if (name === 'service_id') {
+         setCustFilter({ service_id: data });
+      } else if (name === 'branch_id') {
+         setCustFilter((prev) => ({ ...prev, [name]: data, room_id: '' }));
+      } else {
+         setCustFilter((prev) => ({ ...prev, [name]: data }));
+      }
    };
    useEffect(() => {
-      if (filter?.service_id) {
-         const serv = data.find((item) => item?._id === filter?.service_id[0]);
+      if (custFilter?.room_id) {
+         setFilter((prev) => ({ ...prev, ...custFilter }));
+      }
+   }, [custFilter?.room_id]);
+   useEffect(() => {
+      if (custFilter?.service_id) {
+         const serv = data.find((item) => item?._id === custFilter?.service_id[0]);
          if (serv) {
             setService({ ...serv?._source, id: serv?._id });
+            setBookingLimitType && setBookingLimitType(serv?._source?.booking_limit_type);
             handleFilter('branch_id', serv?._source.branches[0]?.id);
          }
       }
-   }, [filter?.service_id]);
+   }, [custFilter?.service_id]);
 
    useEffect(() => {
-      const room = service?.rooms.find((item) => item?.branch === filter?.branch_id);
+      const room = service?.rooms.find((item) => item?.branch === custFilter?.branch_id);
       if (room) {
          handleFilter('room_id', room?.id);
       }
-   }, [filter?.branch_id]);
+   }, [custFilter?.branch_id]);
    const { data = [] } = useQuery({
       queryKey: [`${qKey.service}/search`],
       queryFn: () =>
@@ -48,10 +62,12 @@ const Filters = ({ setFilter, filter }) => {
 
    return (
       <StyledServices>
-         <Accordning
-            defaultValue={0}
+         <Accordion
             className="services"
             padding="10px"
+            value={accordionValue}
+            onValueChange={(items) => setAccordion(items)}
+            type="multiple"
             opions={[
                {
                   title: 'Үйлчилгээнүүд',
@@ -73,14 +89,6 @@ const Filters = ({ setFilter, filter }) => {
                      </div>
                   ),
                },
-            ]}
-            withBorder
-         />
-         <Accordning
-            defaultValue={0}
-            className="services"
-            padding="10px"
-            opions={[
                {
                   title: 'Салбарууд',
                   content: (
@@ -90,7 +98,7 @@ const Filters = ({ setFilter, filter }) => {
                               <div key={ind} className="items">
                                  <Checkbox
                                     label={item.name}
-                                    checked={filter?.branch_id?.includes(item.id)}
+                                    checked={custFilter?.branch_id?.includes(item.id)}
                                     onChange={() => {
                                        handleFilter('branch_id', item.id);
                                     }}
@@ -101,25 +109,17 @@ const Filters = ({ setFilter, filter }) => {
                      </div>
                   ),
                },
-            ]}
-            withBorder
-         />
-         <Accordning
-            defaultValue={0}
-            className="services"
-            padding="10px"
-            opions={[
                {
                   title: 'Өрөөнүүд',
                   content: (
                      <div className="handle_container">
                         {service?.rooms?.map((item, ind) => {
                            return (
-                              item.branch === filter?.branch_id && (
+                              item.branch === custFilter?.branch_id && (
                                  <div key={ind} className="items">
                                     <Checkbox
                                        label={item.name}
-                                       checked={filter?.room_id?.includes(item.id)}
+                                       checked={custFilter?.room_id?.includes(item.id)}
                                        onChange={() => {
                                           handleFilter('room_id', item.id);
                                        }}

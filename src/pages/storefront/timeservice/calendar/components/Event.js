@@ -6,18 +6,13 @@ moment.locale('mn');
 const Event = ({ event }) => {
    return (
       <StyledEvent className={`${event?.blocked_slot > 0 ? 'blocked' : ''}`}>
-         {/* <div className="title">{event?.service_data?.name}</div>
-         <div className="time">
-            {moment(event.start).format('HH:mm')} - {moment(event.end).format('HH:mm')}{' '}
-         </div> */}
-         {/* <div className="item total">
-            <div className="label">Нийт :</div>
-            <div className="value">{event?.total_slot}</div>
-         </div> */}
          <div className="item booked">
-            <div className="label">Захиалсан :</div>
-            {/* <div className="label"></div> */}
+            <div className="label">Баталгаажсан :</div>
             <div className="value">{event?.booked_slot}</div>
+         </div>
+         <div className="item locked">
+            <div className="label">Түгжигдсэн :</div>
+            <div className="value">{event?.locked_slot}</div>
          </div>
          <div className="item available">
             <div className="label">Үлдсэн :</div>
@@ -76,6 +71,11 @@ const StyledEvent = styled.div`
       background: rgb(0, 186, 52, 0.1);
    }
    .available {
+      background: rgba(255, 159, 45, 0.1);
+      border-radius: 5px;
+      color: rgb(255, 159, 45);
+   }
+   .locked {
       background: rgba(255, 159, 45, 0.1);
       border-radius: 5px;
       color: rgb(255, 159, 45);

@@ -20,7 +20,7 @@ const initial = {
    service_branch: '',
    service_room: '',
    slot_id: '',
-   service_option: [],
+   service_options: [],
    booking_form_data: [],
 };
 const Appointment = ({ selected, closeDialog, refetch }) => {
@@ -48,23 +48,6 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
       }
    }, [slotData]);
    const book = watch();
-   //    const { data: allSlotDatas, isLoading: isLoadingSlots } = useQuery({
-   //       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/list`],
-   //       queryFn: () =>
-   //          request({
-   //             mainUrl: window.urls.product,
-   //             url: `slot/${slotData?.service_data?.booking_limit_type}/list`,
-   //             method: 'post',
-   //             body: {
-   //                service_id: slotData?.service_id,
-   //                range_date: {
-   //                   start_date: filter?.range?.start,
-   //                   end_date: filter?.range?.end,
-   //                },
-   //             },
-   //          }),
-   //    });
-
    useQuery({
       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/${book?.slot_id}`],
       queryFn: () =>
@@ -101,6 +84,7 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
    const submit = (data) => {
       mutate(data);
    };
+
    return (
       <StyledContainer onSubmit={handleSubmit(submit)}>
          <div className="box">
@@ -141,31 +125,19 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
             </div>
          </div>
          <div className="box">
-            {/* <SelectTimeSlot
-               control={control}
-               name="slot_id"
-               servicetype={slotData?.service_data?.booking_limit_type}
-               serviceid={slotData?.service_id}
-            /> */}
-            {/* <SelectInput
-               name="slot_id"
-               rules={{ required: 'Slot id' }}
-               control={control}
-               label="Slot"
-               isLoading={isLoadingSlots}
-               placeholder="Slot"
-               options={allSlotDatas?.map((item) => ({
-                  label: `${moment(item._source.date_with_time_zone).format('MMM Do YY, ddd , HH:mm')} -- ${moment(
-                     item._source.date_with_time_zone
-                  )
-                     .add(item?._source?.interval_duration_minute, 'minutes')
-                     .format('MMM Do YY, ddd , HH:mm')}`,
-                  value: item._id,
-               }))}
-            /> */}
             <div className="title">
                <span>Үнэ</span>
-               <StyledSlot>Боломжит Slot: {slotData?.available_slot}</StyledSlot>
+            </div>
+            <div className="row">
+               <TextInput
+                  value={slotData?.service_data?.price.price}
+                  label="Үндсэн үнэ"
+                  disabled
+                  addonAfter="₮"
+                  isNumeric
+                  className="half"
+               />
+               <StyledSlot>Боломжит захиалгийн тоо: {slotData?.available_slot}</StyledSlot>
             </div>
             {slotData?.service_data?.price.type !== 'fixed' && (
                <Table
@@ -174,23 +146,8 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
                   data={book?.price_options?.map((el) => ({
                      ...el,
                      rowAction: rowAction,
-                     //   vname: Object.keys(el.options)
-                     //      ?.map((item) => el.options[item])
-                     //      .join(' | '),
                   }))}
                   columns={columnDef}
-               />
-            )}
-            {slotData?.service_data?.price.type === 'fixed' && (
-               <TextInput
-                  name="price"
-                  addonAfter="₮"
-                  isNumeric
-                  sizes="sm"
-                  onlyInp
-                  value={slotData?.service_data?.price?.price}
-                  disabled
-                  //    onChange={(name, value) => row.original?.rowAction(name, CommaToPrice(value), row.index)}
                />
             )}
          </div>
@@ -210,7 +167,13 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
                <div className="title">
                   <span>Үйлчилгээний төрөл сонгох</span>
                </div>
-               <SelectOptions control={control} name="service_option" data={slotData?.service_data?.service_options} />
+               <SelectOptions
+                  control={control}
+                  name="service_options"
+                  data={slotData?.service_data?.service_options?.filter(
+                     (item) => item.branch === slotData?.branch_id && item.room === slotData?.room_id
+                  )}
+               />
                {/* <FillFormService
                   setValue={setValue}
                   control={control}
@@ -246,6 +209,9 @@ const StyledContainer = styled.form`
    .row {
       display: flex;
       gap: 25px;
+      .half {
+         width: 50%;
+      }
    }
    .nomargin {
       margin-bottom: 0;
@@ -261,6 +227,8 @@ const StyledSlot = styled.div`
    padding: 10px;
    border-radius: 6px;
    color: #fff;
+   width: 50%;
+   align-self: center;
 `;
 const columnDef = [
    {

@@ -18,14 +18,7 @@ const Action = ({ setSelect, select, branch }) => {
    const isUpdate = select?.type !== 'add';
    const [confirm, setConfirm] = useState(false);
    //  const [pagination, setPagination] = useState(defPag);
-   const {
-      handleSubmit,
-      control,
-      reset,
-      watch,
-      setValue,
-      formState: { isDirty },
-   } = useForm({ defaultValues: initial });
+   const { handleSubmit, control, reset, watch, setValue } = useForm({ defaultValues: initial });
    const room = watch();
    useEffect(() => {
       if (!isUpdate) {
@@ -96,7 +89,7 @@ const Action = ({ setSelect, select, branch }) => {
                      ) : (
                         <div />
                      )}
-                     <Button icon={<MdCheck />} disabled={!isDirty} loading={isLoading} type="submit">
+                     <Button icon={<MdCheck />} loading={isLoading} type="submit">
                         Хадгалах
                      </Button>
                   </div>
@@ -123,18 +116,21 @@ const Action = ({ setSelect, select, branch }) => {
                            //  rules={{ required: 'Тайлбар ээ оруулна уу' }}
                            placeholder="Тайлбар..."
                         />
-                        <SelectInput
-                           isLoading={isLoadingBranch}
-                           name="branch"
-                           rules={{ required: 'Салбар сонгоно уу' }}
-                           control={control}
-                           label="Салбар"
-                           //  isMulti
-                           placeholder="Салбар"
-                           options={branchData?.map((el) => ({ id: el._id, ...el._source }))}
-                           selectValue="id"
-                           selectLabel="name"
-                        />
+                        {!branch && (
+                           <SelectInput
+                              isLoading={isLoadingBranch}
+                              name="branch"
+                              rules={{ required: 'Салбар сонгоно уу' }}
+                              control={control}
+                              label="Салбар"
+                              isClearable={false}
+                              //  isMulti
+                              placeholder="Салбар"
+                              options={branchData?.map((el) => ({ id: el._id, ...el._source }))}
+                              selectValue="id"
+                              selectLabel="name"
+                           />
+                        )}
                      </>
                   )}
                </WrapperBox>
