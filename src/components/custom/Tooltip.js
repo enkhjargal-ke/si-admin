@@ -5,7 +5,7 @@ import { TooltipIcon } from 'components/svgs/menu';
 
 const TooltipWithTrigger = ({ content, children, className, insideInp, contentStyle }) => {
    return (
-      <TooltipComponent sideOffset={5} side="top" align="center" content={content ?? ''} contentStyle={contentStyle ?? ''}>
+      <TooltipComponent sideOffset={5} side="top" align="center" content={content ?? ''} contentstyle={contentStyle ? 'true' : ''}>
          <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
             {children ?? <TooltipIcon />}
          </StyledTrigger>
@@ -40,7 +40,7 @@ export const TooltipComponent = ({ content, children, ...props }) => {
                   side={props.side ?? 'top'}
                   sideOffset={props.sideOffset ?? 0}
                   align={props.align ?? 'center'}
-                  contentStyle={props.contentStyle??''}
+                  contentstyle={props.contentstyle??''}
                >
                   {content}
                   <TooltipArrow />

@@ -6,7 +6,7 @@ import { CardTitle } from '../ProductAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { CommaPrice, CommaToPrice } from 'utils/CellRenders';
 
-const Variants = ({ setValue, data }) => {
+export default function Variants({ setValue, data }) {
    // const [select, setSelect] = useState(initialAction);
 
    const rowAction = (name, condition, rowIndex) => {
@@ -27,7 +27,7 @@ const Variants = ({ setValue, data }) => {
    return (
       <StyledVariants>
          <div className="variant_header">
-            <CardTitle className="title"> {data.length > 0 ? `  ${data.length} /` : ``} Бүтээгдэхүүний төрөл </CardTitle>
+            <CardTitle className="title"> {data?.length > 0 ? `  ${data?.length} /` : ``} Бүтээгдэхүүний төрөл </CardTitle>
             {/* <Button onClick={() => setSelect({ isOpen: true })} variant="secondary" sizes="sm">
                Засварлах
             </Button> */}
@@ -91,9 +91,9 @@ const Variants = ({ setValue, data }) => {
          </Dialog> */}
       </StyledVariants>
    );
-};
+}
 
-export default Variants;
+// export default Variants;
 
 const StyledContent = styled.div`
    .button_par {
@@ -129,10 +129,7 @@ const columnDef = [
       cell: ({ row, getValue }) => {
          return (
             <StyledCheck>
-               <Checkbox
-                  checked={getValue()}
-                  onChange={() => (row.original?.rowAction ? row.original?.rowAction('isDefault', true, row.index) : null)}
-               />
+               <Checkbox checked={getValue()} onChange={() => (row.original?.rowAction ? row.original?.rowAction('isDefault', true, row.index) : null)} />
             </StyledCheck>
          );
       },
@@ -182,13 +179,7 @@ const columnDef = [
          if (row.original?.rowAction) {
             return (
                <StyledPrice>
-                  <TextInput
-                     name="sku"
-                     sizes="sm"
-                     onlyInp
-                     value={getValue()}
-                     onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
-                  />{' '}
+                  <TextInput name="sku" sizes="sm" onlyInp value={getValue()} onChange={(name, value) => row.original?.rowAction(name, value, row.index)} />{' '}
                </StyledPrice>
             );
          }
@@ -204,14 +195,7 @@ const columnDef = [
          if (row.original?.rowAction) {
             return (
                <StyledPrice>
-                  <TextInput
-                     type="number"
-                     name="stock"
-                     sizes="sm"
-                     onlyInp
-                     value={getValue()}
-                     onChange={(name, value) => row.original?.rowAction(name, value, row.index)}
-                  />{' '}
+                  <TextInput type="number" name="stock" sizes="sm" onlyInp value={getValue()} onChange={(name, value) => row.original?.rowAction(name, value, row.index)} />{' '}
                </StyledPrice>
             );
          }
@@ -232,11 +216,7 @@ const columnDef = [
 
          return (
             <StyledStatus is_active={getValue() ? getValue()?.toString() : ``}>
-               {getValue() ? (
-                  <PiEyeLight className="active" onClick={() => clickAction(false)} />
-               ) : (
-                  <PiEyeSlashLight onClick={() => clickAction(true)} />
-               )}
+               {getValue() ? <PiEyeLight className="active" onClick={() => clickAction(false)} /> : <PiEyeSlashLight onClick={() => clickAction(true)} />}
             </StyledStatus>
          );
       },

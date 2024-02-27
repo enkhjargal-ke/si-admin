@@ -3,14 +3,15 @@ import * as Accordion from '@radix-ui/react-accordion';
 import styled, { keyframes } from 'styled-components';
 import { ChevronDownArrow } from './assets/svgs';
 
-const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false, ...rest }) => {
+const AccordionComp = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false, ...rest }) => {
    const rootProps = onValueChange ? { value: value, onValueChange: onValueChange } : {};
+   const defaultV = defaultValue ? { defaultValue: `value-${defaultValue}` } : {};
 
    return (
       <AccordionRoot
          width={width}
          withborder={withBorder ? withBorder?.toString() : ``}
-         defaultValue={`value-${defaultValue}`}
+         {...defaultV}
          collapsible
          {...rootProps}
          {...rest}
@@ -31,7 +32,6 @@ const AccordionTrigger = React.forwardRef(({ children, ...props }, forwardedRef)
    <StyledHeader>
       <StyledTrigger {...props} ref={forwardedRef}>
          <StyledChevron aria-hidden className="AccordionChevron" />
-
          {children}
       </StyledTrigger>
    </StyledHeader>
@@ -100,6 +100,7 @@ const StyledTrigger = styled(Accordion.Trigger)`
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    &[data-state='open'] > .AccordionChevron {
       transform: rotate(0deg);
+
    }
    &:hover {
       background-color: ${(props) => props.theme.bgHover};
@@ -113,6 +114,7 @@ const AccordionRoot = styled(Accordion.Root)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    width: ${(props) => props.width ?? `100%`};
    background-color: ${(props) => props.theme.boxBackground};
+   margin-bottom:40px;
    ${(props) =>
       props.withborder
          ? `
@@ -143,4 +145,4 @@ const AccordionItem = styled(Accordion.Item)`
    }
 `;
 
-export default Accordning;
+export default AccordionComp;

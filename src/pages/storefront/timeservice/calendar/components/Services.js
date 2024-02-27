@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox } from 'components/custom';
-import Accordning from 'components/custom/Accordning';
+import { Checkbox, Accordion } from 'components/custom';
 import React from 'react';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
@@ -28,7 +27,7 @@ const Services = ({ serviceIds = [], serviceId = '', onChange, selectFirst, ...p
 
    return (
       <StyledServices>
-         <Accordning
+         <Accordion
             defaultValue={0}
             className="services"
             padding="10px"

@@ -5,7 +5,6 @@ import styled from 'styled-components';
 const Ranger = (props) => {
    const rangerRef = React.useRef(null);
    //    const [values, setValues] = React.useState(30);
-
    //    React.useMemo(() => {
    //       props.onAfterChange?.(values);
    //    }, [values]);
