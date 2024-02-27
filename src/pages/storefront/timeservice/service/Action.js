@@ -204,7 +204,7 @@ const Action = () => {
          <div className="parent">
             <div className="main_sectors">
                <Accordning
-                  defaultValue={'0'}
+                  defaultValue={0}
                   className="service_items"
                   padding="0"
                   opions={[

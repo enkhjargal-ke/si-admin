@@ -20,7 +20,7 @@ const initial = {
    service_branch: '',
    service_room: '',
    slot_id: '',
-   service_option: [],
+   service_options: [],
    booking_form_data: [],
 };
 const Appointment = ({ selected, closeDialog, refetch }) => {
@@ -169,7 +169,7 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
                </div>
                <SelectOptions
                   control={control}
-                  name="service_option"
+                  name="service_options"
                   data={slotData?.service_data?.service_options?.filter(
                      (item) => item.branch === slotData?.branch_id && item.room === slotData?.room_id
                   )}

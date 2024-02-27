@@ -11,24 +11,30 @@ import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import { getDayName } from '../workschedule';
 import Filters from '../calendar/components/Filters';
+const defaultpag = { pageSize: 8, pageIndex: 0 };
 
 const index = (props) => {
    const navigate = useNavigate();
    const [selectData, setSelectData] = useState(initialAction);
    const [rowSelection, setRowSelection] = useState({});
    const [bookingLimitType, setBookingLimitType] = useState();
+   const [pagination, setPagination] = useState(defaultpag);
    const [filter, setFilter] = useState({});
 
-   const { data = [], isLoading } = useQuery({
-      queryKey: [`${qKey.slot}/${bookingLimitType}/list`, filter],
+   const { data: { data } = [], isLoading } = useQuery({
+      queryKey: [`${qKey.slot}/${bookingLimitType}/list`, { ...filter, ...pagination }],
       enabled: bookingLimitType ? true : false,
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
             url: `slot/${bookingLimitType}/list`,
             method: 'post',
-            body: { ...filter, service_id: filter?.service_id[0] },
+            body: { ...filter, service_id: filter?.service_id[0], pagination: { ...pagination, page: pagination?.pageIndex + 1 } },
+            fullResponse: true,
          }),
+      onSuccess: (resdata) => {
+         setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
+      },
    });
    const { mutate, isLoading: updateLoad } = useMutation({
       mutationFn: (body) =>
@@ -43,6 +49,7 @@ const index = (props) => {
          // useReFetch(`${qKey.slot}/unlimited/list`);
          // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false });
+         // setPagination({ pageSize: resdata.meta?.page_size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.total });
          setRowSelection({});
       },
    });
@@ -59,6 +66,9 @@ const index = (props) => {
                   <Table
                      loading={isLoading}
                      columns={columnDef}
+                     manualPagination
+                     pagination={pagination}
+                     setPagination={setPagination}
                      isScroll
                      data={data?.map((item) => ({
                         id: item?._id,

@@ -17,8 +17,8 @@ const index = ({ name }) => {
    const [pagination, setPagination] = useState(defaultpag);
    const navigate = useNavigate();
    const [filter, setFilter] = useState({});
-
    const { data = [], isLoading } = useQuery({
+      enabled: !!filter?.service_id && !!filter?.branch_id && !!filter?.room_id,
       queryKey: [`${qKey.appointment}/list`, { ...filter, ...pagination }],
       queryFn: () =>
          request({
@@ -30,17 +30,17 @@ const index = ({ name }) => {
                   {
                      field: 'service_id',
                      operator: 'eq',
-                     value: filter?.service_id[0] ?? '',
+                     value: filter?.service_id[0],
                   },
                   {
                      field: 'service_branch',
                      operator: 'eq',
-                     value: filter?.branch_id ?? '',
+                     value: filter?.branch_id,
                   },
                   {
                      field: 'service_room',
                      operator: 'eq',
-                     value: filter?.room_id ?? '',
+                     value: filter?.room_id,
                   },
                ],
                pagination: {

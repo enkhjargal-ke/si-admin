@@ -206,9 +206,9 @@ const Action = () => {
                      <div className="hr"></div>
                      <div className="service-options">
                         <span> {data?.service_option_name_1}</span>
-                        <span> {data?.service_option_name_2 && <FaArrowAltCircleRight />}</span>
+                        <span className='icon'> {data?.service_option_name_2 && <FaArrowAltCircleRight size={18} />}</span>
                         <span> {data?.service_option_name_2}</span>
-                        <span> {data?.service_option_name_3 && <FaArrowAltCircleRight />}</span>
+                        <span className='icon'> {data?.service_option_name_3 && <FaArrowAltCircleRight size={18} />}</span>
                         <span> {data?.service_option_name_3}</span>
                      </div>
                   </div>

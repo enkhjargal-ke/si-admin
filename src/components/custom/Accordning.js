@@ -5,9 +5,9 @@ import { ChevronDownArrow } from './assets/svgs';
 
 const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false, ...rest }) => {
    const rootProps = onValueChange ? { value: value, onValueChange: onValueChange } : {};
-   const defaultV = defaultValue ? { defaultValue: `value-${defaultValue}` } : {};
+   const defaultV = defaultValue !== undefined ? { defaultValue: `value-${defaultValue}` } : {};
    return (
-      <AccordionRoot width={width} withborder={withBorder ? withBorder?.toString() : ``} collapsible {...defaultV} {...rootProps} {...rest}>
+      <AccordionRoot width={width} withborder={withBorder ? withBorder?.toString() : ``} {...defaultV} {...rootProps} {...rest} collapsible>
          {opions?.map((item, index) => {
             return (
                <AccordionItem key={index} value={`value-${index}`}>
