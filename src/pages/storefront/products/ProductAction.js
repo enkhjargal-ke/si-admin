@@ -118,6 +118,10 @@ const ProductAction = () => {
          return;
       }
       if (data.hasVariants) {
+         if(data.variants?.length === 0 || !data.variants){
+            messageAlert('Бүтээгдэхүүн сонголттой гэсэн сонголт хийсэн байна. Сонголтоо оруулна уу', 'error');
+            return
+         }
          mutate({
             ...data,
             price: CommaToPrice(data.price),
@@ -125,10 +129,16 @@ const ProductAction = () => {
          });
          return;
       }
+      // delete data.variants;
 
-      delete data.variants;
       mutate({ ...data, price: CommaToPrice(data.price) });
    };
+
+   // const totalStock = useMemo(()=>{
+   //    return 
+   // },[product.variants])
+
+   // console.log(product.description?.repla,c "--->product")
 
    return (
       <StyledAction
@@ -237,6 +247,7 @@ const ProductAction = () => {
                         <TextInput
                            control={control}
                            name="stock"
+                           disabled={product.hasVariants}
                            rules={{
                               required: 'Үлдэгдлийн тоо',
                               valueAsNumber: true,

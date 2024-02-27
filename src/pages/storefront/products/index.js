@@ -57,7 +57,7 @@ const Products = ({ name }) => {
          }
          refetch();
       },
-   });
+   })
 
    const navigate = useNavigate();
 
@@ -111,7 +111,7 @@ const columnDef = [
    {
       header: '',
       accessorKey: 'image',
-      size: 50,
+      size: 80,
       cell: ({ getValue }) => {
          return (
             <StyledImage>
@@ -138,9 +138,21 @@ const columnDef = [
       },
    },
    {
+      header: 'Хөнгөлөлт',
+      accessorKey: 'discount',
+      size: 100,
+      cell: ({ getValue }) => {
+         return (
+            <StyledPrice>
+              <span className="price">₮</span> {CommaPrice(getValue()?.amount)} 
+            </StyledPrice>
+         );
+      },
+   },
+   {
       header: 'Нэмэлт зурагнууд',
       accessorKey: 'images',
-      size: 120,
+      size: 100,
       cell: ({ getValue }) => {
          return (
             <StyledImages>
@@ -148,7 +160,7 @@ const columnDef = [
                   <img src={ImageHolder} alt="img" />
                ) : (
                   getValue()
-                     ?.slice(0, 4)
+                     ?.slice(0, 3)
                      ?.map((item, index) => {
                         return <img key={index} src={item} alt="img" />;
                      })
@@ -172,13 +184,13 @@ export const StyledPrice = styled.div`
    display: flex;
    align-items:flex-end;
    // justify-content: flex-end;
-   gap: 10px;
+   gap: 6px;
    font-weight: ${(props) => props.theme.fontSemiBold};
-   font-size: ${(props) => props.theme.fs2};
+   font-size: ${(props) => props.theme.fs};
    .price {
       font-weight: 300;
       color: ${(props) => props.theme.lightTextColor};
-      font-size: ${(props) => props.theme.fs3};
+      font-size: ${(props) => props.theme.fs2};
       opacity: 0.8;
    }
 `;

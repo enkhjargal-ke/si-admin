@@ -21,7 +21,7 @@ export { default as Tabs } from "./Tabs"
 export { default as Steps } from "./Steps"
 export { default as Ranger } from "./Ranger"
 export { default as DatePicker } from "./DatePicker"
-export { default as Accordian } from "./Accordning"
+export { default as Accordion } from "./Accordion"
 // export { default as SelectWithController } from "./SelectWithController"
 
 

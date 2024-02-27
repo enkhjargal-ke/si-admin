@@ -59,6 +59,7 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
                setTableData(newArr);
             }}
          />
+         
          <div className="wrapper">
             <div
                className="new-field-action"

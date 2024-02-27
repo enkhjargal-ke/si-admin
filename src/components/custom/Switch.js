@@ -50,6 +50,7 @@ const StyledSwitch = styled.div`
 const SwitchRoot = styled(Root)`
    all: unset;
    width: 40px;
+   min-width:40px;
    height: 21px;
    background-color: rgba(0, 0, 0, 0.1);
    border-radius: 9999px;

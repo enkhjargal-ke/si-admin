@@ -207,7 +207,7 @@ const Container = styled.div`
                top: -11px;
                right: 0px;
                z-index: 2;
-               background-color: #fff;
+               background-color: ${(props) => props.theme.boxBackground};
                transition: scale 0.3s ease;
                scale: 0;
             }
