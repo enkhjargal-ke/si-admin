@@ -28,6 +28,7 @@ import { CommaToPrice } from 'utils/CellRenders';
 import DeleteContent from 'components/DeleteContent';
 const initial = {
    name: '',
+   description: '',
    category: [],
    staff_ids: [],
    branches: [],
@@ -38,11 +39,6 @@ const initial = {
    duration_measure: 'min',
    buffer_duration: 10,
    buffer_duration_measure: 'min',
-
-   //ustgah eseh
-   // custom_interval_duration: 60,
-   // interval_measure: 'min',
-
    image: '',
    images: [],
    policy: {
@@ -65,6 +61,8 @@ const initial = {
       price_option_label: '',
       price_options: [],
    },
+   booking_form_active: false,
+   booking_policy_active: false,
    booking_request: 'auto',
    type: 'appointment',
 };
@@ -76,10 +74,6 @@ const bookingRequestOptions = Object.freeze([
    { value: 'auto', label: 'auto' },
    { value: 'manual', label: 'manual' },
 ]);
-// const slotTimeTypeOptions = Object.freeze([
-//    { value: 'based_duration', label: 'based_duration' },
-//    { value: 'custom_interval', label: 'custom_interval' },
-// ]);
 const durationMeasureOptions = Object.freeze([
    { value: 'min', label: 'минут' },
    { value: 'hour', label: 'цаг' },
@@ -99,7 +93,7 @@ const Action = () => {
    const { serviceid, storeid } = useParams();
    const isNew = serviceid === 'new';
    const [confirm, setConfirm] = useState(false);
-   //  const [pagination, setPagination] = useState(defPag);
+   // const [optionalAccord, setOptionalAccord] = useState({ form: false, policy: false });
    const { handleSubmit, control, reset, watch, setValue } = useForm({ defaultValues: initial });
    const service = watch();
    const { isFetching } = useQuery({
@@ -122,9 +116,15 @@ const Action = () => {
 
    useEffect(() => {
       if (accordions.event) {
-         handleSubmit((data) =>
-            mutate({ data: { ...data, price: { ...data.price, price: CommaToPrice(data?.price?.price) } }, method: isNew ? `post` : `put` })
-         )(accordions.event);
+         handleSubmit((data) => {
+            if (!data.booking_form_active) {
+               delete data?.booking_form;
+            }
+            if (!data.booking_policy_active) {
+               delete data?.policy;
+            }
+            mutate({ data: { ...data, price: { ...data.price, price: CommaToPrice(data?.price?.price) } }, method: isNew ? `post` : `put` });
+         })(accordions.event);
       }
    }, [accordions]);
 
@@ -152,7 +152,6 @@ const Action = () => {
       }
       setAccordions({ event: event, data: cusdata });
    };
-
    return (
       <StyledServiceAction
          onSubmit={(e) => {
@@ -189,11 +188,7 @@ const Action = () => {
                      ) : (
                         <div />
                      )}
-                     <Button
-                        icon={<GoArrowLeft />}
-                        onClick={() => navigate(`/webspaces/${storeid}/timeservice/service`)}
-                        variant="secondary"
-                     >
+                     <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/timeservice/service`)} variant="secondary">
                         Болих
                      </Button>
                   </>
@@ -215,11 +210,7 @@ const Action = () => {
                               <div className="accord_wrapper">
                                  {typeOptions.map((item, index) => (
                                     <div key={index}>
-                                       <Checkbox
-                                          onChange={() => setValue('type', item.value)}
-                                          label={item.label}
-                                          checked={service?.type === item.value}
-                                       ></Checkbox>
+                                       <Checkbox onChange={() => setValue('type', item.value)} label={item.label} checked={service?.type === item.value}></Checkbox>
                                     </div>
                                  ))}
                               </div>
@@ -268,11 +259,7 @@ const Action = () => {
                               <div className="accord_wrapper">
                                  {bookingRequestOptions.map((item, index) => (
                                     <div key={index}>
-                                       <Checkbox
-                                          onChange={() => setValue('booking_request', item.value)}
-                                          label={item.label}
-                                          checked={service?.booking_request === item.value}
-                                       ></Checkbox>
+                                       <Checkbox onChange={() => setValue('booking_request', item.value)} label={item.label} checked={service?.booking_request === item.value}></Checkbox>
                                     </div>
                                  ))}
                               </div>
@@ -295,13 +282,14 @@ const Action = () => {
                         title: <div className="">Үйлчилгээний дэлгэрэнгүй</div>,
                         content: (
                            <Content>
+                              <TextInput autoFocus={true} name="name" label="Үйлчилгээний нэр" control={control} rules={{ required: 'Үйлчилгээний нэр оруулна уу' }} placeholder="Нэр" />
                               <TextInput
-                                 autoFocus={true}
-                                 name="name"
-                                 label="Үйлчилгээний нэр"
+                                 name="description"
+                                 type="textarea"
+                                 label="Үйлчилгээний дэлгэрэнгүй"
                                  control={control}
-                                 rules={{ required: 'Үйлчилгээний нэр оруулна уу' }}
-                                 placeholder="Нэр"
+                                 rules={{ required: 'Үйлчилгээний дэлгэрэнгүй оруулна уу' }}
+                                 placeholder="Дэлгэрэнгүй"
                               />
                               <ImagesAction state={service} setValue={setValue} onChange={setValue} />
                               <div className="half">
@@ -386,12 +374,7 @@ const Action = () => {
                         title: <div className="">Үйлчилгээний төрөл</div>,
                         content: (
                            <Content padding="0px">
-                              <ServiceOptions
-                                 control={control}
-                                 name="service_options"
-                                 branches={service?.branches}
-                                 rooms={service?.rooms}
-                              />
+                              <ServiceOptions control={control} name="service_options" branches={service?.branches} rooms={service?.rooms} />
                            </Content>
                         ),
                      },
@@ -443,9 +426,10 @@ const Action = () => {
                   opions={[
                      {
                         title: <div className="">Форм</div>,
+
                         content: (
                            <Content padding="0px">
-                              <SelectForm name="booking_form" control={control} data={service?.booking_form} />
+                              <SelectForm name="booking_form" control={control} />
                            </Content>
                         ),
                      },
@@ -507,7 +491,6 @@ const StyledServiceAction = styled.form`
          grid-column: span 8 / auto;
          display: flex;
          flex-direction: column;
-         gap: ${(props) => props.theme.cardsGap}px;
          .half {
             display: flex;
             width: 70%;
@@ -549,9 +532,12 @@ const StyledServiceAction = styled.form`
          grid-gap: 15px;
       }
    }
-   // .service_items {
-
-   // }
+   .service_items {
+      .optional-body {
+         display: flex;
+         justify-content: space-between;
+      }
+   }
 `;
 const Content = styled.div`
    padding: ${(props) => props.padding ?? '24px'};

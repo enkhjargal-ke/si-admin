@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { useForm, Controller, useFieldArray } from 'react-hook-form';
+import { useForm, Controller, useFieldArray, useController } from 'react-hook-form';
 import { GoTrash } from 'react-icons/go';
 import styled, { keyframes } from 'styled-components';
 import { WrapperBox } from 'utils/elements/Styles';
 import { MdClose, MdDone, MdEdit } from 'react-icons/md';
 import { HiOutlineDuplicate } from 'react-icons/hi';
-import { Button, Checkbox, SelectInput, TextInput } from 'components/custom';
+import { Button, Checkbox, SelectInput, Switch, TextInput } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { BiCheckSquare } from 'react-icons/bi';
 
@@ -34,28 +34,28 @@ const typeOptions = Object.freeze([
 
 const SelectForm = ({ control }) => {
    const { fields, append, remove, update } = useFieldArray({ control, name: 'booking_form.fields' });
+   const { field } = useController({ control, name: 'booking_form_active' });
    return (
       <WrapperBox padding="24px" className="wrap_box">
          <SelectFormContainer>
-            <TextInput name="booking_form.name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
-            <TextInput
-               name="booking_form.description"
-               label="Тайлбар"
-               control={control}
-               rules={{ required: 'Тайлбар оруулна уу' }}
-               placeholder="Тайлбар..."
-            />
-            {fields?.map((item, index) => {
-               return <FormField data={item} key={index} removeField={remove} updateField={update} index={index} />;
-            })}
-            <div
-               className="new-field-action"
-               onClick={() => {
-                  append({ ...initialField, label: `Талбар ${fields.length + 1}`, placeholder: `Талбар ${fields.length + 1}` });
-               }}
-            >
-               <AddTextButton text="Талбар нэмэх" />
-            </div>
+            <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+            {field.value && (
+               <div className="">
+                  <TextInput name="booking_form.name" label="Нэр" control={control} rules={{ required: 'Нэр оруулна уу' }} placeholder="Нэр..." />
+                  <TextInput name="booking_form.description" label="Тайлбар" control={control} rules={{ required: 'Тайлбар оруулна уу' }} placeholder="Тайлбар..." />
+                  {fields?.map((item, index) => {
+                     return <FormField data={item} key={index} removeField={remove} updateField={update} index={index} />;
+                  })}
+                  <div
+                     className="new-field-action"
+                     onClick={() => {
+                        append({ ...initialField, label: `Талбар ${fields.length + 1}`, placeholder: `Талбар ${fields.length + 1}` });
+                     }}
+                  >
+                     <AddTextButton text="Талбар нэмэх" />
+                  </div>
+               </div>
+            )}
          </SelectFormContainer>
       </WrapperBox>
    );
@@ -114,21 +114,9 @@ const FormField = ({ removeField, updateField, data, index }) => {
          {collapse && (
             <div className="edit-mode-container">
                <div className="edit-mode-container">
-                  <SelectInput
-                     control={control}
-                     name={`type`}
-                     options={typeOptions}
-                     label="Талбарын төрөл"
-                     rules={{ required: 'Талбарын төрөл сонгоно уу' }}
-                  />
+                  <SelectInput control={control} name={`type`} options={typeOptions} label="Талбарын төрөл" rules={{ required: 'Талбарын төрөл сонгоно уу' }} />
 
-                  <TextInput
-                     control={control}
-                     name={`label`}
-                     rules={{ required: 'Талбарын нэр оруулна уу' }}
-                     label="Талбарын нэр"
-                     placeholder="Талбарын нэр"
-                  />
+                  <TextInput control={control} name={`label`} rules={{ required: 'Талбарын нэр оруулна уу' }} label="Талбарын нэр" placeholder="Талбарын нэр" />
 
                   {/* <TextInput
                      control={control}
@@ -185,14 +173,7 @@ const FormField = ({ removeField, updateField, data, index }) => {
                         control={control}
                         name={`required`}
                         render={({ field }) => {
-                           return (
-                              <Checkbox
-                                 onChange={(e) => field.onChange(e)}
-                                 checked={field.value}
-                                 label="Заавал бөглөх"
-                                 tooltip={'Шаардлагатай талбар болгох'}
-                              />
-                           );
+                           return <Checkbox onChange={(e) => field.onChange(e)} checked={field.value} label="Заавал бөглөх" tooltip={'Шаардлагатай талбар болгох'} />;
                         }}
                      />
 
@@ -242,6 +223,9 @@ const Actions = ({ setCollapse, remove, index }) => {
 };
 export default SelectForm;
 const SelectFormContainer = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
    .new-field-action {
       background-color: #fff;
       border: dashed 1px #3899ec;

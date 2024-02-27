@@ -36,7 +36,7 @@ const index = ({ name }) => {
             url: `services/${body.id}`,
          }),
       onSuccess: () => {
-         useReFetch();
+         useReFetch(`${qKey.service}/search`);
          // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false });
       },
@@ -66,7 +66,7 @@ const index = ({ name }) => {
          />
          <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent
-               handle={() => mutate({ id: selectData?.data.id })}
+               handle={() => mutate({ id: selectData?.id })}
                modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
                isLoading={updateLoad}
             />
