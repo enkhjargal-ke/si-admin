@@ -1,6 +1,19 @@
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation } from '@tanstack/react-query';
+
+export const useSyncMutation = (mutationFn, options) => {
+   const mutationResults = useMutation(mutationFn, options);
+
+   return {
+      ...mutationResults,
+      mutate: (...params) => {
+         if (!mutationResults.isLoading) {
+            mutationResults.mutate(...params);
+         }
+      },
+   };
+};
 
 export const useGetCT = ({ qId = null, options }) => {
    const {
@@ -20,7 +33,7 @@ export const useGetCT = ({ qId = null, options }) => {
 
 export const useGetFT = ({ qId = null, options }) => {
    const { isLoading, data } = useQuery({
-      enabled:!!qId,
+      enabled: !!qId,
       queryKey: [qKey.ft, qId],
       queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/form?id=${qId}` }),
       ...options,

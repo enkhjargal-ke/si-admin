@@ -77,8 +77,8 @@ const SelectIcon = styled(Select.SelectIcon)`
    svg {
       opacity: 0.5;
       fill: ${(props) => props.theme.lightTextColor};
-      height: 20px;
-      width: 20px;
+      height: 18px;
+      width: 18px;
    }
 `;
 
@@ -90,7 +90,7 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    justify-content: space-between;
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding:7px 10px;
+   padding:5px 10px;
    padding-left: 10px;
    padding-right: 5px;
    // height: 36px;

@@ -138,8 +138,6 @@ const ProductAction = () => {
    //    return 
    // },[product.variants])
 
-   // console.log(product.description?.repla,c "--->product")
-
    return (
       <StyledAction
          onSubmit={(e) => {
@@ -259,6 +257,7 @@ const ProductAction = () => {
 
                         <Switch
                            checked={product.canSupply}
+                           disabled={product.hasVariants}
                            label="Үлдэгдэлээс үл хамааран захиалга авах"
                            onChange={(e) => setValue('canSupply', e)}
                            tooltip="Үлдэгдэл дууссан байсан ч захиалга авах боломжтой болно"
