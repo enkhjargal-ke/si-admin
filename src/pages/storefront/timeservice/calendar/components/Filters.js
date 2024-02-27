@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Checkbox } from 'components/custom';
-import Accordning from 'components/custom/Accordning';
+import Accordion from 'components/custom/Accordion';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
@@ -62,7 +62,7 @@ const Filters = ({ setFilter, filter, setBookingLimitType }) => {
 
    return (
       <StyledServices>
-         <Accordning
+         <Accordion
             className="services"
             padding="10px"
             value={accordionValue}

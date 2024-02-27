@@ -80,6 +80,24 @@ export const GlobalStyles = createGlobalStyle`
         box-sizing: border-box;
         scroll-behavior: smooth;
     }
+    *::-webkit-scrollbar {
+        width: 1px;
+
+    }
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+    }
+       
+    ::-webkit-scrollbar-thumb {
+    //  background: #888; 
+     background:${(props) => props.theme.mainColor};
+     border-radius:4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+     background: #555; 
+    }
+
     html, body {
         font-size: ${(props) => props.theme.fs};
         font-family: ${(props) => props.theme.fontFamily};

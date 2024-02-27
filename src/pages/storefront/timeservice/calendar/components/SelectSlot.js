@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Button, Dialog, Tabs, TextInput } from 'components/custom';
+import { Button, Dialog, ImageHolder, Tabs, TextInput } from 'components/custom';
 import { useMutation } from '@tanstack/react-query';
 import request from 'utils/request';
-import { holder } from 'pages/storefront/products';
 import styled from 'styled-components';
 import moment from 'moment';
 import Appointment from './Appointment';
@@ -73,11 +72,7 @@ const SelectSlot = ({ selected, handle, refetch }) => {
                               <div className="item">
                                  <img
                                     className="image"
-                                    src={
-                                       selected?.data?.branch_data?.image !== '' && selected?.data?.branch_data?.image
-                                          ? selected?.data?.branch_data?.image
-                                          : holder
-                                    }
+                                    src={selected?.data?.branch_data?.image !== '' && selected?.data?.branch_data?.image ? selected?.data?.branch_data?.image : ImageHolder}
                                     alt="img"
                                  />
                               </div>
@@ -90,11 +85,7 @@ const SelectSlot = ({ selected, handle, refetch }) => {
                               <div className="item">
                                  <img
                                     className="image"
-                                    src={
-                                       selected?.data?.room_data?.image !== '' && selected?.data?.room_data?.image
-                                          ? selected?.data?.room_data?.image
-                                          : holder
-                                    }
+                                    src={selected?.data?.room_data?.image !== '' && selected?.data?.room_data?.image ? selected?.data?.room_data?.image : ImageHolder}
                                     alt="img"
                                  />
                               </div>

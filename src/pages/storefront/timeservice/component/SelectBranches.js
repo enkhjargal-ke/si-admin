@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, ErrorMessage, Table } from 'components/custom';
-import { holder } from 'pages/storefront/products';
+import { Checkbox, Dialog, Table, ImageHolder, ErrorMessage } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import React, { useEffect, useRef, useState } from 'react';
 import { useController } from 'react-hook-form';
@@ -60,14 +59,7 @@ const SelectBranches = ({ control, name, multiple, padding, defaultBranches }) =
             <ErrorMessage error={fieldState.error} />
          </div>
 
-         <Dialog
-            depth={1}
-            width={550}
-            drawer
-            title="Салбарууд"
-            open={selectData.isOpen}
-            onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
-         >
+         <Dialog depth={1} width={550} drawer title="Салбарууд" open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <ProductList
                multiple={multiple}
                field={field}
@@ -101,12 +93,8 @@ const ProductList = ({ data, field, multiple }) => {
                      }}
                      className="items"
                   >
-                     {multiple ? (
-                        <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} />
-                     ) : (
-                        <Checkbox checked={field.value === item.id ? true : false} />
-                     )}
-                     <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
+                     {multiple ? <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} /> : <Checkbox checked={field.value === item.id ? true : false} />}
+                     <img src={!item?.image || item?.image === '' ? ImageHolder : item?.image} alt="img" />
                      <span className="name">{item?.name}</span>
                   </div>
                );
@@ -177,7 +165,7 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : holder} alt="img" />
+               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
          );
       },

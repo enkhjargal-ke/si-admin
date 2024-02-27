@@ -1,5 +1,5 @@
 import React, { useRef, useCallback, useEffect } from 'react';
-import ReactFlow, { Controls, Background, useNodesState, useEdgesState, ConnectionMode, applyNodeChanges, useReactFlow } from 'reactflow';
+import ReactFlow, { Controls, Background, useNodesState, useEdgesState, ConnectionMode, applyNodeChanges } from 'reactflow'; // setViewport
 import 'reactflow/dist/style.css';
 import styled from 'styled-components';
 import CustomNode from '../statusUtils/CustomNode';
@@ -26,7 +26,7 @@ const nodeTypes = {
 
 function ConnectFlow({ combination }) {
    const { user } = useAuth();
-   const { setViewport } = useReactFlow();
+   // const { setViewport } = useReactFlow();
    const FlowRef = useRef(null);
    const [nodes, setNodes] = useNodesState([]); // setNodes
    const [edges, setEdges, onEdgesChange] = useEdgesState([]); // onEdgesChange
@@ -139,7 +139,7 @@ function ConnectFlow({ combination }) {
    }, []);
 
    useQuery({
-      queryKey: [qKey.localStatusPath],
+      queryKey: [qKey.localStatusPath, 'list'],
       queryFn: () => request({ mainUrl: window.urls.order, url: 'local-status-path' }),
       onSuccess: (resdata) => {
          setEdges(resdata.map((item) => ({ source: item.from_status_key, target: item.to_status_key, ...item, animated: true })));
@@ -238,32 +238,33 @@ function ConnectFlow({ combination }) {
             panOnScroll={false}
             nodesFocusable={false}
             edgesFocusable={false}
-            // panOnScrollMode="vertical"
             panOnDrag={false}
-            onMove={(_, data) => {
-               if (data.x !== 0 || data.y !== 0) {
-                  setViewport({ x: 0, y: 0, zoom: 1 });
-               }
-            }}
+            // panOnScrollMode="vertical"
+            // onMove={(_, data) => {
+            //    if (data.x !== 0 || data.y !== 0) {
+            //       setViewport({ x: 0, y: 0, zoom: 1 });
+            //    }
+            // }}
             //use when edges change
             onConnect={onConnect}
+            onlyRenderVisibleElements={true}
             // isValidConnection={isValidConnection}
             onEdgesDelete={onEdgesDelete}
             onEdgeUpdate={onEdgeUpdate}
             // fitView
             // style={{width: '1600px', height: '800px', border: '5px solid #000', left: '50px'}}
-
             connectionMode={ConnectionMode.Strict}
             fitViewOptions={{
                minZoom: 1,
                maxZoom: 1,
             }}
+            // fitView={true}
             // onInit={setReactFlowInstance}
             // onDrop={onDrop}
             // onDragOver={onDragOver}
             attributionPosition="bottom-left"
          >
-            <ControlsStyled showZoom={false} showFitView={false} position="bottom-right" />
+            <ControlsStyled position="top-left" />
             <Background
                // variant='cross'
                // variant="lines"
@@ -307,12 +308,12 @@ const ControlsStyled = styled(Controls)`
       background-color: ${(props) => props.theme.controlsBg};
       color: ${(props) => props.theme.controlsColor};
       border: 1px solid ${(props) => props.theme.controlsBorder};
-      // margin-bottom: 10px;
-      height: 25px;
-      width: 25px;
+      margin-bottom: 10px;
+      height: 18px;
+      width: 18px;
       svg {
-         max-width: 16px;
-         max-height: 16px;
+         max-width: 12px;
+         max-height: 12px;
       }
       &:hover {
          background-color: ${(props) => props.theme.controlsBgHover};

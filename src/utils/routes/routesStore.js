@@ -47,10 +47,9 @@ const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/
 
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
-
-
-
 const Payment = React.lazy(() => import('pages/storefront/payment'));
+const Inventory = React.lazy(() => import('pages/storefront/products/inventory'));
+// const SettingsPage = React.lazy(() => import('pages/storefront/settings'));
 
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -74,6 +73,7 @@ export default [
       subMenu: [
          { name: 'Бүтээгдэхүүн', path: '', Component: Products },
          { name: '#', path: ':typeid', Component: ProductAction },
+         { name: 'Бараа материал', path: 'inventory', Component: Inventory },
          { name: 'Brand', path: 'brand', Component: Brand },
          { name: 'Ангилал', path: 'category', Component: Category },
          { name: 'Коллекц', path: 'collections', Component: Collections },
@@ -117,13 +117,13 @@ export default [
    },
 
    {
-      name: 'Төлбөр, тооцоо',
+      name: 'Төлбөрийн тохиргоо',
       path: 'payment',
       icon: PaymentIcon,
       //  subHide:true,
       subMenu: [
-         { name: 'Төлбөрийн тохиргоо', path: '', Component: Payment },
-         { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
+         { name: 'Төлбөрийн холболт', path: '', Component: Payment },
+         // { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
       ],
    },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
@@ -142,6 +142,8 @@ export default [
          // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
       ],
    },
+
+   // { name: 'Тохиргоо', path: 'settings', icon: Settings, Component: SettingsPage }
 ];
 
 const CollectionData = React.lazy(() => import('pages/storefront/content/ContentAction'));

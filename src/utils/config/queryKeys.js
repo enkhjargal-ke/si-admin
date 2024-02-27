@@ -25,8 +25,12 @@ export const qKey = Object.freeze({
    calendar: 'calendar',
    bookingCategory: 'services/catlist',
    services: 'services',
+   inventory: 'inventory',
    storeuser: 'storeuser',
    appointment: 'appointment',
    localStatusPath: 'local-status-path',
    adminconfig: 'adminconfig',
+
+   methodlist:'method/list',
+   credential:'credential'
 });

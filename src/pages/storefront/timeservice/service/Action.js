@@ -23,7 +23,7 @@ import SelectPolicy from '../component/SelectPolicy';
 import SelectPrice from '../component/SelectPrice';
 import ServiceOptions from '../component/ServiceOptions';
 import WorkingHours from '../workschedule';
-import Accordning from 'components/custom/Accordning';
+import Accordion from 'components/custom/Accordion';
 import { CommaToPrice } from 'utils/CellRenders';
 import DeleteContent from 'components/DeleteContent';
 const initial = {
@@ -203,7 +203,7 @@ const Action = () => {
 
          <div className="parent">
             <div className="main_sectors">
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"
@@ -230,7 +230,7 @@ const Action = () => {
                   withBorder
                />
 
-               <Accordning
+               <Accordion
                   defaultValue={'0'}
                   className="service_items"
                   padding=""
@@ -256,7 +256,7 @@ const Action = () => {
                   ]}
                   withBorder
                />
-               <Accordning
+               <Accordion
                   defaultValue={'0'}
                   className="service_items"
                   padding="0"
@@ -282,7 +282,7 @@ const Action = () => {
                   ]}
                   withBorder
                />
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"
@@ -355,7 +355,7 @@ const Action = () => {
                   ]}
                   withBorder
                />
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"
@@ -377,7 +377,7 @@ const Action = () => {
                   withBorder
                />
 
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"
@@ -399,7 +399,7 @@ const Action = () => {
                   withBorder
                />
 
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"
@@ -416,7 +416,7 @@ const Action = () => {
                   withBorder
                />
 
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"
@@ -432,7 +432,7 @@ const Action = () => {
                   ]}
                   withBorder
                />
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"
@@ -452,7 +452,7 @@ const Action = () => {
                   ]}
                   withBorder
                />
-               <Accordning
+               <Accordion
                   defaultValue={0}
                   className="service_items"
                   padding="0"

@@ -10,8 +10,7 @@ import { TfiCheck } from 'react-icons/tfi';
 import RouteHeader from 'components/RouteHeader';
 import Header from 'components/layouts/Header';
 import { WrapperBox } from 'utils/elements/Styles';
-import { holder } from 'pages/storefront/products';
-import { Button, DatePicker, SelectInput, TagActive, TextInput } from 'components/custom';
+import { Button, DatePicker, SelectInput, TagActive, TextInput, ImageHolder } from 'components/custom';
 import { CommaPrice } from 'utils/CellRenders';
 import { GoArrowLeft } from 'react-icons/go';
 import { useForm } from 'react-hook-form';
@@ -105,9 +104,7 @@ const Action = () => {
    const slotDataOptions = () => {
       return slotDatas?.data?.map((item) => {
          const start = moment(item?._source?.date_with_time_zone).format('YYYY MMM Do, HH:mm');
-         const end = moment(item?._source?.date_with_time_zone)
-            .add(item?._source?.interval_duration_minute, 'minutes')
-            .format('YYYY MMM Do, HH:mm');
+         const end = moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format('YYYY MMM Do, HH:mm');
          return {
             label: `${start} - ${end}`,
             value: item?._id,
@@ -162,14 +159,7 @@ const Action = () => {
                      </div>
                      <div className="row">
                         <DatePicker label="Огноо" name="date" control={control} />
-                        <SelectInput
-                           isLoading={isLoadingSlot}
-                           control={control}
-                           name="slot_id"
-                           options={slotDataOptions()}
-                           label="Цаг өөрчлөх"
-                           isClearable={false}
-                        />
+                        <SelectInput isLoading={isLoadingSlot} control={control} name="slot_id" options={slotDataOptions()} label="Цаг өөрчлөх" isClearable={false} />
                      </div>
                   </div>
                </WrapperBox>
@@ -179,7 +169,7 @@ const Action = () => {
                      <div className="box">
                         <div className="left">
                            <div className="image">
-                              <img src={servicedata?._source.image ? servicedata?._source.image : holder} alt="img" />
+                              <img src={servicedata?._source.image ? servicedata?._source.image : ImageHolder} alt="img" />
                            </div>
                            <div className="desc">
                               <div className="name">{servicedata?._source.name}</div>
@@ -189,11 +179,7 @@ const Action = () => {
                               </div>
                               <div className="items">
                                  <span className="label">Дуусах</span>
-                                 <div className="val">
-                                    {moment(data?.app_date_time)
-                                       .add(data?.appointment_duration_minute, 'minutes')
-                                       .format('MMM Do YY, HH:mm')}
-                                 </div>
+                                 <div className="val">{moment(data?.app_date_time).add(data?.appointment_duration_minute, 'minutes').format('MMM Do YY, HH:mm')}</div>
                               </div>
                            </div>
                         </div>
@@ -206,9 +192,9 @@ const Action = () => {
                      <div className="hr"></div>
                      <div className="service-options">
                         <span> {data?.service_option_name_1}</span>
-                        <span className='icon'> {data?.service_option_name_2 && <FaArrowAltCircleRight size={18} />}</span>
+                        <span className="icon"> {data?.service_option_name_2 && <FaArrowAltCircleRight size={18} />}</span>
                         <span> {data?.service_option_name_2}</span>
-                        <span className='icon'> {data?.service_option_name_3 && <FaArrowAltCircleRight size={18} />}</span>
+                        <span className="icon"> {data?.service_option_name_3 && <FaArrowAltCircleRight size={18} />}</span>
                         <span> {data?.service_option_name_3}</span>
                      </div>
                   </div>

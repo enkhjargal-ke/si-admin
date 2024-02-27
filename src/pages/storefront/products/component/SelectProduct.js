@@ -3,12 +3,11 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import styled from 'styled-components';
-import { Checkbox, Table, Dialog } from 'components/custom';
+import { Checkbox, Table, Dialog, ImageHolder } from 'components/custom';
 // import DeleteContent from 'components/DeleteContent';
 import { useController } from 'react-hook-form';
 import { initialAction } from 'utils/config/enums';
 import AddTextButton from './AddTextButton';
-import { holder } from '..';
 
 const SelectProduct = ({ control, padding }) => {
    const [selectData, setSelectData] = useState(initialAction);
@@ -87,7 +86,7 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : holder} alt="img" />
+               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
          );
       },
@@ -133,7 +132,7 @@ const ProductList = ({ data, field }) => {
                      className="items"
                   >
                      <Checkbox checked={field.value?.includes(item.id)} />
-                     <img src={item?.image ?? holder} alt="img" />
+                     <img src={item?.image ?? ImageHolder} alt="img" />
                      <span className="name">{item?.name}</span>
                   </div>
                );

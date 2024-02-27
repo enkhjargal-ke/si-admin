@@ -28,7 +28,7 @@ const Action = ({ selected, handle }) => {
             url: `discount${selected.data?.id ? `/${selected.data?.id}` : ``}`,
             method: actionTypes[selected.type]?.method,
             body: body,
-            successAlert:true
+            successAlert: true,
          }),
       onSuccess: () => {
          useReFetch(qKey.discount);
@@ -62,21 +62,13 @@ const Action = ({ selected, handle }) => {
             />
          </div>
 
-         <TextInput
-            rules={{ required: 'Тайлбараа оруулна уу' }}
-            name="description"
-            control={control}
-            placeholder="Тайлбар"
-            type="textarea"
-            label="Тайлбар"
-         />
-
+         <TextInput rules={{ required: 'Тайлбараа оруулна уу' }} name="description" control={control} placeholder="Тайлбар" type="textarea" label="Тайлбар" />
 
          <div className="row">
             <DatePicker label="Эхлэх огноо" name="startAt" control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
             <DatePicker label="Дуусах огноо огноо" name="endAt" control={control} rules={{ required: 'Дуусах огноо огноогоо оруулна уу' }} />
          </div>
-         
+
          <SelectProduct control={control} />
 
          <div className="button_par">

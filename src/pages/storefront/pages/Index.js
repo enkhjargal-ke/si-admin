@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 // import TableComponent from 'components/custom/Table';
 import { qKey } from 'utils/config/queryKeys';
 import { Dialog, Table } from 'components/custom';
-import PageActions from './PageActions';
+import Action from './Actions';
 import { BiDuplicate } from 'react-icons/bi';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
@@ -35,7 +35,7 @@ const Index = (props) => {
             // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
          />
          <Dialog title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
-            <PageActions handle={handle} selected={selectData} />
+            <Action handle={handle} selected={selectData} />
          </Dialog>
       </>
    );
