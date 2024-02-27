@@ -67,6 +67,9 @@ const SwitchRoot = styled(Root)`
          display: none;
       }
    }
+   &[data-disabled] {
+      background-color: ${(props) => props.theme.inputBackground};
+   }
    &[data-state='unchecked'] {
       background-color: ${(props) => props.theme.lightMainColor};
       .checked {
