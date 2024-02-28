@@ -22,10 +22,10 @@ const MainRoutes = () => {
             <Route path={`/webspaces/:storeid`} element={<Wrapper data={RoutesStore} />}>
                {RoutesStore.map((El, ind) => {
                   return El.subMenu ? (
-                     <Route key={ind} path={El.path} element={<ChildWrap />}>
+                     <Route key={ind} path={El.path} element={<ChildWrap asset={El.chainHead ? El : undefined} />}>
                         {El.subMenu?.map((Item, ind) => {
                            if (Item.push) return;
-                           return <Route path={Item.path} key={ind} element={<Item.Component {...Item} />} />;
+                           return <Route path={Item.path} key={ind} element={<Item.Component {...Item} subMenu={Item.hideSub ? El.subMenu : undefined} />} />;
                         })}
                      </Route>
                   ) : (

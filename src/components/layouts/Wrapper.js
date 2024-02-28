@@ -67,10 +67,12 @@ const Wrapper = ({ data }) => {
                   <Suspense fallback={<LoadWithSkeleton type="withlefttmenu" load={true} />}>
                      {storeid && !isFrame && <LeftMenu menuData={data} hideMenu={fullpage.menuHide} />}
                      <div className={`main_sector`}>
-                        <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
-                           {/* <Outlet context={{  setHideMenu: setFullpage }} /> */}
-                           <Outlet />
-                        </Suspense>
+                        <div className="content_body">
+                           <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
+                              {/* <Outlet context={{  setHideMenu: setFullpage }} /> */}
+                              <Outlet />
+                           </Suspense>
+                        </div>
                      </div>
                   </Suspense>
                </div>
@@ -101,11 +103,17 @@ const AppWrapperStyle = styled.div`
             max-height: 100%;
             height: 100%;
             overflow-y: auto;
+            overflow-x: hidden;
             #section2 {
                scroll-margin-top: 150px;
             }
             #section1 {
                scroll-margin-top: 100px;
+            }
+            .content_body{
+               max-width: 1348px;
+               min-width: 1048px;
+               margin: 0 auto;
             }
          }
          .main_embed {

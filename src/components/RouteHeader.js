@@ -2,13 +2,13 @@ import React from 'react';
 import styled from 'styled-components';
 import { SlArrowRight } from 'react-icons/sl';
 
-const RouteHeader = ({ data = [], height }) => {
+const RouteHeader = ({ data = [], height, className = '' }) => {
    if (data?.length === 0) {
       return null;
    }
 
    return (
-      <StyledHeader height={height}>
+      <StyledHeader height={height} className={className}>
          {data?.map((item, ind) => {
             return (
                <React.Fragment key={ind}>
@@ -57,7 +57,7 @@ export const StyledHeader = styled.div`
       display:flex;
       align-items:center;
       svg {
-         font-size: 12px;
+         font-size: 11px;
       }
    }
 `;
