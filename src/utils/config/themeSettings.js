@@ -82,6 +82,7 @@ export const GlobalStyles = createGlobalStyle`
     }
     *::-webkit-scrollbar {
         width: 1px;
+        height: 1px;
 
     }
     ::-webkit-scrollbar-track {

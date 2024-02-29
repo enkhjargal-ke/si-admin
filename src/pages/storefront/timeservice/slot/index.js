@@ -11,6 +11,7 @@ import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import { getDayName } from '../workschedule';
 import Filters from '../calendar/components/Filters';
+import { WrapperBox } from 'utils/elements/Styles';
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
 const index = (props) => {
@@ -56,13 +57,13 @@ const index = (props) => {
 
    return (
       <StyledContainer>
-         <Header onClick={() => navigate('new')} title={props.name} />
+         <Header onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
          <div className="body-wrapper">
-            {/* {data?.length === 0 ? (
-               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
-            ) : ( */}
-            <div className="wrapper">
+            <WrapperBox padding="0px" className="wrapper">
                <div className="left_side">
+                  <Filters className="filters" setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
+               </div>
+               <div className="right_side">
                   <Table
                      loading={isLoading}
                      columns={columnDef}
@@ -123,12 +124,12 @@ const index = (props) => {
                         </div>
                      }
                   />
-               </div>
-               <div className="right_side">
                   {/* <Services onChange={setService} serviceId={service?.id} /> */}
-                  <Filters setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
                </div>
-            </div>
+            </WrapperBox>
+            {/* {data?.length === 0 ? (
+               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
+            ) : ( */}
          </div>
          <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent
@@ -148,7 +149,7 @@ const columnDef = [
       size: 80,
       header: ({ table }) => {
          return (
-            <div className="dd" onClick={table.getToggleAllRowsSelectedHandler()}>
+            <div onClick={table.getToggleAllRowsSelectedHandler()}>
                <Checkbox checked={table.getIsAllRowsSelected()} />
             </div>
          );
@@ -216,12 +217,8 @@ const columnDef = [
             <StyledCont>
                {
                   <div className="dd">
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}
-                     </div>
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}
-                     </div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}</div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}</div>
                   </div>
                }
             </StyledCont>
@@ -282,12 +279,18 @@ const StyledContainer = styled.div`
          width: 100%;
          display: grid;
          grid-template-columns: repeat(12, 1fr);
-         gap: ${(props) => props.theme.cardsGap}px;
          .left_side {
-            grid-column: span 8 / auto;
+            grid-column: span 3 / auto;
+            .filters {
+               border-radius: 0;
+               border-right: none;
+               border-top: none;
+               overflow-y: auto;
+               margin-bottom: 0px;
+            }
          }
          .right_side {
-            grid-column: span 4 / auto;
+            grid-column: span 9 / auto;
          }
          .actions {
             display: flex;
@@ -310,24 +313,3 @@ const StyledCont = styled.div`
       border-radius: 4px;
    }
 `;
-// const Actionstyle = styled.div`
-//    display: flex;
-//    width: 100%;
-//    align-items: center;
-//    justify-content: center;
-//    gap: 6.5px;
-//    .action {
-//       cursor: pointer;
-//       svg {
-//          transition: all 0.2s ease;
-//          color: ${(props) => props.theme.lightTextColor};
-//          font-size: 16px;
-//       }
-//       &:hover {
-//          svg {
-//             transform: scale(1.4);
-//             color: ${(props) => props.theme.mainColor};
-//          }
-//       }
-//    }
-// `;

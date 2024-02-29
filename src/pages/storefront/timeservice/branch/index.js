@@ -24,7 +24,7 @@ const Branches = ({ name }) => {
             method: 'post',
             body: {
                 page: 1,
-                pageSize: 10,
+                pageSize: 100,
             }
          }),
    });
