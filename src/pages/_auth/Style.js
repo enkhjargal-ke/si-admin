@@ -80,7 +80,7 @@ export const Container = styled.div`
                 padding: 30px 0px;
                 .text{
                     font-weight:  ${props=>props.theme.fontBold};
-                    font-size: 24px;
+                    font-size: 20px;
                     color: ${props => props.theme.textColor};
                 }
             }

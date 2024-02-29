@@ -13,11 +13,12 @@ import { Skeleton, Popover, Button, TooltipWithTrigger } from 'components/custom
 import UserPopUp from './components/UserPopup';
 import NameLetter from './components/NameLetter';
 import { RiArrowLeftSLine } from 'react-icons/ri';
+import { useTheme } from 'utils/hooks/useZustand';
 
 const subHeight = 45;
 
-const LeftMenu = ({ menuData, hideMenu }) => {
-   const [menuOpen, setMenuOpen] = useState(true);
+const LeftMenu = ({ menuData }) => {
+   const { menuOpen, setMenuOpen } = useTheme();
    const { pathname } = useLocation();
    const [isOpen, setIsOpen] = useState(false);
    const navigate = useNavigate();
@@ -26,12 +27,13 @@ const LeftMenu = ({ menuData, hideMenu }) => {
    const { data: webData, isLoading } = getWeb({ storeid });
    const { data: webs = [] } = getWebList();
 
-   // if(isError){
-   //    navigate('/')
-   // }
+   useEffect(() => {
+      const menu = localStorage.getItem('menuOpen');
+      setMenuOpen({ menuOpen: menu === null ? false : menu === 'true' });
+   }, []);
 
    return (
-      <Container hidden={hideMenu ? `true` : ``} menuOpen={menuOpen ? `true` : ``}>
+      <Container menuOpen={menuOpen ? `true` : ``}>
          <div className="left_menu">
             <div className="menu_header">
                <div className="logo_parent" onClick={() => navigate('/')}>
@@ -69,7 +71,7 @@ const LeftMenu = ({ menuData, hideMenu }) => {
             </div>
 
             <div className="bottom">
-               <div className="move_action" onClick={() => setMenuOpen((prev) => !prev)}>
+               <div className="move_action" onClick={() => setMenuOpen({ menuOpen: !menuOpen })}>
                   <RiArrowLeftSLine />
                </div>
                <Popover open={isOpen} onOpenChange={setIsOpen} sideOffset={25} side="right" content={<UserPopUp setIsOpen={setIsOpen} data={user} />}>
@@ -133,7 +135,7 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
             <Popover
                open={isOpen}
                onOpenChange={setIsOpen}
-               sideOffset={25}
+               sideOffset={18}
                side="right"
                align="start"
                contentWidth={200}
@@ -147,7 +149,7 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
             >
                <div className={`menu_item ${pathname.includes(`/webspaces/${storeid}/${Data?.path}`) ? 'active_item' : ''}`} ref={navRef} onClick={() => navClick()}>
                   <Data.icon className="basic_icon" />
-                  <TooltipWithTrigger contentstyle="font-size:10px;" side="right" insideInp content={<>{Data.name}</>} className="toooltipv2" />
+                  <TooltipWithTrigger sideOffset={18} contentstyle="font-size:10px;" side="right" insideInp content={<>{Data.name}</>} className="toooltipv2" />
                </div>
             </Popover>
          ) : (
@@ -201,7 +203,6 @@ const StyledMenu = styled.div`
    padding: 4px;
    border-radius: ${(props) => props.theme.halfBorderRadius};
    background-color: ${(props) => (props.isactive ? props.theme.bgHover : ``)};
-
    .menu_item {
       position: relative;
       overflow: hidden;
@@ -281,9 +282,9 @@ const Container = styled.nav`
    // height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
    // padding: 10px;
    height: 100dvh;
-   width: ${(props) => (props.menuOpen ? props.theme.leftMenuWidth : `73`)}px;
+   width: ${(props) => (props.menuOpen ? props.theme.leftMenuWidth : props.theme.menuHideWidth)}px;
    transition: all 0.3s ease;
-   ${(props) => (props.hidden ? `margin-right: -${props.theme.leftMenuWidth}px;` : ``)}
+   // ${(props) => (props.hidden ? `margin-right: -${props.theme.leftMenuWidth}px;` : ``)}
    padding-right: 0px;
    .left_menu {
       background-color: ${(props) => props.theme.boxBackground};
@@ -296,14 +297,13 @@ const Container = styled.nav`
       box-shadow: 0px 0px 12px -8px ${(props) => props.theme.lightTextColor};
       .menu_header {
          padding: 20px 10px;
-         padding-left: ${(props) => (props.menuOpen ? mainpadding : `10`)}px;
+         padding-left: ${(props) => (props.menuOpen ? mainpadding : `15`)}px;
          display: flex;
          align-items: center;
          justify-content: space-between;
-
          .logo_parent {
             cursor: pointer;
-            max-width: ${(props) => (props.menuOpen ? `50%` : `84%`)};
+            max-width: ${(props) => (props.menuOpen ? `50%` : `95%`)};
             img {
                width: 100%;
                height: auto;

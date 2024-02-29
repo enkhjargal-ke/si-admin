@@ -23,6 +23,7 @@ export const getThemeSettings = (darkMode) => {
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
       isDark: darkMode,
       leftMenuWidth: 260,
+      menuHideWidth: 73,
       topNavHeight: 42,
       routeHeader: 60,
       LayoutGap: 13,
@@ -232,9 +233,9 @@ export const GlobalStyles = createGlobalStyle`
     }
 
     .container{
-        // padding-left: 15px;
-        // padding-right: 15px;
-        max-width:1300px;
+        padding-left: 15px;
+        padding-right: 15px;
+        max-width:1200px;
         width:100%;
     }
 
