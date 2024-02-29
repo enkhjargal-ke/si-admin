@@ -3,9 +3,9 @@ import * as Tooltip from '@radix-ui/react-tooltip';
 import styled, { keyframes } from 'styled-components';
 import { TooltipIcon } from 'components/svgs/menu';
 
-const TooltipWithTrigger = ({ content, children, className, insideInp, contentStyle }) => {
+const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentStyle = '' }) => {
    return (
-      <TooltipComponent sideOffset={5} side="top" align="center" content={content ?? ''} contentstyle={contentStyle ? 'true' : ''}>
+      <TooltipComponent sideOffset={sideOffset??5} side={side??"top"} align="center" content={content ?? ''} contentstyle={contentStyle}>
          <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
             {children ?? <TooltipIcon />}
          </StyledTrigger>
@@ -31,7 +31,7 @@ const StyledTrigger = styled.div`
 
 export const TooltipComponent = ({ content, children, ...props }) => {
    return (
-      <Tooltip.Provider delayDuration={200}>
+      <Tooltip.Provider delayDuration={100}>
          <Tooltip.Root>
             <Tooltip.Trigger asChild>{children ?? <button>!</button>}</Tooltip.Trigger>
             <Tooltip.Portal>
@@ -97,14 +97,12 @@ const TooltipContent = styled(Tooltip.Content)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    padding: 12px 24px;
    max-width: 220px;
-
-
    line-height: 1.65;
    color: #fff;
    background-color: #000624;
    box-shadow: hsl(206 22% 7% / 35%) 0px 10px 20px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
    user-select: none;
-   font-size: ${(props) => props.theme.fs2};
+   font-size: ${(props) => props.theme.fs};
    animation-duration: 400ms;
    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
    will-change: transform, opacity;

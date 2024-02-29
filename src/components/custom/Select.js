@@ -104,7 +104,7 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    // width:fit-content;
    min-width: 60px;
    overflow: hidden;
-   letter-spaceing:0.3px;
+   letter-spacing:0.3px;
    .input-sm {
       font-size: ${(props) => props.theme.fs};
       height: ${(props) => props.theme.heightSm}px;
@@ -143,7 +143,7 @@ const contentClose = keyframes`
 `;
 
 const SelectContent = styled(Select.Content)`
-   letter-spaceing:0.3px;
+   letter-spacing:0.3px;
    overflow: hidden;
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};

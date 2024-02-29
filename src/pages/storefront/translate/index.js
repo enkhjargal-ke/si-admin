@@ -291,8 +291,8 @@ const Container = styled.div`
    .list_parent {
       .content_parent {
          display: grid;
-         grid-template-columns: 65% 1fr;
-         grid-gap: 25px;
+         grid-template-columns: 62% 1fr;
+         grid-gap: 30px;
          .wrapper_custom {
             display: flex;
             align-items: center;
