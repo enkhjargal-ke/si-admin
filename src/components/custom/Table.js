@@ -26,7 +26,7 @@ import { GoTrash } from 'react-icons/go';
 
 const defaultsize = 8;
 
-const TableComponent = ({ columns, data = [], loading, action, headAction, additionalBtn, hideTh, isScroll, ...props }) => {
+const TableComponent = ({ columns = [], data = [], loading, action, headAction, additionalBtn, hideTh, isScroll, ...props }) => {
    const defaultData = useMemo(() => [], []);
    const [globalFilter, setGlobalFilter] = useState('');
 
@@ -117,7 +117,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
 
    return (
       <Container hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
-         <div className="table_container">
+         <div className={`table_container ${props.asTable?`asTable`:``}`}>
             {!props.hideHead && (
                <div className="header_parent">
                   <DebouncedInput
@@ -166,14 +166,15 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                </div>
             )}
             {loading && <Loading load inside />}
-            <table
-            // {...{
-            //    style: {
-            //       width: table.getCenterTotalSize(),
-            //    },
-            // }}
-            >
-               {/* <colgroup>
+            {props.asTable ?? (
+               <table
+               // {...{
+               //    style: {
+               //       width: table.getCenterTotalSize(),
+               //    },
+               // }}
+               >
+                  {/* <colgroup>
                   <col style="width: 20px;" />
                   <col style="width: 30px;" />
                   <col style="width: 20px;" />
@@ -181,115 +182,116 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                   <col style="width: 20px;" />
                </colgroup> */}
 
-               {hideTh ? null : (
-                  <thead>
-                     {table.getHeaderGroups().map((headerGroup) => (
-                        <tr key={headerGroup.id}>
-                           {headerGroup.headers.map((header) => {
-                              return (
-                                 <th
-                                    key={header.id}
-                                    colSpan={header.colSpan}
-                                    style={{
-                                       // width: header.column.columnDef.size,
-                                       // maxWidth: header.column.columnDef.size,
-                                       // minWidth: header.column.columnDef.size,
-                                       width: `${header.column.getSize()}px`,
-                                       maxWidth: `${header.column.getSize()}px`,
-                                       position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
-                                       right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
-                                    }}
-                                    {...{
-                                       className: header.column.getCanSort() ? `${header.column.getIsSorted() ? `sorted_head` : ``}` : 'normal_th',
-                                       onClick: header.column.getToggleSortingHandler(),
-                                    }}
-                                 >
-                                    {header.isPlaceholder ? null : (
-                                       <>
-                                          <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
-                                             {flexRender(header.column.columnDef.header, header.getContext())}
-                                             <div className="sort_svg">
-                                                {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
-                                                {{
-                                                   asc: <ToTopArrow />,
-                                                   desc: <ToTopArrow className="desc_icon" />,
-                                                }[header.column.getIsSorted()] ?? null}
+                  {hideTh ? null : (
+                     <thead>
+                        {table.getHeaderGroups().map((headerGroup) => (
+                           <tr key={headerGroup.id}>
+                              {headerGroup.headers.map((header) => {
+                                 return (
+                                    <th
+                                       key={header.id}
+                                       colSpan={header.colSpan}
+                                       style={{
+                                          // width: header.column.columnDef.size,
+                                          // maxWidth: header.column.columnDef.size,
+                                          // minWidth: header.column.columnDef.size,
+                                          width: `${header.column.getSize()}px`,
+                                          maxWidth: `${header.column.getSize()}px`,
+                                          position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
+                                          right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
+                                       }}
+                                       {...{
+                                          className: header.column.getCanSort() ? `${header.column.getIsSorted() ? `sorted_head` : ``}` : 'normal_th',
+                                          onClick: header.column.getToggleSortingHandler(),
+                                       }}
+                                    >
+                                       {header.isPlaceholder ? null : (
+                                          <>
+                                             <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
+                                                {flexRender(header.column.columnDef.header, header.getContext())}
+                                                <div className="sort_svg">
+                                                   {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
+                                                   {{
+                                                      asc: <ToTopArrow />,
+                                                      desc: <ToTopArrow className="desc_icon" />,
+                                                   }[header.column.getIsSorted()] ?? null}
+                                                </div>
                                              </div>
-                                          </div>
-                                       </>
-                                    )}
-                                    {/* {header.column.getCanResize() && (
+                                          </>
+                                       )}
+                                       {/* {header.column.getCanResize() && (
                                  <div
                                     onMouseDown={header.getResizeHandler()}
                                     onTouchStart={header.getResizeHandler()}
                                     className={`resizer ${header.column.getIsResizing() ? 'isResizing' : ''}`}
                                  ></div>
                               )} */}
-                                 </th>
-                              );
-                           })}
-                        </tr>
-                     ))}
-                  </thead>
-               )}
-               <tbody>
-                  {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
-                     <tr>
-                        <td colSpan={table.getVisibleLeafColumns()?.length}>
-                           <div className="empty_table">
-                              <Empty />
-                              <div className="text_empty">Мэдээлэл байхгүй байна</div>
-                           </div>
-                        </td>
-                     </tr>
-                  ) : (
-                     table.getRowModel().rows.map((row) => {
-                        return (
-                           <tr
-                              key={row.id}
-                              className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
-                              // onClick={() => {
-                              //    props?.rowClick?.(row.original);
-                              // }}
-                              // onDoubleClick={() => action?.(true, 'edit', row.original)}
-                           >
-                              {row.getVisibleCells().map((cell) => {
-                                 return (
-                                    <TableData
-                                       key={cell.id}
-                                       onClick={() => {
-                                          const accKey = cell.column.columnDef.accessorKey;
-                                          if (accKey !== 'action' && accKey !== 'asAction') {
-                                             action?.(true, 'edit', row.original);
-                                          }
-                                       }}
-                                       {...{
-                                          className: cell.column.id === 'action' ? `` : 'one_line_row',
-                                          key: cell.id,
-                                          // style={{
-                                          //    width: `${cell.column.getSize()}px`,
-                                          // }}
-                                          // actionSector: cell.column.id === 'action' ?? undefined,
-                                          rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
-                                          action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
-                                          style: {
-                                             width: `${cell.column.getSize()}px`,
-                                             maxWidth: `${cell.column.getSize()}px`,
-                                             // position: cell.column.id === "action" ? `sticky` : `visible`,
-                                             // right: cell.column.id === "action" ? `0` : ``,
-                                          },
-                                       }}
-                                    >
-                                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                    </TableData>
+                                    </th>
                                  );
                               })}
                            </tr>
-                        );
-                     })
+                        ))}
+                     </thead>
                   )}
-               </tbody>
-            </table>
+                  <tbody>
+                     {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
+                        <tr>
+                           <td colSpan={table.getVisibleLeafColumns()?.length}>
+                              <div className="empty_table">
+                                 <Empty />
+                                 <div className="text_empty">Мэдээлэл байхгүй байна</div>
+                              </div>
+                           </td>
+                        </tr>
+                     ) : (
+                        table.getRowModel().rows.map((row) => {
+                           return (
+                              <tr
+                                 key={row.id}
+                                 className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
+                                 // onClick={() => {
+                                 //    props?.rowClick?.(row.original);
+                                 // }}
+                                 // onDoubleClick={() => action?.(true, 'edit', row.original)}
+                              >
+                                 {row.getVisibleCells().map((cell) => {
+                                    return (
+                                       <TableData
+                                          key={cell.id}
+                                          onClick={() => {
+                                             const accKey = cell.column.columnDef.accessorKey;
+                                             if (accKey !== 'action' && accKey !== 'asAction') {
+                                                action?.(true, 'edit', row.original);
+                                             }
+                                          }}
+                                          {...{
+                                             className: cell.column.id === 'action' ? `` : 'one_line_row',
+                                             key: cell.id,
+                                             // style={{
+                                             //    width: `${cell.column.getSize()}px`,
+                                             // }}
+                                             // actionSector: cell.column.id === 'action' ?? undefined,
+                                             rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
+                                             action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
+                                             style: {
+                                                width: `${cell.column.getSize()}px`,
+                                                maxWidth: `${cell.column.getSize()}px`,
+                                                // position: cell.column.id === "action" ? `sticky` : `visible`,
+                                                // right: cell.column.id === "action" ? `0` : ``,
+                                             },
+                                          }}
+                                       >
+                                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                       </TableData>
+                                    );
+                                 })}
+                              </tr>
+                           );
+                        })
+                     )}
+                  </tbody>
+               </table>
+            )}
          </div>
 
          {!props.hidePagination && (
@@ -300,6 +302,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                      value: el.toString(),
                      children: el.toString(),
                   }))}
+                  sizes="sm"
                   onChange={(value) => table.setPageSize(Number(value))}
                />
 
@@ -318,11 +321,7 @@ const TableComponent = ({ columns, data = [], loading, action, headAction, addit
                      <div className="page_counts">
                         {Array.from({ length: table.getPageCount() })?.map((_, index) => {
                            return (
-                              <div
-                                 key={index}
-                                 onClick={() => table.setPageIndex(index)}
-                                 className={`item ${index === table.getState().pagination?.pageIndex ? `active_item` : ``}`}
-                              >
+                              <div key={index} onClick={() => table.setPageIndex(index)} className={`item ${index === table.getState().pagination?.pageIndex ? `active_item` : ``}`}>
                                  {index + 1}
                               </div>
                            );
@@ -591,6 +590,9 @@ const Container = styled.div`
          background: blue;
          opacity: 1;
       }
+   }
+   .asTable{
+      background-color:inheret;
    }
 `;
 

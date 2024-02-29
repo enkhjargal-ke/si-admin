@@ -1,0 +1,130 @@
+import React, { useState } from 'react';
+import Header from 'components/layouts/Header';
+import { Link } from 'react-router-dom';
+import { WrapperBox } from 'utils/elements/Styles';
+import styled from 'styled-components';
+import { IoSearchOutline } from 'react-icons/io5';
+import { TextInput } from 'components/custom'; // Ta
+
+const Settings = (props) => {
+   const [searchWeb, setSearchWeb] = useState('');
+   const groupBy = Object.groupBy(
+      props.subMenu.filter((item) => item.name !== '#' && !item.hideSub)?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase())) ?? [],
+      ({ group }) => group
+   );
+
+   return (
+      <>
+         <Header
+            title={props.name}
+            headAction={
+               <TextInput
+                  width="250px"
+                  addonBefore={<IoSearchOutline />}
+                  className="custom_inp"
+                  radiusfull
+                  onlyInp
+                  value={searchWeb}
+                  onChange={(_, value) => setSearchWeb(value)}
+                  placeholder="Хайх..."
+               />
+            }
+         />
+         <WrapperBox padding="0px" margin="0px 0px 30px 0px">
+            {Object.keys(groupBy ?? {})?.map((element, index) => {
+               return (
+                  <React.Fragment key={index}>
+                     <StyledTitle className="title">{element}</StyledTitle>
+                     <StyledCardParent>
+                        {groupBy[element].map((item, index) => {
+                           return (
+                              <Link to={`${item.path}`} key={index} className="card">
+                                 <div className="custom_svg">{item.icon ?? ''}</div>
+                                 <div className="text_parent">
+                                    <div className="title one_line">{item.name}</div>
+                                    <p className="description">{item.description}</p>
+                                 </div>
+                              </Link>
+                           );
+                        })}
+                     </StyledCardParent>
+                  </React.Fragment>
+               );
+            })}
+
+            {/* {props.subMenu
+                  ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))
+                  .map((item, index) => {
+                     if (item.name === '#' || item.hideSub) return;
+                     return (
+                        <Link to={`${item.path}`} key={index} className="card">
+                           <div className="custom_svg">{item.icon ?? ''}</div>
+                           <div className="text_parent">
+                              <div className="title one_line">{item.name}</div>
+                              <p className="description">{item.description}</p>
+                           </div>
+                        </Link>
+                     );
+                  })} */}
+            {/* </StyledCardParent> */}
+         </WrapperBox>
+      </>
+   );
+};
+
+export default Settings;
+
+
+const StyledTitle = styled.div`
+   padding:24px 12px 0px 20px;
+   color:${(props) => props.theme.lightTextColor};
+   font-size: ${(props) => props.theme.fs2};
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   letter-spacing:0.2px;
+`
+
+const StyledCardParent = styled.div`
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+   grid-column-gap: 18px;
+   grid-row-gap: 12px;
+   border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
+   padding:20px;
+   .card {
+      all: unset;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      max-height: 100%;
+      overflow: hidden;
+      gap: 14px;
+      cursor: pointer;
+      padding: 12px 0px 12px 6px;
+      // aspect-ratio: 2 / 0.73;
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      .custom_svg {
+         svg {
+            font-size: 20px;
+            width:24px;
+            height:24px;
+            color:${(props) => props.theme.mainColor};
+            fill:${(props) => props.theme.mainColor};
+         }
+      }
+      .text_parent {
+         .title {
+            font-size: ${(props) => props.theme.fs3};
+            font-weight: ${(props) => props.theme.fontBold};
+            margin-bottom: 10px;
+         }
+         .description {
+            line-height: 18px;
+            color: ${(props) => props.theme.lightTextColor};
+            font-size: ${(props) => props.theme.fs};
+         }
+      }
+
+      &:hover {
+         background-color: ${(props) => props.theme.bgHover};
+      }
+   }
+`;

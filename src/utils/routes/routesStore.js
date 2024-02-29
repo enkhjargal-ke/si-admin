@@ -12,7 +12,7 @@ const RolesPage = React.lazy(() => import('pages/storefront/roles/index'));
 // const DashboardComp = React.lazy(() => import("pages/storefront/Dashboard"));
 // const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
 const HandleContent = React.lazy(() => import('pages/storefront/content/collectiondata/CDAction'));
-const InApp = React.lazy(() => import('pages/storefront/inapp/Index'));
+// const InApp = React.lazy(() => import('pages/storefront/inapp/Index')); // ashiglaltand oroh ued ni nem *********
 const ContentRoute = React.lazy(() => import('utils/routes/components/ContentRoutes'));
 const Content = React.lazy(() => import('pages/storefront/content'));
 const FormRoutes = React.lazy(() => import('utils/routes/components/FormRoutes'));
@@ -47,10 +47,13 @@ const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/
 
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
-
-
-
+const StoreUserSetting = React.lazy(() => import('pages/storefront/storeuser/SettingPage'));
 const Payment = React.lazy(() => import('pages/storefront/payment'));
+const Inventory = React.lazy(() => import('pages/storefront/products/inventory'));
+const SettingsPage = React.lazy(() => import('pages/storefront/settings'));
+
+import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi';
+const group = { admin: 'Админ', website: 'Вэбсайт', storefront: 'Дэлгүүр' };
 
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -59,10 +62,9 @@ export default [
       path: 'mainsetting',
       icon: Dashboard, // webbuilder
       subMenu: [
-         { name: 'Үндсэн тохиргоо', path: '', Component: Websettings },
-         { name: 'Хуудас удирдах', path: 'pages', Component: Pages },
-         { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
-         { name: 'Хэрэглэгч', path: 'storeuser', Component: StoreUser },
+         { name: 'Хуудас удирдах', path: '', Component: Pages },
+         // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
+         { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
          { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
@@ -74,6 +76,7 @@ export default [
       subMenu: [
          { name: 'Бүтээгдэхүүн', path: '', Component: Products },
          { name: '#', path: ':typeid', Component: ProductAction },
+         { name: 'Бараа материал', path: 'inventory', Component: Inventory },
          { name: 'Brand', path: 'brand', Component: Brand },
          { name: 'Ангилал', path: 'category', Component: Category },
          { name: 'Коллекц', path: 'collections', Component: Collections },
@@ -94,11 +97,10 @@ export default [
          { name: 'Үйлчилгээ', path: 'service', Component: Service },
          { name: '#', path: 'service/:serviceid', Component: ServiceAction },
          { name: 'Календарь', path: 'calendar', Component: Calendar },
-         { name: 'Slot', path: 'slot', Component: Slot },
+         { name: 'Цагийн хуваарь', path: 'slot', Component: Slot },
          { name: '#', path: 'slot/:slotid', Component: SlotAction },
          { name: 'Захиалга', path: 'order', Component: OrderList },
-         { name: '#', path: 'order/:orderid', Component: OrderAction },
-         
+         { name: '#', path: 'order/:app_number', Component: OrderAction },
       ],
    },
 
@@ -112,32 +114,92 @@ export default [
          { name: '#', path: ':typeid', Component: OrderDetail },
          { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
          { name: '#', path: 'status/:statuskey', Component: StatusAction },
-         { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
+         // { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
       ],
    },
 
-   {
-      name: 'Төлбөрийн тохиргоо',
-      path: 'payment',
-      icon: PaymentIcon,
-      //  subHide:true,
-      subMenu: [
-         { name: 'Төлбөрийн холболт', path: '', Component: Payment },
-         // { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
-      ],
-   },
+   // {
+   //    name: 'Төлбөрийн тохиргоо',
+   //    path: 'payment',
+   //    icon: PaymentIcon,
+   //    //  subHide:true,
+   //    subMenu: [
+   //       { name: 'Төлбөрийн холболт', path: '', Component: Payment },
+   //       // { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
+   //    ],
+   // },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
    { name: 'Форм удирдах', path: 'form/*', icon: Form, Component: FormRoutes },
    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },
+
+   // {
+   //    name: 'Тохиргоо',
+   //    path: 'settings',
+   //    icon: Settings,
+   // subMenu: [
+   //    { name: 'Хэрэглэгчийн эрх', path: '', Component: RolesPage },
+   //    { name: 'Хэрэглэгчид', path: 'users', Component: Users },
+   //    { name: 'Хэлний сонголт', path: 'translate', Component: Translate },
+   //    { name: '#', path: 'translate/:translateid', Component: TranslateDetail },
+   //    // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
+   // ],
+   // },
 
    {
       name: 'Тохиргоо',
       path: 'settings',
       icon: Settings,
+      // Component: SettingsPage,
+      chainHead: true,
+      hideSub: true,
       subMenu: [
-         { name: 'Хэрэглэгчийн эрх', path: '', Component: RolesPage },
-         { name: 'Хэрэглэгчид', path: 'users', Component: Users },
-         { name: 'Хэлний сонголт', path: 'translate', Component: Translate },
+         { name: 'Тохиргоо', path: '', Component: SettingsPage, hideSub: true },
+
+         { name: 'Админ эрх', path: 'roles', Component: RolesPage, description: 'Админ хэрэглэгчийн эрхийн тохиргоог нэмэх, засварлах', icon: <PiUserCircleGearLight />, group: group.admin },
+         { name: 'Админ хэрэглэгч', path: 'users', Component: Users, description: 'Админ хэрэглэгчдийг нэмэх, удирдах', icon: <PiUserCirclePlusLight />, group: group.admin },
+         {
+            name: 'Вэбсайт удирдлага',
+            path: 'websettings',
+            Component: Websettings,
+            description: 'Нэр, тайлбар, фонт, үндсэн өнгө болон өөр вэбтэй холбоотой тохиргоог хийх боломжтой',
+            icon: <Dashboard />,
+            group: group.website,
+         },
+         {
+            name: 'Хэлний сонголт',
+            path: 'translate',
+            Component: Translate,
+            description: 'Хэлний сонголт нэмэх ба Вэб сайт дээр орчуулна оруулга',
+            icon: <PiTranslateLight />,
+            group: group.website,
+         },
+
+         {
+            name: 'Хэрэглэгчдийн тохиргоо',
+            path: 'storeuser',
+            Component: StoreUserSetting,
+            description: 'Вэб сайт болон онлайн дэлгүүр дээр бүртгүүлэх хэрэглэгчдийн удирдлага',
+            icon: <PiUserSwitchLight />,
+            group: group.website,
+         },
+
+         {
+            name: 'Захиалга удирдлага',
+            path: 'statuspath',
+            Component: StatusPath,
+            description: 'Бүх төрлийн төлөв болон захиалгын дамжлагыг удирдах',
+            icon: <Shipping />,
+            group: group.storefront,
+         },
+         {
+            name: 'Төлбөрийн тохиргоо',
+            path: 'payment',
+            icon: <PaymentIcon />,
+            description: 'Дэлгүүр дээр бүх төрлийн боломжит төлбөрийн холболтыг тохируулах',
+            Component: Payment,
+            group: group.storefront,
+         },
+
          { name: '#', path: 'translate/:translateid', Component: TranslateDetail },
          // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
       ],

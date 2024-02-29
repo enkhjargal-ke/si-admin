@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, Table, ImageHolder } from 'components/custom';
+import { Checkbox, Dialog, Table, ImageHolder, ErrorMessage } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useController } from 'react-hook-form';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
@@ -10,8 +10,9 @@ import request from 'utils/request';
 
 const SelectBranches = ({ control, name, multiple, padding, defaultBranches }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: name });
+   const { field, fieldState } = useController({ control: control, name: name, rules: { required: 'Салбар оруулна уу' } });
    const [branches, setBranches] = useState([]);
+   const mainRef = useRef();
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.branch}/list`],
       queryFn: () =>
@@ -34,29 +35,31 @@ const SelectBranches = ({ control, name, multiple, padding, defaultBranches }) =
          setBranches(dd.map((item) => ({ ...item._source, id: item?._id })));
       }
    }, [defaultBranches]);
+
+   useEffect(() => {
+      if (fieldState.error) {
+         mainRef.current.scrollIntoView();
+      }
+   }, [fieldState.error]);
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
             <span className="text">Салбарууд</span>
             <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Салбар нэмэх, хасах" />
          </div>
-         <Table
-            loading={isLoading}
-            columns={columnDef}
-            data={branches?.filter((item) => (multiple ? field.value?.find((value) => value.id === item.id) : field.value === item.id))}
-            hidePagination
-            hideHead
-            hideTh
-         />
+         <div className="content" ref={mainRef}>
+            <Table
+               loading={isLoading}
+               columns={columnDef}
+               data={branches?.filter((item) => (multiple ? field.value?.find((value) => value.id === item.id) : field.value === item.id))}
+               hidePagination
+               hideHead
+               hideTh
+            />
+            <ErrorMessage error={fieldState.error} />
+         </div>
 
-         <Dialog
-            depth={1}
-            width={550}
-            drawer
-            title="Салбарууд"
-            open={selectData.isOpen}
-            onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
-         >
+         <Dialog depth={1} width={550} drawer title="Салбарууд" open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <ProductList
                multiple={multiple}
                field={field}
@@ -90,11 +93,7 @@ const ProductList = ({ data, field, multiple }) => {
                      }}
                      className="items"
                   >
-                     {multiple ? (
-                        <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} />
-                     ) : (
-                        <Checkbox checked={field.value === item.id ? true : false} />
-                     )}
+                     {multiple ? <Checkbox checked={field.value?.find((value) => item.id === value.id) ? true : false} /> : <Checkbox checked={field.value === item.id ? true : false} />}
                      <img src={!item?.image || item?.image === '' ? ImageHolder : item?.image} alt="img" />
                      <span className="name">{item?.name}</span>
                   </div>
@@ -133,6 +132,9 @@ const StyledList = styled.div`
 `;
 const StyledSelect = styled.div`
    padding: ${(props) => props.padding ?? `0px`};
+   .content {
+      position: relative;
+   }
    .table_head {
       padding-bottom: 12px;
       font-size: ${(props) => props.theme.fs2};
@@ -141,6 +143,9 @@ const StyledSelect = styled.div`
       display: flex;
       align-items: center;
       justify-content: space-between;
+      .text {
+         font-weight: 600;
+      }
    }
 `;
 const columnDef = [

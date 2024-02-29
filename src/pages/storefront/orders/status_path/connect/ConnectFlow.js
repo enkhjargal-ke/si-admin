@@ -258,7 +258,7 @@ function ConnectFlow({ combination }) {
                minZoom: 1,
                maxZoom: 1,
             }}
-            // fitView={true}
+            fitView={true}
             // onInit={setReactFlowInstance}
             // onDrop={onDrop}
             // onDragOver={onDragOver}
@@ -300,6 +300,9 @@ const StyledStatusPath = styled.div`
 
 const ReactFlowStyled = styled(ReactFlow)`
    background-color: ${(props) => props.theme.boxBackground};
+   .react-flow__controls {
+      box-shadow:none;
+  }
 `;
 
 const ControlsStyled = styled(Controls)`

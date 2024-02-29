@@ -8,7 +8,7 @@ const Label = (props) => {
       <StyledLabel htmlFor={props.id} className="label">
          {props.label}
          {props.required ? <span className="req">*</span> : ``}
-         {props.tooltip && <TooltipWithTrigger contentStyle={props.tooltipStyle} insideInp content={props.tooltip} className="toooltipv2" />}
+         {props.tooltip && <TooltipWithTrigger contentstyle={props.tooltipStyle} insideInp content={props.tooltip} className="toooltipv2" />}
       </StyledLabel>
    );
 };

@@ -3,17 +3,17 @@ import * as Accordion from '@radix-ui/react-accordion';
 import styled, { keyframes } from 'styled-components';
 import { ChevronDownArrow } from './assets/svgs';
 
-const Accordning = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false, ...rest }) => {
+const AccordionComp = ({ opions = [], width, defaultValue, value, onValueChange, withBorder = false, ...rest }) => {
    const rootProps = onValueChange ? { value: value, onValueChange: onValueChange } : {};
-
+   const defaultV = defaultValue !== undefined ? { defaultValue: `value-${defaultValue}` } : {};
    return (
       <AccordionRoot
          width={width}
          withborder={withBorder ? withBorder?.toString() : ``}
-         defaultValue={`value-${defaultValue}`}
-         collapsible
+         {...defaultV}
          {...rootProps}
          {...rest}
+         collapsible
       >
          {opions?.map((item, index) => {
             return (
@@ -31,7 +31,6 @@ const AccordionTrigger = React.forwardRef(({ children, ...props }, forwardedRef)
    <StyledHeader>
       <StyledTrigger {...props} ref={forwardedRef}>
          <StyledChevron aria-hidden className="AccordionChevron" />
-
          {children}
       </StyledTrigger>
    </StyledHeader>
@@ -73,10 +72,11 @@ const StyledContent = styled(Accordion.Content)`
    overflow: hidden;
    font-size: ${(props) => props.theme.fs};
    color: ${(props) => props.theme.textColor};
-   background-color: ${(props) => props.theme.bgHover};
+   // background-color: ${(props) => props.theme.bgHover};
    &[data-state='open'] {
       animation: ${slideDown} 250ms cubic-bezier(0.87, 0, 0.13, 1);
-      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+      border: 1px solid ${(props) => props.theme.borderColor};
+      border-top:none;
    }
    &[data-state='closed'] {
       animation: ${slideUp} 250ms cubic-bezier(0.87, 0, 0.13, 1);
@@ -84,12 +84,12 @@ const StyledContent = styled(Accordion.Content)`
 `;
 
 const StyledTrigger = styled(Accordion.Trigger)`
-   padding: 16px 20px;
-   //    height: 45px;
+   padding: 14px 20px;
+      // height: 45px;
    flex: 1;
    display: flex;
    align-items: center;
-   gap:18px;
+   gap: 18px;
    // justify-content: space-between;
    font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
@@ -100,9 +100,15 @@ const StyledTrigger = styled(Accordion.Trigger)`
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    &[data-state='open'] > .AccordionChevron {
       transform: rotate(0deg);
+     
+   }
+   &[data-state='open'] {
+      border: 1px solid ${(props) => props.theme.borderColor};
+      border-bottom:none;
    }
    &:hover {
-      background-color: ${(props) => props.theme.bgHover};
+      // background-color: ${(props) => props.theme.bgHover};
+      opacity:0.8;
    }
    &:focus-within {
       background-color: ${(props) => props.theme.bgHover};
@@ -113,6 +119,7 @@ const AccordionRoot = styled(Accordion.Root)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    width: ${(props) => props.width ?? `100%`};
    background-color: ${(props) => props.theme.boxBackground};
+   margin-bottom:20px;
    ${(props) =>
       props.withborder
          ? `
@@ -139,8 +146,8 @@ const AccordionItem = styled(Accordion.Item)`
    &:focus-within {
       position: relative;
       z-index: 1;
-      // box-shadow: 0px 1px 0px 1px ${(props) => props.theme.mainColor};
+      // box-shadow: 0px 1px 0px 1px ${(props) => props.theme.borderColor};
    }
 `;
 
-export default Accordning;
+export default AccordionComp;

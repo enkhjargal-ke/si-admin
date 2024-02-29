@@ -18,6 +18,7 @@ import Event from './components/Event';
 import SelectSlot from './components/SelectSlot';
 import { Dialog } from 'components/custom';
 import Filters from './components/Filters';
+import ColorDescription from './components/ColorDescription';
 const initalModal = { isOpen: false, type: 'view', data: {} };
 
 moment.locale('mn', {
@@ -39,7 +40,6 @@ const ReactBigCalendar = () => {
       max: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59),
       step: 60,
    });
-   // const [selectedDate, setSelectedDate] = useState(new Date());
    const [selectedEvent, setSelectedEvent] = useState(initalModal);
    const [filter, setFilter] = useState({});
    const formats = {
@@ -119,38 +119,47 @@ const ReactBigCalendar = () => {
    return (
       <StyledContainer>
          <div className="left-side">
-            <WrapperBox padding="5px" className="">
-               <DayPicker
-                  mode="single"
-                  locale={mn}
-                  ISOWeek
-                  components={{
-                     Caption: CustomCaption,
-                  }}
-                  selected={options?.date}
-                  onSelect={onNavigate}
-                  styles={dayStyles}
-                  className="daypicker"
-               />
-            </WrapperBox>
-            <Filters setFilter={setFilter} filter={filter} />
+            <DayPicker
+               mode="single"
+               locale={mn}
+               ISOWeek
+               components={{
+                  Caption: CustomCaption,
+               }}
+               selected={options?.date}
+               onSelect={onNavigate}
+               styles={dayStyles}
+               className="daypicker"
+            />
+            <div className="color-descs">
+               <div className="row">
+                  <ColorDescription className="item" item={{ key: 'blue', value: 'Нийт' }} />
+                  <ColorDescription className="item" item={{ key: 'green', value: 'Баталгаажсан' }} />
+               </div>
+               <div className="row">
+                  <ColorDescription className="item" item={{ key: 'yellow', value: 'Үлдсэн' }} />
+                  <ColorDescription className="item" item={{ key: 'purple', value: 'Түгжигдсэн' }} />
+               </div>
+            </div>
+            {/* <ColorDescription options={colorDescription} /> */}
+
+            <Filters setFilter={setFilter} filter={filter} className="filters" />
          </div>
          <div className="right-side">
-            <WrapperBox padding="5px" className="wrapper-box">
+            <WrapperBox padding="0px" className="wrapper-box">
                <Calendar
                   views={['day', 'week', 'month']}
                   view={options?.view}
                   localizer={localizer}
                   date={options?.date}
                   events={options?.slots}
-                  style={{ height: '100vh' }}
+                  style={{ height: `calc(100vh - 40px)` }}
                   onSelectEvent={(data) => handle(true, 'view', data)}
                   formats={formats}
                   step={options?.step}
                   timeslots={1}
                   culture="fr"
                   onNavigate={onNavigate}
-                  onView={() => {}}
                   min={options?.min}
                   max={options?.max}
                   components={{
@@ -166,31 +175,81 @@ const ReactBigCalendar = () => {
                />
             </WrapperBox>
          </div>
-         <Dialog
-            title={selectedEvent?.data?.title}
-            width={500}
-            open={selectedEvent.isOpen}
-            onCancel={() => setSelectedEvent({ isOpen: false })}
-         >
+         <Dialog title={selectedEvent?.data?.title} width={600} open={selectedEvent.isOpen} onCancel={() => setSelectedEvent({ isOpen: false })}>
             <SelectSlot handle={handle} selected={selectedEvent} refetch={refetch} filter={filter} />
          </Dialog>
       </StyledContainer>
    );
 };
 export default ReactBigCalendar;
+
 const StyledContainer = styled.div`
    display: grid;
    grid-template-columns: 230px repeat(12, 1fr);
-   gap: 30px;
-   padding: 20px 0;
+   margin: 20px 0;
+   width: 100%;
+   height: calc(100vh - 40px);
+   border: 1px solid ${(props) => props.theme.sectionBorderColor};
+
    > .left-side {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 30px;
+      overflow-y: hidden;
+      background: ${(props) => props.theme.boxBackground};
+      .filters {
+         border-radius: 0;
+         border-left: none;
+         border-right: none;
+         overflow-y: auto;
+         margin-bottom: 0px;
+      }
+      .color-descs {
+         display: flex;
+         flex-direction: column;
+         gap: 10px;
+         padding: 10px 20px;
+         border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+
+         .row {
+            display: flex;
+            .item {
+               width: 50%;
+            }
+         }
+      }
    }
    .right-side {
       grid-column: span 12 / auto;
+      height: 100%;
+      border-left: 1px solid ${(props) => props.theme.sectionBorderColor};
+
+      .rbc-time-view {
+         border: none;
+         border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+      }
+      .rbc-time-content > * + * > * {
+         border-left: 1px solid ${(props) => props.theme.sectionBorderColor};
+      }
+      .rbc-timeslot-group {
+         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+      }
+      .rbc-time-header.rbc-overflowing {
+         border-right: none;
+      }
+      .rbc-header {
+         border-bottom: none;
+      }
+      .rbc-header.rbc-today {
+         color: ${(props) => props.theme.mainColor};
+      }
+      .rbc-time-content {
+         border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+      }
+      .rbc-today {
+         background-color: ${(props) => props.theme.bgHover};
+      }
    }
    .wrapper-box {
       border-radius: 0;
@@ -199,6 +258,9 @@ const StyledContainer = styled.div`
       height: 100%;
    }
    .daypicker {
+      .rdp-month {
+         height: 100%;
+      }
       .rdp-cell {
          height: 100%;
       }
@@ -209,7 +271,7 @@ const StyledContainer = styled.div`
 `;
 const dayStyles = {
    table: {
-      maxHeight: '100%',
+      height: '100%',
       width: '100%',
    },
    month: {

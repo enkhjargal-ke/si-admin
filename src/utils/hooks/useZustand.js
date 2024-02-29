@@ -18,14 +18,33 @@ import { Cookies } from 'react-cookie';
 
 // const cookies = new Cookies();
 
+
+// export const useLayout = create((set) => {
+//    return {
+//       menuOpen: false,
+//       setMenuOpen: (prev) => {
+//          localStorage.setItem('menuOpen', prev?.darkMode);
+//          return set({ darkMode: prev.darkMode });
+//       },
+//    }
+// })
+
+
 export const useTheme = create((set) => {
    return {
       darkMode: true,
+      menuOpen: false,
+      mainPadding:true,
       setDarkMode: (prev) => {
          localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(prev?.darkMode)));
          localStorage.setItem('dark', prev?.darkMode);
-         return set({ darkMode: prev.darkMode });
+         return set(prev);
       },
+      setMenuOpen: (prev) => {
+         localStorage.setItem('menuOpen', prev.menuOpen);
+         return set(prev);
+      },
+      setMainPadding: prev => set({ mainPadding:prev })
    };
 });
 

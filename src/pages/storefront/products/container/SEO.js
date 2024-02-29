@@ -104,7 +104,7 @@ const StyledSeo = styled.div`
          margin-bottom: 4px;
       }
       .title {
-         color: #1a0dab;
+         color:${(props) => props.theme.mainColor};
          font-size: ${(props) => props.theme.fs4};
          overflow-wrap: break-word;
          word-break: break-word;
