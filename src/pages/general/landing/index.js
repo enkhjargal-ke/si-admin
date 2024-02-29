@@ -107,7 +107,7 @@ const Container = styled.div`
          display: flex;
          align-items: center;
          justify-content: space-between;
-         padding: 15px 25px;
+         padding: 15px 20px;
          border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
          .title {
             font-size: ${(props) => props.theme.fs2};
@@ -124,7 +124,7 @@ const Container = styled.div`
          }
       }
       .store_list_parent {
-         padding: 25px;
+         padding:25px 20px;
          display: grid;
          grid-template-columns: repeat(4, 1fr);
          grid-gap: 30px;
@@ -267,7 +267,7 @@ const StoreCardStyle = styled.div`
          align-items: center;
          justify-content: center;
          flex-direction: column;
-         gap: 15px;
+         gap: 12px;
          .btns {
             display: flex;
             align-items: center;

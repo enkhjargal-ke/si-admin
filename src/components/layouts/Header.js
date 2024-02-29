@@ -102,6 +102,7 @@ const StyledHead = styled(Sticky)`
       width: 100%;
       display: flex;
       justify-content: center;
+      
    }
    .header {
       padding-top: 25px;
@@ -113,8 +114,7 @@ const StyledHead = styled(Sticky)`
       background-color: ${(props) => props.theme.boxBackground};
       box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
       .header {
-         padding-top: 10px;
-         padding-bottom: 10px;
+         padding:10px 25px;
          .text {
             transition: all 0.3s ease;
             font-size: ${(props) => props.theme.fs3};

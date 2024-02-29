@@ -22,7 +22,8 @@ export const getThemeSettings = (darkMode) => {
       bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
       isDark: darkMode,
-      leftMenuWidth: 280,
+      leftMenuWidth: 260,
+      menuHideWidth: 73,
       topNavHeight: 42,
       routeHeader: 60,
       LayoutGap: 13,
@@ -80,9 +81,9 @@ export const GlobalStyles = createGlobalStyle`
         box-sizing: border-box;
         scroll-behavior: smooth;
     }
-    *::-webkit-scrollbar {
+    ::-webkit-scrollbar {
         width: 1px;
-        height: 1px;
+        height:1px;
 
     }
     ::-webkit-scrollbar-track {
@@ -105,7 +106,7 @@ export const GlobalStyles = createGlobalStyle`
         font-weight:${(props) => props.theme.fontLight};
         color:${(props) => props.theme.textColor};
         background: ${(props) => props.theme.bodyBackground};
-        letter-spaceing:0.3px;
+        // letter-spacing:0.1px;
         .custom_select__menu {
             border-radius: ${(props) => props.theme.halfBorderRadius};
             background-color: ${(props) => props.theme.boxBackground} !important;
@@ -232,9 +233,9 @@ export const GlobalStyles = createGlobalStyle`
     }
 
     .container{
-        // padding-left: 15px;
-        // padding-right: 15px;
-        max-width:1300px;
+        padding-left: 15px;
+        padding-right: 15px;
+        max-width:1200px;
         width:100%;
     }
 

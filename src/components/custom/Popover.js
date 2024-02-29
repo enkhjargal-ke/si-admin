@@ -40,7 +40,7 @@ const PopoverComponent = ({ content, children, anchor,triggerClass, ...props }) 
             side={props.side ?? 'bottom'}
             sideOffset={props.sideOffset ?? 5}
             align={props.align ?? 'end'}
-            width={props.triggerWidth ? trigger?.current?.offsetWidth : ``}
+            width={props.triggerWidth ? trigger?.current?.offsetWidth : props.contentWidth??``}
          >
             {content}
             {!props.hideArrow && <StyledArrow />}

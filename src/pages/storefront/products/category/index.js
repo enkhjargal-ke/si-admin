@@ -120,9 +120,9 @@ export const StyledCategory = styled.div`
    .card_parent {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      @media (min-width: 1700px) {
-         grid-template-columns: repeat(4, 1fr);
-      }
+      // @media (min-width: 1700px) {
+      //    grid-template-columns: repeat(4, 1fr);
+      // }
       grid-gap: 30px;
       margin-bottom: 40px;
       .cards {

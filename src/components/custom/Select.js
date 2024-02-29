@@ -77,8 +77,8 @@ const SelectIcon = styled(Select.SelectIcon)`
    svg {
       opacity: 0.5;
       fill: ${(props) => props.theme.lightTextColor};
-      height: 20px;
-      width: 20px;
+      height: 18px;
+      width: 18px;
    }
 `;
 
@@ -90,7 +90,7 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    justify-content: space-between;
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding:7px 10px;
+   padding:5px 10px;
    padding-left: 10px;
    padding-right: 5px;
    // height: 36px;
@@ -104,7 +104,7 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    // width:fit-content;
    min-width: 60px;
    overflow: hidden;
-   letter-spaceing:0.3px;
+   letter-spacing:0.3px;
    .input-sm {
       font-size: ${(props) => props.theme.fs};
       height: ${(props) => props.theme.heightSm}px;
@@ -143,7 +143,7 @@ const contentClose = keyframes`
 `;
 
 const SelectContent = styled(Select.Content)`
-   letter-spaceing:0.3px;
+   letter-spacing:0.3px;
    overflow: hidden;
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: ${(props) => props.theme.halfBorderRadius};
