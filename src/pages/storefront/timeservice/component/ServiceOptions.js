@@ -11,7 +11,6 @@ import AddTextButton from 'pages/storefront/products/component/AddTextButton';
 import { IoIosAdd } from 'react-icons/io';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 const ServiceOptions = ({ name, control, branches, rooms }) => {
-   // const { fields, insert, remove, update, append } = useFieldArray({ control, name, keyName: 'key' });
    const { fields, insert, remove, update, append } = useFieldArray({ control, name });
    const [selectData, setSelectData] = useState(initialAction);
    const [typeModal, setTypeModal] = useState(false);
@@ -38,7 +37,6 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
          })
       );
    }, [fields]);
-
    return (
       <ServiceOptionsC>
          <Table
@@ -103,6 +101,7 @@ const ServiceOptions = ({ name, control, branches, rooms }) => {
 export default ServiceOptions;
 const ServiceOptionsC = styled.div`
    width: 100%;
+   padding-top: 24px;
    .wrapper {
       padding: 24px;
       .new-field-action {
@@ -122,7 +121,8 @@ const ServiceOptionsC = styled.div`
 `;
 const columnDef = [
    {
-      header: 'Үйлчилгээний төрлийн нэр',
+      header: 'Төрлийн нэр',
+      size: 150,
       accessorKey: 'name',
       cell: ({ row, getValue }) => {
          return (
@@ -155,7 +155,7 @@ const columnDef = [
    },
    {
       header: '',
-      accessorKey: 'actions',
+      accessorKey: 'action',
       // size: 300,
       cell: ({ row }) => {
          return (

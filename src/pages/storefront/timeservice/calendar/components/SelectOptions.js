@@ -10,7 +10,7 @@ const SelectOptions = ({ control, name, data = [] }) => {
       <StyledOptions>
          {Object.keys(levels).map((item, index) =>
             index === 0 ? (
-               <div className="box" key={index}>
+               <div className="option" key={index}>
                   {levels[item].map((it, ind) => (
                      <div key={ind} className="item">
                         <Checkbox
@@ -25,7 +25,7 @@ const SelectOptions = ({ control, name, data = [] }) => {
                </div>
             ) : (
                data.filter((it) => it.parent_key === field.value[index - 1]).length !== 0 && (
-                  <div key={index} className="box">
+                  <div key={index} className="option">
                      {levels[item].map(
                         (it, ind) =>
                            it.parent_key === field.value[index - 1] && (
@@ -49,7 +49,7 @@ const SelectOptions = ({ control, name, data = [] }) => {
 };
 export default SelectOptions;
 const StyledOptions = styled.div`
-   .box {
+   .option {
       padding: 20px 0;
       display: flex;
       flex-direction: column;

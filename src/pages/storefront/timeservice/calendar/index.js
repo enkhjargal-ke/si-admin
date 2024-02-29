@@ -16,8 +16,8 @@ import request from 'utils/request';
 import './css/index.css';
 import Event from './components/Event';
 import SelectSlot from './components/SelectSlot';
-import Services from './components/Services';
 import { Dialog } from 'components/custom';
+import Filters from './components/Filters';
 const initalModal = { isOpen: false, type: 'view', data: {} };
 
 moment.locale('mn', {
@@ -26,11 +26,20 @@ moment.locale('mn', {
       doy: 1,
    },
 });
+
 const localizer = momentLocalizer(moment);
+const today = new Date();
 
 const ReactBigCalendar = () => {
-   const [selectedDate, setSelectedDate] = useState(new Date());
-   const [view, setView] = useState('week');
+   const [options, setOptions] = useState({
+      date: today,
+      slots: [],
+      view: 'week',
+      min: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0),
+      max: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59),
+      step: 60,
+   });
+   // const [selectedDate, setSelectedDate] = useState(new Date());
    const [selectedEvent, setSelectedEvent] = useState(initalModal);
    const [filter, setFilter] = useState({});
    const formats = {
@@ -45,33 +54,24 @@ const ReactBigCalendar = () => {
       setFilter((prev) => ({
          ...prev,
          range: {
-            start: moment(selectedDate).startOf(view).format(),
-            end: moment(selectedDate).endOf(view).format(),
+            start: moment(options.date).startOf(options?.view).format(),
+            end: moment(options.date).endOf(options?.view).format(),
          },
       }));
-   }, [view]);
-   const handleFilter = (name, data) => {
-      setFilter((prev) => ({
-         ...prev,
-         [name]: data,
-      }));
-   };
+   }, [options?.view]);
 
    const onNavigate = (date) => {
-      setSelectedDate(date);
+      setOptions((prev) => ({ ...prev, date }));
       setFilter((prev) => ({
          ...prev,
          range: {
-            start: moment(date).startOf(view).format(),
-            end: moment(date).endOf(view).format(),
+            start: moment(date).startOf(options?.view).format(),
+            end: moment(date).endOf(options?.view).format(),
          },
       }));
    };
 
-   const {
-      data: dataCalendar,
-      refetch,
-   } = useQuery({
+   const { refetch } = useQuery({
       queryKey: [`${qKey.calendar}/list`, filter],
       enabled: Object.keys(filter).length !== 0 ? true : false,
       queryFn: () =>
@@ -81,24 +81,40 @@ const ReactBigCalendar = () => {
             method: 'post',
             body: filter,
          }),
+      onSuccess: (resdata) => {
+         const limited = resdata?.limited_slot?.hits.map((item) => ({
+            ...item?._source,
+            id: item?._id,
+            title: item?._source?.service_data?.name,
+            start: new Date(item?._source?.date_with_time_zone),
+            end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
+         }));
+         const unlimited = resdata?.unlimited_slot?.hits.map((item) => ({
+            ...item?._source,
+            id: item?._id,
+            title: item?._source?.service_data?.name,
+            start: new Date(item?._source?.date_with_time_zone),
+            end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
+         }));
+         const slots = [...(limited ?? []), ...(unlimited ?? [])];
+         const sortedArr = slots.sort(function (a, b) {
+            if (a.time < b.time) {
+               return -1;
+            }
+            if (a.time > b.time) {
+               return 1;
+            }
+            return 0;
+         });
+         setOptions((prev) => ({
+            ...prev,
+            slots: slots,
+            min: sortedArr[0]?.start,
+            max: sortedArr[sortedArr.length - 1]?.end,
+            step: sortedArr[0]?.interval_duration_minute,
+         }));
+      },
    });
-   const getSlots = () => {
-      const limited = dataCalendar?.limited_slot?.hits.map((item) => ({
-         ...item?._source,
-         id: item?._id,
-         title: item?._source?.service_data?.name,
-         start: new Date(item?._source?.date_with_time_zone),
-         end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
-      }));
-      const unlimited = dataCalendar?.unlimited_slot?.hits.map((item) => ({
-         ...item?._source,
-         id: item?._id,
-         title: item?._source?.service_data?.name,
-         start: new Date(item?._source?.date_with_time_zone),
-         end: moment(item?._source?.date_with_time_zone).add(item?._source?.interval_duration_minute, 'minutes').format(),
-      }));
-      return [...(limited ?? []), ...(unlimited ?? [])];
-   };
 
    return (
       <StyledContainer>
@@ -111,34 +127,33 @@ const ReactBigCalendar = () => {
                   components={{
                      Caption: CustomCaption,
                   }}
-                  selected={selectedDate}
+                  selected={options?.date}
                   onSelect={onNavigate}
                   styles={dayStyles}
+                  className="daypicker"
                />
             </WrapperBox>
-            <Services onChange={(data) => handleFilter('service_id', data)} serviceIds={filter?.service_id} isMulti />
+            <Filters setFilter={setFilter} filter={filter} />
          </div>
          <div className="right-side">
             <WrapperBox padding="5px" className="wrapper-box">
                <Calendar
                   views={['day', 'week', 'month']}
-                  view={view}
-                  // selectable
+                  view={options?.view}
                   localizer={localizer}
-                  date={selectedDate}
-                  events={getSlots()}
+                  date={options?.date}
+                  events={options?.slots}
                   style={{ height: '100vh' }}
                   onSelectEvent={(data) => handle(true, 'view', data)}
                   formats={formats}
-                  step={10}
-                  timeslots={6}
+                  step={options?.step}
+                  timeslots={1}
                   culture="fr"
                   onNavigate={onNavigate}
-                  onView={() => {}}
-                  // min={new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 1)}
-                  // max={new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 24)}
+                  min={options?.min}
+                  max={options?.max}
                   components={{
-                     toolbar: (props) => CalendarToolbar({ ...props, setView }),
+                     toolbar: (props) => CalendarToolbar({ ...props, setOptions }),
                      week: {
                         header: WeekHeader,
                      },
@@ -150,8 +165,12 @@ const ReactBigCalendar = () => {
                />
             </WrapperBox>
          </div>
-
-         <Dialog title="Контент" width={500} open={selectedEvent.isOpen} onCancel={() => setSelectedEvent({ isOpen: false })}>
+         <Dialog
+            title={selectedEvent?.data?.title}
+            width={600}
+            open={selectedEvent.isOpen}
+            onCancel={() => setSelectedEvent({ isOpen: false })}
+         >
             <SelectSlot handle={handle} selected={selectedEvent} refetch={refetch} filter={filter} />
          </Dialog>
       </StyledContainer>
@@ -160,12 +179,11 @@ const ReactBigCalendar = () => {
 export default ReactBigCalendar;
 const StyledContainer = styled.div`
    display: grid;
-   grid-template-columns: 280px repeat(12, 1fr);
+   grid-template-columns: 230px repeat(12, 1fr);
    gap: 30px;
    padding: 20px 0;
-   .left-side {
-      // grid-column: span 4 / auto;
-      width: 280px;
+   > .left-side {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 30px;
@@ -179,18 +197,27 @@ const StyledContainer = styled.div`
    .rbc-time-view .rbc-row {
       height: 100%;
    }
+   .daypicker {
+      .rdp-cell {
+         height: 100%;
+      }
+   }
+   .rbc-day-slot .rbc-time-slot {
+      // background: ${(props) => props.theme.bodyBackground};
+   }
 `;
 const dayStyles = {
    table: {
-      maxWidth: '300px',
       maxHeight: '100%',
       width: '100%',
    },
    month: {
       width: '100%',
-      height: '100%',
+      height: '100% !important',
    },
    day: {
       width: '100%',
+      height: '100%',
+      minHeight: '30px',
    },
 };

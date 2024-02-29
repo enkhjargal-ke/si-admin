@@ -97,10 +97,10 @@ export default [
          { name: 'Үйлчилгээ', path: 'service', Component: Service },
          { name: '#', path: 'service/:serviceid', Component: ServiceAction },
          { name: 'Календарь', path: 'calendar', Component: Calendar },
-         { name: 'Slot', path: 'slot', Component: Slot },
+         { name: 'Цагийн хуваарь', path: 'slot', Component: Slot },
          { name: '#', path: 'slot/:slotid', Component: SlotAction },
          { name: 'Захиалга', path: 'order', Component: OrderList },
-         { name: '#', path: 'order/:orderid', Component: OrderAction },
+         { name: '#', path: 'order/:app_number', Component: OrderAction },
       ],
    },
 

@@ -1,16 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, Table, ImageHolder } from 'components/custom';
+import { Checkbox, Dialog, Table, ImageHolder, ErrorMessage } from 'components/custom';
 import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useController } from 'react-hook-form';
 import styled from 'styled-components';
 import { initialAction } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const SelectRooms = ({ control, name, multiple, branches, padding }) => {
+const SelectRooms = ({ control, name, multiple, branches, padding, defaultRooms }) => {
    const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: name });
+   const { field, fieldState } = useController({ control: control, name: name, rules: { required: 'Өрөө оруулна уу' } });
+   const [rooms, setRooms] = useState([]);
+   const mainRef = useRef();
+
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.room}/search`],
       queryFn: () =>
@@ -23,35 +26,56 @@ const SelectRooms = ({ control, name, multiple, branches, padding }) => {
                pageSize: 10,
             },
          }),
+      onSuccess: (resdata) => {
+         // if (defaultRooms) {
+         //    const data = resdata.filter((item) => defaultRooms.find((it) => it.id === item._id));
+         //    setData(data.map((item) => ({ ...item._source, id: item?._id })));
+         // } else {
+         setRooms(resdata.map((item) => ({ ...item._source, id: item?._id })));
+         // }
+      },
    });
    useEffect(() => {
+      if (defaultRooms) {
+         const dd = data.filter((item) => defaultRooms.find((it) => it.id === item._id));
+         setRooms(dd.map((item) => ({ ...item._source, id: item?._id })));
+      }
+   }, [defaultRooms]);
+
+   useEffect(() => {
       if (multiple) {
-         const activeRoom = data.filter((item) => branches.find((it) => it.id === item._source.branch));
+         const activeRoom = rooms.filter((item) => branches.find((it) => it.id === item.branch));
          if (field.value.length !== 0) {
-            field.onChange(field.value.filter((item) => activeRoom.find((it) => it._id === item.id)));
+            field.onChange(field.value.filter((item) => activeRoom.find((it) => it.id === item.id)));
          }
       } else {
          field.onChange('');
       }
    }, [branches]);
+
+   useEffect(() => {
+      if (fieldState.error) {
+         mainRef.current.scrollIntoView();
+      }
+   }, [fieldState.error]);
+
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
             <span className="text">Өрөөнүүд</span>
             <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Өрөө нэмэх, хасах" />
          </div>
-         <Table
-            loading={isLoading}
-            columns={columnDef}
-            data={
-               data
-                  ?.filter((item) => (multiple ? field.value?.find((value) => value.id === item._id) : field.value === item._id))
-                  ?.map((item) => ({ id: item?._id, ...item?._source })) ?? []
-            }
-            hidePagination
-            hideHead
-            hideTh
-         />
+         <div className="content" ref={mainRef}>
+            <Table
+               loading={isLoading}
+               columns={columnDef}
+               data={rooms?.filter((item) => (multiple ? field.value?.find((value) => value.id === item?.id) : field.value === item.id))}
+               hidePagination
+               hideHead
+               hideTh
+            />
+            <ErrorMessage error={fieldState.error} />
+         </div>
 
          <Dialog
             depth={1}
@@ -61,13 +85,7 @@ const SelectRooms = ({ control, name, multiple, branches, padding }) => {
             open={selectData.isOpen}
             onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
          >
-            <ProductList
-               branches={branches}
-               field={field}
-               data={data?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
-               selected={selectData}
-               multiple={multiple}
-            />
+            <ProductList branches={branches} field={field} data={rooms} selected={selectData} multiple={multiple} />
          </Dialog>
       </StyledSelect>
    );
@@ -171,6 +189,9 @@ const StyledSelect = styled.div`
       display: flex;
       align-items: center;
       justify-content: space-between;
+   }
+   .content {
+      position: relative;
    }
 `;
 const columnDef = [

@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { GrLinkPrevious, GrLinkNext } from 'react-icons/gr';
 import { Button, SelectInput } from 'components/custom';
-const CalendarToolbar = ({ label, view, views, onNavigate, setView }) => {
+const CalendarToolbar = ({ label, view, views, onNavigate, setOptions }) => {
    return (
       <StyledToolbar>
          <div className="left-side">
@@ -21,7 +21,7 @@ const CalendarToolbar = ({ label, view, views, onNavigate, setView }) => {
          <div className="right-side">
             <SelectInput
                value={view}
-               onChange={(value) => setView(value)}
+               onChange={(value) => setOptions((prev) => ({ ...prev, view: value }))}
                options={views?.map((item) => ({ value: item, label: translate(item) }))}
                isClearable={false}
                className="select-input"

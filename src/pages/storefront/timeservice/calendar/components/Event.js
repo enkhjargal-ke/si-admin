@@ -5,10 +5,18 @@ import moment from 'moment';
 moment.locale('mn');
 const Event = ({ event }) => {
    return (
-      <StyledEvent eventcolor={event?.available_slot === 0 ? eventColor.blocked : eventColor.unlock}>
-         <div className="title">{event?.service_data?.name}</div>
-         <div className="time">
-            {moment(event.start).format('HH:mm')} - {moment(event.end).format('HH:mm')}{' '}
+      <StyledEvent className={`${event?.blocked_slot > 0 ? 'blocked' : ''}`}>
+         <div className="item booked">
+            <div className="label">Баталгаажсан :</div>
+            <div className="value">{event?.booked_slot}</div>
+         </div>
+         <div className="item locked">
+            <div className="label">Түгжигдсэн :</div>
+            <div className="value">{event?.locked_slot}</div>
+         </div>
+         <div className="item available">
+            <div className="label">Үлдсэн :</div>
+            <div className="value">{event?.available_slot}</div>
          </div>
       </StyledEvent>
    );
@@ -18,19 +26,62 @@ export default Event;
 const StyledEvent = styled.div`
    display: flex;
    flex-direction: column;
-   gap: 5px;
    width: 100%;
    height: 100%;
    padding: 5px;
-   background: ${(props) => props.eventcolor};
-   .time {
+   cursor: pointer;
+   gap: 10px;
+   overflow: scroll;
+   justify-content: center;
+   transition: 0.4s;
+   :hover {
+      background: #0f62e6;
+      * {
+         color: #fff;
+      }
+   }
+   &.blocked {
+      // background: #cccccc;
+      background: ${(props) => props.theme.bodyBackground};
+      .item {
+         background: ${(props) => props.theme.bodyBackground};
+         color: #fff;
+      }
+   }
+
+   .item {
       display: flex;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      gap: 5px;
+      font-size: 11px;
+      padding: 8px;
+      font-weight: 600;
+      .label {
+         text-overflow: ellipsis;
+         flex-basics: 100px;
+         white-space: nowrap;
+      }
+   }
+   .total {
+      // background: rgb(15, 98, 230);
+      border-radius: 5px;
+   }
+   .booked {
+      border-radius: 5px;
+      color: rgb(0, 186, 52);
+      background: rgb(0, 186, 52, 0.1);
+   }
+   .available {
+      background: rgba(255, 159, 45, 0.1);
+      border-radius: 5px;
+      color: rgb(255, 159, 45);
+   }
+   .locked {
+      background: rgba(255, 159, 45, 0.1);
+      border-radius: 5px;
+      color: rgb(255, 159, 45);
    }
 `;
 export const eventColor = {
-   unlock: '#0f62e6',
+   unlock: '#fff',
    blocked: '#cccccc',
 };

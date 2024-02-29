@@ -27,10 +27,8 @@ const Room = ({ branchid }) => {
       //   },
       //   onError: () => navigate(`/webspaces/${storeid}/branch`),
    });
-   const rowClick = (data) => {
-      setSelect((prev) => {
-         return { ...prev, isOpen: true, type: 'edit', data };
-      });
+   const handle = (isOpen, type, data) => {
+      setSelect((prev) => ({ ...prev, isOpen: isOpen, type: type, data }));
    };
    return (
       <StyledVariants>
@@ -42,8 +40,7 @@ const Room = ({ branchid }) => {
          </div>
          <Table
             hideHead
-            hidePagination
-            rowClick={rowClick}
+            action={handle}
             data={data?.map((el) => ({
                id: el._id,
                ...el._source,
@@ -80,15 +77,15 @@ const columnDef = [
       enableSorting: true,
       size: 80,
    },
-   {
-      header: 'Салбар',
-      accessorKey: 'branch',
-      size: 80,
-      enableSorting: false,
-      cell: ({ row }) => {
-         return row.original?.branchData?.name;
-      },
-   },
+   // {
+   //    header: 'Салбар',
+   //    accessorKey: 'branch',
+   //    size: 80,
+   //    enableSorting: false,
+   //    cell: ({ row }) => {
+   //       return row.original?.branch_data?.name;
+   //    },
+   // },
 ];
 
 const StyledVariants = styled.div`
