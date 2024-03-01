@@ -1,4 +1,5 @@
 export { default as TooltipWithTrigger  } from "./Tooltip"
+export { TooltipComponent  } from "./Tooltip"
 export { default as Dialog } from "./Dialog"
 export { default as Ripple } from "./utils/Ripple"
 export { default as TextInput } from "./TextInput"

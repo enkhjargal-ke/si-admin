@@ -1,28 +1,14 @@
 import React from 'react';
-import { HeadTitle } from 'utils/elements/Styles';
-import styled from 'styled-components';
+import Header from 'components/layouts/Header';
 import UserList from './UserList';
 
 const index = (props) => {
    return (
-      <Container>
-         <HeadTitle className="v2">
-            <div className="text">{props.name}</div>
-         </HeadTitle>
+      <>
+         <Header headerAsset={props?.headerAsset} title={props.name} />
          <UserList />
-      </Container>
+      </>
    );
 };
 
 export default index;
-
-const Container = styled.div`
-   .section {
-   }
-   .v2 {
-      padding: 20px 0px;
-      .text {
-         font-size: ${(props) => props.theme.fs5};
-      }
-   }
-`;

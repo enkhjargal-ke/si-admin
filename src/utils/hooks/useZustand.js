@@ -18,23 +18,11 @@ import { Cookies } from 'react-cookie';
 
 // const cookies = new Cookies();
 
-
-// export const useLayout = create((set) => {
-//    return {
-//       menuOpen: false,
-//       setMenuOpen: (prev) => {
-//          localStorage.setItem('menuOpen', prev?.darkMode);
-//          return set({ darkMode: prev.darkMode });
-//       },
-//    }
-// })
-
-
 export const useTheme = create((set) => {
    return {
       darkMode: true,
       menuOpen: false,
-      mainPadding:true,
+      mainPadding: true,
       setDarkMode: (prev) => {
          localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(prev?.darkMode)));
          localStorage.setItem('dark', prev?.darkMode);
@@ -44,7 +32,7 @@ export const useTheme = create((set) => {
          localStorage.setItem('menuOpen', prev.menuOpen);
          return set(prev);
       },
-      setMainPadding: prev => set({ mainPadding:prev })
+      setMainPadding: (prev) => set({ mainPadding: prev }),
    };
 });
 
@@ -72,6 +60,34 @@ export const useFrame = create((set) => {
       isFrame: false,
       setFrame: (prev) => {
          return set({ isFrame: prev.isFrame });
+      },
+   };
+});
+
+// export const useDefaultConfig = create((set) => {
+//    return {
+//       orderConfig: { data: null, isCreated: false },
+//       setOrderConfig: (prev) => {
+//          return set({ orderConfig: prev });
+//       },
+//    };
+// });
+
+export const useWarning = create((set) => {
+   return {
+      warnAssets: [
+         {
+            isActive: false,
+            label: 'Тохиргоо хийгээгүй тохиолдолд захиалга авах боломжгүй. Захиалгын тохиргоог эхлээд хийх шаардлагатай, ',
+            btntext: 'Тохиргоо',
+            // link: 'settings/orderconfig',
+            type: 'warn', // error, recommend, required
+            key: 'orderconfig',
+            group: 'settings',
+         },
+      ],
+      setWarnAssets: (state) => {
+         return set((prev) => ({ warnAssets: prev?.warnAssets?.map((item) => (item.key === state.key ? { ...item, isActive: state.isActive } : item))??[] }));
       },
    };
 });

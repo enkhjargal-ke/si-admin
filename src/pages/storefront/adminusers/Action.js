@@ -7,7 +7,7 @@ import request, { useReFetch } from 'utils/request';
 import SetErrorToInput from 'utils/setErroToInput';
 import DeleteContent from 'components/DeleteContent';
 import { validEmail, validPhoneNum, validPassword } from 'utils/setErroToInput';
-import { AiOutlineSend } from "react-icons/ai";
+import { AiOutlineSend } from 'react-icons/ai';
 import { TextInput, Button, Table, Checkbox, SelectInput } from 'components/custom';
 import { actionTypes as type } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
@@ -32,7 +32,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
          useReFetch(qKey.user);
          handle(false);
       },
-      onError: (err) => SetErrorToInput(err, setError)
+      onError: (err) => SetErrorToInput(err, setError),
    });
 
    const { mutate: roleMutate, isLoading: roleLoad } = useMutation({
@@ -83,7 +83,14 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
 
    return (
       <Container>
-         <form onSubmit={handleSubmit(submitHandle)}>
+         <form onSubmit={handleSubmit(submitHandle)} autoComplete="off">
+            <div className="button_par">
+               {isCreate && (
+                  <Button onClick={() => (handle(false), handleInvite(true))} loading={isLoading} icon={<AiOutlineSend />} sizes="lg" variant="default">
+                     Хэрэглэгч урих
+                  </Button>
+               )}
+            </div>
             <div className="rows">
                <TextInput
                   name="firstName"
@@ -160,13 +167,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                               accessorKey: 'id',
                               size: 50,
                               cell: ({ row }) => {
-                                 return (
-                                    <Checkbox
-                                       disabled={row.original.type === 'GENERATED'}
-                                       checked={!!row.original?.selected}
-                                       onChange={(e) => roleAction(e, row.original)}
-                                    />
-                                 );
+                                 return <Checkbox disabled={row.original.type === 'GENERATED'} checked={!!row.original?.selected} onChange={(e) => roleAction(e, row.original)} />;
                               },
                            },
                            ...ColumnDef,
@@ -193,6 +194,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                      name="password"
                      type="password"
                      rules={validPassword}
+                     autoComplete="off"
                      control={control}
                      // disabled={selected.type !== "add"}
                      label="Нууц үг"
@@ -201,19 +203,6 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
                )}
             </div>
             <div className="button_par">
-               {isCreate ? (
-                  <Button
-                     onClick={() => (handle(false), handleInvite(true))}
-                     loading={isLoading}
-                     icon={<AiOutlineSend />}
-                     sizes="lg"
-                     variant="default"
-                  >
-                     Хэрэглэгч урих
-                  </Button>
-               ) : (
-                  <div></div>
-               )}
                {isCreate && (
                   <Button loading={isLoading} sizes="lg" type="submit">
                      {type[selected.type]?.button_text ?? `Хадгалах`}
@@ -228,7 +217,7 @@ const HandleUsers = ({ handle, selected, rolesData, handleInvite }) => {
 export default HandleUsers;
 
 const Container = styled.div`
-   padding: 25px 0px;
+   padding-bottom: 10px;
    .rows {
       display: flex;
       gap: 20px;
@@ -238,8 +227,8 @@ const Container = styled.div`
    }
    .button_par {
       display: flex;
-      justify-content: space-between;
-      padding-top: 20px;
+      justify-content:flex-end;
+      padding: 10px 0px;
    }
 `;
 

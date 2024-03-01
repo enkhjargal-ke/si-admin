@@ -64,7 +64,7 @@ const Payment = (props) => {
 
    return (
       <>
-         <Header title={props.name} />
+         <Header headerAsset={props?.headerAsset} title={props.name} />
          <Tabs items={tabItem} activeKey={tabKey} onChange={setTabKey} />
          {tabKey === 'local' ? (
             <Table

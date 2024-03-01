@@ -43,7 +43,7 @@ const Brand = (props) => {
 
    return (
       <>
-         <Header onClick={() => handle(true, 'add', {})} title={props.name} />
+         <Header headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
          {data?.length === 0 ? (
             <EmptyState icon={<Empty />} action={() => handle(true, 'add', {})} title="Анхны брэнд үүсгэх" actionTitle={`Шинэ брэнд`} />
          ) : (

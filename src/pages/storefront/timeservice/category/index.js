@@ -13,7 +13,7 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import CategoryAction from './Action';
 
-const Category = ({ name }) => {
+const Category = (props) => {
    const [select, setSelect] = useState(initialAction);
    const { data, isLoading } = useQuery({
       queryKey: [`${qKey.bookingCategory}/all`],
@@ -36,18 +36,14 @@ const Category = ({ name }) => {
    return (
       <StyledCategory>
          <Header
-            title={`${name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
+            headerAsset={props?.headerAsset}
+            title={`${props.name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
             onClick={() => setSelect({ isOpen: true, type: 'add' })}
             btntext="Ангилал нэмэх"
          />
 
          {!isLoading && data.data.length === 0 ? (
-            <EmptyState
-               icon={<EmptySVG />}
-               action={() => setSelect({ isOpen: true, type: 'add' })}
-               title="Ангилал байхгүй байна"
-               actionTitle={`Шинэ ангилал`}
-            />
+            <EmptyState icon={<EmptySVG />} action={() => setSelect({ isOpen: true, type: 'add' })} title="Ангилал байхгүй байна" actionTitle={`Шинэ ангилал`} />
          ) : (
             <div className="card_parent">
                {isLoading ? (

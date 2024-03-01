@@ -10,7 +10,7 @@ import { initialAction } from 'utils/config/enums';
 import DeleteContent from 'components/DeleteContent';
 import styled from 'styled-components';
 
-const index = ({ name }) => {
+const index = (props) => {
    const navigate = useNavigate();
    const [selectData, setSelectData] = useState(initialAction);
 
@@ -50,7 +50,7 @@ const index = ({ name }) => {
    };
    return (
       <StyledCategory>
-         <Header title={name} onClick={() => navigate('new')} btntext={name + ' нэмэх'} />
+         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext={props.name + ' нэмэх'} />
          <Table
             loading={isLoading}
             columns={columnDef}

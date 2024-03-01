@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { HeadTitle } from 'utils/elements/Styles';
+// import { HeadTitle } from 'utils/elements/Styles';
 import styled from 'styled-components';
 import { Tabs } from 'components/custom';
+import Header from 'components/layouts/Header';
 import UserConfig from './UserConfig';
 import SocialConfig from './SocialConfig';
 
@@ -11,9 +12,7 @@ const SettingPage = (props) => {
 
    return (
       <Container>
-         <HeadTitle className="v2">
-            <div className="text">{props.name}</div>
-         </HeadTitle>
+         <Header headerAsset={props?.headerAsset} title={props.name} style="padding:20px 0px" />
          <Tabs activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
          <section className="section">
             <SectionComponent />

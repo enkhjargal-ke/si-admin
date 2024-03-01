@@ -5,8 +5,11 @@ import { WrapperBox } from 'utils/elements/Styles';
 import styled from 'styled-components';
 import { IoSearchOutline } from 'react-icons/io5';
 import { TextInput } from 'components/custom'; // Ta
+import WarnTrigger from 'components/WarnToolTip';
+import { useWarning } from 'utils/hooks/useZustand';
 
 const Settings = (props) => {
+   const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive));
    const [searchWeb, setSearchWeb] = useState('');
    const groupBy = Object.groupBy(
       props.subMenu.filter((item) => item.name !== '#' && !item.hideSub)?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase())) ?? [],
@@ -37,9 +40,12 @@ const Settings = (props) => {
                      <StyledTitle className="title">{element}</StyledTitle>
                      <StyledCardParent>
                         {groupBy[element].map((item, index) => {
+                           const foundWarn = warnInSetting.find((element) => element.key === item.path);
                            return (
                               <Link to={`${item.path}`} key={index} className="card">
-                                 <div className="custom_svg">{item.icon ?? ''}</div>
+                                 <div className="custom_svg">
+                                    {item.icon ?? ''} <WarnTrigger size="sm" side="top" data={foundWarn} />{' '}
+                                 </div>
                                  <div className="text_parent">
                                     <div className="title one_line">{item.name}</div>
                                     <p className="description">{item.description}</p>
@@ -74,22 +80,21 @@ const Settings = (props) => {
 
 export default Settings;
 
-
 const StyledTitle = styled.div`
-   padding:24px 12px 0px 20px;
-   color:${(props) => props.theme.lightTextColor};
+   padding: 24px 12px 0px 20px;
+   color: ${(props) => props.theme.lightTextColor};
    font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
-   letter-spacing:0.2px;
-`
+   letter-spacing: 0.2px;
+`;
 
 const StyledCardParent = styled.div`
    display: grid;
    grid-template-columns: repeat(4, minmax(0, 1fr));
    grid-column-gap: 18px;
    grid-row-gap: 12px;
-   border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
-   padding:20px;
+   border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+   padding: 20px;
    .card {
       all: unset;
       display: grid;
@@ -102,12 +107,14 @@ const StyledCardParent = styled.div`
       // aspect-ratio: 2 / 0.73;
       border-radius: ${(props) => props.theme.halfBorderRadius};
       .custom_svg {
+         height: fit-content;
+         position: relative;
          svg {
             font-size: 20px;
-            width:24px;
-            height:24px;
-            color:${(props) => props.theme.mainColor};
-            fill:${(props) => props.theme.mainColor};
+            width: 24px;
+            height: 24px;
+            color: ${(props) => props.theme.mainColor};
+            fill: ${(props) => props.theme.mainColor};
          }
       }
       .text_parent {

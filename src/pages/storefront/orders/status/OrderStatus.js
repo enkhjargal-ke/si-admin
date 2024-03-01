@@ -9,7 +9,7 @@ import { initialAction } from 'utils/config/enums';
 import StatusAction from './StatusAction';
 import { MdEdit } from 'react-icons/md';
 
-const OrderStatus = ({ name }) => {
+const OrderStatus = (props) => {
    const [select, setSelect] = useState(initialAction);
    const { data: StatusData = [], isLoading } = useQuery({
       queryKey: [qKey.orderstatus], //JSON.stringify(pagination)
@@ -26,7 +26,7 @@ const OrderStatus = ({ name }) => {
 
    return (
       <>
-         <Header title={name} />
+         <Header headerAsset={props?.headerAsset} title={props.name} />
          {StatusData.length === 0 && !isLoading ? (
             <EmptyState title="Төлөв олдсонгүй" />
          ) : (

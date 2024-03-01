@@ -5,7 +5,7 @@ import { TooltipIcon } from 'components/svgs/menu';
 
 const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentStyle = '' }) => {
    return (
-      <TooltipComponent sideOffset={sideOffset??5} side={side??"top"} align="center" content={content ?? ''} contentstyle={contentStyle}>
+      <TooltipComponent sideOffset={sideOffset ?? 5} side={side ?? 'top'} align="center" content={content ?? ''} contentstyle={contentStyle}>
          <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
             {children ?? <TooltipIcon />}
          </StyledTrigger>
@@ -29,10 +29,10 @@ const StyledTrigger = styled.div`
    }
 `;
 
-export const TooltipComponent = ({ content, children, ...props }) => {
+export const TooltipComponent = ({ content, children, rootProps = {}, ...props }) => {
    return (
-      <Tooltip.Provider delayDuration={100}>
-         <Tooltip.Root>
+      <Tooltip.Provider delayDuration={80}>
+         <Tooltip.Root {...rootProps}>
             <Tooltip.Trigger asChild>{children ?? <button>!</button>}</Tooltip.Trigger>
             <Tooltip.Portal>
                <TooltipContent
@@ -40,7 +40,8 @@ export const TooltipComponent = ({ content, children, ...props }) => {
                   side={props.side ?? 'top'}
                   sideOffset={props.sideOffset ?? 0}
                   align={props.align ?? 'center'}
-                  contentstyle={props.contentstyle??''}
+                  contentstyle={props.contentstyle ?? ''}
+                  width={props.width ?? ''}
                >
                   {content}
                   <TooltipArrow />
@@ -96,7 +97,8 @@ from {
 const TooltipContent = styled(Tooltip.Content)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    padding: 12px 24px;
-   max-width: 220px;
+   max-width: ${(props) => props.width ?? `220px`};
+   ${props=>props.width ?`width:${props.width};`: ``}
    line-height: 1.65;
    color: #fff;
    background-color: #000624;
@@ -120,7 +122,7 @@ const TooltipContent = styled(Tooltip.Content)`
       animation-name: ${slideUpAndFade};
    }
 
-   ${props=>props.contentStyle}
+   ${(props) => props.contentStyle}
 `;
 const TooltipArrow = styled(Tooltip.Arrow)`
    fill: #000624;

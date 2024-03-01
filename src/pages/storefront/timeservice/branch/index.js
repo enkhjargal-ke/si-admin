@@ -10,7 +10,7 @@ import { Skeleton } from 'components/custom';
 import EmptyState from 'components/EmptyState';
 import { Empty as EmptySVG } from 'components/svgs/advanced';
 
-const Branches = ({ name }) => {
+const Branches = (props) => {
    const navigate = useNavigate();
    const {
       data = [],
@@ -31,15 +31,15 @@ const Branches = ({ name }) => {
 
    return (
       <StyledCategory>
-         <Header title={name} onClick={() => navigate('new')} btntext={name + ' нэмэх'} />
+         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext={props.name + ' нэмэх'} />
 
          {!isLoading && data?.length === 0 ? (
             <EmptyState
                icon={<EmptySVG />}
                // action={() => setSelect({ isOpen: true, type: 'add' })}
                action={() => navigate('new')}
-               title={`${name} байхгүй байна`}
-               actionTitle={`Шинэ ${name}`}
+               title={`${props.name} байхгүй байна`}
+               actionTitle={`Шинэ ${props.name}`}
             />
          ) : (
             <div className="card_parent">

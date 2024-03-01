@@ -64,7 +64,6 @@ const Plan = () => {
 
    return (
       <Container>
-         {/* <HeadTitle className='custom_header'><div className="text">Багц сонгох</div></HeadTitle> */}
          <StickyHeader title="Багц сонгох" className="container" />
          <div className="section_parent">
             <div className="middle_body container">

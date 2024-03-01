@@ -26,7 +26,7 @@ export const fecthBodyCategory = {
       },
    },
 };
-const Category = ({ name }) => {
+const Category = (props) => {
    const [select, setSelect] = useState(initialAction);
    const { data, isLoading } = useQuery({
       queryKey: [`${qKey.category}/search`],
@@ -36,18 +36,14 @@ const Category = ({ name }) => {
    return (
       <StyledCategory>
          <Header
-            title={`${name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
+            headerAsset={props.headerAsset}
+            title={`${props.name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
             onClick={() => setSelect({ isOpen: true, type: 'add' })}
             btntext="Ангилал нэмэх"
          />
 
          {!isLoading && data.data.length === 0 ? (
-            <EmptyState
-               icon={<EmptySVG />}
-               action={() => setSelect({ isOpen: true, type: 'add' })}
-               title="Ангилал байхгүй байна"
-               actionTitle={`Шинэ ангилал`}
-            />
+            <EmptyState icon={<EmptySVG />} action={() => setSelect({ isOpen: true, type: 'add' })} title="Ангилал байхгүй байна" actionTitle={`Шинэ ангилал`} />
          ) : (
             <div className="card_parent">
                {isLoading ? (
@@ -57,9 +53,7 @@ const Category = ({ name }) => {
                      return (
                         <StyledCard bgImage={item._source?.image ?? null} key={ind} className="cards">
                            <div className="headers">
-                              <div className={`active_tag ${item._source.published ? `publish_true` : ``}`}>
-                                 {item._source.published ? `Нээлттэй` : `Хаалттай`}
-                              </div>
+                              <div className={`active_tag ${item._source.published ? `publish_true` : ``}`}>{item._source.published ? `Нээлттэй` : `Хаалттай`}</div>
                               <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id } })} className="action">
                                  <BiDotsHorizontalRounded />
                               </div>
