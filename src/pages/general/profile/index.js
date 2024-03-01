@@ -1,5 +1,4 @@
-import { TextInput, Button } from 'components/custom';
-import { HeadTitle } from 'utils/elements/Styles';
+import { TextInput } from 'components/custom';
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
@@ -9,18 +8,14 @@ import ThemeSettings from './ThemeSettings';
 import { validEmail, validPhoneNum } from 'utils/setErroToInput';
 import { useForm } from 'react-hook-form';
 import AuthInstructions from './CreateAuthInstructions';
+import Header from 'components/layouts/Header';
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' };
 
 const ProfilePage = () => {
    const { storeid } = useParams();
    const { user } = useAuth();
-   const {
-      handleSubmit,
-      control,
-      formState: { isDirty },
-      reset,
-   } = useForm({
+   const { handleSubmit, control, reset } = useForm({
       defaultValues: initial,
    });
 
@@ -38,12 +33,7 @@ const ProfilePage = () => {
    return (
       <Container padding={storeid}>
          <form onSubmit={handleSubmit(submitHandle)}>
-            <HeadTitle>
-               <div className="text">{user?.firstName}</div>
-               <Button type="submit" disabled={!isDirty}>
-                  Хадгалах
-               </Button>
-            </HeadTitle>
+            <Header title={user?.firstName} />
             <div className="profile-wrap">
                <div className="wrap">
                   <h3>Профайл</h3>

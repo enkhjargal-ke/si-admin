@@ -22,7 +22,7 @@ export const getCTBody = {
    body: { pagination: { size: 50, number: 0 } },
 }
 
-const Content = ({ name }) => {
+const Content = (props) => {
    // const navigate = useNavigate();
    const [selected, setSelected] = useState({ isOpen: false, type: 'add', data: undefined });
 
@@ -33,7 +33,7 @@ const Content = ({ name }) => {
 
    return (
       <StyledContent>
-         <Header onClick={() => setSelected({ isOpen: true, type: 'add' })} title={name} btntext="Контент үүсгэх" />
+         <Header onClick={() => setSelected({ isOpen: true, type: 'add' })} title={props.name} btntext="Контент үүсгэх" />
          <Landing resdata={resdata} isLoading={isLoading} setSelected={setSelected} render={render} />
          <Dialog title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <HandleCollection selected={selected} setSelected={setSelected} />

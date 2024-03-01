@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Outlet } from 'react-router-dom';
-import { setDate, useTheme } from 'utils/hooks/useZustand';
+import { setDate, useTheme, useWarning } from 'utils/hooks/useZustand';
 import { useCookies } from 'react-cookie';
 import messageAlert from 'utils/MessageAlert';
 import { useCheckPlan } from 'pages/general/components/useQueryFn';
@@ -9,21 +9,38 @@ const TopNav = React.lazy(() => import('./TopNav'));
 const LeftMenu = React.lazy(() => import('components/layouts/LeftMenu'));
 import { LoadWithSkeleton } from 'components/custom';
 import styled from 'styled-components';
+import { useQuery } from '@tanstack/react-query';
+import request from 'utils/request';
 
 const Wrapper = ({ data }) => {
+   const { setWarnAssets } = useWarning();
    // const { isFrame } = useFrame();
    const { storeid, translateid } = useParams();
    const { menuOpen, setMainPadding, mainPadding } = useTheme();
    const [, setCookie, removeCookie] = useCookies(['webid', 'defaultLang']);
    const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid });
 
+   useQuery({
+      queryKey: ['config', storeid],
+      enabled: !!storeid,
+      queryFn: () => request({ mainUrl: window.urls.order, url: `config/${storeid}`, fullResponse: true }),
+      onSuccess: (resdata) => {
+         if (resdata?.data) {
+            setWarnAssets({ key: 'orderconfig', isActive: false });
+            return;
+         }
+         //end data ireegui bol warning ogj baigaa
+         setWarnAssets({ key: 'orderconfig', isActive: true });
+      },
+   });
+
    useEffect(() => {
       if (translateid) {
          setMainPadding(false);
       } else {
-         if(!storeid){
+         if (!storeid) {
             setMainPadding(false);
-            return
+            return;
          }
          setMainPadding(true);
       }
@@ -51,7 +68,7 @@ const Wrapper = ({ data }) => {
    }
 
    return (
-      <AppWrapperStyle storeid={storeid?'true':''} mainPadding={mainPadding ? 'true' : ``} menuOpen={menuOpen ? 'true' : ``}>
+      <AppWrapperStyle storeid={storeid ? 'true' : ''} mainPadding={mainPadding ? 'true' : ``} menuOpen={menuOpen ? 'true' : ``}>
          <div className="container_main">
             <Suspense fallback={<LoadWithSkeleton type="withtoptmenu" load={true} />}>
                {!storeid && <TopNav />}
@@ -90,7 +107,7 @@ const AppWrapperStyle = styled.div`
          height: 100dvh;
          .main_sector {
             position: relative;
-            width: ${(props) => (props.storeid ? `calc(100dvw - ${props.menuOpen ? props.theme.leftMenuWidth: props.theme.menuHideWidth}px)` : `100%`)};
+            width: ${(props) => (props.storeid ? `calc(100dvw - ${props.menuOpen ? props.theme.leftMenuWidth : props.theme.menuHideWidth}px)` : `100%`)};
             padding: 0px ${(props) => (props.mainPadding ? props.theme.mainPadding : 0)}px;
             max-height: 100%;
             height: 100%;
@@ -103,7 +120,7 @@ const AppWrapperStyle = styled.div`
                scroll-margin-top: 100px;
             }
             .content_body {
-               max-width: ${props=>props.storeid?`1348px`:`100%`} ;
+               max-width: ${(props) => (props.storeid ? `1348px` : `100%`)};
                min-width: 1048px;
                margin: 0 auto;
             }

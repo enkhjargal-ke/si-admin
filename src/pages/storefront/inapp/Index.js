@@ -24,7 +24,7 @@ const Index = (props) => {
    // do here
    return (
       <div>
-         <Header onClick={() => handle(true, 'add', {})} title={props.name} />
+         <Header headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
          <Table
             loading={isLoading}
             data={(data ?? []).map((item) => ({ ...item, ...(item?.rule ?? {}) }))}

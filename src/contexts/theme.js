@@ -7,6 +7,7 @@ import { useTheme } from 'utils/hooks/useZustand';
 
 const Theme = (props) => {
    const { darkMode, setDarkMode } = useTheme();
+   
    useEffect(() => {
       const dark = localStorage.getItem('dark');
       setDarkMode({ darkMode: dark === null ? false : dark === 'true' });

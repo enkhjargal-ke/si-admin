@@ -13,7 +13,7 @@ moment.locale('mn');
 
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
-const index = ({ name }) => {
+const index = (props) => {
    const [pagination, setPagination] = useState(defaultpag);
    const navigate = useNavigate();
    const [filter, setFilter] = useState({});
@@ -61,7 +61,7 @@ const index = ({ name }) => {
 
    return (
       <StyledContainer>
-         <Header title={name} />
+         <Header headerAsset={props?.headerAsset} title={props.name} />
          <div className="wrapper">
             <div className="left_side">
                <Table

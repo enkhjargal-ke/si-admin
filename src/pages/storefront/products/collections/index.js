@@ -14,7 +14,7 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 
 
-const Collections = ({ name }) => {
+const Collections = (props) => {
    const navigate = useNavigate()
    // const [select, setSelect] = useState(initialAction);
    const { data = [], isLoading } = useQuery({
@@ -33,11 +33,11 @@ const Collections = ({ name }) => {
    return (
       <StyledCategory>
          <Header
-            // title={`${name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
-            title={name}
+            headerAsset={props.headerAsset}
+            title={props.name}
             // onClick={() => setSelect({ isOpen: true, type: 'add' })}
             onClick={() => navigate('new')}
-            btntext={name + ' нэмэх'}
+            btntext={props.name + ' нэмэх'}
          />
 
          {!isLoading && data?.length === 0 ? (
@@ -45,8 +45,8 @@ const Collections = ({ name }) => {
                icon={<EmptySVG />}
                // action={() => setSelect({ isOpen: true, type: 'add' })}
                action={() => navigate('new')}
-               title={`${name} байхгүй байна`}
-               actionTitle={`Шинэ ${name}`}
+               title={`${props.name} байхгүй байна`}
+               actionTitle={`Шинэ ${props.name}`}
             />
          ) : (
             <div className="card_parent">

@@ -65,7 +65,7 @@ export const HeadTitle = styled.div`
    justify-content: space-between;
    align-items: center;
    gap: 20px;
-   padding-top: 30px;
+   padding-top: ${props=>props.headerAsset?`12px`:`30px`};
    padding-bottom: 35px;
    transition: all 0.3s ease;
    .addition {
@@ -81,7 +81,7 @@ export const HeadTitle = styled.div`
    }
    .text {
       position: relative;
-      font-size: 2.1rem;
+      font-size: 1.8rem;
       // font-size: 26px;
       line-height: 1.25;
       color: ${(props) => props.theme.textColor};
@@ -91,6 +91,7 @@ export const HeadTitle = styled.div`
       align-items: center;
       gap: 20px;
    }
+   ${props=>props.customStyle}
 `;
 
 // const HeadHeight = 50

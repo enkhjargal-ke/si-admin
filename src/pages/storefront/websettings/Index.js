@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { HeadTitle } from 'utils/elements/Styles';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
+import Header from 'components/layouts/Header';
 import Resource from './Resource';
 // import ConfigColors from './ConfigColors'
 // import Table from 'components/Table';
@@ -33,9 +33,7 @@ const Index = (props) => {
 
    return (
       <Container>
-         <HeadTitle className="v2">
-            <div className="text">{props.name}</div>
-         </HeadTitle>
+         <Header headerAsset={props?.headerAsset} title={props.name} style="padding:20px 0px" />
          {/* <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} /> */}
          <Tabs size="small" activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
          {current === 'mainconfig' ? (
@@ -161,12 +159,6 @@ const StyledCoolor = styled.div`
 
 // ant-menu-item ant-menu-item-selected ant-menu-item-only-child
 const Container = styled.div`
-   .v2 {
-      padding: 20px 0px;
-      .text {
-         font-size: ${(props) => props.theme.fs5};
-      }
-   }
    .setting_parent {
       .resource_parent {
          .title {

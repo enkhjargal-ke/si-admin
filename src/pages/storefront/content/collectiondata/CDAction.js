@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import messageAlert from 'utils/MessageAlert';
-import { WrapperBox, HeadTitle } from 'utils/elements/Styles';
+import Header from 'components/layouts/Header';
+import { WrapperBox } from 'utils/elements/Styles';
 import { qKey } from 'utils/config/queryKeys';
 import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { useGetCT } from 'utils/hooks/useQueries';
 import CD, { ttypes, _blank, addType } from 'pages/storefront/content/components/assets/CD';
-import { Button } from 'components/custom';
 import { saveType } from 'utils/config/enums';
 import { useForm } from 'react-hook-form';
 import Status from './Status';
@@ -127,21 +127,7 @@ const CDAction = () => {
 
    return (
       <Container>
-         {/* <FixedHead fixed={false}> */}
-         {/* <div onClick={() => navigate(-1)} className="back_head">
-               <MdOutlineKeyboardBackspace /> Буцах
-            </div> */}
-
-         <HeadTitle className="main_head">
-            <div className="text">Мэдээлэл</div>
-            <div className="addition">
-               <Button icon={<BsDatabaseUp />} loading={isLoading || isRefetching} onClick={clickHandle}>
-                  Хадгалах
-               </Button>
-               {/* disabled={!change} */}
-            </div>
-         </HeadTitle>
-         {/* </FixedHead> */}
+         <Header Icon={BsDatabaseUp} btntext="Хадгалах" title={'Мэдээлэл'} style="padding:20px 0px" onClick={clickHandle} isLoading={isLoading || isRefetching} />
 
          <div className="parents">
             <WrapperBox padding="25px" className="wrap_box">
@@ -170,14 +156,7 @@ const CDAction = () => {
                   );
                })}
             </WrapperBox>
-            <Status
-               data={collectiondata}
-               seo={seo}
-               setSeo={setSeo}
-               ct={data}
-               clickHandle={clickHandle}
-               isLoading={isLoading || isRefetching}
-            />
+            <Status data={collectiondata} seo={seo} setSeo={setSeo} ct={data} clickHandle={clickHandle} isLoading={isLoading || isRefetching} />
          </div>
       </Container>
    );
@@ -185,46 +164,12 @@ const CDAction = () => {
 
 export default CDAction;
 
-// const FixedHead = styled.div`
-//    transition:all 0.3s ease;
-//    ${props=>props.fixed?`
-//       display:flex;
-//       align-items:center;
-//       gap:30px;
-//       position:sticky;
-//       top:2px;
-//       z-index:100;
-//       background-color:${props.theme.boxBackground};
-//       box-shadow: 0 2px 12px -4px ${props.theme.lightTextColor};
-//       padding:12px 20px;
-//       border-radius:8px;
-//       .back_head{
-//          padding-top:0 !important;
-//       }
-//       .main_head{
-//          padding:0px;
-//          width:100%;
-//          .text {
-//             font-size: 1.4rem;
-//          }
-//       }
-//    `:``}
-// `
-
 const Container = styled.div`
    padding-bottom: 200px;
    .ant-btn-background-ghost {
       background-color: ${(props) => props.theme.lightMainColor};
    }
-   .main_head{
-         padding:10px 0px;
-         padding-bottom:30px;
-         .text {
-            font-size: 2rem;
-         }
-      }
-   }
-   .parents{
+   .parents {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 25px;
@@ -237,27 +182,10 @@ const Container = styled.div`
          .rows {
             // width: calc(50% - 25px);
             width: 50%;
-            .ant-select{
-               width:100% !important;
+            .ant-select {
+               width: 100% !important;
             }
          }
       }
    }
-   
-   // .back_head {
-   //    padding-top: 15px;
-   //    display: flex;
-   //    align-items: center;
-   //    gap: 10px;
-   //    color: ${(props) => props.theme.mainColor};
-   //    cursor: pointer;
-   //    &:hover {
-   //       opacity: 0.8;
-   //    }
-   //    svg {
-   //       font-size: 25px;
-   //    }
-   //    font-size: 15px;
-   //    font-weight:  ${(props) => props.theme.fontSemiBold};
-   // }
 `;

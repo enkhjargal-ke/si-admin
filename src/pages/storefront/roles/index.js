@@ -18,7 +18,7 @@ const RolesPage = (props) => {
 
    return (
       <>
-         <Header onClick={() => handle(true, 'add', {})} title={props.name} />
+         <Header headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
          <Table loading={isLoading} action={handle} data={data} columns={ColumnDef} />
          <Dialog title="Хэрэглэгч эрх" width={selectData.type==="delete"?500:800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
             <RolesHandle handle={handle} selected={selectData} />

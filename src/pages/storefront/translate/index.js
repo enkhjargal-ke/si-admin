@@ -202,7 +202,7 @@ export const fetchLanguages = ({ storeid }) => {
 };
 
 // https://rapidapi.com/gatzuma/api/deep-translate1/pricing
-const Translate = ({ name }) => {
+const Translate = (props) => {
    const navigateSearch = useNavigateSearch();
    const [search, setSearch] = useCustomSearchParams();
    const { storeid } = useParams();
@@ -223,7 +223,7 @@ const Translate = ({ name }) => {
 
    return (
       <Container>
-         <Header title={name} onClick={() => setSelect((prev) => ({ ...prev, isOpen: true }))} btntext="Хэлний сонголт нэмэх" />
+         <Header headerAsset={props.headerAsset} title={props.name} onClick={() => setSelect((prev) => ({ ...prev, isOpen: true }))} btntext="Хэлний сонголт нэмэх" />
          {isLoading ? (
             <div className="empty_comp">
                <Skeleton height="300px" />

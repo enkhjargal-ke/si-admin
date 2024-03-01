@@ -2,38 +2,63 @@ import React from 'react';
 import { HeadTitle } from 'utils/elements/Styles';
 import { RiAddLine } from 'react-icons/ri';
 import styled from 'styled-components';
+import { useParams, useNavigate } from 'react-router-dom';
 import { Skeleton, Button } from 'components/custom';
+import RouteHeader from 'components/RouteHeader';
+
 // import { FaSun, FaMoon } from 'react-icons/fa';
 
-const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null }) => {
+const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, style = '', headerAsset }) => {
+   const navigate = useNavigate();
+   const { storeid } = useParams();
+
    return (
-      <HeadTitle className={className}>
-         {initialLoad ? (
-            <Skeleton height="40px" width="300px" />
-         ) : (
-            <div className="text">
-               {backAction} {title}
-            </div>
+      <>
+         {/* {headerAsset ? <h1>hehehehehe</h1> : ''} */}
+         {!!headerAsset && (
+            <StyledRoute>
+               <RouteHeader
+                  className="custom_header"
+                  height="auto"
+                  data={[
+                     { title: headerAsset?.name, onClick: () => (headerAsset?.path ? navigate(`/webspaces/${storeid}/${headerAsset?.path}`) : null) },
+                     {
+                        title: title,
+                        isActive: true,
+                     },
+                  ]}
+               />
+            </StyledRoute>
          )}
-         <div className="addition">
-            {headAction ?? null}
-            {(onClick || htmlType) && (
-               <Button
-                  loading={isLoading}
-                  variant="primary"
-                  type={htmlType ?? 'button'}
-                  icon={Icon ? <Icon /> : <RiAddLine />}
-                  onClick={onClick}
-               >
-                  {btntext ?? `Нэмэх`}
-               </Button>
+
+         <HeadTitle className={className ?? ''} customStyle={style ?? ''} headerAsset={headerAsset ? `true` : ``}>
+            {initialLoad ? (
+               <Skeleton height="40px" width="300px" />
+            ) : (
+               <div className="text">
+                  {backAction} {title}
+               </div>
             )}
-         </div>
-      </HeadTitle>
+            <div className="addition">
+               {headAction ?? null}
+               {(onClick || htmlType) && (
+                  <Button loading={isLoading} variant="primary" type={htmlType ?? 'button'} icon={Icon ? <Icon /> : <RiAddLine />} onClick={onClick}>
+                     {btntext ?? `Нэмэх`}
+                  </Button>
+               )}
+            </div>
+         </HeadTitle>
+      </>
    );
 };
 
 export default Header;
+
+const StyledRoute = styled.div`
+   .custom_header{
+      padding:10px 0px 6px 0px;
+   }
+`;
 
 export const HeaderWithItem = ({ initialLoad, onClick, btntext, isLoading, headAction = null, Icon, className, title, htmlType }) => {
    // const { darkMode, setDarkMode } = useThemeCtx();
@@ -102,7 +127,6 @@ const StyledHead = styled(Sticky)`
       width: 100%;
       display: flex;
       justify-content: center;
-      
    }
    .header {
       padding-top: 25px;
@@ -114,7 +138,7 @@ const StyledHead = styled(Sticky)`
       background-color: ${(props) => props.theme.boxBackground};
       box-shadow: 0 1px 5px 0 rgba(41, 85, 115, 0.21);
       .header {
-         padding:10px 25px;
+         padding: 10px 25px;
          .text {
             transition: all 0.3s ease;
             font-size: ${(props) => props.theme.fs3};
