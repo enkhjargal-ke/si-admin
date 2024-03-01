@@ -24,7 +24,7 @@ export const prodFetchBody = {
 
 // const formatter = Intl.DateTimeFormat('mn')
 
-const Products = ({ name }) => {
+const Products = (props) => {
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' });
    const [pagination, setPagination] = useState(defaultpag);
    const [search, setSearch] = useState('');
@@ -72,7 +72,7 @@ const Products = ({ name }) => {
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
       <>
-         <Header title={name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
+         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
          {!search && data?.data?.hits?.hits?.length === 0 ? (
             <EmptyState
                icon={<ProductAdd />}

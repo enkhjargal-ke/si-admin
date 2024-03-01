@@ -45,6 +45,8 @@ const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/Orde
 const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'));
 const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'));
 
+const MainConfig = React.lazy(() => import('pages/storefront/orders/MainConfig'));
+
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
 const StoreUserSetting = React.lazy(() => import('pages/storefront/storeuser/SettingPage'));
@@ -76,7 +78,7 @@ export default [
       subMenu: [
          { name: 'Бүтээгдэхүүн', path: '', Component: Products },
          { name: '#', path: ':typeid', Component: ProductAction },
-         { name: 'Бараа материал', path: 'inventory', Component: Inventory },
+         { name: 'Үлдэгдэл удирдах', path: 'inventory', Component: Inventory },
          { name: 'Brand', path: 'brand', Component: Brand },
          { name: 'Ангилал', path: 'category', Component: Category },
          { name: 'Коллекц', path: 'collections', Component: Collections },
@@ -184,7 +186,15 @@ export default [
          },
 
          {
-            name: 'Захиалга удирдлага',
+            name: 'Захиалгын тохиргоо',
+            path: 'orderconfig',
+            Component: MainConfig,
+            description: 'Захиалгын үндсэн тохиргоог хийх. Хүргэлтийн үнэ гэх мэт',
+            icon: <Settings />,
+            group: group.storefront,
+         },
+         {
+            name: 'Захиалгын дамжлага',
             path: 'statuspath',
             Component: StatusPath,
             description: 'Бүх төрлийн төлөв болон захиалгын дамжлагыг удирдах',

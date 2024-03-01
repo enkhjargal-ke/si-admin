@@ -281,6 +281,7 @@ export default ConnectFlow;
 const StyledStatusPath = styled.div`
    width: 100%;
    height: 100%;
+   
    .react-flow {
       border-radius: ${(props) => props.theme.halfBorderRadius};
    }

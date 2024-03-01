@@ -4,7 +4,7 @@ import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { getWeb, getWebList } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { Star } from 'components/svgs/menu';
-import { useAuth } from 'utils/hooks/useZustand';
+import { useAuth, useTheme, useWarning } from 'utils/hooks/useZustand';
 import SubMenu from './SubMenu';
 // import useSearchParams from 'utils/hooks/CustomSearchParams';
 import { MdKeyboardArrowDown } from 'react-icons/md';
@@ -13,11 +13,13 @@ import { Skeleton, Popover, Button, TooltipWithTrigger } from 'components/custom
 import UserPopUp from './components/UserPopup';
 import NameLetter from './components/NameLetter';
 import { RiArrowLeftSLine } from 'react-icons/ri';
-import { useTheme } from 'utils/hooks/useZustand';
+import WarnTrigger from 'components/WarnToolTip';
 
 const subHeight = 45;
+const heightAddition = 32;
 
 const LeftMenu = ({ menuData }) => {
+   const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive));
    const { menuOpen, setMenuOpen } = useTheme();
    const { pathname } = useLocation();
    const [isOpen, setIsOpen] = useState(false);
@@ -53,6 +55,7 @@ const LeftMenu = ({ menuData }) => {
                <div className="menu">
                   <div className="menu_parent">
                      {menuData
+                        .map((item) => (item.path === 'settings' ? { ...item, warning: warnInSetting } : item))
                         // ?.filter((item) => !item.hide)
                         .map((El, ind) => {
                            return (
@@ -140,9 +143,9 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
                align="start"
                contentWidth={200}
                content={
-                  <StyledSub active height={subMenuHeight}>
+                  <StyledSub active height={subMenuHeight + heightAddition}>
                      <div className="collapse">
-                        <SubMenu data={Data} subHeight={subHeight} />
+                        <SubMenu data={Data} subHeight={subHeight} menuOpen={menuOpen} heightAddition={heightAddition} />
                      </div>
                   </StyledSub>
                }
@@ -177,10 +180,12 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
             </NavLink>
          )}
 
+         {Data.warning?.length > 0 ? <WarnTrigger data={Data.warning?.at?.(0)} /> : null}
+
          {withChild && menuOpen && (
             <StyledSub active={isActive ? isActive?.toString() : ''} height={subMenuHeight}>
                <div className="collapse">
-                  <SubMenu data={Data} subHeight={subHeight} />
+                  <SubMenu data={Data} subHeight={subHeight} heightAddition={heightAddition} />
                </div>
             </StyledSub>
          )}
@@ -200,6 +205,7 @@ const StyledSub = styled.div`
 `;
 
 const StyledMenu = styled.div`
+   position: relative;
    padding: 4px;
    border-radius: ${(props) => props.theme.halfBorderRadius};
    background-color: ${(props) => (props.isactive ? props.theme.bgHover : ``)};

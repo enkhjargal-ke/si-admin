@@ -16,7 +16,7 @@ import { LuListFilter } from 'react-icons/lu';
 import { DialogHeader } from 'components/custom/Dialog';
 import { AiOutlineClose } from 'react-icons/ai';
 
-const OrderIndex = ({ name }) => {
+const OrderIndex = (props) => {
    const navigate = useNavigate();
    const selectRef = useRef();
    const [search, setSearch] = useCustomSearchParams({});
@@ -48,7 +48,7 @@ const OrderIndex = ({ name }) => {
    return (
       <StyledOrder active={filterShow ? `400` : `0`}>
          <div className="right">
-            <Header title={name} />
+            <Header headerAsset={props?.headerAsset} title={props.name} />
             {Object.keys(search)?.length === 0 && data.length === 0 && !isLoading && !statusLoading ? (
                <EmptyState title="Захиалга байхгүй байна" />
             ) : (

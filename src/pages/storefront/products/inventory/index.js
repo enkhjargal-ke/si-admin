@@ -19,7 +19,7 @@ const inventoryFetchBody = {
    url: 'inventory',
 };
 
-const Inventory = ({ name }) => {
+const Inventory = (props) => {
    const { storeid } = useParams();
    const navigate = useNavigate();
    const [accordion, setAccordion] = useState(``);
@@ -52,7 +52,7 @@ const Inventory = ({ name }) => {
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
       <>
-         <Header title={name} />
+         <Header headerAsset={props?.headerAsset} title={props.name} />
          {/* isLoading ? (
             <Skeleton range={8} height="45px" styles="margin-bottom:4px;" />
          ) : */}

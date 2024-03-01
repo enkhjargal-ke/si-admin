@@ -13,7 +13,7 @@ import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { AiOutlineMail } from 'react-icons/ai';
 import { GiSmartphone } from 'react-icons/gi';
 import { LiaStoreSolid } from 'react-icons/lia';
-const Staff = ({ name }) => {
+const Staff = (props) => {
    const navigate = useNavigate();
    const {
       data = [],
@@ -29,9 +29,9 @@ const Staff = ({ name }) => {
    });
    return (
       <StyledContainer>
-         <Header title={name} onClick={() => navigate('new')} btntext={name + ' нэмэх'} />
+         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext={props.name + ' нэмэх'} />
          {!isLoading && data?.length === 0 ? (
-            <EmptyState icon={<EmptySVG />} action={() => navigate('new')} title={`${name} байхгүй байна`} actionTitle={`Шинэ ${name}`} />
+            <EmptyState icon={<EmptySVG />} action={() => navigate('new')} title={`${props.name} байхгүй байна`} actionTitle={`Шинэ ${props.name}`} />
          ) : (
             <div className="card_parent">
                {isLoading ? (

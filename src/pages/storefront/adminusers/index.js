@@ -26,7 +26,7 @@ const Users = (props) => {
 
    return (
       <>
-         <Header title={props.name} onClick={() => handle(true, 'add', {})} />
+         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => handle(true, 'add', {})} />
          {/* <TableComponent isLoading={isLoading} handle={handle} data={data} TableData={Items} /> */}
          <Table loading={isLoading} action={handle} data={data} columns={ColumnDef} />
          <Dialog title="Хэрэглэгч урих" open={inviteUser.isOpen} width={650} onCancel={() => setInviteUser({ isOpen: false })}>

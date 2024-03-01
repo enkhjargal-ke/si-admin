@@ -25,7 +25,20 @@ const MainRoutes = () => {
                      <Route key={ind} path={El.path} element={<ChildWrap asset={El.chainHead ? El : undefined} />}>
                         {El.subMenu?.map((Item, ind) => {
                            if (Item.push) return;
-                           return <Route path={Item.path} key={ind} element={<Item.Component {...Item} subMenu={Item.hideSub ? El.subMenu : undefined} />} />;
+                           return (
+                              <Route
+                                 path={Item.path}
+                                 key={ind}
+                                 // element={<Item.Component headerAsset={El.hideSub ? undefined : { name: El.name, path: El.name }} {...Item} subMenu={Item.hideSub ? El.subMenu : undefined} />}
+                                 element={
+                                    <Item.Component
+                                       headerAsset={El.hideSub ? { name: El.name, path: El.path } : { name: El.name }}
+                                       {...Item}
+                                       subMenu={Item.hideSub ? El.subMenu : undefined}
+                                    />
+                                 }
+                              />
+                           );
                         })}
                      </Route>
                   ) : (

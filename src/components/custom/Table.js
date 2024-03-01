@@ -117,7 +117,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
 
    return (
       <Container hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
-         <div className={`table_container ${props.asTable?`asTable`:``}`}>
+         <div className={`table_container ${props.asTable ? `asTable` : ``}`}>
             {!props.hideHead && (
                <div className="header_parent">
                   <DebouncedInput
@@ -591,8 +591,8 @@ const Container = styled.div`
          opacity: 1;
       }
    }
-   .asTable{
-      background-color:inheret;
+   .asTable {
+      background-color: inheret;
    }
 `;
 

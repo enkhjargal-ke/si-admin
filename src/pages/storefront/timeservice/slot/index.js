@@ -56,7 +56,7 @@ const index = (props) => {
 
    return (
       <StyledContainer>
-         <Header onClick={() => navigate('new')} title={props.name} />
+         <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} />
          <div className="body-wrapper">
             {/* {data?.length === 0 ? (
                <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />

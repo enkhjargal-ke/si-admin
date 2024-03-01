@@ -10,6 +10,7 @@ import ConnectList from './connect/ConnectList';
 
 const StatusPath = () => {
    const [viewType, setViewType] = useState('flow');
+
    const { data: publicStatus = [] } = useQuery({
       queryKey: [qKey.publicstatus],
       queryFn: () => request({ mainUrl: window.urls.order, url: 'status' }),
@@ -44,9 +45,10 @@ const StatusPath = () => {
 export default StatusPath;
 
 const StyledStatusPath = styled.div`
-   height: 98dvh;
+   height: 95dvh;
    width: 100%;
-   padding: 25px 0px;
+   padding: 15px 0px;
+   // padding-bottom: 25px;
    display: grid;
    grid-template-columns: 1fr ${(props) => props.theme.leftMenuWidth}px;
    grid-gap: 30px;
@@ -71,21 +73,21 @@ const StyledStatusPath = styled.div`
    .active_flow {
       .flow {
          transform: translateX(0%);
-         opacity:1;
+         opacity: 1;
       }
       .list {
          transform: translateX(-100%);
-         opacity:0;
+         opacity: 0;
       }
    }
    .active_list {
       .flow {
          transform: translateX(100%);
-         opacity:0;
+         opacity: 0;
       }
       .list {
          transform: translateX(0%);
-         opacity:1;
+         opacity: 1;
       }
    }
 `;

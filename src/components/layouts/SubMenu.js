@@ -6,7 +6,7 @@ import { useParams, NavLink, useLocation } from 'react-router-dom';
 import { Design } from 'components/svgs/menu';
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
-const SubLeftMenu = ({ data, subHeight }) => {
+const SubLeftMenu = ({ data, subHeight, heightAddition, menuOpen }) => {
    const { pathname } = useLocation();
    const { storeid, typeid } = useParams();
    const [ aIndex, setAIndex ] = useState(0)
@@ -14,7 +14,8 @@ const SubLeftMenu = ({ data, subHeight }) => {
    const props = { setAIndex, aIndex, pathname, storeid, typeid }
    
    return (
-      <Container subheight={subHeight}>
+      <Container subheight={subHeight} heightAddition={heightAddition??''}>
+         {menuOpen === false && <div className='main_title'>{data.name}</div>}
          <ul className="sub_parent">
             {data.subMenu?.map((El, ind) => {
                return <SubMenu parentPath={data.path} Data={El} key={ind} index={ind} {...props} />;
@@ -74,6 +75,13 @@ const Container = styled.nav`
    display: flex;
    flex-direction: column;
    justify-content: space-between;
+   .main_title{
+      line-height:${props=>props.heightAddition}px;
+      font-size: ${(props) => props.theme.fs2};
+      color: ${(props) => props.theme.textColor};
+      font-weight: ${(props) => props.theme.fontSemiBold};
+      padding-bottom:3px;
+   }
    .sub_parent {
       display: flex;
       flex-direction: column;
