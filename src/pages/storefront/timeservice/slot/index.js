@@ -57,7 +57,8 @@ const index = (props) => {
 
    return (
       <StyledContainer>
-         <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} />
+         <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
+
          <div className="body-wrapper">
             <WrapperBox padding="0px" className="wrapper">
                <div className="left_side">
