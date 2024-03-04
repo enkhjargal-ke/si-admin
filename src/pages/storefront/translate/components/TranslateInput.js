@@ -112,7 +112,7 @@ export const TextInput = ({ active, value, onChange, ...props }) => {
    if (!active) {
       return <StyledPlaceValue />;
    }
-
+   
    return (
       <StyledTextArea
          ref={inpref}
