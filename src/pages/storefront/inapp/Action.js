@@ -26,7 +26,7 @@ const Action = ({ selected, handle }) => {
    const { mutate, isLoading: submitLoad } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl: window.urls.notification,
+            mainUrl: window.urls.inapp,
             url: `inapp/${selected.data.id ?? ''}`,
             body: body,
             method: actionTypes[selected.type].method,

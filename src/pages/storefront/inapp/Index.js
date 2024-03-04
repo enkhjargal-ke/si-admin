@@ -13,7 +13,7 @@ const Index = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
    const { data, isLoading } = useQuery({
       queryKey: ['inapp'],
-      queryFn: () => request({ mainUrl: window.urls.notification, url: 'inapp' }),
+      queryFn: () => request({ mainUrl: window.urls.inapp, url: 'inapp' }),
    });
 
    function handle(isOpen, type, data) {

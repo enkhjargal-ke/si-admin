@@ -15,12 +15,13 @@ window.urls = {
    builder: process.env.REACT_APP_URL_BUILDER,
    web: process.env.REACT_APP_URL_CONFIG,
    auth: process.env.REACT_APP_URL_AUTH,
-   notification: process.env.REACT_APP_URL_NOTIFICATION,
+   inapp: process.env.REACT_APP_URL_INAPP,
    mainservice: process.env.REACT_APP_URL_CONTENT,
    product: process.env.REACT_APP_URL_PRODUCT,
    userservice: process.env.REACT_APP_URL_USERSERVICE,
    order: process.env.REACT_APP_URL_ORDER,
    payment: process.env.REACT_APP_URL_PAYMENT,
+   notification: process.env.REACT_APP_URL_NOTIFICATION
 };
 
 export const queryClient = new QueryClient({
