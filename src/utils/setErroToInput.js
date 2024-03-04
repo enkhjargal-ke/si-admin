@@ -38,6 +38,13 @@ export const olyMnText = {
    },
 };
 
+export const ExceptMN = {
+   pattern: {
+      value: /^[a-zA-Z0-9\n!@#$%^&*()_+={}[\]:;"'<>,.?/|~` ]*$/,
+      message: 'Агуулга зөвхөн латин үсэг, тоо, таслал, цифр, нэмэлт тэмдэгт агуулж болно',
+   },
+};
+
 export const validEmail = {
    pattern: {
       value: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/,

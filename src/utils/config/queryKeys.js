@@ -30,6 +30,13 @@ export const qKey = Object.freeze({
    appointment: 'appointment',
    localStatusPath: 'local-status-path',
    adminconfig: 'adminconfig',
+   notification:'notification',
+
+   email_credential:'emailcredential',
+   sms_credential:'smscredential',
+
+   email_template:'emailtemplate',
+   sms_template:'smstemplate',
 
    methodlist:'method/list',
    credential:'credential'

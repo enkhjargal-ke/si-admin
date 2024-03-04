@@ -66,7 +66,7 @@ export const HeadTitle = styled.div`
    align-items: center;
    gap: 20px;
    padding-top: ${props=>props.headerAsset?`12px`:`30px`};
-   padding-bottom: 35px;
+   padding-bottom: 30px;
    transition: all 0.3s ease;
    .addition {
       display: flex;

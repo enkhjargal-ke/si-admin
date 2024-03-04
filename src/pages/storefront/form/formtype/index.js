@@ -293,7 +293,7 @@ const Forms = () => {
                                     </div>
                                  </div>
 
-                                 <div className="content_body">
+                                 <div className="content_parent">
                                     {findedCol.group === 'select' ? (
                                        <StyledSelectBody>
                                           {item.choice.map((el, ind) => {
@@ -529,7 +529,7 @@ const Container = styled.div`
                   color: #d93025;
                }
             }
-            .content_body {
+            .content_parent {
                padding: 15px 0px;
             }
             .content_footer {

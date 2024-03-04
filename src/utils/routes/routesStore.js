@@ -1,6 +1,6 @@
 import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
-import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder } from 'components/svgs/menu';
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
@@ -54,8 +54,11 @@ const Payment = React.lazy(() => import('pages/storefront/payment'));
 const Inventory = React.lazy(() => import('pages/storefront/products/inventory'));
 const SettingsPage = React.lazy(() => import('pages/storefront/settings'));
 
+const Notification = React.lazy(() => import('pages/storefront/notification/config'));
+const Template = React.lazy(() => import('pages/storefront/notification/template'));
+
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi';
-const group = { admin: 'Админ', website: 'Вэбсайт', storefront: 'Дэлгүүр' };
+const group = { admin: 'Админ', website: 'Вэбсайт', storefront: 'Дэлгүүр', notification:'Мэдэгдэл' };
 
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -208,6 +211,23 @@ export default [
             description: 'Дэлгүүр дээр бүх төрлийн боломжит төлбөрийн холболтыг тохируулах',
             Component: Payment,
             group: group.storefront,
+         },
+
+         {
+            name: 'Мэдэгдлийн тохиргоо',
+            path: 'notifconfig',
+            icon: <Notif />,
+            description: 'Мессеж болон Е-мэйл - тохиргоог тохируулах',
+            Component: Notification,
+            group: group.notification,
+         },
+         {
+            name: 'Мэдэгдлийн загвар',
+            path: 'notiftemplate',
+            icon: <EditNotif />,
+            description: 'Мессеж болон Е-мэйл - загвах нэмэх болон хасах',
+            Component: Template,
+            group: group.notification,
          },
 
          { name: '#', path: 'translate/:translateid', Component: TranslateDetail },
