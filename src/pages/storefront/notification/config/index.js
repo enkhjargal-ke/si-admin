@@ -3,6 +3,8 @@ import Header from 'components/layouts/Header';
 import { Tabs } from 'components/custom';
 import EmailConfig from './EmailConfig';
 import MessageConfig from './MessageConfig';
+import { TiMessages } from 'react-icons/ti';
+import { VscMail } from "react-icons/vsc";
 
 const Notification = (props) => {
    const [current, setCurrent] = useState('email'); //mainconfig
@@ -18,13 +20,15 @@ const Notification = (props) => {
 
 export default Notification;
 
-const items = [
+export const items = [
    {
       label: 'E-мэйл',
       key: 'email',
+      icon: <VscMail />,
    },
    {
       label: 'Мессеж',
       key: 'message',
+      icon: <TiMessages />,
    },
 ];

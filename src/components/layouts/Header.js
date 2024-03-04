@@ -56,7 +56,7 @@ export default Header;
 
 const StyledRoute = styled.div`
    .custom_header{
-      padding:10px 0px 6px 0px;
+      padding:14px 0px 6px 0px;
    }
 `;
 

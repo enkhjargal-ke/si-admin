@@ -3,9 +3,9 @@ import * as Tooltip from '@radix-ui/react-tooltip';
 import styled, { keyframes } from 'styled-components';
 import { TooltipIcon } from 'components/svgs/menu';
 
-const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentStyle = '' }) => {
+const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentStyle = '', width }) => {
    return (
-      <TooltipComponent sideOffset={sideOffset ?? 5} side={side ?? 'top'} align="center" content={content ?? ''} contentstyle={contentStyle}>
+      <TooltipComponent sideOffset={sideOffset ?? 5} side={side ?? 'top'} align="center" content={content ?? ''} contentstyle={contentStyle} width={width}>
          <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
             {children ?? <TooltipIcon />}
          </StyledTrigger>
@@ -97,7 +97,8 @@ from {
 const TooltipContent = styled(Tooltip.Content)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
    padding: 12px 24px;
-   max-width: ${(props) => props.width ?? `220px`};
+   /* max-width: ${(props) => props.width ?? `220px`}; */
+   ${props=>props.width ?`max-width:${props.width};`: `max-width:220px;`}
    ${props=>props.width ?`width:${props.width};`: ``}
    line-height: 1.65;
    color: #fff;

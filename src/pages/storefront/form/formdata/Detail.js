@@ -12,7 +12,7 @@ const Detail = ({ selected, formData }) => {
                   <div className="title">
                      {item.label} {item.required && <span className="req">*</span>}
                   </div>
-                  <div className="content_body">
+                  <div className="content_parent">
                      {selectTypes.includes(item.type) ? (
                         <div className="select_body">
                            {item.choice.map((el, index) => {
@@ -53,7 +53,7 @@ const Container = styled.div`
    flex-direction: column;
    gap: 15px;
    .detail_card {
-      .content_body {
+      .content_parent {
          .text_type {
             padding: 12px 0px;
             border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
