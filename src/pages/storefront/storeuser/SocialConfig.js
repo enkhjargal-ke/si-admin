@@ -47,12 +47,15 @@ const SocialConfig = () => {
 
    const { mutate, isLoading } = useMutation({
       mutationKey: [qKey.adminconfig, storeid],
-      mutationFn: (body) =>
-         request({ mainUrl: window.urls.userservice, body: body, method: 'post', url: 'admin/config', successAlert: true }),
+      mutationFn: (body) => request({ mainUrl: window.urls.userservice, body: body, method: 'post', url: 'admin/config', successAlert: true }),
       onSuccess: () => refetch(),
    });
 
    const onSubmit = (data) => {
+      const dField = type === 'facebook' ? `google` : `facebook`;
+      delete data?.[`${dField}_callback`];
+      delete data?.[`${dField}_client_id`];
+      delete data?.[`${dField}_secret`];
       mutate(data);
    };
 
@@ -67,22 +70,12 @@ const SocialConfig = () => {
                   </>
                ) : type === 'facebook' ? (
                   <>
-                     <TextInput
-                        control={control}
-                        rules={{ required: 'facebook_client_id' }}
-                        name="facebook_client_id"
-                        label="facebook client id"
-                     />
+                     <TextInput control={control} rules={{ required: 'facebook_client_id' }} name="facebook_client_id" label="facebook client id" />
                      <TextInput control={control} rules={{ required: 'facebook_secret' }} name="facebook_secret" label="facebook secret" />
                   </>
                ) : (
                   <>
-                     <TextInput
-                        control={control}
-                        rules={{ required: 'google_client_id' }}
-                        name="google_client_id"
-                        label="google client id"
-                     />
+                     <TextInput control={control} rules={{ required: 'google_client_id' }} name="google_client_id" label="google client id" />
                      <TextInput control={control} rules={{ required: 'google_secret' }} name="google_secret" label="google secret" />
                   </>
                )}
@@ -98,12 +91,9 @@ const SocialConfig = () => {
             <div className="title">Тохиргоо хийх заавар</div>
             {!instLoad && (
                <div
-                  className='section_item'
+                  className="section_item"
                   dangerouslySetInnerHTML={{
-                     __html:
-                        data?.find((item) =>
-                           type === 'facebook' ? item.key === 'facebook_instruction' : item.key === 'google_instruction'
-                        )?.value ?? '',
+                     __html: data?.find((item) => (type === 'facebook' ? item.key === 'facebook_instruction' : item.key === 'google_instruction'))?.value ?? '',
                   }}
                />
             )}
@@ -117,8 +107,8 @@ export default SocialConfig;
 const StyledConfig = styled(WrapperBox)`
    .section {
       padding: 20px 0px;
-      .section_item{
-         padding:15px 100px;
+      .section_item {
+         padding: 15px 100px;
       }
       .title {
          margin-bottom: 15px;
@@ -145,6 +135,7 @@ const StyledConfig = styled(WrapperBox)`
 
 import { BsFacebook } from 'react-icons/bs';
 import { FcGoogle } from 'react-icons/fc';
+
 const items = [
    {
       label: 'Facebook',

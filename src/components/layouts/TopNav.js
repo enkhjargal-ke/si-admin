@@ -11,6 +11,7 @@ import UserPopUp from './components/UserPopup';
 import { IoIosArrowDown } from 'react-icons/io';
 // import { Notification } from 'components/svgs';
 import NameLetter from './components/NameLetter';
+import UseVersion from 'utils/UseVersions';
 
 const TopNav = () => {
    const navigate = useNavigate();
@@ -25,6 +26,7 @@ const TopNav = () => {
          <div className="sector left">
             {/* <img /> */}
             <div className="logo_parent" onClick={() => navigate('/')}>
+               <UseVersion />
                <img src="/img/siro.svg" />
             </div>
 
@@ -154,8 +156,9 @@ const StyledTopNav = styled.div`
    }
    .left {
       .logo_parent {
+         position: relative;
          cursor: pointer;
-         padding-right: 24px;
+         margin-right: 24px;
          img {
             width: 100%;
             height: auto;
