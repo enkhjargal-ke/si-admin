@@ -376,7 +376,8 @@ const Container = styled.nav`
          .closed {
             justify-content: center !important;
             padding: 6px 2px !important;
-            .custom_button {
+            .custom_button {import useVersion from '../../utils/useVersion';
+
                padding-right: 5px;
                padding-left: 5px;
             }

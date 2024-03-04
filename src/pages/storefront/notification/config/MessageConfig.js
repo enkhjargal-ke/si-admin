@@ -23,7 +23,7 @@ export default function SMSConfigList() {
    const { data = [], isLoading } = useQuery({ queryKey: [qKey.sms_credential], queryFn: () => request({ mainUrl: window.urls.notification, url: 'sms-credential' }) });
 
    return (
-      <StyledList>
+      <>
          <Table
             action={(cond, type, data) => setSelected({ isOpen: cond, type: type, data: data })}
             isScroll
@@ -40,11 +40,9 @@ export default function SMSConfigList() {
          <Dialog title="Е-мэйл тохиргоо" width={600} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <SMSConfig selected={selected} setSelected={setSelected} />
          </Dialog>
-      </StyledList>
+      </>
    );
 }
-
-const StyledList = styled.div``;
 
 const SMSConfig = ({ selected, setSelected }) => {
    const { control, handleSubmit, reset } = useForm({ mode: 'onChange', defaultValues: initial });

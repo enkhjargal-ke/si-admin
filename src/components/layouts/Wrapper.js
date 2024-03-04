@@ -76,7 +76,7 @@ const Wrapper = ({ data }) => {
                   <Suspense fallback={<LoadWithSkeleton type="withlefttmenu" load={true} />}>
                      {storeid && <LeftMenu menuData={data} />}
                      <div className={`main_sector`}>
-                        <div className="content_body">
+                        <div className="content_body__main">
                            <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
                               {/* <Outlet context={{  setHideMenu: setFullpage }} /> */}
                               <Outlet />
@@ -119,7 +119,7 @@ const AppWrapperStyle = styled.div`
             #section1 {
                scroll-margin-top: 100px;
             }
-            .content_body {
+            .content_body__main {
                max-width: ${(props) => (props.storeid ? `1348px` : `100%`)};
                min-width: 1048px;
                margin: 0 auto;
