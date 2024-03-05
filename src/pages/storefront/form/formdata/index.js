@@ -85,6 +85,7 @@ const Container = styled.div`
       align-items: center;
       width: 100%;
       max-width: ${width}px;
+      width: ${width}px;
       gap: 15px;
       transition: all 0.3s ease;
       .card_parent {

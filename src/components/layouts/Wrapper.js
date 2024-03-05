@@ -11,19 +11,21 @@ import { LoadWithSkeleton } from 'components/custom';
 import styled from 'styled-components';
 import { useQuery } from '@tanstack/react-query';
 import request from 'utils/request';
+import NotificiationContent from 'components/NotificiationContent';
+import { qKey } from 'utils/config/queryKeys';
 
 const Wrapper = ({ data }) => {
    const { setWarnAssets } = useWarning();
    // const { isFrame } = useFrame();
    const { storeid, translateid } = useParams();
    const { menuOpen, setMainPadding, mainPadding } = useTheme();
-   const [, setCookie, removeCookie] = useCookies(['webid', 'defaultLang']);
+   const [cookie, setCookie, removeCookie] = useCookies(['webid', 'defaultLang']);
    const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid });
 
    useQuery({
-      queryKey: ['config', storeid],
-      enabled: !!storeid,
-      queryFn: () => request({ mainUrl: window.urls.order, url: `config/${storeid}`, fullResponse: true }),
+      queryKey: [qKey.orderconfig, cookie.webid],
+      enabled: 'undefined' !== typeof cookie.webid,
+      queryFn: () => request({ mainUrl: window.urls.order, url: `config/${cookie.webid}`, fullResponse: true }),
       onSuccess: (resdata) => {
          if (resdata?.data) {
             setWarnAssets({ key: 'orderconfig', isActive: false });
@@ -31,6 +33,19 @@ const Wrapper = ({ data }) => {
          }
          //end data ireegui bol warning ogj baigaa
          setWarnAssets({ key: 'orderconfig', isActive: true });
+      },
+   });
+
+   useQuery({
+      queryKey: [qKey.credential, cookie.webid],
+      enabled: 'undefined' !== typeof cookie.webid,
+      queryFn: () => request({ url: `credential/list/web_id`, mainUrl: window.urls.payment }),
+      onSuccess: (resdata) => {
+         if (resdata.length > 0) {
+            setWarnAssets({ key: 'payment', isActive: false });
+            return;
+         }
+         setWarnAssets({ key: 'payment', isActive: true });
       },
    });
 
@@ -57,6 +72,9 @@ const Wrapper = ({ data }) => {
       } else {
          removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
          removeCookie('defaultLang', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
+
+         // clear zustand state
+         setWarnAssets({ key: 'orderconfig', isActive: false });
       }
    }, [storeid]);
 
@@ -76,6 +94,7 @@ const Wrapper = ({ data }) => {
                   <Suspense fallback={<LoadWithSkeleton type="withlefttmenu" load={true} />}>
                      {storeid && <LeftMenu menuData={data} />}
                      <div className={`main_sector`}>
+                        <NotificiationContent />
                         <div className="content_body__main">
                            <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
                               {/* <Outlet context={{  setHideMenu: setFullpage }} /> */}
@@ -108,7 +127,6 @@ const AppWrapperStyle = styled.div`
          .main_sector {
             position: relative;
             width: ${(props) => (props.storeid ? `calc(100dvw - ${props.menuOpen ? props.theme.leftMenuWidth : props.theme.menuHideWidth}px)` : `100%`)};
-            padding: 0px ${(props) => (props.mainPadding ? props.theme.mainPadding : 0)}px;
             max-height: 100%;
             height: 100%;
             overflow-y: auto;
@@ -120,7 +138,8 @@ const AppWrapperStyle = styled.div`
                scroll-margin-top: 100px;
             }
             .content_body__main {
-               max-width: ${(props) => (props.storeid ? `1348px` : `100%`)};
+               padding: 0px ${(props) => (props.mainPadding ? props.theme.mainPadding : 0)}px;
+               max-width: ${(props) => (props.storeid ? `1248px` : `100%`)};
                min-width: 1048px;
                margin: 0 auto;
             }

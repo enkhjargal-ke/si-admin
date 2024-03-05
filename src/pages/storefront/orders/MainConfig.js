@@ -4,20 +4,21 @@ import { useParams } from 'react-router-dom';
 import { Empty as EmptySVG } from 'components/svgs/advanced';
 import EmptyState from 'components/EmptyState';
 import { WrapperBox } from 'utils/elements/Styles';
-import { useWarning } from 'utils/hooks/useZustand';
+// import { useWarning } from 'utils/hooks/useZustand';
 import { TextInput, Button } from 'components/custom';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
 import request, { queryData, useReFetch } from 'utils/request';
 import { CommaToPrice } from '../../../utils/CellRenders';
+import { qKey } from 'utils/config/queryKeys';
 
 const initial = { delivery_price: '', delivery_price_threshold: '' };
 
 const MainConfig = (props) => {
    const [success, setSuccess] = useState(false);
    const { storeid } = useParams();
-   const data = queryData('config', storeid);
+   const data = queryData(qKey.orderconfig, storeid);
 
    const {
       control,
@@ -25,7 +26,7 @@ const MainConfig = (props) => {
       reset,
       formState: { isDirty },
    } = useForm({ defaultValues: initial });
-   const { setWarnAssets } = useWarning();
+   // const { setWarnAssets } = useWarning();
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -39,8 +40,8 @@ const MainConfig = (props) => {
          }),
       onSuccess: (resdata) => {
          // setOrderConfig({ data: resdata.data, isCreated: true });
-         useReFetch('config', storeid);
-         setWarnAssets({ key: 'orderconfig', isActive: false });
+         useReFetch(qKey.orderconfig, storeid);
+         // setWarnAssets({ key: 'orderconfig', isActive: false });
          reset(resdata.data);
       },
    });
@@ -59,7 +60,7 @@ const MainConfig = (props) => {
       });
    }
 
-   const propsValue = !data.data && !success ? { btntext: `${props.name} оруулах`, onClick: () => setSuccess(true) } : {};
+   const propsValue = !data?.data && !success ? { btntext: `${props.name} оруулах`, onClick: () => setSuccess(true) } : {};
 
    // delivery_price_threshold - 0 ued yahiig medehgui bn
    // left menu deer anhaaruulga hii
@@ -67,7 +68,7 @@ const MainConfig = (props) => {
    return (
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} {...propsValue} />
-         {!data.data && !success ? (
+         {!data?.data && !success ? (
             <EmptyState icon={<EmptySVG />} action={() => setSuccess(true)} title={`${props.name} байхгүй байна`} actionTitle={`${props.name} оруулах`} />
          ) : (
             <WrapperBox padding="25px 40px">

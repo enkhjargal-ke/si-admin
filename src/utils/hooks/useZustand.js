@@ -78,11 +78,21 @@ export const useWarning = create((set) => {
       warnAssets: [
          {
             isActive: false,
-            label: 'Тохиргоо хийгээгүй тохиолдолд захиалга авах боломжгүй. Захиалгын тохиргоог эхлээд хийх шаардлагатай, ',
+            label: 'Үнийн тохиргоо хийгээгүй тохиолдолд захиалга авах боломжгүй. Тохиргоог эхлээд хийх шаардлагатай, ',
             btntext: 'Тохиргоо',
-            // link: 'settings/orderconfig',
+            // path: 'settings/orderconfig',
             type: 'warn', // error, recommend, required
             key: 'orderconfig',
+            group: 'settings',
+         },
+
+         {
+            isActive: false,
+            label: 'Төлбөрийн тохиргоо хийгдээгүй байна',
+            btntext: 'Төлбөрийн тохиргоо',
+            // path: 'settings/orderconfig',
+            type: 'warn', // error, recommend, required
+            key: 'payment',
             group: 'settings',
          },
       ],

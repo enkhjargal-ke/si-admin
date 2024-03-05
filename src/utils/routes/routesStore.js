@@ -1,6 +1,6 @@
 import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
-import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif } from 'components/svgs/menu';
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
@@ -46,7 +46,6 @@ const StatusAction = React.lazy(() => import('pages/storefront/orders/status/Sta
 const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'));
 
 const MainConfig = React.lazy(() => import('pages/storefront/orders/MainConfig'));
-
 const Brand = React.lazy(() => import('pages/storefront/products/brand'));
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
 const StoreUserSetting = React.lazy(() => import('pages/storefront/storeuser/SettingPage'));
@@ -56,6 +55,7 @@ const SettingsPage = React.lazy(() => import('pages/storefront/settings'));
 
 const Notification = React.lazy(() => import('pages/storefront/notification/config'));
 const Template = React.lazy(() => import('pages/storefront/notification/template'));
+const TestNotif = React.lazy(() => import('pages/storefront/notification/test'));
 
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi';
 const group = { admin: 'Админ', website: 'Вэбсайт', storefront: 'Дэлгүүр', notification:'Мэдэгдэл' };
@@ -225,11 +225,18 @@ export default [
             name: 'Мэдэгдлийн загвар',
             path: 'notiftemplate',
             icon: <EditNotif />,
-            description: 'Мессеж болон Е-мэйл - загвах нэмэх болон хасах',
+            description: 'Мессеж болон Е-мэйл - загвар нэмэх болон хасах',
             Component: Template,
             group: group.notification,
          },
-
+         {
+            name: 'Мэдэгдэл шалгах',
+            path: 'notiftest',
+            icon: <MarkChat />,
+            description: 'Мессеж болон Е-мэйл - асуудалгүй ажиллаж байгаа эсэхийг шалгах',
+            Component: TestNotif,
+            group: group.notification,
+         },
          { name: '#', path: 'translate/:translateid', Component: TranslateDetail },
          // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
       ],
