@@ -119,6 +119,7 @@ const StyledEmail = styled.form`
       gap: 3rem;
    }
    .btn_par {
+      padding-top: 15px;
       display: flex;
       justify-content: flex-end;
    }

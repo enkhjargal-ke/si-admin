@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import request, { useReFetch } from 'utils/request';
+import { useParams } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { TextInput, Button, SelectInput, Dialog, Skeleton } from 'components/custom';
 import { actionTypes } from 'utils/config/enums';
@@ -10,9 +11,10 @@ import { qKey } from 'utils/config/queryKeys';
 import DeleteContent from 'components/DeleteContent';
 import { IconImage } from '.';
 import messageAlert from 'utils/MessageAlert';
-import Checksvg from 'components/custom/utils/Checksvg';
+import { TestNotify } from 'components/NotificiationContent';
 
 const Action = ({ selected, handle, available, totalMethod }) => {
+   const { storeid } = useParams();
    const [guide, setGuide] = useState(false);
    const [choose, setChoose] = useState({});
    const { handleSubmit, control, reset } = useForm();
@@ -44,7 +46,7 @@ const Action = ({ selected, handle, available, totalMethod }) => {
             successAlert: true,
          }),
       onSuccess: () => {
-         useReFetch(qKey.credential);
+         useReFetch(qKey.credential, storeid);
          useReFetch('fields');
          useReFetch(qKey.methodlist);
          handle(false, 'add');
@@ -167,8 +169,6 @@ const StyledGuide = styled.div`
    }
 `;
 
-import { SlClose } from 'react-icons/sl';
-
 export const TestAction = ({ selected }) => {
    const [addition, setAddition] = useState({ isStorePay: false, mobile_number: '' });
    const { mutate, isLoading, isSuccess } = useMutation({
@@ -226,10 +226,7 @@ export const TestAction = ({ selected }) => {
             ) : isLoading ? (
                <Skeleton height="260px" />
             ) : (
-               <div className="final_parent">
-                  {isSuccess ? <Checksvg /> : <SlClose className="close" />}
-                  <div className="final_message">{isSuccess ? `Тохиргоо амжилттай холбогдсон байна` : `Тохиргоо алдаатай байна`}</div>
-               </div>
+               <TestNotify isSuccess={isSuccess} successContent="Тохиргоо амжилттай холбогдсон байна" failedContent={'Тохиргоо амжилттай холбогдсон байна'} />
             )}
          </div>
       </StyledTest>
@@ -237,27 +234,13 @@ export const TestAction = ({ selected }) => {
 };
 
 const StyledTest = styled.div`
-   .close {
-      font-size: 96px;
-      color: ${(props) => props.theme.dangerColor};
-   }
+  
    .body_sector {
       height: 300px;
       padding: 25px;
       button {
          margin-left: auto;
          margin-top: 40px;
-      }
-      .final_parent {
-         display: flex;
-         flex-direction: column;
-         align-items: center;
-         gap: 50px;
-         .final_message {
-            text-align: center;
-            font-size: ${(props) => props.theme.fs6};
-            font-weight: ${(props) => props.theme.fontSemiBold};
-         }
       }
    }
    .header {

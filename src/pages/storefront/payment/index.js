@@ -10,6 +10,7 @@ import { IoAdd } from 'react-icons/io5';
 import { MdAddCard } from 'react-icons/md';
 import { initialAction } from 'utils/config/enums';
 import { GoShieldCheck } from 'react-icons/go';
+import { useParams } from 'react-router-dom';
 
 const tabItem = [
    { key: 'local', label: 'Өөрийн' },
@@ -17,7 +18,8 @@ const tabItem = [
 ];
 
 const Payment = (props) => {
-   const [tabKey, setTabKey] = useState('local');
+   const { storeid } = useParams();
+   const [tabKey, setTabKey] = useState('public');
    const [selectTest, setSelectTest] = useState(initialAction);
    const [selectData, setSelectData] = useState(initialAction);
    const [methods, setMethods] = useState([]);
@@ -27,7 +29,7 @@ const Payment = (props) => {
       isRefetching,
       data: Credential = [],
    } = useQuery({
-      queryKey: [qKey.credential],
+      queryKey: [qKey.credential, storeid],
       queryFn: () => request({ url: `credential/list/web_id`, mainUrl: window.urls.payment }),
       onSuccess: (resdata) => {
          if (resdata.length > 0) {
@@ -75,14 +77,7 @@ const Payment = (props) => {
                      accessorKey: 'asAction',
                      cell: ({ row }) => {
                         return (
-                           <Button
-                              onClick={() => setSelectTest({ isOpen: true, data: row.original })}
-                              type="button"
-                              variant="default"
-                              sizes="sm"
-                              width="130px"
-                              icon={<GoShieldCheck />}
-                           >
+                           <Button onClick={() => setSelectTest({ isOpen: true, data: row.original })} type="button" variant="default" sizes="sm" width="130px" icon={<GoShieldCheck />}>
                               Шалгах
                            </Button>
                         );
