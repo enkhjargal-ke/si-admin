@@ -58,10 +58,12 @@ const List = ({ setSelect, formData, isSuccess }) => {
    return (
       <div>
          <Table
+            isScroll
             loading={isLoading}
             columns={columns}
             data={ftdata?.data?.map((item) => ({ id: item._id, ...item._source, ...convertObject(item) })) ?? []}
             action={handle}
+            hideHead
             manualPagination
             pagination={pagination}
             setPagination={setPagination}

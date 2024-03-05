@@ -17,6 +17,7 @@ export const getThemeSettings = (darkMode) => {
       borderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#c1e4fe', // '#c1e4fe',
       sectionBorderColor: darkMode ? 'rgba(112, 112, 112, 0.3)' : '#dfe5eb',
       dangerColor: darkMode ? '#dc3c1e' : '#ee5951',
+      warnColor: darkMode ? '#c68f01' : '#ffb700',
 
       inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
       bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg

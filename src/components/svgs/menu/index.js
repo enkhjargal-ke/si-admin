@@ -18,3 +18,4 @@ export { ReactComponent as Storefront } from './storefront.svg';
 export { ReactComponent as TimeOrder } from './time_enja.svg';
 export { ReactComponent as Notif } from './notif.svg';
 export { ReactComponent as EditNotif } from './edit_notif.svg';
+export { ReactComponent as MarkChat } from './mark_chat.svg';
