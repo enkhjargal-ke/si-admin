@@ -1,6 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button, Checkbox, Dialog, Table } from 'components/custom';
-import DeleteContent from 'components/DeleteContent';
 import Header from 'components/layouts/Header';
 import { addMinutes, format } from 'date-fns';
 import React, { useState } from 'react';
@@ -12,6 +11,8 @@ import request, { useReFetch } from 'utils/request';
 import { getDayName } from '../workschedule';
 import Filters from '../calendar/components/Filters';
 import { WrapperBox } from 'utils/elements/Styles';
+import { MdEdit } from 'react-icons/md';
+import Edit from './Edit';
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
 const index = (props) => {
@@ -37,7 +38,7 @@ const index = (props) => {
          setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
       },
    });
-   const { mutate, isLoading: updateLoad } = useMutation({
+   const { mutate } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
@@ -47,14 +48,18 @@ const index = (props) => {
          }),
       onSuccess: () => {
          useReFetch(`${qKey.slot}/${bookingLimitType}/list`);
-         // useReFetch(`${qKey.slot}/unlimited/list`);
          // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false });
          // setPagination({ pageSize: resdata.meta?.page_size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.total });
          setRowSelection({});
       },
    });
-
+   const rowAction = (isOpen, type, data) => {
+      setSelectData({ isOpen, type: type ?? 'edit', data: data ?? {} });
+   };
+   const handle = (data) => {
+      mutate({ data, method: 'put', url: `slot/${selectData?.data?.service_data?.booking_limit_type}/${selectData?.data.id}` });
+   };
    return (
       <StyledContainer>
          <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
@@ -75,8 +80,7 @@ const index = (props) => {
                      data={data?.map((item) => ({
                         id: item?._id,
                         ...item?._source,
-                        // action: action,
-                        // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
+                        rowAction: rowAction,
                      }))}
                      setRowSelection={setRowSelection}
                      rowSelection={rowSelection}
@@ -106,7 +110,6 @@ const index = (props) => {
                            <Button
                               sizes="sm"
                               variant="secondary"
-                              // icon={<Storage />}
                               className="v2"
                               onClick={() => {
                                  mutate({
@@ -125,19 +128,11 @@ const index = (props) => {
                         </div>
                      }
                   />
-                  {/* <Services onChange={setService} serviceId={service?.id} /> */}
                </div>
             </WrapperBox>
-            {/* {data?.length === 0 ? (
-               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
-            ) : ( */}
          </div>
-         <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
-            <DeleteContent
-               handle={() => mutate({ id: selectData?.data.id, type: selectData?.data?.service_data?.booking_limit_type ?? 'limited' })}
-               modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
-               isLoading={updateLoad}
-            />
+         <Dialog title={selectData?.data?.service_data?.name} open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
+            <Edit selected={selectData} setSelect={setSelectData} handle={handle} />
          </Dialog>
       </StyledContainer>
    );
@@ -249,28 +244,46 @@ const columnDef = [
    },
    {
       header: 'Үлдсэн захиалгийн тоо',
-      accessorKey: 'action',
+      accessorKey: 'available_slot',
       cell: ({ row }) => {
          return <>{row.original?.available_slot} </>;
       },
    },
-   // {
-   //    header: '',
-   //    accessorKey: 'action',
-   //    size: 70,
-   //    // maxSize: 130,
-   //    cell: ({ row }) => (
-   //       <Actionstyle>
-   //          <div onClick={() => row.original?.action?.(true, 'edit', row.original)} className="action">
-   //             <MdEdit />
-   //          </div>
-   //          {/* <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
-   //             <MdDelete />
-   //          </div> */}
-   //       </Actionstyle>
-   //    ),
-   // },
+   {
+      header: '',
+      accessorKey: 'action',
+      size: 50,
+      cell: ({ row }) => (
+         <Actionstyle>
+            <div onClick={() => row.original?.rowAction?.(true, 'edit', row.original)} className="action">
+               <MdEdit />
+            </div>
+         </Actionstyle>
+      ),
+   },
 ];
+const Actionstyle = styled.div`
+   display: flex;
+   width: 100%;
+   align-items: center;
+   justify-content: center;
+   gap: 6.5px;
+   .action {
+      cursor: pointer;
+      svg {
+         transition: all 0.2s ease;
+         color: ${(props) => props.theme.lightTextColor};
+         font-size: 16px;
+      }
+      &:hover {
+         svg {
+            transform: scale(1.4);
+            color: ${(props) => props.theme.mainColor};
+         }
+      }
+   }
+`;
+
 const StyledContainer = styled.div`
    .body-wrapper {
       display: flex;
