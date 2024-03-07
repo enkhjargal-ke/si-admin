@@ -41,9 +41,9 @@ const OrderIndex = (props) => {
          }),
    });
 
-   const tableAction = (_, __, rowData) =>{
-      navigate(rowData.id)
-   }
+   const tableAction = (_, __, rowData) => {
+      navigate(rowData.id);
+   };
 
    return (
       <StyledOrder active={filterShow ? `400` : `0`}>
@@ -53,6 +53,7 @@ const OrderIndex = (props) => {
                <EmptyState title="Захиалга байхгүй байна" />
             ) : (
                <Table
+                  isScroll
                   action={tableAction}
                   additionalBtn={(rowdata) => {
                      return (
@@ -63,17 +64,9 @@ const OrderIndex = (props) => {
                   }}
                   hideAction
                   headAction={
-                     <Button
-                        onClick={() => setFilterShow((prev) => !prev)}
-                        sizes="sm"
-                        variant="secondary"
-                        fullradius
-                        icon={<LuListFilter />}
-                     >
+                     <Button onClick={() => setFilterShow((prev) => !prev)} sizes="sm" variant="secondary" fullradius icon={<LuListFilter />}>
                         Шүүх
-                        {Object.keys(search)?.length === 0 ? null : (
-                           <StyledCount className="count">{Object.keys(search)?.length}</StyledCount>
-                        )}
+                        {Object.keys(search)?.length === 0 ? null : <StyledCount className="count">{Object.keys(search)?.length}</StyledCount>}
                      </Button>
                   }
                   loading={isLoading || statusLoading}
@@ -82,9 +75,7 @@ const OrderIndex = (props) => {
                         header: 'Төлөв',
                         accessorKey: 'status',
                         cell: ({ getValue }) => {
-                           return (
-                              <TagActive>{StatusData.find((item) => item.status_key === getValue())?.status_name ?? 'Алдаатай!'}</TagActive>
-                           );
+                           return <TagActive>{StatusData.find((item) => item.status_key === getValue())?.status_name ?? 'Алдаатай!'}</TagActive>;
                         },
                      },
                      ...columnDef,
@@ -131,17 +122,10 @@ const OrderIndex = (props) => {
                   sizes="md"
                   radiusfull={false}
                /> */}
-
             </div>
             <div className={`footer ${Object.keys(search)?.length > 0 ? `footer_active` : ``}`}>
                {Object.keys(search)?.length} - шүүлт хийгдсэн
-               <Button
-                  disabled={Object.keys(search)?.length === 0}
-                  onClick={() => (setSearch({}), selectRef.current.clearValue())}
-                  variant="default"
-                  fullradius
-                  sizes="sm"
-               >
+               <Button disabled={Object.keys(search)?.length === 0} onClick={() => (setSearch({}), selectRef.current.clearValue())} variant="default" fullradius sizes="sm">
                   Цэвэрлэх
                </Button>
             </div>
@@ -167,11 +151,11 @@ const StyledFilter = styled.div`
    height: 100dvh;
    overflow: hidden;
    position: sticky;
-   z-index:3;
+   z-index: 3;
    top: 0;
    right: 0;
    background-color: ${(props) => props.theme.boxBackground};
-   transform: translateX(${(props) => `${props.theme.mainPadding}`}px);
+   /* transform: translateX(${(props) => `${props.active ? 0 : props.theme.mainPadding}`}px); */
    box-shadow: 0 3px 24px 0 rgba(22, 45, 61, 0.18), 0 8px 8px 0 rgba(22, 45, 61, 0.12);
    .filter_body {
       height: calc(100dvh - 47px - 47px);
