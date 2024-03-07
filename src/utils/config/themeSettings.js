@@ -239,6 +239,17 @@ export const GlobalStyles = createGlobalStyle`
         max-width:1200px;
         width:100%;
     }
+    .sticky_footer{
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      background-color: ${(props) => props.theme.boxBackground};
+      border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      padding: 25px 0px;
+    }
 
     [data-scrollable]{
         &::-webkit-scrollbar {

@@ -16,6 +16,7 @@ import { Select, TextInput } from 'components/custom';
 import { IoSearchOutline } from 'react-icons/io5';
 import { SlPencil } from 'react-icons/sl';
 import { GoTrash } from 'react-icons/go';
+import { TooltipComponent } from 'components/custom'; 
 
 // interface ReactTableProps<TData, TValue> {
 //    data: TData[]
@@ -206,7 +207,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                                        }}
                                     >
                                        {header.isPlaceholder ? null : (
-                                          <>
+                                          <TooltipComponent sideOffset={10} content={header.column.columnDef.header}>
                                              <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
                                                 {flexRender(header.column.columnDef.header, header.getContext())}
                                                 <div className="sort_svg">
@@ -217,7 +218,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                                                    }[header.column.getIsSorted()] ?? null}
                                                 </div>
                                              </div>
-                                          </>
+                                          </TooltipComponent>
                                        )}
                                        {/* {header.column.getCanResize() && (
                                  <div

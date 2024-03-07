@@ -1,24 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Table, Checkbox, TextInput, Switch } from 'components/custom';
+import { Table, Checkbox, Dialog, Button } from 'components/custom';
 // import { initialAction } from 'utils/config/enums';
 import { CardTitle } from '../ProductAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
-import { CommaPrice, CommaToPrice } from 'utils/CellRenders';
+import { CommaPrice } from 'utils/CellRenders';
+import VariantsAction from './VariantsAction';
+import { SlPencil } from 'react-icons/sl';
 
-export default function Variants({ setValue, data, skipKeys = [] }) {
-   // const [select, setSelect] = useState(initialAction);
+export default function Variants(props) {
+   const [isOpen, setIsOpen] = useState(false);
 
-   const rowAction = (name, condition, rowIndex) => {
-      if (name === 'isDefault' && condition) {
-         const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : { ...item, [name]: false }));
-         setValue('variants', newOne);
-         return;
-      }
+   // const rowAction = (name, condition, rowIndex) => {
+   //    if (name === 'isDefault' && condition) {
+   //       const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : { ...item, [name]: false }));
+   //       setValue('variants', newOne);
+   //       return;
+   //    }
 
-      const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition} : item));
-      setValue('variants', newOne);
-   };
+   //    const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition} : item));
+   //    setValue('variants', newOne);
+   // };
 
    // const rowClick = () => {
    //    setSelect({ isOpen: true });
@@ -27,68 +29,38 @@ export default function Variants({ setValue, data, skipKeys = [] }) {
    return (
       <StyledVariants>
          <div className="variant_header">
-            <CardTitle className="title">  Бүтээгдэхүүний төрөл {data?.length > 0 ? ` / ${data?.length}` : ``} </CardTitle>
-            {/* <Button onClick={() => setSelect({ isOpen: true })} variant="secondary" sizes="sm">
+            <CardTitle className="title"> Бүтээгдэхүүний төрөл {props?.data?.length > 0 ? ` / ${props.data?.length}` : ``} </CardTitle>
+            <Button onClick={() => setIsOpen(true)} variant="secondary" sizes="sm">
                Засварлах
-            </Button> */}
+            </Button>
          </div>
 
          <StyledContent className="variant_parent">
             <Table
-               editable
                hideHead
                hidePagination
-               data={data.map((el) => ({
+               hideAction
+               additionalBtn={() => {
+                  return (
+                     <div onClick={() => setIsOpen(true)} className="action">
+                        <SlPencil />
+                     </div>
+                  );
+               }}
+               action={() => setIsOpen(true)}
+               data={props.data.map((el) => ({
                   ...el,
-                  rowAction: rowAction,
                   vname: Object.keys(el.options ?? {})
                      ?.map((item) => el.options?.[item])
                      .join(' | '),
                }))}
-               columns={columnDef?.filter(item => !skipKeys.includes(item.accessorKey))}
+               columns={columnDef}
             />
-            {/* <div className="button_par">
-                  <Button onClick={() => setSelect((prev) => ({ ...prev, isOpen: false }))}> Дуусгах</Button>
-               </div> */}
          </StyledContent>
 
-         {/* <Table
-            hideHead
-            hidePagination
-            rowClick={rowClick}
-            data={data?.map((el) => ({
-               ...el,
-               vname: Object.keys(el.options)
-                  ?.map((item) => el.options[item])
-                  .join(' | '),
-            }))}
-            columns={columnDef}
-         /> */}
-         {/* <Dialog
-            title={`${data.length > 0 ? `  ${data.length} /` : ``} Бүтээгдэхүүний төрөл`}
-            width={900}
-            open={select.isOpen}
-            onCancel={(e) => setSelect({ isOpen: e })}
-         >
-            <StyledContent className="variant_parent">
-               <Table
-                  editable
-                  hideHead
-                  hidePagination
-                  data={data?.map((el) => ({
-                     ...el,
-                     rowAction: rowAction,
-                     vname: Object.keys(el.options)
-                        ?.map((item) => el.options[item])
-                        .join(' | '),
-                  }))}
-                  columns={columnDef}
-               />
-               <div className="button_par">
-                  <Button onClick={() => setSelect((prev) => ({ ...prev, isOpen: false }))}> Дуусгах</Button>
-               </div>
-            </StyledContent>
-         </Dialog> */}
+         <Dialog padding="0px" title={`${props.data.length > 0 ? `  ${props.data.length} /` : ``} Бүтээгдэхүүний төрөл`} width={1000} open={isOpen} onCancel={(e) => setIsOpen(e)}>
+            <VariantsAction {...props} setIsOpen={setIsOpen} />
+         </Dialog>
       </StyledVariants>
    );
 }
@@ -96,6 +68,9 @@ export default function Variants({ setValue, data, skipKeys = [] }) {
 // export default Variants;
 
 const StyledContent = styled.div`
+   max-height: 51.9vh;
+   overflow-y: auto;
+   overflow-x: hidden;
    .button_par {
       padding-top: 25px;
       display: flex;
@@ -124,12 +99,12 @@ const columnDef = [
    {
       header: 'Үндсэн',
       accessorKey: 'isDefault',
-      size: 60,
+      size: 80,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
+      cell: ({ getValue }) => {
          return (
             <StyledCheck>
-               <Checkbox checked={getValue()} onChange={() => (row.original?.rowAction ? row.original?.rowAction('isDefault', true, row.index) : null)} />
+               <Checkbox checked={getValue()} />
             </StyledCheck>
          );
       },
@@ -144,77 +119,30 @@ const columnDef = [
       accessorKey: 'price',
       size: 120,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
-         if (row.original?.rowAction) {
-            return (
-               <StyledPrice>
-                  <TextInput
-                     // className="custom_inp"
-                     // type="number"
-                     name="price"
-                     addonAfter="₮"
-                     isNumeric
-                     sizes="sm"
-                     onlyInp
-                     value={getValue() ?? ''}
-                     onChange={(name, value) => row.original?.rowAction(name, CommaToPrice(value), row.index)}
-                  />{' '}
-               </StyledPrice>
-            );
-         }
+      cell: ({ getValue }) => {
          return (
             <StyledPrice>
-               {' '}
                {CommaPrice(getValue())} <span className="price"> ₮</span>
             </StyledPrice>
          );
       },
    },
-   {
-      header: 'SKU code',
-      accessorKey: 'sku',
-      size: 70,
-      enableSorting: false,
-      cell: ({ row, getValue }) => {
-         if (row.original?.rowAction) {
-            return (
-               <StyledPrice>
-                  <TextInput name="sku" sizes="sm" onlyInp value={getValue() ?? ''} onChange={(name, value) => row.original?.rowAction(name, value, row.index)} />{' '}
-               </StyledPrice>
-            );
-         }
-         return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
-      },
-   },
+   // {
+   //    header: 'SKU code',
+   //    accessorKey: 'sku',
+   //    size: 70,
+   //    enableSorting: false,
+   //    cell: ({ getValue }) => {
+   //       return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
+   //    },
+   // },
    {
       header: 'Үлдэгдэл',
       accessorKey: 'stock',
       size: 70,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
-         if (row.original?.rowAction) {
-            return (
-               <StyledPrice>
-                  <TextInput type="number" name="stock" sizes="sm" onlyInp value={getValue() ?? ''} onChange={(name, value) => row.original?.rowAction(name, value, row.index)} />{' '}
-               </StyledPrice>
-            );
-         }
+      cell: ({ getValue }) => {
          return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
-      },
-   },
-   {
-      header: 'Can supply',
-      accessorKey: 'canSupply',
-      size: 70,
-      enableSorting: false,
-      cell: ({ row, getValue }) => {
-         function clickAction(condition) {
-            if (!row.original?.rowAction) return;
-
-            row.original?.rowAction('canSupply', condition, row.index);
-         }
-
-         return <Switch checked={getValue()} onChange={clickAction} />;
       },
    },
    {
@@ -222,18 +150,8 @@ const columnDef = [
       accessorKey: 'isPublished',
       size: 70,
       enableSorting: false,
-      cell: ({ row, getValue }) => {
-         function clickAction(condition) {
-            if (!row.original?.rowAction) return;
-
-            row.original?.rowAction('isPublished', condition, row.index);
-         }
-
-         return (
-            <StyledStatus is_active={getValue() ? getValue()?.toString() : ``}>
-               {getValue() ? <PiEyeLight className="active" onClick={() => clickAction(false)} /> : <PiEyeSlashLight onClick={() => clickAction(true)} />}
-            </StyledStatus>
-         );
+      cell: ({ getValue }) => {
+         return <StyledStatus is_active={getValue() ? getValue()?.toString() : ``}>{getValue() ? <PiEyeLight className="active" /> : <PiEyeSlashLight />}</StyledStatus>;
       },
    },
 ];
@@ -270,24 +188,3 @@ const StyledStatus = styled.div`
       }
    }
 `;
-
-// const data = [
-//    {
-//       variant: 'red | md | green',
-//       price: 10000,
-//       status: 'in stock',
-//       visible: 'visible',
-//    },
-//    {
-//       variant: 'red | md | green',
-//       price: 10000,
-//       status: 'in stock',
-//       visible: 'visible',
-//    },
-//    {
-//       variant: 'red | md | green',
-//       price: 10000,
-//       status: 'in stock',
-//       visible: 'visible',
-//    },
-// ]
