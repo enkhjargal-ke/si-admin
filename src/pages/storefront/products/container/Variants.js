@@ -58,7 +58,7 @@ export default function Variants(props) {
             />
          </StyledContent>
 
-         <Dialog padding="0px" title={`${props.data.length > 0 ? `  ${props.data.length} /` : ``} Бүтээгдэхүүний төрөл`} width={1000} open={isOpen} onCancel={(e) => setIsOpen(e)}>
+         <Dialog padding="0px" title={`${props.data.length > 0 ? `  ${props.data.length} /` : ``} Бүтээгдэхүүний төрөл`} width={1100} open={isOpen} onCancel={(e) => setIsOpen(e)}>
             <VariantsAction {...props} setIsOpen={setIsOpen} />
          </Dialog>
       </StyledVariants>

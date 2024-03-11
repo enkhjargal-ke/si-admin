@@ -32,7 +32,7 @@ const MediaInp = (props) => {
    };
 
    return (
-      <Container className={props.className ?? ''} bgurl={image?.url} width={props.width} aspectratio={props.aspectRatio??''}>
+      <Container className={props.className ?? ''} bgurl={image?.url} width={props.width} aspectratio={props.aspectRatio??''} size={props.size??``}>
          {props.errors && <LabelStyle witherror={true}>{props.errors.message}</LabelStyle>}
          
          {props.label && <LabelStyle className="label">{props.label}</LabelStyle>}
@@ -203,16 +203,16 @@ const Container = styled.div`
       }
    }
    .secondary {
-      padding: 10px;
+      padding: ${props=>props.size==='sm'?`3px`:`10px`};
       .icons {
-         width: 100%;
-         height: 100%;
-         font-size: 28px;
+         width: ${props=>props.size==='sm'?`26px`:`100%`};
+         height: ${props=>props.size==='sm'?`26px`:`100%`};
+         font-size: ${props=>props.size==='sm'?`17px`:`28px`};
          color: ${(props) => props.theme.mainColor};
          border: 1px dashed ${(props) => props.theme.mainColor};
          display: grid;
          place-items: center;
-         border-radius: ${(props) => props.theme.halfBorderRadius};
+         border-radius: ${props=>props.size==='sm'?`5px`:props.theme.halfBorderRadius};
       }
    }
    .image_holder {

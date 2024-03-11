@@ -1,7 +1,7 @@
-import React from 'react';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import styled, { keyframes } from 'styled-components';
 import { TooltipIcon } from 'components/svgs/menu';
+import React from 'react';
+import styled, { keyframes } from 'styled-components';
 
 const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentStyle = '', width }) => {
    return (
@@ -42,6 +42,8 @@ export const TooltipComponent = ({ content, children, rootProps = {}, ...props }
                   align={props.align ?? 'center'}
                   contentstyle={props.contentstyle ?? ''}
                   width={props.width ?? ''}
+                  padding={props.padding}
+                  borderRadius={props.borderRadius ?? ''}
                >
                   {content}
                   <TooltipArrow />
@@ -86,7 +88,7 @@ const slideLeftAndFade = keyframes`
 const slideUpAndFade = keyframes`
 from {
    opacity: 0;
-   transform: translateY(2px);
+   transform: translateY(6px);
  }
  to {
    opacity: 1;
@@ -96,10 +98,12 @@ from {
 
 const TooltipContent = styled(Tooltip.Content)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding: 12px 24px;
+   border-radius: ${(props) => props.borderRadius ?? props.theme.halfBorderRadius};
+   padding: ${(props) => props.padding ?? `12px 24px`};
+   overflow: hidden;
    /* max-width: ${(props) => props.width ?? `220px`}; */
-   ${props=>props.width ?`max-width:${props.width};`: `max-width:220px;`}
-   ${props=>props.width ?`width:${props.width};`: ``}
+   ${(props) => (props.width ? `max-width:${props.width};` : `max-width:220px;`)}
+   ${(props) => (props.width ? `width:${props.width};` : ``)}
    line-height: 1.65;
    color: #fff;
    background-color: #000624;
