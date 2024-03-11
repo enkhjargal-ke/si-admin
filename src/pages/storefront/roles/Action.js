@@ -77,7 +77,6 @@ const HandleRole = ({ handle, selected }) => {
 
    const setValues = (name, value) => {
       setValue(name, value);
-      // setValue(pernamen, pername)
    };
    // Хэрэглэгчийн эрхийн нэр - ner ni soligdohgui bn
    return (
