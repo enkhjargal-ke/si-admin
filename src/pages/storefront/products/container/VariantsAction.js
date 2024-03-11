@@ -1,10 +1,13 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Table, Checkbox, TextInput, Switch, Button } from 'components/custom';
+import { Table, Checkbox, TextInput, Switch, Button, TooltipComponent } from 'components/custom';
 // import { initialAction } from 'utils/config/enums';
+import MediaInp from 'pages/storefront/content/components/MediaInp';
 import { CardTitle } from '../ProductAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { CommaToPrice } from 'utils/CellRenders';
+import { GoTrash } from 'react-icons/go';
+import ContentImage from 'components/ImageContent';
 
 export default function Variants({ setValue, data, skipKeys = [], setIsOpen }) {
    // const [select, setSelect] = useState(initialAction);
@@ -109,7 +112,7 @@ const columnDef = [
    {
       header: 'Төрөлийн үнэ',
       accessorKey: 'price',
-      size: 120,
+      size: 100,
       enableSorting: false,
       cell: ({ row, getValue }) => {
          return (
@@ -171,9 +174,59 @@ const columnDef = [
       },
    },
    {
+      header: 'Зураг',
+      accessorKey: 'images',
+      size: 130,
+      enableSorting: false,
+      cell: ({ row, getValue }) => {
+         return (
+            <StyledImages>
+               {getValue()?.map((item, index) => {
+                  if (index > 2) return;
+                  return (
+                     <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="300px" key={index} content={<ContentImage value={item} />}>
+                        <div
+                           onClick={() =>
+                              row.original?.rowAction(
+                                 'images',
+                                 [...(getValue() ?? [])]?.filter((element) => element !== item),
+                                 row.index
+                              )
+                           }
+                           key={index}
+                           className="image_item"
+                        >
+                           <img src={item} alt="img" />
+                           <div className="ghost">
+                              <GoTrash />
+                           </div>
+                        </div>
+                     </TooltipComponent>
+                  );
+               })}
+
+               <MediaInp
+                  width="100%"
+                  size="sm"
+                  register={{ name: 'images' }}
+                  onChange={(name, data) => {
+                     if (!getValue()?.find((item) => item === data?.url)) {
+                        // onChange(name, [...getValue()??[], data?.url]);
+                        row.original?.rowAction(name, [data?.url, ...(getValue() ?? [])], row.index);
+                     }
+                  }}
+                  value={null}
+                  secondary
+                  aspectRatio="1 / 1"
+               />
+            </StyledImages>
+         );
+      },
+   },
+   {
       header: 'Харагдац',
       accessorKey: 'isPublished',
-      size: 70,
+      size: 60,
       enableSorting: false,
       cell: ({ row, getValue }) => {
          function clickAction(condition) {
@@ -211,6 +264,45 @@ const StyledStatus = styled.div`
       cursor: pointer;
       &:hover {
          opacity: 0.8;
+      }
+   }
+`;
+
+const StyledImages = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 5px;
+   .image_item {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      overflow: hidden;
+      border-radius: 50%;
+      .ghost {
+         position: absolute;
+         left: 0;
+         top: 0;
+         width: 100%;
+         height: 100%;
+         z-index: 2;
+         background-color: ${(props) => props.theme.maskBackground};
+         color: #fff;
+         display: none;
+         place-items: center;
+         cursor: pointer;
+         svg {
+            font-size: 18px;
+         }
+      }
+      &:hover {
+         .ghost {
+            display: grid;
+         }
+      }
+      img {
+         height: 100%;
+         width: 100%;
+         object-fit: cover;
       }
    }
 `;

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from 'components/layouts/Header';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import EmptyState from 'components/EmptyState';
-import { Table, Dialog, ImageHolder } from 'components/custom';
+import { Table, Dialog, ImageHolder, TooltipComponent } from 'components/custom';
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import DeleteContent from 'components/DeleteContent';
@@ -12,6 +12,7 @@ import { ProductAdd } from 'components/svgs/advanced';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import messageAlert from 'utils/MessageAlert';
 import styled from 'styled-components';
+import ContentImage from 'components/ImageContent';
 // import UseBardAi from 'components/UseBardAi';
 
 const defaultpag = { pageSize: 8, pageIndex: 0 };
@@ -57,7 +58,7 @@ const Products = (props) => {
          }
          refetch();
       },
-   })
+   });
 
    const navigate = useNavigate();
 
@@ -74,12 +75,7 @@ const Products = (props) => {
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
          {!search && data?.data?.hits?.hits?.length === 0 ? (
-            <EmptyState
-               icon={<ProductAdd />}
-               action={() => navigate('new')}
-               title="Анхны бүтээгдэхүүн үүсгэх"
-               actionTitle={`Шинэ бүтээгдэхүүн`}
-            />
+            <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
          ) : (
             <Table
                // hideHead
@@ -95,11 +91,7 @@ const Products = (props) => {
             />
          )}
          <Dialog open={confirm.isOpen} onCancel={(e) => setConfirm((prev) => ({ ...prev, isOpen: e }))}>
-            <DeleteContent
-               handle={() => mutate({ id: confirm.id })}
-               modal={(e) => setConfirm({ id: '', isOpen: e })}
-               isLoading={updateLoad}
-            />
+            <DeleteContent handle={() => mutate({ id: confirm.id })} modal={(e) => setConfirm({ id: '', isOpen: e })} isLoading={updateLoad} />
          </Dialog>
       </>
    );
@@ -114,10 +106,11 @@ const columnDef = [
       size: 80,
       cell: ({ getValue }) => {
          return (
-            <StyledImage>
-               {' '}
-               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
-            </StyledImage>
+            <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="300px" content={<ContentImage value={getValue()} />}>
+               <StyledImage>
+                  <img src={getValue() ? getValue() : ImageHolder} alt="img" />
+               </StyledImage>
+            </TooltipComponent>
          );
       },
    },
@@ -132,7 +125,7 @@ const columnDef = [
       cell: ({ getValue }) => {
          return (
             <StyledPrice>
-              <span className="price">₮</span> {CommaPrice(getValue())} 
+               <span className="price">₮</span> {CommaPrice(getValue())}
             </StyledPrice>
          );
       },
@@ -144,7 +137,7 @@ const columnDef = [
       cell: ({ getValue }) => {
          return (
             <StyledPrice>
-              <span className="price">₮</span> {CommaPrice(getValue()?.amount)} 
+               <span className="price">₮</span> {CommaPrice(getValue()?.amount)}
             </StyledPrice>
          );
       },
@@ -162,7 +155,11 @@ const columnDef = [
                   getValue()
                      ?.slice(0, 3)
                      ?.map((item, index) => {
-                        return <img key={index} src={item} alt="img" />;
+                        return (
+                           <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="300px" key={index} content={<ContentImage value={item} />}>
+                              <img key={index} src={item} alt="img" />
+                           </TooltipComponent>
+                        );
                      })
                )}
             </StyledImages>
@@ -182,7 +179,7 @@ const columnDef = [
 
 export const StyledPrice = styled.div`
    display: flex;
-   align-items:flex-end;
+   align-items: flex-end;
    // justify-content: flex-end;
    gap: 6px;
    font-weight: ${(props) => props.theme.fontSemiBold};
@@ -219,8 +216,6 @@ const StyledImage = styled.div`
       object-fit: cover;
    }
 `;
-
-
 
 const StyledStatus = styled.div`
    display: flex;
