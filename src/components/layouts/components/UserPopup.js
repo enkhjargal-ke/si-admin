@@ -28,7 +28,7 @@ const UserPopUp = ({ data, setIsOpen }) => {
       <StyledUserPopUp>
          <div className="name_items">
             <NameLetter data={data} />
-            <span className="name">{data.firstName}</span>
+            <span className="name">{data?.firstName}</span>
          </div>
          <div className="menu_item">
             <div className="item" onClick={linkHandle}>

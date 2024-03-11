@@ -18,11 +18,11 @@ const GroupRoles = ({ data = [], setValue, selected = [] }) => {
                            <div key={ind} className="items">
                               <Checkbox
                                  label={item.nameMon}
-                                 checked={selected?.includes(item.id)}
+                                 checked={selected?.includes(item.name)}
                                  onChange={() => {
                                     setValue(
-                                       'permission_ids',
-                                       selected?.includes(item.id) ? [...selected.filter((s) => s !== item.id)] : [...selected, item.id]
+                                       'permissions',
+                                       selected?.includes(item.name) ? [...selected.filter((s) => s !== item.name)] : [...selected, item.name]
                                     );
                                  }}
                               />
