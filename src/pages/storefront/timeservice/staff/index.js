@@ -50,13 +50,13 @@ const Staff = (props) => {
                                  </div>
                               </div>
                               <div className="item name">
-                                 {item._source.firstname} {item._source.lastname}
+                                 {item._source?.firstname} {item._source?.lastname}
                               </div>
                               <div className="item">
-                                 <AiOutlineMail /> <span>{item._source.email}</span>
+                                 <AiOutlineMail /> <span>{item._source?.email}</span>
                               </div>
                               <div className="item">
-                                 <GiSmartphone /> <span>{item._source.phone}</span>
+                                 <GiSmartphone /> <span>{item._source?.phone}</span>
                               </div>
                               <div className="item">
                                  <LiaStoreSolid /> <span>{item._source.branch_data?.name}</span>

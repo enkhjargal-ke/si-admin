@@ -207,7 +207,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                                        }}
                                     >
                                        {header.isPlaceholder ? null : (
-                                          <TooltipComponent sideOffset={10} content={header.column.columnDef.header}>
+                                          <TooltipComponent sideOffset={4} content={header.column.columnDef.header}>
                                              <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
                                                 {flexRender(header.column.columnDef.header, header.getContext())}
                                                 <div className="sort_svg">

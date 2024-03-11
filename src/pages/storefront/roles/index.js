@@ -10,7 +10,7 @@ const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const RolesPage = (props) => {
    const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.role], queryFn: () => request({ mainUrl: window.urls.auth, url: `role` }) });
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.role], queryFn: () => request({ mainUrl: window.urls.auth, url: `role`, searchParams: { type: 'NORMAL' } }) });
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
@@ -20,7 +20,7 @@ const RolesPage = (props) => {
       <>
          <Header headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
          <Table loading={isLoading} action={handle} data={data} columns={ColumnDef} />
-         <Dialog title="Хэрэглэгч эрх" width={selectData.type==="delete"?500:800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
+         <Dialog padding="0px 25px" title="Хэрэглэгч эрх" width={selectData.type === 'delete' ? 500 : 800} open={selectData.isOpen} onCancel={() => setSelectData({ isOpen: false })}>
             <RolesHandle handle={handle} selected={selectData} />
          </Dialog>
       </>
@@ -37,13 +37,19 @@ const ColumnDef = [
    {
       header: 'Тайлбар',
       accessorKey: 'description',
+      cell: ({ getValue }) => getValue()?.slice(0, 90),
    },
+   // {
+   //    header: 'Хэрэглэгчид',
+   //    accessorKey: 'permissions',
+   //    cell: ({ getValue }) => (
+   //       <TagActive isActive>{getValue()?.length}</TagActive>
+   //    ),
+   // },
    {
-      header: 'Хэрэглэгчид',
-      accessorKey: 'permissions',
-      cell: ({ getValue }) => (
-         <TagActive isActive>{getValue()?.length}</TagActive>
-      ),
+      header: 'Төрөл',
+      accessorKey: 'type',
+      cell: ({ getValue }) => <TagActive>{getValue()}</TagActive>,
    },
 ];
 // permissions

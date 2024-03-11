@@ -9,12 +9,22 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { actionTypes as type } from 'utils/config/enums';
 // import TextAreaInput from 'components/Inputs/TextAreaInput';
-import { TextInput, Button } from 'components/custom';
+import { TextInput, Button, Skeleton } from 'components/custom';
 import { qKey } from 'utils/config/queryKeys';
 
-const initial = { name: '', description: '', permission_ids: [] };
+const initial = { name: '', description: '', permissions: [] };
 
 const HandleRole = ({ handle, selected }) => {
+   const {
+      data: roleData,
+      isSuccess,
+      isLoading: RoleLoad,
+   } = useQuery({
+      queryKey: [qKey.role, selected.data?.id ?? ''],
+      enabled: selected.type !== 'add' && !!selected.isOpen,
+      queryFn: () => request({ mainUrl: window.urls.auth, url: `role/${selected.data?.id}`, searchParams: { type: 'NORMAL' } }),
+   });
+
    const { data = [] } = useQuery({
       queryKey: ['permission'],
       queryFn: () => request({ mainUrl: window.urls.auth, url: `permission?type=NORMAL` }),
@@ -26,7 +36,9 @@ const HandleRole = ({ handle, selected }) => {
             mainUrl: window.urls.auth,
             method: type[selected.type].method,
             url: selected.data?.id ? `role/${selected.data?.id}` : `role`,
-            body: body,
+            body: { ...body, type: 'NORMAL' },
+            successAlert: true,
+            // searchParams: { type:'NORMAL' }
          }),
       onSuccess: () => {
          useReFetch(qKey.role);
@@ -41,15 +53,13 @@ const HandleRole = ({ handle, selected }) => {
       defaultValues: initial,
    });
 
-   // console.log(selected)
-
    useEffect(() => {
-      if (selected?.data?.id) {
-         reset({ ...selected.data, permission_ids: selected.data.permissions?.map((item) => item.id) });
+      if (isSuccess) {
+         reset({ ...roleData, permissions: roleData?.permissions?.map((item) => item.name) });
       } else {
          reset(initial);
       }
-   }, [selected.data?.id, selected.type]);
+   }, [isSuccess]);
 
    const userInfo = watch();
 
@@ -72,34 +82,41 @@ const HandleRole = ({ handle, selected }) => {
    // Хэрэглэгчийн эрхийн нэр - ner ni soligdohgui bn
    return (
       <Container>
-         <form onSubmit={handleSubmit(userHandle)}>
-            <div className="rows">
-               <TextInput name="name" label="Хэрэглэгчийн эрхийн нэр" control={control} rules={{ required: 'Хэрэглэгчийн эрхийн нэр' }} placeholder="Хэрэглэгчийн эрхийн нэр" />
-               <TextInput
-                  type="textarea"
-                  name="description"
-                  label="Хэрэглэгчийн эрхийн тухай"
-                  control={control}
-                  rules={{ required: 'Хэрэглэгчийн эрхийн тухай' }}
-                  placeholder="Хэрэглэгчийн эрхийн тухай"
-               />
-               {/* <TextAreaInput
+         {RoleLoad ? (
+            <>
+               <Skeleton height="100px" width="100%" styles="margin-bottom:25px;" />
+               <Skeleton height="300px" width="100%" styles="margin-bottom:25px;" />
+            </>
+         ) : (
+            <form onSubmit={handleSubmit(userHandle)}>
+               <div className="rows">
+                  <TextInput name="name" label="Хэрэглэгчийн эрхийн нэр" control={control} rules={{ required: 'Хэрэглэгчийн эрхийн нэр' }} placeholder="Хэрэглэгчийн эрхийн нэр" />
+                  <TextInput
+                     type="textarea"
+                     name="description"
+                     label="Хэрэглэгчийн эрхийн тухай"
+                     control={control}
+                     rules={{ required: 'Хэрэглэгчийн эрхийн тухай' }}
+                     placeholder="Хэрэглэгчийн эрхийн тухай"
+                  />
+                  {/* <TextAreaInput
                   name="description"
                   label="Хэрэглэгчийн эрхийн тухай"
                   control={control}
                   rules={{ required: 'Хэрэглэгчийн эрхийн тухай' }}
                   placeholder="Хэрэглэгчийн эрхийн тухай"
                /> */}
-            </div>
-            {/* <DropDown childComp={GroupRoles} /> */}
-            {/* selected={userInfo.permission_ids} */}
-            <GroupRoles setValue={setValues} data={data} selected={userInfo.permission_ids} />
-            <div className="button_par">
-               <Button loading={isLoading} sizes="lg" type="submit" icon={type[selected.type]?.icon}>
-                  {type[selected.type]?.button_text ?? `Хадгалах`}
-               </Button>
-            </div>
-         </form>
+               </div>
+               {/* <DropDown childComp={GroupRoles} /> */}
+               {/* selected={userInfo.permissions} */}
+               <GroupRoles setValue={setValues} data={data} selected={userInfo.permissions} />
+               <div className="sticky_footer">
+                  <Button loading={isLoading} sizes="lg" type="submit" icon={type[selected.type]?.icon}>
+                     {type[selected.type]?.button_text ?? `Хадгалах`}
+                  </Button>
+               </div>
+            </form>
+         )}
       </Container>
    );
 };
@@ -108,10 +125,10 @@ export default HandleRole;
 
 const Container = styled.div`
    padding-top: 25px;
-   .button_par {
+   /* .button_par {
       display: flex;
       justify-content: flex-end;
-   }
+   } */
    .rows {
       display: flex;
       gap: 40px;

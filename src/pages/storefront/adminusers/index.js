@@ -7,12 +7,13 @@ import Action from './Action';
 import InviteUser from './InviteUser';
 import { qKey } from 'utils/config/queryKeys';
 import styled from 'styled-components';
+import { AiOutlineSend } from 'react-icons/ai';
 
 const initalModal = { isOpen: false, type: 'add', data: {} };
 
 const Users = (props) => {
-   const { data: rolesData } = useQuery({ queryKey: [qKey.role], queryFn: () => request({ mainUrl: window.urls.auth, url: `role` }) });
-   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.user], queryFn: () => request({ mainUrl: window.urls.auth, url: `user` }) });
+   const { data: rolesData } = useQuery({ queryKey: [qKey.role], queryFn: () => request({ mainUrl: window.urls.auth, url: `role`, searchParams: { type: 'NORMAL' } }) });
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.user], queryFn: () => request({ mainUrl: window.urls.auth, url: `user`, searchParams: { type: 'NORMAL' } }) });
    const [selectData, setSelectData] = useState(initalModal);
    const [inviteUser, setInviteUser] = useState(initalModal);
 
@@ -26,15 +27,16 @@ const Users = (props) => {
 
    return (
       <>
-         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => handle(true, 'add', {})} />
+         <Header headerAsset={props?.headerAsset} title={props.name} Icon={AiOutlineSend} btntext="Хэрэглэгч урих" onClick={() => handleInvite(true, 'add', {})} />
          {/* <TableComponent isLoading={isLoading} handle={handle} data={data} TableData={Items} /> */}
          <Table loading={isLoading} action={handle} data={data} columns={ColumnDef} />
+
          <Dialog title="Хэрэглэгч урих" open={inviteUser.isOpen} width={650} onCancel={() => setInviteUser({ isOpen: false })}>
             <InviteUser rolesData={rolesData} handleInvite={handleInvite} />
          </Dialog>
 
-         <Dialog title="Хэрэглэгч" open={selectData.isOpen} width={700} onCancel={() => setSelectData({ isOpen: false })}>
-            <Action rolesData={rolesData} selected={selectData} handle={handle} handleInvite={handleInvite} />
+         <Dialog padding="14px 25px 25px 25px" title="Хэрэглэгч" open={selectData.isOpen} width={700} onCancel={() => setSelectData({ isOpen: false })}>
+            <Action rolesData={rolesData} selected={selectData} handle={handle}/>
          </Dialog>
       </>
    );
@@ -71,6 +73,6 @@ const ColumnDef = [
 ];
 
 const StyledCell = styled.div`
-   display:flex;
-   gap:8px;
-`
+   display: flex;
+   gap: 8px;
+`;

@@ -243,6 +243,7 @@ export const GlobalStyles = createGlobalStyle`
       position: sticky;
       bottom: 0;
       left: 0;
+      z-index: 2;
       background-color: ${(props) => props.theme.boxBackground};
       border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
       display: flex;
