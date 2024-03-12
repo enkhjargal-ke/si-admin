@@ -11,6 +11,7 @@ import { actionTypes as type } from 'utils/config/enums';
 // import TextAreaInput from 'components/Inputs/TextAreaInput';
 import { TextInput, Button, Skeleton } from 'components/custom';
 import { qKey } from 'utils/config/queryKeys';
+import { usePermissions } from 'utils/hooks/useQueries';
 
 const initial = { name: '', description: '', permissions: [] };
 
@@ -25,10 +26,7 @@ const HandleRole = ({ handle, selected }) => {
       queryFn: () => request({ mainUrl: window.urls.auth, url: `role/${selected.data?.id}`, searchParams: { type: 'NORMAL' } }),
    });
 
-   const { data = [] } = useQuery({
-      queryKey: [qKey.permission],
-      queryFn: () => request({ mainUrl: window.urls.auth, url: `permission?type=NORMAL` }),
-   });
+   const { data = [] } = usePermissions()
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -108,7 +106,7 @@ const HandleRole = ({ handle, selected }) => {
                </div>
                {/* <DropDown childComp={GroupRoles} /> */}
                {/* selected={userInfo.permissions} */}
-               <GroupRoles setValue={setValues} data={data} selected={userInfo.permissions} />
+               <GroupRoles setValue={setValues} data={data??[]} selected={userInfo.permissions} />
                <div className="sticky_footer">
                   <Button loading={isLoading} sizes="lg" type="submit" icon={type[selected.type]?.icon}>
                      {type[selected.type]?.button_text ?? `Хадгалах`}

@@ -45,8 +45,3 @@ export const qKey = Object.freeze({
 });
 
 
-export const permissionKey = Object.freeze({
-   "builder-access": 'builder-access',
-});
-
-

@@ -1,26 +1,27 @@
-import styled from 'styled-components';
-import React, { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { afterSuccess } from 'utils/request';
-import { Button, TextInput } from 'components/custom';
-import { useForm, Controller } from 'react-hook-form';
+import styled from 'styled-components'
+import React, { useEffect } from 'react'
+import { useParams } from 'react-router-dom'
+import { afterSuccess } from 'utils/request'
+import { Button, TextInput } from 'components/custom'
+import { useForm, Controller } from 'react-hook-form'
 // import { PlusOutlined } from '@ant-design/icons';
-import { webAction } from 'pages/general/components/useQueryFn';
-import MediaInp from 'pages/storefront/content/components/MediaInp';
+import { webAction } from 'pages/general/components/useQueryFn'
+import MediaInp from 'pages/storefront/content/components/MediaInp'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initial = { name: '', description: '', containerWidth: '', thumbnail: '', thumbnail_sm: '' };
+const initial = { name: '', description: '', containerWidth: '', thumbnail: '', thumbnail_sm: '' }
 
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
-   const { storeid } = useParams();
+   const { storeid } = useParams()
 
    const { mutate, isLoading } = webAction({
       storeid: storeid,
       method: 'put',
       onSuccess: (data) => {
-         afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
-         setCurrent('color');
+         afterSuccess({ isOne: true, key: 'web', id: data.id, data: data })
+         setCurrent('color')
       },
-   });
+   })
 
    const {
       handleSubmit,
@@ -29,18 +30,18 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
       formState: { isDirty },
    } = useForm({
       defaultValues: initial,
-   });
+   })
 
    useEffect(() => {
       if (parentData.renderData?.mainconfig) {
-         reset({ ...parentData.renderData?.mainconfig, ...parentData });
+         reset({ ...parentData.renderData?.mainconfig, ...parentData })
       }
-   }, [isSuccess]);
+   }, [isSuccess])
 
    const submitHandle = (data) => {
-      let bodyData = { name: data.name, description: data.description, renderData: { ...parentData.renderData, mainconfig: data } };
-      mutate(bodyData);
-   };
+      let bodyData = { name: data.name, description: data.description, renderData: { ...parentData.renderData, mainconfig: data } }
+      mutate(bodyData)
+   }
 
    // const onChange = (name, data) => {
    //    setValue(name, data?.url ?? '');
@@ -51,30 +52,9 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
          <div className="section">
             <form id="hook-form" onSubmit={handleSubmit(submitHandle)}>
                <div>
-                  <TextInput
-                     label="Вебийн гарчиг"
-                     name="name"
-                     rules={{ required: 'Вебийн гарчиг' }}
-                     control={control}
-                     placeholder="example.com"
-                  />
-                  <TextInput
-                     label="Ерөнхий өргөн"
-                     name="containerWidth"
-                     rules={{ required: 'Ерөнхий өргөн' }}
-                     control={control}
-                     placeholder="1450"
-                     type="number"
-                     addonAfter="px"
-                  />
-                  <TextInput
-                     areaheight="120px"
-                     type="textarea"
-                     label="Вебийн тайлбар"
-                     name="description"
-                     rules={{ required: 'Вебийн тайлбар' }}
-                     control={control}
-                  />
+                  <TextInput label="Вебийн гарчиг" name="name" rules={{ required: 'Вебийн гарчиг' }} control={control} placeholder="example.com" />
+                  <TextInput label="Ерөнхий өргөн" name="containerWidth" rules={{ required: 'Ерөнхий өргөн' }} control={control} placeholder="1450" type="number" addonAfter="px" />
+                  <TextInput areaheight="120px" type="textarea" label="Вебийн тайлбар" name="description" rules={{ required: 'Вебийн тайлбар' }} control={control} />
                </div>
             </form>
             <div className="handle_body">
@@ -83,15 +63,7 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                      control={control}
                      name="thumbnail"
                      render={({ field }) => {
-                        return (
-                           <MediaInp
-                              label="Үндсэн зураг"
-                              width={'100%'}
-                              aspectRatio="1.7 / 1"
-                              value={{ url: field.value }}
-                              onChange={(_, val) => field.onChange(val?.url ?? '')}
-                           />
-                        );
+                        return <MediaInp label="Үндсэн зураг" width={'100%'} aspectRatio="1.7 / 1" value={{ url: field.value }} onChange={(_, val) => field.onChange(val?.url ?? '')} />
                      }}
                   />
                </div>
@@ -100,36 +72,30 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                      control={control}
                      name="thumbnail_sm"
                      render={({ field }) => {
-                        return (
-                           <MediaInp
-                              label="Жижиг зураг"
-                              width={'100%'}
-                              aspectRatio="1.7 / 1"
-                              value={{ url: field.value }}
-                              onChange={(_, val) => field.onChange(val?.url ?? '')}
-                           />
-                        );
+                        return <MediaInp label="Жижиг зураг" width={'100%'} aspectRatio="1.7 / 1" value={{ url: field.value }} onChange={(_, val) => field.onChange(val?.url ?? '')} />
                      }}
                   />
                </div>
             </div>
          </div>
          <div className="button_par">
-            <Button
-               form="hook-form"
-               loading={isLoading}
-               type="submit"
-               disabled={!isDirty}
-               // icon={<PlusOutlined />}
-            >
-               Хадгалах
-            </Button>
+            <PermissionWrapper accessKey={permissionKey.edit_web}>
+               <Button
+                  form="hook-form"
+                  loading={isLoading}
+                  type="submit"
+                  disabled={!isDirty}
+                  // icon={<PlusOutlined />}
+               >
+                  Хадгалах
+               </Button>
+            </PermissionWrapper>
          </div>
       </Container>
-   );
-};
+   )
+}
 
-export default MainConfig;
+export default MainConfig
 
 const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
@@ -153,4 +119,4 @@ const Container = styled.div`
       justify-content: flex-end;
       gap: 15px;
    }
-`;
+`

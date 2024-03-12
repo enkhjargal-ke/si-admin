@@ -1,35 +1,36 @@
-import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
-import styled from 'styled-components';
-import Header from 'components/layouts/Header';
-import Resource from './Resource';
+import React, { useState } from 'react'
+import { useParams } from 'react-router-dom'
+import styled from 'styled-components'
+import Header from 'components/layouts/Header'
+import Resource from './Resource'
 // import ConfigColors from './ConfigColors'
 // import Table from 'components/Table';
-import SelectColor from './SelectColor';
-import { Tabs, Button, Dialog, Checkbox, Table } from 'components/custom';
-import { getWeb } from 'pages/general/components/useQueryFn';
-import MainConfig from './MainConfig';
+import SelectColor from './SelectColor'
+import { Tabs, Button, Dialog, Checkbox, Table } from 'components/custom'
+import { getWeb } from 'pages/general/components/useQueryFn'
+import MainConfig from './MainConfig'
 // import TableComponent from 'components/custom/Table';
-import SelectFont from './SelectFont';
-import OtherService from './OtherService';
-import { IoAdd } from 'react-icons/io5';
+import SelectFont from './SelectFont'
+import OtherService from './OtherService'
+import { IoAdd } from 'react-icons/io5'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initalModal = { isOpen: false, type: 'add', data: {} };
+const initalModal = { isOpen: false, type: 'add', data: {} }
 
 //daraa 3 handle function iig 1 bolgoj bolno
 const Index = (props) => {
-   const [modalOpen, setModalOpen] = useState(initalModal);
-   const { storeid } = useParams();
-   const { isLoading, isSuccess, data = {} } = getWeb({ storeid: storeid });
-   const [current, setCurrent] = useState('mainconfig'); //mainconfig
+   const [modalOpen, setModalOpen] = useState(initalModal)
+   const { storeid } = useParams()
+   const { isLoading, isSuccess, data = {} } = getWeb({ storeid: storeid })
+   const [current, setCurrent] = useState('mainconfig') //mainconfig
 
    // console.log(data)
    // font deer link oruulah
    // "sans Sefif geh met ug oruulah"
 
    const handle = (isOpen, type, data) => {
-      setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
-   };
+      setModalOpen({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
+   }
 
    return (
       <Container>
@@ -47,33 +48,24 @@ const Index = (props) => {
                   columns={Items[current]?.table?.columns}
                   action={handle}
                   headAction={
-                     <Button sizes="md" onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />}>
-                        Нэмэх
-                     </Button>
+                     <PermissionWrapper accessKey={permissionKey.edit_web}>
+                        <Button sizes="md" onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />}>
+                           Нэмэх
+                        </Button>
+                     </PermissionWrapper>
                   }
-                  data={
-                     isLoading
-                        ? []
-                        : data?.renderData
-                        ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))]
-                        : []
-                  }
+                  data={isLoading ? [] : data?.renderData ? [...(data?.renderData[current] ?? []).map((prev, key) => ({ ...prev, id: key }))] : []}
                />
-               <Dialog
-                  width={500}
-                  title={items.find((item) => item.key === current)?.label}
-                  open={modalOpen.isOpen}
-                  onCancel={() => setModalOpen({ isOpen: false })}
-               >
+               <Dialog width={500} title={items.find((item) => item.key === current)?.label} open={modalOpen.isOpen} onCancel={() => setModalOpen({ isOpen: false })}>
                   {Items[current].actionComp({ selected: modalOpen, parentData: data, handle: handle })}
                </Dialog>
             </>
          )}
       </Container>
-   );
-};
+   )
+}
 
-export default Index;
+export default Index
 
 const Items = {
    resource: {
@@ -107,7 +99,7 @@ const Items = {
                      <StyledCoolor bgcolor={row?.original?.value}>
                         <div className="color" /> {row?.original?.value}
                      </StyledCoolor>
-                  );
+                  )
                },
             },
          ],
@@ -122,7 +114,7 @@ const Items = {
                accessorKey: 'isDefault',
                size: 50,
                cell: ({ getValue }) => {
-                  return <Checkbox size="sm" checked={getValue()} />;
+                  return <Checkbox size="sm" checked={getValue()} />
                },
             },
             {
@@ -137,13 +129,13 @@ const Items = {
                header: 'Холбоос (url)',
                accessorKey: 'url',
                cell: ({ row }) => {
-                  return row?.original?.url?.length > 30 ? `${row?.original?.url?.slice(0, 30)}...` : row?.original?.url;
+                  return row?.original?.url?.length > 30 ? `${row?.original?.url?.slice(0, 30)}...` : row?.original?.url
                },
             },
          ],
       },
    },
-};
+}
 
 const StyledCoolor = styled.div`
    display: flex;
@@ -155,7 +147,7 @@ const StyledCoolor = styled.div`
       background-color: ${(props) => props.bgcolor ?? '#000'};
       border-radius: 50%;
    }
-`;
+`
 
 // ant-menu-item ant-menu-item-selected ant-menu-item-only-child
 const Container = styled.div`
@@ -207,32 +199,32 @@ const Container = styled.div`
          }
       }
    }
-`;
+`
 
 export const CheckSubmit = ({ parentData, data, selected, mainKey }) => {
-   let filterKey = mainKey === 'resource' ? 'url' : 'key';
-   let bodyData;
-   const temp = parentData.renderData[mainKey] ?? [];
+   let filterKey = mainKey === 'resource' ? 'url' : 'key'
+   let bodyData
+   const temp = parentData.renderData[mainKey] ?? []
    if (temp.find((item) => item?.[filterKey] === data?.[filterKey] && selected.data?.[filterKey] !== item[filterKey])) {
-      return { success: false };
+      return { success: false }
    }
 
    if (selected.type === 'delete') {
       bodyData = {
          renderData: { ...parentData.renderData, [mainKey]: temp.filter((item) => item[filterKey] !== selected.data?.[filterKey]) },
-      };
+      }
    } else if (selected.type === 'edit') {
       bodyData = {
          renderData: {
             ...parentData.renderData,
             [mainKey]: [data, ...temp.filter((item) => item[filterKey] !== selected.data?.[filterKey])],
          },
-      };
+      }
    } else {
-      bodyData = { renderData: { ...parentData.renderData, [mainKey]: [...temp, data] } };
+      bodyData = { renderData: { ...parentData.renderData, [mainKey]: [...temp, data] } }
    }
-   return { success: true, data: bodyData };
-};
+   return { success: true, data: bodyData }
+}
 
 const items = [
    {
@@ -255,4 +247,4 @@ const items = [
       label: 'Бусад',
       key: 'others',
    },
-];
+]
