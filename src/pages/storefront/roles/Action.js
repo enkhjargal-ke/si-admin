@@ -26,7 +26,7 @@ const HandleRole = ({ handle, selected }) => {
    });
 
    const { data = [] } = useQuery({
-      queryKey: ['permission'],
+      queryKey: [qKey.permission],
       queryFn: () => request({ mainUrl: window.urls.auth, url: `permission?type=NORMAL` }),
    });
 

@@ -2,6 +2,8 @@ import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
 import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
+
+const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
 const FormData = React.lazy(() => import('pages/storefront/form/formdata'));
@@ -67,10 +69,11 @@ export default [
       path: 'mainsetting',
       icon: Dashboard, // webbuilder
       subMenu: [
-         { name: 'Хуудас удирдах', path: '', Component: Pages },
+         { name: 'Веб сайт', path: '', Component: WebMainAction },
+         { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
          { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
-         { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
+         // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
    {

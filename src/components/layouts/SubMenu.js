@@ -3,7 +3,7 @@ import styled from 'styled-components';
 // import Ripple from 'components/custom/utils/Ripple';
 import { DownToRight, DownOnly, SmArrow } from 'components/svgs/menu';
 import { useParams, NavLink, useLocation } from 'react-router-dom';
-import { Design } from 'components/svgs/menu';
+
 
 // formtype bolon collectiontype oor data tai irj baigaa pagination etc
 const SubLeftMenu = ({ data, subHeight, heightAddition, menuOpen }) => {
@@ -45,14 +45,14 @@ export const SubMenu = ({ Data, parentPath, storeid, typeid, index, pathname, aI
       }
    }, [pathname]);
 
-   if (Data.push) {
-      return (
-         <div className="sub_menu sub_menu_uniq" onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
-            <Design />
-            <span className="text">{Data.name}</span>
-         </div>
-      );
-   }
+   // if (Data.push) {
+   //    return (
+   //       <div className="sub_menu sub_menu_uniq" onClick={() => window.open(`${Data.pushLink}/${storeid}?slug=/&type=page`, '_blank')}>
+   //          <Design />
+   //          <span className="text">{Data.name}</span>
+   //       </div>
+   //    );
+   // }
 
    return (
       <NavLink

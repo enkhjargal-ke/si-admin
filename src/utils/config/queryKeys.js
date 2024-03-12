@@ -40,5 +40,13 @@ export const qKey = Object.freeze({
    sms_template:'smstemplate',
 
    methodlist:'method/list',
-   credential:'credential'
+   credential:'credential',
+   permission:'permission'
 });
+
+
+export const permissionKey = Object.freeze({
+   "builder-access": 'builder-access',
+});
+
+
