@@ -1,6 +1,7 @@
 import request from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 import { useQuery, useMutation } from '@tanstack/react-query';
+import { useParams } from 'react-router-dom';
 
 export const useSyncMutation = (mutationFn, options) => {
    const mutationResults = useMutation(mutationFn, options);
@@ -42,4 +43,15 @@ export const useGetFT = ({ qId = null, options }) => {
    //    if(data)
    // return { isLoading, data: data ? { ...data, _source: c[qKey.ft](data?._source) } : {} };
    return { isLoading, data: data };
+};
+
+
+
+export const CheckPermission = ({ findKey }) => {
+   const { storeid } = useParams();
+   const { data: myPermissionList = [], isLoading: permissionLoading } = useQuery({
+      queryKey: [qKey.permission, storeid],
+      queryFn: () => request({ mainUrl: window.urls.auth, url: `permission/my-permissions` }),
+   });
+   return { permissionLoading, myPermissionList, isAccess: myPermissionList?.some((item) => item === findKey) ?? false };
 };

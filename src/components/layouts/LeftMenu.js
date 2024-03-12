@@ -116,6 +116,14 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
    const withChild = !!Data.subMenu && !Data.hideSub;
    const ClosedWithChild = withChild && !menuOpen;
 
+   const navClick = () => {
+      setIsActive((prev) => (withChild ? !prev : true));
+   };
+
+   useEffect(()=>{
+      navClick()
+   },[])
+
    useEffect(() => {
       if (!navRef?.current?.className.includes('active_item')) {
          setIsActive(false);
@@ -126,9 +134,7 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
       }, 100);
    }, [pathname, withChild]);
 
-   const navClick = () => {
-      setIsActive((prev) => (withChild ? !prev : true));
-   };
+  
 
    const condition = isActive && !!withChild;
 
@@ -376,8 +382,7 @@ const Container = styled.nav`
          .closed {
             justify-content: center !important;
             padding: 6px 2px !important;
-            .custom_button {import useVersion from '../../utils/useVersion';
-
+            .custom_button {
                padding-right: 5px;
                padding-left: 5px;
             }

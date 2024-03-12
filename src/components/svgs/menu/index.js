@@ -2,7 +2,6 @@
 export { ReactComponent as Siro } from './siro.svg';
 export { ReactComponent as Dashboard } from './dashb.svg';
 export { ReactComponent as Premium } from './premium.svg';
-export { ReactComponent as Design } from './design.svg';
 export { ReactComponent as Media } from './media.svg';
 export { ReactComponent as Settings } from './settings.svg';
 export { ReactComponent as Form } from './form.svg';

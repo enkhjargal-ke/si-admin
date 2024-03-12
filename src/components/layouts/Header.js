@@ -5,17 +5,19 @@ import styled from 'styled-components';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Skeleton, Button } from 'components/custom';
 import RouteHeader from 'components/RouteHeader';
+import { useTheme } from 'utils/hooks/useZustand';
 
 // import { FaSun, FaMoon } from 'react-icons/fa';
 
 const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, style = '', headerAsset }) => {
    const navigate = useNavigate();
+   const { menuOpen } = useTheme()
    const { storeid } = useParams();
 
    return (
       <>
          {/* {headerAsset ? <h1>hehehehehe</h1> : ''} */}
-         {!!headerAsset && (
+         {!!headerAsset && !menuOpen && (
             <StyledRoute>
                <RouteHeader
                   className="custom_header"

@@ -221,7 +221,7 @@ const StyledTemplate = styled.div`
             display: flex;
             img {
                width: 100%;
-               heigh: auto;
+               height: auto;
                object-fit: contain;
                transition: all 0.3s ease;
             }
