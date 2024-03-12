@@ -6,7 +6,7 @@ export const getThemeSettings = (darkMode) => {
    const config = {
       // background: darkMode ? '#212134' : '#fcfcfc',
       status: darkMode ? 'dark' : 'light',
-      bodyBackground: darkMode ? '#0f172a' : '#eceff3', //#f6fafe
+      bodyBackground: darkMode ? '#0f172a' : '#f4f5ff', //#f6fafe   lastone - #eceff3 
       boxBackground: darkMode ? '#1e293b' : '#fff', //#1b1d1eb3 - only dark mode
       //   bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
       //   boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',

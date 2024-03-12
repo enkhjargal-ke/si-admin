@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 // import { FaRegCircleCheck } from 'react-icons/fa6';
 import { RxExternalLink } from 'react-icons/rx';
-import { MdAdminPanelSettings } from 'react-icons/md'; // MdOutlineDangerous, MdWorkspacePremium, 
+import { MdAdminPanelSettings } from 'react-icons/md'; // MdOutlineDangerous, MdWorkspacePremium,
 import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/custom'; // TagActive
 import { rotate } from 'components/custom/Loading';
 import { getWebList } from 'pages/general/components/useQueryFn';
@@ -12,6 +12,7 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import { IoSearchOutline } from 'react-icons/io5';
+// import ProtectPermission from 'components/ProtectPermission';
 // import TestDrag from "components/TestDrag"
 
 const Status = Object.freeze({
@@ -36,51 +37,35 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
    if (onlyList) {
       // return <div>Please update</div>
-      return isLoading ? (
-         <Skeleton range={6} width="100%" height="270px" />
-      ) : (
-         Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />)
-      );
+      return isLoading ? <Skeleton range={6} width="100%" height="270px" /> : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />);
    }
 
    return (
       <Container>
          {/* <TestDrag /> */}
-         <StickyHeader
-            btntext="Шинээр сайт үүсгэх"
-            className="container"
-            onClick={() => setSelect({ open: true, type: 'add' })}
-            title="Сайтууд"
-         />
+         <StickyHeader btntext="Шинээр сайт үүсгэх" className="container" onClick={() => setSelect({ open: true, type: 'add' })} title="Сайтууд" />
 
          <div className="container webs_parent">
             <div className="header">
                <div className="title">
                   Сайтуудын жагсаалт <div className="count">/ {data?.length}</div>
                </div>
-               <TextInput
-                  addonBefore={<IoSearchOutline />}
-                  className="custom_inp"
-                  radiusfull
-                  onlyInp
-                  value={searchWeb}
-                  onChange={(_, value) => setSearchWeb(value)}
-                  placeholder="Хайх..."
-               />
+               <TextInput addonBefore={<IoSearchOutline />} className="custom_inp" radiusfull onlyInp value={searchWeb} onChange={(_, value) => setSearchWeb(value)} placeholder="Хайх..." />
             </div>
 
             <QueueAnimate className="store_list_parent" type="fadeInUp">
                {isLoading ? (
                   <Skeleton range={6} width="100%" height="320px" />
                ) : Array.isArray(data) && searchWeb ? (
-                  data
-                     ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))
-                     ?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
+                  data?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
                ) : (
                   data?.map((El, ind) => <StoreCard data={El} key={ind} setModalOpen={setSelect} />)
                )}
             </QueueAnimate>
          </div>
+
+
+         {/* <ProtectPermission /> */}
 
          <Dialog maskClosable={false} width={800} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
             <WebCreateAction setModalOpen={setSelect} select={select} />
@@ -124,7 +109,7 @@ const Container = styled.div`
          }
       }
       .store_list_parent {
-         padding:25px 20px;
+         padding: 25px 20px;
          display: grid;
          grid-template-columns: repeat(4, 1fr);
          grid-gap: 30px;
@@ -185,13 +170,13 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                <img
                   className="store_logo"
                   src={
-                     data.renderData?.mainconfig?.thumbnail && data.renderData?.mainconfig?.thumbnail !== ""
+                     data.renderData?.mainconfig?.thumbnail && data.renderData?.mainconfig?.thumbnail !== ''
                         ? data.renderData?.mainconfig?.thumbnail
                         : process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`
                   }
                   alt="log"
                />
-               <div className='withdark' />
+               <div className="withdark" />
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
@@ -218,7 +203,9 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
             <div className="bottom">
                <div className="title one_line">{data?.name}</div>
-               <a  href={`https://${data?.domain?.replace(`.siro.mn`, '')}.siro.mn`} rel="noreferrer" target="_blank" className="domain one_line">https://{data?.domain?.replace(`.siro.mn`, '')}.siro.mn</a>
+               <a href={`https://${data?.domain?.replace(`.siro.mn`, '')}.siro.mn`} rel="noreferrer" target="_blank" className="domain one_line">
+                  https://{data?.domain?.replace(`.siro.mn`, '')}.siro.mn
+               </a>
                {/* <StyledStatus>{checkStatus()}</StyledStatus> */}
             </div>
          </div>
@@ -244,16 +231,16 @@ const StoreCardStyle = styled.div`
    .cp_active_hover {
       transition: transform 0.3s ease;
       position: relative;
-      .withdark{
+      .withdark {
          position: absolute;
          top: 0;
          left: 0;
          width: 100%;
          height: 100%;
-         background-color:rgba(0,0,0,.4);
-         display:${props=>props.theme.isDark?`block`:`none`};
+         background-color: rgba(0, 0, 0, 0.4);
+         display: ${(props) => (props.theme.isDark ? `block` : `none`)};
       }
-     
+
       .hover_sector {
          position: absolute;
          top: 0;
@@ -322,10 +309,10 @@ const StoreCardStyle = styled.div`
          flex-direction: column;
          gap: 5px;
          padding: 14px 18px;
-         .domain{
+         .domain {
             color: ${(props) => props.theme.lightTextColor};
             text-decoration: none;
-            &:hover{
+            &:hover {
                text-decoration: underline;
                color: ${(props) => props.theme.textColor};
             }
