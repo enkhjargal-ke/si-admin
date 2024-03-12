@@ -12,7 +12,6 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import { IoSearchOutline } from 'react-icons/io5';
-// import ProtectPermission from 'components/ProtectPermission';
 // import TestDrag from "components/TestDrag"
 
 const Status = Object.freeze({
@@ -63,9 +62,6 @@ const LandingPage = ({ onlyList, setSearch }) => {
                )}
             </QueueAnimate>
          </div>
-
-
-         {/* <ProtectPermission /> */}
 
          <Dialog maskClosable={false} width={800} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
             <WebCreateAction setModalOpen={setSelect} select={select} />

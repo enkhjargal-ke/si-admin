@@ -9,17 +9,14 @@ import { IoSettingsOutline } from 'react-icons/io5';
 import { PiEyeLight } from 'react-icons/pi';
 import { TfiPencil } from 'react-icons/tfi';
 import { GoLinkExternal } from 'react-icons/go';
-import { LockedButton } from 'components/ProtectPermission';
-import { permissionKey } from 'utils/config/queryKeys';
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper';
 import { Star } from 'components/svgs/menu';
-import { CheckPermission } from 'utils/hooks/useQueries';
 import { getWeb } from 'pages/general/components/useQueryFn';
 
 const MainAction = (props) => {
    const navigate = useNavigate();
    const { storeid } = useParams();
-   const { isAccess, permissionLoading } = CheckPermission({ findKey: permissionKey['builder-access'] });
-   const { data, isLoading } = getWeb({ storeid: !permissionLoading ? storeid : false });
+   const { data, isLoading } = getWeb({ storeid });
 
    return (
       <>
@@ -72,11 +69,11 @@ const MainAction = (props) => {
                      </div>
                      {/* onClick={() => window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')} */}
                      <div className="actions_parent">
-                        <LockedButton isAccess={isAccess} fullradius>
+                        <PermissionWrapper accessKey={permissionKey.builder_access} fullradius>
                            <Button onClick={() => window.open(`${window.urls.builder}/${storeid}?slug=/&type=page`, '_blank')} className="custom" icon={<TfiPencil />} fullradius>
                               Web Builder
                            </Button>
-                        </LockedButton>
+                        </PermissionWrapper>
 
                         <hr />
                         <Button
