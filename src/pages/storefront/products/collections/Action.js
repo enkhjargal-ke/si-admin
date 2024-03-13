@@ -1,31 +1,32 @@
-import React, { useState } from 'react';
-import { StyledAction } from '../component/Styles';
-import { useForm, Controller, useFieldArray } from 'react-hook-form';
-import { useParams, useNavigate } from 'react-router-dom';
-import { TextInput, Button, Switch, Dialog, Checkbox, Select } from 'components/custom';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import request, { useReFetch } from 'utils/request';
-import { qKey } from 'utils/config/queryKeys';
-import styled from 'styled-components';
-import ImagesAction from '../container/ImagesAction';
-import { IoCloseOutline } from 'react-icons/io5';
-import Header from 'components/layouts/Header';
-import { WrapperBox } from 'utils/elements/Styles';
-import { CiTrash } from 'react-icons/ci';
-import { TfiCheck } from 'react-icons/tfi';
+import React, { useState } from 'react'
+import { StyledAction } from '../component/Styles'
+import { useForm, Controller, useFieldArray } from 'react-hook-form'
+import { useParams, useNavigate } from 'react-router-dom'
+import { TextInput, Button, Switch, Dialog, Checkbox, Select } from 'components/custom'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import request, { useReFetch } from 'utils/request'
+import { qKey } from 'utils/config/queryKeys'
+import styled from 'styled-components'
+import ImagesAction from '../container/ImagesAction'
+import { IoCloseOutline } from 'react-icons/io5'
+import Header from 'components/layouts/Header'
+import { WrapperBox } from 'utils/elements/Styles'
+import { CiTrash } from 'react-icons/ci'
+import { TfiCheck } from 'react-icons/tfi'
 // import HeadAction from '../container/HeadAction';
-import Sticky from 'components/custom/utils/Sticky';
-import DeleteContent from 'components/DeleteContent';
-import AddTextButton from '../component/AddTextButton';
-import RouteHeader from 'components/RouteHeader';
+import Sticky from 'components/custom/utils/Sticky'
+import DeleteContent from 'components/DeleteContent'
+import AddTextButton from '../component/AddTextButton'
+import RouteHeader from 'components/RouteHeader'
 // import { IoAdd } from 'react-icons/io5';
-import { GoArrowLeft } from 'react-icons/go';
-import SelectProduct from '../component/SelectProduct';
+import { GoArrowLeft } from 'react-icons/go'
+import SelectProduct from '../component/SelectProduct'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
 const method = Object.freeze({
    manual: 'manual',
    auto: 'auto',
-});
+})
 
 const options = Object.freeze({
    product_tag: {
@@ -57,7 +58,7 @@ const options = Object.freeze({
       label: 'Бү-ний үлдэгдэл',
       type: 'number',
    },
-});
+})
 
 const operation = Object.freeze({
    contains: {
@@ -76,9 +77,9 @@ const operation = Object.freeze({
       type: 'lte',
       label: 'Үүнээс бага',
    },
-});
+})
 // { number: 0, text: '' }
-const initialConditions = { option: '', operation: 'contains', value: "" };
+const initialConditions = { option: '', operation: 'contains', value: '' }
 
 const initial = {
    name: '',
@@ -89,15 +90,15 @@ const initial = {
    method: method.manual,
    condition_match: 'all',
    conditions: [],
-};
+}
 
 const Action = () => {
-   const navigate = useNavigate();
-   const { collectid, storeid } = useParams();
-   const isNew = collectid === 'new';
-   const [confirm, setConfirm] = useState(false);
-   const { handleSubmit, control, reset, setValue, watch } = useForm({ defaultValues: initial });
-   const collection = watch();
+   const navigate = useNavigate()
+   const { collectid, storeid } = useParams()
+   const isNew = collectid === 'new'
+   const [confirm, setConfirm] = useState(false)
+   const { handleSubmit, control, reset, setValue, watch } = useForm({ defaultValues: initial })
+   const collection = watch()
 
    const { isFetching } = useQuery({
       enabled: !isNew,
@@ -108,10 +109,10 @@ const Action = () => {
             url: `collection/${collectid}`,
          }),
       onSuccess: (resdata) => {
-         reset({ ...resdata?._source, id: resdata?._id });
+         reset({ ...resdata?._source, id: resdata?._id })
       },
       onError: () => navigate(`/webspaces/${storeid}/products/collections`),
-   });
+   })
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -120,16 +121,16 @@ const Action = () => {
             method: body.method,
             url: `collection${!isNew ? `/${collectid}` : ``}`,
             body: body.data ?? {},
-            successAlert:true
+            successAlert: true,
          }),
       onSuccess: () => {
-         useReFetch(`${qKey.collection}/search`);
-         navigate(`/webspaces/${storeid}/products/collections`);
+         useReFetch(`${qKey.collection}/search`)
+         navigate(`/webspaces/${storeid}/products/collections`)
       },
-   });
+   })
 
    function onSubmit(data) {
-      mutate({ data: data, method: isNew ? `post` : `put` });
+      mutate({ data: data, method: isNew ? `post` : `put` })
    }
 
    return (
@@ -142,6 +143,7 @@ const Action = () => {
                className="header_v2"
                htmlType="submit"
                Icon={isNew ? null : TfiCheck}
+               protectedKey={isNew ? permissionKey.ecom_collection_create : permissionKey.ecom_collection_update}
                title={
                   <RouteHeader
                      height="auto"
@@ -158,78 +160,68 @@ const Action = () => {
                headAction={
                   <>
                      {!isNew ? (
-                        <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
-                           Устгах
-                        </Button>
+                        <PermissionWrapper accessKey={permissionKey.ecom_collection_delete}>
+                           <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
+                              Устгах
+                           </Button>
+                        </PermissionWrapper>
                      ) : (
                         <div />
                      )}
-                     <Button
-                        icon={<GoArrowLeft />}
-                        onClick={() => navigate(`/webspaces/${storeid}/products/collections`)}
-                        variant="secondary"
-                     >
+                     <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/products/collections`)} variant="secondary">
                         Болих
                      </Button>
                   </>
                }
             />
          </Sticky>
-         <div className="parent">
-            <div className="main_sectors">
-               <WrapperBox padding="25px 25px">
-                  <TextInput
-                     name="name"
-                     label="Коллекцийн нэр"
-                     control={control}
-                     rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }}
-                     placeholder="Коллекцийн нэр..."
-                  />
+         <PermissionWrapper size="lg" accessKey={isNew ? permissionKey.ecom_collection_create : permissionKey.ecom_collection_update}>
+            <div className="parent">
+               <div className="main_sectors">
+                  <WrapperBox padding="25px 25px">
+                     <TextInput name="name" label="Коллекцийн нэр" control={control} rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }} placeholder="Коллекцийн нэр..." />
 
-                  <ImagesAction state={collection} setValue={setValue} onChange={setValue} />
-               </WrapperBox>
+                     <ImagesAction state={collection} setValue={setValue} onChange={setValue} />
+                  </WrapperBox>
 
-               <WrapperBox padding="0px 0px 25px 0px">
-                  <div className="select_type">
-                     <div className="parent_label">
-                        Бараа сонгох аргачлал{' '}
-                        {/* <TooltipWithTrigger content="Сонгосон барааг оруулах эсвэл боломжит бараануудаас нөхцлөөр сонгох эсэх" /> */}
-                     </div>
-                     <div className="select_section">
-                        <Checkbox
-                           checked={collection.method === method.manual}
-                           // onChange={(e) => setValue('method', e ? 'manual' : 'auto')}
-                           label="Гараар сонгох"
-                        />
-                        {/* <Checkbox
+                  <WrapperBox padding="0px 0px 25px 0px">
+                     <div className="select_type">
+                        <div className="parent_label">
+                           Бараа сонгох аргачлал {/* <TooltipWithTrigger content="Сонгосон барааг оруулах эсвэл боломжит бараануудаас нөхцлөөр сонгох эсэх" /> */}
+                        </div>
+                        <div className="select_section">
+                           <Checkbox
+                              checked={collection.method === method.manual}
+                              // onChange={(e) => setValue('method', e ? 'manual' : 'auto')}
+                              label="Гараар сонгох"
+                           />
+                           {/* <Checkbox
                            checked={collection.method === method.auto}
                            onChange={(e) => (
                               setValue('method', e ? 'auto' : 'manual'), setValue('conditions', e ? [initialConditions] : [])
                            )}
                            label="Нөхцөлтэй сонгох"
                         /> */}
+                        </div>
                      </div>
-                  </div>
-                  {collection?.method === method.manual ? (
-                     <SelectProduct padding="0px 30px" control={control} />
-                  ) : (
-                     <ConditionParent control={control} />
-                  )}
-               </WrapperBox>
+                     {collection?.method === method.manual ? <SelectProduct padding="0px 30px" control={control} /> : <ConditionParent control={control} />}
+                  </WrapperBox>
+               </div>
+
+               <div className="right_sector">
+                  <WrapperBox padding="25px">
+                     <Controller
+                        name="isPublished"
+                        control={control}
+                        rules={{ required: false }}
+                        render={({ field }) => {
+                           return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+                        }}
+                     />
+                  </WrapperBox>
+               </div>
             </div>
-            <div className="right_sector">
-               <WrapperBox padding="25px">
-                  <Controller
-                     name="isPublished"
-                     control={control}
-                     rules={{ required: false }}
-                     render={({ field }) => {
-                        return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />;
-                     }}
-                  />
-               </WrapperBox>
-            </div>
-         </div>
+         </PermissionWrapper>
 
          {/* <div className="button_header">
             {!isNew ? (
@@ -245,33 +237,35 @@ const Action = () => {
          </div> */}
 
          <Dialog open={confirm} onCancel={() => setConfirm(false)}>
-            <DeleteContent isLoading={isLoading} modal={setConfirm} handle={() => mutate({ method: 'delete' })} />
+            <DeleteContent protectedKey={permissionKey.ecom_collection_delete} isLoading={isLoading} modal={setConfirm} handle={() => mutate({ method: 'delete' })} />
          </Dialog>
       </StyledCollectAction>
-   );
-};
+   )
+}
 
-export default Action;
+export default Action
 
 const ConditionParent = ({ control }) => {
-   const { fields, append, remove, update } = useFieldArray({ control, name: 'conditions' });
+   const { fields, append, remove, update } = useFieldArray({ control, name: 'conditions' })
 
    const filtered = (select) => {
       return (
          Object.keys(options)
             ?.map((item) => ({ value: item, label: options[item]?.label }))
             ?.filter((filteritem) => !fields.find((el) => el.option === filteritem.value && el.option !== select.option)) ?? []
-      );
-   };
+      )
+   }
 
    return (
       <StyledCondition>
-         {fields.length > 0 && <div className="cond_item">
-            <span className="count"></span>
-            <div className="label">Бараа хайх нөхцөл</div>
-            <div className="label">Харьцуулах үйлдэл</div>
-            <div className="label">Харьцуулалт хийх утга</div>
-         </div>}
+         {fields.length > 0 && (
+            <div className="cond_item">
+               <span className="count"></span>
+               <div className="label">Бараа хайх нөхцөл</div>
+               <div className="label">Харьцуулах үйлдэл</div>
+               <div className="label">Харьцуулалт хийх утга</div>
+            </div>
+         )}
 
          {fields?.map((item, index) => {
             return (
@@ -290,9 +284,7 @@ const ConditionParent = ({ control }) => {
                      width="100%"
                      options={Object.keys(operation)
                         ?.map((item) => ({ value: item, label: operation[item]?.label }))
-                        ?.filter((element) =>
-                           options[item.option]?.type === 'number' ? element : element.value === 'contains' ? element : false
-                        )}
+                        ?.filter((element) => (options[item.option]?.type === 'number' ? element : element.value === 'contains' ? element : false))}
                      onChange={(e) => update(index, { ...item, operation: e })}
                   />
                   <TextInput
@@ -312,15 +304,13 @@ const ConditionParent = ({ control }) => {
                      </button>
                   </StyledAction>
                </div>
-            );
+            )
          })}
 
-         {filtered({ option: null })?.length > 0 ? (
-            <AddTextButton onClick={() => append(initialConditions)} padding="20px 38px" text="Бүтээгдэхүүний сонголт нэмэх" />
-         ) : null}
+         {filtered({ option: null })?.length > 0 ? <AddTextButton onClick={() => append(initialConditions)} padding="20px 38px" text="Бүтээгдэхүүний сонголт нэмэх" /> : null}
       </StyledCondition>
-   );
-};
+   )
+}
 
 const StyledCondition = styled.div`
    padding: 0px 30px;
@@ -341,7 +331,7 @@ const StyledCondition = styled.div`
          opacity: 0.7;
       }
    }
-`;
+`
 
 const StyledCollectAction = styled.form`
    margin-bottom: 80px;
@@ -381,4 +371,4 @@ const StyledCollectAction = styled.form`
          grid-gap: 15px;
       }
    }
-`;
+`

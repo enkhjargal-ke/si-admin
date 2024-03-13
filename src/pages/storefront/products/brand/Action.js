@@ -1,26 +1,27 @@
-import React, { useEffect } from 'react';
-import { slugify, SlugOnContent } from 'utils/Slugify';
-import { useForm } from 'react-hook-form';
-import request from 'utils/request';
-import { useMutation } from '@tanstack/react-query';
-import { TextInput, Button, TagActive } from 'components/custom';
-import { actionTypes } from 'utils/config/enums';
-import styled from 'styled-components';
-import ImagesAction from '../container/ImagesAction';
-import DeleteContent from 'components/DeleteContent';
+import React, { useEffect } from 'react'
+import { slugify, SlugOnContent } from 'utils/Slugify'
+import { useForm } from 'react-hook-form'
+import request from 'utils/request'
+import { useMutation } from '@tanstack/react-query'
+import { TextInput, Button, TagActive } from 'components/custom'
+import { actionTypes } from 'utils/config/enums'
+import styled from 'styled-components'
+import ImagesAction from '../container/ImagesAction'
+import DeleteContent from 'components/DeleteContent'
 // import SetErrorToInput from 'utils/setErroToInput';
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initial = { name: '', slug: '', image: '', images: [], icon: '' };
+const initial = { name: '', slug: '', image: '', images: [], icon: '' }
 
 const Action = ({ selected, handle, refetch }) => {
-   const { handleSubmit, control, watch, setValue, reset } = useForm({ mode: "onChange", defaultValues: initial });
-   const brand = watch();
+   const { handleSubmit, control, watch, setValue, reset } = useForm({ mode: 'onChange', defaultValues: initial })
+   const brand = watch()
 
    useEffect(() => {
       if (selected.type !== 'add') {
-         reset(selected.data);
+         reset(selected.data)
       }
-   }, []);
+   }, [])
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -33,68 +34,67 @@ const Action = ({ selected, handle, refetch }) => {
          }),
       // onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
-         refetch?.();
-         handle(false, handle.type);
+         refetch?.()
+         handle(false, handle.type)
       },
-   });
+   })
 
    if (selected.type === 'delete') {
-      return <DeleteContent isLoading={isLoading} modal={handle} handle={() => mutate(selected.data)} />;
+      return <DeleteContent protectedKey={permissionKey.ecom_brand_delete} isLoading={isLoading} modal={handle} handle={() => mutate(selected.data)} />
    }
 
    return (
-      <StyledAction
-         // onSubmit={handleSubmit(onSubmit)}
-         onSubmit={(e) => {
-            e.stopPropagation();
-            handleSubmit((data) => mutate(data))(e);
-         }}
-      >
-         <TextInput
-            rules={{ required: 'Брэндийн нэр ээ оруулна уу' }}
-            name="name"
-            control={control}
-            onChange={(value) => {
-               setValue('slug', slugify(value))
-               if (selected.type !== 'add') {
-                  setValue('slug', slugify(value));
-               }
+      <PermissionWrapper size="lg" accessKey={permissionKey.ecom_brand_update}>
+         <StyledAction
+            // onSubmit={handleSubmit(onSubmit)}
+            onSubmit={(e) => {
+               e.stopPropagation()
+               handleSubmit((data) => mutate(data))(e)
             }}
-            placeholder="Брэндийн нэр"
-            label="Брэндийн нэр"
-         />
+         >
+            <TextInput
+               rules={{ required: 'Брэндийн нэр ээ оруулна уу' }}
+               name="name"
+               control={control}
+               onChange={(value) => {
+                  setValue('slug', slugify(value))
+                  if (selected.type !== 'add') {
+                     setValue('slug', slugify(value))
+                  }
+               }}
+               placeholder="Брэндийн нэр"
+               label="Брэндийн нэр"
+            />
 
-         <TextInput
-            control={control}
-            name="slug"
-            disabled={selected.type !== 'add'}
-            rules={{ required: 'Slug - оруулна уу' }}
-            label="Холбоос (slug):"
-            placeholder="Slug"
-            tooltipStyle="max-width:100%; padding:5px;"
-            tooltip={<SlugOnContent route="brands" slug={brand.slug} />}
-         />
+            <TextInput
+               control={control}
+               name="slug"
+               disabled={selected.type !== 'add'}
+               rules={{ required: 'Slug - оруулна уу' }}
+               label="Холбоос (slug):"
+               placeholder="Slug"
+               tooltipStyle="max-width:100%; padding:5px;"
+               tooltip={<SlugOnContent route="brands" slug={brand.slug} />}
+            />
 
-         <div className="slugify">
-            <span className="text_value">
-               Холбоос (slug):{' '}
-               <TagActive className="custom" >
-                  {brand.slug}
-               </TagActive>
-            </span>
-         </div>
+            <div className="slugify">
+               <span className="text_value">
+                  Холбоос (slug): <TagActive className="custom">{brand.slug}</TagActive>
+               </span>
+            </div>
 
-         <ImagesAction state={brand} setValue={setValue} onChange={setValue} />
-         <div className="button_par">
-            <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
-               {actionTypes[selected.type]?.button_text}
-            </Button>
-         </div>
-      </StyledAction>
-   );
-};
+            <ImagesAction state={brand} setValue={setValue} onChange={setValue} />
+            <div className="button_par">
+               <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
+                  {actionTypes[selected.type]?.button_text}
+               </Button>
+            </div>
+         </StyledAction>
+      </PermissionWrapper>
+   )
+}
 
-export default Action;
+export default Action
 
 const StyledAction = styled.form`
    padding: 25px 30px;
@@ -125,4 +125,4 @@ const StyledAction = styled.form`
          }
       }
    }
-`;
+`

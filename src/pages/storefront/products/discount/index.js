@@ -8,6 +8,7 @@ import Action from './Action';
 import { CommaPrice } from 'utils/CellRenders';
 import { initialAction } from 'utils/config/enums';
 import { StyledPrice } from '..';
+import { permissionKey } from 'components/PermissionWrapper'
 
 const Discount = (props) => {
    const [selectData, setSelectData] = useState(initialAction);
@@ -20,9 +21,9 @@ const Discount = (props) => {
    };
    return (
       <>
-         <Header headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
+         <Header protectedKey={permissionKey.ecom_discount_create} headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
          <Table loading={isLoading} columns={columnDef} action={handle} data={data?.map((item) => ({ id: item?._id, ...item?._source }))} />
-         <Dialog padding="0px 25px" width={600} title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
+         <Dialog padding={`${selectData?.type === 'delete'?`25px`:`0px`} 25px`} width={600} title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <Action handle={handle} selected={selectData} />
          </Dialog>
       </>

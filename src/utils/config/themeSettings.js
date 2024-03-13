@@ -21,7 +21,7 @@ export const getThemeSettings = (darkMode) => {
 
       inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
       bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg
-      ghostBg:darkMode ? '#7e819b80' : '#E9ECEFA6', //#e3e7ed - left menu bg
+      ghostBg:darkMode ? 'rgb(102 105 133 / 60%)' : 'rgb(95 118 152 / 50%)', //#e3e7ed - left menu bg
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
       isDark: darkMode,
       leftMenuWidth: 260,

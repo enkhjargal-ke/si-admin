@@ -9,6 +9,7 @@ import DeleteContent from 'components/DeleteContent';
 import { TextInput, Table, Checkbox } from 'components/custom';
 // import { actionTypes as type } from 'utils/config/enums';
 import { qKey } from 'utils/config/queryKeys';
+import { permissionKey } from 'components/PermissionWrapper'
 
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: '', roleIds: [] };
 
@@ -73,7 +74,7 @@ const HandleUsers = ({ handle, selected, rolesData }) => {
       roleMutate({ body: { roleId: data.id, action: 'REMOVE' }, method: 'put' });
    };
 
-   if (selected.type === 'delete') return <DeleteContent modal={handle} handle={() => mutate({})} isLoading={isLoading} />;
+   if (selected.type === 'delete') return <DeleteContent protectedKey={permissionKey.remove_user} modal={handle} handle={() => mutate({})} isLoading={isLoading} />;
 
    return (
       <Container>
@@ -142,6 +143,7 @@ const HandleUsers = ({ handle, selected, rolesData }) => {
                <Table
                   hideHead
                   hidePagination
+                  protectedKey={permissionKey.update_user}
                   // hideActions
                   loading={roleLoad}
                   data={
