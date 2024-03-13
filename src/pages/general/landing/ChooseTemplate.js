@@ -7,7 +7,6 @@ import { Loading, QueueAnimate, Button } from 'components/custom';
 import { BiWorld } from 'react-icons/bi';
 import { RxExternalLink } from 'react-icons/rx';
 import { MdAdminPanelSettings } from 'react-icons/md';
-// import { Result }
 
 const templates = [
    { title: 'Хоосон үүсгэх', type: 'BLANK' },

@@ -23,7 +23,7 @@ const MainAction = (props) => {
          <Header
             headerAsset={props?.headerAsset}
             title={props.name}
-            style="padding:30px 0px"
+            // style="padding:30px 0px"
             headAction={
                <CustomUpgradeButton>
                   <Button fullradius className="custom_button" icon={<Star />} onClick={() => navigate(`/plan?webid=${storeid}&type=redirect`)}>

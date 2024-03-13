@@ -1,18 +1,18 @@
-import React from 'react';
-import { HeadTitle } from 'utils/elements/Styles';
-import { RiAddLine } from 'react-icons/ri';
-import styled from 'styled-components';
-import { useParams, useNavigate } from 'react-router-dom';
-import { Skeleton, Button } from 'components/custom';
-import RouteHeader from 'components/RouteHeader';
-import { useTheme } from 'utils/hooks/useZustand';
-
+import React from 'react'
+import { HeadTitle } from 'utils/elements/Styles'
+import { RiAddLine } from 'react-icons/ri'
+import styled from 'styled-components'
+import { useParams, useNavigate } from 'react-router-dom'
+import { Skeleton, Button } from 'components/custom'
+import RouteHeader from 'components/RouteHeader'
+import { useTheme } from 'utils/hooks/useZustand'
+import PermissionWrapper from 'components/PermissionWrapper'
 // import { FaSun, FaMoon } from 'react-icons/fa';
 
-const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, style = '', headerAsset }) => {
-   const navigate = useNavigate();
+const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, className, htmlType, backAction, headAction = null, style = '', headerAsset, ...props }) => {
+   const navigate = useNavigate()
    const { menuOpen } = useTheme()
-   const { storeid } = useParams();
+   const { storeid } = useParams()
 
    return (
       <>
@@ -33,7 +33,7 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
             </StyledRoute>
          )}
 
-         <HeadTitle className={className ?? ''} customStyle={style ?? ''} headerAsset={headerAsset ? `true` : ``}>
+         <HeadTitle className={className ?? ''} customStyle={style ?? ''} headerAsset={headerAsset && !menuOpen ? `true` : ``}>
             {initialLoad ? (
                <Skeleton height="40px" width="300px" />
             ) : (
@@ -44,23 +44,25 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
             <div className="addition">
                {headAction ?? null}
                {(onClick || htmlType) && (
-                  <Button loading={isLoading} variant="primary" type={htmlType ?? 'button'} icon={Icon ? <Icon /> : <RiAddLine />} onClick={onClick}>
-                     {btntext ?? `Нэмэх`}
-                  </Button>
+                  <PermissionWrapper forceSkip={!props.protectedKey || initialLoad} accessKey={props.protectedKey}>
+                     <Button loading={isLoading} variant="primary" type={htmlType ?? 'button'} icon={Icon ? <Icon /> : <RiAddLine />} onClick={onClick}>
+                        {btntext ?? `Нэмэх`}
+                     </Button>
+                  </PermissionWrapper>
                )}
             </div>
          </HeadTitle>
       </>
-   );
-};
+   )
+}
 
-export default Header;
+export default Header
 
 const StyledRoute = styled.div`
-   .custom_header{
-      padding:14px 0px 6px 0px;
+   .custom_header {
+      padding: 14px 0px 6px 0px;
    }
-`;
+`
 
 export const HeaderWithItem = ({ initialLoad, onClick, btntext, isLoading, headAction = null, Icon, className, title, htmlType }) => {
    // const { darkMode, setDarkMode } = useThemeCtx();
@@ -81,8 +83,8 @@ export const HeaderWithItem = ({ initialLoad, onClick, btntext, isLoading, headA
             )}
          </div>
       </Container>
-   );
-};
+   )
+}
 
 const Container = styled(HeadTitle)`
    width: 100%;
@@ -102,9 +104,9 @@ const Container = styled(HeadTitle)`
          padding: 6px 15px;
       }
    }
-`;
+`
 
-import Sticky from 'components/custom/utils/Sticky';
+import Sticky from 'components/custom/utils/Sticky'
 
 export const StickyHeader = (props) => {
    return (
@@ -113,8 +115,8 @@ export const StickyHeader = (props) => {
             <HeaderWithItem {...{ ...props }} className={`header ${props.className}`} />
          </Sticky>
       </StyledHead>
-   );
-};
+   )
+}
 
 const StyledHead = styled(Sticky)`
    display: flex;
@@ -147,4 +149,4 @@ const StyledHead = styled(Sticky)`
          }
       }
    }
-`;
+`

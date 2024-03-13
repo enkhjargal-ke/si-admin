@@ -1,30 +1,31 @@
-import React, { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import Header from 'components/layouts/Header';
-import { useQuery } from '@tanstack/react-query';
-import EmptyState from 'components/EmptyState';
-import { Accordion, Skeleton, ImageHolder, Table } from 'components/custom';
-import request from 'utils/request';
-import { qKey } from 'utils/config/queryKeys';
-import { ProductAdd } from 'components/svgs/advanced';
-import styled from 'styled-components';
-import Action from './Action';
+import React, { useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import Header from 'components/layouts/Header'
+import { useQuery } from '@tanstack/react-query'
+import EmptyState from 'components/EmptyState'
+import { Accordion, Skeleton, ImageHolder, Table } from 'components/custom'
+import request from 'utils/request'
+import { qKey } from 'utils/config/queryKeys'
+import { ProductAdd } from 'components/svgs/advanced'
+import styled from 'styled-components'
+import Action from './Action'
+import { permissionKey } from 'components/PermissionWrapper'
 // import UseBardAi from 'components/UseBardAi';
 
-const defaultpag = { pageSize: 8, pageIndex: 0 };
+const defaultpag = { pageSize: 8, pageIndex: 0 }
 
 const inventoryFetchBody = {
    fullResponse: true,
    mainUrl: window.urls.product,
    url: 'inventory',
-};
+}
 
 const Inventory = (props) => {
-   const { storeid } = useParams();
-   const navigate = useNavigate();
-   const [accordion, setAccordion] = useState(``);
-   const [pagination, setPagination] = useState(defaultpag);
-   const [search, setSearch] = useState('');
+   const { storeid } = useParams()
+   const navigate = useNavigate()
+   const [accordion, setAccordion] = useState(``)
+   const [pagination, setPagination] = useState(defaultpag)
+   const [search, setSearch] = useState('')
    //  const [search, setSearch] = useState('');
 
    const { data, isLoading, refetch } = useQuery({
@@ -33,21 +34,21 @@ const Inventory = (props) => {
          request({
             ...inventoryFetchBody,
             searchParams: {
-               search:search,
+               search: search,
                size: pagination?.pageSize,
                page: pagination?.pageIndex + 1,
                sort: 'createdAt:DESC',
             },
          }),
       onSuccess: (resdata) => {
-         setAccordion(``);
+         setAccordion(``)
          setPagination({
             pageSize: resdata.meta?.size,
             pageIndex: resdata.meta?.page - 1,
             total: resdata.meta?.itemCount,
-         });
+         })
       },
-   });
+   })
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
@@ -60,6 +61,7 @@ const Inventory = (props) => {
             <EmptyState icon={<ProductAdd />} action={() => navigate(`/webspaces/${storeid}/products/new`)} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
          ) : (
             <Table
+               protectedKey={permissionKey.ecom_product_update}
                asTable={
                   isLoading ? (
                      <Skeleton range={8} height="45px" styles="margin-bottom:4px;" />
@@ -97,10 +99,10 @@ const Inventory = (props) => {
             />
          )}
       </>
-   );
-};
+   )
+}
 
-export default Inventory;
+export default Inventory
 
 const CustomTrigger = styled.div`
    display: flex;
@@ -123,4 +125,4 @@ const CustomTrigger = styled.div`
          margin-left: 15px;
       }
    }
-`;
+`

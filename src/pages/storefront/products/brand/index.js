@@ -9,6 +9,8 @@ import Action from './Action';
 import EmptyState from 'components/EmptyState';
 import { Empty } from 'components/svgs/advanced';
 import { initialAction } from 'utils/config/enums';
+import { permissionKey } from 'components/PermissionWrapper'
+
 
 const defaultpag = { pageSize: 8, pageIndex: 0 };
 
@@ -43,7 +45,7 @@ const Brand = (props) => {
 
    return (
       <>
-         <Header headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
+         <Header protectedKey={permissionKey.ecom_brand_create} headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
          {data?.length === 0 ? (
             <EmptyState icon={<Empty />} action={() => handle(true, 'add', {})} title="Анхны брэнд үүсгэх" actionTitle={`Шинэ брэнд`} />
          ) : (
@@ -63,7 +65,7 @@ const Brand = (props) => {
             width={550}
             title={props.name}
             open={selectData.isOpen}
-            drawer
+            drawer={selectData.type !=='delete'}
             onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
          >
             <Action handle={handle} selected={selectData} refetch={defaultFunc} />

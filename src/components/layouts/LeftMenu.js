@@ -3,13 +3,13 @@ import styled from 'styled-components';
 import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { getWeb, getWebList } from 'pages/general/components/useQueryFn';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
-import { Star } from 'components/svgs/menu';
+// import { Star } from 'components/svgs/menu';
 import { useAuth, useTheme, useWarning } from 'utils/hooks/useZustand';
 import SubMenu from './SubMenu';
 // import useSearchParams from 'utils/hooks/CustomSearchParams';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 import WebList from './components/WebList';
-import { Skeleton, Popover, Button, TooltipWithTrigger } from 'components/custom';
+import { Skeleton, Popover, TooltipWithTrigger } from 'components/custom';
 import UserPopUp from './components/UserPopup';
 import NameLetter from './components/NameLetter';
 import { RiArrowLeftSLine } from 'react-icons/ri';
@@ -89,7 +89,7 @@ const LeftMenu = ({ menuData }) => {
                   </div>
                </Popover>
 
-               <div className={`bottom_items plans ${menuOpen ? `` : `closed`}`}>
+               {/* <div className={`bottom_items plans ${menuOpen ? `` : `closed`}`}>
                   {menuOpen && (
                      <div className="info">
                         <Star />
@@ -99,7 +99,7 @@ const LeftMenu = ({ menuData }) => {
                   <Button className="custom_button" onClick={() => navigate(`/plan?webid=${storeid}&type=redirect`)} sizes="sm">
                      Багц
                   </Button>
-               </div>
+               </div> */}
             </div>
          </div>
       </Container>

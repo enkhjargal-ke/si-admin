@@ -163,8 +163,8 @@ export default [
       subMenu: [
          { name: 'Тохиргоо', path: '', Component: SettingsPage, hideSub: true },
 
-         { name: 'Админ эрх', path: 'roles', Component: RolesPage, description: 'Админ хэрэглэгчийн эрхийн тохиргоог нэмэх, засварлах', icon: <PiUserCircleGearLight />, group: group.admin },
-         { name: 'Админ хэрэглэгч', path: 'users', Component: Users, description: 'Админ хэрэглэгчдийг нэмэх, удирдах', icon: <PiUserCirclePlusLight />, group: group.admin },
+         { name: 'Админ эрх', protectedKey:'read-role', path: 'roles', Component: RolesPage, description: 'Админ хэрэглэгчийн эрхийн тохиргоог нэмэх, засварлах', icon: <PiUserCircleGearLight />, group: group.admin },
+         { name: 'Админ хэрэглэгч', protectedKey:'read-user', path: 'users', Component: Users, description: 'Админ хэрэглэгчдийг нэмэх, удирдах', icon: <PiUserCirclePlusLight />, group: group.admin },
          {
             name: 'Вэбсайт удирдлага',
             path: 'websettings',

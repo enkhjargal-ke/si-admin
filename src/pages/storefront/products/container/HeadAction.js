@@ -4,6 +4,7 @@ import { BiDotsHorizontalRounded } from 'react-icons/bi';
 import { Popover, Dialog } from 'components/custom';
 import DeleteContent from 'components/DeleteContent';
 import { CiTrash } from 'react-icons/ci';
+import { permissionKey } from 'components/PermissionWrapper'
 
 const HeadAction = ({ isLoading, mutate, addition, isUpdate }) => {
    const [confirm, setConfirm] = useState(false);
@@ -25,7 +26,7 @@ const HeadAction = ({ isLoading, mutate, addition, isUpdate }) => {
          </Popover>}
          {addition}
          <Dialog open={confirm} onCancel={(e) => setConfirm(e)}>
-            <DeleteContent handle={() => mutate({ method: 'delete' })} modal={(e) => setConfirm(e)} isLoading={isLoading} />
+            <DeleteContent protectedKey={permissionKey.ecom_product_delete} handle={() => mutate({ method: 'delete' })} modal={(e) => setConfirm(e)} isLoading={isLoading} />
          </Dialog>
       </StyledAddition>
    );

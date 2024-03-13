@@ -1,20 +1,21 @@
-import React, { useState } from 'react';
-import Header from 'components/layouts/Header';
-import { Link } from 'react-router-dom';
-import { WrapperBox } from 'utils/elements/Styles';
-import styled from 'styled-components';
-import { IoSearchOutline } from 'react-icons/io5';
-import { TextInput } from 'components/custom'; // Ta
-import WarnTrigger from 'components/WarnToolTip';
-import { useWarning } from 'utils/hooks/useZustand';
+import React, { useState } from 'react'
+import Header from 'components/layouts/Header'
+import { Link } from 'react-router-dom'
+import { WrapperBox } from 'utils/elements/Styles'
+import styled from 'styled-components'
+import { IoSearchOutline } from 'react-icons/io5'
+import { TextInput } from 'components/custom' // Ta
+import WarnTrigger from 'components/WarnToolTip'
+import { useWarning } from 'utils/hooks/useZustand'
+import PermissionWrapper from 'components/PermissionWrapper'
 
 const Settings = (props) => {
-   const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive));
-   const [searchWeb, setSearchWeb] = useState('');
+   const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive))
+   const [searchWeb, setSearchWeb] = useState('')
    const groupBy = Object.groupBy(
       props.subMenu.filter((item) => item.name !== '#' && !item.hideSub)?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase())) ?? [],
       ({ group }) => group
-   );
+   )
 
    return (
       <>
@@ -40,22 +41,32 @@ const Settings = (props) => {
                      <StyledTitle className="title">{element}</StyledTitle>
                      <StyledCardParent>
                         {groupBy[element].map((item, index) => {
-                           const foundWarn = warnInSetting.find((element) => element.key === item.path);
-                           return (
-                              <Link to={`${item.path}`} key={index} className="card">
-                                 <div className="custom_svg">
-                                    {item.icon ?? ''} <WarnTrigger size="sm" side="top" data={foundWarn} />{' '}
-                                 </div>
-                                 <div className="text_parent">
-                                    <div className="title one_line">{item.name}</div>
-                                    <p className="description">{item.description}</p>
-                                 </div>
-                              </Link>
-                           );
+                           const foundWarn = warnInSetting.find((element) => element.key === item.path)
+                           const PrivateComp = () => {
+                              return (
+                                 <Link to={`${item.path}`} className="card">
+                                    <div className="custom_svg">
+                                       {item.icon ?? ''} <WarnTrigger size="sm" side="top" data={foundWarn} />{' '}
+                                    </div>
+                                    <div className="text_parent">
+                                       <div className="title one_line">{item.name}</div>
+                                       <p className="description">{item.description}</p>
+                                    </div>
+                                 </Link>
+                              )
+                           }
+                           if (item.protectedKey)
+                              return (
+                                 <PermissionWrapper key={index} accessKey={item.protectedKey}>
+                                    <PrivateComp />
+                                 </PermissionWrapper>
+                              )
+
+                           return <PrivateComp key={index} />
                         })}
                      </StyledCardParent>
                   </React.Fragment>
-               );
+               )
             })}
 
             {/* {props.subMenu
@@ -75,10 +86,10 @@ const Settings = (props) => {
             {/* </StyledCardParent> */}
          </WrapperBox>
       </>
-   );
-};
+   )
+}
 
-export default Settings;
+export default Settings
 
 const StyledTitle = styled.div`
    padding: 24px 12px 0px 20px;
@@ -86,7 +97,7 @@ const StyledTitle = styled.div`
    font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
    letter-spacing: 0.2px;
-`;
+`
 
 const StyledCardParent = styled.div`
    display: grid;
@@ -134,4 +145,4 @@ const StyledCardParent = styled.div`
          background-color: ${(props) => props.theme.bgHover};
       }
    }
-`;
+`

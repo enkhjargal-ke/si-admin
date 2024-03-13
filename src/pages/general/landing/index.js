@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 // import { FaRegCircleCheck } from 'react-icons/fa6';
-import { RxExternalLink } from 'react-icons/rx';
-import { MdAdminPanelSettings } from 'react-icons/md'; // MdOutlineDangerous, MdWorkspacePremium,
+// import { RxExternalLink } from 'react-icons/rx';
+// import { MdAdminPanelSettings } from 'react-icons/md'; // MdOutlineDangerous, MdWorkspacePremium,
 import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/custom'; // TagActive
 import { rotate } from 'components/custom/Loading';
 import { getWebList } from 'pages/general/components/useQueryFn';
@@ -12,6 +12,7 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
 // import { BiWorld } from 'react-icons/bi';
 import WebCreateAction from 'pages/general/landing/Action';
 import { IoSearchOutline } from 'react-icons/io5';
+import { RxDashboard } from "react-icons/rx";
 // import TestDrag from "components/TestDrag"
 
 const Status = Object.freeze({
@@ -176,12 +177,12 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                {!setSearch && (
                   <div className="hover_sector">
                      <QueueAnimate className="btns">
-                        <Button onClick={() => asLinkTag(data?.id, 'builder')}>
+                        {/* <Button onClick={() => asLinkTag(data?.id, 'builder')}>
                            <RxExternalLink />
                            Web Builder
-                        </Button>
-                        <Button onClick={() => asLinkTag(data?.id, 'admin')}>
-                           <MdAdminPanelSettings /> Admin
+                        </Button> */}
+                        <Button size="lg" onClick={() => asLinkTag(data?.id, 'admin')}>
+                           <RxDashboard /> Админ хуудас
                         </Button>
                      </QueueAnimate>
                      {/* buruu ajillaj baigaa bolohoor tur commit hiisen */}
@@ -256,17 +257,9 @@ const StoreCardStyle = styled.div`
             align-items: center;
             gap: 15px;
             button {
-               font-weight: ${(props) => props.theme.fontSemiBold};
-               display: flex;
-               align-items: center;
-               gap: 8px;
                transform: translate(0%, 60%);
                scale: 0.9;
                opacity: 0 !important;
-               transition: all 0.3 ease;
-               svg {
-                  font-size: 16px;
-               }
             }
          }
       }

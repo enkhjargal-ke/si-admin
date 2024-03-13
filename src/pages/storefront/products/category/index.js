@@ -13,6 +13,7 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import CategoryAction from './CategoryAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+import { permissionKey } from 'components/PermissionWrapper'
 
 export const fecthBodyCategory = {
    mainUrl: window.urls.product,
@@ -40,6 +41,7 @@ const Category = (props) => {
             title={`${props.name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
             onClick={() => setSelect({ isOpen: true, type: 'add' })}
             btntext="Ангилал нэмэх"
+            protectedKey={permissionKey.ecom_category_create}
          />
 
          {!isLoading && data.data.length === 0 ? (
