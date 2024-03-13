@@ -38,7 +38,7 @@ const SelectStaffs = ({ control, name }) => {
                         label={
                            <div className="items">
                               {item._source?.image === '' ? (
-                                 <ColorName backgcolor={backColor}>{item._source?.firstname.charAt(0).toUpperCase()}</ColorName>
+                                 <ColorName backgcolor={backColor}>{item._source?.firstname.charAt(0)?.toUpperCase()}</ColorName>
                               ) : (
                                  <img src={item._source?.image ?? ImageHolder} alt="img" />
                               )}

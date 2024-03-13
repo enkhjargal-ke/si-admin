@@ -1,41 +1,42 @@
-import { Button, Switch } from 'components/custom';
-import React, { useEffect, useState } from 'react';
-import messageAlert from 'utils/MessageAlert';
-import { useMutation } from '@tanstack/react-query';
-import styled from 'styled-components';
-import request, { queryData } from 'utils/request';
-import { useParams } from 'react-router-dom';
-import DeleteWeb from './DeleteWeb';
+import { Button, Switch } from 'components/custom'
+import React, { useEffect, useState } from 'react'
+import messageAlert from 'utils/MessageAlert'
+import { useMutation } from '@tanstack/react-query'
+import styled from 'styled-components'
+import request, { queryData } from 'utils/request'
+import { useParams } from 'react-router-dom'
+import DeleteWeb from './DeleteWeb'
+import { qKey } from 'utils/config/queryKeys'
 // import Accordning from 'components/custom/Accordning';
 
 const OtherService = () => {
-   const { storeid } = useParams();
-   const [webData, setWebData] = useState({});
-   const web = queryData('web', storeid);
+   const { storeid } = useParams()
+   const [webData, setWebData] = useState({})
+   const web = queryData('web', storeid)
    const { isLoading, mutate } = useMutation({
       mutationKey: ['redeploy'],
       mutationFn: () => request({ mainUrl: window.urls.web, url: `web/redeploy/${storeid}`, method: 'post' }),
       onSuccess: () => {
-         messageAlert('Хүсэлт амжилттай');
+         messageAlert('Хүсэлт амжилттай')
       },
-   });
+   })
 
    const { mutate: webMutate } = useMutation({
-      mutationKey: ['web'],
+      mutationKey: [qKey.web],
       mutationFn: (body) => request({ mainUrl: window.urls.web, body: body, url: `web/${storeid}`, method: 'put' }),
       onSuccess: (resdata) => {
-         setWebData(resdata);
-         messageAlert(`Preview mode ( ${resdata.previewModeOn ? `ON` : `OFF`} )`);
+         setWebData(resdata)
+         messageAlert(`Preview mode ( ${resdata.previewModeOn ? `ON` : `OFF`} )`)
       },
-   });
+   })
 
    useEffect(() => {
-      setWebData(web);
-   }, []);
+      setWebData(web)
+   }, [])
 
    const switchPreview = (e) => {
-      webMutate({ ...webData, previewModeOn: e });
-   };
+      webMutate({ ...webData, previewModeOn: e })
+   }
 
    return (
       <Container>
@@ -58,10 +59,10 @@ const OtherService = () => {
 
          <DeleteWeb />
       </Container>
-   );
-};
+   )
+}
 
-export default OtherService;
+export default OtherService
 
 const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
@@ -77,4 +78,4 @@ const Container = styled.div`
       flex-direction: column;
       gap: 10px;
    }
-`;
+`

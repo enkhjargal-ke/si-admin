@@ -6,7 +6,7 @@ export const getThemeSettings = (darkMode) => {
    const config = {
       // background: darkMode ? '#212134' : '#fcfcfc',
       status: darkMode ? 'dark' : 'light',
-      bodyBackground: darkMode ? '#0f172a' : '#eceff3', //#f6fafe
+      bodyBackground: darkMode ? '#0f172a' : '#f4f5ff', //#f6fafe   lastone - #eceff3
       boxBackground: darkMode ? '#1e293b' : '#fff', //#1b1d1eb3 - only dark mode
       //   bodyBackground: darkMode ? 'radial-gradient( circle at 64% 42%,  #17262f 0, #18171c 57%, #141414 100%)' : '#eceff3', //#f6fafe
       //   boxBackground: darkMode ? 'rgba(34,35,37,1)' : '#fff',
@@ -21,6 +21,7 @@ export const getThemeSettings = (darkMode) => {
 
       inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
       bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg
+      ghostBg:darkMode ? 'rgb(102 105 133 / 60%)' : 'rgb(95 118 152 / 50%)', //#e3e7ed - left menu bg
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
       isDark: darkMode,
       leftMenuWidth: 260,
@@ -38,7 +39,6 @@ export const getThemeSettings = (darkMode) => {
       fontNormal: '500',
       fontSemiBold: '500',
       fontBold: '600',
-
       heightMd: 36,
       heightSm: 29,
       heightLg: 40,
@@ -238,6 +238,18 @@ export const GlobalStyles = createGlobalStyle`
         padding-right: 15px;
         max-width:1200px;
         width:100%;
+    }
+    .sticky_footer{
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      background-color: ${(props) => props.theme.boxBackground};
+      border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      padding: 25px 0px;
     }
 
     [data-scrollable]{

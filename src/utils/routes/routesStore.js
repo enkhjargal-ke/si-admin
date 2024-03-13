@@ -2,6 +2,8 @@ import React from 'react';
 // import { qKey } from "utils/config/queryKeys";
 import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat } from 'components/svgs/menu';
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
+
+const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'));
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
 const FormData = React.lazy(() => import('pages/storefront/form/formdata'));
@@ -67,10 +69,11 @@ export default [
       path: 'mainsetting',
       icon: Dashboard, // webbuilder
       subMenu: [
-         { name: 'Хуудас удирдах', path: '', Component: Pages },
+         { name: 'Веб сайт', path: '', Component: WebMainAction },
+         { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
          { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
-         { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
+         // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
    {
@@ -160,8 +163,8 @@ export default [
       subMenu: [
          { name: 'Тохиргоо', path: '', Component: SettingsPage, hideSub: true },
 
-         { name: 'Админ эрх', path: 'roles', Component: RolesPage, description: 'Админ хэрэглэгчийн эрхийн тохиргоог нэмэх, засварлах', icon: <PiUserCircleGearLight />, group: group.admin },
-         { name: 'Админ хэрэглэгч', path: 'users', Component: Users, description: 'Админ хэрэглэгчдийг нэмэх, удирдах', icon: <PiUserCirclePlusLight />, group: group.admin },
+         { name: 'Админ эрх', protectedKey:'read-role', path: 'roles', Component: RolesPage, description: 'Админ хэрэглэгчийн эрхийн тохиргоог нэмэх, засварлах', icon: <PiUserCircleGearLight />, group: group.admin },
+         { name: 'Админ хэрэглэгч', protectedKey:'read-user', path: 'users', Component: Users, description: 'Админ хэрэглэгчдийг нэмэх, удирдах', icon: <PiUserCirclePlusLight />, group: group.admin },
          {
             name: 'Вэбсайт удирдлага',
             path: 'websettings',

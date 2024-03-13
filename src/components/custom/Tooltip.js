@@ -1,11 +1,11 @@
-import React from 'react';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import styled, { keyframes } from 'styled-components';
 import { TooltipIcon } from 'components/svgs/menu';
+import React from 'react';
+import styled, { keyframes } from 'styled-components';
 
-const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentStyle = '', width }) => {
+const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentstyle = '', width }) => {
    return (
-      <TooltipComponent sideOffset={sideOffset ?? 5} side={side ?? 'top'} align="center" content={content ?? ''} contentstyle={contentStyle} width={width}>
+      <TooltipComponent sideOffset={sideOffset ?? 5} side={side ?? 'top'} align="center" content={content ?? ''} contentstyle={contentstyle} width={width}>
          <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
             {children ?? <TooltipIcon />}
          </StyledTrigger>
@@ -40,8 +40,10 @@ export const TooltipComponent = ({ content, children, rootProps = {}, ...props }
                   side={props.side ?? 'top'}
                   sideOffset={props.sideOffset ?? 0}
                   align={props.align ?? 'center'}
-                  contentstyle={props.contentstyle ?? ''}
                   width={props.width ?? ''}
+                  padding={props.padding}
+                  borderradius={props.borderRadius ?? ''}
+                  contentstyle={props.contentstyle ?? ''}
                >
                   {content}
                   <TooltipArrow />
@@ -86,7 +88,7 @@ const slideLeftAndFade = keyframes`
 const slideUpAndFade = keyframes`
 from {
    opacity: 0;
-   transform: translateY(2px);
+   transform: translateY(6px);
  }
  to {
    opacity: 1;
@@ -96,10 +98,12 @@ from {
 
 const TooltipContent = styled(Tooltip.Content)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
-   padding: 12px 24px;
+   border-radius: ${(props) => props.borderradius ?? props.theme.halfBorderRadius};
+   padding: ${(props) => props.padding ?? `10px 18px`};
+   overflow: hidden;
    /* max-width: ${(props) => props.width ?? `220px`}; */
-   ${props=>props.width ?`max-width:${props.width};`: `max-width:220px;`}
-   ${props=>props.width ?`width:${props.width};`: ``}
+   ${(props) => (props.width ? `max-width:${props.width};` : `max-width:220px;`)}
+   ${(props) => (props.width ? `width:${props.width};` : ``)}
    line-height: 1.65;
    color: #fff;
    background-color: #000624;
@@ -123,7 +127,7 @@ const TooltipContent = styled(Tooltip.Content)`
       animation-name: ${slideUpAndFade};
    }
 
-   ${(props) => props.contentStyle}
+   ${(props) => props.contentstyle}
 `;
 const TooltipArrow = styled(Tooltip.Arrow)`
    fill: #000624;

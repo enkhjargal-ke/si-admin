@@ -12,6 +12,7 @@ import EmptyState from 'components/EmptyState';
 import request from 'utils/request';
 import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
+import { permissionKey } from 'components/PermissionWrapper'
 
 
 const Collections = (props) => {
@@ -38,6 +39,7 @@ const Collections = (props) => {
             // onClick={() => setSelect({ isOpen: true, type: 'add' })}
             onClick={() => navigate('new')}
             btntext={props.name + ' нэмэх'}
+            protectedKey={permissionKey.ecom_collection_create}
          />
 
          {!isLoading && data?.length === 0 ? (

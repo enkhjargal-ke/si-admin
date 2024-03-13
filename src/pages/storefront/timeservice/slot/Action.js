@@ -6,8 +6,7 @@ import RouteHeader from 'components/RouteHeader';
 import { addMinutes, format, formatISO } from 'date-fns';
 import React, { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { GoArrowLeft } from 'react-icons/go';
-import { TfiCheck } from 'react-icons/tfi';
+import { GoArrowLeft, GoTrash } from 'react-icons/go';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
@@ -34,28 +33,14 @@ const initialType = Object.freeze([
 
 const Action = () => {
    const navigate = useNavigate();
-   const { slotid, storeid } = useParams();
-   const isNew = slotid === 'new';
+   const { storeid } = useParams();
    const checkedDataWrapperRef = useRef();
-   const { handleSubmit, control, reset, watch, setValue, setError, clearErrors, unregister } = useForm({ defaultValues: initial });
+   const { handleSubmit, control, watch, setValue, setError, clearErrors, unregister } = useForm({ defaultValues: initial });
    const slot = watch();
    const [serviceData, setServiceData] = useState();
-   const [chekedData, setChekedData] = useState({ checked: false, data: [] });
+   const [checkedData, setCheckedData] = useState({ checked: false, data: [] });
    const [workingSchedule, setWorkingSchedule] = useState([]);
 
-   useQuery({
-      enabled: !isNew,
-      queryKey: [qKey.slot, slotid],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: `slot/${slotid}`,
-         }),
-      onSuccess: (resdata) => {
-         reset({ ...resdata?._source, id: resdata?._id });
-      },
-      onError: () => navigate(`/webspaces/${storeid}/timeservice/slot`),
-   });
    const { mutate: mutateCheck, isLoading: isLoadingCheck } = useMutation({
       mutationFn: (body) =>
          request({
@@ -65,11 +50,10 @@ const Action = () => {
             body: body ?? {},
          }),
       onSuccess: (data) => {
-         setChekedData({ checked: true, data });
-         //  useReFetch(`${qKey.slot}/search`);
-         //  navigate(`/webspaces/${storeid}/timeservice/slot`);
+         setCheckedData({ checked: true, data });
       },
    });
+
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -83,6 +67,7 @@ const Action = () => {
          navigate(`/webspaces/${storeid}/timeservice/slot`);
       },
    });
+
    const { isLoading: isLoadingService, data: serviceDatas } = useQuery({
       queryKey: [qKey.service],
       queryFn: () =>
@@ -92,14 +77,15 @@ const Action = () => {
             method: 'post',
             body: {
                page: 1,
-               pageSize: 10,
+               pageSize: 100,
             },
          }),
    });
 
-   useEffect(() => {
-      if (slot?.service_id) {
-         setServiceData(serviceDatas?.find((item) => item._id === slot.service_id)?._source);
+   const { isFetching: isLoadingSchedule } = useQuery({
+      enabled: slot?.service_id && slot?.service_id !== '' ? true : false,
+      queryKey: [qKey.slot, slot?.service_id],
+      queryFn: () =>
          request({
             mainUrl: window.urls.product,
             url: `schedule/list`,
@@ -107,25 +93,38 @@ const Action = () => {
             body: {
                service_id: slot?.service_id,
             },
-         }).then((resdata) => {
-            const data = resdata.map((item) => item?._source);
-            const dd = { ...weekday, ...Object.groupBy(data, (item) => item.week_day) };
-            setWorkingSchedule(Object.entries(dd));
-         });
+         }),
+      onSuccess: (resdata) => {
+         const data = resdata.map((item) => item?._source);
+         const dd = { ...weekday, ...Object.groupBy(data, (item) => item.week_day) };
+         setWorkingSchedule(Object.entries(dd));
+      },
+   });
+
+   useEffect(() => {
+      if (slot?.service_id) {
+         setServiceData(serviceDatas?.find((item) => item._id === slot.service_id)?._source);
       }
    }, [slot?.service_id]);
+
    useEffect(() => {
       if (slot?.interval_type === 'based_duration') {
          unregister('interval_duration_minute');
       }
    }, [slot?.interval_type]);
 
-   const onSubmit = (data) => {
-      mutate({ data: data, method: isNew ? `post` : `put` });
+   const onSubmit = () => {
+      mutate({ data: { slots: checkedData?.data }, method: `post` });
    };
    const handleCheckForm = (data) => {
       mutateCheck(data);
       checkedDataWrapperRef.current.focus();
+   };
+
+   const rowAction = (condition, index) => {
+      if (condition === 'remove') {
+         setCheckedData((prev) => ({ checked: true, data: prev?.data?.filter((item, ind) => ind !== index) }));
+      }
    };
    return (
       <StyledAction>
@@ -135,14 +134,14 @@ const Action = () => {
                isLoading={isLoading}
                className="header_v2"
                // htmlType="submit"
-               Icon={isNew ? null : TfiCheck}
+               // Icon={isNew ? null : TfiCheck}
                title={
                   <RouteHeader
                      height="auto"
                      data={[
                         { title: 'Цагийн хуваарь', onClick: () => navigate(`/webspaces/${storeid}/timeservice/slot`) },
                         {
-                           title: isNew ? 'Цагийн хуваарь үүсгэх' : slot?.firstname + ' ' + slot?.lastname ?? '...',
+                           title: 'Цагийн хуваарь үүсгэх',
                            isActive: true,
                         },
                      ]}
@@ -157,17 +156,16 @@ const Action = () => {
                      </Button>
                      <Button
                         loading={isLoading}
-                        disabled={!chekedData?.checked && chekedData?.data?.length === 0}
+                        disabled={!checkedData?.checked && checkedData?.data?.length === 0}
                         variant="primary"
                         icon={<RiAddLine />}
                         type={'submit'}
-                        onClick={handleSubmit(onSubmit)}
+                        onClick={onSubmit}
                      >
                         Хадгалах
                      </Button>
                   </>
                }
-               // onClick={handleSubmit(onSubmit)}
             />
          </Sticky>
 
@@ -191,13 +189,7 @@ const Action = () => {
                      </div>
                      <div className="items">
                         <div className="item">
-                           <DatePicker
-                              width="100%"
-                              label="Эхлэх огноо"
-                              name="start_date"
-                              control={control}
-                              rules={{ required: 'Эхлэх огноогоо оруулна уу' }}
-                           />
+                           <DatePicker width="100%" label="Эхлэх огноо" name="start_date" control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
                            <TextInput
                               label="Эхлэх цаг"
                               value={slot?.start_date ? format(slot.start_date, 'HH:mm', { locale: mn }) : '00:00'}
@@ -206,23 +198,14 @@ const Action = () => {
                                     setError('start_date', { message: 'Эхлэх огноо оруулна уу' }, { shouldFocus: true });
                                     return;
                                  }
-                                 setValue(
-                                    'start_date',
-                                    formatISO(new Date(`${slot?.start_date?.split('T')[0]} ${value}`), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-                                 );
+                                 setValue('start_date', formatISO(new Date(`${slot?.start_date?.split('T')[0]} ${value}`), "yyyy-MM-dd'T'HH:mm:ss'Z'"));
                               }}
                               // width="100px"
                               type="time"
                            />
                         </div>
                         <div className="item">
-                           <DatePicker
-                              width="100%"
-                              label="Дуусах огноо"
-                              name="end_date"
-                              control={control}
-                              rules={{ required: 'Дуусах огноогоо оруулна уу' }}
-                           />
+                           <DatePicker width="100%" label="Дуусах огноо" name="end_date" control={control} rules={{ required: 'Дуусах огноогоо оруулна уу' }} />
                            <TextInput
                               label="Дуусах цаг"
                               value={slot?.end_date ? format(slot.end_date, 'HH:mm', { locale: mn }) : '00:00'}
@@ -232,10 +215,7 @@ const Action = () => {
                                     return;
                                  }
                                  clearErrors('end_date');
-                                 setValue(
-                                    'end_date',
-                                    formatISO(new Date(`${slot?.end_date?.split('T')[0]} ${value}`), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-                                 );
+                                 setValue('end_date', formatISO(new Date(`${slot?.end_date?.split('T')[0]} ${value}`), "yyyy-MM-dd'T'HH:mm:ss'Z'"));
                               }}
                               // width="100px"
                               type="time"
@@ -307,14 +287,23 @@ const Action = () => {
 
                      <div className="table">
                         <input className="hidden" ref={checkedDataWrapperRef} />
-                        <Table loading={isLoadingCheck} columns={columnDef} data={chekedData?.data} hidePagination hideHead />
+                        <Table
+                           loading={isLoadingCheck}
+                           columns={columnDef}
+                           data={checkedData?.data?.map((el) => ({
+                              rowAction: rowAction,
+                              ...el,
+                           }))}
+                           hidePagination
+                           hideHead
+                        />
                      </div>
                   </WrapperBox>
                </div>
                <div className="right_side">
                   <WrapperBox padding="0px">
                      <div className="title">7 хоногийн хуваарь</div>
-                     <Table columns={columnDefSchedule} data={workingSchedule} hidePagination hideHead />
+                     <Table loading={isLoadingSchedule} columns={columnDefSchedule} data={workingSchedule} hidePagination hideHead />
                   </WrapperBox>
                </div>
             </div>
@@ -323,43 +312,6 @@ const Action = () => {
       </StyledAction>
    );
 };
-// const SelectBranch = ({ branches, control, name }) => {
-//    const { field } = useController({ control, name: name });
-//    console.log(branches);
-//    return (
-//       <StyledList>
-//          <div className="header_search"></div>
-//          <div className="list_parent">
-//             {branches?.map((item, index) => {
-//                return (
-//                   <div
-//                      key={index}
-//                      // onClick={() => {
-//                      //    if (multiple) {
-//                      //       field.value?.find((value) => item.id === value.id)
-//                      //          ? field.onChange(field.value?.filter((element) => element.id !== item.id))
-//                      //          : field.onChange([...(field.value ?? []), { id: item.id, name: item.name }]);
-//                      //    } else {
-//                      //       field.onChange(item.id);
-//                      //    }
-//                      // }}
-//                      className="items"
-//                   >
-//                      <Checkbox
-//                         onChange={() => {
-//                            field.onChange(item.id);
-//                         }}
-//                         checked={field.value === item.id ? true : false}
-//                      />
-//                      <img src={!item?.image || item?.image === '' ? holder : item?.image} alt="img" />
-//                      <span className="name">{item?.name}</span>
-//                   </div>
-//                );
-//             })}
-//          </div>
-//       </StyledList>
-//    );
-// };
 export default Action;
 const StyledAction = styled.div`
    margin-bottom: 80px;
@@ -422,7 +374,7 @@ const columnDef = [
    {
       header: '',
       accessorKey: 'index',
-      size: 100,
+      size: 50,
       cell: ({ row }) => {
          return <StyledIndex>{row.index + 1}.</StyledIndex>;
       },
@@ -463,14 +415,24 @@ const columnDef = [
             <StyledCont>
                {
                   <div className="dd">
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}
-                     </div>
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}
-                     </div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}</div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}</div>
                   </div>
                }
+            </StyledCont>
+         );
+      },
+   },
+   {
+      header: '',
+      accessorKey: 'action',
+      size: 200,
+      cell: ({ row }) => {
+         return (
+            <StyledCont>
+               <Button className="action" icon={<GoTrash />} onClick={() => row.original?.rowAction('remove', row.index)} danger>
+                  Устгах
+               </Button>
             </StyledCont>
          );
       },

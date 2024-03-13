@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react'
 import {
    useReactTable,
    getCoreRowModel,
@@ -7,15 +7,17 @@ import {
    getSortedRowModel,
    //  ColumnDef,
    flexRender,
-} from '@tanstack/react-table';
-import styled from 'styled-components';
-import Loading from './Loading';
+} from '@tanstack/react-table'
+import styled from 'styled-components'
+import Loading from './Loading'
 // import Popover, { PopoverContent } from './Popover3'
-import { RightArrow, ToTopArrow, Empty } from './assets/svgs';
-import { Select, TextInput } from 'components/custom';
-import { IoSearchOutline } from 'react-icons/io5';
-import { SlPencil } from 'react-icons/sl';
-import { GoTrash } from 'react-icons/go';
+import { RightArrow, ToTopArrow, Empty } from './assets/svgs'
+import { Select, TextInput } from 'components/custom'
+import { IoSearchOutline } from 'react-icons/io5'
+import { SlPencil } from 'react-icons/sl'
+import { GoTrash } from 'react-icons/go'
+import { TooltipComponent } from 'components/custom'
+import PermissionWrapper from 'components/PermissionWrapper'
 
 // interface ReactTableProps<TData, TValue> {
 //    data: TData[]
@@ -24,15 +26,15 @@ import { GoTrash } from 'react-icons/go';
 //    action?: (type: TActionTypes, data: TData) => void
 // }
 
-const defaultsize = 8;
+const defaultsize = 8
 
 const TableComponent = ({ columns = [], data = [], loading, action, headAction, additionalBtn, hideTh, isScroll, ...props }) => {
-   const defaultData = useMemo(() => [], []);
-   const [globalFilter, setGlobalFilter] = useState('');
+   const defaultData = useMemo(() => [], [])
+   const [globalFilter, setGlobalFilter] = useState('')
 
    const pagState = useMemo(() => {
-      return props.pagination;
-   }, [props.pagination?.pageIndex, props.pagination?.pageSize]);
+      return props.pagination
+   }, [props.pagination?.pageIndex, props.pagination?.pageSize])
 
    // const sorting = useMemo(() => {
    //    return props.sort;
@@ -61,14 +63,14 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
             // resetSorting:true,
             // setSorting:updater,
             onSortingChange: props.setSort,
-         };
+         }
       }
       return {
          state: { globalFilter, rowSelection: props?.rowSelection ?? {} },
          getPaginationRowModel: getPaginationRowModel(),
          getSortedRowModel: getSortedRowModel(),
          onGlobalFilterChange: setGlobalFilter,
-      };
+      }
    }
 
    const column = {
@@ -101,7 +103,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
             ),
          },
       ],
-   };
+   }
 
    const table = useReactTable({
       data: data ?? defaultData,
@@ -113,7 +115,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
       onRowSelectionChange: props?.setRowSelection,
       initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize }, rowSelection: props?.rowSelection ?? {} },
       ...tableType(!!props.manualPagination),
-   });
+   })
 
    return (
       <Container hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
@@ -166,15 +168,16 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                </div>
             )}
             {loading && <Loading load inside />}
-            {props.asTable ?? (
-               <table
-               // {...{
-               //    style: {
-               //       width: table.getCenterTotalSize(),
-               //    },
-               // }}
-               >
-                  {/* <colgroup>
+            <PermissionWrapper forceSkip={!props.protectedKey || loading} size="lg" accessKey={props.protectedKey}>
+               {props.asTable ?? (
+                  <table
+                  // {...{
+                  //    style: {
+                  //       width: table.getCenterTotalSize(),
+                  //    },
+                  // }}
+                  >
+                     {/* <colgroup>
                   <col style="width: 20px;" />
                   <col style="width: 30px;" />
                   <col style="width: 20px;" />
@@ -182,116 +185,117 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                   <col style="width: 20px;" />
                </colgroup> */}
 
-                  {hideTh ? null : (
-                     <thead>
-                        {table.getHeaderGroups().map((headerGroup) => (
-                           <tr key={headerGroup.id}>
-                              {headerGroup.headers.map((header) => {
-                                 return (
-                                    <th
-                                       key={header.id}
-                                       colSpan={header.colSpan}
-                                       style={{
-                                          // width: header.column.columnDef.size,
-                                          // maxWidth: header.column.columnDef.size,
-                                          // minWidth: header.column.columnDef.size,
-                                          width: `${header.column.getSize()}px`,
-                                          maxWidth: `${header.column.getSize()}px`,
-                                          position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
-                                          right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
-                                       }}
-                                       {...{
-                                          className: header.column.getCanSort() ? `${header.column.getIsSorted() ? `sorted_head` : ``}` : 'normal_th',
-                                          onClick: header.column.getToggleSortingHandler(),
-                                       }}
-                                    >
-                                       {header.isPlaceholder ? null : (
-                                          <>
-                                             <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
-                                                {flexRender(header.column.columnDef.header, header.getContext())}
-                                                <div className="sort_svg">
-                                                   {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
-                                                   {{
-                                                      asc: <ToTopArrow />,
-                                                      desc: <ToTopArrow className="desc_icon" />,
-                                                   }[header.column.getIsSorted()] ?? null}
+                     {hideTh ? null : (
+                        <thead>
+                           {table.getHeaderGroups().map((headerGroup) => (
+                              <tr key={headerGroup.id}>
+                                 {headerGroup.headers.map((header) => {
+                                    return (
+                                       <th
+                                          key={header.id}
+                                          colSpan={header.colSpan}
+                                          style={{
+                                             // width: header.column.columnDef.size,
+                                             // maxWidth: header.column.columnDef.size,
+                                             // minWidth: header.column.columnDef.size,
+                                             width: `${header.column.getSize()}px`,
+                                             maxWidth: `${header.column.getSize()}px`,
+                                             position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
+                                             right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
+                                          }}
+                                          {...{
+                                             className: header.column.getCanSort() ? `${header.column.getIsSorted() ? `sorted_head` : ``}` : 'normal_th',
+                                             onClick: header.column.getToggleSortingHandler(),
+                                          }}
+                                       >
+                                          {header.isPlaceholder ? null : (
+                                             <TooltipComponent sideOffset={4} content={header.column.columnDef.header}>
+                                                <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
+                                                   {flexRender(header.column.columnDef.header, header.getContext())}
+                                                   <div className="sort_svg">
+                                                      {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
+                                                      {{
+                                                         asc: <ToTopArrow />,
+                                                         desc: <ToTopArrow className="desc_icon" />,
+                                                      }[header.column.getIsSorted()] ?? null}
+                                                   </div>
                                                 </div>
-                                             </div>
-                                          </>
-                                       )}
-                                       {/* {header.column.getCanResize() && (
+                                             </TooltipComponent>
+                                          )}
+                                          {/* {header.column.getCanResize() && (
                                  <div
                                     onMouseDown={header.getResizeHandler()}
                                     onTouchStart={header.getResizeHandler()}
                                     className={`resizer ${header.column.getIsResizing() ? 'isResizing' : ''}`}
                                  ></div>
                               )} */}
-                                    </th>
-                                 );
-                              })}
-                           </tr>
-                        ))}
-                     </thead>
-                  )}
-                  <tbody>
-                     {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
-                        <tr>
-                           <td colSpan={table.getVisibleLeafColumns()?.length}>
-                              <div className="empty_table">
-                                 <Empty />
-                                 <div className="text_empty">Мэдээлэл байхгүй байна</div>
-                              </div>
-                           </td>
-                        </tr>
-                     ) : (
-                        table.getRowModel().rows.map((row) => {
-                           return (
-                              <tr
-                                 key={row.id}
-                                 className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
-                                 // onClick={() => {
-                                 //    props?.rowClick?.(row.original);
-                                 // }}
-                                 // onDoubleClick={() => action?.(true, 'edit', row.original)}
-                              >
-                                 {row.getVisibleCells().map((cell) => {
-                                    return (
-                                       <TableData
-                                          key={cell.id}
-                                          onClick={() => {
-                                             const accKey = cell.column.columnDef.accessorKey;
-                                             if (accKey !== 'action' && accKey !== 'asAction') {
-                                                action?.(true, 'edit', row.original);
-                                             }
-                                          }}
-                                          {...{
-                                             className: cell.column.id === 'action' ? `` : 'one_line_row',
-                                             key: cell.id,
-                                             // style={{
-                                             //    width: `${cell.column.getSize()}px`,
-                                             // }}
-                                             // actionSector: cell.column.id === 'action' ?? undefined,
-                                             rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
-                                             action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
-                                             style: {
-                                                width: `${cell.column.getSize()}px`,
-                                                maxWidth: `${cell.column.getSize()}px`,
-                                                // position: cell.column.id === "action" ? `sticky` : `visible`,
-                                                // right: cell.column.id === "action" ? `0` : ``,
-                                             },
-                                          }}
-                                       >
-                                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                       </TableData>
-                                    );
+                                       </th>
+                                    )
                                  })}
                               </tr>
-                           );
-                        })
+                           ))}
+                        </thead>
                      )}
-                  </tbody>
-               </table>
-            )}
+                     <tbody>
+                        {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
+                           <tr>
+                              <td colSpan={table.getVisibleLeafColumns()?.length}>
+                                 <div className="empty_table">
+                                    <Empty />
+                                    <div className="text_empty">Мэдээлэл байхгүй байна</div>
+                                 </div>
+                              </td>
+                           </tr>
+                        ) : (
+                           table.getRowModel().rows.map((row) => {
+                              return (
+                                 <tr
+                                    key={row.id}
+                                    className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
+                                    // onClick={() => {
+                                    //    props?.rowClick?.(row.original);
+                                    // }}
+                                    // onDoubleClick={() => action?.(true, 'edit', row.original)}
+                                 >
+                                    {row.getVisibleCells().map((cell) => {
+                                       return (
+                                          <TableData
+                                             key={cell.id}
+                                             onClick={() => {
+                                                const accKey = cell.column.columnDef.accessorKey
+                                                if (accKey !== 'action' && accKey !== 'asAction') {
+                                                   action?.(true, 'edit', row.original)
+                                                }
+                                             }}
+                                             {...{
+                                                className: cell.column.id === 'action' ? `` : 'one_line_row',
+                                                key: cell.id,
+                                                // style={{
+                                                //    width: `${cell.column.getSize()}px`,
+                                                // }}
+                                                // actionSector: cell.column.id === 'action' ?? undefined,
+                                                rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
+                                                action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
+                                                style: {
+                                                   width: `${cell.column.getSize()}px`,
+                                                   maxWidth: `${cell.column.getSize()}px`,
+                                                   // position: cell.column.id === "action" ? `sticky` : `visible`,
+                                                   // right: cell.column.id === "action" ? `0` : ``,
+                                                },
+                                             }}
+                                          >
+                                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                          </TableData>
+                                       )
+                                    })}
+                                 </tr>
+                              )
+                           })
+                        )}
+                     </tbody>
+                  </table>
+               )}
+            </PermissionWrapper>
          </div>
 
          {!props.hidePagination && (
@@ -324,7 +328,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                               <div key={index} onClick={() => table.setPageIndex(index)} className={`item ${index === table.getState().pagination?.pageIndex ? `active_item` : ``}`}>
                                  {index + 1}
                               </div>
-                           );
+                           )
                         })}
                      </div>
                      <button className="button_items to_right" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
@@ -335,10 +339,10 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
             </div>
          )}
       </Container>
-   );
-};
+   )
+}
 
-export default TableComponent;
+export default TableComponent
 
 // const StyledColContent = styled.div``;
 
@@ -347,7 +351,7 @@ const TableData = styled.td`
    max-width: ${(props) => `${props.width}px` ?? `100%`};
    ${(props) => (props.action === 'true' ? `position:sticky; right:0; background-color:${props.theme.boxBackground}; ` : ``)}
    ${(props) => props.rawStyle}
-`;
+`
 
 // const PopoverContentStyle = styled(PopoverContent)`
 //    .check_items {
@@ -362,7 +366,7 @@ const TableData = styled.td`
 //    }
 // `
 
-const tdPadding = '14px';
+const tdPadding = '14px'
 
 const Container = styled.div`
    // padding-bottom: 20px;
@@ -594,25 +598,25 @@ const Container = styled.div`
    .asTable {
       background-color: inheret;
    }
-`;
+`
 
 // A debounced input react component
 export function DebouncedInput({ value: initialValue, onChange, debounce = 700, ...props }) {
-   const [value, setValue] = useState(initialValue);
+   const [value, setValue] = useState(initialValue)
 
    useEffect(() => {
-      setValue(initialValue);
-   }, [initialValue]);
+      setValue(initialValue)
+   }, [initialValue])
 
    useEffect(() => {
       const timeout = setTimeout(() => {
-         onChange(value);
-      }, debounce);
+         onChange(value)
+      }, debounce)
 
-      return () => clearTimeout(timeout);
-   }, [debounce, value]);
+      return () => clearTimeout(timeout)
+   }, [debounce, value])
 
-   return <TextInput onlyInp addonBefore={<IoSearchOutline />} width={`250px`} sizes="sm" radiusfull {...props} value={value} onChange={(_, value) => setValue(value)} />;
+   return <TextInput onlyInp addonBefore={<IoSearchOutline />} width={`250px`} sizes="sm" radiusfull {...props} value={value} onChange={(_, value) => setValue(value)} />
 }
 
 const Actionstyle = styled.div`
@@ -644,7 +648,7 @@ const Actionstyle = styled.div`
          }
       }
    }
-`;
+`
 
 // export const columns = [
 //    {

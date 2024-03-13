@@ -113,7 +113,7 @@ const ProfilePage = () => {
          </form>
 
          <ThemeSettings />
-         {user.type === 'SUPER' && <AuthInstructions />}
+         {user?.type === 'SUPER' && <AuthInstructions />}
       </Container>
    );
 };

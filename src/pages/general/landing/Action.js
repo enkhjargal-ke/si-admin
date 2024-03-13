@@ -6,6 +6,7 @@ import axios from 'axios';
 import ChooseTemplate from './ChooseTemplate';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
+import messageAlert from 'utils/MessageAlert';
 
 const initial = { name: '', description: '', freetrial: true, domain: '' };
 // [ LANDING, BLOG, STORE ]
@@ -18,16 +19,14 @@ const WebCreateAction = ({ setModalOpen, select }) => {
    }, [select.type]);
 
    const { mutate, isLoading, data } = useMutation({
-      mutationFn: (data) =>
-         request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
+      mutationFn: (data) => request({ url: `web${data.method === 'put' ? `/${data.body?.id}` : ``}`, method: data.method, body: data.body }),
       onSuccess: (data) => {
          afterSuccess({ id: 'web', resdata: data, type: 'add' });
          setSteps(2);
          // reset(initial);
          // setModalOpen(false);
       },
-   })
-
+   });
 
    return (
       <>
@@ -66,48 +65,53 @@ const WebAction = ({ mutate, isLoading }) => {
 
    const submitHandle = async (data) => {
       setLoading(true);
-      const res = await axios.post(
-         `${window.urls.web}domain/check`,
-         // { domain: `${data.domain}.siro.mn` },
-         { domain: `${data.domain}.siro.mn` },
-         // { domain: data.domain },
-         { headers: { Authorization: `Bearer ${getJwt()}` } }
-      );
-      setLoading(false);
-      if (res.data.data.isAvailable) {
-         mutate({
-            method: 'post',
-            body: {
-               ...data,
-               // domain: `${data.domain}.siro.mn`,
-               renderData: {
-                  // initials: {
-                  //    chooseTemplate: false, // -- false bolgo #####
-                  // },
-                  font: [
-                     {
-                        key: 'inter',
-                        url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
-                        value: 'inter',
-                        isDefault: true,
+      try {
+         const res = await axios.post(
+            `${window.urls.web}domain/check`,
+            // { domain: `${data.domain}.siro.mn` },
+            { domain: `${data.domain}.siro.mn` },
+            // { domain: data.domain },
+            { headers: { Authorization: `Bearer ${getJwt()}` } }
+         );
+         if (res?.data?.data?.isAvailable) {
+            mutate({
+               method: 'post',
+               body: {
+                  ...data,
+                  // domain: `${data.domain}.siro.mn`,
+                  renderData: {
+                     // initials: {
+                     //    chooseTemplate: false, // -- false bolgo #####
+                     // },
+                     font: [
+                        {
+                           key: 'inter',
+                           url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+                           value: 'inter',
+                           isDefault: true,
+                        },
+                     ],
+                     color: [
+                        {
+                           key: 'Үндсэн өнгө',
+                           value: '#4945ff',
+                        },
+                     ],
+                     mainconfig: {
+                        title: data.name,
+                        description: data.description,
+                        containerWidth: 1400,
                      },
-                  ],
-                  color: [
-                     {
-                        key: 'Үндсэн өнгө',
-                        value: '#4945ff',
-                     },
-                  ],
-                  mainconfig: {
-                     title: data.name,
-                     description: data.description,
-                     containerWidth: 1400,
                   },
                },
-            },
-         });
-      } else {
-         setError('domain', { message: 'Энэ нэрийг ашиглах боломжгүй байна..' });
+            });
+         } else {
+            setError('domain', { message: 'Энэ нэрийг ашиглах боломжгүй байна..' });
+         }
+      } catch (err) {
+         messageAlert('Хүсэлт амжилтгүй', 'error');
+      } finally {
+         setLoading(false);
       }
    };
 
