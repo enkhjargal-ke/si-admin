@@ -18,7 +18,7 @@ const GroupRoles = ({ data = [], setValue, selected = [] }) => {
                         {selectedCount > 0 && (
                            <div className="count">
                               {selectedCount}
-                              <Checkbox size="sm" disabled={true} checked={true} />
+                              {/* <Checkbox size="sm" disabled={true} checked={true} /> */}
                            </div>
                         )}
                      </StyledTitle>
@@ -59,9 +59,9 @@ const StyledTitle = styled.div`
       display: flex;
       align-items: center;
       gap: 10px;
-      color: ${(props) => props.theme.lightTextColor};
+      color: ${(props) => props.theme.mainColor};
       font-weight: ${(props) => props.theme.fontBold};
-      font-size: ${(props) => props.theme.fs3};
+      font-size: ${(props) => props.theme.fs2};
    }
 `
 
