@@ -1,16 +1,17 @@
 // import { useEffect } from 'react';
-import { Amplify, Auth } from 'aws-amplify';
-import { AwsConfigAuth } from 'utils/config/auth';
-import { useCookies } from 'react-cookie';
-import axios from 'axios';
-import { getJwt } from 'utils/request';
-import { useAuth, setDate } from 'utils/hooks/useZustand';
+import { Amplify, Auth } from 'aws-amplify'
+import { AwsConfigAuth } from 'utils/config/auth'
+import { useCookies } from 'react-cookie'
+import axios from 'axios'
+import { getJwt } from 'utils/request'
+import { useAuth, setDate } from 'utils/hooks/useZustand'
+import messageAlert from 'utils/MessageAlert'
 
-Amplify.configure({ Auth: AwsConfigAuth });
+Amplify.configure({ Auth: AwsConfigAuth })
 
 const useIninitalHook = () => {
-   const [, setCookie] = useCookies(['jwt']);
-   const { setAuth, setInitial } = useAuth();
+   const [, setCookie] = useCookies(['jwt'])
+   const { setAuth, setInitial } = useAuth()
 
    function fetchMe() {
       axios
@@ -21,83 +22,87 @@ const useIninitalHook = () => {
             //     signOut()
             // }
             // setUser(resMe?.data?.data ?? null);
-            setAuth((prev) => ({ ...prev, user: resMe?.data?.data ?? null }));
+            setAuth((prev) => ({ ...prev, user: resMe?.data?.data ?? null }))
          })
-         .finally(() => setAuth((prev) => ({ ...prev, isLoading: false })));
+         .catch((err) => {
+            messageAlert('Өөрийн мэдээллийг татахад алдаа гарлаа', 'error')
+            return err
+         })
+         .finally(() => setAuth((prev) => ({ ...prev, isLoading: false })))
    }
 
    const AfterSign = (res) => {
-      setAuth((prev) => ({ ...prev, isAuthenticated: true }));
+      setAuth((prev) => ({ ...prev, isAuthenticated: true }))
       setCookie('jwt', res.signInUserSession.accessToken.jwtToken, {
          path: '/',
          expires: setDate(365),
          domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
          sameSite: 'Lax',
-      });
+      })
       setCookie('cUrl', process.env.REACT_APP_URL_CONTENT.replace(`https://`, ''), {
          path: '/',
          expires: setDate(365),
          domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
          sameSite: 'Lax',
-      });
-      fetchMe();
-   };
+      })
+      fetchMe()
+   }
 
    const signOut = async () => {
-      setAuth((prev) => ({ ...prev, isLoading: true }));
+      setAuth((prev) => ({ ...prev, isLoading: true }))
       try {
-         await Auth.signOut({ global: true });
-         setInitial();
-         return { success: true, message: '' };
+         await Auth.signOut({ global: true })
+         setInitial()
+         return { success: true, message: '' }
       } catch (error) {
-         return { success: false, message: 'LOGOUT FAIL' };
+         return { success: false, message: 'LOGOUT FAIL' }
       } finally {
-         setAuth((prev) => ({ ...prev, isLoading: false }));
-         setInitial();
+         setAuth((prev) => ({ ...prev, isLoading: false }))
+         setInitial()
          // window.location.reload();
       }
-   };
+   }
 
    const signIn = async (username, password) => {
       try {
-         const user = await Auth.signIn(username, password);
-         AfterSign(user);
-         return { success: true, user: user };
+         const user = await Auth.signIn(username, password)
+         AfterSign(user)
+         return { success: true, user: user }
       } catch (error) {
-         const confirm = JSON.parse(JSON.stringify(error))?.code;
+         const confirm = JSON.parse(JSON.stringify(error))?.code
          if (confirm === 'UserNotConfirmedException') {
-            return { success: false, message: 'Баталгаажуулалт хийгдээгүй хэрэглэгч байна', type: confirm };
+            return { success: false, message: 'Баталгаажуулалт хийгдээгүй хэрэглэгч байна', type: confirm }
          } else if (confirm === 'NotAuthorizedException') {
-            return { success: false, message: 'Нэвтрэх нэр эсвэл нууц үг буруу байна' };
+            return { success: false, message: 'Нэвтрэх нэр эсвэл нууц үг буруу байна' }
          } else {
-            return { success: false, message: error.message };
+            return { success: false, message: error.message }
          }
       }
-   };
+   }
 
    const completeNewPassword = async (username, oldPassword, newPassword) => {
       try {
-         const user = await Auth.signIn(username, oldPassword);
+         const user = await Auth.signIn(username, oldPassword)
          if (user.challengeName === 'NEW_PASSWORD_REQUIRED') {
-            const res = await Auth.completeNewPassword(user, newPassword);
+            const res = await Auth.completeNewPassword(user, newPassword)
             if (res.challengeName === undefined) {
-               return { success: true, message: '' };
+               return { success: true, message: '' }
             } else {
                return {
                   success: false,
                   message: res.challengeName,
-               };
+               }
             }
          }
       } catch (error) {
          return {
             success: false,
             message: error.message,
-         };
+         }
       }
-   };
+   }
 
-   return { signOut, signIn, completeNewPassword, AfterSign };
-};
+   return { signOut, signIn, completeNewPassword, AfterSign }
+}
 
-export default useIninitalHook;
+export default useIninitalHook

@@ -44,7 +44,7 @@ const Users = (props) => {
          </Dialog>
 
          <Dialog padding="14px 25px 25px 25px" title="Хэрэглэгч" open={selectData.isOpen} width={selectData.type === 'delete' ? 500 : 700} onCancel={() => setSelectData({ isOpen: false })}>
-            <Action rolesData={rolesData} selected={selectData} handle={handle} />
+            <Action rolesData={rolesData?.filter(item=>!item.isGenerated)} selected={selectData} handle={handle} />
          </Dialog>
       </>
    )
