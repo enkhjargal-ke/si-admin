@@ -349,7 +349,7 @@ const Container = styled.nav`
             z-index: 2;
             right: ${(props) => (props.menuOpen ? `-14` : `-18`)}px;
             top: 50%;
-            transform: translate(-0%, -50%);
+            transform: translate(-0%, -62%);
             width: 28px;
             height: 28px;
             border: 1px solid ${(props) => props.theme.borderColor};
