@@ -45,12 +45,20 @@ export const useGetFT = ({ qId = null, options }) => {
    return { isLoading, data: data }
 }
 
-export const CheckPermission = ({ accessKey }) => {
+export const CheckPermission = ({ accessKey, webid /* webid - ig zowhon wrapper deer credintial shalgahiin tuld ashiglaj baigaa */ }) => {
    const { storeid } = useParams()
-   const { data: myPermissionList = [], isLoading: permissionLoading, isSuccess } = useQuery({
-      queryKey: [`my-permissions`, storeid],
-      queryFn: () => request({ mainUrl: window.urls.auth, url: `permission/my-permissions` }),
+   const {
+      data: myPermissionList = [],
+      isLoading: permissionLoading,
+      isSuccess,
+   } = useQuery({
+      queryKey: [`my-permissions`,  storeid],
+      enabled: !!storeid || !!webid,
+      queryFn: () => request({ mainUrl: window.urls.auth, url: `permission/my-permissions`, webid: storeid }),
    })
+   if (!storeid && !webid) {
+      return { isSuccess: false }
+   }
 
    return { isSuccess, permissionLoading, myPermissionList, isAccess: myPermissionList?.some((item) => item === accessKey) ?? false }
 }

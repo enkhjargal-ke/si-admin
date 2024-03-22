@@ -1,38 +1,43 @@
-import React, { useEffect, useRef, useState } from 'react';
-import styled from 'styled-components';
-import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { getWeb, getWebList } from 'pages/general/components/useQueryFn';
-import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
+import React, { useEffect, useRef, useState } from 'react'
+import styled from 'styled-components'
+import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom'
+import { getWeb, getWebList } from 'pages/general/components/useQueryFn'
+import { MdOutlineKeyboardArrowRight } from 'react-icons/md'
 // import { Star } from 'components/svgs/menu';
-import { useAuth, useTheme, useWarning } from 'utils/hooks/useZustand';
-import SubMenu from './SubMenu';
+import { useAuth, useTheme, useWarning } from 'utils/hooks/useZustand'
+import SubMenu from './SubMenu'
 // import useSearchParams from 'utils/hooks/CustomSearchParams';
-import { MdKeyboardArrowDown } from 'react-icons/md';
-import WebList from './components/WebList';
-import { Skeleton, Popover, TooltipWithTrigger } from 'components/custom';
-import UserPopUp from './components/UserPopup';
-import NameLetter from './components/NameLetter';
-import { RiArrowLeftSLine } from 'react-icons/ri';
-import WarnTrigger from 'components/WarnToolTip';
+import { MdKeyboardArrowDown } from 'react-icons/md'
+import WebList from './components/WebList'
+import { Skeleton, Popover, TooltipWithTrigger } from 'components/custom'
+import UserPopUp from './components/UserPopup'
+import NameLetter from './components/NameLetter'
+import { RiArrowLeftSLine } from 'react-icons/ri'
+import WarnTrigger from 'components/WarnToolTip'
+import OrderStatus from 'components/OrderStatus'
+import PermissionWrapper from 'components/PermissionWrapper'
+import { CheckPermission } from 'utils/hooks/useQueries'
+import { permissionKey } from 'components/PermissionWrapper';
 
-const subHeight = 45;
-const heightAddition = 32;
+const subHeight = 45
+const heightAddition = 32
 
 const LeftMenu = ({ menuData }) => {
-   const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive));
-   const { menuOpen, setMenuOpen } = useTheme();
-   const { pathname } = useLocation();
-   const [isOpen, setIsOpen] = useState(false);
-   const navigate = useNavigate();
-   const { user } = useAuth();
-   const { storeid } = useParams();
-   const { data: webData, isLoading } = getWeb({ storeid });
-   const { data: webs = [] } = getWebList();
+   const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive))
+   const { menuOpen, setMenuOpen } = useTheme()
+   const { pathname } = useLocation()
+   const [isOpen, setIsOpen] = useState(false)
+   const navigate = useNavigate()
+   const { user } = useAuth()
+   const { storeid } = useParams()
+   const { data: webData, isLoading } = getWeb({ storeid })
+   const { data: webs = [] } = getWebList()
+   const { isAccess } = CheckPermission({ accessKey:permissionKey.order_read })
 
    useEffect(() => {
-      const menu = localStorage.getItem('menuOpen');
-      setMenuOpen({ menuOpen: menu === null ? false : menu === 'true' });
-   }, []);
+      const menu = localStorage.getItem('menuOpen')
+      setMenuOpen({ menuOpen: menu === null ? false : menu === 'true' })
+   }, [])
 
    return (
       <Container menuOpen={menuOpen ? `true` : ``}>
@@ -67,7 +72,7 @@ const LeftMenu = ({ menuData }) => {
                                  storeid={storeid}
                                  pathname={pathname}
                               />
-                           );
+                           )
                         })}
                   </div>
                </div>
@@ -77,12 +82,15 @@ const LeftMenu = ({ menuData }) => {
                <div className="move_action" onClick={() => setMenuOpen({ menuOpen: !menuOpen })}>
                   <RiArrowLeftSLine />
                </div>
+               
+               {isAccess && <OrderStatus menuOpen={menuOpen} />}
+
                <Popover open={isOpen} onOpenChange={setIsOpen} sideOffset={25} side="right" content={<UserPopUp setIsOpen={setIsOpen} data={user} />}>
-                  <div data-state={pathname.includes('profile')} className={`bottom_items user_parent ${menuOpen ? `` : `closed`}`}>
-                     <NameLetter data={user} sm={!menuOpen} />
+                  <div data-state={pathname.includes('profile')} className={`user_parent ${menuOpen ? `` : `closed`}`}>
+                     <NameLetter data={user} sm />
                      {menuOpen && (
                         <div className="more_info">
-                           <div className="one_line name">{user?.firstName}</div>
+                           {/* <div className="one_line name">{user?.firstName}</div> */}
                            <div className="one_line mail">{user?.email}</div>
                         </div>
                      )}
@@ -103,88 +111,88 @@ const LeftMenu = ({ menuData }) => {
             </div>
          </div>
       </Container>
-   );
-};
+   )
+}
 
-export default LeftMenu;
+export default LeftMenu
 
 const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
    // const subRef = useRef();
-   const [isOpen, setIsOpen] = useState(false);
-   const navRef = useRef();
-   const [isActive, setIsActive] = useState(false);
-   const withChild = !!Data.subMenu && !Data.hideSub;
-   const ClosedWithChild = withChild && !menuOpen;
+   const [isOpen, setIsOpen] = useState(false)
+   const navRef = useRef()
+   const [isActive, setIsActive] = useState(false)
+   const withChild = !!Data.subMenu && !Data.hideSub
+   const ClosedWithChild = withChild && !menuOpen
 
    const navClick = () => {
-      setIsActive((prev) => (withChild ? !prev : true));
-   };
+      setIsActive((prev) => (withChild ? !prev : true))
+   }
 
-   useEffect(()=>{
+   useEffect(() => {
       navClick()
-   },[])
+   }, [])
 
    useEffect(() => {
       if (!navRef?.current?.className.includes('active_item')) {
-         setIsActive(false);
-         return;
+         setIsActive(false)
+         return
       }
       setTimeout(() => {
-         setIsOpen(false);
-      }, 100);
-   }, [pathname, withChild]);
+         setIsOpen(false)
+      }, 100)
+   }, [pathname, withChild])
 
-  
-
-   const condition = isActive && !!withChild;
+   const condition = isActive && !!withChild
 
    return (
       <StyledMenu isactive={condition ? condition?.toString() : ''}>
-         {ClosedWithChild ? (
-            <Popover
-               open={isOpen}
-               onOpenChange={setIsOpen}
-               sideOffset={18}
-               side="right"
-               align="start"
-               contentWidth={200}
-               content={
-                  <StyledSub active height={subMenuHeight + heightAddition}>
-                     <div className="collapse">
-                        <SubMenu data={Data} subHeight={subHeight} menuOpen={menuOpen} heightAddition={heightAddition} />
-                     </div>
-                  </StyledSub>
-               }
-            >
-               <div className={`menu_item ${pathname.includes(`/webspaces/${storeid}/${Data?.path}`) ? 'active_item' : ''}`} ref={navRef} onClick={() => navClick()}>
-                  <Data.icon className="basic_icon" />
-                  <TooltipWithTrigger sideOffset={18} contentstyle="font-size:10px;" side="right" insideInp content={<>{Data.name}</>} className="toooltipv2" />
-               </div>
-            </Popover>
-         ) : (
-            <NavLink
-               to={`/webspaces/${storeid}/${Data?.path.replace('/*', '')}`}
-               className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
-               ref={navRef}
-               onClick={() => navClick()}
-               // end={Data.path === '' ? true : false}
-               end={false}
-            >
-               <Data.icon className="basic_icon" />
-               {menuOpen ? (
-                  <>
-                     <span className="text">{Data?.name}</span>
-                     {withChild && (
-                        <div className="arrow_icon">
-                           <MdOutlineKeyboardArrowRight />
+         <PermissionWrapper fullwidth accessKey={Data.protectedKey}>
+            {ClosedWithChild ? (
+               <Popover
+                  open={isOpen}
+                  onOpenChange={setIsOpen}
+                  sideOffset={18}
+                  side="right"
+                  align="start"
+                  contentWidth={200}
+                  content={
+                     <StyledSub active height={subMenuHeight + heightAddition}>
+                        <div className="collapse">
+                           <SubMenu data={Data} subHeight={subHeight} menuOpen={menuOpen} heightAddition={heightAddition} />
                         </div>
-                     )}
-                  </>
-               ) : (
-                  <TooltipWithTrigger contentstyle="font-size:10px;" side="right" insideInp content={<>{Data.name}</>} className="toooltipv2" />
-               )}
-            </NavLink>
-         )}
+                     </StyledSub>
+                  }
+               >
+                  <div className={`menu_item ${pathname.includes(`/webspaces/${storeid}/${Data?.path}`) ? 'active_item' : ''}`} ref={navRef} onClick={() => navClick()}>
+                     <Data.icon className="basic_icon" />
+                     <TooltipWithTrigger sideOffset={18} contentstyle="font-size:10px;" side="right" insideInp content={<>{Data.name}</>} className="toooltipv2" />
+                  </div>
+               </Popover>
+            ) : (
+               <NavLink
+                  to={`/webspaces/${storeid}/${Data?.path.replace('/*', '')}`}
+                  className={({ isActive }) => `menu_item ${isActive ? 'active_item' : ''}`}
+                  ref={navRef}
+                  onClick={() => navClick()}
+                  // end={Data.path === '' ? true : false}
+                  end={false}
+               >
+                  <Data.icon className="basic_icon" />
+                  {menuOpen ? (
+                     <>
+                        <span className="text">{Data?.name}</span>
+                        {withChild && (
+                           <div className="arrow_icon">
+                              <MdOutlineKeyboardArrowRight />
+                           </div>
+                        )}
+                     </>
+                  ) : (
+                     <TooltipWithTrigger contentstyle="font-size:10px;" side="right" insideInp content={<>{Data.name}</>} className="toooltipv2" />
+                  )}
+               </NavLink>
+            )}
+         </PermissionWrapper>
 
          {Data.warning?.length > 0 ? <WarnTrigger data={Data.warning?.at?.(0)} /> : null}
 
@@ -196,8 +204,8 @@ const MenuItems = ({ Data, storeid, pathname, subMenuHeight, menuOpen }) => {
             </StyledSub>
          )}
       </StyledMenu>
-   );
-};
+   )
+}
 
 const StyledSub = styled.div`
    transition: height 0.3s ease;
@@ -208,7 +216,7 @@ const StyledSub = styled.div`
       transition: opacity 0.4s ease;
       opacity: ${(props) => (props.active ? `1` : `0`)};
    }
-`;
+`
 
 const StyledMenu = styled.div`
    position: relative;
@@ -286,9 +294,9 @@ const StyledMenu = styled.div`
          }
       }
    }
-`;
+`
 
-const mainpadding = 17;
+const mainpadding = 17
 
 const Container = styled.nav`
    // height: calc(100dvh - ${(props) => props.theme.topNavHeight}px);
@@ -342,14 +350,14 @@ const Container = styled.nav`
          }
       }
       .bottom {
-         padding: 12px ${(props) => (props.menuOpen ? mainpadding : `10`)}px;
+         /* padding: 12px ${(props) => (props.menuOpen ? mainpadding : `10`)}px; */
          position: relative;
          .move_action {
             position: absolute;
             z-index: 2;
             right: ${(props) => (props.menuOpen ? `-14` : `-18`)}px;
-            top: 50%;
-            transform: translate(-0%, -62%);
+            bottom: 14%;
+            transform: translate(-0%, -0%);
             width: 28px;
             height: 28px;
             border: 1px solid ${(props) => props.theme.borderColor};
@@ -372,13 +380,13 @@ const Container = styled.nav`
                }
             }
          }
-         .bottom_items {
-            padding: 10px;
-            border-radius: ${(props) => props.theme.halfBorderRadius};
-            border: 1px solid ${(props) => props.theme.sectionBorderColor};
+         /* .bottom_items {
+            height: 40px;
+            padding: 0px 18px 0px 24px;
+            border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
             display: flex;
             align-items: center;
-         }
+         } */
          .closed {
             justify-content: center !important;
             padding: 6px 2px !important;
@@ -388,18 +396,24 @@ const Container = styled.nav`
             }
          }
          .user_parent {
+            padding: 0px 18px 0px 24px;
+            border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
+            display: flex;
+            align-items: center;
+            height: 60px;
             user-select: none;
             cursor: pointer;
             gap: 12px;
-            margin-bottom: 12px;
+            /* margin-bottom: 12px; */
             .more_info {
                max-width: 70%;
-               .name {
+               /* .name {
                   font-size: ${(props) => props.theme.fs};
                   font-weight: ${(props) => props.theme.fontSemiBold};
                   margin-bottom: 4px;
-               }
+               } */
                .mail {
+                  font-size: ${(props) => props.theme.fs2};
                   color: ${(props) => props.theme.mainColor};
                }
             }
@@ -451,4 +465,4 @@ const Container = styled.nav`
          }
       }
    }
-`;
+`

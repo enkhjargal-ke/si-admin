@@ -1,66 +1,68 @@
-import React from 'react';
+import React from 'react'
 // import { qKey } from "utils/config/queryKeys";
-import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat } from 'components/svgs/menu';
-const Pages = React.lazy(() => import('pages/storefront/pages/Index'));
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow } from 'components/svgs/menu'
+const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 
-const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'));
+const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
-const FormType = React.lazy(() => import('pages/storefront/form/formtype'));
-const FormData = React.lazy(() => import('pages/storefront/form/formdata'));
-const MediaLibrary = React.lazy(() => import('pages/storefront/MediaLibrary'));
-const Users = React.lazy(() => import('pages/storefront/adminusers/index'));
-const Websettings = React.lazy(() => import('pages/storefront/websettings/Index'));
-const RolesPage = React.lazy(() => import('pages/storefront/roles/index'));
+const FormType = React.lazy(() => import('pages/storefront/form/formtype'))
+const FormData = React.lazy(() => import('pages/storefront/form/formdata'))
+const MediaLibrary = React.lazy(() => import('pages/storefront/MediaLibrary'))
+const Users = React.lazy(() => import('pages/storefront/adminusers/index'))
+const Websettings = React.lazy(() => import('pages/storefront/websettings/Index'))
+const RolesPage = React.lazy(() => import('pages/storefront/roles/index'))
 // const DashboardComp = React.lazy(() => import("pages/storefront/Dashboard"));
 // const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
-const HandleContent = React.lazy(() => import('pages/storefront/content/collectiondata/CDAction'));
+const HandleContent = React.lazy(() => import('pages/storefront/content/collectiondata/CDAction'))
 // const InApp = React.lazy(() => import('pages/storefront/inapp/Index')); // ashiglaltand oroh ued ni nem *********
-const ContentRoute = React.lazy(() => import('utils/routes/components/ContentRoutes'));
-const Content = React.lazy(() => import('pages/storefront/content'));
-const FormRoutes = React.lazy(() => import('utils/routes/components/FormRoutes'));
-const DynamicForms = React.lazy(() => import('pages/storefront/form'));
-const Translate = React.lazy(() => import('pages/storefront/translate'));
-const TranslateDetail = React.lazy(() => import('pages/storefront/translate/detailhome/Detailpage'));
-const Products = React.lazy(() => import('pages/storefront/products'));
-const ProductAction = React.lazy(() => import('pages/storefront/products/ProductAction'));
-const Collections = React.lazy(() => import('pages/storefront/products/collections'));
-const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'));
+const ContentRoute = React.lazy(() => import('utils/routes/components/ContentRoutes'))
+const Content = React.lazy(() => import('pages/storefront/content'))
+const FormRoutes = React.lazy(() => import('utils/routes/components/FormRoutes'))
+const DynamicForms = React.lazy(() => import('pages/storefront/form'))
+const Translate = React.lazy(() => import('pages/storefront/translate'))
+const TranslateDetail = React.lazy(() => import('pages/storefront/translate/detailhome/Detailpage'))
+const Products = React.lazy(() => import('pages/storefront/products'))
+const ProductAction = React.lazy(() => import('pages/storefront/products/ProductAction'))
+const Collections = React.lazy(() => import('pages/storefront/products/collections'))
+const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'))
 
-const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'));
-const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branch/Action'));
-const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'));
-const BookingCategory = React.lazy(() => import('pages/storefront/timeservice/category'));
-const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/Action'));
-const Service = React.lazy(() => import('pages/storefront/timeservice/service'));
-const ServiceAction = React.lazy(() => import('pages/storefront/timeservice/service/Action'));
-const Calendar = React.lazy(() => import('pages/storefront/timeservice/calendar'));
-const OrderList = React.lazy(() => import('pages/storefront/timeservice/order'));
-const OrderAction = React.lazy(() => import('pages/storefront/timeservice/order/Action'));
-const Slot = React.lazy(() => import('pages/storefront/timeservice/slot'));
-const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Action'));
+const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'))
+const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branch/Action'))
+const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'))
+const BookingCategory = React.lazy(() => import('pages/storefront/timeservice/category'))
+const StaffAction = React.lazy(() => import('pages/storefront/timeservice/staff/Action'))
+const Service = React.lazy(() => import('pages/storefront/timeservice/service'))
+const ServiceAction = React.lazy(() => import('pages/storefront/timeservice/service/Action'))
+const Calendar = React.lazy(() => import('pages/storefront/timeservice/calendar'))
+const OrderList = React.lazy(() => import('pages/storefront/timeservice/order'))
+const OrderAction = React.lazy(() => import('pages/storefront/timeservice/order/Action'))
+const Slot = React.lazy(() => import('pages/storefront/timeservice/slot'))
+const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Action'))
 
-const Category = React.lazy(() => import('pages/storefront/products/category'));
-const Discount = React.lazy(() => import('pages/storefront/products/discount'));
-const Order = React.lazy(() => import('pages/storefront/orders'));
-const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'));
-const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'));
-const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'));
-const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'));
+const Category = React.lazy(() => import('pages/storefront/products/category'))
+const Discount = React.lazy(() => import('pages/storefront/products/discount'))
+const Order = React.lazy(() => import('pages/storefront/orders'))
+const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'))
+const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'))
+const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'))
+const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'))
 
-const MainConfig = React.lazy(() => import('pages/storefront/orders/MainConfig'));
-const Brand = React.lazy(() => import('pages/storefront/products/brand'));
-const StoreUser = React.lazy(() => import('pages/storefront/storeuser'));
-const StoreUserSetting = React.lazy(() => import('pages/storefront/storeuser/SettingPage'));
-const Payment = React.lazy(() => import('pages/storefront/payment'));
-const Inventory = React.lazy(() => import('pages/storefront/products/inventory'));
-const SettingsPage = React.lazy(() => import('pages/storefront/settings'));
+const MainConfig = React.lazy(() => import('pages/storefront/orders/MainConfig'))
+const Brand = React.lazy(() => import('pages/storefront/products/brand'))
+const StoreUser = React.lazy(() => import('pages/storefront/storeuser'))
+const StoreUserSetting = React.lazy(() => import('pages/storefront/storeuser/SettingPage'))
+const Payment = React.lazy(() => import('pages/storefront/payment'))
+const Inventory = React.lazy(() => import('pages/storefront/products/inventory'))
+const SettingsPage = React.lazy(() => import('pages/storefront/settings'))
 
-const Notification = React.lazy(() => import('pages/storefront/notification/config'));
-const Template = React.lazy(() => import('pages/storefront/notification/template'));
-const TestNotif = React.lazy(() => import('pages/storefront/notification/test'));
+const Notification = React.lazy(() => import('pages/storefront/notification/config'))
+const Template = React.lazy(() => import('pages/storefront/notification/template'))
+const TestNotif = React.lazy(() => import('pages/storefront/notification/test'))
 
-import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi';
-const group = { admin: 'Админ', website: 'Вэбсайт', storefront: 'Дэлгүүр', notification:'Мэдэгдэл' };
+import { permissionKey } from 'components/PermissionWrapper'
+
+import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
+const group = { admin: 'Админ', website: 'Вэбсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -116,43 +118,21 @@ export default [
       name: 'Захиалга',
       path: 'order',
       icon: Shipping,
+      Component: Order,
+      protectedKey: permissionKey.order_read,
+      depth: { name: '#', path: ':typeid', Component: OrderDetail },
       //  subHide:true,
-      subMenu: [
-         { name: 'Захиалгын жагсаалт', path: '', Component: Order },
-         { name: '#', path: ':typeid', Component: OrderDetail },
-         { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
-         { name: '#', path: 'status/:statuskey', Component: StatusAction },
-         // { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
-      ],
+      // subMenu: [
+      //    { name: 'Захиалгын жагсаалт', path: '', Component: Order },
+      //    { name: '#', path: ':typeid', Component: OrderDetail },
+      //    // { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
+      //    // { name: '#', path: 'status/:statuskey', Component: StatusAction },
+      //    // { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
+      // ],
    },
-
-   // {
-   //    name: 'Төлбөрийн тохиргоо',
-   //    path: 'payment',
-   //    icon: PaymentIcon,
-   //    //  subHide:true,
-   //    subMenu: [
-   //       { name: 'Төлбөрийн холболт', path: '', Component: Payment },
-   //       // { name: 'Төлбөрийн жагсаалт', path: 'list', Component: Payment },
-   //    ],
-   // },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
    { name: 'Форм удирдах', path: 'form/*', icon: Form, Component: FormRoutes },
    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },
-
-   // {
-   //    name: 'Тохиргоо',
-   //    path: 'settings',
-   //    icon: Settings,
-   // subMenu: [
-   //    { name: 'Хэрэглэгчийн эрх', path: '', Component: RolesPage },
-   //    { name: 'Хэрэглэгчид', path: 'users', Component: Users },
-   //    { name: 'Хэлний сонголт', path: 'translate', Component: Translate },
-   //    { name: '#', path: 'translate/:translateid', Component: TranslateDetail },
-   //    // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
-   // ],
-   // },
-
    {
       name: 'Тохиргоо',
       path: 'settings',
@@ -162,9 +142,24 @@ export default [
       hideSub: true,
       subMenu: [
          { name: 'Тохиргоо', path: '', Component: SettingsPage, hideSub: true },
-
-         { name: 'Админ эрх', protectedKey:'read-role', path: 'roles', Component: RolesPage, description: 'Админ хэрэглэгчийн эрхийн тохиргоог нэмэх, засварлах', icon: <PiUserCircleGearLight />, group: group.admin },
-         { name: 'Админ хэрэглэгч', protectedKey:'read-user', path: 'users', Component: Users, description: 'Админ хэрэглэгчдийг нэмэх, удирдах', icon: <PiUserCirclePlusLight />, group: group.admin },
+         {
+            name: 'Админ эрх',
+            protectedKey: permissionKey.read_role,
+            path: 'roles',
+            Component: RolesPage,
+            description: 'Админ хэрэглэгчийн эрхийн тохиргоог нэмэх, засварлах',
+            icon: <PiUserCircleGearLight />,
+            group: group.admin,
+         },
+         {
+            name: 'Админ хэрэглэгч',
+            protectedKey: permissionKey.read_user,
+            path: 'users',
+            Component: Users,
+            description: 'Админ хэрэглэгчдийг нэмэх, удирдах',
+            icon: <PiUserCirclePlusLight />,
+            group: group.admin,
+         },
          {
             name: 'Вэбсайт удирдлага',
             path: 'websettings',
@@ -195,6 +190,7 @@ export default [
             name: 'Захиалгын тохиргоо',
             path: 'orderconfig',
             Component: MainConfig,
+            protectedKey: permissionKey.order_config,
             description: 'Захиалгын үндсэн тохиргоог хийх. Хүргэлтийн үнэ гэх мэт',
             icon: <Settings />,
             group: group.storefront,
@@ -202,20 +198,32 @@ export default [
          {
             name: 'Захиалгын дамжлага',
             path: 'statuspath',
+            protectedKey: permissionKey.order_status,
             Component: StatusPath,
             description: 'Бүх төрлийн төлөв болон захиалгын дамжлагыг удирдах',
+            icon: <Flow />,
+            group: group.storefront,
+         },
+
+         { name: '#', path: 'status/:statuskey', Component: StatusAction },
+         {
+            name: 'Төлөвийн жагсаалт',
+            path: 'status',
+            protectedKey: permissionKey.order_status,
+            Component: OrderStatus,
+            description: 'Захиалгын бүх төрөлийн жагсаалтыг удирдах боломжтой',
             icon: <Shipping />,
             group: group.storefront,
          },
          {
             name: 'Төлбөрийн тохиргоо',
             path: 'payment',
+            protectedKey: permissionKey.payment_credential,
             icon: <PaymentIcon />,
             description: 'Дэлгүүр дээр бүх төрлийн боломжит төлбөрийн холболтыг тохируулах',
             Component: Payment,
             group: group.storefront,
          },
-
          {
             name: 'Мэдэгдлийн тохиргоо',
             path: 'notifconfig',
@@ -244,9 +252,9 @@ export default [
          // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
       ],
    },
-];
+]
 
-const CollectionData = React.lazy(() => import('pages/storefront/content/ContentAction'));
+const CollectionData = React.lazy(() => import('pages/storefront/content/ContentAction'))
 
 export const content = [
    { name: 'Контент', path: '', Component: Content },
@@ -259,7 +267,7 @@ export const content = [
          { name: '#', path: ':typeid/:handle', Component: HandleContent },
       ],
    },
-];
+]
 
 export const forms = [
    { name: 'Форм', path: '', Component: DynamicForms },
@@ -276,4 +284,4 @@ export const forms = [
       // key:qKey.ft,
       subMenu: [{ name: '#', path: ':typeid', Component: FormData }],
    },
-];
+]

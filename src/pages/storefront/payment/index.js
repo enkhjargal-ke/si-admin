@@ -12,6 +12,8 @@ import { initialAction } from 'utils/config/enums';
 import { GoShieldCheck } from 'react-icons/go';
 import { useParams } from 'react-router-dom';
 
+import { permissionKey } from 'components/PermissionWrapper'
+
 const tabItem = [
    { key: 'local', label: 'Өөрийн' },
    { key: 'public', label: 'Боломжит хэлбэрүүд' },
@@ -30,7 +32,7 @@ const Payment = (props) => {
       data: Credential = [],
    } = useQuery({
       queryKey: [qKey.credential, storeid],
-      queryFn: () => request({ url: `credential/list/web_id`, mainUrl: window.urls.payment }),
+      queryFn: () => request({ url: `credential`, mainUrl: window.urls.payment }),
       onSuccess: (resdata) => {
          if (resdata.length > 0) {
             setTabKey('local');
@@ -85,6 +87,7 @@ const Payment = (props) => {
                   },
                   ...columnDefCredential,
                ]}
+               protectedKey={permissionKey.payment_credential}
                action={handle}
                data={Credential?.map((item) => {
                   const found = data.find((el) => el.key === item.method);
@@ -100,6 +103,7 @@ const Payment = (props) => {
             <Table
                loading={CredentialLoading || isLoading}
                columns={columnDef}
+               protectedKey={permissionKey.payment_credential}
                action={(cond, __, rowdata) => handle(cond, 'add', rowdata)}
                data={Available}
                hideAction

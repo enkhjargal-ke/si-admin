@@ -1,43 +1,43 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'
 // import { FaRegCircleCheck } from 'react-icons/fa6';
 // import { RxExternalLink } from 'react-icons/rx';
 // import { MdAdminPanelSettings } from 'react-icons/md'; // MdOutlineDangerous, MdWorkspacePremium,
-import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/custom'; // TagActive
-import { rotate } from 'components/custom/Loading';
-import { getWebList } from 'pages/general/components/useQueryFn';
-import { StickyHeader } from 'components/layouts/Header';
-import styled from 'styled-components';
-import { useNavigate } from 'react-router-dom';
-import useCustomSearchParams from 'utils/hooks/CustomSearchParams';
+import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/custom' // TagActive
+import { rotate } from 'components/custom/Loading'
+import { getWebList } from 'pages/general/components/useQueryFn'
+import { StickyHeader } from 'components/layouts/Header'
+import styled from 'styled-components'
+import { useNavigate } from 'react-router-dom'
+import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
 // import { BiWorld } from 'react-icons/bi';
-import WebCreateAction from 'pages/general/landing/Action';
-import { IoSearchOutline } from 'react-icons/io5';
-import { RxDashboard } from "react-icons/rx";
+import WebCreateAction from 'pages/general/landing/Action'
+import { IoSearchOutline } from 'react-icons/io5'
+import { RxDashboard } from 'react-icons/rx'
 // import TestDrag from "components/TestDrag"
 
 const Status = Object.freeze({
    ACTIVE: 'ACTIVE',
    INACTIVE: 'INACTIVE',
-});
+})
 
 const LandingPage = ({ onlyList, setSearch }) => {
-   const [param, setParams] = useCustomSearchParams();
-   const [searchWeb, setSearchWeb] = useState('');
-   const { isLoading, isSuccess, data = [] } = getWebList();
-   const [select, setSelect] = useState({ open: false, type: 'add', data: undefined });
+   const [param, setParams] = useCustomSearchParams()
+   const [searchWeb, setSearchWeb] = useState('')
+   const { isLoading, isSuccess, data = [] } = getWebList()
+   const [select, setSelect] = useState({ open: false, type: 'add', data: undefined })
 
    useEffect(() => {
       if (isSuccess) {
          if (data.length === 0 || param.create) {
-            setSelect({ open: true, type: 'add', data: undefined });
-            setParams({});
+            setSelect({ open: true, type: 'add', data: undefined })
+            setParams({})
          }
       }
-   }, [isSuccess]);
+   }, [isSuccess])
 
    if (onlyList) {
       // return <div>Please update</div>
-      return isLoading ? <Skeleton range={6} width="100%" height="270px" /> : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />);
+      return isLoading ? <Skeleton range={6} width="100%" height="270px" /> : Array.isArray(data) && data?.map((El, ind) => <StoreCard data={El} key={ind} setSearch={setSearch} />)
    }
 
    return (
@@ -68,10 +68,10 @@ const LandingPage = ({ onlyList, setSearch }) => {
             <WebCreateAction setModalOpen={setSelect} select={select} />
          </Dialog>
       </Container>
-   );
-};
+   )
+}
 
-export default LandingPage;
+export default LandingPage
 
 const Container = styled.div`
    padding-bottom: 80px;
@@ -112,26 +112,26 @@ const Container = styled.div`
          grid-gap: 30px;
       }
    }
-`;
+`
 
 const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
-   const navigate = useNavigate();
+   const navigate = useNavigate()
 
    const asLinkTag = (id, type) => {
       function link() {
-         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}/mainsetting`);
-         if (type === 'builder' || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank');
+         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}/mainsetting`)
+         if (type === 'builder' || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')
 
-         window.open(`https://${id}`, '_blank');
+         window.open(`https://${id}`, '_blank')
       }
 
       if (Status.INACTIVE === data.status) {
-         setModalOpen({ open: true, type: 'edit', data: data });
-         return;
+         setModalOpen({ open: true, type: 'edit', data: data })
+         return
       }
 
-      link();
-   };
+      link()
+   }
 
    // function checkStatus() {
    //    if (data?.plan?.id) {
@@ -205,10 +205,11 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                </a>
                {/* <StyledStatus>{checkStatus()}</StyledStatus> */}
             </div>
+            
          </div>
       </StoreCardStyle>
-   );
-};
+   )
+}
 
 const StoreCardStyle = styled.div`
    position: relative;
@@ -314,7 +315,7 @@ const StoreCardStyle = styled.div`
          }
       }
    }
-`;
+`
 
 export const StyledStatus = styled.div`
    display: flex;
@@ -352,4 +353,4 @@ export const StyledStatus = styled.div`
          }
       }
    }
-`;
+`
