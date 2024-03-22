@@ -19,7 +19,7 @@ const MainRoutes = () => {
    return (
       <Routes>
          <Route path="/" element={<PrivateRoute toSign={true} />}>
-            <Route path={`/webspaces/:storeid`} element={<Wrapper data={RoutesStore} />}>
+            <Route path={`/webspaces/:storeid`} element={<Wrapper data={RoutesStore} withStore />}>
                {RoutesStore.map((El, ind) => {
                   return El.subMenu ? (
                      <Route key={ind} path={El.path} element={<ChildWrap />}>
@@ -42,7 +42,10 @@ const MainRoutes = () => {
                         })}
                      </Route>
                   ) : (
-                     <Route path={El.path} key={ind} element={El.Component ? <El.Component {...El} /> : null} />
+                     <React.Fragment key={ind}>
+                        <Route path={El.path}  element={El.Component ? <El.Component {...El} /> : null} />
+                        {El.depth && <Route path={`${El.path}/${El.depth.path}`} element={El.depth.Component ? <El.depth.Component {...El.depth} /> : null} />}
+                     </React.Fragment>
                   )
                })}
                <Route path="profile" element={<ProfilePage />} />

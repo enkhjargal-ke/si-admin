@@ -1,48 +1,51 @@
-import React, { useState } from 'react';
-import { ReactFlowProvider } from 'reactflow';
-import ConnectFlow from './connect/ConnectFlow';
-import StatusLists from './StatusRightAction';
-import { useQuery } from '@tanstack/react-query';
-import styled from 'styled-components';
-import request from 'utils/request';
-import { qKey } from 'utils/config/queryKeys';
-import ConnectList from './connect/ConnectList';
+import React, { useState } from 'react'
+import { ReactFlowProvider } from 'reactflow'
+import ConnectFlow from './connect/ConnectFlow'
+import StatusLists from './StatusRightAction'
+import { useQuery } from '@tanstack/react-query'
+import styled from 'styled-components'
+import request from 'utils/request'
+import { qKey } from 'utils/config/queryKeys'
+import ConnectList from './connect/ConnectList'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
 const StatusPath = () => {
-   const [viewType, setViewType] = useState('flow');
+   const [viewType, setViewType] = useState('flow')
 
    const { data: publicStatus = [] } = useQuery({
       queryKey: [qKey.publicstatus],
       queryFn: () => request({ mainUrl: window.urls.order, url: 'status' }),
-   });
+   })
 
    const { data = [] } = useQuery({
       queryKey: [qKey.orderstatus],
       queryFn: () => request({ mainUrl: window.urls.order, url: 'local-status' }),
-   });
+   })
 
    const publicpaths = publicStatus
       ?.filter((item) => !data?.find((element) => element.status_key === item.key))
-      ?.map((item) => ({ status_name: item.name, status_key: item.key, status_id: item.id, status_level: item.level }));
+      ?.map((item) => ({ status_name: item.name, status_key: item.key, status_id: item.id, status_level: item.level }))
 
    return (
       <ReactFlowProvider>
-         <StyledStatusPath>
-            <div className={`parent_sector  ${viewType === 'flow' ? `active_flow` : `active_list`}`}>
-               <div className={`child_sector flow `}>
-                  <ConnectFlow combination={[...data, ...publicpaths]} />
+         <PermissionWrapper size="lg" accessKey={permissionKey.order_status}>
+            <StyledStatusPath>
+               <div className={`parent_sector  ${viewType === 'flow' ? `active_flow` : `active_list`}`}>
+                  <div className={`child_sector flow `}>
+                     <ConnectFlow combination={[...data, ...publicpaths]} />
+                  </div>
+                  <div className={`child_sector list`}>
+                     <ConnectList combination={[...data, ...publicpaths]} />
+                  </div>
                </div>
-               <div className={`child_sector list`}>
-                  <ConnectList combination={[...data, ...publicpaths]} />
-               </div>
-            </div>
-            <StatusLists setViewType={setViewType} viewType={viewType} />
-         </StyledStatusPath>
+               <StatusLists setViewType={setViewType} viewType={viewType} />
+            </StyledStatusPath>
+         </PermissionWrapper>
       </ReactFlowProvider>
-   );
-};
+   )
+}
 
-export default StatusPath;
+export default StatusPath
 
 const StyledStatusPath = styled.div`
    height: 95dvh;
@@ -90,4 +93,4 @@ const StyledStatusPath = styled.div`
          opacity: 1;
       }
    }
-`;
+`

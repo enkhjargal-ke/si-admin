@@ -41,8 +41,8 @@ const Settings = (props) => {
                      <StyledTitle className="title">{element}</StyledTitle>
                      <StyledCardParent>
                         {groupBy[element].map((item, index) => {
-                           const foundWarn = warnInSetting.find((element) => element.key === item.path)
                            const PrivateComp = () => {
+                              const foundWarn = warnInSetting.find((element) => element.key === item.path)
                               return (
                                  <Link to={`${item.path}`} className="card">
                                     <div className="custom_svg">
@@ -55,12 +55,13 @@ const Settings = (props) => {
                                  </Link>
                               )
                            }
-                           if (item.protectedKey)
+                           if (item.protectedKey) {
                               return (
                                  <PermissionWrapper key={index} accessKey={item.protectedKey}>
                                     <PrivateComp />
                                  </PermissionWrapper>
                               )
+                           }
 
                            return <PrivateComp key={index} />
                         })}

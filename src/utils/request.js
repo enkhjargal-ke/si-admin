@@ -10,7 +10,7 @@ export const getDefaultLang = () => {
       ?.split('=')[1];
 };
 
-const getWebId = () => {
+export const getWebId = () => {
    return document.cookie
       ?.split('; ')
       ?.find((row) => row.startsWith('webid='))
@@ -35,12 +35,13 @@ export default async ({
    lang = null,
    successAlert,
    fullResponse,
+   webid = undefined
 }) => {
    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
    const token = {
       headers: {
          Authorization: `Bearer ${getJwt()}`,
-         webid: getWebId(),
+         webid: webid ?? getWebId(),
          lang: lang ?? getDefaultLang(),
          /*daraa av (zowhon category deer baigaa) */ language: lang ?? getDefaultLang(),
          ...headerBody,
