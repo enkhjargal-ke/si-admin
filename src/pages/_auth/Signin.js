@@ -1,37 +1,37 @@
-import React, { useState } from 'react';
-import styled from 'styled-components';
-import useIninitalHook from 'contexts/useIninitalHook';
-import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import { Siro } from 'components/svgs/menu'; //Signins
-import { Container, Addition } from './Style';
-import { useForm } from 'react-hook-form';
+import React, { useState } from 'react'
+import styled from 'styled-components'
+import { useAuthHook } from 'contexts/InitialWrapper'
+import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import { Siro } from 'components/svgs/menu' //Signins
+import { Container, Addition } from './Style'
+import { useForm } from 'react-hook-form'
 // import Button from 'components/library/Button';
-import messageAlert from 'utils/MessageAlert';
-import Confirm from './Confirm';
-import { validPhoneNum } from 'utils/setErroToInput';
+import messageAlert from 'utils/MessageAlert'
+import Confirm from './Confirm'
+import { validPhoneNum } from 'utils/setErroToInput'
 // import { ButtonStyle } from 'utils/elements/Styles';
-import { TextInput, Button } from 'components/custom';
+import { TextInput, Button } from 'components/custom'
 
 const SigninPage = () => {
-   const [openModal, setOpenModal] = useState(false);
-   const [loading, setLoading] = useState(false);
-   const auth = useIninitalHook();
-   const navigate = useNavigate();
+   const [openModal, setOpenModal] = useState(false)
+   const [loading, setLoading] = useState(false)
+   const { handleSignIn } = useAuthHook()
+   const navigate = useNavigate()
 
    const { handleSubmit, control, watch, setError } = useForm({
       defaultValues: { username: '', password: '' },
-      mode:"onChange"
-   });
+      mode: 'onChange',
+   })
 
-   const userInfo = watch();
+   const userInfo = watch()
 
    const userHandle = async (data) => {
-      setLoading(true);
-      const { success, message, type } = await auth.signIn(data.username?.toString(), data.password);
+      setLoading(true)
+      const { success, message, type } = await handleSignIn(data.username?.toString(), data.password)
       if (success) {
-         messageAlert('Амжилттай нэвтэрлээ');
-         navigate('/');
+         messageAlert('Амжилттай нэвтэрлээ')
+         navigate('/')
          // if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
          //     messageAlert("Change your password to continue", success)
          // } else {
@@ -40,29 +40,24 @@ const SigninPage = () => {
          // }
       } else {
          if (type === 'UserNotConfirmedException') {
-            messageAlert(message, 'error');
-            setOpenModal(true);
+            messageAlert(message, 'error')
+            setOpenModal(true)
          } else {
-            if(message === "User does not exist."){
-               messageAlert("Бүртгэлгүй хэрэглэгч байна!", 'error');
-               setError('username', { message:'Дугаар дээр бүртгэл олдсонгүй' })
-            }else{
-               messageAlert(message, 'error');
+            if (message === 'User does not exist.') {
+               messageAlert('Бүртгэлгүй хэрэглэгч байна!', 'error')
+               setError('username', { message: 'Дугаар дээр бүртгэл олдсонгүй' })
+            } else {
+               messageAlert(message, 'error')
+               setError('password', { message: message })
             }
          }
       }
-      setLoading(false);
-   };
+      setLoading(false)
+   }
 
    return (
       <Container>
-         <Confirm
-            question={true}
-            openModal={openModal}
-            confirmHandle={() => confirmHandle(auth, navigate, userInfo)}
-            setOpenModal={setOpenModal}
-            phoneNum={userInfo.username}
-         />
+         <Confirm question={true} openModal={openModal} confirmHandle={() => confirmHandle(handleSignIn, navigate, userInfo)} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
 
          <MiddleBody className="middle_body">
             <div className="input_body">
@@ -73,7 +68,6 @@ const SigninPage = () => {
                   <div className="text">Нэвтрэх</div>
                </div>
                <form onSubmit={handleSubmit(userHandle)}>
-
                   <TextInput
                      control={control}
                      // tooltip="Бүртгэлтэй утасны дугаараар нэвтэрнэ"
@@ -93,7 +87,7 @@ const SigninPage = () => {
                      name="password"
                      sizes="lg"
                      rules={{
-                        required: 'Нууц үгээ оруулна уу'
+                        required: 'Нууц үгээ оруулна уу',
                      }}
                      type="password"
                      placeholder="Нууц үг"
@@ -107,8 +101,10 @@ const SigninPage = () => {
                      }}
                      placeholder="Нууц үг"
                   /> */}
-                  
-                  <Text><Link to="/changepassword">Нууц үг мартсан</Link></Text>
+
+                  <Text>
+                     <Link to="/changepassword">Нууц үг мартсан</Link>
+                  </Text>
                   <Button sizes="lg" fullradius loading={loading} type="submit" width="100%">
                      Нэвтрэх
                   </Button>
@@ -117,17 +113,17 @@ const SigninPage = () => {
                   <div className="line_par">
                      <div className="line_text">Эсвэл</div>
                   </div>
-                  <Button sizes="lg" fullradius variant='default' onClick={() => navigate('/signup')} width="100%">
+                  <Button sizes="lg" fullradius variant="default" onClick={() => navigate('/signup')} width="100%">
                      Бүртгүүлэх
                   </Button>
                </Addition>
             </div>
          </MiddleBody>
       </Container>
-   );
-};
+   )
+}
 
-export default SigninPage;
+export default SigninPage
 
 const MiddleBody = styled.div`
    width: 420px !important;
@@ -137,7 +133,7 @@ const MiddleBody = styled.div`
       // width:420px !important;
       width: 100%;
    }
-`;
+`
 
 const Text = styled.div`
    display: flex;
@@ -146,32 +142,32 @@ const Text = styled.div`
    a {
       text-decoration: none;
       color: ${(props) => props.theme.lightTextColor};
-      font-weight:  ${props=>props.theme.fontSemiBold};
+      font-weight: ${(props) => props.theme.fontSemiBold};
       font-size: ${(props) => props.theme.fs2};
    }
-`;
-export async function confirmHandle(auth, navigate, userInfo) {
+`
+export async function confirmHandle(handleSignIn, navigate, userInfo) {
    try {
-      const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '' });
+      const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '' })
       // batalgaajuulah code ilgeegdsen ued
       try {
-         messageAlert(confirm.data.data);
-         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo?.username?.toString()??'', code: '000000' });
+         messageAlert(confirm.data.data)
+         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '', code: '000000' })
          try {
-            const { success, message } = await auth.signIn(userInfo?.username?.toString()??'', userInfo.password);
+            const { success, message } = await handleSignIn(userInfo?.username?.toString() ?? '', userInfo.password)
             if (success) {
-               messageAlert('Амжилттай нэвтэрлээ');
-               navigate('/');
+               messageAlert('Амжилттай нэвтэрлээ')
+               navigate('/')
             } else {
-               messageAlert(message, 'error');
+               messageAlert(message, 'error')
             }
          } catch (err) {
-            messageAlert(err.message, 'error');
+            messageAlert(err.message, 'error')
          }
       } catch (err) {
-         messageAlert(err?.response?.data?.message, 'error');
+         messageAlert(err?.response?.data?.message, 'error')
       }
    } catch (err) {
-      messageAlert(err?.response?.data?.message, 'error');
+      messageAlert(err?.response?.data?.message, 'error')
    }
 }

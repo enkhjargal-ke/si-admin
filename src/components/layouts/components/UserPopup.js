@@ -1,5 +1,5 @@
 import React from 'react';
-import useIninitalHook from 'contexts/useIninitalHook';
+import { useAuthHook } from 'contexts/InitialWrapper';
 import { useNavigate } from 'react-router-dom';
 import NameLetter from './NameLetter';
 import { CgProfile } from 'react-icons/cg';
@@ -8,14 +8,14 @@ import styled from 'styled-components';
 
 const UserPopUp = ({ data, setIsOpen }) => {
    let navigate = useNavigate();
-   const { signOut } = useIninitalHook();
+   const { handleSignOut } = useAuthHook();
 
    const linkHandle = async ({ out }) => {
       if (!out) {
          navigate('profile');
          //  setPopover(false)
       } else {
-         signOut();
+         handleSignOut();
          // const { success } = await signOut();
          // if (success) {
          //    navigate('/signin', { replace: true });

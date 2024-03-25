@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect } from 'react'
+import React, { Suspense, useEffect } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { Outlet } from 'react-router-dom'
 import { setDate, useTheme, useWarning } from 'utils/hooks/useZustand'
