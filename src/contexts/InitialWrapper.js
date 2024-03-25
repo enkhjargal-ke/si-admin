@@ -73,25 +73,20 @@ export const useAuthHook = () => {
 
    const handleSignIn = async (username, password) => {
       try {
-         const { isSignedIn } = await signIn({ username, password, options: { authFlowType: 'USER_PASSWORD_AUTH' } })
+         const { isSignedIn, nextStep } = await signIn({ username, password, options: { authFlowType: 'USER_PASSWORD_AUTH' } })
 
          if (isSignedIn) {
             currentSession()
             return { success: true }
+         } else {
+            return { success: false, type: nextStep.signInStep }
          }
       } catch (error) {
-         const confirm = JSON.parse(JSON.stringify(error))?.code
-         if (confirm === 'UserNotConfirmedException') {
-            return { success: false, message: 'Баталгаажуулалт хийгдээгүй хэрэглэгч байна', type: confirm }
-         } else if (confirm === 'NotAuthorizedException') {
-            return { success: false, message: 'Нэвтрэх нэр эсвэл нууц үг буруу байна' }
-         } else {
-            // return { success: false, message: error.message }
-            return { success: false, message: "Нэвтрэх нэр эсвэл нууц үг буруу байна" }
-         }
+         const confirm = JSON.parse(JSON.stringify(error)).name
+         return { success:false, type:confirm }
       }
    }
-   
+
    async function checkAuth() {
       try {
          const { username } = await getCurrentUser()

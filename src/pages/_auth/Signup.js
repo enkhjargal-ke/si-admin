@@ -46,7 +46,8 @@ const Signup = () => {
    return (
       <Container>
          <Confirm
-            phoneNum={userInfo.phoneNumber}
+            // phoneNum={userInfo.phoneNumber}
+            userInfo={userInfo}
             setOpenModal={setOpenModal}
             openModal={openModal}
             confirmHandle={() => confirmHandle(handleSignIn, navigate, userData)}

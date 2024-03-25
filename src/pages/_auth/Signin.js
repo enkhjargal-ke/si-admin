@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import styled from 'styled-components'
 import { useAuthHook } from 'contexts/InitialWrapper'
 import { Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
 import { Siro } from 'components/svgs/menu' //Signins
 import { Container, Addition } from './Style'
 import { useForm } from 'react-hook-form'
@@ -12,6 +11,16 @@ import Confirm from './Confirm'
 import { validPhoneNum } from 'utils/setErroToInput'
 // import { ButtonStyle } from 'utils/elements/Styles';
 import { TextInput, Button } from 'components/custom'
+
+export async function confirmHandle(handleSignIn, navigate, userInfo) {
+   const { success, type } = await handleSignIn(userInfo?.username?.toString() ?? '', userInfo.password)
+   if (success) {
+      messageAlert('Амжилттай нэвтэрлээ')
+      navigate('/')
+   } else {
+      messageAlert(type, 'error')
+   }
+}
 
 const SigninPage = () => {
    const [openModal, setOpenModal] = useState(false)
@@ -28,36 +37,44 @@ const SigninPage = () => {
 
    const userHandle = async (data) => {
       setLoading(true)
-      const { success, message, type } = await handleSignIn(data.username?.toString(), data.password)
+      const { success, type } = await handleSignIn(data.username?.toString(), data.password)
+
+      setLoading(false)
+
       if (success) {
          messageAlert('Амжилттай нэвтэрлээ')
          navigate('/')
-         // if (user.challengeName === "NEW_PASSWORD_REQUIRED") {
-         //     messageAlert("Change your password to continue", success)
-         // } else {
-         //     messageAlert("Successfully signed in", 'success')
-         //     navigate("/")
-         // }
       } else {
-         if (type === 'UserNotConfirmedException') {
-            messageAlert(message, 'error')
+         if (type === 'CONFIRM_SIGN_UP') {
+            messageAlert('Баталгаажуулалт хийгдээгүй хэрэглэгч байна', 'error')
             setOpenModal(true)
-         } else {
-            if (message === 'User does not exist.') {
-               messageAlert('Бүртгэлгүй хэрэглэгч байна!', 'error')
-               setError('username', { message: 'Дугаар дээр бүртгэл олдсонгүй' })
-            } else {
-               messageAlert(message, 'error')
-               setError('password', { message: message })
-            }
+            return
          }
+
+         if (type === 'UserNotFoundException') {
+            messageAlert('Бүртгэлгүй хэрэглэгч байна!', 'error')
+            setError('username', { message: 'Дугаар дээр бүртгэл олдсонгүй' })
+            return
+         }
+
+         if (type === 'NotAuthorizedException') {
+            setError('password', { message: 'Нууц үг буруу байна. Дахин шалгана уу' })
+            return
+         }
+
+         messageAlert(type, 'error')
       }
-      setLoading(false)
    }
 
    return (
       <Container>
-         <Confirm question={true} openModal={openModal} confirmHandle={() => confirmHandle(handleSignIn, navigate, userInfo)} setOpenModal={setOpenModal} phoneNum={userInfo.username} />
+         <Confirm
+            question={true}
+            openModal={openModal}
+            confirmHandle={() => confirmHandle(handleSignIn, navigate, userInfo)}
+            setOpenModal={setOpenModal}
+            userInfo={{ ...userInfo, phoneNumber: userInfo.username }}
+         />
 
          <MiddleBody className="middle_body">
             <div className="input_body">
@@ -92,16 +109,6 @@ const SigninPage = () => {
                      type="password"
                      placeholder="Нууц үг"
                   />
-
-                  {/* <InputPassword
-                     control={control}
-                     name="password"
-                     rules={{
-                        required: 'Нууц үгээ оруулна уу'
-                     }}
-                     placeholder="Нууц үг"
-                  /> */}
-
                   <Text>
                      <Link to="/changepassword">Нууц үг мартсан</Link>
                   </Text>
@@ -146,28 +153,3 @@ const Text = styled.div`
       font-size: ${(props) => props.theme.fs2};
    }
 `
-export async function confirmHandle(handleSignIn, navigate, userInfo) {
-   try {
-      const confirm = await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '' })
-      // batalgaajuulah code ilgeegdsen ued
-      try {
-         messageAlert(confirm.data.data)
-         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '', code: '000000' })
-         try {
-            const { success, message } = await handleSignIn(userInfo?.username?.toString() ?? '', userInfo.password)
-            if (success) {
-               messageAlert('Амжилттай нэвтэрлээ')
-               navigate('/')
-            } else {
-               messageAlert(message, 'error')
-            }
-         } catch (err) {
-            messageAlert(err.message, 'error')
-         }
-      } catch (err) {
-         messageAlert(err?.response?.data?.message, 'error')
-      }
-   } catch (err) {
-      messageAlert(err?.response?.data?.message, 'error')
-   }
-}
