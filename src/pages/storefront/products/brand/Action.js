@@ -21,7 +21,7 @@ const Action = ({ selected, handle, refetch }) => {
       if (selected.type !== 'add') {
          reset(selected.data)
       }
-   }, [])
+   }, [selected.isOpen])
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
