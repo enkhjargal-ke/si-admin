@@ -28,7 +28,7 @@ build:
       mv .env.prod .env
     fi
     echo "Start build"
-    npm i --force && npm run build
+    rm -rf node_modules && npm i --force && npm run build
     echo "Creating zip file"
     cd build && zip -r ${APP_NAME}.zip .
     AWS_VERSION_LABEL=${APP_NAME}-${CI_PIPELINE_ID}-${CI_COMMIT_BRANCH}-${APP_VERSION}
