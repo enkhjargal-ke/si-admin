@@ -37,7 +37,7 @@ export const queryClient = new QueryClient({
 })
 
 const root = ReactDOM.createRoot(document.getElementById('root'))
-
+// ckeditor5-custom-build
 root.render(
    <CookiesProvider>
       <InitialWrapper>
