@@ -17,7 +17,7 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
    return (
       <>
          {/* {headerAsset ? <h1>hehehehehe</h1> : ''} */}
-         {!!headerAsset && !menuOpen && (
+         {!!headerAsset && (!menuOpen || headerAsset.chainHead) && (
             <StyledRoute>
                <RouteHeader
                   className="custom_header"
@@ -33,7 +33,7 @@ const Header = ({ title, onClick, btntext, isLoading, initialLoad, Icon, classNa
             </StyledRoute>
          )}
 
-         <HeadTitle className={className ?? ''} customStyle={style ?? ''} headerAsset={headerAsset && !menuOpen ? `true` : ``}>
+         <HeadTitle className={className ?? ''} customStyle={style ?? ''} headerAsset={headerAsset && (!menuOpen || headerAsset.chainHead) ? `true` : ``}>
             {initialLoad ? (
                <Skeleton height="40px" width="300px" />
             ) : (

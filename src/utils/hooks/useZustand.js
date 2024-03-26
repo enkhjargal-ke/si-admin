@@ -1,7 +1,7 @@
 // Log every time state is changed
-import { create } from 'zustand';
-import { getThemeSettings } from 'utils/config/themeSettings';
-import { Cookies } from 'react-cookie';
+import { create } from 'zustand'
+import { getThemeSettings } from 'utils/config/themeSettings'
+import { Cookies } from 'react-cookie'
 
 // const log = (config) => (set, get, api) =>
 //    config(
@@ -24,45 +24,45 @@ export const useTheme = create((set) => {
       menuOpen: false,
       mainPadding: true,
       setDarkMode: (prev) => {
-         localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(prev?.darkMode)));
-         localStorage.setItem('dark', prev?.darkMode);
-         return set(prev);
+         localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(prev?.darkMode)))
+         localStorage.setItem('dark', prev?.darkMode)
+         return set(prev)
       },
       setMenuOpen: (prev) => {
-         localStorage.setItem('menuOpen', prev.menuOpen);
-         return set(prev);
+         localStorage.setItem('menuOpen', prev.menuOpen)
+         return set(prev)
       },
       setMainPadding: (prev) => set({ mainPadding: prev }),
-   };
-});
+   }
+})
 
 export const useAuth = create((set) => {
-   const cookies = new Cookies();
+   const cookies = new Cookies()
    return {
       isAuthenticated: false,
       user: null,
       isLoading: true,
       setAuth: (prev) => {
-         return set(prev);
+         return set(prev)
       },
       setInitial: () => {
-         cookies.remove('cUrl');
-         cookies.remove('jwt');
-         cookies.remove('webid');
-         cookies.remove('defaultLang');
-         return set({ isAuthenticated: false, user: null, isLoading: false });
+         cookies.remove('cUrl')
+         cookies.remove('jwt')
+         cookies.remove('webid')
+         cookies.remove('defaultLang')
+         return set({ isAuthenticated: false, user: null, isLoading: false })
       },
-   };
-});
+   }
+})
 
 export const useFrame = create((set) => {
    return {
       isFrame: false,
       setFrame: (prev) => {
-         return set({ isFrame: prev.isFrame });
+         return set({ isFrame: prev.isFrame })
       },
-   };
-});
+   }
+})
 
 // export const useDefaultConfig = create((set) => {
 //    return {
@@ -97,13 +97,31 @@ export const useWarning = create((set) => {
          },
       ],
       setWarnAssets: (state) => {
-         return set((prev) => ({ warnAssets: prev?.warnAssets?.map((item) => (item.key === state.key ? { ...item, isActive: state.isActive } : item))??[] }));
+         return set((prev) => ({ warnAssets: prev?.warnAssets?.map((item) => (item.key === state.key ? { ...item, isActive: state.isActive } : item)) ?? [] }))
       },
-   };
-});
+   }
+})
 
 export const setDate = () => {
-   var d = new Date();
-   d.setTime(d.getTime() + 365 * 24 * 60 * 60 * 1000); // 365 day one year
-   return d;
-};
+   var d = new Date()
+   d.setTime(d.getTime() + 365 * 24 * 60 * 60 * 1000) // 365 day one year
+   return d
+}
+
+export const useOrderNotify = create((set) => {
+   const orderSound = localStorage.getItem('orderSoundOn')
+   return {
+      isConnected: false,
+      oneTimeSignal: false,
+      orderSoundOn: orderSound !== 'false',
+      orderInfo: null,
+      activeUserCount: 1,
+      // orderAudio:new Audio(`/voice/new.mp3`),
+      setOrder: (state) => {
+         if (typeof state['orderSoundOn'] !== 'undefined') {
+            localStorage.setItem('orderSoundOn', !!state.orderSoundOn)
+         }
+         return set((prev) => ({ ...prev, ...state }))
+      },
+   }
+})

@@ -7,13 +7,13 @@ import request, { useReFetch } from 'utils/request';
 import { qKey } from 'utils/config/queryKeys';
 
 const StatusAction = ({ selected, setSelect }) => {
-   const { handleSubmit, control } = useForm({ defaultValues: selected.data });
+   const { handleSubmit, control } = useForm({ defaultValues: selected?.data });
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.order,
-            url: `local-status/${selected.data.id}`, // status_id gej yu ym bol ?
+            url: `local-status/${selected?.data.id}`, // status_id gej yu ym bol ?
             method: 'put',
             body: body,
             successAlert: true,

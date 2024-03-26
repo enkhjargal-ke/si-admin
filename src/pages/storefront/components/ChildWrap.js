@@ -4,27 +4,8 @@ import { Outlet } from 'react-router-dom';
 import styled from 'styled-components';
 
 const ChildWrap = () => {
-   //{ asset }
-   // const loc = useLocation();
-   // const navigate = useNavigate();
-   // const { storeid } = useParams();
-   // const activeName = asset?.subMenu?.find((item) => loc.pathname.replace(`/webspaces/${storeid}/${asset.path}/`, '') === item.path)?.name;
-
    return (
       <ContainerContent>
-         {/* {asset?.chainHead && activeName && (
-            <RouteHeader
-               className="custom_header"
-               height="auto"
-               data={[
-                  { title: asset?.name, onClick: () => navigate(`/webspaces/${storeid}/settings`) },
-                  {
-                     title: activeName,
-                     isActive: true,
-                  },
-               ]}
-            />
-         )} */}
          <Suspense fallback={<LoadWithSkeleton type="content" load={true} />}>
             <Outlet />
          </Suspense>

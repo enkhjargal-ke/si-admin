@@ -14,7 +14,7 @@ import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initial = { name: '', image: '', icon: '', slug: '', published: true }
+const initial = { name: '', image: '', icon: '', slug: '', description:'', published: true }
 const CategoryAction = ({ setSelect, select }) => {
    // const fromRef = useRef();
    const [headNav, setHeadNav] = useState({ paths: [], parentId: '0' })
@@ -138,6 +138,17 @@ const CategoryAction = ({ setSelect, select }) => {
                      placeholder="Slug"
                      tooltipStyle="max-width:100%; padding:5px;"
                      tooltip={<SlugOnContent route="category" slug={parentCat.slug} />}
+                  />
+
+                  <TextInput
+                     control={control}
+                     name="description"
+                     // disabled={isUpdate}
+                     // rules={{ required: 'Тайлбар - оруулна уу' }}
+                     rules={{ required: false }}
+                     label="Тайлбар"
+                     placeholder="Тайлбар"
+                     type="textarea"
                   />
 
                   <Controller

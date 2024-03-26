@@ -14,7 +14,7 @@ const ConnectList = () => {
    const [select, setSelect] = useState(initialAction);
    const { data: Roles = [], isLoading: rolesLoad } = useQuery({
       queryKey: [qKey.role],
-      queryFn: () => request({ mainUrl: window.urls.auth, url: `role` }),
+      queryFn: () => request({ mainUrl: window.urls.auth, url: `role`, searchParams: { type: 'NORMAL' } }),
    });
 
    const { data = [], isLoading } = useQuery({

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container } from './Style';
-import useIninitalHook from 'contexts/useIninitalHook';
+import { useAuthHook } from 'contexts/InitialWrapper';
 import { useForm } from 'react-hook-form';
 import SetErrorToInput from 'utils/setErroToInput';
 // import Button from 'components/library/Button';
@@ -16,10 +16,10 @@ import { confirmHandle } from './Signin';
 const initial = { firstName: '', lastName: '', email: '', phoneNumber: '', password: '', passwordrepeat: '' };
 
 const Signup = () => {
-   const auth = useIninitalHook();
    const [loading, setLoading] = useState(false);
    const [userData, setUser] = useState({});
    const [openModal, setOpenModal] = useState(false);
+   const { handleSignIn } = useAuthHook()
    const navigate = useNavigate();
    const { handleSubmit, control, watch, setError } = useForm({
       defaultValues: initial,
@@ -46,10 +46,11 @@ const Signup = () => {
    return (
       <Container>
          <Confirm
-            phoneNum={userInfo.phoneNumber}
+            // phoneNum={userInfo.phoneNumber}
+            userInfo={userInfo}
             setOpenModal={setOpenModal}
             openModal={openModal}
-            confirmHandle={() => confirmHandle(auth, navigate, userData)}
+            confirmHandle={() => confirmHandle(handleSignIn, navigate, userData)}
             question={false}
          />
          <SignupStyle className="middle_body">

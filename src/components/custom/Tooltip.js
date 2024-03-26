@@ -7,7 +7,7 @@ const TooltipWithTrigger = ({ content, children, sideOffset, className, insideIn
    return (
       <TooltipComponent sideOffset={sideOffset ?? 5} side={side ?? 'top'} align="center" content={content ?? ''} contentstyle={contentstyle} width={width}>
          <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
-            {children ?? <TooltipIcon />}
+            {children ?? <TooltipIcon className='custom_svg' />}
          </StyledTrigger>
       </TooltipComponent>
    );
@@ -20,7 +20,7 @@ const StyledTrigger = styled.div`
    cursor: pointer;
    display: inline-block;
    margin-top: ${(props) => (props.insideinp ? `-2px` : `0px`)};
-   svg {
+   .custom_svg {
       width: ${(props) => (props.insideinp ? `17px` : `20px`)};
       height: ${(props) => (props.insideinp ? `17px` : `20px`)};
       color: ${(props) => props.theme.lightTextColor};

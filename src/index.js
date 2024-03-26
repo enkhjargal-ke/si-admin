@@ -1,15 +1,15 @@
-import React from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import React from 'react'
+import { BrowserRouter } from 'react-router-dom'
 // import { unstable_HistoryRouter as Router } from 'react-router-dom';
 // import history from './history'; if you want changes listener
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { CookiesProvider } from 'react-cookie';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import ReactDOM from 'react-dom/client';
-import ThemeProvider from 'contexts/theme';
-import { Loading } from 'components/custom';
-import InitialWrapper from 'contexts/InitialWrapper';
-import StoreRoute from './utils/routes/components/MainRoutes';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { CookiesProvider } from 'react-cookie'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import ReactDOM from 'react-dom/client'
+import ThemeProvider from 'contexts/theme'
+import { Loading } from 'components/custom'
+import InitialWrapper from 'contexts/InitialWrapper'
+import StoreRoute from './utils/routes/components/MainRoutes'
 
 window.urls = {
    builder: process.env.REACT_APP_URL_BUILDER,
@@ -21,8 +21,8 @@ window.urls = {
    userservice: process.env.REACT_APP_URL_USERSERVICE,
    order: process.env.REACT_APP_URL_ORDER,
    payment: process.env.REACT_APP_URL_PAYMENT,
-   notification: process.env.REACT_APP_URL_NOTIFICATION
-};
+   notification: process.env.REACT_APP_URL_NOTIFICATION,
+}
 
 export const queryClient = new QueryClient({
    defaultOptions: {
@@ -34,13 +34,13 @@ export const queryClient = new QueryClient({
          refetchOnWindowFocus: false,
       },
    },
-});
+})
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-
+const root = ReactDOM.createRoot(document.getElementById('root'))
+// ckeditor5-custom-build
 root.render(
-   <InitialWrapper>
-      <CookiesProvider>
+   <CookiesProvider>
+      <InitialWrapper>
          <QueryClientProvider client={queryClient}>
             <BrowserRouter>
                <ThemeProvider>
@@ -50,6 +50,6 @@ root.render(
             </BrowserRouter>
             <ReactQueryDevtools position="bottom-right" initialIsOpen={false} />
          </QueryClientProvider>
-      </CookiesProvider>
-   </InitialWrapper>
-);
+      </InitialWrapper>
+   </CookiesProvider>
+)

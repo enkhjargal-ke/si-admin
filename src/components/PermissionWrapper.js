@@ -19,7 +19,7 @@ export const permissionKey = Object.freeze({
    ecom_brand_update: 'ecom-brand-update',
    ecom_brand_delete: 'ecom-brand-delete',
    ecom_brand_create: 'ecom-brand-create',
-   
+
    ecom_category_update: 'ecom-category-update',
    ecom_category_delete: 'ecom-category-delete',
    ecom_category_create: 'ecom-category-create',
@@ -41,10 +41,20 @@ export const permissionKey = Object.freeze({
    create_role: 'create-role',
    delete_role: 'delete-role',
    update_role: 'update-role',
+
+   // order_config_read: 'order-config-read', // only order config gej baih ystoi
+   // order_config_read: 'order-config-read',
+   // order_config_update: 'order-config-update',
+
+   order_read: 'order-read',
+   order_status: 'order-status',
+   order_config: 'order-config',
+   order_update: 'order-update', // ene zowhon order dotorh toloviig hucheer oorchlohod ashiglana
+
+   payment_credential: 'payment-credential',
 })
 
-
-const PermissionWrapper = ({ children, fullradius, accessKey, beforeLoad, forceSkip = false, forceOpen = false, ...rest }) => {
+const PermissionWrapper = ({ children, fullwidth, fullradius, accessKey, beforeLoad, forceSkip = false, forceOpen = false, ...rest }) => {
    const [isOpen, setIsOpen] = useState(false)
    const { isAccess, permissionLoading, isSuccess } = CheckPermission({ accessKey })
    const { data: listPermission = [], isLoading } = usePermissions()
@@ -63,7 +73,7 @@ const PermissionWrapper = ({ children, fullradius, accessKey, beforeLoad, forceS
 
    if (isAccess) return children
 
-   const selectedPermission = listPermission.find((item) => item.name === accessKey)
+   const selectedPermission = listPermission.find((item) => item.name === accessKey || accessKey === 'order-config') // order-config - nemesnii daraa has
 
    // buh permission list dotor baihgui bol
    if (!selectedPermission) return children
@@ -73,7 +83,7 @@ const PermissionWrapper = ({ children, fullradius, accessKey, beforeLoad, forceS
    if (forceOpen) return <AlertContent size="lg" {...alertprops} />
 
    return (
-      <StyledLockedBtn fullradius={fullradius ?? ''} size={rest.size ?? ``}>
+      <StyledLockedBtn fullradius={fullradius ?? ''} fullwidth={fullwidth ?? ''} size={rest.size ?? ``}>
          <TooltipComponent width="380px" content={<AlertContent {...alertprops} />}>
             <div onClick={() => setIsOpen(true)} className="locked_parent">
                {isSuccess ? <SlLock /> : <CiWifiOff />}
@@ -95,77 +105,78 @@ export default PermissionWrapper
 export const AlertContent = ({ size = 'md', permissionName = false, isSuccess }) => {
    return (
       <StyledContent size={size}>
-         <Protect />
-         <div className="text_parent">
+         <div className="main_parent">
+            <Protect />
             <div className="main_doc">
                <span className={`alert_text size_${size}`}>{isSuccess ? `Энэ үйлдлийг хийх эрхгүй байна` : `Эрхийг шалгахад алдаа гарлаа`}</span>
                <span className="alert_recommend">{isSuccess ? `Вэбийн эзэмшигч эрхтэй админд хандан эрхээ нэмүүлнэ үү!` : `Та интернэт холболтоо шалгана уу`}</span>
             </div>
-            <div className="final_doc">
-               {permissionName && isSuccess && (
-                  <>
-                     <span className="field">Эрхийн тайлбар: </span> <span className="one_line">{permissionName}</span>
-                  </>
-               )}
-            </div>
+         </div>
+
+         {/* <div className='final_text'>hehehehhe</div> */}
+         <div className="final_doc">
+            {permissionName && isSuccess && (
+               <>
+                  <span className="field">Эрхийн тайлбар: </span> <span className="one_line">{permissionName}</span>
+               </>
+            )}
          </div>
       </StyledContent>
    )
 }
 
 const StyledContent = styled.div`
-   display: grid;
-   grid-template-columns: auto 1fr;
-   gap: 30px;
    padding: 5px 0px;
-   svg {
-      min-width: min-content;
-   }
-   .text_parent {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
+   .main_parent {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 22px;
+      svg {
+         min-width: min-content;
+         font-size: 30px;
+      }
       .main_doc {
          display: flex;
          flex-direction: column;
          gap: 12px;
-      }
-      .final_doc {
-         display: grid;
-         grid-template-columns: auto 1fr;
-         align-items: center;
-         gap: 12px;
-         color: ${(props) => props.theme.mainColor};
-         font-weight: ${(props) => props.theme.fontSemiBold};
-         .field {
+         .alert_text {
+            color: ${(props) => props.theme.warnColor};
             font-weight: ${(props) => props.theme.fontSemiBold};
+         }
+         .size_md {
+            font-size: ${(props) => props.theme.fs2};
+         }
+         .size_lg {
+            font-size: ${(props) => props.theme.fs5};
+            font-weight: ${(props) => props.theme.fontSemiBold};
+         }
+         .alert_recommend {
+            font-size: 12px;
+            /* text-align: center; */
             color: ${(props) => props.theme.lightTextColor};
+            font-style: italic;
          }
       }
    }
-   .alert_text {
-      color: ${(props) => props.theme.warnColor};
+
+   .final_doc {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 100px 1fr;
+      gap: 12px;
+      color: ${(props) => props.theme.mainColor};
       font-weight: ${(props) => props.theme.fontSemiBold};
-   }
-   .size_md {
-      font-size: ${(props) => props.theme.fs2};
-   }
-   .size_lg {
-      font-size: ${(props) => props.theme.fs5};
-      font-weight: ${(props) => props.theme.fontSemiBold};
-   }
-   .alert_recommend {
-      font-size: 12px;
-      /* text-align: center; */
-      color: ${(props) => props.theme.lightTextColor};
-      font-style: italic;
+      margin-top: 14px;
+      .field {
+         font-weight: ${(props) => props.theme.fontSemiBold};
+         color: ${(props) => props.theme.lightTextColor};
+      }
    }
 `
 
 const StyledLockedBtn = styled.div`
    position: relative;
-   width: ${(props) => (props.size === 'lg' ? `100%` : `fit-content`)};
+   width: ${(props) => (props.size === 'lg' || props.fullwidth ? `100%` : `fit-content`)};
    .lg_content {
       position: absolute;
       z-index: 3;
@@ -180,15 +191,15 @@ const StyledLockedBtn = styled.div`
       background-color: ${(props) => props.theme.ghostBg};
       width: 100%;
       height: 100%;
-      backdrop-filter: blur(${(props) => (props.size === 'lg' ? `0.5px` : `0px`)}); 
+      backdrop-filter: blur(${(props) => (props.size === 'lg' ? `0.5px` : `0px`)});
       border-radius: ${(props) => (props.fullradius ? `100px` : props.theme.halfBorderRadius)};
       cursor: pointer;
    }
    .locked_parent {
       position: absolute;
-      top: ${(props) => (props.size === 'lg' ? `7rem` : `-12px`)};
-      right: ${(props) => (props.size === 'lg' ? `50%` : `-10px`)};;
-      transform:translateY(${props=>props.size === 'lg'?`-50%`:`0%`});
+      top: ${(props) => (props.size === 'lg' ? `7rem` : `50%`)};
+      right: ${(props) => (props.size === 'lg' ? `50%` : `50%`)};
+      transform: translate(${(props) => (props.size === 'lg' ? `0%, -50%` : `50%, -50%`)});
       z-index: 3;
       width: ${(props) => (props.size === 'lg' ? `48px` : `26px`)};
       height: ${(props) => (props.size === 'lg' ? `48px` : `26px`)};
@@ -199,7 +210,7 @@ const StyledLockedBtn = styled.div`
       cursor: pointer;
       border: 1px solid ${(props) => props.theme.borderColor};
       svg {
-         font-size: ${(props) => (props.size === 'lg' ? `22px` : `17px`)};
+         font-size: ${(props) => (props.size === 'lg' ? `22px` : `15px`)};
          color: ${(props) => props.theme.dangerColor};
          /* stroke-width: 1px; */
       }

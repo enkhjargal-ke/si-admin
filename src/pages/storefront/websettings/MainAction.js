@@ -1,22 +1,22 @@
-import React from 'react';
-import Header from 'components/layouts/Header';
-import { WrapperBox } from 'utils/elements/Styles';
-import styled from 'styled-components';
-import { useParams, useNavigate } from 'react-router-dom';
-import { Button, ImageHolder, Skeleton } from 'components/custom';
+import React from 'react'
+import Header from 'components/layouts/Header'
+import { WrapperBox } from 'utils/elements/Styles'
+import styled from 'styled-components'
+import { useParams, useNavigate } from 'react-router-dom'
+import { Button, Skeleton } from 'components/custom'
 // import { Design } from 'components/svgs/menu';
-import { IoSettingsOutline } from 'react-icons/io5';
-import { PiEyeLight } from 'react-icons/pi';
-import { TfiPencil } from 'react-icons/tfi';
-import { GoLinkExternal } from 'react-icons/go';
-import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper';
-import { Star } from 'components/svgs/menu';
-import { getWeb } from 'pages/general/components/useQueryFn';
+import { IoSettingsOutline } from 'react-icons/io5'
+import { PiEyeLight } from 'react-icons/pi'
+import { TfiPencil } from 'react-icons/tfi'
+import { GoLinkExternal } from 'react-icons/go'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
+import { Star } from 'components/svgs/menu'
+import { getWeb } from 'pages/general/components/useQueryFn'
 
 const MainAction = (props) => {
-   const navigate = useNavigate();
-   const { storeid } = useParams();
-   const { data, isLoading } = getWeb({ storeid });
+   const navigate = useNavigate()
+   const { storeid } = useParams()
+   const { data, isLoading } = getWeb({ storeid })
 
    return (
       <>
@@ -39,8 +39,8 @@ const MainAction = (props) => {
                <StyledMainAction>
                   <div className="image_parent">
                      <div className="thumbnail">
-                        <img className="thum_md" src={data?.renderData?.mainconfig?.thumbnail ?? ImageHolder} alt="img" />
-                        <img className="thum_sm" src={data?.renderData?.mainconfig?.thumbnail_sm ?? ImageHolder} alt="img" />
+                        <img className="thum_md" src={data?.renderData?.mainconfig?.thumbnail ?? process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`} alt="img" />
+                        <img className="thum_sm" src={data?.renderData?.mainconfig?.thumbnail_sm ?? process.env.PUBLIC_URL + `/img/landing_placeholder.jpeg`} alt="img" />
                         <div className="plan_ribbon">{data?.plan?.name}</div>
                      </div>
                   </div>
@@ -95,10 +95,10 @@ const MainAction = (props) => {
             )}
          </WrapperBox>
       </>
-   );
-};
+   )
+}
 
-export default MainAction;
+export default MainAction
 
 const CustomUpgradeButton = styled.div`
    .custom_button {
@@ -112,7 +112,7 @@ const CustomUpgradeButton = styled.div`
          background-color: #9a27d5;
       }
    }
-`;
+`
 
 const StyledMainAction = styled.div`
    display: grid;
@@ -243,4 +243,4 @@ const StyledMainAction = styled.div`
          }
       }
    }
-`;
+`

@@ -83,6 +83,7 @@ const initialConditions = { option: '', operation: 'contains', value: '' }
 
 const initial = {
    name: '',
+   description: '',
    image: '',
    images: [],
    productIds: [],
@@ -180,7 +181,16 @@ const Action = () => {
                <div className="main_sectors">
                   <WrapperBox padding="25px 25px">
                      <TextInput name="name" label="Коллекцийн нэр" control={control} rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }} placeholder="Коллекцийн нэр..." />
-
+                     <TextInput
+                        control={control}
+                        name="description"
+                        // disabled={isUpdate}
+                        // rules={{ required: 'Тайлбар - оруулна уу' }}
+                        rules={{ required: false }}
+                        label="Тайлбар"
+                        placeholder="Тайлбар"
+                        type="textarea"
+                     />
                      <ImagesAction state={collection} setValue={setValue} onChange={setValue} />
                   </WrapperBox>
 

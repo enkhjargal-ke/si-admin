@@ -1,65 +1,75 @@
-import React, { Suspense, useEffect } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
-import { Outlet } from 'react-router-dom';
-import { setDate, useTheme, useWarning } from 'utils/hooks/useZustand';
-import { useCookies } from 'react-cookie';
-import messageAlert from 'utils/MessageAlert';
-import { useCheckPlan } from 'pages/general/components/useQueryFn';
-const TopNav = React.lazy(() => import('./TopNav'));
-const LeftMenu = React.lazy(() => import('components/layouts/LeftMenu'));
-import { LoadWithSkeleton } from 'components/custom';
-import styled from 'styled-components';
-import { useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
-import NotificiationContent from 'components/NotificiationContent';
-import { qKey } from 'utils/config/queryKeys';
+import React, { Suspense, useEffect } from 'react'
+import { useParams, Navigate } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
+import { setDate, useTheme, useWarning } from 'utils/hooks/useZustand'
+import { useCookies } from 'react-cookie'
+import messageAlert from 'utils/MessageAlert'
+import { useCheckPlan } from 'pages/general/components/useQueryFn'
+const TopNav = React.lazy(() => import('./TopNav'))
+const LeftMenu = React.lazy(() => import('components/layouts/LeftMenu'))
+import { LoadWithSkeleton } from 'components/custom'
+import styled from 'styled-components'
+import { useQuery } from '@tanstack/react-query'
+import request from 'utils/request'
+import NotificiationContent from 'components/NotificiationContent'
+import { qKey } from 'utils/config/queryKeys'
+import { CheckPermission } from 'utils/hooks/useQueries'
+import { permissionKey } from 'components/PermissionWrapper'
+import { useOrderSocket } from 'utils/hooks/SocketHooks'
 
-const Wrapper = ({ data }) => {
-   const { setWarnAssets } = useWarning();
+const Wrapper = ({ data, withStore }) => {
+   const { setWarnAssets } = useWarning()
    // const { isFrame } = useFrame();
-   const { storeid, translateid } = useParams();
-   const { menuOpen, setMainPadding, mainPadding } = useTheme();
-   const [cookie, setCookie, removeCookie] = useCookies(['webid', 'defaultLang']);
-   const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid });
+   const { storeid, translateid } = useParams()
 
-   useQuery({
-      queryKey: [qKey.orderconfig, cookie.webid],
-      enabled: 'undefined' !== typeof cookie.webid,
-      queryFn: () => request({ mainUrl: window.urls.order, url: `config/${cookie.webid}`, fullResponse: true }),
-      onSuccess: (resdata) => {
-         if (resdata?.data) {
-            setWarnAssets({ key: 'orderconfig', isActive: false });
-            return;
-         }
-         //end data ireegui bol warning ogj baigaa
-         setWarnAssets({ key: 'orderconfig', isActive: true });
-      },
-   });
+   useOrderSocket({ enabled: !withStore })
+
+   const { menuOpen, setMainPadding, mainPadding } = useTheme()
+   const [cookie, setCookie, removeCookie] = useCookies(['webid', 'defaultLang'])
+   const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid })
+
+   const { isAccess } = CheckPermission({ accessKey: permissionKey.payment_credential, webid: cookie.webid })
 
    useQuery({
       queryKey: [qKey.credential, cookie.webid],
-      enabled: 'undefined' !== typeof cookie.webid,
-      queryFn: () => request({ url: `credential/list/web_id`, mainUrl: window.urls.payment }),
+      enabled: 'undefined' !== typeof cookie.webid && isAccess,
+      queryFn: () => request({ url: `credential`, mainUrl: window.urls.payment }),
       onSuccess: (resdata) => {
          if (resdata.length > 0) {
-            setWarnAssets({ key: 'payment', isActive: false });
-            return;
+            setWarnAssets({ key: 'payment', isActive: false })
+            return
          }
-         setWarnAssets({ key: 'payment', isActive: true });
+         setWarnAssets({ key: 'payment', isActive: true })
       },
-   });
+   })
+
+   const { isAccess: isOrderConfigCreateAccess } = CheckPermission({ accessKey: permissionKey.order_config, webid: cookie.webid })
+
+   useQuery({
+      queryKey: [qKey.orderconfig, cookie.webid],
+      enabled: 'undefined' !== typeof cookie.webid && isOrderConfigCreateAccess,
+      queryFn: () => request({ mainUrl: window.urls.order, url: `config/${cookie.webid}`, fullResponse: true }),
+      onSuccess: (resdata) => {
+         if (resdata?.data) {
+            setWarnAssets({ key: qKey.orderconfig, isActive: false })
+            return
+         }
+         //end data ireegui bol warning ogj baigaa
+         setWarnAssets({ key: qKey.orderconfig, isActive: true })
+      },
+   })
 
    useEffect(() => {
       if (translateid) {
-         setMainPadding(false);
+         setMainPadding(false)
       } else {
          if (!storeid) {
-            setMainPadding(false);
-            return;
+            setMainPadding(false)
+            return
          }
-         setMainPadding(true);
+         setMainPadding(true)
       }
-   }, [translateid, storeid]);
+   }, [translateid, storeid])
 
    useEffect(() => {
       if (storeid) {
@@ -68,22 +78,24 @@ const Wrapper = ({ data }) => {
             expires: setDate(),
             domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
             sameSite: 'Lax',
-         });
+         })
       } else {
-         removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
-         removeCookie('defaultLang', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' });
+         removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' })
+         removeCookie('defaultLang', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' })
 
          // clear zustand state
-         setWarnAssets({ key: 'orderconfig', isActive: false });
+         setWarnAssets({ key: qKey.orderconfig, isActive: false })
       }
-   }, [storeid]);
+   }, [storeid])
 
-   if (statusLoad && storeid) return <LoadWithSkeleton type="withlefttmenu" load={true} />;
+   if (statusLoad && storeid) return <LoadWithSkeleton type="withlefttmenu" load={true} />
 
    if (!checkPlan?.id && !!storeid && !isError) {
-      messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error');
-      return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />;
+      messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error')
+      return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />
    }
+
+   // console.log(isConnected, "----------------->isConnected1")
 
    return (
       <AppWrapperStyle storeid={storeid ? 'true' : ''} mainPadding={mainPadding ? 'true' : ``} menuOpen={menuOpen ? 'true' : ``}>
@@ -107,10 +119,10 @@ const Wrapper = ({ data }) => {
             </Suspense>
          </div>
       </AppWrapperStyle>
-   );
-};
+   )
+}
 
-export default Wrapper;
+export default Wrapper
 
 const AppWrapperStyle = styled.div`
    display: flex;
@@ -149,4 +161,4 @@ const AppWrapperStyle = styled.div`
          }
       }
    }
-`;
+`
