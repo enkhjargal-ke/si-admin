@@ -41,7 +41,6 @@ const MediaInp = (props) => {
                <div className="image_parent">
                   <div className="my_img" id={props?.dragid}>
                      {props.dragid && !props.dragActiveId ? <div className="drag_icon"><AiOutlineDrag /></div> : null}
-
                      {props.dragid && props.dragActiveId ? null : (
                         <div className={props.secondary ? `secondary_btn buttons` : `buttons`}>
                            <div className="btn_svg" onClick={() => ClickCopy(image?.url)}>

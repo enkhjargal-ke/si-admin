@@ -263,7 +263,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                                              key={cell.id}
                                              onClick={() => {
                                                 const accKey = cell.column.columnDef.accessorKey
-                                                if (accKey !== 'action' && accKey !== 'asAction') {
+                                                if (accKey !== 'action' && !cell?.column?.columnDef?.asAction) {
                                                    action?.(true, 'edit', row.original)
                                                 }
                                              }}
