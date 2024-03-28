@@ -1,20 +1,20 @@
 import { useEffect } from 'react'
 import { Amplify } from 'aws-amplify'
-// import { AwsConfigAuth } from 'utils/config/auth' // depricated
+import { AwsConfigAuth } from 'utils/config/auth' // depricated
 import { useCookies } from 'react-cookie'
 import axios from 'axios'
 import { useAuth, setDate } from 'utils/hooks/useZustand'
 import messageAlert from 'utils/MessageAlert'
 import { getCurrentUser, signIn, signOut, fetchAuthSession } from 'aws-amplify/auth'
+import { CookieStorage } from 'aws-amplify/utils'
+import { cognitoUserPoolsTokenProvider } from 'aws-amplify/auth/cognito'
 
-export const AwsConfigAuth = {
-   Cognito: {
-      userPoolId: process.env.REACT_APP_AUTH_USER_POOL_ID,
-      userPoolClientId: process.env.REACT_APP_AUTH_USER_POOL_WEB_CLIENT_ID,
-   },
+export const AwsConfig = {
+   Cognito: AwsConfigAuth.userConfig,
 }
 
-Amplify.configure({ Auth: AwsConfigAuth })
+Amplify.configure({ Auth: AwsConfig })
+cognitoUserPoolsTokenProvider.setKeyValueStorage(new CookieStorage(AwsConfigAuth.cookieStorage))
 
 export const useAuthHook = () => {
    const [, setCookie] = useCookies(['jwt'])
@@ -83,7 +83,7 @@ export const useAuthHook = () => {
          }
       } catch (error) {
          const confirm = JSON.parse(JSON.stringify(error)).name
-         return { success:false, type:confirm }
+         return { success: false, type: confirm }
       }
    }
 
