@@ -1,49 +1,50 @@
-import React, { useMemo, useState } from 'react';
-import Header from 'components/layouts/Header';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
-import { qKey } from 'utils/config/queryKeys';
-import Action, { TestAction } from './Action';
-import { Dialog, Table, Tabs, Button, ImageHolder } from 'components/custom';
-import styled from 'styled-components';
-import { IoAdd } from 'react-icons/io5';
-import { MdAddCard } from 'react-icons/md';
-import { initialAction } from 'utils/config/enums';
-import { GoShieldCheck } from 'react-icons/go';
-import { useParams } from 'react-router-dom';
+import React, { useMemo, useState } from 'react'
+import Header from 'components/layouts/Header'
+import request from 'utils/request'
+import { useQuery, useMutation } from '@tanstack/react-query'
+import { qKey } from 'utils/config/queryKeys'
+import Action, { TestAction } from './Action'
+import { Dialog, Table, Tabs, Button, ImageHolder, Switch } from 'components/custom'
+import styled from 'styled-components'
+import { IoAdd } from 'react-icons/io5'
+import { MdAddCard } from 'react-icons/md'
+import { initialAction } from 'utils/config/enums'
+import { GoShieldCheck } from 'react-icons/go'
+import { useParams } from 'react-router-dom'
 
 import { permissionKey } from 'components/PermissionWrapper'
 
 const tabItem = [
    { key: 'local', label: 'Өөрийн' },
    { key: 'public', label: 'Боломжит хэлбэрүүд' },
-];
+]
 
 const Payment = (props) => {
-   const { storeid } = useParams();
-   const [tabKey, setTabKey] = useState('public');
-   const [selectTest, setSelectTest] = useState(initialAction);
-   const [selectData, setSelectData] = useState(initialAction);
-   const [methods, setMethods] = useState([]);
+   const { storeid } = useParams()
+   const [tabKey, setTabKey] = useState('public')
+   const [selectTest, setSelectTest] = useState(initialAction)
+   const [selectData, setSelectData] = useState(initialAction)
+   const [methods, setMethods] = useState([])
 
    const {
       isLoading: CredentialLoading,
       isRefetching,
       data: Credential = [],
+      refetch,
    } = useQuery({
       queryKey: [qKey.credential, storeid],
       queryFn: () => request({ url: `credential`, mainUrl: window.urls.payment }),
       onSuccess: (resdata) => {
          if (resdata.length > 0) {
-            setTabKey('local');
+            setTabKey('local')
          }
       },
-   });
+   })
 
    const { data: Fields = [], isSuccess } = useQuery({
       queryKey: ['fields'],
       queryFn: () => request({ url: `credential/list/fields`, mainUrl: window.urls.payment }),
-   });
+   })
 
    const {
       isLoading,
@@ -54,17 +55,22 @@ const Payment = (props) => {
       queryKey: [qKey.methodlist],
       queryFn: () => request({ url: `method/list`, mainUrl: window.urls.payment }),
       onSuccess: (resdata) => {
-         setMethods(resdata?.map((item) => ({ ...item, actionConfig: Fields[item.key] })));
+         setMethods(resdata?.map((item) => ({ ...item, actionConfig: Fields[item.key] })))
       },
-   });
+   })
 
    const handle = (isOpen, type, data) => {
-      setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {}, passSelect: data?.key });
-   };
+      setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {}, passSelect: data?.key })
+   }
 
    const Available = useMemo(() => {
-      return methods?.filter((item) => !Credential.some((el) => el.method === item.key));
-   }, [methodRefetch, isRefetching, methods]);
+      return methods?.filter((item) => !Credential.some((el) => el.method === item.key))
+   }, [methodRefetch, isRefetching, methods])
+
+   const { mutate, isLoading: MutateLoading } = useMutation({
+      mutationFn: (body) => request({ mainUrl: window.urls.payment, body: body, url: `credential/status/update`, method: 'put' }),
+      onSuccess: () => refetch(),
+   })
 
    return (
       <>
@@ -72,26 +78,36 @@ const Payment = (props) => {
          <Tabs items={tabItem} activeKey={tabKey} onChange={setTabKey} />
          {tabKey === 'local' ? (
             <Table
-               loading={CredentialLoading || isLoading}
+               loading={CredentialLoading || isLoading || isRefetching || MutateLoading}
                columns={[
                   {
                      header: 'Тохиргоо амжилттай эсэх',
                      accessorKey: 'asAction',
+                     asAction: true,
                      cell: ({ row }) => {
                         return (
                            <Button onClick={() => setSelectTest({ isOpen: true, data: row.original })} type="button" variant="default" sizes="sm" width="130px" icon={<GoShieldCheck />}>
                               Шалгах
                            </Button>
-                        );
+                        )
                      },
                   },
                   ...columnDefCredential,
+                  {
+                     header: 'Төлөв',
+                     // accessorKey: 'is_enabled',
+                     accessorKey: 'is_enabled',
+                     asAction: true,
+                     cell: ({ row, getValue }) => {
+                        return <Switch checked={getValue()} onChange={(e) => mutate({ is_enabled: e, id: row.original.id })} label={getValue() ? `Нээлттэй` : `Хаалттай`} />
+                     },
+                  },
                ]}
                protectedKey={permissionKey.payment_credential}
                action={handle}
                data={Credential?.map((item) => {
-                  const found = data.find((el) => el.key === item.method);
-                  return { ...item, name: found?.name, logo_url: found?.logo_url };
+                  const found = data.find((el) => el.key === item.method)
+                  return { ...item, name: found?.name, logo_url: found?.logo_url }
                })}
                headAction={
                   <Button sizes="md" onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />}>
@@ -112,7 +128,7 @@ const Payment = (props) => {
                      <div onClick={() => handle(true, 'add', rowdata?.data)} className="action">
                         <MdAddCard />
                      </div>
-                  );
+                  )
                }}
             />
          )}
@@ -124,10 +140,10 @@ const Payment = (props) => {
             <TestAction setSelectTest={setSelectTest} selected={selectTest} />
          </Dialog>
       </>
-   );
-};
+   )
+}
 
-export default Payment;
+export default Payment
 
 const mainDef = [
    {
@@ -135,14 +151,14 @@ const mainDef = [
       accessorKey: 'icon_url',
       size: 50,
       cell: ({ getValue }) => {
-         return <IconImage image={getValue()} />;
+         return <IconImage image={getValue()} />
       },
    },
    {
       header: 'Нэр',
       accessorKey: 'name',
    },
-];
+]
 
 const columnDefCredential = [
    ...mainDef,
@@ -150,7 +166,7 @@ const columnDefCredential = [
       header: 'Key',
       accessorKey: 'method',
    },
-];
+]
 
 const columnDef = [
    ...mainDef,
@@ -162,7 +178,7 @@ const columnDef = [
       header: 'Тайлбар',
       accessorKey: 'description',
    },
-];
+]
 
 // const TestItem = ({ value }) => {
 //    return <StyledButton><Button variant="default" sizes="sm" width="130px" icon={<GoShieldCheck />}>Шалгах</Button></StyledButton>;
@@ -180,8 +196,8 @@ export const IconImage = ({ image }) => {
          <img src={image && image !== 'icon_url' ? image : ImageHolder} alt="icon" />
          <div className="withdark" />
       </StyledImages>
-   );
-};
+   )
+}
 
 const StyledImages = styled.div`
    width: 36px;
@@ -204,4 +220,4 @@ const StyledImages = styled.div`
       overflow: hidden;
       object-fit: cover;
    }
-`;
+`
