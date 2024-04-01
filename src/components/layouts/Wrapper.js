@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { Outlet } from 'react-router-dom'
-import { setDate, useTheme, useWarning } from 'utils/hooks/useZustand'
+import { setDate, useTheme, useWarning, useOrderNotify } from 'utils/hooks/useZustand'
 import { useCookies } from 'react-cookie'
 import messageAlert from 'utils/MessageAlert'
 import { useCheckPlan } from 'pages/general/components/useQueryFn'
@@ -19,6 +19,7 @@ import { useOrderSocket } from 'utils/hooks/SocketHooks'
 
 const Wrapper = ({ data, withStore }) => {
    const { setWarnAssets } = useWarning()
+   const { setOrder } = useOrderNotify()
    // const { isFrame } = useFrame();
    const { storeid, translateid } = useParams()
 
@@ -85,6 +86,7 @@ const Wrapper = ({ data, withStore }) => {
 
          // clear zustand state
          setWarnAssets({ key: qKey.orderconfig, isActive: false })
+         setOrder({ orderInfo: [], activeUserCount: 1, })
       }
    }, [storeid])
 
@@ -94,8 +96,6 @@ const Wrapper = ({ data, withStore }) => {
       messageAlert('Ашиглах хугацаа дууссан байна, Харгалзах багцыг сонгоно уу', 'error')
       return <Navigate replace={true} to={`/plan?webid=${storeid}&type=redirect`} />
    }
-
-   // console.log(isConnected, "----------------->isConnected1")
 
    return (
       <AppWrapperStyle storeid={storeid ? 'true' : ''} mainPadding={mainPadding ? 'true' : ``} menuOpen={menuOpen ? 'true' : ``}>
