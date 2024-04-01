@@ -4,7 +4,7 @@ import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { getWeb, getWebList } from 'pages/general/components/useQueryFn'
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md'
 // import { Star } from 'components/svgs/menu';
-import { useAuth, useTheme, useWarning } from 'utils/hooks/useZustand'
+import { useAuth, useTheme, useWarning, useOrderNotify } from 'utils/hooks/useZustand'
 import SubMenu from './SubMenu'
 // import useSearchParams from 'utils/hooks/CustomSearchParams';
 import { MdKeyboardArrowDown } from 'react-icons/md'
@@ -17,12 +17,23 @@ import WarnTrigger from 'components/WarnToolTip'
 import OrderStatus from 'components/OrderStatus'
 import PermissionWrapper from 'components/PermissionWrapper'
 import { CheckPermission } from 'utils/hooks/useQueries'
-import { permissionKey } from 'components/PermissionWrapper';
+import { permissionKey } from 'components/PermissionWrapper'
 
 const subHeight = 45
 const heightAddition = 32
 
+const orderWarn = {
+   isActive: true,
+   label: 'Шинэ захиалга ирсэн байна',
+   btntext: 'Захриалгын жагсаалт',
+   // path: 'settings/orderconfig',
+   type: 'recommend', // error, recommend, required
+   key: '',
+   group: 'order',
+}
+
 const LeftMenu = ({ menuData }) => {
+   const { orderInfo, setOrder } = useOrderNotify()
    const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive))
    const { menuOpen, setMenuOpen } = useTheme()
    const { pathname } = useLocation()
@@ -32,7 +43,13 @@ const LeftMenu = ({ menuData }) => {
    const { storeid } = useParams()
    const { data: webData, isLoading } = getWeb({ storeid })
    const { data: webs = [] } = getWebList()
-   const { isAccess } = CheckPermission({ accessKey:permissionKey.order_read })
+   const { isAccess } = CheckPermission({ accessKey: permissionKey.order_read })
+
+   useEffect(()=>{
+      if(pathname.includes(`webspaces/${storeid}/order`)){
+         setOrder({ orderInfo: [] })
+      }
+   },[pathname])
 
    useEffect(() => {
       const menu = localStorage.getItem('menuOpen')
@@ -61,6 +78,7 @@ const LeftMenu = ({ menuData }) => {
                   <div className="menu_parent">
                      {menuData
                         .map((item) => (item.path === 'settings' ? { ...item, warning: warnInSetting } : item))
+                        .map((item) => (item.path === 'order' ? { ...item, warning: orderInfo?.length > 0 ? [orderWarn] : [] } : item))
                         // ?.filter((item) => !item.hide)
                         .map((El, ind) => {
                            return (
@@ -82,7 +100,7 @@ const LeftMenu = ({ menuData }) => {
                <div className="move_action" onClick={() => setMenuOpen({ menuOpen: !menuOpen })}>
                   <RiArrowLeftSLine />
                </div>
-               
+
                {isAccess && <OrderStatus menuOpen={menuOpen} />}
 
                <Popover open={isOpen} onOpenChange={setIsOpen} sideOffset={25} side="right" content={<UserPopUp setIsOpen={setIsOpen} data={user} />}>
@@ -455,6 +473,7 @@ const Container = styled.nav`
             padding-top: 0;
             height: 100%;
             .menu_parent {
+               padding-bottom: 15px;
                display: flex;
                flex-direction: column;
                gap: 0px;

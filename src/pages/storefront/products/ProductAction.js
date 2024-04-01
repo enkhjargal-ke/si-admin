@@ -232,9 +232,9 @@ const ProductAction = () => {
                               rules={{
                                  required: 'Үндсэн үнэ оруулна уу',
                                  valueAsNumber: true,
-                                 validate: (val) => {
-                                    return parseFloat(val) <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null
-                                 },
+                                 // validate: (val) => {
+                                 //    return parseFloat(val) <= 0 ? 'Бүтээгдэхүүнээ үнэгүй зарах гээд байна' : null
+                                 // },
                               }}
                               isNumeric
                               // style={{ textAlign: 'right' }}
