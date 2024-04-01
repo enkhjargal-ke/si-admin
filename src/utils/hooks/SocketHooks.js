@@ -24,7 +24,6 @@ const socket = io(process.env.REACT_APP_URL_SOCKET_ORDER, {
 
 export const useOrderSocket = () => {
    const navigate = useNavigate()
-   // const audioRef = React.useRef(new Audio('/voice/new.mp3'))
    const { storeid } = useParams()
    const { setOrder, setOrderList } = useOrderNotify()
 

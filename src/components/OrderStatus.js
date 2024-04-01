@@ -76,11 +76,9 @@ const OrderStatus = ({ menuOpen }) => {
                </div>
             </TooltipWithTrigger>
 
-            {menuOpen && (
-               <TooltipWithTrigger content="Энэхүү вэб дээр нэвтэрсэн хэрэглэгчдийн тоо">
-                  <div className="user_count"> {activeUserCount}</div>
-               </TooltipWithTrigger>
-            )}
+            <TooltipWithTrigger content="Админ дээр нэвтэрсэн нийт хэрэглэгчдийн тоо">
+               <div className="user_count"> {activeUserCount}</div>
+            </TooltipWithTrigger>
          </div>
          {/* <TooltipWithTrigger content="Шинэ захиалга орж ирэхэд мэдэгдэл ирнэ">
             <div className="order_notification">
