@@ -109,18 +109,21 @@ export const setDate = () => {
 }
 
 export const useOrderNotify = create((set) => {
-   const orderSound = localStorage.getItem('orderSoundOn')
+   // const orderSound = localStorage.getItem('orderSoundOn')
    return {
       isConnected: false,
-      oneTimeSignal: false,
-      orderSoundOn: orderSound !== 'false',
-      orderInfo: null,
+      // oneTimeSignal: false,
+      // orderSoundOn: orderSound !== 'false',
+      orderInfo: [],
       activeUserCount: 1,
       // orderAudio:new Audio(`/voice/new.mp3`),
+      setOrderList: (state)=> {
+         return set((prev) => ({ ...prev, orderInfo: [ ...prev.orderInfo, state ] }))
+      },
       setOrder: (state) => {
-         if (typeof state['orderSoundOn'] !== 'undefined') {
-            localStorage.setItem('orderSoundOn', !!state.orderSoundOn)
-         }
+         // if (typeof state['orderSoundOn'] !== 'undefined') {
+         //    localStorage.setItem('orderSoundOn', !!state.orderSoundOn)
+         // }
          return set((prev) => ({ ...prev, ...state }))
       },
    }

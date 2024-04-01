@@ -47,6 +47,7 @@ export const permissionKey = Object.freeze({
    // order_config_update: 'order-config-update',
 
    order_read: 'order-read',
+   
    order_status: 'order-status',
    order_config: 'order-config',
    order_update: 'order-update', // ene zowhon order dotorh toloviig hucheer oorchlohod ashiglana

@@ -13,6 +13,7 @@ import Label from '../products/component/Label';
 //daraa ene 2 iig 1 gazraas avdag bolgo
 import { StyledPrice } from '../products';
 import { CardTitle } from '../products/ProductAction';
+import messageAlert from 'utils/MessageAlert';
 
 const mainDetail = {
    order_number: {
@@ -63,6 +64,10 @@ const OrderDetail = () => {
             mainUrl: window.urls.order,
             url: `order/${typeid}`,
          }),
+         onError:()=>{
+            messageAlert('Энэхүү захиалга олдсонгүй', 'error')
+            navigate(`/webspaces/${storeid}/order`)
+         }
    });
 
    return (
@@ -112,7 +117,7 @@ const OrderDetail = () => {
                         </div>
                      </div>
                      <div className="info_parent">
-                        <Label className="label_v2" title="Төлбөр төлсөн эсэхs:" />
+                        <Label className="label_v2" title="Төлбөр төлсөн эсэх:" />
                         <div className="info_sector one_line">
                            <TagActive isActive={data?.order?.is_paid}>{data?.order?.is_paid ? `Тийм` : `Үгүй`}</TagActive>{' '}
                         </div>
