@@ -42,12 +42,15 @@ export const permissionKey = Object.freeze({
    delete_role: 'delete-role',
    update_role: 'update-role',
 
+
+   notification_read: 'notification-read',
+   notification_config: 'notification-config',
+
    // order_config_read: 'order-config-read', // only order config gej baih ystoi
    // order_config_read: 'order-config-read',
    // order_config_update: 'order-config-update',
 
    order_read: 'order-read',
-   
    order_status: 'order-status',
    order_config: 'order-config',
    order_update: 'order-update', // ene zowhon order dotorh toloviig hucheer oorchlohod ashiglana
@@ -192,7 +195,7 @@ const StyledLockedBtn = styled.div`
       background-color: ${(props) => props.theme.ghostBg};
       width: 100%;
       height: 100%;
-      backdrop-filter: blur(${(props) => (props.size === 'lg' ? `0.5px` : `0px`)});
+      // backdrop-filter: blur(${(props) => (props.size === 'lg' ? `0.5px` : `0px`)});
       border-radius: ${(props) => (props.fullradius ? `100px` : props.theme.halfBorderRadius)};
       cursor: pointer;
    }
