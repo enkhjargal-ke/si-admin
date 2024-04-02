@@ -19,4 +19,4 @@ const ActionHome = () => {
    );
 };
 
-export default ActionHome;
+export default ActionHome
