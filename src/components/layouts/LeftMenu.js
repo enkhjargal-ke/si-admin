@@ -112,6 +112,7 @@ const LeftMenu = ({ menuData }) => {
                            <div className="one_line mail">{user?.email}</div>
                         </div>
                      )}
+                     <div className='box' />
                   </div>
                </Popover>
 
@@ -414,6 +415,7 @@ const Container = styled.nav`
             }
          }
          .user_parent {
+            position:relative;
             padding: 0px 18px 0px 24px;
             border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
             display: flex;
@@ -423,6 +425,16 @@ const Container = styled.nav`
             cursor: pointer;
             gap: 12px;
             /* margin-bottom: 12px; */
+            .box{
+               position:absolute;
+               right:0;
+               top:50%;
+               transform:translateY(-50%);
+               width: 22px;
+               height: 44px;
+               background-color: ${(props) => props.theme.bodyBackground};
+               border-radius: 44px 0 0 44px;
+            }
             .more_info {
                max-width: 70%;
                /* .name {
