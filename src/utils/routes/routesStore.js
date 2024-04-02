@@ -224,9 +224,11 @@ export default [
             Component: Payment,
             group: group.storefront,
          },
+         // notification_config
          {
             name: 'Мэдэгдлийн тохиргоо',
             path: 'notifconfig',
+            protectedKey: permissionKey.notification_config,
             icon: <Notif />,
             description: 'Мессеж болон Е-мэйл - тохиргоог тохируулах',
             Component: Notification,
@@ -235,6 +237,7 @@ export default [
          {
             name: 'Мэдэгдлийн загвар',
             path: 'notiftemplate',
+            protectedKey: permissionKey.notification_config,
             icon: <EditNotif />,
             description: 'Мессеж болон Е-мэйл - загвар нэмэх болон хасах',
             Component: Template,
@@ -243,6 +246,7 @@ export default [
          {
             name: 'Мэдэгдэл шалгах',
             path: 'notiftest',
+            protectedKey: permissionKey.notification_config,
             icon: <MarkChat />,
             description: 'Мессеж болон Е-мэйл - асуудалгүй ажиллаж байгаа эсэхийг шалгах',
             Component: TestNotif,

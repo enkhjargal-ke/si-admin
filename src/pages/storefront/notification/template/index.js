@@ -1,36 +1,39 @@
-import React, { useState } from 'react';
-import Header from 'components/layouts/Header';
-import { Tabs, TooltipWithTrigger } from 'components/custom';
-import EmailTemplate from './EmailTemplate';
-import SMSTemplate from './SMSTemplate';
-import { useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
-import messageAlert from 'utils/MessageAlert';
-import styled from 'styled-components';
-import { PiCopySimpleLight } from 'react-icons/pi';
-import { items } from '../config';
+import React, { useState } from 'react'
+import Header from 'components/layouts/Header'
+import { Tabs, TooltipWithTrigger } from 'components/custom'
+import EmailTemplate from './EmailTemplate'
+import SMSTemplate from './SMSTemplate'
+import { useQuery } from '@tanstack/react-query'
+import request from 'utils/request'
+import messageAlert from 'utils/MessageAlert'
+import styled from 'styled-components'
+import { PiCopySimpleLight } from 'react-icons/pi'
+import { items } from '../config'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
 const Notification = (props) => {
-   const [current, setCurrent] = useState('email'); //mainconfig
-   const { data: eventList } = useQuery({ queryKey: ['events'], queryFn: () => request({ mainUrl: window.urls.notification, url: 'event' }) });
+   const [current, setCurrent] = useState('email') //mainconfig
+   const { data: eventList } = useQuery({ queryKey: ['events'], queryFn: () => request({ mainUrl: window.urls.notification, url: 'event' }) })
 
    return (
       <div>
          <Header headerAsset={props?.headerAsset} title={props.name} />
          <Tabs size="small" activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
-         {current === 'email' ? <EmailTemplate eventList={eventList} /> : <SMSTemplate eventList={eventList} />}
+         <PermissionWrapper accessKey={permissionKey.notification_config} size="lg">
+            {current === 'email' ? <EmailTemplate eventList={eventList} /> : <SMSTemplate eventList={eventList} />}
+         </PermissionWrapper>
       </div>
-   );
-};
+   )
+}
 
-export default Notification;
+export default Notification
 
 export function TagString({ selected }) {
-   if (!selected) return null;
+   if (!selected) return null
 
    function copy(text) {
-      navigator.clipboard.writeText(text);
-      messageAlert('Амжилттай хуулагдлаа');
+      navigator.clipboard.writeText(text)
+      messageAlert('Амжилттай хуулагдлаа')
    }
    return (
       <StyledTagString>
@@ -51,7 +54,7 @@ export function TagString({ selected }) {
                </div>
             ))}
       </StyledTagString>
-   );
+   )
 }
 
 const StyledTagString = styled.div`
@@ -67,14 +70,14 @@ const StyledTagString = styled.div`
    .tag_items {
       display: flex;
       align-items: center;
-      gap: .2rem;
+      gap: 0.2rem;
       .label {
          color: ${(props) => props.theme.lightTextColor};
       }
       .tag_syntax {
          cursor: pointer;
          font-weight: ${(props) => props.theme.fontBold};
-         color:${(props) => props.theme.mainColor};
+         color: ${(props) => props.theme.mainColor};
          position: relative;
          padding: 8px 10px;
          font-size: ${(props) => props.theme.fs2};
@@ -89,7 +92,7 @@ const StyledTagString = styled.div`
             height: 22px;
             display: grid;
             place-items: center;
-            scale:0;
+            scale: 0;
             transition: all 0.2s ease;
             cursor: pointer;
             svg {
@@ -100,9 +103,9 @@ const StyledTagString = styled.div`
          &:hover {
             background-color: ${(props) => props.theme.bgHover};
             .svg_btn {
-               scale:1;
+               scale: 1;
             }
          }
       }
    }
-`;
+`
