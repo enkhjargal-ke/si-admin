@@ -227,7 +227,7 @@ const SelectFormContainer = styled.div`
    flex-direction: column;
    gap: 24px;
    .new-field-action {
-      background-color: #fff;
+      background: ${(props) => props.boxBackground};
       border: dashed 1px #3899ec;
       border-radius: 6px;
       cursor: pointer;
