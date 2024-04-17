@@ -14,9 +14,13 @@ const Confirm = ({ openModal, setOpenModal, question, confirmHandle, userInfo })
 
    const sendCode = async () => {
       try {
-         await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '' })
+         await axios.post(window.urls.auth + 'auth/start_confirmation', { phoneNumber: userInfo?.phoneNumber?.toString() ?? '' })
          setAskConfig(false)
       } catch (error) {
+         if(error.response?.data?.message?.at?.(0)){
+            messageAlert(error.response?.data?.message?.at?.(0)?.message, 'error')
+            return
+         }
          messageAlert('Баталгаажуулах код илгээхэд алдаа гарлаа', 'error')
       }
    }
@@ -31,13 +35,18 @@ const Confirm = ({ openModal, setOpenModal, question, confirmHandle, userInfo })
       }
 
       try {
-         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo?.username?.toString() ?? '', code: otp }) //'000000'
+         await axios.post(window.urls.auth + 'auth/check_confirmation', { phoneNumber: userInfo?.phoneNumber?.toString() ?? '', code: otp }) //'000000'
          confirmHandle(otp)
       } catch (error) {
+         if(error.response?.data?.message?.at?.(0)){
+            messageAlert(error.response?.data?.message?.at?.(0)?.message, 'error')
+            return
+         }
          if(error.response?.data?.message){
             messageAlert(error.response?.data?.message, 'error')
             return
          }
+        
          messageAlert('Баталгаажуулах код буруу байна', 'error')
       }
    }

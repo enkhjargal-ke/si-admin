@@ -52,7 +52,6 @@ export default function EmailConfigList() {
    );
 }
 
-
 const EmailConfig = ({ selected, setSelected }) => {
    const { control, handleSubmit, reset } = useForm({ mode: 'onChange', defaultValues: initial });
    const { mutate, isLoading } = useMutation({
@@ -81,7 +80,7 @@ const EmailConfig = ({ selected, setSelected }) => {
    };
 
    if (selected.type === 'delete')
-      return <DeleteContent handle={() => mutate({ method: 'delete' })} isLoading={isLoading} modal={(cond, type) => setSelected({ isOpen: cond, type: type })} />;
+      return <DeleteContent handle={() => mutate({ method: 'delete' })} isLoading={isLoading} modal={(cond, type) => setSelected({ isOpen: cond, type: type })} />
 
    return (
       <StyledEmail onSubmit={handleSubmit(onSubmit)}>
@@ -94,6 +93,7 @@ const EmailConfig = ({ selected, setSelected }) => {
                rules={{ required: true }}
                options={provider.map((p) => ({ label: p.toUpperCase(), value: p }))}
             />
+            
             <TextInput name="api_key" label="API Key" rules={{ required: true }} control={control} />
          </div>
          <div className="row">

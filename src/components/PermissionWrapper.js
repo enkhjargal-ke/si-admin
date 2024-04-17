@@ -43,7 +43,7 @@ export const permissionKey = Object.freeze({
    update_role: 'update-role',
 
 
-   notification_read: 'notification-read',
+   // notification_read: 'notification-read',
    notification_config: 'notification-config',
 
    // order_config_read: 'order-config-read', // only order config gej baih ystoi

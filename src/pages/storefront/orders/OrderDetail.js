@@ -1,19 +1,19 @@
-import React from 'react';
-import styled from 'styled-components';
-import { useParams, useNavigate } from 'react-router-dom';
-import RouteHeader from 'components/RouteHeader';
-import Header from 'components/layouts/Header';
-import { useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
-import { CommaPrice } from 'utils/CellRenders';
-import { WrapperBox } from 'utils/elements/Styles';
-import { qKey } from 'utils/config/queryKeys';
-import { Table, TagActive } from 'components/custom';
-import Label from '../products/component/Label';
+import React from 'react'
+import styled from 'styled-components'
+import { useParams, useNavigate } from 'react-router-dom'
+import RouteHeader from 'components/RouteHeader'
+import Header from 'components/layouts/Header'
+import { useQuery } from '@tanstack/react-query'
+import request from 'utils/request'
+import { CommaPrice } from 'utils/CellRenders'
+import { WrapperBox } from 'utils/elements/Styles'
+import { qKey } from 'utils/config/queryKeys'
+import { Table, TagActive } from 'components/custom'
+import Label from '../products/component/Label'
 //daraa ene 2 iig 1 gazraas avdag bolgo
-import { StyledPrice } from '../products';
-import { CardTitle } from '../products/ProductAction';
-import messageAlert from 'utils/MessageAlert';
+import { StyledPrice } from '../products'
+import { CardTitle } from '../products/ProductAction'
+import messageAlert from 'utils/MessageAlert'
 
 const mainDetail = {
    order_number: {
@@ -42,11 +42,20 @@ const mainDetail = {
       label: 'Хөнгөлөлтийн дүн',
       cell: (data) => CommaPrice(data?.discount_amount),
    },
-};
+
+   ebarimt_turul: {
+      label: 'Е-Баримт төрөл',
+      cell: (data) => CommaPrice(data?.ebarimt_turul),
+   },
+   ebarimt_register: {
+      label: 'Байгууллагын регистр',
+      cell: (data) => CommaPrice(data?.ebarimt_register),
+   },
+}
 
 const OrderDetail = () => {
-   const { typeid, storeid } = useParams();
-   const navigate = useNavigate();
+   const { typeid, storeid } = useParams()
+   const navigate = useNavigate()
 
    const { data: StatusData = [] } = useQuery({
       queryKey: [qKey.orderstatus],
@@ -55,7 +64,7 @@ const OrderDetail = () => {
             mainUrl: window.urls.order,
             url: 'local-status',
          }),
-   });
+   })
 
    const { data, isLoading } = useQuery({
       queryKey: [qKey.order, typeid],
@@ -64,11 +73,11 @@ const OrderDetail = () => {
             mainUrl: window.urls.order,
             url: `order/${typeid}`,
          }),
-         onError:()=>{
-            messageAlert('Энэхүү захиалга олдсонгүй', 'error')
-            navigate(`/webspaces/${storeid}/order`)
-         }
-   });
+      onError: () => {
+         messageAlert('Энэхүү захиалга олдсонгүй', 'error')
+         navigate(`/webspaces/${storeid}/order`)
+      },
+   })
 
    return (
       <StyledOrderDetail>
@@ -111,9 +120,7 @@ const OrderDetail = () => {
                      <div className="info_parent">
                         <Label className="label_v2" title="Үндсэн төлөв:" />
                         <div className="info_sector one_line">
-                           <TagActive>
-                              {StatusData.find((item) => item.status_key === data?.order?.status ?? 'Алдаатай!')?.status_name}
-                           </TagActive>
+                           <TagActive>{StatusData.find((item) => item.status_key === data?.order?.status ?? 'Алдаатай!')?.status_name}</TagActive>
                         </div>
                      </div>
                      <div className="info_parent">
@@ -134,7 +141,7 @@ const OrderDetail = () => {
                               <Label className="label_v2" title={`${mainDetail[item]?.label}:`} />
                               <div className="info_sector one_line">{mainDetail[item]?.cell(data?.order)}</div>
                            </div>
-                        );
+                        )
                      })}
                   </div>
                </WrapperBox>
@@ -159,10 +166,10 @@ const OrderDetail = () => {
             </div>
          </div>
       </StyledOrderDetail>
-   );
-};
+   )
+}
 
-export default OrderDetail;
+export default OrderDetail
 
 const StyledHeader = styled.div`
    font-size: ${(props) => props.theme.fs2};
@@ -181,9 +188,10 @@ const StyledHeader = styled.div`
          font-weight: normal;
       }
    }
-`;
+`
 
 const StyledOrderDetail = styled.div`
+   padding-bottom: 30px;
    .parent {
       width: 100%;
       display: grid;
@@ -213,6 +221,7 @@ const StyledOrderDetail = styled.div`
                .label_v2 {
                   color: ${(props) => props.theme.lightTextColor};
                   margin: 0px;
+                  padding: 0px;
                }
                .info_sector {
                   font-weight: ${(props) => props.theme.fontSemiBold};
@@ -221,7 +230,7 @@ const StyledOrderDetail = styled.div`
          }
       }
    }
-`;
+`
 
 const columnDef = [
    {
@@ -240,7 +249,7 @@ const columnDef = [
             <StyledPrice>
                <span className="price">₮</span> {CommaPrice(getValue())}
             </StyledPrice>
-         );
+         )
       },
    },
    {
@@ -251,7 +260,7 @@ const columnDef = [
             <StyledPrice>
                <span className="price">₮</span> {CommaPrice(getValue())}
             </StyledPrice>
-         );
+         )
       },
    },
-];
+]
