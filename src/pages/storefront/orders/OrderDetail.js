@@ -42,7 +42,6 @@ const mainDetail = {
       label: 'Хөнгөлөлтийн дүн',
       cell: (data) => CommaPrice(data?.discount_amount),
    },
-
    ebarimt_turul: {
       label: 'Е-Баримт төрөл',
       cell: (data) => CommaPrice(data?.ebarimt_turul),
