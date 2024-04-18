@@ -148,6 +148,7 @@ const CDAction = () => {
                                  error={errors[el.key]}
                                  value={state[el.key] ?? ''}
                                  type={el.type}
+                                 width="100%"
                                  // defaultValue={el.type === "date"  ? state[el.label]}
                               />
                            </div>
@@ -178,13 +179,9 @@ const Container = styled.div`
          max-width: 100%;
          display: flex;
          flex-wrap: wrap;
-         gap: 25px;
+         gap: 30px;
          .rows {
-            // width: calc(50% - 25px);
-            width: 50%;
-            .ant-select {
-               width: 100% !important;
-            }
+            width: calc(50% - 30px);
          }
       }
    }

@@ -44,11 +44,11 @@ const mainDetail = {
    },
    ebarimt_turul: {
       label: 'Е-Баримт төрөл',
-      cell: (data) => CommaPrice(data?.ebarimt_turul),
+      cell: (data) => data?.ebarimt_turul === "baiguullaga" ? 'Байгууллага' : 'Хувь хүн',
    },
    ebarimt_register: {
       label: 'Байгууллагын регистр',
-      cell: (data) => CommaPrice(data?.ebarimt_register),
+      cell: (data) => data?.ebarimt_register ?? '',
    },
 }
 
