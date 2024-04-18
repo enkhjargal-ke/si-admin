@@ -1,22 +1,22 @@
-import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
-import styled from 'styled-components';
-import { Checkbox, Table, Dialog, ImageHolder } from 'components/custom';
+import React, { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { qKey } from 'utils/config/queryKeys'
+import request from 'utils/request'
+import styled from 'styled-components'
+import { Checkbox, Table, Dialog, ImageHolder } from 'components/custom'
 // import DeleteContent from 'components/DeleteContent';
-import { useController } from 'react-hook-form';
-import { initialAction } from 'utils/config/enums';
-import AddTextButton from './AddTextButton';
+import { useController } from 'react-hook-form'
+import { initialAction } from 'utils/config/enums'
+import AddTextButton from './AddTextButton'
 
-const SelectProduct = ({ control, padding }) => {
-   const [selectData, setSelectData] = useState(initialAction);
-   const { field } = useController({ control: control, name: 'productIds', defaultValue: [] });
+const SelectProduct = ({ control, padding, name, selfId = "" }) => {
+   const [selectData, setSelectData] = useState(initialAction)
+   const { field } = useController({ control: control, name: name ?? 'productIds', defaultValue: [] })
    const { data: products, isLoading: productLoad } = useQuery({
       queryKey: [`${qKey.product}/search`],
       queryFn: () => request({ url: `product/search`, mainUrl: window.urls.product }),
-   });
-   
+   })
+
    return (
       <StyledSelect padding={padding}>
          <div className="table_head">
@@ -26,38 +26,23 @@ const SelectProduct = ({ control, padding }) => {
          <Table
             loading={productLoad}
             columns={columnDef}
-            data={
-               products?.hits.hits
-                  ?.filter((item) => field.value.includes(item._id))
-                  ?.map((item) => ({ id: item?._id, ...item?._source })) ?? []
-            }
+            data={products?.hits.hits?.filter((item) => field.value.includes(item._id))?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
             hidePagination
             hideHead
             hideTh
          />
 
-         <Dialog
-            depth={1}
-            width={550}
-            drawer
-            title="Бүтээгдэхүүнүүд"
-            open={selectData.isOpen}
-            onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
-         >
-            <ProductList
-               field={field}
-               data={products?.hits.hits?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
-               selected={selectData}
-            />
+         <Dialog depth={1} width={550} drawer title="Бүтээгдэхүүнүүд" open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
+            <ProductList field={field} data={products?.hits.hits?.map((item) => ({ id: item?._id, ...item?._source }))?.filter(item=>item.id !== selfId) ?? []} selected={selectData} />
          </Dialog>
       </StyledSelect>
-   );
-};
+   )
+}
 
-export default SelectProduct;
+export default SelectProduct
 
 const StyledSelect = styled.div`
-   padding:${props=>props.padding??`0px`};
+   padding: ${(props) => props.padding ?? `0px`};
    .table_head {
       padding-bottom: 12px;
       font-size: ${(props) => props.theme.fs2};
@@ -67,7 +52,7 @@ const StyledSelect = styled.div`
       align-items: center;
       justify-content: space-between;
    }
-`;
+`
 
 const columnDef = [
    {
@@ -75,7 +60,7 @@ const columnDef = [
       accessorKey: 'index',
       size: 20,
       cell: ({ row }) => {
-         return <StyledIndex>{row.index + 1}.</StyledIndex>;
+         return <StyledIndex>{row.index + 1}.</StyledIndex>
       },
    },
    {
@@ -88,7 +73,7 @@ const columnDef = [
                {' '}
                <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
-         );
+         )
       },
    },
    {
@@ -96,11 +81,11 @@ const columnDef = [
       accessorKey: 'name',
       size: 300,
    },
-];
+]
 
 const StyledIndex = styled.div`
-   font-weight:${(props) => props.theme.fontSemiBold};
-   color:${(props) => props.theme.lightTextColor};
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   color: ${(props) => props.theme.lightTextColor};
 `
 
 const StyledImage = styled.div`
@@ -113,7 +98,7 @@ const StyledImage = styled.div`
       overflow: hidden;
       object-fit: cover;
    }
-`;
+`
 
 const ProductList = ({ data, field }) => {
    return (
@@ -125,9 +110,7 @@ const ProductList = ({ data, field }) => {
                   <div
                      key={index}
                      onClick={() =>
-                        field.value?.includes(item.id)
-                           ? field.onChange(field.value?.filter((element) => element !== item.id))
-                           : field.onChange([...(field.value ?? []), item.id])
+                        field.value?.includes(item.id) ? field.onChange(field.value?.filter((element) => element !== item.id)) : field.onChange([...(field.value ?? []), item.id])
                      }
                      className="items"
                   >
@@ -135,12 +118,12 @@ const ProductList = ({ data, field }) => {
                      <img src={item?.image ?? ImageHolder} alt="img" />
                      <span className="name">{item?.name}</span>
                   </div>
-               );
+               )
             })}
          </div>
       </StyledList>
-   );
-};
+   )
+}
 
 const StyledList = styled.div`
    padding: 25px 0px;
@@ -168,4 +151,4 @@ const StyledList = styled.div`
          }
       }
    }
-`;
+`
