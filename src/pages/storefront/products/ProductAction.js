@@ -22,6 +22,7 @@ import {
    Properties,
    MainDescription,
 } from './container'
+import SelectProduct from './component/SelectProduct'
 import { TextInput, Checkbox, Button, Switch } from 'components/custom'
 import { WrapperBox } from 'utils/elements/Styles'
 import styled from 'styled-components'
@@ -56,6 +57,7 @@ const initial = {
    metaImage: '',
 
    slug: '',
+   suggestedProducts: [],
 }
 
 const ProductAction = () => {
@@ -300,6 +302,11 @@ const ProductAction = () => {
                         <SEO product={product} setValue={setValue} />
                      </div>
                   </WrapperBox>
+
+                  <WrapperBox padding="0px 0px 25px 0px" className="wrap_box">
+                     <CardTitle className="title">Санал болгох бүтээгдэхүүн</CardTitle>
+                     <SelectProduct padding="10px 30px 0px 30px" name="suggestedProducts" control={control} selfId={typeid} />
+                  </WrapperBox>
                </div>
 
                <div className="right_sector">
@@ -325,6 +332,7 @@ const ProductAction = () => {
                      {/* <Brands {...{ setValue, product }} /> */}
                      <TagList control={control} />
                   </WrapperBox>
+
                   {/* <WrapperBox padding="0px">
                   <CardTitle>Tags</CardTitle>
                   <div className="wrappers">
