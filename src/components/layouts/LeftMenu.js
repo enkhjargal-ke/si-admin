@@ -45,11 +45,11 @@ const LeftMenu = ({ menuData }) => {
    const { data: webs = [] } = getWebList()
    const { isAccess } = CheckPermission({ accessKey: permissionKey.order_read })
 
-   useEffect(()=>{
-      if(pathname.includes(`webspaces/${storeid}/order`)){
+   useEffect(() => {
+      if (pathname.includes(`webspaces/${storeid}/order`)) {
          setOrder({ orderInfo: [] })
       }
-   },[pathname])
+   }, [pathname])
 
    useEffect(() => {
       const menu = localStorage.getItem('menuOpen')
@@ -112,7 +112,7 @@ const LeftMenu = ({ menuData }) => {
                            <div className="one_line mail">{user?.email}</div>
                         </div>
                      )}
-                     <div className='box' />
+                     <div className="box" />
                   </div>
                </Popover>
 
@@ -415,7 +415,7 @@ const Container = styled.nav`
             }
          }
          .user_parent {
-            position:relative;
+            position: relative;
             padding: 0px 18px 0px 24px;
             border-top: 1px solid ${(props) => props.theme.sectionBorderColor};
             display: flex;
@@ -425,11 +425,11 @@ const Container = styled.nav`
             cursor: pointer;
             gap: 12px;
             /* margin-bottom: 12px; */
-            .box{
-               position:absolute;
-               right:0;
-               top:50%;
-               transform:translateY(-50%);
+            .box {
+               position: absolute;
+               right: 0;
+               top: 50%;
+               transform: translateY(-50%);
                width: 22px;
                height: 44px;
                background-color: ${(props) => props.theme.bodyBackground};

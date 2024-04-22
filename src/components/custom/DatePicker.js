@@ -1,17 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { DayPicker, useNavigation } from 'react-day-picker';
-import { mn } from 'date-fns/locale';
-import { format, formatISO, parseISO } from 'date-fns';
-import { Popover } from '.';
-import styled from 'styled-components';
-import { Date, RightArrow } from './assets/svgs';
-import { Label, TextInput } from 'components/custom';
-import 'react-day-picker/dist/style.css';
-import { Controller } from 'react-hook-form';
-import { TextInputStyle } from './TextInput';
+import React, { useEffect, useState } from 'react'
+import { DayPicker, useNavigation } from 'react-day-picker'
+import { mn } from 'date-fns/locale'
+import { format, formatISO, parseISO } from 'date-fns'
+import { Popover } from '.'
+import styled from 'styled-components'
+import { Date, RightArrow } from './assets/svgs'
+import { IoClose } from 'react-icons/io5'
+import { Label, TextInput } from 'components/custom'
+import 'react-day-picker/dist/style.css'
+import { Controller } from 'react-hook-form'
+import { TextInputStyle } from './TextInput'
 
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
-   const [isOpen, setIsOpen] = useState(false);
+   const [isOpen, setIsOpen] = useState(false)
 
    return (
       <TextInputStyle className={className} justinp={onlyInp ? onlyInp?.toString() : ``}>
@@ -23,12 +24,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                rules={props.rules}
                render={({ field, fieldState }) => {
                   return (
-                     <Popover
-                        sideOffset={10}
-                        open={isOpen}
-                        onOpenChange={setIsOpen}
-                        content={<DateContent {...field} onChange={(event) => field.onChange(event)} setIsOpen={setIsOpen} />}
-                     >
+                     <Popover sideOffset={10} open={isOpen} onOpenChange={setIsOpen} content={<DateContent {...field} onChange={(event) => field.onChange(event)} setIsOpen={setIsOpen} />}>
                         <TextInput
                            error={fieldState?.error}
                            onlyInp
@@ -36,11 +32,11 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                            ref={field.ref}
                            value={field?.value ? format(field?.value, 'yyyy-MM-dd') : ''}
                            onChange={() => setIsOpen(true)}
-                           addonAfter={<Date />}
+                           addonAfter={field.value ? <IoClose onClick={() => props.onChange(props.register?.name ?? props?.name, null, 'date')} /> : <Date />}
                            placeholder={field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}
                         />
                      </Popover>
-                  );
+                  )
                }}
             />
          ) : (
@@ -48,13 +44,7 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                open={isOpen}
                onOpenChange={setIsOpen}
                sideOffset={10}
-               content={
-                  <DateContent
-                     {...props}
-                     onChange={(e) => props.onChange(props.register?.name ?? props.name, e, 'date')}
-                     setIsOpen={setIsOpen}
-                  />
-               }
+               content={<DateContent {...props} onChange={(e) => props.onChange(props.register?.name ?? props.name, e, 'date')} setIsOpen={setIsOpen} />}
             >
                <TextInput
                   width={width}
@@ -63,16 +53,16 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   name={props.name}
                   value={props?.value ? format(props?.value, 'yyyy-MM-dd') : ''}
                   onChange={() => setIsOpen(true)}
-                  addonAfter={<Date />}
+                  addonAfter={props?.value ? <IoClose onClick={() => props.onChange(props.register?.name ?? props?.name, null, 'date')} /> : <Date />}
                   placeholder={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}
                />
             </Popover>
          )}
       </TextInputStyle>
-   );
-};
+   )
+}
 
-export default DatePicker;
+export default DatePicker
 
 // const StyledInput = styled(TextInputStyle)`
 //    font-size: ${(props) => props.theme.fs2};
@@ -107,7 +97,7 @@ export default DatePicker;
 //             font-weight: ${props.theme.fontSemiBold};
 //             opacity: 1;
 //          }
-   
+
 //    `
 //          : ``}
 //    svg {
@@ -122,20 +112,20 @@ export default DatePicker;
 // const NU_LOCALE = 'ar-u-nu-arab';
 
 const DateContent = ({ setIsOpen, ...props }) => {
-   const [selected, setSelected] = React.useState('');
+   const [selected, setSelected] = React.useState('')
 
    const clickHandle = (value) => {
       // setSelected(value);
-      props.onChange?.(formatISO(value, "yyyy-MM-dd'T'HH:mm:ss'Z'"));
-      setIsOpen(false);
-   };
+      props.onChange?.(formatISO(value, "yyyy-MM-dd'T'HH:mm:ss'Z'"))
+      setIsOpen(false)
+   }
 
    useEffect(() => {
       if (props?.value) {
-         const formatted = format(props?.value, 'yyyy-MM-dd');
-         setSelected(parseISO(formatted));
+         const formatted = format(props?.value, 'yyyy-MM-dd')
+         setSelected(parseISO(formatted))
       }
-   }, [props?.value]);
+   }, [props?.value])
 
    return (
       <DayPicker
@@ -149,11 +139,11 @@ const DateContent = ({ setIsOpen, ...props }) => {
          onSelect={clickHandle}
          // footer={<FooterAction />}
       />
-   );
-};
+   )
+}
 
 export function CustomCaption(props) {
-   const { goToMonth, nextMonth, previousMonth } = useNavigation();
+   const { goToMonth, nextMonth, previousMonth } = useNavigation()
 
    return (
       <StyledCaption>
@@ -165,7 +155,7 @@ export function CustomCaption(props) {
             <RightArrow />
          </button>
       </StyledCaption>
-   );
+   )
 }
 
 // const FooterAction = () =>{
@@ -223,4 +213,4 @@ const StyledCaption = styled.div`
    .left {
       rotate: 180deg;
    }
-`;
+`
