@@ -32,6 +32,7 @@ export default async ({
    body,
    searchParams = null,
    headerBody = {},
+   responseType = "json",
    lang = null,
    successAlert,
    fullResponse,
@@ -65,7 +66,7 @@ export default async ({
             // zowhon elastic iin delete method deer ingej ajillaj baigaa
             res = await Axios({ url: urlPath, method: 'delete', data: body ?? {}, headers: token.headers });
          } else {
-            res = await Axios({ url: urlPath, method: method, data: body ?? {}, headers: token.headers });
+            res = await Axios({ url: urlPath, method: method, data: body ?? {}, headers: token.headers, responseType });
          }
          if (successAlert) {
             messageAlert('Хүсэлт амжилттай', 'success');

@@ -44,10 +44,10 @@ const mainDetail = {
    },
    ebarimt_turul: {
       label: 'Е-Баримт төрөл',
-      cell: (data) => data?.ebarimt_turul === "baiguullaga" ? 'Байгууллага' : 'Хувь хүн',
+      cell: (data) => (data?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'),
    },
    ebarimt_register: {
-      label: 'Байгууллагын регистр',
+      label: 'Б / регистр',
       cell: (data) => data?.ebarimt_register ?? '',
    },
 }
@@ -135,6 +135,9 @@ const OrderDetail = () => {
                   <CardTitle>Захиалгын задаргаа</CardTitle>
                   <div className="info_body">
                      {Object.keys(mainDetail)?.map((item, index) => {
+                        if (data?.order.ebarimt_turul !== 'baiguullaga' && item === 'ebarimt_register') {
+                           return null
+                        }
                         return (
                            <div key={index} className="info_parent">
                               <Label className="label_v2" title={`${mainDetail[item]?.label}:`} />
