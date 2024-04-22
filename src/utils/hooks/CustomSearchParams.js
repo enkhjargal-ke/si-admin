@@ -4,7 +4,23 @@ const useCustomSearchParams = () => {
    const [search, setSearch] = useSearchParams();
    const searchAsObject = Object.fromEntries(new URLSearchParams(search));
 
-   return [searchAsObject, setSearch];
+   const removeParam = (field) => {
+      if (search.has(field)) {
+         search.delete(field);
+         setSearch(search);
+      }
+    }
+   
+   // const deleteTag = (tag) => {
+   //    const includesTag = searchParams.getAll('tags').includes(tag);
+   //    setSearchParams(prev => {
+   //      if (includesTag) {
+   //        const updatedTags = prev.getAll('tags').filter((el) => el !== tag);
+   //        return { tags: updatedTags };
+   //      }
+   //    }
+   // }
+   return [searchAsObject, setSearch, removeParam];
 };
 
 export default useCustomSearchParams;
