@@ -96,6 +96,7 @@ const StyledTabs = styled.div`
       color: ${(props) => props.theme.mainColor};
    }
    .disabled {
+      cursor:not-allowed;
       opacity: 0.6;
    }
 `;

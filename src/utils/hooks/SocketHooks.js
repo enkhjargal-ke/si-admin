@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getJwt, getWebId } from 'utils/request'
-import { io } from 'socket.io-client'
+// import { getJwt, getWebId } from 'utils/request'
+// import { io } from 'socket.io-client'
 import { useOrderNotify } from './useZustand'
 import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -11,16 +11,17 @@ import { IoIosArrowRoundForward } from 'react-icons/io'
 
 // import { Button } from 'components/custom'
 
-const socket = io(process.env.REACT_APP_URL_SOCKET_ORDER, {
-   extraHeaders: {
-      webid: getWebId(),
-      authorization: getJwt(),
-   },
+// const socket = io(process.env.REACT_APP_URL_SOCKET_ORDER, {
+//    extraHeaders: {
+//       webid: getWebId(),
+//       authorization: getJwt(),
+//    },
 
-   // autoConnect: false,
-   reconnectionAttempts: 3,
-   reconnectionDelay: 3000,
-})
+//    // autoConnect: false,
+//    reconnectionAttempts: 3,
+//    reconnectionDelay: 3000,
+// })
+const socket = null
 
 export const useOrderSocket = () => {
    const navigate = useNavigate()
@@ -28,8 +29,8 @@ export const useOrderSocket = () => {
    const { setOrder, setOrderList } = useOrderNotify()
 
    useEffect(() => {
-      setOrder({ isConnected: socket.connected })
-   }, [socket.connected])
+      setOrder({ isConnected: socket?.connected })
+   }, [socket?.connected])
 
    const orderNotify = (value) =>{
       setOrderList({ ...value, _seen: false, _title:value.event==='new'? 'Шинэ хүргэлтийн захиалга орж ирлээ': 'Захиалгын төлөв шинэчилэгдлээ', } )
@@ -59,12 +60,12 @@ export const useOrderSocket = () => {
          setOrder({ activeUserCount: value })
       }
 
-      socket.on('order', onOrder)
-      socket.on('user_count', user_count)
+      socket?.on('order', onOrder)
+      socket?.on('user_count', user_count)
 
       return () => {
-         socket.off('order', onOrder)
-         socket.off('user_count', user_count)
+         socket?.off('order', onOrder)
+         socket?.off('user_count', user_count)
       }
    }, [storeid])
 

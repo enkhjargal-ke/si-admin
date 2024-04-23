@@ -51,7 +51,11 @@ const Action = ({ selected, handle }) => {
    return (
       <>
          <StyledTabs>
-            <Tabs activeKey={watch()?.type} items={types} onChange={(value) => (setValue('type', value), setValue('amount', ''))} />
+            <Tabs
+               activeKey={watch()?.type}
+               items={types.map((item) => (selected.type !== 'add' ? (item.key !== selected.data.type ? { ...item, disabled: true } : item) : item))}
+               onChange={(value) => (setValue('type', value), setValue('amount', ''))}
+            />
          </StyledTabs>
          <StyledAction
             onSubmit={(e) => {
