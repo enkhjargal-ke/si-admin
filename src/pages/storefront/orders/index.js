@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import EmptyState from 'components/EmptyState'
 import { useNavigate } from 'react-router-dom'
+import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
 import { qKey } from 'utils/config/queryKeys'
 import Header from 'components/layouts/Header'
@@ -277,7 +278,7 @@ const columnDef = [
       header: 'Огноо',
       accessorKey: 'dt_created_at',
       cell: ({ getValue }) => {
-         return getValue()?.slice(0, 16)?.replace('T', ' / ')
+         return formatDateToCustomISO(new Date(getValue()))?.slice(0, 16)?.replace('T', ' / ')
       },
    },
    {

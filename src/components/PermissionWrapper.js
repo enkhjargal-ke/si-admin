@@ -113,7 +113,7 @@ export const AlertContent = ({ size = 'md', permissionName = false, isSuccess })
             <Protect />
             <div className="main_doc">
                <span className={`alert_text size_${size}`}>{isSuccess ? `Энэ үйлдлийг хийх эрхгүй байна` : `Эрхийг шалгахад алдаа гарлаа`}</span>
-               <span className="alert_recommend">{isSuccess ? `Вэбийн эзэмшигч эрхтэй админд хандан эрхээ нэмүүлнэ үү!` : `Та интернэт холболтоо шалгана уу`}</span>
+               <span className="alert_recommend">{isSuccess ? `Вебийн эзэмшигч эрхтэй админд хандан эрхээ нэмүүлнэ үү!` : `Та интернэт холболтоо шалгана уу`}</span>
             </div>
          </div>
 
