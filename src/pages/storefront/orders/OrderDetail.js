@@ -8,7 +8,7 @@ import request from 'utils/request'
 import { CommaPrice } from 'utils/CellRenders'
 import { WrapperBox } from 'utils/elements/Styles'
 import { qKey } from 'utils/config/queryKeys'
-import { Table, TagActive } from 'components/custom'
+import { Table, TagActive, TooltipComponent } from 'components/custom'
 import Label from '../products/component/Label'
 //daraa ene 2 iig 1 gazraas avdag bolgo
 import { StyledPrice } from '../products'
@@ -30,16 +30,16 @@ const mainDetail = {
    },
 
    pmnt_total: {
-      label: 'Төлөх дүн',
+      label: '₮ / Төлөх дүн',
       cell: (data) => CommaPrice(data?.pmnt_total),
    },
 
    delivery_price: {
-      label: 'Хүргэлтийн дүн',
+      label: '₮ / Хүргэлтийн дүн',
       cell: (data) => CommaPrice(data?.delivery_price),
    },
    discount_amount: {
-      label: 'Хөнгөлөлтийн дүн',
+      label: '₮ / Хөнгөлөлтийн дүн',
       cell: (data) => CommaPrice(data?.discount_amount),
    },
    ebarimt_turul: {
@@ -145,6 +145,34 @@ const OrderDetail = () => {
                            </div>
                         )
                      })}
+                  </div>
+               </WrapperBox>
+
+               <WrapperBox padding="0px">
+                  <CardTitle>Хүргэлтийн хаяг</CardTitle>
+                  <div className="info_body">
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Хот:" />
+                        <div className="info_sector one_line">{data?.order?.addr_city}</div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Дүүрэг:" />
+                        <div className="info_sector one_line">{data?.order?.addr_district}</div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Гудамж 1:" />
+                        <div className="info_sector one_line">{data?.order?.addr_street_line_1}</div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Гудамж 2:" />
+                        <div className="info_sector one_line">{data?.order?.addr_street_line_2}</div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Дэлгэрэнгүй хаяг" />
+                        <TooltipComponent sideOffset={4} align="end" content={data?.order?.addr_details}>
+                           <div className="info_sector one_line">{data?.order?.addr_details}</div>
+                        </TooltipComponent>
+                     </div>
                   </div>
                </WrapperBox>
 

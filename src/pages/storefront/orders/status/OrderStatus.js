@@ -86,7 +86,7 @@ const columnDef = [
       },
    },
    {
-      header: 'Вэб мэдэгдэл',
+      header: 'Веб мэдэгдэл',
       accessorKey: 'notify_web',
       size: 60,
       cell: ({ getValue }) => {

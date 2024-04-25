@@ -98,7 +98,7 @@ const ConnectAction = ({ selected, setSelect, Roles }) => {
                   rules={{ required: false }}
                   render={({ field }) => {
                      delete field.ref;
-                     return <Switch label="Вэб мэдэгдэл илгээх эсэх" {...field} checked={field.value} />;
+                     return <Switch label="Веб мэдэгдэл илгээх эсэх" {...field} checked={field.value} />;
                   }}
                />
             </div>

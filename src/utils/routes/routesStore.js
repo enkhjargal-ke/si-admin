@@ -62,7 +62,7 @@ const TestNotif = React.lazy(() => import('pages/storefront/notification/test'))
 import { permissionKey } from 'components/PermissionWrapper'
 
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
-const group = { admin: 'Админ', website: 'Вэбсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
+const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
 export default [
    // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
@@ -161,10 +161,10 @@ export default [
             group: group.admin,
          },
          {
-            name: 'Вэбсайт удирдлага',
+            name: 'Вебсайт удирдлага',
             path: 'websettings',
             Component: Websettings,
-            description: 'Нэр, тайлбар, фонт, үндсэн өнгө болон өөр вэбтэй холбоотой тохиргоог хийх боломжтой',
+            description: 'Нэр, тайлбар, фонт, үндсэн өнгө болон өөр вебтэй холбоотой тохиргоог хийх боломжтой',
             icon: <Dashboard />,
             group: group.website,
          },
@@ -172,7 +172,7 @@ export default [
             name: 'Хэлний сонголт',
             path: 'translate',
             Component: Translate,
-            description: 'Хэлний сонголт нэмэх ба Вэб сайт дээр орчуулна оруулга',
+            description: 'Хэлний сонголт нэмэх ба Веб сайт дээр орчуулна оруулга',
             icon: <PiTranslateLight />,
             group: group.website,
          },
@@ -181,7 +181,7 @@ export default [
             name: 'Хэрэглэгчдийн тохиргоо',
             path: 'storeuser',
             Component: StoreUserSetting,
-            description: 'Вэб сайт болон онлайн дэлгүүр дээр бүртгүүлэх хэрэглэгчдийн удирдлага',
+            description: 'Веб сайт болон онлайн дэлгүүр дээр бүртгүүлэх хэрэглэгчдийн удирдлага',
             icon: <PiUserSwitchLight />,
             group: group.website,
          },

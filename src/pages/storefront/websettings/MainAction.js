@@ -83,11 +83,11 @@ const MainAction = (props) => {
                            fullradius
                            variant="default"
                         >
-                           Вэб харах
+                           Веб харах
                         </Button>
                         <hr />
                         <Button onClick={() => navigate(`/webspaces/${storeid}/settings/websettings`)} className="customv2" icon={<IoSettingsOutline />} fullradius variant="default">
-                           Вэб тохиргоо
+                           Веб тохиргоо
                         </Button>
                      </div>
                   </div>
