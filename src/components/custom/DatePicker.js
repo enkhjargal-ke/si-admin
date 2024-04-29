@@ -1,15 +1,25 @@
-import React, { useEffect, useState } from 'react'
+import React, { forwardRef, useEffect, useState } from 'react'
 import { DayPicker, useNavigation } from 'react-day-picker'
 import { mn } from 'date-fns/locale'
-import { format, formatISO, parseISO } from 'date-fns'
+import { format, formatISO, parseISO, isDate } from 'date-fns'
 import { Popover } from '.'
 import styled from 'styled-components'
-import { Date, RightArrow } from './assets/svgs'
+import { Date as DateSvg, RightArrow } from './assets/svgs'
 import { IoClose } from 'react-icons/io5'
 import { Label, TextInput } from 'components/custom'
 import 'react-day-picker/dist/style.css'
 import { Controller } from 'react-hook-form'
 import { TextInputStyle } from './TextInput'
+
+function isDateOrNot(dateValue) {
+   if (dateValue) {
+      if (isDate(new Date(dateValue))) {
+         return format(dateValue, 'yyyy-MM-dd')
+      }
+      return ''
+   }
+   return ''
+}
 
 const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
    const [isOpen, setIsOpen] = useState(false)
@@ -30,10 +40,10 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                            onlyInp
                            name={field.name}
                            ref={field.ref}
-                           value={field?.value ? format(field?.value, 'yyyy-MM-dd') : ''}
+                           value={isDateOrNot(field.value)}
                            onChange={() => setIsOpen(true)}
-                           addonAfter={field.value ? <IoClose onClick={() => props.onChange(props.register?.name ?? props?.name, null, 'date')} /> : <Date />}
-                           placeholder={field?.value ? format(field?.value, 'yyyy-MM-dd') : `Сонгох`}
+                           addonAfter={field.value ? <IoClose onClick={() => field.onChange('')} /> : <DateSvg />}
+                           placeholder={!isDateOrNot(field.value) ? `Сонгох` : isDateOrNot(field.value)}
                         />
                      </Popover>
                   )
@@ -51,9 +61,10 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                   error={props?.error}
                   onlyInp
                   name={props.name}
-                  value={props?.value ? format(props?.value, 'yyyy-MM-dd') : ''}
+                  // value={props?.value ? format(props?.value, 'yyyy-MM-dd') : ''}
+                  value={isDateOrNot(props?.value)}
                   onChange={() => setIsOpen(true)}
-                  addonAfter={props?.value ? <IoClose onClick={() => props.onChange(props.register?.name ?? props?.name, null, 'date')} /> : <Date />}
+                  addonAfter={props?.value ? <IoClose onClick={() => props.onChange(props.register?.name ?? props?.name, null, 'date')} /> : <DateSvg />}
                   placeholder={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}
                />
             </Popover>
@@ -111,7 +122,7 @@ export default DatePicker
 
 // const NU_LOCALE = 'ar-u-nu-arab';
 
-const DateContent = ({ setIsOpen, ...props }) => {
+const DateContent = forwardRef(({ setIsOpen, ...props }) => {
    const [selected, setSelected] = React.useState('')
 
    const clickHandle = (value) => {
@@ -121,10 +132,18 @@ const DateContent = ({ setIsOpen, ...props }) => {
    }
 
    useEffect(() => {
-      if (props?.value) {
-         const formatted = format(props?.value, 'yyyy-MM-dd')
+      // console.log(new Date())
+      // if (!!props?.value && isDate(new Date(props.value))) {
+      //    const formatted = format(props?.value, 'yyyy-MM-dd')
+      //    setSelected(parseISO(formatted))
+      // }
+      const formatted = isDateOrNot(props.value)
+      if (formatted) {
          setSelected(parseISO(formatted))
+         return
       }
+
+      setSelected('')
    }, [props?.value])
 
    return (
@@ -140,7 +159,9 @@ const DateContent = ({ setIsOpen, ...props }) => {
          // footer={<FooterAction />}
       />
    )
-}
+})
+
+DateContent.displayName = 'DateContent'
 
 export function CustomCaption(props) {
    const { goToMonth, nextMonth, previousMonth } = useNavigation()
