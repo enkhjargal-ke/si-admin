@@ -312,24 +312,45 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
 
                <div className="right_sector">
                   {/* <div className="page_info">
-                  <div className="page_text">Нийт хуудас:</div>
-                  <strong>
-                     {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
-                     {table.getPageCount()}
-                  </strong>
-               </div> */}
+                        <div className="page_text">Нийт хуудас:</div>
+                        <strong>
+                           {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
+                           {table.getPageCount()}
+                        </strong>
+                     </div> */}
                   <div className="buttons">
                      <button className="button_items to_left" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
                         <RightArrow />
                      </button>
                      <div className="page_counts">
-                        {Array.from({ length: table.getPageCount() })?.map((_, index) => {
+                        {Array.from({ length: table.getPageCount() > 5 ? 5 : table.getPageCount() })?.map((_, index) => {
                            return (
                               <div key={index} onClick={() => table.setPageIndex(index)} className={`item ${index === table.getState().pagination?.pageIndex ? `active_item` : ``}`}>
                                  {index + 1}
                               </div>
                            )
                         })}
+
+                        {table.getPageCount() > 6 && (
+                           <Select
+                              value={table.getState().pagination?.pageIndex?.toString()}
+                              height="25px"
+                              hideIcon
+                              width="30px"
+                              placeholder="..."
+                              onChange={(value) => table.setPageIndex(Number(value))}
+                              options={Array.from({ length: table.getPageCount() - 6 })?.map((_, index) => ({ value: (index + 5).toString(), label: (index + 6).toString() }))}
+                           />
+                        )}
+
+                        {table.getPageCount() > 5 && (
+                           <div
+                              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                              className={`item ${table.getPageCount() - 1 === table.getState().pagination?.pageIndex ? `active_item` : ``}`}
+                           >
+                              {table.getPageCount()}
+                           </div>
+                        )}
                      </div>
                      <button className="button_items to_right" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
                         <RightArrow />
