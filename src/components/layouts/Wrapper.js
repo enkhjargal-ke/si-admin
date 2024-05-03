@@ -78,7 +78,7 @@ const Wrapper = ({ data, withStore }) => {
             path: '/',
             expires: setDate(),
             domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
-            sameSite: 'Lax',
+            sameSite: 'lax',
          })
       } else {
          removeCookie('webid', { path: '/', domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN, sameSite: 'Lax' })
