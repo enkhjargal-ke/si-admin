@@ -104,7 +104,7 @@ export const useWarning = create((set) => {
 
 export const setDate = () => {
    var d = new Date()
-   d.setTime(d.getTime() + 365 * 24 * 60 * 60 * 1000) // 365 day one year
+   d.setTime(d.getTime() + 4 * 24 * 60 * 60 * 1000) // 4 day
    return d
 }
 
