@@ -10,7 +10,7 @@ export const AwsConfigAuth = {
    cookieStorage: {
       domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
       path: '/',
-      expires: 3,
+      expires: 1,
       sameSite: 'lax', //'lax'
     //   secure: process.env.REACT_APP_AUTH_COOKIE_STORAGE_SECURE,
    },

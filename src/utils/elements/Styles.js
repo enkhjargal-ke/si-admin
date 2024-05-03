@@ -343,7 +343,7 @@ export const StyledContainer = styled.div`
                   left: 0;
                   right: 0;
                   bottom: 0;
-                  background-color: ${({ theme }) => (theme.isDark ? `rgba(255,255,255,0.07)` : theme.inputBackground)};
+                  background-color: ${({ theme }) => (theme.isDark ? `rgba(255,255,255,0.07)` : `rgba(255,255,255,0.5)`)};
                }
             }
          }

@@ -31,7 +31,7 @@ export const getWeb = ({ storeid }) => {
             path: '/',
             expires: setDate(),
             domain: process.env.REACT_APP_AUTH_COOKIE_STORAGE_DOMAIN,
-            sameSite: 'Lax',
+            sameSite: 'lax',
          });
       },
       // onError:() => removeCookie('defaultLang'),

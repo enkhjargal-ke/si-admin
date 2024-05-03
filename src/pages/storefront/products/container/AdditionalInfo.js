@@ -16,7 +16,7 @@ const AdditionalInfo = ({ setValue, value }) => {
       <StyledAdditional>
          <div className="title">Нэмэлт мэдээлэл</div>
          <div className="items_list">
-            {value.map((el, ind) => {
+            {value?.map((el, ind) => {
                return (
                   <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: { ...el, sort: ind } })} key={ind} className="item">
                      <div className="title_item one_line">{el.name}</div>
