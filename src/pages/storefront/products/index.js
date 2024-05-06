@@ -13,6 +13,7 @@ import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi'
 import messageAlert from 'utils/MessageAlert'
 import styled from 'styled-components'
 import ContentImage from 'components/ImageContent'
+import { RiArrowRightSLine } from 'react-icons/ri'
 import { permissionKey } from 'components/PermissionWrapper'
 // import UseBardAi from 'components/UseBardAi';
 
@@ -80,6 +81,7 @@ const Products = (props) => {
          ) : (
             <Table
                // hideHead
+               isScroll
                action={handle}
                loading={isLoading}
                columns={columnDef}
@@ -93,7 +95,12 @@ const Products = (props) => {
             />
          )}
          <Dialog open={confirm.isOpen} onCancel={(e) => setConfirm((prev) => ({ ...prev, isOpen: e }))}>
-            <DeleteContent protectedKey={permissionKey.ecom_product_delete} handle={() => mutate({ id: confirm.id })} modal={(e) => setConfirm({ id: '', isOpen: e })} isLoading={updateLoad} />
+            <DeleteContent
+               protectedKey={permissionKey.ecom_product_delete}
+               handle={() => mutate({ id: confirm.id })}
+               modal={(e) => setConfirm({ id: '', isOpen: e })}
+               isLoading={updateLoad}
+            />
          </Dialog>
       </>
    )
@@ -103,22 +110,24 @@ export default Products
 
 const columnDef = [
    {
-      header: '',
+      header: 'Зураг',
       accessorKey: 'image',
       size: 80,
       cell: ({ getValue }) => {
          return (
-            <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="300px" content={<ContentImage value={getValue()} />}>
+            <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="200px" content={<ContentImage value={getValue()} />}>
                <StyledImage>
                   <img src={getValue() ? getValue() : ImageHolder} alt="img" />
                </StyledImage>
             </TooltipComponent>
          )
       },
+      enableHiding: false,
    },
    {
       header: 'Бүтээгдэхүүний нэр',
       accessorKey: 'name',
+      enableHiding: false,
    },
    {
       header: 'Үндсэн үнэ',
@@ -129,6 +138,32 @@ const columnDef = [
             <StyledPrice>
                <span className="price">₮</span> {CommaPrice(getValue())}
             </StyledPrice>
+         )
+      },
+      enableHiding: false,
+   },
+
+   {
+      header: 'Нэмэлт зурагнууд',
+      accessorKey: 'images',
+      size: 100,
+      cell: ({ getValue }) => {
+         return (
+            <StyledImages>
+               {getValue()?.length === 0 ? (
+                  <img src={ImageHolder} alt="img" />
+               ) : (
+                  getValue()
+                     ?.slice(0, 3)
+                     ?.map((item, index) => {
+                        return (
+                           <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="200px" key={index} content={<ContentImage value={item} />}>
+                              <img key={index} src={item} alt="img" />
+                           </TooltipComponent>
+                        )
+                     })
+               )}
+            </StyledImages>
          )
       },
    },
@@ -145,28 +180,46 @@ const columnDef = [
       },
    },
    {
-      header: 'Нэмэлт зурагнууд',
-      accessorKey: 'images',
+      header: 'Брэнд',
+      accessorKey: 'brand',
       size: 100,
       cell: ({ getValue }) => {
+         return getValue()?.name ? (
+            <StyledBrand>
+               <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="200px" content={<ContentImage value={getValue()?.image} />}>
+                  <StyledImages>
+                     <img src={getValue()?.image ? getValue()?.image : ImageHolder} alt="img" />
+                  </StyledImages>
+               </TooltipComponent>
+               <div className="name one_line">{getValue()?.name}</div>
+            </StyledBrand>
+         ) : null
+      },
+      defaultHide: true,
+   },
+
+   {
+      header: 'Ангилал',
+      accessorKey: 'categories',
+      cell: ({ getValue }) => {
          return (
-            <StyledImages>
-               {getValue()?.length === 0 ? (
-                  <img src={ImageHolder} alt="img" />
-               ) : (
-                  getValue()
-                     ?.slice(0, 3)
-                     ?.map((item, index) => {
-                        return (
-                           <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="300px" key={index} content={<ContentImage value={item} />}>
-                              <img key={index} src={item} alt="img" />
-                           </TooltipComponent>
-                        )
-                     })
-               )}
-            </StyledImages>
+            <StyledCategory>
+               {getValue()?.map((item, index) => {
+                  return (
+                     <div className="item" key={index}>
+                        {item.name} {getValue()?.length !== index + 1 && <RiArrowRightSLine />}
+                     </div>
+                  )
+               })}
+            </StyledCategory>
          )
       },
+      defaultHide: true,
+   },
+   {
+      header: 'SKU',
+      accessorKey: 'sku',
+      defaultHide: true,
    },
    {
       header: 'Төлөв',
@@ -176,8 +229,34 @@ const columnDef = [
       cell: ({ row, getValue }) => {
          return <StyledStatus isAction={row.original?.rowAction}>{getValue() ? <PiEyeLight /> : <PiEyeSlashLight />}</StyledStatus>
       },
+      // defaultHide: true,
    },
 ]
+
+const StyledBrand = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   .name {
+      font-weight: 500;
+      color: ${(props) => props.theme.lightTextColor};
+   }
+`
+
+const StyledCategory = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   .item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+   }
+   svg {
+      font-size: 16px;
+      color: ${(props) => props.theme.lightTextColor};
+   }
+`
 
 export const StyledPrice = styled.div`
    display: flex;
@@ -202,6 +281,7 @@ const StyledImages = styled.div`
       border-radius: 50%;
       width: 30px;
       height: 30px;
+      min-width: 30px;
       overflow: hidden;
       object-fit: cover;
    }

@@ -11,7 +11,7 @@ export default function ContentImage({ value }) {
 
 const STyledImage = styled.div`
    max-width: 100%;
-   height: 300px;
+   height: 200px;
    overflow: hidden;
    border-radius: 50%;
    img {
