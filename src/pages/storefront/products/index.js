@@ -197,7 +197,6 @@ const columnDef = [
       },
       defaultHide: true,
    },
-
    {
       header: 'Ангилал',
       accessorKey: 'categories',
