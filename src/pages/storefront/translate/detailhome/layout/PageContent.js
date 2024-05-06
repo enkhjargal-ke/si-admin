@@ -112,7 +112,7 @@ const MainContent = ({ translateid }) => {
                               <tr key={ind}>
                                  <td>{pageAsset[item].title}</td>
                                  <td className="with_content withpadding content_disabled">
-                                    <div className="disabled one_line">
+                                    <div className="disabled">
                                        {item === 'seoMedia' ? <ImageHolder url={defValue} /> : defValue}
                                     </div>
                                     <div className="ghost" />

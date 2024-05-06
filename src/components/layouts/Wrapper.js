@@ -86,7 +86,7 @@ const Wrapper = ({ data, withStore }) => {
 
          // clear zustand state
          setWarnAssets({ key: qKey.orderconfig, isActive: false })
-         setOrder({ orderInfo: [], activeUserCount: 1, })
+         setOrder({ orderInfo: [], activeUserCount: 1 })
       }
    }, [storeid])
 
@@ -150,8 +150,8 @@ const AppWrapperStyle = styled.div`
                scroll-margin-top: 100px;
             }
             .content_body__main {
-               padding: 0px ${(props) => (props.mainPadding ? props.theme.mainPadding : 0)}px;
-               max-width: ${(props) => (props.storeid ? `1248px` : `100%`)};
+               padding: 0px ${(props) => (props.mainPadding ? props.theme.mainPadding : 15)}px;
+               max-width: ${(props) => (props.storeid && props.mainPadding ? `1248px` : `100%`)};
                min-width: 1048px;
                margin: 0 auto;
             }

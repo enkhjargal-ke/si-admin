@@ -65,7 +65,7 @@ const Container = styled.div`
       grid-template-columns: ${(props) => props.theme.leftMenuWidth}px 1fr;
       height: calc(100dvh - 3.5rem);
       overflow-y: auto;
-      poisition: relative;
+      position: relative;
       z-index: 1;
    }
 

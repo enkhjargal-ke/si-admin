@@ -1,39 +1,39 @@
-import React, { useEffect, useState } from 'react';
-import Header from 'components/layouts/Header';
-import EmptyState from 'components/EmptyState';
-import { TranslateSVG } from 'components/svgs/advanced';
-import Action from './Action';
-import { WrapperBox } from 'utils/elements/Styles';
-import { Skeleton, Dialog } from 'components/custom';
-import { MNG } from 'components/svgs/flags';
-import styled from 'styled-components';
-import useCustomSearchParams, { useNavigateSearch } from 'utils/hooks/CustomSearchParams';
-import { useParams } from 'react-router-dom';
-import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
-import { IoIosArrowForward } from 'react-icons/io';
-import LangActions from './components/LangActions';
-import { getCTBody } from '../content';
-import { formBody } from '../form';
-import { prodFetchBody } from '../products';
-import PageContent from './detailhome/layout/PageContent';
-import CollectionContent from './detailhome/layout/CollectionContent';
-import FormContent from './detailhome/layout/FormContent';
-import ProductContent from './detailhome/layout/ProductContent';
-import OtherContents from './detailhome/layout/product/OtherContents';
-import { fecthBodyCategory } from '../products/category';
+import React, { useEffect, useState } from 'react'
+import Header from 'components/layouts/Header'
+import EmptyState from 'components/EmptyState'
+import { TranslateSVG } from 'components/svgs/advanced'
+import Action from './Action'
+import { WrapperBox } from 'utils/elements/Styles'
+import { Skeleton, Dialog } from 'components/custom'
+import { MNG } from 'components/svgs/flags'
+import styled from 'styled-components'
+import useCustomSearchParams, { useNavigateSearch } from 'utils/hooks/CustomSearchParams'
+import { useParams } from 'react-router-dom'
+import { qKey } from 'utils/config/queryKeys'
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
+import { IoIosArrowForward } from 'react-icons/io'
+import LangActions from './components/LangActions'
+import { getCTBody } from '../content'
+import { formBody } from '../form'
+import { prodFetchBody } from '../products'
+import PageContent from './detailhome/layout/PageContent'
+import CollectionContent from './detailhome/layout/CollectionContent'
+import FormContent from './detailhome/layout/FormContent'
+import ProductContent from './detailhome/layout/ProductContent'
+import OtherContents from './detailhome/layout/product/OtherContents'
+import { fecthBodyCategory } from '../products/category'
 
 export const localRoutes = {
    [qKey.product]: {
       name: 'Бүтээгдэхүүн',
       Component: ProductContent,
       afterSuccess: (resdata, settle) => {
-         const resdatas = resdata?.data?.hits?.hits;
+         const resdatas = resdata?.data?.hits?.hits
          settle(
             resdatas,
             resdatas.map((item) => ({ id: item?._id, name: item._source?.name }))
-         );
+         )
       },
       fetchBody: prodFetchBody,
    },
@@ -45,7 +45,15 @@ export const localRoutes = {
          settle(
             resdata,
             resdata.map((item) => ({ id: item?._id, name: item._source?.name }))
-         );
+         )
+      },
+      assets: {
+         name: {
+            title: 'Нэр',
+         },
+         description: {
+            title: 'Тайлбар',
+         },
       },
       fetchBody: {
          mainUrl: window.urls.product,
@@ -62,7 +70,12 @@ export const localRoutes = {
          settle(
             resdata,
             resdata.map((item) => ({ id: item?._id, name: item._source?.name }))
-         );
+         )
+      },
+      assets: {
+         name: {
+            title: 'Нэр',
+         },
       },
       fetchBody: {
          mainUrl: window.urls.product,
@@ -80,11 +93,19 @@ export const localRoutes = {
       //       title: 'Тайлбар',
       //    }
       // },
+      assets: {
+         name: {
+            title: 'Нэр',
+         },
+         description: {
+            title: 'Тайлбар',
+         },
+      },
       afterSuccess: (resdata, settle) => {
          settle(
             resdata?.data,
             resdata?.data?.map((item) => ({ id: item?._id, name: item._source?.name }))
-         );
+         )
       },
       fetchBody: fecthBodyCategory,
    },
@@ -94,8 +115,8 @@ export const localRoutes = {
       name: 'Хөнгөлөлт',
       Component: OtherContents,
       assets: {
-         name:{
-            title:'Нэр'
+         name: {
+            title: 'Нэр',
          },
          description: {
             title: 'Тайлбар',
@@ -105,7 +126,7 @@ export const localRoutes = {
          settle(
             resdata,
             resdata?.map((item) => ({ id: item?._id, name: item._source?.name }))
-         );
+         )
       },
       fetchBody: {
          mainUrl: window.urls.product,
@@ -117,7 +138,7 @@ export const localRoutes = {
       group: qKey.product,
       name: 'Бүтээгдэхүүний үзүүлэлтүүд',
       Component: OtherContents,
-      values:true,
+      values: true,
       assets: {
          label: {
             title: 'Нэр',
@@ -127,7 +148,7 @@ export const localRoutes = {
          settle(
             resdata,
             resdata?.map((item) => ({ id: item?._id, name: item._source?.label }))
-         );
+         )
       },
       fetchBody: {
          mainUrl: window.urls.product,
@@ -139,7 +160,7 @@ export const localRoutes = {
       group: qKey.product,
       name: 'Сонголтын үзүүлэлтүүд',
       Component: OtherContents,
-      values:true,
+      values: true,
       assets: {
          label: {
             title: 'Нэр',
@@ -149,7 +170,7 @@ export const localRoutes = {
          settle(
             resdata,
             resdata?.map((item) => ({ id: item?._id, name: item._source?.label }))
-         );
+         )
       },
       fetchBody: {
          mainUrl: window.urls.product,
@@ -161,7 +182,7 @@ export const localRoutes = {
       name: 'Хуудас удирдлага',
       Component: PageContent,
       afterSuccess: (resdata, settle) => {
-         settle(resdata, resdata);
+         settle(resdata, resdata)
       },
       fetchBody: {
          url: 'page',
@@ -174,7 +195,7 @@ export const localRoutes = {
          settle(
             resdata,
             resdata.map((item) => ({ id: item?._id, name: item._source?.name }))
-         );
+         )
       },
       Component: CollectionContent,
    },
@@ -182,44 +203,44 @@ export const localRoutes = {
       name: 'Форм удирдлага',
       fetchBody: formBody,
       afterSuccess: (resdata, settle) => {
-         resdata.map((item) => ({ id: item?._id, name: item._source?.title }));
+         resdata.map((item) => ({ id: item?._id, name: item._source?.title }))
          settle(
             resdata,
             resdata
                // ?.map((item) => ({ ...item, _source: c[qKey.ft](item._source) }))
                .map((item) => ({ id: item?._id, name: item._source?.title }))
-         );
+         )
       },
       Component: FormContent,
    },
-};
+}
 
 export const fetchLanguages = ({ storeid }) => {
    return useQuery({
       queryKey: ['storelangs', storeid],
       queryFn: () => request({ url: `web/${storeid}/language` }),
-   });
-};
+   })
+}
 
 // https://rapidapi.com/gatzuma/api/deep-translate1/pricing
 const Translate = (props) => {
-   const navigateSearch = useNavigateSearch();
-   const [search, setSearch] = useCustomSearchParams();
-   const { storeid } = useParams();
-   const { data: langlist, isSuccess, refetch, isLoading } = fetchLanguages({ storeid: storeid });
-   const [select, setSelect] = useState({ isOpen: false, data: null });
+   const navigateSearch = useNavigateSearch()
+   const [search, setSearch] = useCustomSearchParams()
+   const { storeid } = useParams()
+   const { data: langlist, isSuccess, refetch, isLoading } = fetchLanguages({ storeid: storeid })
+   const [select, setSelect] = useState({ isOpen: false, data: null })
 
    useEffect(() => {
-      if (!isSuccess) return;
+      if (!isSuccess) return
       if (langlist?.languages?.length > 0) {
          if (search?.secLang) {
-            setSelect({ isOpen: false, data: langlist?.languages?.find((item) => item.key === search?.secLang) });
-            return;
+            setSelect({ isOpen: false, data: langlist?.languages?.find((item) => item.key === search?.secLang) })
+            return
          }
-         setSelect({ isOpen: false, data: langlist?.languages?.at(0) });
-         setSearch({ ...search, secLang: langlist?.languages?.at(0)?.key });
+         setSelect({ isOpen: false, data: langlist?.languages?.at(0) })
+         setSearch({ ...search, secLang: langlist?.languages?.at(0)?.key })
       }
-   }, [isSuccess, search.secLang]);
+   }, [isSuccess, search.secLang])
 
    return (
       <Container>
@@ -237,36 +258,19 @@ const Translate = (props) => {
                         <div className="list_items header">Орчуулах боломжтой контентууд</div>
                         {Object.keys(localRoutes).map((item, ind) => {
                            return (
-                              <div
-                                 key={ind}
-                                 onClick={() => navigateSearch(item, search)}
-                                 className={`list_items ${localRoutes[item]?.group ? `children` : ``}`}
-                              >
+                              <div key={ind} onClick={() => navigateSearch(item, search)} className={`list_items ${localRoutes[item]?.group ? `children` : ``}`}>
                                  {localRoutes[item]?.name} <IoIosArrowForward />
                               </div>
-                           );
+                           )
                         })}
                      </div>
                   </WrapperBox>
-                  <LangActions
-                     withAction
-                     setSearch={setSearch}
-                     refetch={refetch}
-                     langlist={langlist}
-                     foundLang={select.data}
-                     onChange={(e) => setSelect({ isOpen: false, data: e })}
-                  />
+                  <LangActions withAction setSearch={setSearch} refetch={refetch} langlist={langlist} foundLang={select.data} onChange={(e) => setSelect({ isOpen: false, data: e })} />
                </div>
             </div>
          ) : (
             <div className="empty_comp">
-               <EmptyState
-                  className="empty"
-                  icon={<TranslateSVG />}
-                  action={() => setSelect({ isOpen: true })}
-                  title="Сайт дээр хэлний сонголт нэмэх"
-                  actionTitle={`Хэлний сонголт нэмэх`}
-               />
+               <EmptyState className="empty" icon={<TranslateSVG />} action={() => setSelect({ isOpen: true })} title="Сайт дээр хэлний сонголт нэмэх" actionTitle={`Хэлний сонголт нэмэх`} />
                <WrapperBox padding="0px" className="wrap_box">
                   <div className="content">
                      <MNG />
@@ -282,10 +286,10 @@ const Translate = (props) => {
             <Action setSelect={setSelect} listdata={langlist?.languages ?? []} refetch={refetch} />
          </Dialog>
       </Container>
-   );
-};
+   )
+}
 
-export default Translate;
+export default Translate
 
 const Container = styled.div`
    .list_parent {
@@ -329,8 +333,8 @@ const Container = styled.div`
                   background-color: ${(props) => props.theme.bgHover};
                }
             }
-            .children{
-               padding-left:54px;
+            .children {
+               padding-left: 54px;
             }
             .header {
                background-color: ${(props) => props.theme.bgHover};
@@ -373,4 +377,4 @@ const Container = styled.div`
          }
       }
    }
-`;
+`

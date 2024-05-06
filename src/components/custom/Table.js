@@ -12,9 +12,10 @@ import styled from 'styled-components'
 import Loading from './Loading'
 // import Popover, { PopoverContent } from './Popover3'
 import { RightArrow, ToTopArrow, Empty } from './assets/svgs'
-import { Select, TextInput } from 'components/custom'
+import { Select, TextInput, Popover, Button } from 'components/custom'
 import { IoSearchOutline } from 'react-icons/io5'
 import { SlPencil } from 'react-icons/sl'
+import { MdKeyboardArrowDown } from 'react-icons/md'
 import { GoTrash } from 'react-icons/go'
 import { TooltipComponent } from 'components/custom'
 import PermissionWrapper from 'components/PermissionWrapper'
@@ -113,7 +114,11 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
       getFilteredRowModel: getFilteredRowModel(),
       enableRowSelection: true,
       onRowSelectionChange: props?.setRowSelection,
-      initialState: { pagination: { pageSize: props.hidePagination ? 1000 : defaultsize }, rowSelection: props?.rowSelection ?? {} },
+      initialState: {
+         columnVisibility: { ...columns.filter((item) => item.defaultHide).reduce((a, v) => ({ ...a, [v.accessorKey]: false }), {}) },
+         pagination: { pageSize: props.hidePagination ? 1000 : defaultsize },
+         rowSelection: props?.rowSelection ?? {},
+      },
       ...tableType(!!props.manualPagination),
    })
 
@@ -122,12 +127,48 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
          <div className={`table_container ${props.asTable ? `asTable` : ``}`}>
             {!props.hideHead && (
                <div className="header_parent">
-                  <DebouncedInput
-                     value={props.setSearch ? props.searchValue : globalFilter ?? ''}
-                     onChange={(value) => props.setSearch?.(String(value)) ?? setGlobalFilter(String(value))}
-                     placeholder="Бүх талбараар хайх..."
-                  />
-                  <div className="right">{headAction}</div>
+                  {!props.hideSearch ? (
+                     <DebouncedInput
+                        value={props.setSearch ? props.searchValue : globalFilter ?? ''}
+                        onChange={(value) => props.setSearch?.(String(value)) ?? setGlobalFilter(String(value))}
+                        placeholder="Бүх талбараар хайх..."
+                     />
+                  ) : (
+                     <div />
+                  )}
+                  <div className="right">
+                     {headAction}
+                     <Popover
+                        content={
+                           <PopoverContentStyle>
+                              {table
+                                 .getAllLeafColumns()
+                                 .filter((item) => item.id !== 'action')
+                                 .map((column) => {
+                                    return (
+                                       <div key={column?.id} className={`check_items ${column.getCanHide() ? `` : `disabled`}`}>
+                                          <label className="label_item">
+                                             <input
+                                                disabled={!column.getCanHide()}
+                                                {...{
+                                                   type: 'checkbox',
+                                                   checked: column.getIsVisible(),
+                                                   onChange: column.getToggleVisibilityHandler(),
+                                                }}
+                                             />
+                                             {column?.columnDef?.header?.toString()}
+                                          </label>
+                                       </div>
+                                    )
+                                 })}
+                           </PopoverContentStyle>
+                        }
+                     >
+                        <Button sizes="sm" fullradius variant="default" className="select_btn">
+                           {table.getVisibleLeafColumns()?.filter((item) => item.id !== 'action').length} <MdKeyboardArrowDown />
+                        </Button>
+                     </Popover>
+                  </div>
                   {/* {table.getAllLeafColumns().map((column) => {
                return (
                   <div key={column?.id} className="check_items">
@@ -135,36 +176,6 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                   </div>
                )
             })} */}
-
-                  {/* <Popover
-               trigger={
-                  <Button sizes="sm" className="select_btn">
-                     {table.getVisibleLeafColumns()?.filter((item) => item.id !== 'action').length}-Сонгогдсон <DownArrow />
-                  </Button>
-               }
-            >
-               <PopoverContentStyle align="end">
-                  {table
-                     .getAllLeafColumns()
-                     .filter((item) => item.id !== 'action')
-                     .map((column) => {
-                        return (
-                           <div key={column?.id} className="check_items">
-                              <label className="label_item">
-                                 <input
-                                    {...{
-                                       type: 'checkbox',
-                                       checked: column.getIsVisible(),
-                                       onChange: column.getToggleVisibilityHandler(),
-                                    }}
-                                 />
-                                 {column?.columnDef?.header?.toString()}
-                              </label>
-                           </div>
-                        )
-                     })}
-               </PopoverContentStyle>
-            </Popover> */}
                </div>
             )}
             {loading && <Loading load inside />}
@@ -178,12 +189,12 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                   // }}
                   >
                      {/* <colgroup>
-                  <col style="width: 20px;" />
-                  <col style="width: 30px;" />
-                  <col style="width: 20px;" />
-                  <col style="width: 20px;" />
-                  <col style="width: 20px;" />
-               </colgroup> */}
+                        <col style="width: 20px;" />
+                        <col style="width: 30px;" />
+                        <col style="width: 20px;" />
+                        <col style="width: 20px;" />
+                        <col style="width: 20px;" />
+                     </colgroup> */}
 
                      {hideTh ? null : (
                         <thead>
@@ -333,7 +344,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
 
                         {table.getPageCount() > 6 && (
                            <Select
-                              value={table.getState().pagination?.pageIndex?.toString()}
+                              value={table.getState().pagination?.pageIndex > 6 ? table.getState().pagination?.pageIndex?.toString() : undefined}
                               height="25px"
                               hideIcon
                               width="30px"
@@ -374,18 +385,33 @@ const TableData = styled.td`
    ${(props) => props.rawStyle}
 `
 
-// const PopoverContentStyle = styled(PopoverContent)`
-//    .check_items {
-//       padding: 5px 0px;
-//       .label_item {
-//          cursor: pointer;
-//          display: flex;
-//          align-items: center;
-//          gap: 7px;
-//          color: ${(props) => props.theme.lightTextColor};
-//       }
-//    }
-// `
+const PopoverContentStyle = styled.div`
+   padding: 15px 0px;
+   .check_items {
+      padding: 7px 0px;
+      .label_item {
+         cursor: pointer;
+         display: flex;
+         align-items: center;
+         gap: 8px;
+         color: ${(props) => props.theme.lightTextColor};
+         font-weight: 500;
+         padding: 0px 20px;
+         padding-right: 50px;
+         user-select: none;
+      }
+      &:hover {
+         background-color: ${(props) => props.theme.bgHover};
+         color: ${(props) => props.theme.textColor};
+      }
+   }
+   .disabled {
+      opacity: 0.7;
+      &:hover {
+         color: ${(props) => props.theme.lightTextColor};
+      }
+   }
+`
 
 const tdPadding = '14px'
 
@@ -466,6 +492,11 @@ const Container = styled.div`
       border-radius: ${(props) => props.theme.halfBorderRadius};
       ${(props) => (props.hidehead ? `` : `box-shadow: ${props.theme.sectionBorderColor} 0px 2px 4px;`)}
       ${({ isscroll }) => (isscroll ? `overflow-x:auto;` : ``)}
+      .right {
+         display: flex;
+         align-items: center;
+         gap: 14px;
+      }
       .header_parent {
          border-radius: ${(props) => props.theme.halfBorderRadius};
          background-color: ${(props) => props.theme.boxBackground};
