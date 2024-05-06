@@ -1,18 +1,18 @@
-import React, { useState, useRef, useMemo } from 'react';
-import styled from 'styled-components';
-import { PiTranslate } from 'react-icons/pi';
-import { getDefaultLang } from 'utils/request';
-import axios from 'axios';
-import { Loading } from 'components/custom';
-import useClickInside from 'utils/hooks/useClickInside';
-import RichText from 'pages/storefront/content/components/RichText';
-import MediaIndex from 'siro-media-library';
+import React, { useState, useRef, useMemo } from 'react'
+import styled from 'styled-components'
+import { PiTranslate } from 'react-icons/pi'
+import { getDefaultLang } from 'utils/request'
+import axios from 'axios'
+import { Loading } from 'components/custom'
+import useClickInside from 'utils/hooks/useClickInside'
+import RichText from 'pages/storefront/content/components/RichText'
+import MediaIndex from 'siro-media-library'
 // import { TextInput } from 'components/custom'
 
 const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => {
-   const boxref = useRef();
-   const [active, setActive] = useState(false);
-   useClickInside(boxref, (e) => setActive(e));
+   const boxref = useRef()
+   const [active, setActive] = useState(false)
+   useClickInside(boxref, (e) => setActive(e))
 
    return (
       <Container
@@ -23,23 +23,41 @@ const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => 
       >
          {mutateLoading && active && <Loading load={true} inside />}
          <Content active={active} {...props} />
-         <div data-state={active ? `active` : ``} className="action_parent">
+         <div className={`action_parent ${active ? `active_parent` : ``}`}>
             {props.disabled ? (
                <div />
             ) : (
-               <div onClick={() => rowSaveAction('auto')} className="auto_translate">
+               <StyledButton onClick={() => rowSaveAction('auto')}>
                   <PiTranslate /> Авто орчуулга
-               </div>
+               </StyledButton>
             )}
-            <div onClick={() => rowSaveAction('manual')} className="auto_translate">
-               Хадгалах
-            </div>
+            <StyledButton onClick={() => rowSaveAction('manual')}>Хадгалах</StyledButton>
          </div>
       </Container>
-   );
-};
+   )
+}
 
-export default TranslateInput;
+export default TranslateInput
+
+const StyledButton = styled.button`
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   font-size: 10px;
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   border: 1px solid ${(props) => props.theme.borderColor};
+   border-radius: 50px;
+   padding: 3px 10px;
+   color: ${(props) => props.theme.mainColor};
+   cursor: pointer;
+   background-color: ${({ theme }) => (theme.isDark ? theme.bgHover : theme.boxBackground)};
+   svg {
+      font-size: 14px;
+   }
+   &:hover {
+      background-color: ${(props) => props.theme.inputBackground};
+   }
+`
 
 const Container = styled.div`
    position: relative;
@@ -74,45 +92,31 @@ const Container = styled.div`
       padding: 0px 15px;
       transition: all 0.3s ease;
       user-select: none;
-      .auto_translate {
-         display: flex;
-         align-items: center;
-         gap: 10px;
-         font-size: 10px;
-         font-weight: ${(props) => props.theme.fontSemiBold};
-         border: 1px solid ${(props) => props.theme.borderColor};
-         border-radius: 50px;
-         padding: 3px 10px;
-         color: ${(props) => props.theme.mainColor};
-         cursor: pointer;
-         background-color: ${({ theme }) => (theme.isDark ? theme.bgHover : theme.boxBackground)};
-         svg {
-            font-size: 14px;
-         }
-         &:hover {
-            background-color: ${(props) => props.theme.inputBackground};
-         }
-      }
-      &[data-state='active'] {
+
+      /* &[data-state='active'] {
          height: 46px;
          opacity: 1;
-      }
+      } */
    }
-`;
+   .active_parent {
+      height: 46px;
+      opacity: 1;
+   }
+`
 
 export const TextInput = ({ active, value, onChange, ...props }) => {
-   const inpref = useRef();
+   const inpref = useRef()
 
    useMemo(() => {
       if (active) {
-         inpref.current?.focus();
+         inpref.current?.focus()
       }
-   }, [active, inpref.current]);
+   }, [active, inpref.current])
 
    if (!active) {
-      return <StyledPlaceValue />;
+      return <StyledPlaceValue />
    }
-   
+
    return (
       <StyledTextArea
          ref={inpref}
@@ -123,8 +127,8 @@ export const TextInput = ({ active, value, onChange, ...props }) => {
          // placeholder={process.env.PUBLIC_URL + `/img/placeholder.jpeg` ?? ''}
          placeholder={props.pholder}
       />
-   );
-};
+   )
+}
 
 const StyledTextArea = styled.textarea`
    width: 100%;
@@ -159,28 +163,24 @@ const StyledTextArea = styled.textarea`
         opacity:1;
     `
          : ``}
-`;
+`
 
 export const ImageHolder = ({ url, padding, rowSaveAction, mutateLoading }) => {
-   const [mediaOpen, setMediaOpen] = useState(false);
+   const [mediaOpen, setMediaOpen] = useState(false)
 
    function selectImage(data) {
-      rowSaveAction(data);
-      setMediaOpen(false);
+      rowSaveAction(data)
+      setMediaOpen(false)
    }
 
    return (
       <StyledImage padding={padding}>
          {mutateLoading && <Loading load={true} inside />}
-         <img
-            onClick={() => setMediaOpen(true)}
-            src={url && url !== '' ? url : process.env.PUBLIC_URL + `/img/placeholder.jpeg`}
-            alt="url"
-         />
+         <img onClick={() => setMediaOpen(true)} src={url && url !== '' ? url : process.env.PUBLIC_URL + `/img/placeholder.jpeg`} alt="url" />
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </StyledImage>
-   );
-};
+   )
+}
 
 const StyledImage = styled.div`
    position: relative;
@@ -192,7 +192,7 @@ const StyledImage = styled.div`
       object-fit: cover;
       border-radius: 50%;
    }
-`;
+`
 
 // export const ImageInput = ({ active, pholder, value, onChange }) => {
 //    const [mediaOpen, setMediaOpen] = useState(false);
@@ -221,7 +221,7 @@ const StyledImage = styled.div`
 
 export const RichTextEditor = ({ active, value, onChange }) => {
    if (!active) {
-      return <StyledPlaceValue />;
+      return <StyledPlaceValue />
    }
 
    return (
@@ -234,10 +234,10 @@ export const RichTextEditor = ({ active, value, onChange }) => {
             labelClassName="custom_l"
          />
       </StyledRichText>
-   );
-};
+   )
+}
 
-const StyledRichText = styled.div``;
+const StyledRichText = styled.div``
 
 const StyledPlaceValue = styled.div`
    width: 100%;
@@ -252,11 +252,11 @@ const StyledPlaceValue = styled.div`
    opacity: 0.7;
    color: ${(props) => props.theme.lightTextColor};
    font-size: ${(props) => props.theme.fs};
-`;
+`
 
 // eniig neg gazraas av
 export async function autoTranslate(value, search, setAutoLoading) {
-   setAutoLoading(true);
+   setAutoLoading(true)
    const options = {
       method: 'POST',
       url: 'https://deep-translate1.p.rapidapi.com/language/translate/v2',
@@ -269,8 +269,8 @@ export async function autoTranslate(value, search, setAutoLoading) {
          source: getDefaultLang(),
          target: search.secLang,
       },
-   };
+   }
 
-   const resdata = await axios.request(options);
-   return resdata?.data?.data?.translations?.translatedText?.at(0) ?? '';
+   const resdata = await axios.request(options)
+   return resdata?.data?.data?.translations?.translatedText?.at(0) ?? ''
 }
