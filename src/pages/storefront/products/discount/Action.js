@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import request, { useReFetch } from 'utils/request'
+import request from 'utils/request'
 import { useMutation } from '@tanstack/react-query'
 import { TextInput, Button, DatePicker, Tabs } from 'components/custom'
 import { formatISO9075, isDate } from 'date-fns'
 import { actionTypes } from 'utils/config/enums'
 import styled from 'styled-components'
-import { qKey } from 'utils/config/queryKeys'
+// import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import { CommaToPrice } from 'utils/CellRenders'
 import SelectProduct from '../component/SelectProduct'
@@ -32,7 +32,7 @@ const types = [
 
 const initial = { name: '', description: '', startAt: '', endAt: '', amount: '', productIds: [], type: types?.at(0)?.key }
 
-const Action = ({ selected, handle }) => {
+const Action = ({ selected, handle, refetch }) => {
    const { handleSubmit, control, reset, setValue, watch } = useForm({ defaultValues: initial })
 
    useEffect(() => {
@@ -51,7 +51,8 @@ const Action = ({ selected, handle }) => {
             successAlert: true,
          }),
       onSuccess: () => {
-         useReFetch(qKey.discount)
+         // useReFetch(qKey.discount)
+         refetch()
          handle(false, handle.type)
       },
    })
