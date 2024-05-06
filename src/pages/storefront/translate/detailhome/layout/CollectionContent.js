@@ -187,7 +187,7 @@ const CollectionContent = ({ translateid }) => {
                                     <tr key={index}>
                                        <td>{element.label}</td>
                                        <td className="with_content withpadding content_disabled">
-                                          <div className="disabled one_line">
+                                          <div className="disabled">
                                              {element.type === 'media' ? (
                                                 <ImageHolder url={element[element.key]?.url} />
                                              ) : (

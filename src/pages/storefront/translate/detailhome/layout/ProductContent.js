@@ -133,7 +133,7 @@ const ProductContent = ({ translateid }) => {
                               <tr key={ind}>
                                  <td>{prodAsset[item].title}</td>
                                  <td className="with_content withpadding content_disabled">
-                                    <div className="disabled one_line">{defValue}</div>
+                                    <div className="disabled">{defValue}</div>
                                     <div className="ghost" />
                                  </td>
 
@@ -186,7 +186,7 @@ const ProductContent = ({ translateid }) => {
                                     <tr key={ind}>
                                        <td>{additionalDescs[item].title}</td>
                                        <td className="with_content withpadding content_disabled">
-                                          <div className="disabled one_line">{defValue}</div>
+                                          <div className="disabled">{defValue}</div>
                                           <div className="ghost" />
                                        </td>
 

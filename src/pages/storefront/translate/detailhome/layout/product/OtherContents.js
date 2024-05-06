@@ -27,14 +27,18 @@ const OtherContents = ({ translateid, assets = {}, values }) => {
       Object.keys(pageAsset)?.forEach((item) => {
          obj[item] = state?.[search.secLang]?.[item] ?? '';
       });
+
       return obj;
    }
 
    function setReset(resdata) {
       setSecondLang({ id: resdata?._id, ...resdata?._source, ...conv(resdata?._source?.translations) });
+
+
       const newarr = Object.keys(resdata._source?.valueTranslations?.[getDefaultLang()]??{})?.map((item) => {
          return { value: item, translation: resdata._source?.valueTranslations?.[search.secLang]?.[item] ?? '' };
       });
+
       setSecAddition(newarr);
    }
 
@@ -129,7 +133,7 @@ const OtherContents = ({ translateid, assets = {}, values }) => {
                                  <tr key={ind}>
                                     <td>{pageAsset[item].title}</td>
                                     <td className="with_content withpadding content_disabled">
-                                       <div className="disabled one_line">{defValue}</div>
+                                       <div className="disabled">{defValue}</div>
                                        <div className="ghost" />
                                     </td>
 
@@ -175,7 +179,7 @@ const OtherContents = ({ translateid, assets = {}, values }) => {
                                        <tr>
                                           <td>{index + 1}.</td>
                                           <td className="with_content withpadding content_disabled">
-                                             <div className="disabled one_line">{element.value}</div>
+                                             <div className="disabled">{element.value}</div>
                                              <div className="ghost" />
                                           </td>
                                           <td className="with_content">

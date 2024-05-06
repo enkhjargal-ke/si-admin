@@ -344,7 +344,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
 
                         {table.getPageCount() > 6 && (
                            <Select
-                              value={table.getState().pagination?.pageIndex?.toString()}
+                              value={table.getState().pagination?.pageIndex > 6 ? table.getState().pagination?.pageIndex?.toString() : undefined}
                               height="25px"
                               hideIcon
                               width="30px"

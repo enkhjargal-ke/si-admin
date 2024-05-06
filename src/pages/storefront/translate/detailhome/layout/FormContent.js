@@ -116,7 +116,7 @@ const FormContent = () => {
                               <tr key={ind} className="with_content">
                                  <td>{assets[item].label}</td>
                                  <td className="with_content withpadding content_disabled">
-                                    <div className="disabled one_line">{secLang?.[bfields.tr]?.[getDefaultLang()]?.[item]}</div>
+                                    <div className="disabled">{secLang?.[bfields.tr]?.[getDefaultLang()]?.[item]}</div>
                                     <div className="ghost" />
                                  </td>
                                  <td className="with_content">
@@ -145,7 +145,7 @@ const FormContent = () => {
                                  <tr key={ind} className="with_content">
                                     <td rowSpan={selectTypes.includes(item.type) ? item?.choice ? item?.choice.length + 1 : 1 : 1}>{deflabel}</td>
                                     <td className="with_content withpadding content_disabled">
-                                       <div className="disabled one_line">{deflabel}</div>
+                                       <div className="disabled">{deflabel}</div>
                                        <div className="ghost" />
                                     </td>
                                     <td className="with_content">
@@ -169,7 +169,7 @@ const FormContent = () => {
                                     return (
                                        <tr className="with_content" key={ind}>
                                           <td className="with_content withpadding content_disabled">
-                                             <div className="disabled one_line withicon">
+                                             <div className="disabled withicon">
                                                 {ftAssets[item.type]?.icon} {defl}
                                              </div>
                                              <div className="ghost" />
