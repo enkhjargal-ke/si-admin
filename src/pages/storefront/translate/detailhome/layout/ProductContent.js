@@ -127,13 +127,13 @@ const ProductContent = ({ translateid }) => {
                      <TableHeader />
                      <tbody>
                         {Object.keys(prodAsset)?.map((item, ind) => {
-                           const defValue = data?._source?.[item];
-                           const secondValue = secondLang?.[item];
+                           const defValue = data?._source?.[item]
+                           const secondValue = secondLang?.[item]
                            return (
                               <tr key={ind}>
                                  <td>{prodAsset[item].title}</td>
                                  <td className="with_content withpadding content_disabled">
-                                    <div className="disabled">{defValue}</div>
+                                    <div className="disabled one_line">{defValue}</div>
                                     <div className="ghost" />
                                  </td>
 
