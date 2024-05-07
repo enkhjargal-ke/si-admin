@@ -15,7 +15,7 @@ import CategoryAction from './CategoryAction';
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
 import { permissionKey } from 'components/PermissionWrapper'
 
-export const fecthBodyCategory = {
+const fecthBodyCategory = {
    mainUrl: window.urls.product,
    url: 'category/search',
    method: 'post',

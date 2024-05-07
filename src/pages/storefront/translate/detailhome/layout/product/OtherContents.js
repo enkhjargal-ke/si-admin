@@ -93,7 +93,7 @@ const OtherContents = ({ translateid, assets = {}, values }) => {
             url: `${translateid}/${search.id}/translation`,
          }),
       // onSuccess: (resdata) => {
-      //    console.log(resdata, '-------->resdata');
+      //    console.log(resdata, '-------->resdata cat');
       //    // setReset(resdata);
       // },
       onSettled: () => setAutoLoading(false),
