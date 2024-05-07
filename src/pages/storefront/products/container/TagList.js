@@ -4,7 +4,7 @@ import {  SelectInput } from 'components/custom';
 import Label from '../component/Label';
 import { useController } from 'react-hook-form';
 
-const taglist = Object.freeze([
+export const taglist = Object.freeze([
    { value: 'sale', label: 'sale' },
    { value: 'deal', label: 'deal' },
    { value: 'new', label: 'new' },

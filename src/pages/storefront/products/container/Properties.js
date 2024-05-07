@@ -113,6 +113,7 @@ const Properties = ({ product, setValue }) => {
             title="Бүтээгдэхүүний үзүүлэлтүүд"
             width={600}
             open={select.isOpen}
+            hideOverlay
             onCancel={() => setSelect((prev) => ({ ...prev, isOpen: false }))}
          >
             {select.type === 'delete' ? (

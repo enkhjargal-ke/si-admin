@@ -3,13 +3,13 @@ import * as Dialog from '@radix-ui/react-dialog';
 import styled, { keyframes } from 'styled-components';
 
 // maskClosable
-const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, width = 500, drawer = false, depth = 0 }) => {
+const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, width = 500, drawer = false, depth = 0, hideOverlay }) => {
    return (
       //modal false ued select uud zugeer
 
       <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
-            <DialogOverlay depth={depth} />
+            {!hideOverlay && <DialogOverlay depth={depth} />}
             <DialogContent padding={padding} width={width} asChild drawer={drawer ? drawer.toString() : null} depth={depth}>
                {/* data-radix-focus-guard */}
                <div>
