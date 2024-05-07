@@ -89,6 +89,7 @@ const Inventory = (props) => {
                      />
                   )
                }
+               hideHead
                isLoading={isLoading}
                setSearch={(val) => (setSearch(val), setPagination((prev) => ({ ...prev, pageIndex: 0 })))}
                searchValue={search}

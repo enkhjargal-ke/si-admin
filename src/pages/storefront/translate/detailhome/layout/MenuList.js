@@ -19,7 +19,7 @@ const MenuList = ({ menuData, isLoading }) => {
          ) : (
             menuData?.data?.map((item, ind) => {
                return (
-                  <div onClick={()=>navAction(item.id)} key={ind} className={`listitem ${search.id===item.id?`active`:``}`}>
+                  <div onClick={()=>navAction(item.id)} key={ind} className={`listitem one_line ${search.id===item.id?`active`:``}`}>
                      {item.name}
                   </div>
                );
@@ -40,7 +40,7 @@ const Container = styled.div`
    padding: 20px 0px;
    .listitem {
       padding: 10px 16px;
-      font-size: ${(props) => props.theme.fs3};
+      font-size: ${(props) => props.theme.fs2};
       font-weight: ${(props) => props.theme.fontSemiBold};
       cursor: pointer;
       margin-bottom: 7px;

@@ -26,8 +26,8 @@ const Detailpage = () => {
 
    function settle(resdata, formatteddata) {
       const addition = { isLoading: isLoading, translateid: translateid };
-      if (resdata.at(0) && !search.id) {
-         setSearch({ ...search, id: formatteddata.at(0)?.id });
+      if (resdata?.at(0) && !search.id) {
+         setSearch({ ...search, id: formatteddata?.at(0)?.id });
       }
       setMenuData({ ...addition, data: formatteddata });
    }
@@ -62,7 +62,7 @@ export default Detailpage;
 const Container = styled.div`
    .body_section {
       display: grid;
-      grid-template-columns: ${(props) => props.theme.leftMenuWidth}px 1fr;
+      grid-template-columns: ${(props) => props.theme.leftMenuWidth - 20}px 1fr;
       height: calc(100dvh - 3.5rem);
       overflow-y: auto;
       position: relative;

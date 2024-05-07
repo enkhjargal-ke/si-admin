@@ -22,7 +22,9 @@ import CollectionContent from './detailhome/layout/CollectionContent'
 import FormContent from './detailhome/layout/FormContent'
 import ProductContent from './detailhome/layout/ProductContent'
 import OtherContents from './detailhome/layout/product/OtherContents'
-import { fecthBodyCategory } from '../products/category'
+import { getDefaultLang } from 'utils/request'
+
+// import { fecthBodyCategory } from '../products/category'
 
 export const localRoutes = {
    [qKey.product]: {
@@ -103,11 +105,14 @@ export const localRoutes = {
       },
       afterSuccess: (resdata, settle) => {
          settle(
-            resdata?.data,
-            resdata?.data?.map((item) => ({ id: item?._id, name: item._source?.name }))
+            resdata?.map((item) => ({ ...item, _source: { ...item._source, name: item._source?.translations?.[getDefaultLang()]?.name } })),
+            resdata?.map((item) => ({ id: item?._id, name: item._source?.translations?.[getDefaultLang()]?.name }))
          )
       },
-      fetchBody: fecthBodyCategory,
+      fetchBody: {
+         mainUrl: window.urls.product,
+         url: 'category/dictionary',
+      },
    },
 
    [qKey.discount]: {
