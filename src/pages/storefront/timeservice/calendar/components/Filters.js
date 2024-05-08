@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 
-const Filters = ({ setFilter, filter, setBookingLimitType }) => {
+const Filters = ({ setFilter, filter, setBookingLimitType, ...props }) => {
    const [service, setService] = useState();
    const [custFilter, setCustFilter] = useState(filter);
    const [accordionValue, setAccordion] = useState(['value-0', 'value-1', 'value-2']);
@@ -61,91 +61,86 @@ const Filters = ({ setFilter, filter, setBookingLimitType }) => {
    });
 
    return (
-      <StyledServices>
-         <Accordion
-            className="services"
-            padding="10px"
-            value={accordionValue}
-            onValueChange={(items) => setAccordion(items)}
-            type="multiple"
-            opions={[
-               {
-                  title: 'Үйлчилгээнүүд',
-                  content: (
-                     <div className="handle_container">
-                        {data?.map((item, ind) => {
-                           return (
-                              <div key={ind} className="items">
-                                 <Checkbox
-                                    label={item._source.name}
-                                    checked={service?.id?.includes(item._id)}
-                                    onChange={() => {
-                                       handleFilter('service_id', [item._id]);
-                                    }}
-                                 />
-                              </div>
-                           );
-                        })}
-                     </div>
-                  ),
-               },
-               {
-                  title: 'Салбарууд',
-                  content: (
-                     <div className="handle_container">
-                        {service?.branches?.map((item, ind) => {
-                           return (
+      <Accordion
+         className={props.className}
+         padding="0px"
+         value={accordionValue}
+         onValueChange={(items) => setAccordion(items)}
+         type="multiple"
+         opions={[
+            {
+               title: 'Үйлчилгээнүүд',
+               content: (
+                  <Content>
+                     {data?.map((item, ind) => {
+                        return (
+                           <div key={ind} className="items">
+                              <Checkbox
+                                 label={item._source.name}
+                                 checked={service?.id?.includes(item._id)}
+                                 onChange={() => {
+                                    handleFilter('service_id', [item._id]);
+                                 }}
+                              />
+                           </div>
+                        );
+                     })}
+                  </Content>
+               ),
+            },
+            {
+               title: 'Салбарууд',
+               content: (
+                  <Content>
+                     {service?.branches?.map((item, ind) => {
+                        return (
+                           <div key={ind} className="items">
+                              <Checkbox
+                                 label={item.name}
+                                 checked={custFilter?.branch_id?.includes(item.id)}
+                                 onChange={() => {
+                                    handleFilter('branch_id', item.id);
+                                 }}
+                              />
+                           </div>
+                        );
+                     })}
+                  </Content>
+               ),
+            },
+            {
+               title: 'Өрөөнүүд',
+               content: (
+                  <Content>
+                     {service?.rooms?.map((item, ind) => {
+                        return (
+                           item.branch === custFilter?.branch_id && (
                               <div key={ind} className="items">
                                  <Checkbox
                                     label={item.name}
-                                    checked={custFilter?.branch_id?.includes(item.id)}
+                                    checked={custFilter?.room_id?.includes(item.id)}
                                     onChange={() => {
-                                       handleFilter('branch_id', item.id);
+                                       handleFilter('room_id', item.id);
                                     }}
                                  />
                               </div>
-                           );
-                        })}
-                     </div>
-                  ),
-               },
-               {
-                  title: 'Өрөөнүүд',
-                  content: (
-                     <div className="handle_container">
-                        {service?.rooms?.map((item, ind) => {
-                           return (
-                              item.branch === custFilter?.branch_id && (
-                                 <div key={ind} className="items">
-                                    <Checkbox
-                                       label={item.name}
-                                       checked={custFilter?.room_id?.includes(item.id)}
-                                       onChange={() => {
-                                          handleFilter('room_id', item.id);
-                                       }}
-                                    />
-                                 </div>
-                              )
-                           );
-                        })}
-                     </div>
-                  ),
-               },
-            ]}
-            withBorder
-         />
-      </StyledServices>
+                           )
+                        );
+                     })}
+                  </Content>
+               ),
+            },
+         ]}
+         withBorder
+      />
    );
 };
 
 export default Filters;
-const StyledServices = styled.div`
-   .services {
-      padding: 0;
-      .handle_container {
-         display: flex;
-         flex-direction: column;
-         gap: 10px;
-      }
-   }
+const Content = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   padding: 10px;
+   background: ${(props) => props.theme.boxBackground};
 `;

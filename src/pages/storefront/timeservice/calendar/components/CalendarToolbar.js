@@ -5,7 +5,7 @@ import { Button, SelectInput } from 'components/custom';
 const CalendarToolbar = ({ label, view, views, onNavigate, setOptions }) => {
    return (
       <StyledToolbar>
-         <div className="left-side">
+         <div className="left-tb">
             <Button onClick={() => onNavigate('TODAY')}>Өнөөдөр</Button>
             <div className="items">
                <Button onClick={() => onNavigate('PREV')} className="clear-item">
@@ -18,7 +18,7 @@ const CalendarToolbar = ({ label, view, views, onNavigate, setOptions }) => {
          </div>
 
          <h2 className="date">{label}</h2>
-         <div className="right-side">
+         <div className="right-tb">
             <SelectInput
                value={view}
                onChange={(value) => setOptions((prev) => ({ ...prev, view: value }))}
@@ -38,7 +38,7 @@ const StyledToolbar = styled.div`
    align-items: center;
    justify-content: space-between;
 
-   .left-side {
+   .left-tb {
       display: flex;
       gap: 10px;
       .items {
@@ -52,7 +52,7 @@ const StyledToolbar = styled.div`
    .date {
       font-size: ${(props) => props.theme.fs4};
    }
-   .right-side {
+   .right-tb {
       min-width: 150px;
       .select-input {
          margin-bottom: 0;
