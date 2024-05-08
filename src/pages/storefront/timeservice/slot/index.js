@@ -260,27 +260,7 @@ const columnDef = [
       ),
    },
 ];
-const Actionstyle = styled.div`
-   display: flex;
-   width: 100%;
-   align-items: center;
-   justify-content: center;
-   gap: 6.5px;
-   .action {
-      cursor: pointer;
-      svg {
-         transition: all 0.2s ease;
-         color: ${(props) => props.theme.lightTextColor};
-         font-size: 16px;
-      }
-      &:hover {
-         svg {
-            transform: scale(1.4);
-            color: ${(props) => props.theme.mainColor};
-         }
-      }
-   }
-`;
+
 
 const StyledContainer = styled.div`
    .body-wrapper {
