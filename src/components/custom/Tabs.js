@@ -7,7 +7,7 @@ const Tabs = ({ items, activeKey, onChange, className, fill }) => {
    const [activeBorder, setActiveBorder] = useState({ width: 0, offsetleft: 0 });
    return (
       <StyledTabs className={className} fill={fill ? 'true' : null}>
-         {items.map((item, index) => {
+         {items?.map((item, index) => {
             return <Tabitems currentTab={activeKey} items={item} key={index} onChange={onChange} setActiveBorder={setActiveBorder} />;
          })}
          <ActiveBorder {...activeBorder} fill={fill ? 'true' : null} className="active_line" />
@@ -43,6 +43,7 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) => {
             {/* {items.label} */}
             {items.icon}
             {items.label}
+            {/* <div className='one_line'>{items.label}</div> */}
             <Ripple />
          </div>
       </button>
@@ -55,6 +56,8 @@ const StyledTabs = styled.div`
    gap: ${(props) => (props.fill ? `0px` : `30px`)};
    margin-bottom: ${(props) => (props.fill ? `0px` : `20px`)};
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+   max-width:100%;
+   overflow-x:auto;
    .tab_item {
       all: unset;
       cursor: pointer;
@@ -74,6 +77,8 @@ const StyledTabs = styled.div`
          display: flex;
          align-items: center;
          gap: 10px;
+         
+         white-space: nowrap;
          svg {
             font-size: 18px;
          }

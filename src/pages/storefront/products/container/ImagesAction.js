@@ -1,48 +1,48 @@
-import React, { useEffect, useRef, useState } from 'react';
-import MediaInp from 'pages/storefront/content/components/MediaInp';
-import styled, { keyframes } from 'styled-components';
+import React, { useEffect, useRef, useState } from 'react'
+import MediaInp from 'pages/storefront/content/components/MediaInp'
+import styled, { keyframes } from 'styled-components'
 
 const ImagesAction = ({ state, setValue, onChange, errors }) => {
-   const mainRef = useRef();
-   const [active, setActive] = useState({ id: null, url: '' });
+   const mainRef = useRef()
+   const [active, setActive] = useState({ id: null, url: '' })
 
    const dragEnd = (_, images) => {
       if (images?.find((item) => item === '__')) {
-         const finalDrop = images.map((item, index) => (index === images.findIndex((item) => item === '__') ? active.url : item));
-         setValue('images', finalDrop);
+         const finalDrop = images?.map((item, index) => (index === images.findIndex((item) => item === '__') ? active.url : item))
+         setValue('images', finalDrop)
       }
-      setActive({ url: null });
-      return;
-   };
+      setActive({ url: null })
+      return
+   }
 
    const dragStart = (event, url) => {
-      const { target } = event;
-      setActive({ id: target.id, url: url });
-   };
+      const { target } = event
+      setActive({ id: target.id, url: url })
+   }
 
    const MainEnter = (e, images) => {
-      e.preventDefault();
+      e.preventDefault()
       if (!e.target.id) {
-         return;
+         return
       }
-      const filtered = images.filter((item) => item !== `__`).filter((item) => item !== active.url);
-      const mapped = filtered.toSpliced(e.target.id - 1, 0, '__');
-      setValue('images', mapped);
+      const filtered = images.filter((item) => item !== `__`).filter((item) => item !== active.url)
+      const mapped = filtered.toSpliced(e.target.id - 1, 0, '__')
+      setValue('images', mapped)
 
-      return;
-   };
+      return
+   }
 
    const onDrop = (_, images) => {
-      const finalDrop = images.map((item, index) => (index === images.findIndex((item) => item === '__') ? active.url : item));
-      setActive({ url: '' });
-      setValue('images', finalDrop);
-   };
+      const finalDrop = images?.map((item, index) => (index === images.findIndex((item) => item === '__') ? active.url : item))
+      setActive({ url: '' })
+      setValue('images', finalDrop)
+   }
 
    useEffect(() => {
       if (errors?.image) {
-         mainRef.current.scrollIntoView();
+         mainRef.current.scrollIntoView()
       }
-   }, [errors?.image]);
+   }, [errors?.image])
 
    return (
       <StyledImages className="wrappers">
@@ -58,16 +58,16 @@ const ImagesAction = ({ state, setValue, onChange, errors }) => {
             />
          </div>
 
-         {state.images.map((item, ind) => {
+         {state?.images?.map((item, ind) => {
             return (
                <DraggableImage
                   key={ind}
                   id={ind + 1}
                   draggable={true}
-                  onDragEnter={(e) => MainEnter(e, state.images)}
+                  onDragEnter={(e) => MainEnter(e, state?.images)}
                   onDragStart={(e) => dragStart(e, item)}
-                  onDrop={(e) => onDrop(e, state.images)}
-                  onDragEnd={(e) => dragEnd(e, state.images)}
+                  onDrop={(e) => onDrop(e, state?.images)}
+                  onDragEnd={(e) => dragEnd(e, state?.images)}
                   onDragOver={(e) => e.preventDefault()}
                >
                   {item === '__' ? (
@@ -86,29 +86,29 @@ const ImagesAction = ({ state, setValue, onChange, errors }) => {
                            if (!data) {
                               onChange(
                                  'images',
-                                 state.images.filter((el) => el !== value)
-                              );
-                              return;
+                                 state?.images.filter((el) => el !== value)
+                              )
+                              return
                            }
-                           if (!state.images?.find((item) => item === data?.url)) {
+                           if (!state?.images?.find((item) => item === data?.url)) {
                               onChange(
                                  'images',
-                                 state.images.map((el) => (el !== value ? el : data?.url))
-                              );
+                                 state?.images?.map((el) => (el !== value ? el : data?.url))
+                              )
                            }
                         }}
                         value={{ url: item }}
                      />
                   )}
                </DraggableImage>
-            );
+            )
          })}
          <MediaInp
             width="100%"
             register={{ name: 'images' }}
             onChange={(name, data) => {
-               if (!state.images?.find((item) => item === data?.url)) {
-                  onChange(name, [...state.images, data?.url]);
+               if (!state?.images?.find((item) => item === data?.url)) {
+                  onChange(name, [...(state.images ?? []), data?.url])
                }
             }}
             value={null}
@@ -116,10 +116,10 @@ const ImagesAction = ({ state, setValue, onChange, errors }) => {
             aspectRatio="1 / 1"
          />
       </StyledImages>
-   );
-};
+   )
+}
 
-export default ImagesAction;
+export default ImagesAction
 
 const StyledImages = styled.div`
    transition: all 0.3s ease;
@@ -132,11 +132,11 @@ const StyledImages = styled.div`
       grid-column: 1 / 3;
       grid-row: 1 / 3;
    }
-`;
+`
 const animate = keyframes`
    from { border:2px dashed ${(props) => props.theme.mainColor}; }
    to { border:2px dashed transparent; }
-`;
+`
 
 const DraggableImage = styled.div`
    position: relative;
@@ -164,4 +164,4 @@ const DraggableImage = styled.div`
          border-radius: ${(props) => props.theme.halfBorderRadius};
       }
    }
-`;
+`

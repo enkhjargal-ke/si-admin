@@ -9,7 +9,7 @@ import RichText from 'pages/storefront/content/components/RichText'
 import MediaIndex from 'siro-media-library'
 // import { TextInput } from 'components/custom'
 
-const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => {
+const TranslateInput = ({ Content, mutateLoading, rowSaveAction, type, ...props }) => {
    const boxref = useRef()
    const [active, setActive] = useState(false)
    useClickInside(boxref, (e) => setActive(e))
@@ -18,8 +18,8 @@ const TranslateInput = ({ Content, mutateLoading, rowSaveAction, ...props }) => 
       <Container
          ref={boxref}
          active={active ? active?.toString() : ''}
-         value={props.value === '' || props.value === 'null' || !props.value ? '' : props.value?.slice(0, 60)}
-         pholder={props.pholder}
+         value={type === 'richtext' ? undefined : props.value === '' || props.value === 'null' || !props.value ? '' : props.value?.slice(0, 60)}
+         pholder={type === 'richtext' ? undefined : props.pholder}
       >
          {mutateLoading && active && <Loading load={true} inside />}
          <Content active={active} {...props} />
@@ -220,24 +220,35 @@ const StyledImage = styled.div`
 // const StyledMedia = styled.div``;
 
 export const RichTextEditor = ({ active, value, onChange }) => {
-   if (!active) {
-      return <StyledPlaceValue />
-   }
+   // if (!active) {
+   //    return <StyledPlaceValue />
+   // }
 
    return (
-      <StyledRichText>
-         <RichText
-            setChange={(_, value) => onChange(value)}
-            value={value}
-            width="200px"
-            // className="custom_richtext"
-            labelClassName="custom_l"
-         />
-      </StyledRichText>
+      <>
+         {active ? (
+            <RichText
+               setChange={(_, value) => onChange(value)}
+               value={value}
+               width="200px"
+               // className="custom_richtext"
+               labelClassName="custom_l"
+            />
+         ) : (
+            <StyledFormat
+               className="section_item"
+               dangerouslySetInnerHTML={{
+                  __html: value ?? '',
+               }}
+            />
+         )}
+      </>
    )
 }
 
-const StyledRichText = styled.div``
+const StyledFormat = styled.div`
+   padding: 18px;
+`
 
 const StyledPlaceValue = styled.div`
    width: 100%;

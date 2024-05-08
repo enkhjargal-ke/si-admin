@@ -8,7 +8,7 @@ import { PiEyeLight } from 'react-icons/pi';
 
 const List = ({ setSelect, formData, isSuccess }) => {
    const { typeid } = useParams();
-   const [pagination, setPagination] = useState({ pageSize: 8, pageIndex: 0 });
+   const [pagination, setPagination] = useState({ pageSize: 10, pageIndex: 0 });
    const [columns, setColumns] = useState([]);
 
    useEffect(() => {

@@ -40,7 +40,7 @@ const CollectionData = ({ setCTActive }) => {
    const [fetchBody, setFetchBody] = useState(initial);
 
    const [search, setSearch] = useState({ value: '', isActive: false });
-   const [pagination, setPagination] = useState({ pageSize: 8, pageIndex: 0 });
+   const [pagination, setPagination] = useState({ pageSize: 10, pageIndex: 0 });
    const [sort, setSort] = useState([initialSort]);
 
    const [columns, setColumns] = useState([]);
