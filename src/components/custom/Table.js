@@ -27,7 +27,7 @@ import PermissionWrapper from 'components/PermissionWrapper'
 //    action?: (type: TActionTypes, data: TData) => void
 // }
 
-const defaultsize = 8
+const defaultsize = 10
 
 const TableComponent = ({ columns = [], data = [], loading, action, headAction, additionalBtn, hideTh, isScroll, ...props }) => {
    const defaultData = useMemo(() => [], [])

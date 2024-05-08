@@ -10,10 +10,8 @@ import { qKey } from 'utils/config/queryKeys';
 import request, { useReFetch } from 'utils/request';
 import { getDayName } from '../workschedule';
 import Filters from '../calendar/components/Filters';
-import { WrapperBox } from 'utils/elements/Styles';
-import { MdEdit } from 'react-icons/md';
-import Edit from './Edit';
-const defaultpag = { pageSize: 8, pageIndex: 0 };
+
+const defaultpag = { pageSize: 10, pageIndex: 0 };
 
 const index = (props) => {
    const navigate = useNavigate();

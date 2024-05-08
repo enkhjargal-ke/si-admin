@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { qKey } from 'utils/config/queryKeys';
 import { Table } from 'components/custom';
 
-const defaultpag = { pageSize: 8, pageIndex: 0 };
+const defaultpag = { pageSize: 10, pageIndex: 0 };
 const UserList = () => {
    const [pagination, setPagination] = useState(defaultpag);
 

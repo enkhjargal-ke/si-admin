@@ -12,7 +12,7 @@ import { initialAction } from 'utils/config/enums';
 import { permissionKey } from 'components/PermissionWrapper'
 
 
-const defaultpag = { pageSize: 8, pageIndex: 0 };
+const defaultpag = { pageSize: 10, pageIndex: 0 };
 
 const Brand = (props) => {
    const [pagination, setPagination] = useState(defaultpag);

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import EmptyState from 'components/EmptyState'
@@ -9,25 +9,24 @@ import { qKey } from 'utils/config/queryKeys'
 import Header from 'components/layouts/Header'
 import { CommaPrice } from 'utils/CellRenders'
 import { FaEye } from 'react-icons/fa'
-import { Button, Table, TagActive, SelectInput, DatePicker, Label } from 'components/custom'
+import { Button, Table, TagActive, DatePicker, Label, Tabs, Dialog } from 'components/custom'
 // import { DebouncedInput } from 'components/custom/Table';
 import { StyledPrice } from '../products'
 import styled from 'styled-components'
 import { LuListFilter } from 'react-icons/lu'
-import { DialogHeader } from 'components/custom/Dialog'
-import { AiOutlineClose } from 'react-icons/ai'
 import { RiFileExcel2Line } from 'react-icons/ri'
 // import fs from "fs"
 
-const defaultpag = { pageSize: 8, pageIndex: 0 }
+const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 const OrderIndex = (props) => {
+   const [isOpen, setIsOpen] = useState(false)
+
+   const [current, setCurrent] = useState('')
    const [download, setDownload] = useState(false)
    const [pagination, setPagination] = useState(defaultpag)
    const navigate = useNavigate()
-   const selectRef = useRef()
    const [search, setSearch, removeParam] = useCustomSearchParams({})
-   const [filterShow, setFilterShow] = useState(false)
 
    const { data: StatusData = [], isLoading: statusLoading } = useQuery({
       queryKey: [qKey.orderstatus],
@@ -80,122 +79,110 @@ const OrderIndex = (props) => {
       navigate(rowData.id)
    }
 
-   return (
-      <StyledOrder active={filterShow ? `true` : ``}>
-         <div className="right">
-            <Header headerAsset={props?.headerAsset} title={props.name} />
-            {Object.keys(search)?.length === 0 && data?.data?.length === 0 && !isLoading && !statusLoading ? (
-               <EmptyState title="Захиалга байхгүй байна" />
-            ) : (
-               <Table
-                  isScroll
-                  action={tableAction}
-                  additionalBtn={(rowdata) => {
-                     return (
-                        <div onClick={() => tableAction(true, 'to_web', rowdata?.data)} className="action">
-                           <FaEye />
-                        </div>
-                     )
-                  }}
-                  hideAction
-                  headAction={
-                     <StyledHeadButtons>
-                        <Button
-                           disabled={!!data && data.data?.length === 0}
-                           loading={excelLoading}
-                           onClick={() => setDownload(true)}
-                           sizes="sm"
-                           variant="secondary"
-                           fullradius
-                           icon={<RiFileExcel2Line />}
-                        >
-                           Татах
-                        </Button>
-                        <Button onClick={() => setFilterShow((prev) => !prev)} sizes="sm" variant="secondary" fullradius icon={<LuListFilter />}>
-                           Шүүх
-                           {Object.keys(search)?.length === 0 ? null : <StyledCount className="count">{Object.keys(search)?.length}</StyledCount>}
-                        </Button>
-                     </StyledHeadButtons>
-                  }
-                  loading={isLoading || statusLoading}
-                  columns={[
-                     {
-                        header: 'Төлөв',
-                        accessorKey: 'status',
-                        cell: ({ getValue }) => {
-                           return <TagActive>{StatusData.find((item) => item.status_key === getValue())?.status_name ?? 'Алдаатай!'}</TagActive>
-                        },
-                     },
-                     ...columnDef,
-                  ]}
-                  data={data?.data ?? []}
-                  manualPagination
-                  pagination={pagination}
-                  setPagination={setPagination}
-               />
-            )}
-         </div>
-         <StyledFilter active={filterShow ? `true` : ``}>
-            <DialogHeader>
-               <div className="dialog_title">Захиалга шүүх</div>
-               <button onClick={() => setFilterShow(false)} className="IconButton">
-                  <AiOutlineClose />
-               </button>
-            </DialogHeader>
-            <div className="filter_body">
-               <SelectInput
-                  // isSearchable={false}
-                  value={search.status ?? false}
-                  onChange={(value) => (value === null ? removeParam('status') : setSearch({ ...search, ['status']: value }))}
-                  options={StatusData}
-                  selectValue="status_key"
-                  // isClearable={false}
-                  selectLabel="status_name"
-                  label="Төлөв"
-                  ref={selectRef}
-               />
+   useEffect(() => {
+      setCurrent(search.status)
+   }, [])
 
-               <div className="date_filter">
-                  <Label label="Захиалга үүсгэсэн огноогоор шүүх" />
-                  <div className="date_inputs">
-                     <DatePicker
-                        value={search?.[`dt_created_at:btwn[0]`]}
-                        onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[0]') : setSearch({ ...search, ['dt_created_at:btwn[0]']: value }))}
-                        label="Эхлэх огноо"
-                     />
-                     <DatePicker
-                        value={search?.[`dt_created_at:btwn[1]`]}
-                        onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[1]') : setSearch({ ...search, ['dt_created_at:btwn[1]']: value }))}
-                        label="Дуусах огноо"
-                     />
+   // console.log(StatusData, '--------->')
+
+   return (
+      <>
+         <Header headerAsset={props?.headerAsset} title={props.name} />
+
+         <Tabs
+            items={[{ label: 'Бүгд', key: '' }, ...StatusData.map((item) => ({ label: item.status_name, key: item.status_key }))]}
+            activeKey={current}
+            onChange={(e) => {
+               setCurrent(e)
+               if (e === '') {
+                  delete search?.status
+                  setSearch(search)
+                  return
+               }
+               setSearch({ ...search, status: e })
+            }}
+         />
+
+         {Object.keys(search)?.length === 0 && data?.data?.length === 0 && !isLoading && !statusLoading ? (
+            <EmptyState title="Захиалга байхгүй байна" />
+         ) : (
+            <Table
+               isScroll
+               action={tableAction}
+               additionalBtn={(rowdata) => {
+                  return (
+                     <div onClick={() => tableAction(true, 'to_web', rowdata?.data)} className="action">
+                        <FaEye />
+                     </div>
+                  )
+               }}
+               hideSearch
+               hideAction
+               headAction={
+                  <StyledHeadButtons>
+                     <Button
+                        disabled={!!data && data.data?.length === 0}
+                        loading={excelLoading}
+                        onClick={() => setDownload(true)}
+                        sizes="sm"
+                        variant="secondary"
+                        fullradius
+                        icon={<RiFileExcel2Line />}
+                     >
+                        Татах
+                     </Button>
+                     <Button onClick={() => setIsOpen((prev) => !prev)} sizes="sm" variant="secondary" fullradius icon={<LuListFilter />}>
+                        Шүүх
+                        {Object.keys(search)?.length === 0 ? null : <StyledCount className="count">{Object.keys(search)?.length}</StyledCount>}
+                     </Button>
+                  </StyledHeadButtons>
+               }
+               loading={isLoading || statusLoading}
+               columns={[
+                  {
+                     header: 'Төлөв',
+                     accessorKey: 'status',
+                     cell: ({ getValue }) => {
+                        return <TagActive>{StatusData.find((item) => item.status_key === getValue())?.status_name ?? 'Алдаатай!'}</TagActive>
+                     },
+                  },
+                  ...columnDef,
+               ]}
+               data={data?.data ?? []}
+               manualPagination
+               pagination={pagination}
+               setPagination={setPagination}
+            />
+         )}
+
+         <Dialog drawer title="Захиалга шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
+            <StyledFilter>
+               <div className="filter_body">
+                  <div className="date_filter">
+                     <Label label="Захиалга үүсгэсэн огноогоор шүүх" />
+                     <div className="date_inputs">
+                        <DatePicker
+                           value={search?.[`dt_created_at:btwn[0]`]}
+                           onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[0]') : setSearch({ ...search, ['dt_created_at:btwn[0]']: value }))}
+                           label="Эхлэх огноо"
+                        />
+                        <DatePicker
+                           value={search?.[`dt_created_at:btwn[1]`]}
+                           onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[1]') : setSearch({ ...search, ['dt_created_at:btwn[1]']: value }))}
+                           label="Дуусах огноо"
+                        />
+                     </div>
                   </div>
                </div>
-
-               {/* <DebouncedInput
-                     value={search.user_phone}
-                     onChange={(value) => setSearch((prev) => ({ ...prev, ['user_phone:contains']: value }))}
-                     label="Утасны дугаараар"
-                     type="number"
-                     placeholder="99801406"
-                     width={"100%"}
-                     sizes="md"
-                     radiusfull={false}
-                  /> */}
-            </div>
-            <div className={`footer ${Object.keys(search)?.length > 0 ? `footer_active` : ``}`}>
-               <Button
-                  disabled={Object.keys(search)?.length === 0}
-                  onClick={() => (selectRef.current.clearValue(), setSearch({}), setTimeout(() => setFilterShow(false), 500))}
-                  variant="default"
-                  fullradius
-                  sizes="sm"
-               >
-                  Цэвэрлэх
-               </Button>
-               {Object.keys(search)?.length} - шүүлт хийгдсэн
-            </div>
-         </StyledFilter>
-      </StyledOrder>
+               <div className={`footer ${Object.keys(search)?.length > 0 ? `footer_active` : ``}`}>
+                  <Button disabled={Object.keys(search)?.length === 0} onClick={() => (setSearch({}), setIsOpen(false))} variant="default" fullradius sizes="sm">
+                     Цэвэрлэх
+                  </Button>
+                  {Object.keys(search)?.length} - шүүлт хийгдсэн
+               </div>
+            </StyledFilter>
+         </Dialog>
+      </>
    )
 }
 
@@ -210,27 +197,9 @@ const StyledCount = styled.div`
    color: ${(props) => props.theme.dangerColor};
    font-weight: ${(props) => props.theme.fontSemiBold};
 `
-const StyledOrder = styled.div`
-   display: grid;
-   grid-template-columns: 1fr ${({ active }) => (active ? `440px` : `0px`)};
-   transition: all 250ms ease;
-   .right {
-      transition: all 250ms ease;
-   }
-`
 
 const StyledFilter = styled.div`
-   width: 440px;
    height: 100dvh;
-   // overflow: hidden;
-   position: sticky;
-   z-index: 3;
-   top: 0;
-   right: 0;
-   background-color: ${(props) => props.theme.boxBackground};
-   transform: translateX(${({ active }) => (active ? `0px` : `calc(56px + 440px)`)});
-   transition: all 250ms ease-out;
-   box-shadow: 0 3px 24px 0 rgba(22, 45, 61, 0.18), 0 8px 8px 0 rgba(22, 45, 61, 0.12);
    .filter_body {
       height: calc(100dvh - 47px - 47px);
       overflow-y: auto;

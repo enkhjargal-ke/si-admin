@@ -11,7 +11,7 @@ import Filters from '../calendar/components/Filters';
 import { MdEdit } from 'react-icons/md';
 moment.locale('mn');
 
-const defaultpag = { pageSize: 8, pageIndex: 0 };
+const defaultpag = { pageSize: 10, pageIndex: 0 };
 
 const index = (props) => {
    const [pagination, setPagination] = useState(defaultpag);

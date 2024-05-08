@@ -10,7 +10,7 @@ import { initialAction } from 'utils/config/enums'
 import { StyledPrice } from '..'
 import { permissionKey } from 'components/PermissionWrapper'
 
-const defaultpag = { pageSize: 8, pageIndex: 0 }
+const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 const Discount = (props) => {
    const [pagination, setPagination] = useState(defaultpag)

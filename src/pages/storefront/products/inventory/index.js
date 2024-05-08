@@ -12,7 +12,7 @@ import Action from './Action'
 import { permissionKey } from 'components/PermissionWrapper'
 // import UseBardAi from 'components/UseBardAi';
 
-const defaultpag = { pageSize: 8, pageIndex: 0 }
+const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 const inventoryFetchBody = {
    fullResponse: true,

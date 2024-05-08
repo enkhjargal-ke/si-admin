@@ -23,8 +23,7 @@ const Brands = ({ setValue, product }) => {
             {isLoading ? (
                <Skeleton range={3} styles="margin-bottom:10px;" />
             ) : (
-               data
-                  ?.map((item) => ({ ...item?._source, id: item?._id }))
+               data?.map((item) => ({ ...item?._source, id: item?._id }))
                   ?.map((item, index) => {
                      return (
                         <div key={index} className="brand_item">

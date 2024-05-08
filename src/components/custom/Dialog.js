@@ -1,16 +1,16 @@
-import React from 'react';
-import * as Dialog from '@radix-ui/react-dialog';
-import styled, { keyframes } from 'styled-components';
+import React from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
+import styled, { keyframes } from 'styled-components'
 
 // maskClosable
-const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, width = 500, drawer = false, depth = 0, hideOverlay }) => {
+const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, width = 500, drawer = false, depth = 0, hideOverlay, drawerplace = 'right' }) => {
    return (
       //modal false ued select uud zugeer
 
       <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
             {!hideOverlay && <DialogOverlay depth={depth} />}
-            <DialogContent padding={padding} width={width} asChild drawer={drawer ? drawer.toString() : null} depth={depth}>
+            <DialogContent padding={padding} width={width} asChild drawer={drawer ? drawer.toString() : null} depth={depth} drawerplace={drawerplace}>
                {/* data-radix-focus-guard */}
                <div>
                   <DialogHeader>
@@ -33,39 +33,48 @@ const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, w
             </DialogContent>
          </Dialog.Portal>
       </Dialog.Root>
-   );
-};
+   )
+}
 
-export default DialogCustom;
+export default DialogCustom
 
 const contentShow = keyframes`
     0% { opacity: 0; transform: translate(-50%, -50%) scale(1.035); }
     100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-`;
+`
 
 const contentShow2 = keyframes`
     0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     100% { opacity: 0; transform: translate(-50%, -50%) scale(1.020); }
-`;
+`
 
 const drawerOpen = keyframes`
     0% { opacity: 0; transform: translateX(100%);}
     100% { opacity: 1;  transform: translateX(0%);}
-`;
+`
+
+const drawerOpenFromLeft = keyframes`
+    0% { opacity: 0; transform: translateX(-100%);}
+    100% { opacity: 1;  transform: translateX(0%);}
+`
+const drawerCloseLeft = keyframes`
+    0% { opacity: 0; transform: translateX(0%);}
+    100% { opacity: 1;  transform: translateX(-100%);}
+`
 
 const drawerClose = keyframes`
     0% { opacity: 1; transform: translateX(0%); }
     100% { opacity: 0; transform: translateX(100%); }
-`;
+`
 
-const zIndex = 1001;
+const zIndex = 1001
 
 const DialogOverlay = styled(Dialog.Overlay)`
    background-color: ${(props) => props.theme.maskBackground};
    position: fixed;
    z-index: ${(props) => zIndex + props.depth};
    inset: 0;
-`;
+`
 
 const DialogContent = styled(Dialog.Content)`
    background-color: ${(props) => props.theme.boxBackground};
@@ -76,7 +85,8 @@ const DialogContent = styled(Dialog.Content)`
       props.drawer
          ? `
       top: 0;
-      right: 0;
+      ${props.drawerplace === 'right' ? `right: 0;` : `left: 0;`}
+      
       height:100dvh;
       max-height:100dvh;
       .body_content {
@@ -102,10 +112,10 @@ const DialogContent = styled(Dialog.Content)`
    z-index: ${(props) => zIndex + 1 + props.depth};
    width: ${(props) => `${props.width}px`};
    &[data-state='open'] {
-      animation: ${(props) => (props.drawer ? drawerOpen : contentShow)} 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${(props) => (props.drawer ? (props.drawerplace === 'right' ? drawerOpen : drawerOpenFromLeft) : contentShow)} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
    &[data-state='closed'] {
-      animation: ${(props) => (props.drawer ? drawerClose : contentShow2)} 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ${(props) => (props.drawer ? (props.drawerplace === 'right' ? drawerClose : drawerCloseLeft) : contentShow2)} 500ms cubic-bezier(0.16, 1, 0.3, 1);
    }
 
    &:focus {
@@ -116,10 +126,10 @@ const DialogContent = styled(Dialog.Content)`
       overflow-x: hidden;
       position: relative;
    }
-`;
+`
 
 export const DialogHeader = styled.div`
-   user-select:none;
+   user-select: none;
    height: 47px;
    padding: 0px 25px;
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
@@ -161,4 +171,4 @@ export const DialogHeader = styled.div`
          }
       }
    }
-`;
+`
