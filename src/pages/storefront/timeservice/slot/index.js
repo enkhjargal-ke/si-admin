@@ -1,25 +1,27 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, Checkbox, Dialog, Table } from 'components/custom';
-import DeleteContent from 'components/DeleteContent';
-import Header from 'components/layouts/Header';
-import { addMinutes, format } from 'date-fns';
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
-import { initialAction } from 'utils/config/enums';
-import { qKey } from 'utils/config/queryKeys';
-import request, { useReFetch } from 'utils/request';
-import { getDayName } from '../workschedule';
-import Filters from '../calendar/components/Filters';
-const defaultpag = { pageSize: 8, pageIndex: 0 };
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { Button, Checkbox, Dialog, Table } from 'components/custom'
+import Header from 'components/layouts/Header'
+import { addMinutes, format } from 'date-fns'
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import styled from 'styled-components'
+import { initialAction } from 'utils/config/enums'
+import { qKey } from 'utils/config/queryKeys'
+import request, { useReFetch } from 'utils/request'
+import { getDayName } from '../workschedule'
+import Filters from '../calendar/components/Filters'
+import { WrapperBox } from 'utils/elements/Styles'
+import Edit from './Action'
+
+const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 const index = (props) => {
-   const navigate = useNavigate();
-   const [selectData, setSelectData] = useState(initialAction);
-   const [rowSelection, setRowSelection] = useState({});
-   const [bookingLimitType, setBookingLimitType] = useState();
-   const [pagination, setPagination] = useState(defaultpag);
-   const [filter, setFilter] = useState({});
+   const navigate = useNavigate()
+   const [selectData, setSelectData] = useState(initialAction)
+   const [rowSelection, setRowSelection] = useState({})
+   const [bookingLimitType, setBookingLimitType] = useState()
+   const [pagination, setPagination] = useState(defaultpag)
+   const [filter, setFilter] = useState({})
 
    const { data: { data } = [], isLoading } = useQuery({
       queryKey: [`${qKey.slot}/${bookingLimitType}/list`, { ...filter, ...pagination }],
@@ -33,10 +35,10 @@ const index = (props) => {
             fullResponse: true,
          }),
       onSuccess: (resdata) => {
-         setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
+         setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount })
       },
-   });
-   const { mutate, isLoading: updateLoad } = useMutation({
+   })
+   const { mutate } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
@@ -45,25 +47,27 @@ const index = (props) => {
             body: body?.data,
          }),
       onSuccess: () => {
-         useReFetch(`${qKey.slot}/${bookingLimitType}/list`);
+         useReFetch(`${qKey.slot}/${bookingLimitType}/list`)
          // useReFetch(`${qKey.slot}/unlimited/list`);
          // messageAlert('Хүсэлт амжилттай');
-         setSelectData({ isOpen: false });
+         setSelectData({ isOpen: false })
          // setPagination({ pageSize: resdata.meta?.page_size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.total });
-         setRowSelection({});
+         setRowSelection({})
       },
-   });
+   })
+
+   const handle = () => {}
 
    return (
       <StyledContainer>
          <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
 
          <div className="body-wrapper">
-            {/* {data?.length === 0 ? (
-               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
-            ) : ( */}
-            <div className="wrapper">
+            <WrapperBox padding="0px" className="wrapper">
                <div className="left_side">
+                  <Filters className="filters" setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
+               </div>
+               <div className="right_side">
                   <Table
                      loading={isLoading}
                      columns={columnDef}
@@ -74,8 +78,7 @@ const index = (props) => {
                      data={data?.map((item) => ({
                         id: item?._id,
                         ...item?._source,
-                        // action: action,
-                        // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
+                        // rowAction: rowAction,
                      }))}
                      setRowSelection={setRowSelection}
                      rowSelection={rowSelection}
@@ -97,7 +100,7 @@ const index = (props) => {
                                        slot_ids: Object.keys(rowSelection).map((item) => data[item]?._id),
                                        action: 'block',
                                     },
-                                 });
+                                 })
                               }}
                            >
                               Block
@@ -105,7 +108,6 @@ const index = (props) => {
                            <Button
                               sizes="sm"
                               variant="secondary"
-                              // icon={<Storage />}
                               className="v2"
                               onClick={() => {
                                  mutate({
@@ -116,7 +118,7 @@ const index = (props) => {
                                        slot_ids: Object.keys(rowSelection).map((item) => data[item]?._id),
                                        action: 'unblock',
                                     },
-                                 });
+                                 })
                               }}
                            >
                               Unblock
@@ -125,37 +127,29 @@ const index = (props) => {
                      }
                   />
                </div>
-               <div className="right_side">
-                  {/* <Services onChange={setService} serviceId={service?.id} /> */}
-                  <Filters setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
-               </div>
-            </div>
+            </WrapperBox>
          </div>
-         <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
-            <DeleteContent
-               handle={() => mutate({ id: selectData?.data.id, type: selectData?.data?.service_data?.booking_limit_type ?? 'limited' })}
-               modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
-               isLoading={updateLoad}
-            />
+         <Dialog title={selectData?.data?.service_data?.name} open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
+            <Edit selected={selectData} setSelect={setSelectData} handle={handle} />
          </Dialog>
       </StyledContainer>
-   );
-};
+   )
+}
 
-export default index;
+export default index
 const columnDef = [
    {
       accessorKey: 'select',
       size: 80,
       header: ({ table }) => {
          return (
-            <div className="dd" onClick={table.getToggleAllRowsSelectedHandler()}>
+            <div onClick={table.getToggleAllRowsSelectedHandler()}>
                <Checkbox checked={table.getIsAllRowsSelected()} />
             </div>
-         );
+         )
       },
       cell: ({ row }) => {
-         return <Checkbox checked={row.getIsSelected()} disabled={!row.getCanSelect()} onChange={row.getToggleSelectedHandler()} />;
+         return <Checkbox checked={row.getIsSelected()} disabled={!row.getCanSelect()} onChange={row.getToggleSelectedHandler()} />
       },
    },
    {
@@ -163,7 +157,7 @@ const columnDef = [
       accessorKey: 'service_data',
       // size: 50,
       cell: ({ getValue }) => {
-         return <StyledCont>{getValue()?.name}</StyledCont>;
+         return <StyledCont>{getValue()?.name}</StyledCont>
       },
    },
    {
@@ -171,7 +165,7 @@ const columnDef = [
       accessorKey: 'branch',
       // size: 50,
       cell: ({ row }) => {
-         return <StyledCont>{row.original?.branch_data?.name}</StyledCont>;
+         return <StyledCont>{row.original?.branch_data?.name}</StyledCont>
       },
    },
    {
@@ -179,7 +173,7 @@ const columnDef = [
       accessorKey: 'room',
       // size: 50,
       cell: ({ row }) => {
-         return <StyledCont>{row.original?.room_data?.name}</StyledCont>;
+         return <StyledCont>{row.original?.room_data?.name}</StyledCont>
       },
    },
    {
@@ -187,7 +181,7 @@ const columnDef = [
       accessorKey: 'week_day',
       size: 100,
       cell: ({ getValue }) => {
-         return <>{getDayName(parseInt(getValue()))}</>;
+         return <>{getDayName(parseInt(getValue()))}</>
       },
    },
    {
@@ -204,7 +198,7 @@ const columnDef = [
                   </div>
                }
             </StyledCont>
-         );
+         )
       },
    },
    {
@@ -212,28 +206,24 @@ const columnDef = [
       accessorKey: 'end_date',
       size: 200,
       cell: ({ row }) => {
-         const startDate = row.original.date_with_time_zone;
+         const startDate = row.original.date_with_time_zone
          return (
             <StyledCont>
                {
                   <div className="dd">
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}
-                     </div>
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}
-                     </div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}</div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}</div>
                   </div>
                }
             </StyledCont>
-         );
+         )
       },
    },
    {
       header: 'Нийт захиалгийн тоо',
       accessorKey: 'total_slot',
       cell: ({ getValue }) => {
-         return <>{getValue()} </>;
+         return <>{getValue()} </>
       },
    },
    // {
@@ -247,14 +237,14 @@ const columnDef = [
       header: 'Захиалсан захиалгийн тоо',
       accessorKey: 'booked_slot',
       cell: ({ getValue }) => {
-         return <>{getValue()} </>;
+         return <>{getValue()} </>
       },
    },
    {
       header: 'Үлдсэн захиалгийн тоо',
-      accessorKey: 'action',
+      accessorKey: 'available_slot',
       cell: ({ row }) => {
-         return <>{row.original?.available_slot} </>;
+         return <>{row.original?.available_slot} </>
       },
    },
    // {
@@ -273,7 +263,7 @@ const columnDef = [
    //       </Actionstyle>
    //    ),
    // },
-];
+]
 const StyledContainer = styled.div`
    .body-wrapper {
       display: flex;
@@ -283,12 +273,18 @@ const StyledContainer = styled.div`
          width: 100%;
          display: grid;
          grid-template-columns: repeat(12, 1fr);
-         gap: ${(props) => props.theme.cardsGap}px;
          .left_side {
-            grid-column: span 8 / auto;
+            grid-column: span 3 / auto;
+            .filters {
+               border-radius: 0;
+               border-right: none;
+               border-top: none;
+               overflow-y: auto;
+               margin-bottom: 0px;
+            }
          }
          .right_side {
-            grid-column: span 4 / auto;
+            grid-column: span 9 / auto;
          }
          .actions {
             display: flex;
@@ -296,7 +292,7 @@ const StyledContainer = styled.div`
          }
       }
    }
-`;
+`
 const StyledCont = styled.div`
    display: flex;
    flex-direction: column;
@@ -307,10 +303,11 @@ const StyledCont = styled.div`
    }
    .box {
       padding: 10px;
-      background: #e7f0ff;
+      background: ${(props) => props.boxBackground};
+
       border-radius: 4px;
    }
-`;
+`
 // const Actionstyle = styled.div`
 //    display: flex;
 //    width: 100%;
