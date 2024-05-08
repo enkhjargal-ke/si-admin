@@ -24,7 +24,6 @@ const StyledHeader = styled.div`
    display: flex;
    flex-direction: column;
    gap: 3px;
-   color: rgba(22, 45, 61, 0.6);
    .top {
       font-weight: 400;
    }

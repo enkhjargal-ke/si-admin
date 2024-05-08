@@ -406,7 +406,8 @@ const StyledCont = styled.div`
    }
    .box {
       padding: 10px;
-      background: #e7f0ff;
+      background: ${(props) => props.boxBackground};
+      
       border-radius: 4px;
    }
 `;

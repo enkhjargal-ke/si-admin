@@ -58,11 +58,11 @@ const index = (props) => {
       <StyledContainer>
          <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
          <div className="body-wrapper">
-            {/* {data?.length === 0 ? (
-               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
-            ) : ( */}
-            <div className="wrapper">
+            <WrapperBox padding="0px" className="wrapper">
                <div className="left_side">
+                  <Filters className="filters" setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
+               </div>
+               <div className="right_side">
                   <Table
                      loading={isLoading}
                      columns={columnDef}
@@ -73,8 +73,7 @@ const index = (props) => {
                      data={data?.map((item) => ({
                         id: item?._id,
                         ...item?._source,
-                        // action: action,
-                        // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
+                        rowAction: rowAction,
                      }))}
                      setRowSelection={setRowSelection}
                      rowSelection={rowSelection}
@@ -104,7 +103,6 @@ const index = (props) => {
                            <Button
                               sizes="sm"
                               variant="secondary"
-                              // icon={<Storage />}
                               className="v2"
                               onClick={() => {
                                  mutate({
@@ -124,18 +122,10 @@ const index = (props) => {
                      }
                   />
                </div>
-               <div className="right_side">
-                  {/* <Services onChange={setService} serviceId={service?.id} /> */}
-                  <Filters setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
-               </div>
-            </div>
+            </WrapperBox>
          </div>
-         <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
-            <DeleteContent
-               handle={() => mutate({ id: selectData?.data.id, type: selectData?.data?.service_data?.booking_limit_type ?? 'limited' })}
-               modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
-               isLoading={updateLoad}
-            />
+         <Dialog title={selectData?.data?.service_data?.name} open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
+            <Edit selected={selectData} setSelect={setSelectData} handle={handle} />
          </Dialog>
       </StyledContainer>
    )
@@ -148,7 +138,7 @@ const columnDef = [
       size: 80,
       header: ({ table }) => {
          return (
-            <div className="dd" onClick={table.getToggleAllRowsSelectedHandler()}>
+            <div onClick={table.getToggleAllRowsSelectedHandler()}>
                <Checkbox checked={table.getIsAllRowsSelected()} />
             </div>
          )
@@ -247,7 +237,7 @@ const columnDef = [
    },
    {
       header: 'Үлдсэн захиалгийн тоо',
-      accessorKey: 'action',
+      accessorKey: 'available_slot',
       cell: ({ row }) => {
          return <>{row.original?.available_slot} </>
       },
@@ -280,12 +270,18 @@ const StyledContainer = styled.div`
          width: 100%;
          display: grid;
          grid-template-columns: repeat(12, 1fr);
-         gap: ${(props) => props.theme.cardsGap}px;
          .left_side {
-            grid-column: span 8 / auto;
+            grid-column: span 3 / auto;
+            .filters {
+               border-radius: 0;
+               border-right: none;
+               border-top: none;
+               overflow-y: auto;
+               margin-bottom: 0px;
+            }
          }
          .right_side {
-            grid-column: span 4 / auto;
+            grid-column: span 9 / auto;
          }
          .actions {
             display: flex;
@@ -304,7 +300,8 @@ const StyledCont = styled.div`
    }
    .box {
       padding: 10px;
-      background: #e7f0ff;
+      background: ${(props) => props.boxBackground};
+
       border-radius: 4px;
    }
 `
