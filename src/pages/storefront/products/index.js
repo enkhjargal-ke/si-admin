@@ -5,9 +5,9 @@ import { useQuery, useMutation } from '@tanstack/react-query'
 import EmptyState from 'components/EmptyState'
 import { useForm } from 'react-hook-form'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
-import { Table, Dialog, ImageHolder, TooltipComponent, Button } from 'components/custom'
+import { Table, Dialog, ImageHolder, TooltipComponent, Button, SelectInput } from 'components/custom'
 import request from 'utils/request'
-import Brands from './container/Brands'
+// import Brands from './container/Brands'
 import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import { CommaPrice } from 'utils/CellRenders'
@@ -19,22 +19,23 @@ import styled from 'styled-components'
 import ContentImage from 'components/ImageContent'
 import { RiArrowRightSLine } from 'react-icons/ri'
 import { permissionKey } from 'components/PermissionWrapper'
+import { IoMdCloseCircle } from 'react-icons/io'
 
-import {
-   SelectCategory,
-   // AdditionalInfo,
-   // SEO,
-   // // Tags, // delete hii
-   // TagList,
-   // VariantOptions,
-   // Variants,
-   // // ShowUnit,
-   // Properties,
-   // MainDescription,
-} from './container'
+// import {
+//    SelectCategory,
+//    // AdditionalInfo,
+//    // SEO,
+//    // // Tags, // delete hii
+//    // TagList,
+//    // VariantOptions,
+//    // Variants,
+//    // // ShowUnit,
+//    // Properties,
+//    // MainDescription,
+// } from './container'
 // import UseBardAi from 'components/UseBardAi';
 
-const defaultpag = { pageSize: 8, pageIndex: 0 }
+const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 export const prodFetchBody = {
    fullResponse: true,
@@ -52,11 +53,6 @@ const Products = (props) => {
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch] = useState('')
 
-   const filterReturn = () => {
-      delete filters._tempCategoryId
-      return filters ?? {}
-   }
-
    const { data, isLoading, refetch } = useQuery({
       queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex, search, filters])], //JSON.stringify(pagination)
       queryFn: () =>
@@ -66,12 +62,31 @@ const Products = (props) => {
                size: pagination?.pageSize,
                page: pagination?.pageIndex + 1,
                search: search,
-               ...filterReturn(),
+               ...(filters ?? {}),
             },
          }),
       onSuccess: (resdata) => {
          setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount })
       },
+   })
+
+   const { data: category } = useQuery({
+      queryKey: [`category/find`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'category/dictionary',
+         }),
+   })
+
+   const { data: brandData } = useQuery({
+      queryKey: [`brand/find`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'brand',
+            searchParams: { size: 50, page: 1 },
+         }),
    })
 
    const { mutate, isLoading: updateLoad } = useMutation({
@@ -102,6 +117,11 @@ const Products = (props) => {
       navigate(`${data.id}`)
    }
 
+   const filterAsset = {
+      category: category?.filter((item) => item._source?.path !== '').map((item) => ({ value: item._source?.path, label: item._source?.translations['mn']?.name })) ?? [],
+      brand: brandData?.filter((item) => item._source?.path !== '').map((item) => ({ value: item._source?.slug, label: item._source?.name })) ?? [],
+   }
+
    // Dialog
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
@@ -116,9 +136,32 @@ const Products = (props) => {
                isScroll
                action={handle}
                headAction={
-                  <Button variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
-                     Шүүх
-                  </Button>
+                  <StyledAction>
+                     {Object.keys(filters)?.map((item, index) => {
+                        return (
+                           <div className="filtered_button" key={index}>
+                              {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
+                              <IoMdCloseCircle
+                                 onClick={() => {
+                                    delete filters?.[item]
+                                    setFilters({ ...filters })
+                                 }}
+                                 className="custom_icon"
+                              />
+                           </div>
+                        )
+                     })}
+
+                     {Object.keys(filters)?.length > 0 && (
+                        <div onClick={() => setFilters({})} className="filtered_button v2">
+                           <IoMdCloseCircle /> Цэвэрлэх
+                        </div>
+                     )}
+
+                     <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
+                        Шүүх
+                     </Button>
+                  </StyledAction>
                }
                loading={isLoading}
                columns={columnDef}
@@ -139,8 +182,8 @@ const Products = (props) => {
                isLoading={updateLoad}
             />
          </Dialog>
-         <Dialog drawer title="Шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay>
-            <FilterComponent filters={filters} setFilters={setFilters} />
+         <Dialog drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
+            <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']} />
          </Dialog>
       </>
    )
@@ -148,37 +191,62 @@ const Products = (props) => {
 
 export default Products
 
+const StyledAction = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   .filtered_button {
+      max-width: 200px;
+      width: max-content;
+      border-radius: 50px;
+      padding: 6px 10px;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.lightMainColor};
+      color: ${(props) => props.theme.mainColor};
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      .custom_icon {
+         position: absolute;
+         right: -6px;
+         top: -40%;
+         opacity: 0;
+         scale: 0.5;
+         transition: all 0.2s ease;
+         cursor: pointer;
+         font-size: 20px;
+         color: red;
+         &:hover {
+            color: ${(props) => props.theme.dangerColor};
+         }
+      }
+      &:hover {
+         .custom_icon {
+            opacity: 1;
+            scale: 1;
+         }
+      }
+   }
+   .v2 {
+      cursor: pointer;
+      &:hover {
+         background-color: ${(props) => props.theme.bgHover};
+      }
+      svg {
+         font-size: 16px;
+      }
+   }
+`
+
 const initial = {
-   _tempCategoryId: '',
    category: '',
-   brandId: '',
-   /// collection oor bhgu bga
+   brand: '',
 }
 
-const FilterComponent = ({ filters, setFilters }) => {
-   const { setValue, watch, control, reset } = useForm({ mode: 'onChange', defaultValues: initial })
+const FilterComponent = ({ filters, setFilters, brandData, category }) => {
+   const { watch, control, reset } = useForm({ mode: 'onChange', defaultValues: initial })
    const filterData = watch()
-
-   useQuery({
-      enabled: filterData._tempCategoryId !== '',
-      queryKey: [`category/find`, filterData?._tempCategoryId],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: `category/${filterData?._tempCategoryId}`,
-         }),
-      onSuccess: (resdata) => {
-         setValue('category', resdata?._source?.path)
-
-         setValue('_tempCategoryId', resdata?._id)
-      },
-   })
-
-   useEffect(() => {
-      if (filterData._tempCategoryId === '' || filterData._tempCategoryId === undefined) {
-         setValue('category', '')
-      }
-   }, [filterData._tempCategoryId])
 
    useEffect(() => {
       reset(filters)
@@ -187,25 +255,23 @@ const FilterComponent = ({ filters, setFilters }) => {
    useEffect(() => {
       let values = {}
       Object.keys(filterData ?? {}).forEach((item) => {
-         if (filterData[item] !== '' && filterData[item] !== 'undefined') {
+         if (filterData[item] !== '' && filterData[item] !== 'undefined' && !!filterData[item]) {
             values[item] = filterData[item]
          }
       })
       setFilters(values)
-   }, [filterData?.brandId, filterData?.category])
+   }, [filterData?.brand, filterData?.category])
 
    return (
       <StyledFilterContent>
-         <SelectCategory control={control} name="_tempCategoryId" isUpdate={false} fromFilter={true} />
-         <div className="row">
-            <Brands setValue={setValue} product={watch()} />
-         </div>
+         <SelectInput label="Ангилал" control={control} name="category" options={category} />
+         <SelectInput label="Брэнд" control={control} name="brand" options={brandData} />
       </StyledFilterContent>
    )
 }
 
 const StyledFilterContent = styled.div`
-   padding: 25px;
+   padding: 34px;
    .row {
       margin-bottom: 25px;
    }
