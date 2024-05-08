@@ -1,6 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button, Checkbox, Dialog, Table } from 'components/custom';
-import DeleteContent from 'components/DeleteContent';
 import Header from 'components/layouts/Header';
 import { addMinutes, format } from 'date-fns';
 import React, { useState } from 'react';
@@ -37,7 +36,7 @@ const index = (props) => {
          setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount });
       },
    });
-   const { mutate, isLoading: updateLoad } = useMutation({
+   const { mutate } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
@@ -47,24 +46,28 @@ const index = (props) => {
          }),
       onSuccess: () => {
          useReFetch(`${qKey.slot}/${bookingLimitType}/list`);
-         // useReFetch(`${qKey.slot}/unlimited/list`);
          // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false });
          // setPagination({ pageSize: resdata.meta?.page_size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.total });
          setRowSelection({});
       },
    });
-
+   const rowAction = (isOpen, type, data) => {
+      setSelectData({ isOpen, type: type ?? 'edit', data: data ?? {} });
+   };
+   const handle = (data) => {
+      mutate({ data, method: 'put', url: `slot/${selectData?.data?.service_data?.booking_limit_type}/${selectData?.data.id}` });
+   };
    return (
       <StyledContainer>
          <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
 
          <div className="body-wrapper">
-            {/* {data?.length === 0 ? (
-               <EmptyState icon={<Empty />} action={() => navigate('new')} title="Slot байхгүй байна" actionTitle={`Slot үүсгэх`} />
-            ) : ( */}
-            <div className="wrapper">
+            <WrapperBox padding="0px" className="wrapper">
                <div className="left_side">
+                  <Filters className="filters" setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
+               </div>
+               <div className="right_side">
                   <Table
                      loading={isLoading}
                      columns={columnDef}
@@ -75,8 +78,7 @@ const index = (props) => {
                      data={data?.map((item) => ({
                         id: item?._id,
                         ...item?._source,
-                        // action: action,
-                        // select: rowSelection?.find((it) => it.id === item?._id) ? true : false,
+                        rowAction: rowAction,
                      }))}
                      setRowSelection={setRowSelection}
                      rowSelection={rowSelection}
@@ -106,7 +108,6 @@ const index = (props) => {
                            <Button
                               sizes="sm"
                               variant="secondary"
-                              // icon={<Storage />}
                               className="v2"
                               onClick={() => {
                                  mutate({
@@ -126,18 +127,10 @@ const index = (props) => {
                      }
                   />
                </div>
-               <div className="right_side">
-                  {/* <Services onChange={setService} serviceId={service?.id} /> */}
-                  <Filters setFilter={setFilter} filter={filter} setBookingLimitType={setBookingLimitType} />
-               </div>
-            </div>
+            </WrapperBox>
          </div>
-         <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
-            <DeleteContent
-               handle={() => mutate({ id: selectData?.data.id, type: selectData?.data?.service_data?.booking_limit_type ?? 'limited' })}
-               modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
-               isLoading={updateLoad}
-            />
+         <Dialog title={selectData?.data?.service_data?.name} open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
+            <Edit selected={selectData} setSelect={setSelectData} handle={handle} />
          </Dialog>
       </StyledContainer>
    );
@@ -150,7 +143,7 @@ const columnDef = [
       size: 80,
       header: ({ table }) => {
          return (
-            <div className="dd" onClick={table.getToggleAllRowsSelectedHandler()}>
+            <div onClick={table.getToggleAllRowsSelectedHandler()}>
                <Checkbox checked={table.getIsAllRowsSelected()} />
             </div>
          );
@@ -218,12 +211,8 @@ const columnDef = [
             <StyledCont>
                {
                   <div className="dd">
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}
-                     </div>
-                     <div className="box">
-                        {format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}
-                     </div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'yyyy-MM-dd')}</div>
+                     <div className="box">{format(addMinutes(new Date(startDate), row.original?.interval_duration_minute ?? 0), 'HH:mm')}</div>
                   </div>
                }
             </StyledCont>
@@ -253,28 +242,46 @@ const columnDef = [
    },
    {
       header: 'Үлдсэн захиалгийн тоо',
-      accessorKey: 'action',
+      accessorKey: 'available_slot',
       cell: ({ row }) => {
          return <>{row.original?.available_slot} </>;
       },
    },
-   // {
-   //    header: '',
-   //    accessorKey: 'action',
-   //    size: 70,
-   //    // maxSize: 130,
-   //    cell: ({ row }) => (
-   //       <Actionstyle>
-   //          <div onClick={() => row.original?.action?.(true, 'edit', row.original)} className="action">
-   //             <MdEdit />
-   //          </div>
-   //          {/* <div onClick={() => row.original?.action?.(true, 'delete', row.original)} className="action">
-   //             <MdDelete />
-   //          </div> */}
-   //       </Actionstyle>
-   //    ),
-   // },
+   {
+      header: '',
+      accessorKey: 'action',
+      size: 50,
+      cell: ({ row }) => (
+         <Actionstyle>
+            <div onClick={() => row.original?.rowAction?.(true, 'edit', row.original)} className="action">
+               <MdEdit />
+            </div>
+         </Actionstyle>
+      ),
+   },
 ];
+const Actionstyle = styled.div`
+   display: flex;
+   width: 100%;
+   align-items: center;
+   justify-content: center;
+   gap: 6.5px;
+   .action {
+      cursor: pointer;
+      svg {
+         transition: all 0.2s ease;
+         color: ${(props) => props.theme.lightTextColor};
+         font-size: 16px;
+      }
+      &:hover {
+         svg {
+            transform: scale(1.4);
+            color: ${(props) => props.theme.mainColor};
+         }
+      }
+   }
+`;
+
 const StyledContainer = styled.div`
    .body-wrapper {
       display: flex;
@@ -284,12 +291,18 @@ const StyledContainer = styled.div`
          width: 100%;
          display: grid;
          grid-template-columns: repeat(12, 1fr);
-         gap: ${(props) => props.theme.cardsGap}px;
          .left_side {
-            grid-column: span 8 / auto;
+            grid-column: span 3 / auto;
+            .filters {
+               border-radius: 0;
+               border-right: none;
+               border-top: none;
+               overflow-y: auto;
+               margin-bottom: 0px;
+            }
          }
          .right_side {
-            grid-column: span 4 / auto;
+            grid-column: span 9 / auto;
          }
          .actions {
             display: flex;
@@ -308,28 +321,8 @@ const StyledCont = styled.div`
    }
    .box {
       padding: 10px;
-      background: #e7f0ff;
+      background: ${(props) => props.boxBackground};
+
       border-radius: 4px;
    }
 `;
-// const Actionstyle = styled.div`
-//    display: flex;
-//    width: 100%;
-//    align-items: center;
-//    justify-content: center;
-//    gap: 6.5px;
-//    .action {
-//       cursor: pointer;
-//       svg {
-//          transition: all 0.2s ease;
-//          color: ${(props) => props.theme.lightTextColor};
-//          font-size: 16px;
-//       }
-//       &:hover {
-//          svg {
-//             transform: scale(1.4);
-//             color: ${(props) => props.theme.mainColor};
-//          }
-//       }
-//    }
-// `;
