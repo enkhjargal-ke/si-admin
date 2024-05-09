@@ -178,47 +178,56 @@ const Action = () => {
          </Sticky>
          <PermissionWrapper size="lg" accessKey={isNew ? permissionKey.ecom_collection_create : permissionKey.ecom_collection_update}>
             <div className="parent">
-               <div className="main_sectors">
-                  <WrapperBox padding="25px 25px">
+               <WrapperBox padding="30px 50px">
+                  <div className="row">
                      <TextInput name="name" label="Коллекцийн нэр" control={control} rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }} placeholder="Коллекцийн нэр..." />
-                     <TextInput
-                        control={control}
-                        name="description"
-                        // disabled={isUpdate}
-                        // rules={{ required: 'Тайлбар - оруулна уу' }}
-                        rules={{ required: false }}
-                        label="Тайлбар"
-                        placeholder="Тайлбар"
-                        type="textarea"
-                     />
-                     <ImagesAction state={collection} setValue={setValue} onChange={setValue} />
-                  </WrapperBox>
 
-                  <WrapperBox padding="0px 0px 25px 0px">
-                     <div className="select_type">
-                        <div className="parent_label">
-                           Бараа сонгох аргачлал {/* <TooltipWithTrigger content="Сонгосон барааг оруулах эсвэл боломжит бараануудаас нөхцлөөр сонгох эсэх" /> */}
-                        </div>
-                        <div className="select_section">
-                           <Checkbox
-                              checked={collection.method === method.manual}
-                              // onChange={(e) => setValue('method', e ? 'manual' : 'auto')}
-                              label="Гараар сонгох"
-                           />
-                           {/* <Checkbox
+                     <Controller
+                        name="isPublished"
+                        control={control}
+                        rules={{ required: false }}
+                        render={({ field }) => {
+                           return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+                        }}
+                     />
+                  </div>
+                  <TextInput
+                     control={control}
+                     name="description"
+                     // disabled={isUpdate}
+                     // rules={{ required: 'Тайлбар - оруулна уу' }}
+                     rules={{ required: false }}
+                     label="Тайлбар"
+                     placeholder="Тайлбар"
+                     type="textarea"
+                  />
+                  <ImagesAction state={collection} setValue={setValue} onChange={setValue} />
+               </WrapperBox>
+
+               <WrapperBox padding="0px 0px 25px 0px">
+                  <div className="select_type">
+                     <div className="parent_label">
+                        Бараа сонгох аргачлал {/* <TooltipWithTrigger content="Сонгосон барааг оруулах эсвэл боломжит бараануудаас нөхцлөөр сонгох эсэх" /> */}
+                     </div>
+                     <div className="select_section">
+                        <Checkbox
+                           checked={collection.method === method.manual}
+                           // onChange={(e) => setValue('method', e ? 'manual' : 'auto')}
+                           label="Гараар сонгох"
+                        />
+                        {/* <Checkbox
                            checked={collection.method === method.auto}
                            onChange={(e) => (
                               setValue('method', e ? 'auto' : 'manual'), setValue('conditions', e ? [initialConditions] : [])
                            )}
                            label="Нөхцөлтэй сонгох"
                         /> */}
-                        </div>
                      </div>
-                     {collection?.method === method.manual ? <SelectProduct padding="0px 30px" control={control} /> : <ConditionParent control={control} />}
-                  </WrapperBox>
-               </div>
+                  </div>
+                  {collection?.method === method.manual ? <SelectProduct padding="0px 30px" control={control} /> : <ConditionParent control={control} />}
+               </WrapperBox>
 
-               <div className="right_sector">
+               {/* <div className="right_sector">
                   <WrapperBox padding="25px">
                      <Controller
                         name="isPublished"
@@ -229,7 +238,7 @@ const Action = () => {
                         }}
                      />
                   </WrapperBox>
-               </div>
+               </div> */}
             </div>
          </PermissionWrapper>
 
@@ -347,19 +356,12 @@ const StyledCollectAction = styled.form`
    margin-bottom: 80px;
    .parent {
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: ${(props) => props.theme.cardsGap}px;
-      .main_sectors {
-         grid-column: span 8 / auto;
-         display: flex;
-         flex-direction: column;
-         gap: ${(props) => props.theme.cardsGap}px;
-      }
-      .right_sector {
-         grid-column: span 4 / auto;
-         display: flex;
-         flex-direction: column;
+      .row {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
          gap: 25px;
       }
    }

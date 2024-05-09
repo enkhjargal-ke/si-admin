@@ -22,8 +22,8 @@ import {
    Properties,
    MainDescription,
 } from './container'
-import SelectProduct from './component/SelectProduct'
-import { TextInput, Checkbox, Button, Switch } from 'components/custom'
+// import SelectProduct from './component/SelectProduct' // tur avsan
+import { TextInput, Button, Switch } from 'components/custom'
 import { WrapperBox } from 'utils/elements/Styles'
 import styled from 'styled-components'
 import ImagesAction from './container/ImagesAction'
@@ -303,23 +303,23 @@ const ProductAction = () => {
                      </div>
                   </WrapperBox>
 
-                  <WrapperBox padding="0px 0px 25px 0px" className="wrap_box">
+                  {/* <WrapperBox padding="0px 0px 25px 0px" className="wrap_box">
                      <CardTitle className="title">Санал болгох бүтээгдэхүүн</CardTitle>
                      <SelectProduct padding="10px 30px 0px 30px" name="suggestedProducts" control={control} selfId={typeid} />
-                  </WrapperBox>
+                  </WrapperBox> */}
                </div>
 
                <div className="right_sector">
                   <WrapperBox padding="25px">
-                     <Checkbox
+                     <TextInput control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
+
+                     <Switch
                         onChange={(e) => setValue('isPublished', e)}
                         checked={product.isPublished}
                         label="Дэлгүүр дээр харагдана"
                         tooltip={product.isPublished ? null : 'Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй'}
                         padding="0px 0px 30px 0px"
                      />
-
-                     <TextInput onlyInp control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
                   </WrapperBox>
 
                   <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />

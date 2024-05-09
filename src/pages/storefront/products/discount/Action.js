@@ -1,16 +1,17 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useForm } from 'react-hook-form'
 import request from 'utils/request'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { TextInput, Button, DatePicker, Tabs } from 'components/custom'
 import { formatISO9075, isDate } from 'date-fns'
-import { actionTypes } from 'utils/config/enums'
 import styled from 'styled-components'
-// import { qKey } from 'utils/config/queryKeys'
-import DeleteContent from 'components/DeleteContent'
+import { qKey } from 'utils/config/queryKeys'
+import { useParams, useNavigate } from 'react-router-dom'
+import Header from 'components/layouts/Header'
 import { CommaToPrice } from 'utils/CellRenders'
 import SelectProduct from '../component/SelectProduct'
-import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
+import { GoArrowLeft } from 'react-icons/go'
+import { WrapperBox } from 'utils/elements/Styles'
 
 // product_percent
 
@@ -32,51 +33,73 @@ const types = [
 
 const initial = { name: '', description: '', startAt: '', endAt: '', amount: '', productIds: [], type: types?.at(0)?.key }
 
-const Action = ({ selected, handle, refetch }) => {
+const Action = () => {
+   const { discountId, storeid } = useParams()
+   const navigate = useNavigate()
+   const isNew = discountId === 'create'
    const { handleSubmit, control, reset, setValue, watch } = useForm({ defaultValues: initial })
 
-   useEffect(() => {
-      if (selected.type !== 'add') {
-         reset(selected.data)
-      }
-   }, [])
+   const { isFetching, data } = useQuery({
+      enabled: !isNew,
+      queryKey: [qKey.discount, discountId],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `discount/${discountId}`,
+         }),
+      onSuccess: (resdata) => {
+         reset({ ...resdata?._source, id: resdata?._id })
+      },
+      // onError: () => navigate(`/webspaces/${storeid}/products/collections`),
+   })
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.product,
-            url: `discount${selected.data?.id ? `/${selected.data?.id}` : ``}`,
-            method: actionTypes[selected.type]?.method,
+            url: `discount${!isNew ? `/${data?._id}` : ``}`,
+            method: isNew ? `post` : `put`,
             body: body,
             successAlert: true,
          }),
       onSuccess: () => {
-         // useReFetch(qKey.discount)
-         refetch()
-         handle(false, handle.type)
+         navigate(`/webspaces/${storeid}/products/discount`)
       },
    })
 
-   if (selected.type === 'delete') {
-      return <DeleteContent protectedKey={permissionKey.ecom_discount_delete} isLoading={isLoading} modal={handle} handle={() => mutate(selected.data)} />
-   }
-
    return (
-      <>
-         <StyledTabs>
-            <Tabs
-               activeKey={watch()?.type}
-               items={types.map((item) => (selected.type !== 'add' ? (item.key !== selected.data.type ? { ...item, disabled: true } : item) : item))}
-               onChange={(value) => (setValue('type', value), setValue('amount', ''))}
-            />
-         </StyledTabs>
-         <StyledAction
-            onSubmit={(e) => {
-               e.stopPropagation()
-               handleSubmit((data) => mutate({ ...data, amount: CommaToPrice(data?.amount) }))(e)
-            }}
-         >
-            <PermissionWrapper size="lg" accessKey={selected.type === 'edit' ? permissionKey.ecom_discount_update : permissionKey.ecom_discount_create}>
+      <form
+         style={{ paddingBottom: `35px` }}
+         onSubmit={(e) => {
+            e.stopPropagation()
+            handleSubmit((data) => mutate({ ...data, startAt: new Date(data.startAt), endAt: new Date(data.endAt), amount: CommaToPrice(data?.amount) }))(e)
+         }}
+      >
+         <Header
+            // backAction={()=>Actions()}
+            initialLoad={isFetching}
+            className="header_v2"
+            title={isNew ? `Хөнгөлөлт оруулах` : data?._source.name}
+            isLoading={isLoading}
+            htmlType="submit"
+            btntext="Хадгалах"
+            headAction={
+               <>
+                  <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/products/discount`)} variant="secondary">
+                     Болих
+                  </Button>
+               </>
+            }
+         />
+         <WrapperBox margin="0px 0px 25px 0px">
+            <StyledTabs>
+               <Tabs
+                  activeKey={watch()?.type}
+                  items={types.map((item) => (!isNew ? (item.key !== data?._source?.type ? { ...item, disabled: true } : item) : item))}
+                  onChange={(value) => setValue('type', value)}
+               />
+            </StyledTabs>
+            <StyledAction>
                <div className="rowv2">
                   <TextInput rules={{ required: 'Нэр оруулна уу' }} name="name" control={control} placeholder="Нэр" label="Нэр" />
                   <TextInput
@@ -116,19 +139,12 @@ const Action = ({ selected, handle, refetch }) => {
                      }}
                   />
                </div>
-
-               <SelectProduct control={control} />
-            </PermissionWrapper>
-
-            <div className="sticky_footer button_par">
-               <PermissionWrapper size="sm" accessKey={selected.type === 'edit' ? permissionKey.ecom_discount_update : permissionKey.ecom_discount_create}>
-                  <Button className="custom_btn" loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
-                     {actionTypes[selected.type]?.button_text}
-                  </Button>
-               </PermissionWrapper>
-            </div>
-         </StyledAction>
-      </>
+            </StyledAction>
+         </WrapperBox>
+         <WrapperBox padding="25px">
+            <SelectProduct control={control} />
+         </WrapperBox>
+      </form>
    )
 }
 
@@ -154,8 +170,8 @@ const StyledTabs = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
 `
 
-const StyledAction = styled.form`
-   //    padding: 25px 30px;
+const StyledAction = styled.div`
+   padding: 25px 30px;
    .row {
       display: grid;
       grid-template-columns: 1fr 1fr;

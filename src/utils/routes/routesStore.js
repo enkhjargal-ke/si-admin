@@ -41,6 +41,7 @@ const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Ac
 
 const Category = React.lazy(() => import('pages/storefront/products/category'))
 const Discount = React.lazy(() => import('pages/storefront/products/discount'))
+const DiscountAction = React.lazy(() => import('pages/storefront/products/discount/Action'))
 const Order = React.lazy(() => import('pages/storefront/orders'))
 const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail'))
 const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'))
@@ -92,6 +93,7 @@ export default [
          { name: 'Коллекц', path: 'collections', Component: Collections },
          { name: '#', path: 'collections/:collectid', Component: CollectionsAction },
          { name: 'Хөнгөлөлт', path: 'discount', Component: Discount },
+         { name: '#', path: 'discount/:discountId', Component: DiscountAction },
       ],
    },
    {
