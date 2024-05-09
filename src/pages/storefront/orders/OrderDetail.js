@@ -16,14 +16,6 @@ import { CardTitle } from '../products/ProductAction'
 import messageAlert from 'utils/MessageAlert'
 
 const mainDetail = {
-   order_number: {
-      label: 'Захиалгын дугаар',
-      cell: (data) => data?.order_number,
-   },
-   dt_created_at: {
-      label: 'Үүсгэсэн огноо',
-      cell: (data) => data?.dt_created_at?.slice(0, 10),
-   },
    pmnt_method: {
       label: 'Төлбөрийн төрөл',
       cell: (data) => data?.pmnt_method,
@@ -98,23 +90,9 @@ const OrderDetail = () => {
             }
          />
          <div className="parent">
-            <div className="main_sectors">
-               <Table
-                  loading={isLoading}
-                  columns={columnDef}
-                  data={data?.order_items ?? []}
-                  headAction={
-                     <StyledHeader className="one_line">
-                        Бүтээгдэхүүний жагсаалт{' '}
-                        <div className="count">
-                           <div className="line">/</div> {data?.order_items?.length ?? 0}
-                        </div>
-                     </StyledHeader>
-                  }
-               />
-            </div>
-            <div className="right_sector">
+            <div className="right_sectors">
                <WrapperBox padding="0px">
+                  <CardTitle>Захиалгын задаргаа</CardTitle>
                   <div className="info_body">
                      <div className="info_parent">
                         <Label className="label_v2" title="Үндсэн төлөв:" />
@@ -122,6 +100,15 @@ const OrderDetail = () => {
                            <TagActive>{StatusData.find((item) => item.status_key === data?.order?.status ?? 'Алдаатай!')?.status_name}</TagActive>
                         </div>
                      </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Захиалгын дугаар:" />
+                        <div className="info_sector one_line">{data?.order?.order_number}</div>
+                     </div>
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Үүсгэсэн огноо:" />
+                        <div className="info_sector one_line">{data?.order?.dt_created_at?.slice(0, 10)}</div>
+                     </div>
+
                      <div className="info_parent">
                         <Label className="label_v2" title="Төлбөр төлсөн эсэх:" />
                         <div className="info_sector one_line">
@@ -132,7 +119,7 @@ const OrderDetail = () => {
                </WrapperBox>
 
                <WrapperBox padding="0px">
-                  <CardTitle>Захиалгын задаргаа</CardTitle>
+                  <CardTitle>Дүнгийн мэдээлэл</CardTitle>
                   <div className="info_body">
                      {Object.keys(mainDetail)?.map((item, index) => {
                         if (data?.order.ebarimt_turul !== 'baiguullaga' && item === 'ebarimt_register') {
@@ -194,6 +181,21 @@ const OrderDetail = () => {
                   </div>
                </WrapperBox>
             </div>
+            <div className="main_sectors">
+               <Table
+                  loading={isLoading}
+                  columns={columnDef}
+                  data={data?.order_items ?? []}
+                  headAction={
+                     <StyledHeader className="one_line">
+                        Бүтээгдэхүүний жагсаалт
+                        <div className="count">
+                           <div className="line">/</div> {data?.order_items?.length ?? 0}
+                        </div>
+                     </StyledHeader>
+                  }
+               />
+            </div>
          </div>
       </StyledOrderDetail>
    )
@@ -225,19 +227,16 @@ const StyledOrderDetail = styled.div`
    .parent {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
       gap: ${(props) => props.theme.cardsGap}px;
       .main_sectors {
-         grid-column: span 8 / auto;
          display: flex;
          flex-direction: column;
          gap: ${(props) => props.theme.cardsGap}px;
       }
-      .right_sector {
-         grid-column: span 4 / auto;
-         display: flex;
-         flex-direction: column;
-         gap: 25px;
+      .right_sectors {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: ${(props) => props.theme.cardsGap}px;
          .info_body {
             padding: 25px;
             padding-bottom: 15px;
