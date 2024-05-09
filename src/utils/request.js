@@ -41,6 +41,7 @@ export default async ({
    // Auth.currentAuthenticatedUser().catch(()=>{ window.location.reload() })
    const token = {
       headers: {
+         preview:true,
          Authorization: `Bearer ${getJwt()}`,
          webid: webid ?? getWebId(),
          lang: lang ?? getDefaultLang(),
