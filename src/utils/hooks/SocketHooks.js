@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-// import { getJwt, getWebId } from 'utils/request'
-// import { io } from 'socket.io-client'
+import { getJwt, getWebId } from 'utils/request'
+import { io } from 'socket.io-client'
 import { useOrderNotify } from './useZustand'
 import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -11,17 +11,17 @@ import { IoIosArrowRoundForward } from 'react-icons/io'
 
 // import { Button } from 'components/custom'
 
-// const socket = io(process.env.REACT_APP_URL_SOCKET_ORDER, {
-//    extraHeaders: {
-//       webid: getWebId(),
-//       authorization: getJwt(),
-//    },
+const socket = io(process.env.REACT_APP_URL_SOCKET_ORDER, {
+   extraHeaders: {
+      webid: getWebId(),
+      authorization: getJwt(),
+   },
 
-//    // autoConnect: false,
-//    reconnectionAttempts: 3,
-//    reconnectionDelay: 3000,
-// })
-const socket = null
+   // autoConnect: false,
+   reconnectionAttempts: 3,
+   reconnectionDelay: 3000,
+})
+// const socket = null
 
 export const useOrderSocket = () => {
    const navigate = useNavigate()
