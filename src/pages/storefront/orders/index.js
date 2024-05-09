@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import EmptyState from 'components/EmptyState'
@@ -13,21 +13,22 @@ import { Button, Table, TagActive, DatePicker, Label, Tabs, Dialog, TooltipWithT
 // import { DebouncedInput } from 'components/custom/Table';
 import { StyledPrice } from '../products'
 import styled from 'styled-components'
-import { LuListFilter } from 'react-icons/lu'
+// import { LuListFilter } from 'react-icons/lu'
 import { BsArrowRight } from 'react-icons/bs'
 import { RiFileExcel2Line } from 'react-icons/ri'
-import { IoMdCloseCircle } from 'react-icons/io'
-
-// import fs from "fs"
+// import { IoMdCloseCircle } from 'react-icons/io'
+import { subDays } from 'date-fns'
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 const staticKeys = ['payment_pending', 'payment_success', 'canceled', 'out_for_delivery', 'delivered']
 
+const initialSort = { id: 'dt_created_at', desc: true }
+
 const OrderIndex = (props) => {
    const [alert, setAlert] = useState(false)
    const navigate = useNavigate()
-   const [sort, setSort] = useState()
+   const [sort, setSort] = useState([initialSort])
    const [isOpen, setIsOpen] = useState(false)
    const [download, setDownload] = useState(false)
    const [pagination, setPagination] = useState(defaultpag)
@@ -40,6 +41,18 @@ const OrderIndex = (props) => {
       return {}
    }
 
+   useEffect(() => {
+      if (!search?.['dt_created_at:btwn[0]'] && !search?.['dt_created_at:btwn[1]']) {
+         const currentDate = new Date()
+         const pastDate = subDays(currentDate, 4)
+
+         setSearch({
+            ['dt_created_at:btwn[1]']: formatDateToCustomISO(currentDate)?.replace(' undefined', ''),
+            ['dt_created_at:btwn[0]']: formatDateToCustomISO(pastDate)?.replace(' undefined', ''),
+         })
+      }
+   }, [])
+
    const { data: StatusData = [], isLoading: statusLoading } = useQuery({
       queryKey: [qKey.orderstatus],
       queryFn: () =>
@@ -48,7 +61,7 @@ const OrderIndex = (props) => {
             url: 'local-status',
          }),
    })
-   // sort: 'dt_updated_at:desc',
+
    const { data = [], isLoading } = useQuery({
       queryKey: [qKey.order, { ...search, ...pagination, ...sort }],
       queryFn: () =>
@@ -84,7 +97,6 @@ const OrderIndex = (props) => {
          link.setAttribute('download', 'Захиалга.xlsx')
          link.click()
          setDownload(false)
-
          setAlert(false)
       },
    })
@@ -93,33 +105,61 @@ const OrderIndex = (props) => {
       navigate(rowData.id)
    }
 
-   const FilteredComp = () => {
+   // const FilteredComp = () => {
+   //    return (
+   //       <>
+   //          {search[`dt_created_at:btwn[0]`] && (
+   //             <FilterButtons>
+   //                Эхлэх: {search[`dt_created_at:btwn[0]`]?.slice(0, 10)}
+   //                <IoMdCloseCircle
+   //                   onClick={() => {
+   //                      removeParam('dt_created_at:btwn[0]')
+   //                   }}
+   //                   className="custom_icon"
+   //                />
+   //             </FilterButtons>
+   //          )}
+   //          {search[`dt_created_at:btwn[1]`] && search[`dt_created_at:btwn[0]`] && <BsArrowRight className="arrow" />}
+   //          {search[`dt_created_at:btwn[1]`] && (
+   //             <FilterButtons>
+   //                Дуусах:{search[`dt_created_at:btwn[1]`]?.slice(0, 10)}
+   //                <IoMdCloseCircle
+   //                   onClick={() => {
+   //                      removeParam('dt_created_at:btwn[1]')
+   //                   }}
+   //                   className="custom_icon"
+   //                />
+   //             </FilterButtons>
+   //          )}
+   //       </>
+   //    )
+   // }
+
+   const FilteredComp2Date = ({ fromEXCEL }) => {
       return (
-         <>
-            {search[`dt_created_at:btwn[0]`] && (
-               <FilterButtons>
-                  Эхлэх: {search[`dt_created_at:btwn[0]`]?.slice(0, 10)}
-                  <IoMdCloseCircle
-                     onClick={() => {
-                        removeParam('dt_created_at:btwn[0]')
-                     }}
-                     className="custom_icon"
-                  />
-               </FilterButtons>
-            )}
-            {search[`dt_created_at:btwn[1]`]&& search[`dt_created_at:btwn[0]`] && <BsArrowRight className="arrow" />}
-            {search[`dt_created_at:btwn[1]`] && (
-               <FilterButtons>
-                  Дуусах:{search[`dt_created_at:btwn[1]`]?.slice(0, 10)}
-                  <IoMdCloseCircle
-                     onClick={() => {
-                        removeParam('dt_created_at:btwn[1]')
-                     }}
-                     className="custom_icon"
-                  />
-               </FilterButtons>
-            )}
-         </>
+         <DateFilterInp>
+            <DatePicker
+               onlyInp={!fromEXCEL}
+               radiusfull
+               sizes="sm"
+               value={search?.[`dt_created_at:btwn[0]`]}
+               onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[0]') : setSearch({ ...search, ['dt_created_at:btwn[0]']: value }))}
+               label="Эхлэх огноо:"
+               className={fromEXCEL ? `` : 'custom_inp'}
+               width={fromEXCEL?`180px`:"150px"}
+            />
+            <BsArrowRight className="arrow" />
+            <DatePicker
+               onlyInp={!fromEXCEL}
+               sizes="sm"
+               radiusfull
+               value={search?.[`dt_created_at:btwn[1]`]}
+               onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[1]') : setSearch({ ...search, ['dt_created_at:btwn[1]']: value }))}
+               label="Дуусах огноо:"
+               className={fromEXCEL ? `` : 'custom_inp'}
+               width={fromEXCEL?`180px`:"150px"}
+            />
+         </DateFilterInp>
       )
    }
 
@@ -132,7 +172,7 @@ const OrderIndex = (props) => {
                <div className="alert_description">Эхлэх, дуусах өдөр болон статусаар шүүснийхээ дараагаар татах боломжтой</div>
 
                <div className="filters_par">
-                  <FilteredComp />
+                  <FilteredComp2Date fromEXCEL={true} />
                </div>
 
                <div className="button_parent">
@@ -183,12 +223,13 @@ const OrderIndex = (props) => {
                hideAction
                headAction={
                   <StyledHeadButtons>
-                     <FilteredComp />
+                     {/* <FilteredComp /> */}
+                     <FilteredComp2Date />
                      <Button
                         disabled={!!data && data.data?.length === 0}
                         // loading={excelLoading}
                         onClick={() => setAlert(true)}
-                        sizes="sm"
+                        // sizes="sm"
                         variant="secondary"
                         fullradius
                         icon={<RiFileExcel2Line />}
@@ -196,10 +237,10 @@ const OrderIndex = (props) => {
                         Татах
                      </Button>
 
-                     <Button onClick={() => setIsOpen((prev) => !prev)} sizes="sm" variant="secondary" fullradius icon={<LuListFilter />}>
+                     {/* <Button onClick={() => setIsOpen((prev) => !prev)} sizes="sm" variant="secondary" fullradius icon={<LuListFilter />}>
                         Шүүх
                         {Object.keys(search)?.length === 0 ? null : <StyledCount className="count">{Object.keys(search)?.length}</StyledCount>}
-                     </Button>
+                     </Button> */}
                   </StyledHeadButtons>
                }
                loading={isLoading || statusLoading}
@@ -273,14 +314,14 @@ const StyledAlertEXCEL = styled.div`
    .alert_description {
       font-size: ${(props) => props.theme.fs2};
       font-style: italic;
-      color:${(props) => props.theme.warnColor};
-      line-height:22px;
-      margin-bottom:22px;
+      color: ${(props) => props.theme.warnColor};
+      line-height: 22px;
+      margin-bottom: 22px;
    }
    .filters_par {
       display: flex;
       color: ${(props) => props.theme.mainColor};
-      align-items:center;
+      align-items: center;
       gap: 18px;
    }
    .button_parent {
@@ -298,43 +339,43 @@ const StyledAlertEXCEL = styled.div`
    }
 `
 
-const FilterButtons = styled.div`
-   max-width: 200px;
-   width: max-content;
-   border-radius: 50px;
-   padding: 6px 10px;
-   border: 1px solid ${(props) => props.theme.borderColor};
-   background-color: ${(props) => props.theme.lightMainColor};
-   color: ${(props) => props.theme.mainColor};
-   position: relative;
-   display: flex;
-   align-items: center;
-   gap: 6px;
-   .custom_icon {
-      position: absolute;
-      right: -6px;
-      top: -40%;
-      opacity: 0;
-      scale: 0.5;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      font-size: 20px;
-      color: red;
-      &:hover {
-         color: ${(props) => props.theme.dangerColor};
-      }
-   }
-   &:hover {
-      .custom_icon {
-         opacity: 1;
-         scale: 1;
-      }
-   }
-`
+// const FilterButtons = styled.div`
+//    max-width: 200px;
+//    width: max-content;
+//    border-radius: 50px;
+//    padding: 6px 10px;
+//    border: 1px solid ${(props) => props.theme.borderColor};
+//    background-color: ${(props) => props.theme.lightMainColor};
+//    color: ${(props) => props.theme.mainColor};
+//    position: relative;
+//    display: flex;
+//    align-items: center;
+//    gap: 6px;
+//    .custom_icon {
+//       position: absolute;
+//       right: -6px;
+//       top: -40%;
+//       opacity: 0;
+//       scale: 0.5;
+//       transition: all 0.2s ease;
+//       cursor: pointer;
+//       font-size: 20px;
+//       color: red;
+//       &:hover {
+//          color: ${(props) => props.theme.dangerColor};
+//       }
+//    }
+//    &:hover {
+//       .custom_icon {
+//          opacity: 1;
+//          scale: 1;
+//       }
+//    }
+// `
 
 const StyledHeadButtons = styled.div`
    display: flex;
-   align-items:center;
+   align-items: center;
    gap: 18px;
    .v2 {
       cursor: pointer;
@@ -347,9 +388,33 @@ const StyledHeadButtons = styled.div`
    }
 `
 
-const StyledCount = styled.div`
-   color: ${(props) => props.theme.dangerColor};
-   font-weight: ${(props) => props.theme.fontSemiBold};
+// const StyledCount = styled.div`
+//    color: ${(props) => props.theme.dangerColor};
+//    font-weight: ${(props) => props.theme.fontSemiBold};
+// `
+
+const DateFilterInp = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   .custom_inp {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      .label {
+         margin-bottom: 0;
+      }
+   }
+   .label {
+      border-bottom: none;
+      padding-bottom: 0px;
+      margin-bottom: 8px;
+   }
+   .arrow {
+      font-size: 36px;
+      color: ${(props) => props.theme.mainColor};
+   }
 `
 
 const StyledFilter = styled.div`

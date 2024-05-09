@@ -14,10 +14,10 @@ import UserPopUp from './components/UserPopup'
 import NameLetter from './components/NameLetter'
 import { RiArrowLeftSLine } from 'react-icons/ri'
 import WarnTrigger from 'components/WarnToolTip'
-// import OrderStatus from 'components/OrderStatus'
+import OrderStatus from 'components/OrderStatus'
 import PermissionWrapper from 'components/PermissionWrapper'
-// import { CheckPermission } from 'utils/hooks/useQueries'
-// import { permissionKey } from 'components/PermissionWrapper'
+import { CheckPermission } from 'utils/hooks/useQueries'
+import { permissionKey } from 'components/PermissionWrapper'
 
 const subHeight = 45
 const heightAddition = 32
@@ -25,7 +25,7 @@ const heightAddition = 32
 const orderWarn = {
    isActive: true,
    label: 'Шинэ захиалга ирсэн байна',
-   btntext: 'Захриалгын жагсаалт',
+   btntext: 'Захиалгын жагсаалт',
    // path: 'settings/orderconfig',
    type: 'recommend', // error, recommend, required
    key: '',
@@ -43,7 +43,7 @@ const LeftMenu = ({ menuData }) => {
    const { storeid } = useParams()
    const { data: webData, isLoading } = getWeb({ storeid })
    const { data: webs = [] } = getWebList()
-   // const { isAccess } = CheckPermission({ accessKey: permissionKey.order_read })
+   const { isAccess } = CheckPermission({ accessKey: permissionKey.order_read })
 
    useEffect(() => {
       if (pathname.includes(`webspaces/${storeid}/order`)) {
@@ -101,7 +101,7 @@ const LeftMenu = ({ menuData }) => {
                   <RiArrowLeftSLine />
                </div>
 
-               {/* {isAccess && <OrderStatus menuOpen={menuOpen} />} */}
+               {isAccess && <OrderStatus menuOpen={menuOpen} />}
 
                <Popover open={isOpen} onOpenChange={setIsOpen} sideOffset={25} side="right" content={<UserPopUp setIsOpen={setIsOpen} data={user} />}>
                   <div data-state={pathname.includes('profile')} className={`user_parent ${menuOpen ? `` : `closed`}`}>

@@ -15,7 +15,6 @@ window.urls = {
    builder: process.env.REACT_APP_URL_BUILDER,
    web: process.env.REACT_APP_URL_CONFIG,
    auth: process.env.REACT_APP_URL_AUTH,
-   inapp: process.env.REACT_APP_URL_INAPP,
    mainservice: process.env.REACT_APP_URL_CONTENT,
    product: process.env.REACT_APP_URL_PRODUCT,
    userservice: process.env.REACT_APP_URL_USERSERVICE,
@@ -37,6 +36,7 @@ export const queryClient = new QueryClient({
 })
 
 const root = ReactDOM.createRoot(document.getElementById('root'))
+
 // ckeditor5-custom-build
 root.render(
    <CookiesProvider>

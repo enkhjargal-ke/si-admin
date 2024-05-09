@@ -40,7 +40,7 @@ export const getThemeSettings = (darkMode) => {
       fontSemiBold: '500',
       fontBold: '600',
       heightMd: 36,
-      heightSm: 29,
+      heightSm: 30,
       heightLg: 40,
       ...StatusPathTheme(darkMode),
    };
