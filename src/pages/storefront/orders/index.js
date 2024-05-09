@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import EmptyState from 'components/EmptyState'
@@ -9,24 +9,35 @@ import { qKey } from 'utils/config/queryKeys'
 import Header from 'components/layouts/Header'
 import { CommaPrice } from 'utils/CellRenders'
 import { FaEye } from 'react-icons/fa'
-import { Button, Table, TagActive, DatePicker, Label, Tabs, Dialog } from 'components/custom'
+import { Button, Table, TagActive, DatePicker, Label, Tabs, Dialog, TooltipWithTrigger } from 'components/custom'
 // import { DebouncedInput } from 'components/custom/Table';
 import { StyledPrice } from '../products'
 import styled from 'styled-components'
 import { LuListFilter } from 'react-icons/lu'
+import { BsArrowRight } from 'react-icons/bs'
 import { RiFileExcel2Line } from 'react-icons/ri'
+import { IoMdCloseCircle } from 'react-icons/io'
+
 // import fs from "fs"
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 
-const OrderIndex = (props) => {
-   const [isOpen, setIsOpen] = useState(false)
+const staticKeys = ['payment_pending', 'payment_success', 'canceled', 'out_for_delivery', 'delivered']
 
-   const [current, setCurrent] = useState('')
+const OrderIndex = (props) => {
+   const navigate = useNavigate()
+   const [sort, setSort] = useState()
+   const [isOpen, setIsOpen] = useState(false)
    const [download, setDownload] = useState(false)
    const [pagination, setPagination] = useState(defaultpag)
-   const navigate = useNavigate()
    const [search, setSearch, removeParam] = useCustomSearchParams({})
+
+   function convertSort(sortData) {
+      if (sortData?.[0]) {
+         return { sort: `${sortData?.[0].id}:${sortData?.[0].desc ? `desc` : `asc`}` }
+      }
+      return {}
+   }
 
    const { data: StatusData = [], isLoading: statusLoading } = useQuery({
       queryKey: [qKey.orderstatus],
@@ -36,16 +47,16 @@ const OrderIndex = (props) => {
             url: 'local-status',
          }),
    })
-
+   // sort: 'dt_updated_at:desc',
    const { data = [], isLoading } = useQuery({
-      queryKey: [qKey.order, { ...search, ...pagination }],
+      queryKey: [qKey.order, { ...search, ...pagination, ...sort }],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: 'order',
             fullResponse: true,
             // searchParams: {},
-            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, sort: 'dt_updated_at:desc', ...search },
+            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...search, ...convertSort(sort) },
          }),
       onSuccess: (resdata) => {
          if (resdata) {
@@ -56,14 +67,14 @@ const OrderIndex = (props) => {
 
    const { isFetching: excelLoading } = useQuery({
       enabled: download,
-      queryKey: [`${qKey.order}/excel`],
+      queryKey: [`${qKey.order}/excel`, { ...search, ...pagination, ...sort }],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: 'order/export',
             fullResponse: true,
             responseType: 'blob',
-            searchParams: { sort: 'dt_updated_at:desc', ...search },
+            searchParams: {  ...search, ...convertSort(sort) },
          }),
       onSuccess: (resdata) => {
          const url = URL.createObjectURL(new Blob([resdata], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
@@ -79,21 +90,14 @@ const OrderIndex = (props) => {
       navigate(rowData.id)
    }
 
-   useEffect(() => {
-      setCurrent(search.status)
-   }, [])
-
-   // console.log(StatusData, '--------->')
-
    return (
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} />
 
          <Tabs
-            items={[{ label: 'Бүгд', key: '' }, ...StatusData.map((item) => ({ label: item.status_name, key: item.status_key }))]}
-            activeKey={current}
+            items={[{ label: 'Бүгд', key: '' }, ...(StatusData.map((item) => ({ label: item.status_name, key: item.status_key }))?.filter((item) => staticKeys.includes(item.key)) ?? [])]}
+            activeKey={search?.status ?? ''}
             onChange={(e) => {
-               setCurrent(e)
                if (e === '') {
                   delete search?.status
                   setSearch(search)
@@ -120,6 +124,30 @@ const OrderIndex = (props) => {
                hideAction
                headAction={
                   <StyledHeadButtons>
+                     {search[`dt_created_at:btwn[0]`] && (
+                        <div className="filtered_button">
+                           Эхлэх: {search[`dt_created_at:btwn[0]`]?.slice(0, 10)}
+                           <IoMdCloseCircle
+                              onClick={() => {
+                                 removeParam('dt_created_at:btwn[0]')
+                              }}
+                              className="custom_icon"
+                           />
+                        </div>
+                     )}
+
+                     {search[`dt_created_at:btwn[1]`] && (
+                        <div className="filtered_button">
+                           Дуусах:{search[`dt_created_at:btwn[1]`]?.slice(0, 10)}
+                           <IoMdCloseCircle
+                              onClick={() => {
+                                 removeParam('dt_created_at:btwn[1]')
+                              }}
+                              className="custom_icon"
+                           />
+                        </div>
+                     )}
+
                      <Button
                         disabled={!!data && data.data?.length === 0}
                         loading={excelLoading}
@@ -131,6 +159,7 @@ const OrderIndex = (props) => {
                      >
                         Татах
                      </Button>
+
                      <Button onClick={() => setIsOpen((prev) => !prev)} sizes="sm" variant="secondary" fullradius icon={<LuListFilter />}>
                         Шүүх
                         {Object.keys(search)?.length === 0 ? null : <StyledCount className="count">{Object.keys(search)?.length}</StyledCount>}
@@ -143,7 +172,12 @@ const OrderIndex = (props) => {
                      header: 'Төлөв',
                      accessorKey: 'status',
                      cell: ({ getValue }) => {
-                        return <TagActive>{StatusData.find((item) => item.status_key === getValue())?.status_name ?? 'Алдаатай!'}</TagActive>
+                        const foundType = listKeyAsset?.find((item) => item?.key === getValue())
+                        return (
+                           <TagActive danger={foundType?.danger} isActive={foundType?.isActive}>
+                              {StatusData.find((item) => item.status_key === getValue())?.status_name ?? 'Алдаатай!'}
+                           </TagActive>
+                        )
                      },
                   },
                   ...columnDef,
@@ -152,6 +186,11 @@ const OrderIndex = (props) => {
                manualPagination
                pagination={pagination}
                setPagination={setPagination}
+
+
+               manualSorting
+               sort={sort}
+               setSort={setSort}
             />
          )}
 
@@ -166,6 +205,7 @@ const OrderIndex = (props) => {
                            onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[0]') : setSearch({ ...search, ['dt_created_at:btwn[0]']: value }))}
                            label="Эхлэх огноо"
                         />
+                        <BsArrowRight className="arrow" />
                         <DatePicker
                            value={search?.[`dt_created_at:btwn[1]`]}
                            onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[1]') : setSearch({ ...search, ['dt_created_at:btwn[1]']: value }))}
@@ -191,6 +231,49 @@ export default OrderIndex
 const StyledHeadButtons = styled.div`
    display: flex;
    gap: 18px;
+
+   .filtered_button {
+      max-width: 200px;
+      width: max-content;
+      border-radius: 50px;
+      padding: 6px 10px;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.lightMainColor};
+      color: ${(props) => props.theme.mainColor};
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      .custom_icon {
+         position: absolute;
+         right: -6px;
+         top: -40%;
+         opacity: 0;
+         scale: 0.5;
+         transition: all 0.2s ease;
+         cursor: pointer;
+         font-size: 20px;
+         color: red;
+         &:hover {
+            color: ${(props) => props.theme.dangerColor};
+         }
+      }
+      &:hover {
+         .custom_icon {
+            opacity: 1;
+            scale: 1;
+         }
+      }
+   }
+   .v2 {
+      cursor: pointer;
+      &:hover {
+         background-color: ${(props) => props.theme.bgHover};
+      }
+      svg {
+         font-size: 16px;
+      }
+   }
 `
 
 const StyledCount = styled.div`
@@ -212,13 +295,18 @@ const StyledFilter = styled.div`
             margin-bottom: 20px;
          }
          .date_inputs {
+            display: flex;
+            align-items: center;
+            gap: 20px;
             .label {
                border-bottom: none;
                padding-bottom: 0px;
                margin-bottom: 8px;
             }
-            display: flex;
-            gap: 20px;
+            .arrow {
+               font-size: 36px;
+               color: ${(props) => props.theme.lightTextColor};
+            }
          }
       }
    }
@@ -242,6 +330,15 @@ const columnDef = [
    {
       header: 'Код',
       accessorKey: 'order_number',
+      enableSorting: false,
+   },
+   {
+      header: 'Төлбөр',
+      accessorKey: 'is_paid',
+      cell: ({ getValue }) => {
+         // console.log(getValue())
+         return <TagActive danger>{getValue() ? `Төлсөн` : `Төлөөгүй`}</TagActive>
+      },
    },
    {
       header: 'Огноо',
@@ -250,6 +347,7 @@ const columnDef = [
          return formatDateToCustomISO(new Date(getValue()))?.slice(0, 16)?.replace('T', ' / ')
       },
    },
+
    {
       header: 'Төлөх дүн',
       accessorKey: 'pmnt_items_total',
@@ -262,11 +360,86 @@ const columnDef = [
       },
    },
    {
-      header: 'Хэнээс',
-      accessorKey: 'user_name',
+      header: 'Хаяг',
+      accessorKey: 'addr_city',
+      cell: ({ row }) => {
+         const addList = ['addr_city', 'addr_district', 'addr_street_line_1', 'addr_street_line_2', 'addr_details']
+         return (
+            <TooltipWithTrigger
+               content={addList.map((item, index) => {
+                  return <span key={index}>{row.original?.[item] ?? ''}, </span>
+               })}
+            >
+               <StyledLocation className="one_line">
+                  {addList.map((item, index) => {
+                     return <span key={index}>{row.original?.[item] ?? ''}, </span>
+                  })}
+               </StyledLocation>
+            </TooltipWithTrigger>
+         )
+      },
    },
    {
-      header: 'Холбогдох',
+      header: 'Хэрэглэгч',
       accessorKey: 'user_phone',
+   },
+]
+
+const StyledLocation = styled.div`
+   height: 16px;
+`
+
+// const staticKeys = ['payment_pending', 'payment_success', 'canceled', 'out_for_delivery', 'delivered']
+
+const listKeyAsset = [
+   {
+      key: 'payment_success',
+      isActive: true,
+   },
+   {
+      key: 'payment_pending',
+   },
+   {
+      key: 'canceled',
+      danger: true,
+   },
+   {
+      key: 'out_for_delivery',
+   },
+   {
+      key: 'delivered',
+      isActive: true,
+   },
+
+   // enenees doosh er ni ashiglahgui
+
+   {
+      key: 'pending',
+   },
+   {
+      key: 'order_confirmed',
+   },
+
+   {
+      key: 'order_success',
+      isActive: true,
+   },
+   {
+      key: 'refunded',
+      danger: true,
+   },
+   {
+      key: 'declined',
+      danger: true,
+   },
+   {
+      key: 'awaiting_delivery',
+   },
+   {
+      key: 'awaiting_pickup',
+   },
+
+   {
+      key: 'disputed',
    },
 ]
