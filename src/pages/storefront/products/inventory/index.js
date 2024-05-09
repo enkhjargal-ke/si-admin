@@ -51,6 +51,7 @@ const Inventory = (props) => {
    })
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
+   
    return (
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} />

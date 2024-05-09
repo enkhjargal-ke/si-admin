@@ -142,51 +142,51 @@ const Products = (props) => {
          {!search && data?.data?.hits?.hits?.length === 0 && Object.keys(filters)?.length === 0 ? (
             <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
          ) : (
-               <Table
-                  // hideHead
-                  isScroll
-                  action={handle}
-                  headAction={
-                     <StyledAction>
-                        {Object.keys(filters)?.map((item, index) => {
-                           return (
-                              <div className="filtered_button" key={index}>
-                                 {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
-                                 <IoMdCloseCircle
-                                    onClick={() => {
-                                       delete filters?.[item]
-                                       setFilters({ ...filters })
-                                    }}
-                                    className="custom_icon"
-                                 />
-                              </div>
-                           )
-                        })}
-
-                        {Object.keys(filters)?.length > 0 && (
-                           <div onClick={() => setFilters({})} className="filtered_button v2">
-                              <IoMdCloseCircle /> Цэвэрлэх
+            <Table
+               // hideHead
+               isScroll
+               action={handle}
+               headAction={
+                  <StyledAction>
+                     {Object.keys(filters)?.map((item, index) => {
+                        return (
+                           <div className="filtered_button" key={index}>
+                              {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
+                              <IoMdCloseCircle
+                                 onClick={() => {
+                                    delete filters?.[item]
+                                    setFilters({ ...filters })
+                                 }}
+                                 className="custom_icon"
+                              />
                            </div>
-                        )}
+                        )
+                     })}
 
-                        <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
-                           Шүүх
-                        </Button>
-                     </StyledAction>
-                  }
-                  loading={isLoading}
-                  columns={columnDef}
-                  data={data?.data?.hits?.hits?.map((item) => ({ id: item._id, ...item?._source })) ?? []}
-                  setSearch={(val) => (setSearch(val), setPagination((prev) => ({ ...prev, pageIndex: 0 })))}
-                  searchValue={search}
-                  manualPagination
-                  pagination={pagination}
-                  setPagination={setPagination}
-                  manualSorting
-                  sort={sort}
-                  setSort={setSort}
-                  // protectedKey={permissionKey.ecom_product_update}
-               />
+                     {Object.keys(filters)?.length > 0 && (
+                        <div onClick={() => setFilters({})} className="filtered_button v2">
+                           <IoMdCloseCircle /> Цэвэрлэх
+                        </div>
+                     )}
+
+                     <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
+                        Шүүх
+                     </Button>
+                  </StyledAction>
+               }
+               loading={isLoading}
+               columns={columnDef}
+               data={data?.data?.hits?.hits?.map((item) => ({ id: item._id, ...item?._source })) ?? []}
+               setSearch={(val) => (setSearch(val), setPagination((prev) => ({ ...prev, pageIndex: 0 })))}
+               searchValue={search}
+               manualPagination
+               pagination={pagination}
+               setPagination={setPagination}
+               manualSorting
+               sort={sort}
+               setSort={setSort}
+               // protectedKey={permissionKey.ecom_product_update}
+            />
          )}
          <Dialog open={confirm.isOpen} onCancel={(e) => setConfirm((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent

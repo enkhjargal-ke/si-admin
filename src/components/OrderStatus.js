@@ -77,7 +77,9 @@ const OrderStatus = ({ menuOpen }) => {
             </TooltipWithTrigger>
 
             <TooltipWithTrigger content="Админ дээр нэвтэрсэн нийт хэрэглэгчдийн тоо">
-               <div className="user_count"> {activeUserCount}</div>
+               <div className="user_sector">
+                  {menuOpen && `Нэвтэрсэн хэрэглэгчид:`} <div className="user_count"> {activeUserCount}</div>
+               </div>
             </TooltipWithTrigger>
          </div>
          {/* <TooltipWithTrigger content="Шинэ захиалга орж ирэхэд мэдэгдэл ирнэ">
@@ -159,17 +161,24 @@ const StyledStatus = styled.div`
    // .custom_audio {
    //    display: none;
    // }
-   .user_count {
-      font-weight: ${(props) => props.theme.fontBold};
-      width: 20px;
-      height: 20px;
-      border: 1px solid ${(props) => props.theme.borderColor};
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      position: relative;
-      cusror: pointer;
+   .user_sector {
+      display: flex;
+      align-items: center;
+      font-size: 10px;
+      gap: 4px;
+      .user_count {
+         font-weight: ${(props) => props.theme.fontBold};
+         width: 20px;
+         height: 20px;
+         border: 1px solid ${(props) => props.theme.borderColor};
+         border-radius: 50%;
+         display: grid;
+         place-items: center;
+         position: relative;
+         cusror: pointer;
+      }
    }
+
    .order_notification {
       font-weight: ${(props) => props.theme.fontBold};
       width: 26px;

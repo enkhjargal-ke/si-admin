@@ -21,7 +21,7 @@ function isDateOrNot(dateValue) {
    return ''
 }
 
-const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => {
+const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, onlyInp, ...props }) => {
    const [isOpen, setIsOpen] = useState(false)
 
    return (
@@ -38,6 +38,8 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                         <TextInput
                            error={fieldState?.error}
                            onlyInp
+                           sizes={sizes}
+                           radiusfull={radiusfull}
                            name={field.name}
                            ref={field.ref}
                            value={isDateOrNot(field.value)}
@@ -57,8 +59,10 @@ const DatePicker = ({ width, tooltip, label, className, onlyInp, ...props }) => 
                content={<DateContent {...props} onChange={(e) => props.onChange(props.register?.name ?? props.name, e, 'date')} setIsOpen={setIsOpen} />}
             >
                <TextInput
+                  radiusfull={radiusfull}
                   width={width}
                   error={props?.error}
+                  sizes={sizes}
                   onlyInp
                   name={props.name}
                   // value={props?.value ? format(props?.value, 'yyyy-MM-dd') : ''}
