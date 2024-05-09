@@ -1,92 +1,187 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
 import styled from 'styled-components'
-import { Checkbox, Table, Dialog, ImageHolder } from 'components/custom'
-// import DeleteContent from 'components/DeleteContent';
+import { Table, ImageHolder } from 'components/custom'
 import { useController } from 'react-hook-form'
-import { initialAction } from 'utils/config/enums'
-import AddTextButton from './AddTextButton'
+import { DebouncedInput } from 'components/custom/Table'
+import { IoMdAdd } from 'react-icons/io'
+import { GoTrash } from 'react-icons/go'
+import { CommaPrice } from 'utils/CellRenders'
 
-const SelectProduct = ({ control, padding, name, selfId = "" }) => {
-   const [selectData, setSelectData] = useState(initialAction)
+const SelectProduct = ({ control, name, padding }) => {
+   const [search, setSearch] = useState('')
    const { field } = useController({ control: control, name: name ?? 'productIds', defaultValue: [] })
    const { data: products, isLoading: productLoad } = useQuery({
       queryKey: [`${qKey.product}/search`],
-      queryFn: () => request({ url: `product/search`, mainUrl: window.urls.product }),
+      queryFn: () =>
+         request({
+            url: `product/search`,
+            mainUrl: window.urls.product,
+            searchParams: {
+               size: 1000,
+               // search: search,
+               sort: `createdAt:desc`,
+            },
+         }),
+      onSuccess: () => {},
    })
 
-   return (
-      <StyledSelect padding={padding}>
-         <div className="table_head">
-            <span className="text">Бүтээгдэхүүнүүд</span>
-            <AddTextButton onClick={() => setSelectData({ isOpen: true })} text="Бүтээгдэхүүн нэмэх, хасах" />
-         </div>
-         <Table
-            loading={productLoad}
-            columns={columnDef}
-            data={products?.hits.hits?.filter((item) => field.value.includes(item._id))?.map((item) => ({ id: item?._id, ...item?._source })) ?? []}
-            hidePagination
-            hideHead
-            hideTh
-         />
+   const addHandle = (data, type) => {
+      if (type === 'add') {
+         field.onChange([...field.value, data?.id])
+      } else {
+         field.onChange(field?.value?.filter((item) => item !== data?.id))
+      }
+   }
 
-         <Dialog depth={1} width={550} drawer title="Бүтээгдэхүүнүүд" open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
-            <ProductList field={field} data={products?.hits.hits?.map((item) => ({ id: item?._id, ...item?._source }))?.filter(item=>item.id !== selfId) ?? []} selected={selectData} />
-         </Dialog>
-      </StyledSelect>
+   const productList = products?.hits.hits?.map((item) => ({ id: item?._id, ...item?._source })) ?? []
+
+   const defualtList = useMemo(() => {
+      return (
+         productList
+            ?.filter((item) => !field.value.includes(item.id))
+            ?.filter((item) => {
+               if (search?.length < 2) {
+                  return item
+               }
+               if (item.name?.toLowerCase()?.includes(search.toLowerCase())) {
+                  return item
+               }
+            }) ?? []
+      )
+   }, [field.value, search, productLoad])
+
+   return (
+      <StyledSelectProduct padding={padding ?? `0px`}>
+         <div className="column">
+            <div className="label">
+               Бүтээгдэхүүний жагсаалт <span>Нийт: {defualtList?.length}</span>
+            </div>
+            <DebouncedInput disabled={productLoad} onlyInp={false} value={search} onChange={(value) => setSearch?.(String(value))} width="100%" sizes="md" placeholder="Нэрээр хайх..." />
+            <div className="scrollable">
+               <Table
+                  loading={productLoad}
+                  columns={columnDef}
+                  data={productList
+                     ?.filter((item) => !field.value.includes(item.id))
+                     ?.filter((item) => {
+                        if (search?.length < 2) {
+                           return item
+                        }
+                        if (item.name?.toLowerCase()?.includes(search.toLowerCase())) {
+                           return item
+                        }
+                     })}
+                  // data={listProduct}
+                  hidePagination
+                  hideHead
+                  hideAction
+                  additionalBtn={(rowdata) => {
+                     return (
+                        <div onClick={() => addHandle(rowdata?.data, 'add')} className="action">
+                           <IoMdAdd />
+                        </div>
+                     )
+                  }}
+               />
+            </div>
+         </div>
+
+         <div className="column">
+            <div className="label v2_label">
+               Сонгосон бүтээгдэхүүн <span>Сонгогдсон: {productList?.filter((item) => field.value.includes(item.id))?.length}</span>
+            </div>
+            <div className="scrollable">
+               <Table
+                  loading={productLoad}
+                  columns={columnDef}
+                  data={productList?.filter((item) => field.value.includes(item.id))}
+                  hidePagination
+                  hideHead
+                  hideAction
+                  additionalBtn={(rowdata) => {
+                     return (
+                        <div onClick={() => addHandle(rowdata?.data, 'delete')} className="action">
+                           <GoTrash />
+                        </div>
+                     )
+                  }}
+               />
+            </div>
+         </div>
+      </StyledSelectProduct>
    )
 }
 
 export default SelectProduct
 
-const StyledSelect = styled.div`
-   padding: ${(props) => props.padding ?? `0px`};
-   .table_head {
-      padding-bottom: 12px;
-      font-size: ${(props) => props.theme.fs2};
-      color: ${(props) => props.theme.lightTextColor};
-      font-weight: ${(props) => props.theme.fontSemiBold};
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+const StyledSelectProduct = styled.div`
+   display: flex;
+   gap: 30px;
+   margin-top: 8px;
+   padding: ${(props) => props.padding};
+   .column {
+      .label {
+         font-size: ${(props) => props.theme.fs2};
+         font-weight: ${(props) => props.theme.fontSemiBold};
+         margin-bottom: 16px;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .v2_label {
+         color: ${(props) => props.theme.mainColor};
+      }
+      .scrollable {
+         height: 50vh;
+         max-height: 50vh;
+         overflow-y: auto;
+      }
    }
 `
-
 const columnDef = [
-   {
-      header: '',
-      accessorKey: 'index',
-      size: 20,
-      cell: ({ row }) => {
-         return <StyledIndex>{row.index + 1}.</StyledIndex>
-      },
-   },
+   // {
+   //    header: '',
+   //    accessorKey: 'index',
+   //    size: 20,
+   //    cell: ({ row }) => {
+   //       return <StyledIndex>{row.index + 1}.</StyledIndex>
+   //    },
+   // },
    {
       header: '',
       accessorKey: 'image',
-      size: 50,
+      size: 60,
       cell: ({ getValue }) => {
          return (
             <StyledImage>
-               {' '}
                <img src={getValue() ? getValue() : ImageHolder} alt="img" />
             </StyledImage>
          )
       },
+      enableSorting: false,
    },
    {
-      header: '',
+      header: 'Нэр',
       accessorKey: 'name',
-      size: 300,
+      size: 240,
+      enableSorting: false,
+   },
+   {
+      header: 'Үнэ',
+      accessorKey: 'price',
+      cell: ({ getValue }) => {
+         return (
+            <StyledPrice>
+               <span className="price">₮</span> {CommaPrice(getValue())}
+            </StyledPrice>
+         )
+      },
+      enableSorting: false,
    },
 ]
-
-const StyledIndex = styled.div`
-   font-weight: ${(props) => props.theme.fontSemiBold};
-   color: ${(props) => props.theme.lightTextColor};
-`
 
 const StyledImage = styled.div`
    display: grid;
@@ -95,60 +190,23 @@ const StyledImage = styled.div`
       border-radius: ${(props) => props.theme.halfBorderRadius};
       width: 28px;
       height: 28px;
+      min-width: 28px;
       overflow: hidden;
       object-fit: cover;
    }
 `
 
-const ProductList = ({ data, field }) => {
-   return (
-      <StyledList>
-         <div className="header_search"></div>
-         <div className="list_parent">
-            {data?.map((item, index) => {
-               return (
-                  <div
-                     key={index}
-                     onClick={() =>
-                        field.value?.includes(item.id) ? field.onChange(field.value?.filter((element) => element !== item.id)) : field.onChange([...(field.value ?? []), item.id])
-                     }
-                     className="items"
-                  >
-                     <Checkbox checked={field.value?.includes(item.id)} />
-                     <img src={item?.image ?? ImageHolder} alt="img" />
-                     <span className="name">{item?.name}</span>
-                  </div>
-               )
-            })}
-         </div>
-      </StyledList>
-   )
-}
-
-const StyledList = styled.div`
-   padding: 25px 0px;
-   .list_parent {
-      .items {
-         padding: 14px 30px;
-         display: grid;
-         align-items: center;
-         grid-template-columns: 40px 40px 1fr;
-         gap: 18px;
-         font-size: ${(props) => props.theme.fs2};
-         border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
-         cursor: pointer;
-         &:last-child {
-            border-bottom: none;
-         }
-         img {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            border-radius: 50%;
-         }
-         &:hover {
-            background-color: ${(props) => props.theme.bgHover};
-         }
-      }
+export const StyledPrice = styled.div`
+   display: flex;
+   align-items: flex-end;
+   // justify-content: flex-end;
+   gap: 6px;
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   font-size: ${(props) => props.theme.fs};
+   .price {
+      font-weight: 300;
+      color: ${(props) => props.theme.lightTextColor};
+      font-size: ${(props) => props.theme.fs2};
+      opacity: 0.8;
    }
 `

@@ -49,9 +49,7 @@ const index = (props) => {
       onSuccess: () => {
          useReFetch(`${qKey.slot}/${bookingLimitType}/list`)
          // useReFetch(`${qKey.slot}/unlimited/list`);
-         // messageAlert('Хүсэлт амжилттай');
          setSelectData({ isOpen: false })
-         // setPagination({ pageSize: resdata.meta?.page_size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.total });
          setRowSelection({})
       },
    })

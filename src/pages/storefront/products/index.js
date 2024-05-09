@@ -36,6 +36,7 @@ import { IoMdCloseCircle } from 'react-icons/io'
 // import UseBardAi from 'components/UseBardAi';
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
+const initialSort = { id: 'updatedAt', desc: true }
 
 export const prodFetchBody = {
    fullResponse: true,
@@ -46,6 +47,7 @@ export const prodFetchBody = {
 // const formatter = Intl.DateTimeFormat('mn')
 
 const Products = (props) => {
+   const [sort, setSort] = useState([initialSort])
    const [filters, setFilters] = useCustomSearchParams()
    const [isOpen, setIsOpen] = useState(false)
 
@@ -53,8 +55,15 @@ const Products = (props) => {
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch] = useState('')
 
+   function convertSort(sortData) {
+      if (sortData?.[0]) {
+         return { sort: `${sortData?.[0].id}=${sortData?.[0].desc ? `desc` : `asc`}` }
+      }
+      return {}
+   }
+
    const { data, isLoading, refetch } = useQuery({
-      queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex, search, filters])], //JSON.stringify(pagination)
+      queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex, search, filters, sort])], //JSON.stringify(pagination)
       queryFn: () =>
          request({
             ...prodFetchBody,
@@ -63,6 +72,8 @@ const Products = (props) => {
                page: pagination?.pageIndex + 1,
                search: search,
                ...(filters ?? {}),
+
+               ...convertSort(sort),
             },
          }),
       onSuccess: (resdata) => {
@@ -171,6 +182,9 @@ const Products = (props) => {
                manualPagination
                pagination={pagination}
                setPagination={setPagination}
+               manualSorting
+               sort={sort}
+               setSort={setSort}
                // protectedKey={permissionKey.ecom_product_update}
             />
          )}
@@ -311,30 +325,10 @@ const columnDef = [
       },
       enableHiding: false,
    },
-
    {
-      header: 'Нэмэлт зурагнууд',
-      accessorKey: 'images',
-      size: 100,
-      cell: ({ getValue }) => {
-         return (
-            <StyledImages>
-               {getValue()?.length === 0 ? (
-                  <img src={ImageHolder} alt="img" />
-               ) : (
-                  getValue()
-                     ?.slice(0, 3)
-                     ?.map((item, index) => {
-                        return (
-                           <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="200px" key={index} content={<ContentImage value={item} />}>
-                              <img key={index} src={item} alt="img" />
-                           </TooltipComponent>
-                        )
-                     })
-               )}
-            </StyledImages>
-         )
-      },
+      header: 'Өөрчлөгдсөн огноо',
+      accessorKey: 'updatedAt',
+      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
    },
    {
       header: 'Хөнгөлөлт',
@@ -389,13 +383,46 @@ const columnDef = [
       accessorKey: 'sku',
       defaultHide: true,
    },
+
+   {
+      header: 'Үүсгэсэн огноо',
+      accessorKey: 'createdAt',
+      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      defaultHide: true,
+   },
+
+   {
+      header: 'Нэмэлт зурагнууд',
+      accessorKey: 'images',
+      size: 100,
+      cell: ({ getValue }) => {
+         return (
+            <StyledImages>
+               {getValue()?.length === 0 ? (
+                  <img src={ImageHolder} alt="img" />
+               ) : (
+                  getValue()
+                     ?.slice(0, 3)
+                     ?.map((item, index) => {
+                        return (
+                           <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="200px" key={index} content={<ContentImage value={item} />}>
+                              <img key={index} src={item} alt="img" />
+                           </TooltipComponent>
+                        )
+                     })
+               )}
+            </StyledImages>
+         )
+      },
+      defaultHide: true,
+   },
    {
       header: 'Төлөв',
       accessorKey: 'isPublished',
       size: 50,
       enableSorting: false,
       cell: ({ row, getValue }) => {
-         return <StyledStatus isAction={row.original?.rowAction}>{getValue() ? <PiEyeLight /> : <PiEyeSlashLight />}</StyledStatus>
+         return <StyledStatus isAction={row.original?.rowAction}>{getValue() ? <PiEyeLight /> : <PiEyeSlashLight className="inactive" />}</StyledStatus>
       },
       // defaultHide: true,
    },
@@ -477,5 +504,8 @@ const StyledStatus = styled.div`
       &:hover {
          opacity: 0.8;
       }
+   }
+   .inactive {
+      color: ${(props) => props.theme.lightTextColor};
    }
 `

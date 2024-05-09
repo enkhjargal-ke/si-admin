@@ -131,7 +131,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                      <DebouncedInput
                         value={props.setSearch ? props.searchValue : globalFilter ?? ''}
                         onChange={(value) => props.setSearch?.(String(value)) ?? setGlobalFilter(String(value))}
-                        placeholder="Бүх талбараар хайх..."
+                        placeholder={props.searchPlaceHolder??"Бүх талбараар хайх..."}
                      />
                   ) : (
                      <div />
@@ -311,15 +311,23 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
 
          {!props.hidePagination && (
             <div className="footer_parent">
-               <Select
-                  value={table.getState().pagination?.pageSize?.toString()}
-                  options={[defaultsize, 16, 20, 30, 40, 50].map((el) => ({
-                     value: el.toString(),
-                     children: el.toString(),
-                  }))}
-                  sizes="sm"
-                  onChange={(value) => table.setPageSize(Number(value))}
-               />
+               <div className="left_sector">
+                  <Select
+                     value={table.getState().pagination?.pageSize?.toString()}
+                     options={[defaultsize, 16, 20, 30, 40, 50].map((el) => ({
+                        value: el.toString(),
+                        children: el.toString(),
+                     }))}
+                     sizes="sm"
+                     onChange={(value) => table.setPageSize(Number(value))}
+                  />
+                  {props.pagination?.total > 0 && (
+                     <div className="total_info">
+                        <span className="field">Нийт:</span>
+                        {props.pagination?.total}
+                     </div>
+                  )}
+               </div>
 
                <div className="right_sector">
                   {/* <div className="page_info">
@@ -422,6 +430,18 @@ const Container = styled.div`
       display: flex;
       justify-content: space-between;
       align-items: center;
+      .left_sector {
+         display: flex;
+         align-items: center;
+         gap: 20px;
+         .total_info {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: ${(props) => props.theme.fs3};
+            // font-weight:500;
+         }
+      }
       .right_sector {
          display: flex;
          align-items: center;
@@ -668,7 +688,7 @@ export function DebouncedInput({ value: initialValue, onChange, debounce = 700, 
       return () => clearTimeout(timeout)
    }, [debounce, value])
 
-   return <TextInput onlyInp addonBefore={<IoSearchOutline />} width={`250px`} sizes="sm" radiusfull {...props} value={value} onChange={(_, value) => setValue(value)} />
+   return <TextInput onlyInp={props.onlyInp??true} addonBefore={<IoSearchOutline />} width={props.width??`250px`} sizes={props.sizes??"sm"}radiusfull {...props} value={value} onChange={(_, value) => setValue(value)} />
 }
 
 const Actionstyle = styled.div`
