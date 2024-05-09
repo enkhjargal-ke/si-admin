@@ -38,7 +38,6 @@ const OrderList = React.lazy(() => import('pages/storefront/timeservice/order'))
 const OrderAction = React.lazy(() => import('pages/storefront/timeservice/order/Action'))
 const Slot = React.lazy(() => import('pages/storefront/timeservice/slot'))
 const SlotAction = React.lazy(() => import('pages/storefront/timeservice/slot/Action'))
-
 const Category = React.lazy(() => import('pages/storefront/products/category'))
 const Discount = React.lazy(() => import('pages/storefront/products/discount'))
 const DiscountAction = React.lazy(() => import('pages/storefront/products/discount/Action'))
@@ -47,7 +46,6 @@ const OrderDetail = React.lazy(() => import('pages/storefront/orders/OrderDetail
 const OrderStatus = React.lazy(() => import('pages/storefront/orders/status/OrderStatus'))
 const StatusAction = React.lazy(() => import('pages/storefront/orders/status/StatusAction'))
 const StatusPath = React.lazy(() => import('pages/storefront/orders/status_path/StatusPathPage'))
-
 const MainConfig = React.lazy(() => import('pages/storefront/orders/MainConfig'))
 const Brand = React.lazy(() => import('pages/storefront/products/brand'))
 const StoreUser = React.lazy(() => import('pages/storefront/storeuser'))
