@@ -38,6 +38,7 @@ const Discount = (props) => {
 
    const [current, setCurrent] = useState('LIVE')
    const [pagination, setPagination] = useState(defaultpag)
+   
    const { isLoading, data, refetch, isRefetching } = useQuery({
       queryKey: [qKey.discount, JSON.stringify([pagination.pageSize, pagination.pageIndex, current, sort, search])],
       queryFn: () =>

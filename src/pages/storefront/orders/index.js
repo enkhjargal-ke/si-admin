@@ -25,6 +25,7 @@ const defaultpag = { pageSize: 10, pageIndex: 0 }
 const staticKeys = ['payment_pending', 'payment_success', 'canceled', 'out_for_delivery', 'delivered']
 
 const OrderIndex = (props) => {
+   const [alert, setAlert] = useState(false)
    const navigate = useNavigate()
    const [sort, setSort] = useState()
    const [isOpen, setIsOpen] = useState(false)
@@ -74,7 +75,7 @@ const OrderIndex = (props) => {
             url: 'order/export',
             fullResponse: true,
             responseType: 'blob',
-            searchParams: {  ...search, ...convertSort(sort) },
+            searchParams: { ...search, ...convertSort(sort) },
          }),
       onSuccess: (resdata) => {
          const url = URL.createObjectURL(new Blob([resdata], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
@@ -83,6 +84,8 @@ const OrderIndex = (props) => {
          link.setAttribute('download', 'Захиалга.xlsx')
          link.click()
          setDownload(false)
+
+         setAlert(false)
       },
    })
 
@@ -90,9 +93,65 @@ const OrderIndex = (props) => {
       navigate(rowData.id)
    }
 
+   const FilteredComp = () => {
+      return (
+         <>
+            {search[`dt_created_at:btwn[0]`] && (
+               <FilterButtons>
+                  Эхлэх: {search[`dt_created_at:btwn[0]`]?.slice(0, 10)}
+                  <IoMdCloseCircle
+                     onClick={() => {
+                        removeParam('dt_created_at:btwn[0]')
+                     }}
+                     className="custom_icon"
+                  />
+               </FilterButtons>
+            )}
+            {search[`dt_created_at:btwn[1]`]&& search[`dt_created_at:btwn[0]`] && <BsArrowRight className="arrow" />}
+            {search[`dt_created_at:btwn[1]`] && (
+               <FilterButtons>
+                  Дуусах:{search[`dt_created_at:btwn[1]`]?.slice(0, 10)}
+                  <IoMdCloseCircle
+                     onClick={() => {
+                        removeParam('dt_created_at:btwn[1]')
+                     }}
+                     className="custom_icon"
+                  />
+               </FilterButtons>
+            )}
+         </>
+      )
+   }
+
    return (
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} />
+         <Dialog title="Анхааруулга" open={alert} onCancel={(e) => setAlert(e)}>
+            <StyledAlertEXCEL>
+               <div className="title">Админ дээр харагдаж буй нийт тоогоор татна</div>
+               <div className="alert_description">Эхлэх, дуусах өдөр болон статусаар шүүснийхээ дараагаар татах боломжтой</div>
+
+               <div className="filters_par">
+                  <FilteredComp />
+               </div>
+
+               <div className="button_parent">
+                  <div className="filters_par">
+                     Нийт тоо: <span className="big"> {data?.data?.length ?? 0}</span>
+                  </div>
+                  <Button
+                     disabled={!!data && data.data?.length === 0}
+                     loading={excelLoading}
+                     onClick={() => setDownload(true)}
+                     // variant="secondary"
+                     fullradius
+                     icon={<RiFileExcel2Line />}
+                  >
+                     Татах
+                  </Button>
+               </div>
+            </StyledAlertEXCEL>
+         </Dialog>
 
          <Tabs
             items={[{ label: 'Бүгд', key: '' }, ...(StatusData.map((item) => ({ label: item.status_name, key: item.status_key }))?.filter((item) => staticKeys.includes(item.key)) ?? [])]}
@@ -124,34 +183,11 @@ const OrderIndex = (props) => {
                hideAction
                headAction={
                   <StyledHeadButtons>
-                     {search[`dt_created_at:btwn[0]`] && (
-                        <div className="filtered_button">
-                           Эхлэх: {search[`dt_created_at:btwn[0]`]?.slice(0, 10)}
-                           <IoMdCloseCircle
-                              onClick={() => {
-                                 removeParam('dt_created_at:btwn[0]')
-                              }}
-                              className="custom_icon"
-                           />
-                        </div>
-                     )}
-
-                     {search[`dt_created_at:btwn[1]`] && (
-                        <div className="filtered_button">
-                           Дуусах:{search[`dt_created_at:btwn[1]`]?.slice(0, 10)}
-                           <IoMdCloseCircle
-                              onClick={() => {
-                                 removeParam('dt_created_at:btwn[1]')
-                              }}
-                              className="custom_icon"
-                           />
-                        </div>
-                     )}
-
+                     <FilteredComp />
                      <Button
                         disabled={!!data && data.data?.length === 0}
-                        loading={excelLoading}
-                        onClick={() => setDownload(true)}
+                        // loading={excelLoading}
+                        onClick={() => setAlert(true)}
                         sizes="sm"
                         variant="secondary"
                         fullradius
@@ -186,8 +222,6 @@ const OrderIndex = (props) => {
                manualPagination
                pagination={pagination}
                setPagination={setPagination}
-
-
                manualSorting
                sort={sort}
                setSort={setSort}
@@ -228,43 +262,80 @@ const OrderIndex = (props) => {
 
 export default OrderIndex
 
-const StyledHeadButtons = styled.div`
+const StyledAlertEXCEL = styled.div`
    display: flex;
-   gap: 18px;
-
-   .filtered_button {
-      max-width: 200px;
-      width: max-content;
-      border-radius: 50px;
-      padding: 6px 10px;
-      border: 1px solid ${(props) => props.theme.borderColor};
-      background-color: ${(props) => props.theme.lightMainColor};
-      color: ${(props) => props.theme.mainColor};
-      position: relative;
+   flex-direction: column;
+   gap: 10px;
+   .title {
+      font-size: ${(props) => props.theme.fs4};
+      font-weight: 500;
+   }
+   .alert_description {
+      font-size: ${(props) => props.theme.fs2};
+      font-style: italic;
+      color:${(props) => props.theme.warnColor};
+      line-height:22px;
+      margin-bottom:22px;
+   }
+   .filters_par {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      .custom_icon {
-         position: absolute;
-         right: -6px;
-         top: -40%;
-         opacity: 0;
-         scale: 0.5;
-         transition: all 0.2s ease;
-         cursor: pointer;
-         font-size: 20px;
-         color: red;
-         &:hover {
-            color: ${(props) => props.theme.dangerColor};
-         }
-      }
-      &:hover {
-         .custom_icon {
-            opacity: 1;
-            scale: 1;
+      color: ${(props) => props.theme.mainColor};
+      align-items:center;
+      gap: 18px;
+   }
+   .button_parent {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      .filters_par {
+         display: flex;
+         gap: 4px;
+         .big {
+            font-size: ${(props) => props.theme.fs3};
+            font-weight: 600;
          }
       }
    }
+`
+
+const FilterButtons = styled.div`
+   max-width: 200px;
+   width: max-content;
+   border-radius: 50px;
+   padding: 6px 10px;
+   border: 1px solid ${(props) => props.theme.borderColor};
+   background-color: ${(props) => props.theme.lightMainColor};
+   color: ${(props) => props.theme.mainColor};
+   position: relative;
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   .custom_icon {
+      position: absolute;
+      right: -6px;
+      top: -40%;
+      opacity: 0;
+      scale: 0.5;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-size: 20px;
+      color: red;
+      &:hover {
+         color: ${(props) => props.theme.dangerColor};
+      }
+   }
+   &:hover {
+      .custom_icon {
+         opacity: 1;
+         scale: 1;
+      }
+   }
+`
+
+const StyledHeadButtons = styled.div`
+   display: flex;
+   align-items:center;
+   gap: 18px;
    .v2 {
       cursor: pointer;
       &:hover {
@@ -336,8 +407,11 @@ const columnDef = [
       header: 'Төлбөр',
       accessorKey: 'is_paid',
       cell: ({ getValue }) => {
-         // console.log(getValue())
-         return <TagActive danger>{getValue() ? `Төлсөн` : `Төлөөгүй`}</TagActive>
+         return (
+            <TagActive danger={!getValue()} isActive={getValue()}>
+               {getValue() ? `Төлсөн` : `Төлөөгүй`}
+            </TagActive>
+         )
       },
    },
    {
@@ -378,6 +452,7 @@ const columnDef = [
             </TooltipWithTrigger>
          )
       },
+      enableSorting: false,
    },
    {
       header: 'Хэрэглэгч',
