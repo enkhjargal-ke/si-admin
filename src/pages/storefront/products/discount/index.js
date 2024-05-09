@@ -48,7 +48,6 @@ const Discount = (props) => {
             searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, state: current, ...convertSort(sort), query: search },
          }),
       onSuccess: (resdata) => {
-         // console.log(resdata, "-------->resdata1")
          setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount })
       },
    })
