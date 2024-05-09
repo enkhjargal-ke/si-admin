@@ -54,7 +54,7 @@ const Tabitems = ({ items, currentTab, onChange, setActiveBorder }) => {
 const StyledTabs = styled.div`
    position: relative;
    display: flex;
-   gap: ${(props) => (props.fill ? `0px` : `30px`)};
+   gap: ${(props) => (props.fill ? `0px` : `20px`)};
    margin-bottom: ${(props) => (props.fill ? `0px` : `20px`)};
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
    max-width:100%;
@@ -64,7 +64,7 @@ const StyledTabs = styled.div`
       cursor: pointer;
       line-height: 46px;
       font-weight: ${(props) => props.theme.fontSemiBold};
-      font-size: ${(props) => props.theme.fs2};
+      font-size: ${(props) => props.theme.fs};
       color: ${(props) => props.theme.lightTextColor};
       user-select: none;
       display: flex;
