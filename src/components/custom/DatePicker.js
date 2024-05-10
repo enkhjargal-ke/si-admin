@@ -10,6 +10,7 @@ import { Label, TextInput } from 'components/custom'
 import 'react-day-picker/dist/style.css'
 import { Controller } from 'react-hook-form'
 import { TextInputStyle } from './TextInput'
+import { endOfDay, startOfDay } from 'date-fns'
 
 function isDateOrNot(dateValue) {
    if (dateValue) {
@@ -21,7 +22,7 @@ function isDateOrNot(dateValue) {
    return ''
 }
 
-const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, onlyInp, ...props }) => {
+const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, typeOFDate, onlyInp, ...props }) => {
    const [isOpen, setIsOpen] = useState(false)
 
    return (
@@ -34,7 +35,12 @@ const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, onlyI
                rules={props.rules}
                render={({ field, fieldState }) => {
                   return (
-                     <Popover sideOffset={10} open={isOpen} onOpenChange={setIsOpen} content={<DateContent {...field} onChange={(event) => field.onChange(event)} setIsOpen={setIsOpen} />}>
+                     <Popover
+                        sideOffset={10}
+                        open={isOpen}
+                        onOpenChange={setIsOpen}
+                        content={<DateContent typeOFDate={typeOFDate} {...field} onChange={(event) => field.onChange(event)} setIsOpen={setIsOpen} />}
+                     >
                         <TextInput
                            error={fieldState?.error}
                            onlyInp
@@ -56,7 +62,7 @@ const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, onlyI
                open={isOpen}
                onOpenChange={setIsOpen}
                sideOffset={10}
-               content={<DateContent {...props} onChange={(e) => props.onChange(props.register?.name ?? props.name, e, 'date')} setIsOpen={setIsOpen} />}
+               content={<DateContent typeOFDate={typeOFDate} {...props} onChange={(e) => props.onChange(props.register?.name ?? props.name, e, 'date')} setIsOpen={setIsOpen} />}
             >
                <TextInput
                   radiusfull={radiusfull}
@@ -126,11 +132,19 @@ export default DatePicker
 
 // const NU_LOCALE = 'ar-u-nu-arab';
 
-const DateContent = forwardRef(({ setIsOpen, ...props }) => {
+const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }) => {
    const [selected, setSelected] = React.useState('')
 
    const clickHandle = (value) => {
       // setSelected(value);
+      if (typeOFDate === 'endOf') {
+         value = endOfDay(value)
+      }
+
+      if (typeOFDate === 'startOf') {
+         value = startOfDay(value)
+      }
+
       props.onChange?.(formatISO(value, "yyyy-MM-dd'T'HH:mm:ss'Z'"))
       setIsOpen(false)
    }
