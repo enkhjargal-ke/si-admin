@@ -1,38 +1,38 @@
-import React, { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import Header from 'components/layouts/Header';
-import { width } from '../formdata';
-import styled from 'styled-components';
-import { Skeleton, zoomOut, fadeInUp, StyledSelectBody, StyledCard, BorderLeft, TopBorder } from '../components/Styles';
-import { BsDatabase } from 'react-icons/bs';
-import { IoCopyOutline, IoClose } from 'react-icons/io5';
-import { RxPlus } from 'react-icons/rx';
-import { qKey } from 'utils/config/queryKeys';
-import { Switch, Button, Dialog } from 'components/custom';
-import request, { useReFetch } from 'utils/request';
-import { useParams, useNavigate } from 'react-router-dom';
-import { useMutation } from '@tanstack/react-query';
-import { useGetFT } from 'utils/hooks/useQueries';
-import { BsTrash3 } from 'react-icons/bs';
-import SelectWithIcon from 'components/SelectWithIcon';
-import { columns, StyledItem, selectTypes, ftAssets } from '../components/SelectItems';
+import React, { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import Header from 'components/layouts/Header'
+import styled from 'styled-components'
+import { Skeleton, zoomOut, fadeInUp, StyledSelectBody, StyledCard, BorderLeft, TopBorder } from '../components/Styles'
+import { BsDatabase } from 'react-icons/bs'
+import { IoCopyOutline, IoClose } from 'react-icons/io5'
+import { RxPlus } from 'react-icons/rx'
+import { qKey } from 'utils/config/queryKeys'
+import { Switch, Button, Dialog } from 'components/custom'
+import request, { useReFetch } from 'utils/request'
+import { useParams, useNavigate } from 'react-router-dom'
+import { useMutation } from '@tanstack/react-query'
+import { useGetFT } from 'utils/hooks/useQueries'
+import { BsTrash3 } from 'react-icons/bs'
+import SelectWithIcon from 'components/SelectWithIcon'
+import { columns, StyledItem, selectTypes, ftAssets } from '../components/SelectItems'
 
-import DeleteContent from 'components/DeleteContent';
+import DeleteContent from 'components/DeleteContent'
 
-const initialchoice = { value: 'Сонголт 1', label: 'Сонголт 1', focus: true };
-const initial = { title: '', description: '' };
-const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice: [initialchoice] };
+const initialchoice = { value: 'Сонголт 1', label: 'Сонголт 1', focus: true }
+const initial = { title: '', description: '' }
+const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice: [initialchoice] }
+// const = [ 'active', 'inactive', 'exceeded', 'expired' ]
 
 const chAction = (length) => {
-   return { value: `Сонголт ${length + 1}`, label: `Сонголт ${length + 1}`, focus: true };
-};
+   return { value: `Сонголт ${length + 1}`, label: `Сонголт ${length + 1}`, focus: true }
+}
 // custom states = [ 'focus', delete, error, errMessage ]
 const Forms = () => {
-   const navigate = useNavigate();
-   const { typeid, storeid } = useParams();
+   const navigate = useNavigate()
+   const { typeid, storeid } = useParams()
    // const isNew = typeid === 'new'
-   const [confirm, setConfirm] = useState({ isOpen: false });
-   const [cardlist, setCardlist] = useState([]);
+   const [confirm, setConfirm] = useState({ isOpen: false })
+   const [cardlist, setCardlist] = useState([])
    const {
       watch,
       register,
@@ -42,36 +42,36 @@ const Forms = () => {
       reset,
       setError,
       clearErrors,
-   } = useForm({ defaultValues: initial });
+   } = useForm({ defaultValues: initial })
 
    const setdata = (title, result) => {
       title.forEach((_, index) => {
-         let str = title.slice(0, index + 1);
+         let str = title.slice(0, index + 1)
          setTimeout(() => {
-            setValue('title', str.join(''));
-         }, index * 70);
-      });
+            setValue('title', str.join(''))
+         }, index * 70)
+      })
       if (result?._source?.fields?.length > 0) {
-         setCardlist(result?._source?.fields.map((item, index) => (index === 0 ? { ...item, focus: true } : item)));
-         return;
+         setCardlist(result?._source?.fields.map((item, index) => (index === 0 ? { ...item, focus: true } : item)))
+         return
       }
       //only when fields length zero
-      setTimeout(() => setCardlist([initalcard]), 500);
-   };
+      setTimeout(() => setCardlist([initalcard]), 500)
+   }
 
    const { isLoading: loading } = useGetFT({
       qId: typeid,
       options: {
          onSuccess: (resdata) => {
-            reset({ _id: resdata._id, description: resdata?._source?.description });
-            setdata(resdata?._source?.title?.split(''), resdata);
+            reset({ _id: resdata._id, description: resdata?._source?.description })
+            setdata(resdata?._source?.title?.split(''), resdata)
          },
       },
-   });
+   })
 
    // .[getDefaultLang()]
 
-   const mainState = watch();
+   const mainState = watch()
 
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
@@ -82,86 +82,84 @@ const Forms = () => {
             method: body.method,
          }),
       onSuccess: () => {
-         useReFetch(qKey.ft);
+         useReFetch(qKey.ft)
       },
-   });
+   })
 
    const saveAction = (data) => {
       const withError = cardlist
          ?.map((item) => {
             if (!item.label || item.label === '') {
                if (selectTypes.includes(item.type) || item.key || cardlist.length === 1) {
-                  return { ...item, focus: true, error: true }; // only work on selecttype && with key
+                  return { ...item, focus: true, error: true } // only work on selecttype && with key
                } else {
-                  return { ...item, delete: true, focus: false, error: false };
+                  return { ...item, delete: true, focus: false, error: false }
                }
             } else {
-               return { ...item, focus: false, error: false };
+               return { ...item, focus: false, error: false }
             }
          })
-         .filter((item) => !item.delete);
+         .filter((item) => !item.delete)
 
-      const countErr = withError.filter((item) => item.error);
+      const countErr = withError.filter((item) => item.error)
 
       if (countErr.length > 0) {
-         setCardlist(withError);
-         return;
+         setCardlist(withError)
+         return
       }
 
-      const bodyData = { ...data, onlyAuth: false, status: 'active', fields: withError };
-      mutate({ url: '/full', method: 'patch', data: bodyData }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) });
-   };
+      const bodyData = { ...data, onlyAuth: false, status: 'active', fields: withError }
+      mutate({ url: '/full', method: 'patch', data: bodyData }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) })
+   }
 
    const rowDelete = (key) => {
-      setCardlist((prev) =>
-         prev.map((item, ind) => (key !== ind ? (prev.length === 2 ? { ...item, focus: true } : item) : { ...item, closed: true }))
-      );
-      setTimeout(() => setCardlist((prev) => prev.filter((_, ind) => key !== ind)), 290);
-   };
+      setCardlist((prev) => prev.map((item, ind) => (key !== ind ? (prev.length === 2 ? { ...item, focus: true } : item) : { ...item, closed: true })))
+      setTimeout(() => setCardlist((prev) => prev.filter((_, ind) => key !== ind)), 290)
+   }
 
    const deleteAction = (type, key) => {
       if (type === 'row') {
-         rowDelete(key);
-         setConfirm({ isOpen: false });
-         return;
+         rowDelete(key)
+         setConfirm({ isOpen: false })
+         return
       }
-      mutate({ url: `?id=${typeid}`, method: 'delete', data: {} }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) });
-      setConfirm({ isOpen: false });
-   };
+      mutate({ url: `?id=${typeid}`, method: 'delete', data: {} }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) })
+      setConfirm({ isOpen: false })
+   }
 
    const onChange = (name, value /* type */) => {
       // if (type === 'select') {
       //    return;
       // }
-      setValue(name, value);
-   };
+      setValue(name, value)
+   }
 
    const onChangeContent = (name, value, key) => {
-      if (name === 'delete') return rowDelete(key);
+      if (name === 'delete') return rowDelete(key)
 
       setCardlist(
          (prev) =>
             // prev.map((item, ind) => (key === ind ? { ...item, [name]: value, choice: selectType ? initialchoice : [] } : item))
             prev.map((item, ind) => (key === ind ? { ...item, [name]: value } : item))
          // error: value === '' ? true : false,
-      );
-   };
+      )
+   }
 
    const Actions = (type, data) => {
       if (!mainState.title || mainState.title === '') {
-         setError('title', { message: 'Гарчиг оруулна уу' }, { shouldFocus: true });
-         return;
+         setError('title', { message: 'Гарчиг оруулна уу' }, { shouldFocus: true })
+         return
       }
-      clearErrors();
-      setCardlist((prev) => [...prev.map((item) => ({ ...item, focus: false })), type === 'add' ? initalcard : data]);
-   };
+      clearErrors()
+      setCardlist((prev) => [...prev.map((item) => ({ ...item, focus: false })), type === 'add' ? initalcard : data])
+   }
 
    const onFocusCard = (index) => {
-      setCardlist((prev) => prev.map((item, ind) => ({ ...item, error: false, focus: index === ind })));
-   };
+      setCardlist((prev) => prev.map((item, ind) => ({ ...item, error: false, focus: index === ind })))
+   }
 
    const selectOnChange = (value, index, parentIndex, type) => {
-      const btype = type === 'blur';
+      const btype = type === 'blur'
       setCardlist((prev) =>
          prev.map((item, ind) =>
             parentIndex === ind
@@ -169,20 +167,20 @@ const Forms = () => {
                     ...item,
                     choice: item.choice.map((choiceitem, inds) => {
                        if (inds === index) {
-                          return btype && value === '' ? chAction(inds) : { value: value, label: value };
+                          return btype && value === '' ? chAction(inds) : { value: value, label: value }
                        } else {
-                          return choiceitem;
+                          return choiceitem
                        }
                     }),
                  }
                : item
          )
-      );
-   };
+      )
+   }
 
    const checkKeyDown = (e) => {
-      if (e.key === 'Enter') e.preventDefault();
-   };
+      if (e.key === 'Enter') e.preventDefault()
+   }
 
    const Buttons = () => {
       return (
@@ -192,21 +190,13 @@ const Forms = () => {
                Талбар нэмэх
             </Button>
          </>
-      );
-   };
+      )
+   }
 
    return (
       <Container>
          <form form="submit" onSubmit={handleSubmit(saveAction)} onKeyDown={(e) => checkKeyDown(e)} className="form_container">
-            <Header
-               className="header_v2"
-               isLoading={isLoading}
-               headAction={<Buttons />}
-               Icon={BsDatabase}
-               title="Форм"
-               btntext="Хадгалах"
-               htmlType="submit"
-            />
+            <Header className="header_v2" isLoading={isLoading} headAction={<Buttons />} Icon={BsDatabase} title="Форм" btntext="Хадгалах" htmlType="submit" />
             <div className="form_parent">
                <div className="card_sector">
                   {loading ? (
@@ -256,8 +246,8 @@ const Forms = () => {
                            </div>
                         </StyledCard>
                         {cardlist?.map((item, index) => {
-                           const findedCol = columns(ftAssets)?.find((el) => el.value === item.type);
-                           const isFocus = item.focus && cardlist.length > 1;
+                           const findedCol = columns(ftAssets)?.find((el) => el.value === item.type)
+                           const isFocus = item.focus && cardlist.length > 1
                            return (
                               // <QueueAnimate key={index}>
                               <StyledCard
@@ -320,11 +310,7 @@ const Forms = () => {
                                                          disabled={item.choice?.length < 2}
                                                          onClick={() =>
                                                             setCardlist((prev) =>
-                                                               prev.map((item, inds) =>
-                                                                  inds === index
-                                                                     ? { ...item, choice: item.choice.filter((_, keys) => keys !== ind) }
-                                                                     : item
-                                                               )
+                                                               prev.map((item, inds) => (inds === index ? { ...item, choice: item.choice.filter((_, keys) => keys !== ind) } : item))
                                                             )
                                                          }
                                                          className={`close_button ${item.choice?.length < 2 ? `hide` : ``}`}
@@ -334,7 +320,7 @@ const Forms = () => {
                                                       </Button>
                                                    )}
                                                 </div>
-                                             );
+                                             )
                                           })}
                                           {item.focus && (
                                              <div className="choice_items last_one">
@@ -343,11 +329,7 @@ const Forms = () => {
                                                    sizes="sm"
                                                    onClick={() =>
                                                       setCardlist((prev) =>
-                                                         prev.map((item, ind) =>
-                                                            index === ind
-                                                               ? { ...item, choice: [...item.choice, chAction(item.choice?.length)] }
-                                                               : item
-                                                         )
+                                                         prev.map((item, ind) => (index === ind ? { ...item, choice: [...item.choice, chAction(item.choice?.length)] } : item))
                                                       )
                                                    }
                                                    variant="default"
@@ -365,25 +347,15 @@ const Forms = () => {
                                     )}
                                  </div>
 
-                                 
                                  {item.focus && (
                                     <div className="content_footer">
                                        {/* <Tooltip title="Хуулах"> */}
-                                       <Button
-                                          onClick={() => Actions('copy', item)}
-                                          icon={<IoCopyOutline />}
-                                          variant="default"
-                                          className="action_button"
-                                       />
+                                       <Button onClick={() => Actions('copy', item)} icon={<IoCopyOutline />} variant="default" className="action_button" />
                                        {/* </Tooltip> */}
                                        {(index !== 0 || cardlist.length > 1) && (
                                           // <Tooltip title="Устгах">
                                           <Button
-                                             onClick={() =>
-                                                item.key
-                                                   ? setConfirm({ isOpen: true, index: index })
-                                                   : onChangeContent('delete', null, index)
-                                             }
+                                             onClick={() => (item.key ? setConfirm({ isOpen: true, index: index }) : onChangeContent('delete', null, index))}
                                              icon={<BsTrash3 />}
                                              variant="default"
                                              className="action_button"
@@ -394,18 +366,14 @@ const Forms = () => {
                                           <label htmlFor="req" className="label">
                                              Заавал бөглөх
                                           </label>
-                                          <Switch
-                                             checked={item.required}
-                                             onChange={(checked) => onChangeContent('required', checked, index)}
-                                             id="req"
-                                          />
+                                          <Switch checked={item.required} onChange={(checked) => onChangeContent('required', checked, index)} id="req" />
                                        </div>
                                     </div>
                                  )}
                                  {isFocus && <BorderLeft />}
                               </StyledCard>
                               // </QueueAnimate>
-                           );
+                           )
                         })}
                      </>
                   )}
@@ -420,19 +388,19 @@ const Forms = () => {
             />
          </Dialog>
       </Container>
-   );
-};
+   )
+}
 
-export default Forms;
+export default Forms
 
 const InputComponent = ({ item, onChangeContent, index }) => {
-   const refs = React.useRef(null);
+   const refs = React.useRef(null)
 
    useEffect(() => {
       if (item.error || item.focus) {
-         refs.current.focus();
+         refs.current.focus()
       }
-   }, [item.error, item.focus]);
+   }, [item.error, item.focus])
 
    return (
       <StyledInput>
@@ -447,12 +415,10 @@ const InputComponent = ({ item, onChangeContent, index }) => {
             />
             <div className="line" />
          </div>
-         <div className="error_message">
-            {(!item.label || item.label === '') && (item.key || selectTypes.includes(item.type)) ? `Гарчигаа оруулна уу` : ``}
-         </div>
+         <div className="error_message">{(!item.label || item.label === '') && (item.key || selectTypes.includes(item.type)) ? `Гарчигаа оруулна уу` : ``}</div>
       </StyledInput>
-   );
-};
+   )
+}
 
 const Container = styled.div`
    display: flex;
@@ -463,7 +429,7 @@ const Container = styled.div`
    }
    .form_container {
       width: 100%;
-      max-width: ${width}px;
+      max-width: 700px;
    }
 
    .form_parent {
@@ -558,7 +524,7 @@ const Container = styled.div`
          }
       }
    }
-`;
+`
 
 const StyledInput = styled.div`
    position: relative;
@@ -619,10 +585,10 @@ const StyledInput = styled.div`
       right: 0;
       top: 100%;
    }
-`;
+`
 
 const StyledContent = styled(StyledItem)`
    opacity: 0.6;
    border-bottom: 1px dashed ${(props) => props.theme.sectionBorderColor};
    padding-bottom: 18px;
-`;
+`

@@ -1,30 +1,30 @@
-import React, { useState } from 'react';
-import styled from 'styled-components';
-import { StyledCard, TopBorder } from '../components/Styles';
-import List from 'pages/storefront/form/formdata/ListFormdata';
+import React, { useState } from 'react'
+import styled from 'styled-components'
+import { StyledCard, TopBorder } from '../components/Styles'
+import List from 'pages/storefront/form/formdata/ListFormdata'
 // import Summary from './Summary'
-import Detail from './Detail';
+import Detail from './Detail'
 // import { PieChart } from 'react-minimal-pie-chart';
-import { Skeleton, Tabs } from 'components/custom';
-import { useParams } from 'react-router-dom';
-import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
+import { Skeleton, Tabs } from 'components/custom'
+import { useParams } from 'react-router-dom'
+import { qKey } from 'utils/config/queryKeys'
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
 
 const FormData = () => {
-   const { typeid } = useParams();
+   const { typeid } = useParams()
    // const total = queryData('formdata_count', typeid)
-   const [formData, setFormData] = useState(undefined);
-   const [selected, setSelected] = useState({});
-   const [currentTab, setCurrentTab] = useState('list');
+   const [formData, setFormData] = useState(undefined)
+   const [selected, setSelected] = useState({})
+   const [currentTab, setCurrentTab] = useState('list')
 
    const query = useQuery({
       queryKey: ['formdata_count', typeid],
       queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
-   });
+   })
 
    const { isError, isLoading } = useQuery({
-      queryKey: [qKey.ft, typeid],
+      queryKey: [qKey.ft, [typeid, currentTab]],
       queryFn: () =>
          request({
             mainUrl: window.urls.mainservice,
@@ -32,26 +32,27 @@ const FormData = () => {
             method: 'get',
          }),
       onSuccess: (resdata) => {
-         setFormData(resdata);
+         setFormData(resdata)
       },
-   });
+   })
 
    const setSelect = (props) => {
-      setSelected(props);
-      setCurrentTab('detail');
-   };
+      setSelected(props)
+      setCurrentTab('detail')
+   }
 
-   if (isError) return <div>Серверийн алдаа!!!</div>;
+   if (isError) return <div>Серверийн алдаа!!!</div>
    // 2 tab tai rout iig ijil comp solidog bolgo
 
    return (
-      <Container>
+      <Container width="100%">
          {isLoading ? (
             <Skeleton height="500px" />
          ) : (
             <div className="card_sector">
                <StyledCard className="card_parent">
                   <TopBorder className="top_border" />
+
                   <div className="title">
                      <div className="text">{formData?._source?.title}</div>
                      <div className="count">
@@ -61,21 +62,19 @@ const FormData = () => {
                   <Tabs className="custom_tabs" activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
                </StyledCard>
                <div className="body_sector">
-                  {items.find((item) => item.key === currentTab)?.Component({ setSelect, selected, formData, isSuccess: formData?._id })}
+                  {items.find((item) => item.key === currentTab)?.Component({ setSelect, selected, formData, isSuccess: formData?._id, setCurrentTab, currentTab })}
                </div>
             </div>
          )}
       </Container>
-   );
-};
+   )
+}
 
-export default FormData;
-
-export const width = 700;
+export default FormData
 
 const Container = styled.div`
    padding-top: 30px;
-   padding-bottom:30px;
+   padding-bottom: 30px;
    display: flex;
    flex-direction: column;
    align-items: center;
@@ -83,9 +82,8 @@ const Container = styled.div`
       display: flex;
       flex-direction: column;
       align-items: center;
+      max-width: 100%;
       width: 100%;
-      max-width: ${width}px;
-      width: ${width}px;
       gap: 15px;
       transition: all 0.3s ease;
       .card_parent {
@@ -124,7 +122,7 @@ const Container = styled.div`
          }
       }
       .body_sector {
-         width:100%;
+         width: 100%;
          .select_body {
             .chart_parent {
                padding: 25px;
@@ -133,7 +131,7 @@ const Container = styled.div`
          }
       }
    }
-`;
+`
 
 const items = [
    // {
@@ -152,7 +150,7 @@ const items = [
       disabled: true,
       Component: (props) => <Detail {...props} />,
    },
-];
+]
 
 // const data = [
 //   { title: 'One', value: 10, color: '#E38627' },
