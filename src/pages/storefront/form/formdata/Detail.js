@@ -1,11 +1,55 @@
-import React from 'react';
-import { StyledCard } from '../components/Styles';
-import styled from 'styled-components';
-import { selectTypes, ftAssets } from '../components/SelectItems';
+import React, { useEffect, useState } from 'react'
+import { StyledCard } from '../components/Styles'
+import styled from 'styled-components'
+import { Button, Tabs } from 'components/custom'
+import { selectTypes, ftAssets } from '../components/SelectItems'
+import { useMutation } from '@tanstack/react-query'
+import request from 'utils/request'
+// import { qKey } from 'utils/config/queryKeys'
 
-const Detail = ({ selected, formData }) => {
+// [ pending, verified, cancelled ]
+export const formStatus = [
+   { key: 'pending', label: 'Хүлээгдэж буй' },
+   { key: 'verified', label: 'Баталгаажсан' },
+   { key: 'cancelled', label: 'Цуцлагдсан' },
+]
+
+const Detail = ({ selected, formData, setCurrentTab }) => {
+   const [current, setCurrent] = useState('pending')
+
+   useEffect(() => {
+      if (!selected.fdata?.status) {
+         setCurrent('pending')
+         return
+      }
+      setCurrent(selected.fdata?.status)
+   }, [selected?.fdata?.id])
+
+   const { isLoading, mutate } = useMutation({
+      mutationFn: () =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/formdata/status`,
+            body: { form_data_id: selected?.fdata?.id, status: current },
+            method: 'put',
+         }),
+      onSuccess: () => {
+         setCurrentTab('list')
+      },
+   })
+
    return (
       <Container>
+         <StyledCard className="detail_card">
+            <div className="title">Төлөв</div>
+            <Tabs activeKey={current} items={formStatus} onChange={setCurrent} />
+            <div onClick={() => setCurrentTab('list')}>
+               <Button isLoading={isLoading} onClick={() => mutate()}>
+                  Хадгалах
+               </Button>
+            </div>
+         </StyledCard>
+
          {formData?._source?.fields?.map((item, index) => {
             return (
                <StyledCard key={index} className="detail_card">
@@ -32,7 +76,7 @@ const Detail = ({ selected, formData }) => {
                                     {ftAssets[item.type]?.icon}
                                     <span>{el.label}</span>
                                  </div>
-                              );
+                              )
                            })}
                         </div>
                      ) : (
@@ -40,13 +84,13 @@ const Detail = ({ selected, formData }) => {
                      )}
                   </div>
                </StyledCard>
-            );
+            )
          })}
       </Container>
-   );
-};
+   )
+}
 
-export default Detail;
+export default Detail
 
 const Container = styled.div`
    display: flex;
@@ -89,4 +133,4 @@ const Container = styled.div`
          }
       }
    }
-`;
+`

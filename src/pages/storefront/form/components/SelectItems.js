@@ -142,6 +142,7 @@ const StyledCheck = styled.div`
 
 export const tableAddition = {
    createdAt: { header: 'Оруулсан огноо', accessorKey: 'createdAt', type:'date', cell: (item) => item?.slice(0, 10), ellipsis: true },
+   // status: { header: 'Оруулсан огноо', accessorKey: 'createdAt', type:'date', cell: (item) => item?.slice(0, 10), ellipsis: true },
 };
 
 

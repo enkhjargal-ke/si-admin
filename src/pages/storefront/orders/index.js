@@ -17,7 +17,7 @@ import styled from 'styled-components'
 import { BsArrowRight } from 'react-icons/bs'
 import { RiFileExcel2Line } from 'react-icons/ri'
 // import { IoMdCloseCircle } from 'react-icons/io'
-import { subDays } from 'date-fns'
+import { subDays, endOfDay, startOfDay } from 'date-fns'
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 
@@ -45,10 +45,9 @@ const OrderIndex = (props) => {
       if (!search?.['dt_created_at:btwn[0]'] && !search?.['dt_created_at:btwn[1]']) {
          const currentDate = new Date()
          const pastDate = subDays(currentDate, 4)
-
          setSearch({
-            ['dt_created_at:btwn[1]']: formatDateToCustomISO(currentDate)?.replace(' undefined', ''),
-            ['dt_created_at:btwn[0]']: formatDateToCustomISO(pastDate)?.replace(' undefined', ''),
+            ['dt_created_at:btwn[1]']: formatDateToCustomISO(endOfDay(currentDate))?.replace(' undefined', ''),
+            ['dt_created_at:btwn[0]']: formatDateToCustomISO(startOfDay(pastDate))?.replace(' undefined', ''),
          })
       }
    }, [])
@@ -145,19 +144,21 @@ const OrderIndex = (props) => {
                value={search?.[`dt_created_at:btwn[0]`]}
                onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[0]') : setSearch({ ...search, ['dt_created_at:btwn[0]']: value }))}
                label="Эхлэх огноо:"
+               typeOFDate="startOf"
                className={fromEXCEL ? `` : 'custom_inp'}
-               width={fromEXCEL?`180px`:"150px"}
+               width={fromEXCEL ? `180px` : '150px'}
             />
             <BsArrowRight className="arrow" />
             <DatePicker
                onlyInp={!fromEXCEL}
                sizes="sm"
+               typeOFDate="endOf"
                radiusfull
                value={search?.[`dt_created_at:btwn[1]`]}
                onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[1]') : setSearch({ ...search, ['dt_created_at:btwn[1]']: value }))}
                label="Дуусах огноо:"
                className={fromEXCEL ? `` : 'custom_inp'}
-               width={fromEXCEL?`180px`:"150px"}
+               width={fromEXCEL ? `180px` : '150px'}
             />
          </DateFilterInp>
       )
