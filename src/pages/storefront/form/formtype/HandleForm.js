@@ -1,17 +1,17 @@
-import React, { useEffect } from 'react';
-import styled from 'styled-components';
-import { TextInput, Button } from 'components/custom';
-import { useForm } from 'react-hook-form';
-import { useMutation } from '@tanstack/react-query';
-import { qKey } from 'utils/config/queryKeys';
-import request, { useReFetch } from 'utils/request';
+import React, { useEffect } from 'react'
+import styled from 'styled-components'
+import { TextInput, Button } from 'components/custom'
+import { useForm } from 'react-hook-form'
+import { useMutation } from '@tanstack/react-query'
+import { qKey } from 'utils/config/queryKeys'
+import request, { useReFetch } from 'utils/request'
 // import { useNavigate } from 'react-router-dom';
-import DeleteContent from 'components/DeleteContent';
-import { actionTypes } from 'utils/config/enums';
+import DeleteContent from 'components/DeleteContent'
+import { actionTypes } from 'utils/config/enums'
 
 // const initial = { name: '' };
 
-const initial = { title: '', description: '' };
+const initial = { title: '', description: '' }
 
 const HandleForm = ({ selected, setSelected }) => {
    // const navigate = useNavigate();
@@ -19,12 +19,12 @@ const HandleForm = ({ selected, setSelected }) => {
       add: { url: 'create', method: 'post' },
       edit: { url: 'full', method: 'patch' },
       delete: { url: `?id=${selected?.data?._id}`, method: 'delete' },
-   };
+   }
 
    const { handleSubmit, control, reset } = useForm({
       defaultValues: initial,
       mode: 'all',
-   });
+   })
 
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
@@ -35,32 +35,31 @@ const HandleForm = ({ selected, setSelected }) => {
             body: { ...body, _id: selected?.data?._id },
          }),
       onSuccess: () => {
-         useReFetch(qKey.ft);
-         setSelected({ isOpen: false });
+         useReFetch(qKey.ft)
+         setSelected({ isOpen: false })
          // if (selected.type === 'add') {
          //    navigate(`formtype/${resdata._id}`);
          //    return;
          // }
       },
-   });
+   })
 
    useEffect(() => {
       if (selected.type === 'edit') {
-         reset({ title: selected.data?._source?.title, description: selected.data?._source?.description });
+         reset({ title: selected.data?._source?.title, description: selected.data?._source?.description })
       }
-   }, []);
+   }, [])
 
    const subhandle = (inputdata) => {
       if (selected.type === 'add') {
-         mutate({ ...inputdata, onlyAuth: false, status: 'active', fields: [] });
-         return;
+         mutate({ ...inputdata, onlyAuth: false, status: 'active', fields: [] })
+         return
       }
       //daraa delete hii
-      mutate({ ...inputdata, onlyAuth: false, status: 'active', fields: selected?.data?._source?.fields });
-   };
+      mutate({ ...inputdata, onlyAuth: false, status: 'active', fields: selected?.data?._source?.fields })
+   }
 
-   if (selected.type === 'delete')
-      return <DeleteContent handle={() => subhandle({})} modal={(e) => setSelected({ isOpen: e })} isLoading={isLoading} />;
+   if (selected.type === 'delete') return <DeleteContent handle={() => subhandle({})} modal={(e) => setSelected({ isOpen: e })} isLoading={isLoading} />
 
    return (
       <Container>
@@ -88,14 +87,7 @@ const HandleForm = ({ selected, setSelected }) => {
                placeholder="Форм нэр"
             />
 
-            <TextInput
-               name="description"
-               label="Тайлбар"
-               control={control}
-               rules={{ required: false }}
-               placeholder="Тайлбар"
-               disabled={selected.type === 'delete'}
-            />
+            <TextInput name="description" label="Тайлбар" control={control} rules={{ required: false }} placeholder="Тайлбар" disabled={selected.type === 'delete'} />
 
             <div className="button_par">
                <Button loading={isLoading} type="submit">
@@ -104,10 +96,10 @@ const HandleForm = ({ selected, setSelected }) => {
             </div>
          </form>
       </Container>
-   );
-};
+   )
+}
 
-export default HandleForm;
+export default HandleForm
 
 const Container = styled.div`
    padding-top: 20px;
@@ -116,4 +108,4 @@ const Container = styled.div`
       display: flex;
       justify-content: flex-end;
    }
-`;
+`
