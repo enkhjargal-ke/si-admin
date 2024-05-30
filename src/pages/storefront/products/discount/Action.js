@@ -18,7 +18,7 @@ import { WrapperBox } from 'utils/elements/Styles'
 function isTimeOrNot(dateValue) {
    if (dateValue) {
       if (isDate(new Date(dateValue))) {
-         return formatISO9075(new Date(dateValue), { representation: 'time' })
+         return formatISO9075(new Date(dateValue), { representation: 'time' })?.slice(0,5)
       }
       return ''
    }
@@ -120,9 +120,12 @@ const Action = () => {
                   <StyledTimeInput
                      disabled={!isTimeOrNot(watch()?.startAt)}
                      value={isTimeOrNot(watch()?.startAt)}
+                     min="00:00"
+                     max="23:59"
                      onChange={(event) => {
+                        const value = event.target.value
                         const sliced = watch()?.startAt?.slice(0, 11)
-                        setValue('startAt', sliced + event.target.value + ':00+08:00')
+                        setValue('startAt', sliced + (value !== '' ? value : '00:00') + ':00+08:00')
                      }}
                      type="time"
                   />
@@ -130,12 +133,15 @@ const Action = () => {
                <div className="row">
                   <DatePicker label="Дуусах огноо огноо" name="endAt" control={control} rules={{ required: 'Дуусах огноо огноогоо оруулна уу' }} />
                   <StyledTimeInput
-                     disabled={!isTimeOrNot(watch()?.endAt)}
                      type="time"
+                     min="00:00"
+                     max="23:59"
+                     disabled={!isTimeOrNot(watch()?.endAt)}
                      value={isTimeOrNot(watch()?.endAt)}
                      onChange={(event) => {
+                        const value = event.target.value
                         const sliced = watch()?.endAt?.slice(0, 11)
-                        setValue('endAt', sliced + event.target.value + ':00+08:00')
+                        setValue('endAt', sliced + (value !== '' ? value : '00:00') + ':00+08:00')
                      }}
                   />
                </div>
