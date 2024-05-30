@@ -270,7 +270,7 @@ export async function autoTranslate(value, search, setAutoLoading) {
    setAutoLoading(true)
    const options = {
       method: 'POST',
-      url: 'https://deep-translate1.p.rapidapi.com/language/translate/v2',
+      url: 'https://deep-translate1.p.rapidapi.com/language/translate/v2', //detect
       headers: {
          'X-RapidAPI-Key': '07eaf9cee6mshce233c759cba485p1505cajsn82379565d005',
          'X-RapidAPI-Host': 'deep-translate1.p.rapidapi.com',
