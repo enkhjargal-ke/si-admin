@@ -1,72 +1,72 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Variant } from 'components/svgs/advanced';
+import React, { useEffect, useMemo, useState } from 'react'
+import { Variant } from 'components/svgs/advanced'
 // import { v4 as uuidv4 } from 'uuid';
-import { CardTitle } from '../ProductAction';
-import { StyledAction } from '../component/Styles';
-import { MdOutlineInvertColors } from 'react-icons/md';
-import { GoTrash } from 'react-icons/go';
+import { CardTitle } from '../ProductAction'
+import { StyledAction } from '../component/Styles'
+import { MdOutlineInvertColors } from 'react-icons/md'
+import { GoTrash } from 'react-icons/go'
 // import { AddTextButton } from './AdditionalInfo';
-import AddTextButton from '../component/AddTextButton';
-import { BsCardList, BsPencil } from 'react-icons/bs';
-import { useForm, useFieldArray, useWatch, Controller } from 'react-hook-form';
-import { IoCloseOutline, IoAdd } from 'react-icons/io5';
-import styled, { keyframes } from 'styled-components';
-import { VscListSelection } from 'react-icons/vsc';
-import DeleteContent from 'components/DeleteContent';
-import { Dialog, TooltipWithTrigger, Ripple, TextInput, Button, Popover } from 'components/custom';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import request from 'utils/request';
-import Default from '../component/Default';
-import { SlArrowDown } from 'react-icons/sl';
+import AddTextButton from '../component/AddTextButton'
+import { BsCardList, BsPencil } from 'react-icons/bs'
+import { useForm, useFieldArray, useWatch, Controller } from 'react-hook-form'
+import { IoCloseOutline, IoAdd } from 'react-icons/io5'
+import styled, { keyframes } from 'styled-components'
+import { VscListSelection } from 'react-icons/vsc'
+import DeleteContent from 'components/DeleteContent'
+import { Dialog, TooltipWithTrigger, Ripple, TextInput, Button, Popover } from 'components/custom'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import request from 'utils/request'
+import Default from '../component/Default'
+import { SlArrowDown } from 'react-icons/sl'
 // import { initialAction } from 'utils/config/enums';
-import { qKey } from 'utils/config/queryKeys';
+import { qKey } from 'utils/config/queryKeys'
 
 const tabTypes = {
    list: <BsCardList />,
    color: <MdOutlineInvertColors />,
-};
+}
 
 function othersComb(usedOptions, selfKey) {
-   delete usedOptions[selfKey];
-   let combs = [];
-   const keys = Object.keys(usedOptions);
+   delete usedOptions[selfKey]
+   let combs = []
+   const keys = Object.keys(usedOptions)
    while (keys.length > 0) {
-      const tmpKey = keys.pop();
+      const tmpKey = keys.pop()
       if (!combs.length) {
          usedOptions[tmpKey]?.forEach((val) => {
-            combs.push({ [tmpKey]: val });
-         });
+            combs.push({ [tmpKey]: val })
+         })
       } else {
-         const values = [...usedOptions[tmpKey]];
-         const tmpCombs = [...combs];
-         combs = [];
+         const values = [...usedOptions[tmpKey]]
+         const tmpCombs = [...combs]
+         combs = []
          while (values.length > 0) {
-            const val = values.pop();
+            const val = values.pop()
             tmpCombs?.forEach((comb) => {
-               combs.push({ ...comb, [tmpKey]: val });
-            });
+               combs.push({ ...comb, [tmpKey]: val })
+            })
          }
       }
    }
-   return combs;
+   return combs
 }
 
 function convertTo(variantData) {
-   let newobj = {};
+   let newobj = {}
    variantData?.forEach((item) => {
       Object.keys(item.options).map((el) => {
-         newobj[el] = [...new Set([...(Array.isArray(newobj[el]) ? newobj[el] : []), item.options[el]])];
-      });
-   });
-   return newobj;
+         newobj[el] = [...new Set([...(Array.isArray(newobj[el]) ? newobj[el] : []), item.options[el]])]
+      })
+   })
+   return newobj
 }
 
-const defualtValues = { stock: 0, isPublished: true, sku: '' };
+const defualtValues = { stock: 0, isPublished: true, sku: '' }
 
 const Variants = ({ setValue, variantData, product, setError }) => {
-   const usedOptions = convertTo(variantData);
-   const [variants, setVariants] = useState([]);
-   const [action, setAction] = useState({ isOpen: false, type: 'add', data: {} });
+   const usedOptions = convertTo(variantData)
+   const [variants, setVariants] = useState([])
+   const [action, setAction] = useState({ isOpen: false, type: 'add', data: {} })
 
    const { data: variantList, refetch } = useQuery({
       queryKey: [qKey.variantoption],
@@ -81,26 +81,26 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                      ...item?._source,
                      values: usedOptions[item?._source?.key],
                   })) ?? []
-            );
-            return;
+            )
+            return
          }
-         setVariants([]);
+         setVariants([])
       },
-   });
+   })
 
    useEffect(() => {
-      refetch();
-   }, [variantData?.length]);
+      refetch()
+   }, [variantData?.length])
 
    const deleteAction = () => {
-      const others = othersComb(usedOptions, action.data.key);
+      const others = othersComb(usedOptions, action.data.key)
       setValue(
          'variants',
          others.map((item) => ({ defualtValues, price: product.price, options: item }))
-      );
-      refetch();
-      setAction({ isOpen: false, type: 'add' });
-   };
+      )
+      refetch()
+      setAction({ isOpen: false, type: 'add' })
+   }
 
    // SelectInput - eeer soliod barag bugdiin bolgochihmoor ym bishu
 
@@ -114,10 +114,10 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                btntext="Сонголт нэмэх"
                onClick={() => {
                   if (!product?.price) {
-                     setError('price', { type: 'focus', message: 'Үндсэн үнэ оруулна уу' }, { shouldFocus: true });
-                     return;
+                     setError('price', { type: 'focus', message: 'Үндсэн үнэ оруулна уу' }, { shouldFocus: true })
+                     return
                   }
-                  setAction({ isOpen: true, type: 'add' });
+                  setAction({ isOpen: true, type: 'add' })
                }}
             />
          ) : (
@@ -151,13 +151,9 @@ const Variants = ({ setValue, variantData, product, setError }) => {
                            </div>
                         </div>
                      </div>
-                  );
+                  )
                })}
-               <AddTextButton
-                  padding="14px 25px"
-                  text="Бүтээгдэхүүний сонголт нэмэх"
-                  onClick={() => setAction({ isOpen: true, type: 'add' })}
-               />
+               <AddTextButton padding="14px 25px" text="Бүтээгдэхүүний сонголт нэмэх" onClick={() => setAction({ isOpen: true, type: 'add' })} />
 
                {/* <div className="action_show">
                   <Switch label="Бүтээгдэхүүний сонголтын дэлгэрэнгүй" />
@@ -169,44 +165,37 @@ const Variants = ({ setValue, variantData, product, setError }) => {
             {action.type === 'delete' ? (
                <DeleteContent modal={(e) => setAction({ isOpen: e })} handle={deleteAction} />
             ) : (
-               <VariantAction
-                  {...{ product, refetch, setAction, variantData, variantList, usedOptions }}
-                  setProductVariant={setValue}
-                  selected={action}
-               />
+               <VariantAction {...{ product, refetch, setAction, variantData, variantList, usedOptions }} setProductVariant={setValue} selected={action} />
             )}
          </Dialog>
       </StyledVariant>
-   );
-};
+   )
+}
 
-export default Variants;
+export default Variants
 
-const initialValues = { name: '', colorCodes: '#000000', locked: false };
-const initial = { id: null, label: '', key: '', values: [initialValues], type: 'list' };
-const initialtype = 'add'; //| 'add';
+const initialValues = { name: '', colorCodes: '#000000', locked: false }
+const initial = { id: null, label: '', key: '', values: [initialValues], type: 'list' }
+const initialtype = 'add' //| 'add';
 
 const VariantAction = ({ setProductVariant, variantList = [], product, refetch, selected, setAction, variantData, usedOptions }) => {
    // const [select, setSelect] = useState(initialAction);
-   const isNew = selected.type === 'add';
-   const [isOpen, setIsOpen] = useState(false);
-   const [actionType, setActionType] = useState(initialtype);
-   const { control, handleSubmit, register, setValue, watch, reset, clearErrors } = useForm({ mode: 'onChange', defaultValues: initial });
+   const isNew = selected.type === 'add'
+   const [isOpen, setIsOpen] = useState(false)
+   const [actionType, setActionType] = useState(initialtype)
+   const { control, handleSubmit, register, setValue, watch, reset, clearErrors } = useForm({ mode: 'onChange', defaultValues: initial })
 
-   const variant = watch();
+   const variant = watch()
 
    function finish(finalarr) {
       if (finalarr.some((item) => item.isDefault)) {
-         setProductVariant('variants', [...product.variants.filter((item) => !item.options), ...finalarr]);
+         setProductVariant('variants', [...product.variants.filter((item) => !item.options), ...finalarr])
       } else {
-         setProductVariant('variants', [
-            ...product.variants.filter((item) => !item.options),
-            ...finalarr.map((item, index) => (index === 0 ? { ...item, isDefault: true } : item)),
-         ]);
+         setProductVariant('variants', [...product.variants.filter((item) => !item.options), ...finalarr.map((item, index) => (index === 0 ? { ...item, isDefault: true } : item))])
       }
-      refetch();
-      setAction({ isOpen: false, type: 'add' });
-      reset(initial);
+      refetch()
+      setAction({ isOpen: false, type: 'add' })
+      reset(initial)
    }
 
    const { mutate, isLoading } = useMutation({
@@ -218,50 +207,43 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             body: data,
          }),
       onSuccess: () => {
-         let finalarr = [];
+         let finalarr = []
          // sku zowhon create product deer l uilchilne
          variant?.values?.forEach((element) => {
             // daraa auto bolgo
             // const variantSKU = slugify(`${product.sku}-${`${element.name}`}`)
             if (variantData?.length <= 0) {
                // hamgiin anhnii variant generate - option ni 1 baigaa
-               finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } });
-               finish(finalarr);
-               return;
-            }
-
-            if (usedOptions[variant.key]?.includes(element.name)) {
-               // oorchlolt orohgui huuchnaaraa uldene ( used variants)
-               const oldone = variantData.filter((item) => item.options[variant.key] === element.name);
-               finalarr.push(...oldone);
+               finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } })
+               finish(finalarr)
             } else {
-               // oorchlolt hiine ( zowhon - nemne, hasna ) - variant -iig
-               if (Object.keys(usedOptions)?.filter((item) => item !== variant.key)?.length === 0) {
-                  finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } });
-                  return;
+               if (usedOptions[variant.key]?.includes(element.name)) {
+                  // oorchlolt orohgui huuchnaaraa uldene ( used variants)
+                  const oldone = variantData.filter((item) => item.options[variant.key] === element.name)
+                  finalarr.push(...oldone)
+               } else {
+                  // oorchlolt hiine ( zowhon - nemne, hasna ) - variant -iig
+                  if (Object.keys(usedOptions)?.filter((item) => item !== variant.key)?.length === 0) {
+                     finalarr.push({ ...defualtValues, price: product.price, options: { [variant.key]: element.name } })
+                  } else {
+                     const others = othersComb(usedOptions, variant.key)
+                     finalarr.push(...others.map((item) => ({ ...defualtValues, price: product.price, options: { ...item, [variant.key]: element.name } })))
+                  }
                }
-
-               const others = othersComb(usedOptions, variant.key);
-               finalarr.push(
-                  ...others.map((item) => ({ ...defualtValues, price: product.price, options: { ...item, [variant.key]: element.name } }))
-               );
             }
-         });
+         })
 
-         finish(finalarr);
+         finish(finalarr)
       },
-   });
+   })
 
    const unusedList = useMemo(() => {
-      const filtered =
-         variantList?.filter(
-            (item) => !Object.keys(usedOptions)?.includes(item?._source?.key) && item._source?.key !== selected?.data?.key
-         ) ?? [];
+      const filtered = variantList?.filter((item) => !Object.keys(usedOptions)?.includes(item?._source?.key) && item._source?.key !== selected?.data?.key) ?? []
       if (filtered.length > 0) {
-         setActionType('select');
+         setActionType('select')
       }
-      return filtered;
-   }, [selected.isOpen]);
+      return filtered
+   }, [selected.isOpen])
 
    useEffect(() => {
       if (!isNew) {
@@ -272,10 +254,10 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
                colorCodes: `#${selected?.data?.colorCodes?.[item]}`,
                locked: true,
             })),
-         });
-         setActionType('select');
+         })
+         setActionType('select')
       }
-   }, [selected.isOpen]);
+   }, [selected.isOpen])
 
    const onSubmit = (data) => {
       if (actionType === 'add') {
@@ -287,8 +269,8 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
                // key: data?.label.toLowerCase().replaceAll(' ', '-'),
                values: data.values.map((item) => (variant.type === 'color' ? item.name + item.colorCodes : item.name)),
             },
-         });
-         return;
+         })
+         return
       }
 
       mutate({
@@ -298,8 +280,8 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             type: variant.type,
             values: data.values.map((item) => (variant.type === 'color' ? item.name + item.colorCodes ?? `#000` : item.name)),
          },
-      });
-   };
+      })
+   }
 
    // console.log(actionType)
    // console.log(isNew, "-->")
@@ -307,8 +289,8 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
    return (
       <StyledVariantAction
          onSubmit={(e) => {
-            e.stopPropagation();
-            handleSubmit(onSubmit)(e);
+            e.stopPropagation()
+            handleSubmit(onSubmit)(e)
          }}
       >
          <div className={`row ${isNew ? `` : `disabledheader`} `}>
@@ -362,43 +344,38 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
                                           return (
                                              <div
                                                 onClick={() => {
-                                                   setValue('label', item._source?.label);
-                                                   setValue('key', item._source?.key);
-                                                   setValue('id', item._id);
-                                                   setValue('type', item._source?.type);
+                                                   setValue('label', item._source?.label)
+                                                   setValue('key', item._source?.key)
+                                                   setValue('id', item._id)
+                                                   setValue('type', item._source?.type)
                                                    setValue(
                                                       'values',
                                                       item?._source?.values.map((element) => ({
                                                          name: element,
                                                          locked: true,
-                                                         colorCodes: item._source?.colorCodes[element]
-                                                            ? `#${item._source?.colorCodes[element]}`
-                                                            : '#000000',
+                                                         colorCodes: item._source?.colorCodes[element] ? `#${item._source?.colorCodes[element]}` : '#000000',
                                                       }))
-                                                   );
-                                                   clearErrors();
-                                                   setIsOpen(false);
+                                                   )
+                                                   clearErrors()
+                                                   setIsOpen(false)
                                                 }}
                                                 key={index}
                                                 className={`item ${variant.key === item._source?.key ? `active_item` : ``}`}
                                              >
                                                 {tabTypes[item._source?.type ?? 'list']} {item._source?.label}
                                              </div>
-                                          );
+                                          )
                                        })}
                                     </StyledList>
                                  }
                               >
-                                 <StyledTrig
-                                    className={`select_inp ${fieldState?.error ? `error_inp` : ``}  ${variant.label ? `active_inp` : ``}`}
-                                    type="button"
-                                 >
+                                 <StyledTrig className={`select_inp ${fieldState?.error ? `error_inp` : ``}  ${variant.label ? `active_inp` : ``}`} type="button">
                                     {variant.label ? variant.label : `Сонго...`} <SlArrowDown />
                                  </StyledTrig>
                               </Popover>
                               {fieldState?.error ? <div className="error">{fieldState?.error?.message}</div> : null}
                            </div>
-                        );
+                        )
                      }}
                   />
                )}
@@ -413,10 +390,7 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             {/* <Tabs variant={variant} setValue={setValue} /> */}
             <Tabs disabled={actionType !== 'add'} variant={variant} setValue={setValue} />
          </div>
-         <Fields
-            {...{ control, variant, register, actionType }}
-            selected={variantList?.find((item) => item?._source.key === variant.key)}
-         />
+         <Fields {...{ control, variant, register, actionType }} selected={variantList?.find((item) => item?._source.key === variant.key)} />
          <div>{/* hehe {variantList?} */}</div>
          <div className="button_par">
             <Button loading={isLoading} type="submit">
@@ -424,26 +398,22 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
             </Button>
          </div>
       </StyledVariantAction>
-   );
-};
+   )
+}
 
 const Tabs = ({ variant, setValue, disabled }) => {
    return (
       <StyledTab disabled={disabled}>
          {Object.keys(tabTypes).map((item, ind) => {
             return (
-               <div
-                  key={ind}
-                  onClick={() => (disabled ? false : setValue?.('type', item))}
-                  className={`tab ${variant.type === item ? `active_tab` : ``}`}
-               >
+               <div key={ind} onClick={() => (disabled ? false : setValue?.('type', item))} className={`tab ${variant.type === item ? `active_tab` : ``}`}>
                   {tabTypes[item]} {item === 'color' ? `Өнгө` : `Жагсаалт`} {disabled ? null : <Ripple />}
                </div>
-            );
+            )
          })}
       </StyledTab>
-   );
-};
+   )
+}
 
 const Color = styled.div`
    width: 17px;
@@ -451,12 +421,12 @@ const Color = styled.div`
    border-radius: 50%;
    background-color: ${(props) => props.colorcodes};
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
-`;
+`
 
 const contentShow = keyframes`
     0% { opacity: 0; transform: translateY(-25px); }
     100% { opacity: 1; transform: translateY(0px); }
-`;
+`
 
 export const StyledVariant = styled.div`
    animation: ${contentShow} 0.7s ease-out;
@@ -523,7 +493,7 @@ export const StyledVariant = styled.div`
          }
       }
    }
-`;
+`
 
 const StyledTab = styled.div`
    display: grid;
@@ -554,24 +524,24 @@ const StyledTab = styled.div`
          color: ${(props) => props.theme.mainColor};
       }
    }
-`;
+`
 
 const Fields = ({ control, variant, register, selected, actionType }) => {
-   const { fields, append, remove } = useFieldArray({ control, name: 'values' });
-   const valueState = useWatch({ name: 'values', control });
+   const { fields, append, remove } = useFieldArray({ control, name: 'values' })
+   const valueState = useWatch({ name: 'values', control })
 
    const filtered = useMemo(() => {
       if (actionType === 'add') {
-         return undefined;
+         return undefined
       }
       return {
          ...selected?._source,
          values: selected?._source?.values?.filter((item) => !variant.values?.map((item) => item.name).includes(item)),
-      };
-   }, [selected, variant.key, variant.values, actionType]);
+      }
+   }, [selected, variant.key, variant.values, actionType])
 
    function additionList() {
-      return actionType !== 'add' ? filtered?.values?.map((item) => ({ name: item })) ?? [] : [];
+      return actionType !== 'add' ? filtered?.values?.map((item) => ({ name: item })) ?? [] : []
    }
 
    return (
@@ -586,14 +556,7 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                <div key={item.id} className="item">
                   <span className="index">{index + 1}.</span>
                   <div className="value_parent">
-                     {variant.type === 'color' && (
-                        <input
-                           className="color_inp"
-                           pattern="#[a-f0-9]{6}"
-                           {...register(`values[${index}].colorCodes`, { required: false })}
-                           type="color"
-                        />
-                     )}
+                     {variant.type === 'color' && <input className="color_inp" pattern="#[a-f0-9]{6}" {...register(`values[${index}].colorCodes`, { required: false })} type="color" />}
                      <TextInput
                         control={control}
                         name={`values[${index}].name`}
@@ -609,11 +572,9 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                               message: 'Тэмдэгт ашиглаж болохгүй',
                            },
                            validate: (val) => {
-                              return [...valueState, ...additionList()]
-                                 .filter((_, ind) => actionType === 'add' && ind !== index)
-                                 .find((el) => el.name?.toLowerCase() === val?.toLowerCase())
+                              return [...valueState, ...additionList()].filter((_, ind) => actionType === 'add' && ind !== index).find((el) => el.name?.toLowerCase() === val?.toLowerCase())
                                  ? 'Гарчиг давхцаж байна'
-                                 : null;
+                                 : null
                            },
                         }}
                         onlyInp
@@ -629,7 +590,7 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                      </button>
                   </StyledAction>
                </div>
-            );
+            )
          })}
          <AddTextButton sm={true} onClick={() => append(initialValues)}>
             <IoAdd />
@@ -650,20 +611,15 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                         className="items"
                         key={ind}
                      >
-                        {filtered.type === 'color' ? (
-                           <Color colorcodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} />
-                        ) : (
-                           ``
-                        )}{' '}
-                        {item}{' '}
+                        {filtered.type === 'color' ? <Color colorcodes={filtered.colorCodes[item] ? `#${filtered.colorCodes[item]}` : `#FFF`} /> : ``} {item}{' '}
                      </div>
-                  );
+                  )
                })}
             </div>
          )}
       </StyledFields>
-   );
-};
+   )
+}
 
 export const StyledVariantAction = styled.form`
    .trigger {
@@ -752,7 +708,7 @@ export const StyledVariantAction = styled.form`
          }
       }
    }
-`;
+`
 
 export const StyledFields = styled.div`
    margin-bottom: 35px;
@@ -832,7 +788,7 @@ export const StyledFields = styled.div`
          gap: 14px;
       }
    }
-`;
+`
 
 const StyledTrig = styled.button`
    width: 100%;
@@ -859,7 +815,7 @@ const StyledTrig = styled.button`
       color: ${(props) => props.theme.textColor};
       font-weight: ${(props) => props.theme.fontSemiBold};
    }
-`;
+`
 
 export const StyledList = styled.div`
    padding: 10px 0px;
@@ -882,4 +838,4 @@ export const StyledList = styled.div`
          background-color: ${(props) => props.theme.lightMainColor};
       }
    }
-`;
+`

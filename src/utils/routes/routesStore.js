@@ -25,7 +25,6 @@ const Products = React.lazy(() => import('pages/storefront/products'))
 const ProductAction = React.lazy(() => import('pages/storefront/products/ProductAction'))
 const Collections = React.lazy(() => import('pages/storefront/products/collections'))
 const CollectionsAction = React.lazy(() => import('pages/storefront/products/collections/Action'))
-
 const Branches = React.lazy(() => import('pages/storefront/timeservice/branch'))
 const BranchAction = React.lazy(() => import('pages/storefront/timeservice/branch/Action'))
 const Staff = React.lazy(() => import('pages/storefront/timeservice/staff'))

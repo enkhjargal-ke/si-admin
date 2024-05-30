@@ -205,7 +205,6 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
                </a>
                {/* <StyledStatus>{checkStatus()}</StyledStatus> */}
             </div>
-            
          </div>
       </StoreCardStyle>
    )
