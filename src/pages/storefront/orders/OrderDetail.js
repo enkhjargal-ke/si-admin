@@ -8,7 +8,7 @@ import request from 'utils/request'
 import { CommaPrice } from 'utils/CellRenders'
 import { WrapperBox } from 'utils/elements/Styles'
 import { qKey } from 'utils/config/queryKeys'
-import { Table, TagActive, TooltipComponent } from 'components/custom'
+import { Table, TagActive } from 'components/custom'
 import Label from '../products/component/Label'
 //daraa ene 2 iig 1 gazraas avdag bolgo
 import { StyledPrice } from '../products'
@@ -20,12 +20,10 @@ const mainDetail = {
       label: 'Төлбөрийн төрөл',
       cell: (data) => data?.pmnt_method,
    },
-
    pmnt_total: {
       label: '₮ / Төлөх дүн',
       cell: (data) => CommaPrice(data?.pmnt_total),
    },
-
    delivery_price: {
       label: '₮ / Хүргэлтийн дүн',
       cell: (data) => CommaPrice(data?.delivery_price),
@@ -34,20 +32,24 @@ const mainDetail = {
       label: '₮ / Хөнгөлөлтийн дүн',
       cell: (data) => CommaPrice(data?.discount_amount),
    },
-   ebarimt_turul: {
-      label: 'Е-Баримт төрөл',
-      cell: (data) => (data?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'),
+
+   remain_amount: {
+      label: '₮ / Төлөх үлдэгдэл дүн',
+      cell: (data) => CommaPrice(data?.pmnt_full_amount - data?.pmnt_total),
    },
-   ebarimt_register: {
-      label: 'Б / регистр',
-      cell: (data) => data?.ebarimt_register ?? '',
-   },
+   // ebarimt_turul: {
+   //    label: 'Е-Баримт төрөл',
+   //    cell: (data) => (data?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'),
+   // },
+   // ebarimt_register: {
+   //    label: 'Б / регистр',
+   //    cell: (data) => data?.ebarimt_register ?? '',
+   // },
 }
 
 const OrderDetail = () => {
    const { typeid, storeid } = useParams()
    const navigate = useNavigate()
-
    const { data: StatusData = [] } = useQuery({
       queryKey: [qKey.orderstatus],
       queryFn: () =>
@@ -56,7 +58,6 @@ const OrderDetail = () => {
             url: 'local-status',
          }),
    })
-
    const { data, isLoading } = useQuery({
       queryKey: [qKey.order, typeid],
       queryFn: () =>
@@ -122,9 +123,6 @@ const OrderDetail = () => {
                   <CardTitle>Дүнгийн мэдээлэл</CardTitle>
                   <div className="info_body">
                      {Object.keys(mainDetail)?.map((item, index) => {
-                        if (data?.order.ebarimt_turul !== 'baiguullaga' && item === 'ebarimt_register') {
-                           return null
-                        }
                         return (
                            <div key={index} className="info_parent">
                               <Label className="label_v2" title={`${mainDetail[item]?.label}:`} />
@@ -156,9 +154,7 @@ const OrderDetail = () => {
                      </div>
                      <div className="info_parent">
                         <Label className="label_v2" title="Дэлгэрэнгүй хаяг" />
-                        <TooltipComponent sideOffset={4} align="end" content={data?.order?.addr_details}>
-                           <div className="info_sector one_line">{data?.order?.addr_details}</div>
-                        </TooltipComponent>
+                        <div className="info_sector info_v2">{data?.order?.addr_details}</div>
                      </div>
                   </div>
                </WrapperBox>
@@ -178,6 +174,17 @@ const OrderDetail = () => {
                         <Label className="label_v2" title="Е-мэйл хаяг:" />
                         <div className="info_sector one_line">{data?.order?.user_email}</div>
                      </div>
+
+                     <div className="info_parent">
+                        <Label className="label_v2" title="Е-Баримт төрөл:" />
+                        <div className="info_sector one_line">{data?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'}</div>
+                     </div>
+                     {data?.order.ebarimt_turul === 'baiguullaga' && (
+                        <div className="info_parent">
+                           <Label className="label_v2" title="Е-мэйл хаяг:" />
+                           <div className="info_sector one_line">{data?.order?.ebarimt_register}</div>
+                        </div>
+                     )}
                   </div>
                </WrapperBox>
             </div>
@@ -255,6 +262,9 @@ const StyledOrderDetail = styled.div`
                .info_sector {
                   font-weight: ${(props) => props.theme.fontSemiBold};
                }
+               .info_v2 {
+                  line-height: 22px;
+               }
             }
          }
       }
@@ -288,6 +298,21 @@ const columnDef = [
          return (
             <StyledPrice>
                <span className="price">₮</span> {CommaPrice(getValue())}
+            </StyledPrice>
+         )
+      },
+   },
+
+   {
+      header: 'Сонгогдсон төрөлүүд',
+      accessorKey: 'pmnt_discount_amount',
+      cell: ({ row }) => {
+         return (
+            <StyledPrice>
+               {Array.from({ length: 5 })?.map((_, index) => {
+                  if (!row.original?.[`variant_option_${index + 1}_value`]) return
+                  return <TagActive key={index}>{row.original?.[`variant_option_${index + 1}_value`]}</TagActive>
+               })}
             </StyledPrice>
          )
       },
