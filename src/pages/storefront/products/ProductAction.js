@@ -402,11 +402,11 @@ const StyledAction = styled.form`
 `
 
 export const CardTitle = styled.div`
-   padding: 18px 25px;
+   padding: 15px 25px;
    display: flex;
    align-items: center;
    gap: 10px;
-   font-size: ${(props) => props.theme.fs3};
+   font-size: ${(props) => props.theme.fs2};
    font-weight: ${(props) => props.theme.fontSemiBold};
    border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
 `
