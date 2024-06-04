@@ -249,6 +249,7 @@ const OrderIndex = (props) => {
                   {
                      header: 'Төлөв',
                      accessorKey: 'status',
+                     size: 180,
                      cell: ({ getValue }) => {
                         const foundType = listKeyAsset?.find((item) => item?.key === getValue())
                         return (
@@ -465,9 +466,15 @@ const StyledFilter = styled.div`
 
 const columnDef = [
    {
-      header: 'Код',
-      accessorKey: 'order_number',
-      enableSorting: false,
+      header: 'Төлөх дүн',
+      accessorKey: 'pmnt_items_total',
+      cell: ({ getValue }) => {
+         return (
+            <StyledPrice>
+               <span className="price">₮</span> {CommaPrice(getValue())}
+            </StyledPrice>
+         )
+      },
    },
    {
       header: 'Төлбөр',
@@ -489,16 +496,13 @@ const columnDef = [
    },
 
    {
-      header: 'Төлөх дүн',
-      accessorKey: 'pmnt_items_total',
-      cell: ({ getValue }) => {
-         return (
-            <StyledPrice>
-               <span className="price">₮</span> {CommaPrice(getValue())}
-            </StyledPrice>
-         )
+      header: 'Т / Төлсөн цаг',
+      accessorKey: 'sdt_payment_success',
+      cell: ({ getValue, row }) => {
+         return row?.original?.is_paid ? formatDateToCustomISO(new Date(getValue()))?.slice(0, 16)?.replace('T', ' / ') : ''
       },
    },
+
    {
       header: 'Хаяг',
       accessorKey: 'addr_city',
@@ -523,6 +527,11 @@ const columnDef = [
    {
       header: 'Хэрэглэгч',
       accessorKey: 'user_phone',
+   },
+   {
+      header: 'Код',
+      accessorKey: 'order_number',
+      enableSorting: false,
    },
 ]
 
