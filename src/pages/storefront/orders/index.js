@@ -48,9 +48,18 @@ const OrderIndex = (props) => {
          setSearch({
             ['dt_created_at:btwn[1]']: formatDateToCustomISO(endOfDay(currentDate))?.replace(' undefined', ''),
             ['dt_created_at:btwn[0]']: formatDateToCustomISO(startOfDay(pastDate))?.replace(' undefined', ''),
+            status:'payment_success'
          })
       }
    }, [])
+
+   useEffect(() => {
+      if(search.status == 'payment_success'){
+         setSort([{ id: 'sdt_payment_success', desc: true }])
+         return
+      }
+      setSort([initialSort])
+   }, [search.status])
 
    const { data: StatusData = [], isLoading: statusLoading } = useQuery({
       queryKey: [qKey.orderstatus],
