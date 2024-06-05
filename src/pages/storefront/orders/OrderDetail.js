@@ -119,8 +119,6 @@ const OrderDetail = () => {
       const orderNumber = data?.order?.order_number; // Make sure to provide the correct order number
       if (orderNumber) {
          check(orderNumber)
-      } else {
-         console.error('Order number is missing')
       }
    }
 
