@@ -124,6 +124,7 @@ const Inventory = (props) => {
          setSelected({ isOpen: false })
          setCheckExcelData(null)
          messageAlert('Амжилттай үлдэгдэл нэмлээ.')
+         setTimeout(() => window.location.reload(), 500)
       }
    })
 
@@ -359,7 +360,7 @@ const inventoryRef = [
       header: 'Бүтээгдэхүүний нэр',
       accessorKey: 'product',
       cell: ({ row }) => {
-         return <span>{row.original.product.name}</span>
+         return <span>{row.original.product?.name}</span>
       },
    },
    {
@@ -376,7 +377,7 @@ const inventoryRef = [
       header: 'Үлдэгдэлээс үл хамаарах эсэх',
       accessorKey: 'product',
       cell: ({ row }) => {
-         const canSupply = row.original.variant?.can_supply ?? row.original.product.can_supply
+         const canSupply = row.original.variant?.can_supply ?? row.original.product?.can_supply
          return <span>{canSupply ? 'Тийм' : 'Үгүй'}</span>
      },
    },
@@ -384,7 +385,7 @@ const inventoryRef = [
       header: 'Үлдэгдэл',
       accessorKey: 'inventory',
       cell: ({ row }) => {
-         return <span>{row.original.variant?.new_stock ?? row.original.product.new_stock}</span>
+         return <span>{row.original.variant?.new_stock ?? row.original.product?.new_stock}</span>
       },
    },
    {
