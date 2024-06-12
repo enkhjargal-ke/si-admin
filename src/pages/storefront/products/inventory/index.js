@@ -185,7 +185,7 @@ const Inventory = (props) => {
                setPagination={setPagination}
             />
          )}
-         <Dialog title="Үлдэгдэлээ excel файлаар оруулах" width={800} open={selected.isOpen} onCancel={() => {setSelected({ isOpen: false }), setCheckExcelData(null)}}>
+         <Dialog title="Үлдэгдэлээ excel файлаар оруулах" width={1100} open={selected.isOpen} onCancel={() => {setSelected({ isOpen: false }), setCheckExcelData(null)}}>
             <ExcelImportStyles>
                {!checkExcelData ? 
                   <div className='body'>

@@ -121,7 +121,6 @@ const OrderDetail = () => {
          check(orderNumber)
       }
    }
-
    return (
       <StyledOrderDetail>
          <Header
@@ -132,7 +131,7 @@ const OrderDetail = () => {
                <RouteHeader
                   height="auto"
                   data={[
-                     { title: 'Захиалга', onClick: () => navigate(`/webspaces/${storeid}/order`) },
+                     { title: 'Захиалга', onClick: () => navigate(-1) },
                      {
                         title: `Захиалгын задаргаа / ${data?.order?.order_number}`,
                         isActive: true,
@@ -381,7 +380,7 @@ const columnDef = [
 
    {
       header: 'Сонгогдсон төрөлүүд',
-      accessorKey: 'pmnt_discount_amount',
+      accessorKey: 'pmnt_discount_amount1',
       cell: ({ row }) => {
          return (
             <StyledPrice>
