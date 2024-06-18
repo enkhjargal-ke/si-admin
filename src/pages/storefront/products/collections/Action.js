@@ -22,6 +22,7 @@ import RouteHeader from 'components/RouteHeader'
 import { GoArrowLeft } from 'react-icons/go'
 import SelectProduct from '../component/SelectProduct'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
+import { slugify, SlugOnContent } from 'utils/Slugify'
 
 const method = Object.freeze({
    manual: 'manual',
@@ -91,6 +92,7 @@ const initial = {
    method: method.manual,
    condition_match: 'all',
    conditions: [],
+   slug: '',
 }
 
 const Action = () => {
@@ -180,8 +182,27 @@ const Action = () => {
             <div className="parent">
                <WrapperBox padding="30px 50px">
                   <div className="row">
-                     <TextInput name="name" label="Коллекцийн нэр" control={control} rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }} placeholder="Коллекцийн нэр..." />
-
+                     <TextInput 
+                        name="name" 
+                        label="Коллекцийн нэр" 
+                        control={control} 
+                        rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }} 
+                        placeholder="Коллекцийн нэр..." 
+                        onChange={(value) => {
+                           if (!isNew) {
+                              setValue('slug', slugify(value))
+                           }
+                        }}
+                     />
+                     <TextInput 
+                        name="slug" 
+                        label="Slug" 
+                        control={control} 
+                        rules={{ required: 'Slug - оруулна уу' }} 
+                        placeholder="Slug" 
+                        tooltipStyle="max-width:100%; padding:0px; overflow:hidden;"
+                        tooltip={<SlugOnContent route="product" slug={collection.slug} />}
+                     />
                      <Controller
                         name="isPublished"
                         control={control}
