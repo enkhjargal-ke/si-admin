@@ -53,7 +53,7 @@ const LeftMenu = ({ menuData }) => {
 
    useEffect(() => {
       const menu = localStorage.getItem('menuOpen')
-      setMenuOpen({ menuOpen: menu === null ? false : menu === 'true' })
+      setMenuOpen({ menuOpen: menu === null ? true : menu === 'true' })
    }, [])
 
    return (
