@@ -20,8 +20,8 @@ import { Cookies } from 'react-cookie'
 
 export const useTheme = create((set) => {
    return {
-      darkMode: true,
-      menuOpen: false,
+      darkMode: false,
+      menuOpen: true,
       mainPadding: true,
       setDarkMode: (prev) => {
          localStorage.setItem('theme_asset', JSON.stringify(getThemeSettings(prev?.darkMode)))
