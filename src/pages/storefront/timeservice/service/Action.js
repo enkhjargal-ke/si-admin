@@ -26,10 +26,11 @@ import WorkingHours from '../workschedule'
 import Accordion from 'components/custom/Accordion'
 import { CommaToPrice } from 'utils/CellRenders'
 import DeleteContent from 'components/DeleteContent'
+import SelectCategory from '../container/SelectCategory'
 const initial = {
    name: '',
    description: '',
-   category: [],
+   category: '',
    staff_ids: [],
    branches: [],
    rooms: [],
@@ -465,6 +466,7 @@ const Action = () => {
                      </WrapperBox>
                   </>
                )}
+               <SelectCategory control={control} name="category" isUpdate={!isNew} />
             </div>
          </div>
          <Dialog open={confirm} onCancel={() => setConfirm(false)}>
