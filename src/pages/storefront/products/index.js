@@ -406,7 +406,7 @@ const columnDef = [
             </StyledCategory>
          )
       },
-      defaultHide: true,
+      // defaultHide: true,
    },
    {
       header: 'SKU',

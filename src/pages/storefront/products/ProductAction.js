@@ -96,7 +96,7 @@ const ProductAction = () => {
             url: `product${isUpdate ? `/${typeid}` : ``}`,
          }),
       onSuccess: () => {
-         navigate(`/webspaces/${storeid}/products`)
+         navigate(-1)
          messageAlert('Хүсэлт амжилттай')
       },
    })
