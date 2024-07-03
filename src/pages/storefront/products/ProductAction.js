@@ -61,7 +61,7 @@ const initial = {
 }
 
 const ProductAction = () => {
-   const { typeid, storeid } = useParams()
+   const { typeid } = useParams() //storeid
    const isUpdate = typeid !== 'new'
    const navigate = useNavigate()
 
@@ -96,7 +96,7 @@ const ProductAction = () => {
             url: `product${isUpdate ? `/${typeid}` : ``}`,
          }),
       onSuccess: () => {
-         navigate(`/webspaces/${storeid}/products`)
+         navigate(-1)
          messageAlert('Хүсэлт амжилттай')
       },
    })
