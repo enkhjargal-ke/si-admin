@@ -96,7 +96,7 @@ const ProductAction = () => {
             url: `product${isUpdate ? `/${typeid}` : ``}`,
          }),
       onSuccess: () => {
-         navigate(`/webspaces/${storeid}/products`)
+         navigate(-1)
          messageAlert('Хүсэлт амжилттай')
       },
    })
@@ -161,7 +161,7 @@ const ProductAction = () => {
                   <RouteHeader
                      height="auto"
                      data={[
-                        { title: 'Бүтээгдэхүүн', onClick: () => navigate(`/webspaces/${storeid}/products`) },
+                        { title: 'Бүтээгдэхүүн', onClick: () => navigate(-1) },
                         {
                            title: isUpdate ? product?.name ?? '...' : 'Бүтээгдэхүүн үүсгэх',
                            isActive: true,
@@ -174,7 +174,7 @@ const ProductAction = () => {
                   <HeadAction
                      {...{ mutate, isLoading, isUpdate }}
                      addition={
-                        <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/products`)} variant="secondary">
+                        <Button icon={<GoArrowLeft />} onClick={() => navigate(-1)} variant="secondary">
                            Болих
                         </Button>
                      }
