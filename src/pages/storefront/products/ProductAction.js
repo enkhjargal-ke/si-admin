@@ -61,7 +61,7 @@ const initial = {
 }
 
 const ProductAction = () => {
-   const { typeid, storeid } = useParams()
+   const { typeid } = useParams() //storeid
    const isUpdate = typeid !== 'new'
    const navigate = useNavigate()
 
