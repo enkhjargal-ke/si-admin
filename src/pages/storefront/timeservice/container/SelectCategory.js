@@ -58,7 +58,7 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `services/category/${typeof field.value === 'object' ? field.value._id : field.value}`,
+            url: `services/category/alt/${typeof field.value === 'object' ? field.value._id : field.value}`,
          }),
    })
 
@@ -72,7 +72,7 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `services/category/${headNav?.id}`,
+            url: `services/category/alt/${headNav?.id}`,
          }),
    })
    const renderData = useMemo(() => {
@@ -128,7 +128,7 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `services/category/${typeof field.value === 'object' ? field.value._id : field.value}`,
+            url: `services/category/alt/${typeof field.value === 'object' ? field.value._id : field.value}`,
          }),
       onSuccess: (resdata) => {
          setHeadNav({ id: resdata?._source?.parentId })
