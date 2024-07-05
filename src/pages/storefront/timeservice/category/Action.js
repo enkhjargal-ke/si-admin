@@ -161,8 +161,7 @@ const Action = ({ setSelect, select }) => {
                   )}
 
                   <ul className="child_list">
-                     {dataOne?._source?.child_cat
-                          .map((item, ind) => {
+                     {dataOne?._source?.child_cat?.map((item, ind) => {
                            return (
                               <li
                                  onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item?._id } })}
