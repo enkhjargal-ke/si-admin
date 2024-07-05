@@ -44,6 +44,7 @@ export default async ({
          Authorization: `Bearer ${getJwt()}`,
          webid: webid ?? getWebId(),
          lang: lang ?? getDefaultLang(),
+         preview: true,
          /*daraa av (zowhon category deer baigaa) */ language: lang ?? getDefaultLang(),
          ...headerBody,
       },
