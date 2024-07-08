@@ -65,6 +65,7 @@ const RoomDescription = React.lazy(() => import('pages/storefront/hotel/roomtype
 const HotelService = React.lazy(() => import('pages/storefront/hotel/service'))
 const HotelServiceAction = React.lazy(() => import('pages/storefront/hotel/service/Action'))
 const OrderReservation = React.lazy(() => import('pages/storefront/hotel/order'))
+const OrderCalendar = React.lazy(() => import('pages/storefront/hotel/orderCalendar'))
 
 import { permissionKey } from 'components/PermissionWrapper'
 
@@ -135,7 +136,7 @@ export default [
          { name: 'Үйлчилгээ', path: 'service', Component: HotelService },
          { name: '#', path: 'service/:serviceId', Component: HotelServiceAction },
          { name: 'Захиалга', path: 'order', Component: OrderReservation },
-
+         { name: 'Календарь (захиалга)', path: 'orderCalendar', Component: OrderCalendar },
       ],
    },
 
