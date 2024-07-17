@@ -1,57 +1,87 @@
+// MyCalendar.js
 import React from 'react'
-import Timeline, { DateHeader, TimelineHeaders } from 'react-calendar-timeline'
-import moment from 'moment'
-import 'react-calendar-timeline/lib/Timeline.css'
+import FullCalendar from '@fullcalendar/react'
+import resourceTimelinePlugin from '@fullcalendar/resource-timeline'
+import styled from 'styled-components'
+// const monthNamesMn = ['1-р сар', '2-р сар', '3-р сар', '4-р сар', '5-р сар', '6-р сар', '7-р сар', '8-р сар', '9-р сар', '10-р сар', '11-р сар', '12-р сар']
 
-const ReservationCalendar = () => {
-   // Sample data for reservations
-   const reservations = [
-      { id: 1, group: 1, title: 'John Doe', start_time: moment('2023-07-01'), end_time: moment('2023-07-05') },
-      { id: 2, group: 2, title: 'Jane Smith', start_time: moment('2023-07-05'), end_time: moment('2023-07-10') },
-      { id: 3, group: 3, title: 'Sam Johnson', start_time: moment('2023-07-10'), end_time: moment('2023-07-15') },
-      // Add more reservations as needed
+const MyCalendar = () => {
+   const resources = [
+      {
+         id: 'groupA',
+         title: 'Group A',
+         children: [
+            { id: 'resource1', title: 'Resource 1' },
+            { id: 'resource2', title: 'Resource 2' },
+         ],
+      },
+      {
+         id: 'groupB',
+         title: 'Group B',
+         children: [
+            { id: 'resource3', title: 'Resource 3' },
+            { id: 'resource4', title: 'Resource 4' },
+         ],
+      },
    ]
 
-   // Groups represent the rooms
-   const groups = [
-      { id: 1, title: 'Room 101' },
-      { id: 2, title: 'Room 102' },
-      { id: 3, title: 'Room 103' },
-      // Add more rooms as needed
+   // Define your events
+   const events = [
+      { title: 'Event 1', start: '2024-07-01', end: '2024-07-02', resourceId: 'resource1' },
+      { title: 'Event 2', start: '2024-07-03', end: '2024-07-04', resourceId: 'resource2' },
+      { title: 'Event 3', start: '2024-07-05', end: '2024-07-06', resourceId: 'resource3' },
+      { title: 'Event 4', start: '2024-07-07', end: '2024-07-08', resourceId: 'resource4' },
+      { title: 'Event AAAAA', start: '2024-07-07', end: '2024-07-08', resourceId: 'groupA' },
    ]
-
+   const renderEventContent = () => {
+      return <>item</>
+   }
+   const handleEventClick = (info) => {
+      alert(info)
+      // console.log(info.jsEvent, info.event)
+      // console.log('Event: ' + info.event.title)
+      // console.log('Coordinates: ' + info.jsEvent.pageX + ',' + info.jsEvent.pageY)
+      // console.log('View: ' + info.view.type)
+   }
    return (
-      <div>
-         <h3>Hotel Reservation Calendar</h3>
-         {/* <Timeline groups={groups} items={reservations} defaultTimeStart={moment().startOf('day')} defaultTimeEnd={moment().add(1, 'month').startOf('day')}> */}
-         <Timeline
-            groups={groups}
-            items={reservations}
-            defaultTimeStart={moment().startOf('day')}
-            defaultTimeEnd={moment().add(1, 'month').startOf('day')}
-            headerLabelGroupHeight={50} // Adjust header height here
-            headerLabelHeight={50} // Adjust header label height here
-            sidebarWidth={150} // Adjust sidebar width here if needed
-         >
-            <TimelineHeaders className="custom-header">
-               <DateHeader unit="primaryHeader" />
-               {/* <DateHeader
-                  unit="day"
-                  labelFormat="MMM DD"
-                  intervalRenderer={({ getIntervalProps, intervalContext }) => {
-                     const { interval } = intervalContext
-                     const { startTime, endTime } = interval
-                     return (
-                        <div {...getIntervalProps()} style={{ padding: '10px', backgroundColor: '#f0f0f0', border: '1px solid #ccc' }}>
-                           {startTime.format('MMM DD')}
-                        </div>
-                     )
-                  }}
-               /> */}
-            </TimelineHeaders>
-         </Timeline>
-      </div>
+      <StyledC>
+         <FullCalendar
+            schedulerLicenseKey="CC-Attribution-NonCommercial-NoDerivatives"
+            eventContent={renderEventContent}
+            resources={resources}
+            plugins={[resourceTimelinePlugin]}
+            initialView="resourceTimelineMonth"
+            events={events}
+            eventClick={handleEventClick}
+            resourceAreaHeaderContent="Classrooms"
+            contentHeight={'auto'}
+            headerToolbar={{
+               left: '',
+               center: 'title',
+               right: 'prev,next today',
+            }}
+            titleFormat={{ year: 'numeric', month: 'long', day: 'numeric' }}
+            slotLabelFormat={{
+               month: 'long',
+               day: 'numeric',
+            }}
+            slotDuration={{ days: 1 }}
+            slotLabelClassNames="fc-day-header"
+            buttonText={{
+               today: 'Today',
+               week: 'Weekly',
+               listWeek: 'List',
+               day: 'Day',
+               prev: 'Prev',
+               next: 'Next',
+               resourceTimelineDay: 'Daily',
+            }}
+         />
+      </StyledC>
    )
 }
 
-export default ReservationCalendar
+const StyledC = styled.div`
+   margin-top: 20px;
+`
+export default MyCalendar
