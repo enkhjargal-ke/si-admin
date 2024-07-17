@@ -16,7 +16,11 @@ const RoomType = (props) => {
    const navigate = useNavigate()
    const [pagination, setPagination] = useState(defaultpag)
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
-   const { data = [], isLoading } = useQuery({
+   const {
+      data = [],
+      isLoading,
+      refetch,
+   } = useQuery({
       queryKey: [`${qKey.reservationRoomType}`, pagination],
       queryFn: () =>
          request({
@@ -30,9 +34,10 @@ const RoomType = (props) => {
          request({
             mainUrl: window.urls.product,
             method: 'delete',
-            url: `roomtype/${body.id}`,
+            url: `${qKey.reservationRoomType}/${body.id}`,
          }),
       onSuccess: () => {
+         refetch()
          setConfirm({ isOpen: false, id: '' })
          messageAlert('Хүсэлт амжилттай')
       },

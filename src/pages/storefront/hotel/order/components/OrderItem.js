@@ -41,7 +41,7 @@ const OrderItem = ({ control, order, index, remove, roomTypes }) => {
       <StyledC>
          <div className="half_row">
             <SelectInput
-               label="Өрөөний төрлүүд"
+               label="Өрөөний төрөл"
                control={control}
                name={`items.${index}.room_type_id`}
                isClearable={false}
