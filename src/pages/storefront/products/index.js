@@ -54,6 +54,20 @@ const Products = (props) => {
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch] = useState('')
+   const excludedKeys = ["pageIndex", "pageSize"]
+
+   useEffect(() => {
+      setFilters({...filters, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
+   }, [pagination])
+
+   useEffect(() => {
+      if(filters.pageIndex && filters.pageSize){
+         setPagination({ ...pagination, pageIndex: parseInt(filters.pageIndex), pageSize: parseInt(filters.pageSize) })
+         if(filters.search){
+            setSearch(filters.search)
+         }
+      }
+   }, [])
 
    function convertSort(sortData) {
       if (sortData?.[0]) {
@@ -71,7 +85,8 @@ const Products = (props) => {
                size: pagination?.pageSize,
                page: pagination?.pageIndex + 1,
                search: search,
-               ...(filters ?? {}),
+               ...(filters?.category ? {category: filters.category} : {}),
+               ...(filters?.brand ? {brand: filters.brand} : {}),
 
                ...convertSort(sort),
             },
@@ -133,13 +148,41 @@ const Products = (props) => {
       brand: brandData?.filter((item) => item._source?.path !== '').map((item) => ({ value: item._source?.slug, label: item._source?.name })) ?? [],
    }
 
+   const renderFilters = () => {
+      return Object.keys(filters)
+          .filter(key => !excludedKeys.includes(key)) // Exclude pageIndex and pageSize
+          .map((item, index) => {
+              return (
+                  <div className="filtered_button" key={index}>
+                      {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
+                      <IoMdCloseCircle
+                          onClick={() => {
+                              delete filters[item];
+                              setFilters({ ...filters }); // Update the filters state
+                          }}
+                          className="custom_icon"
+                      />
+                  </div>
+              );
+          });
+  };
+
+  const searchValue = (value) => {
+      setSearch(value)
+      if(value){
+         setPagination((prev) => ({ ...prev, pageIndex: 0 }))
+         setFilters({...filters, search: value})
+      }
+   }
+  
+
    // Dialog
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
       <>
          <Header protectedKey={permissionKey.ecom_product_create} headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
-         {!search && data?.data?.hits?.hits?.length === 0 && Object.keys(filters)?.length === 0 ? (
+         {!search && data?.data?.hits?.hits?.length === 0 && Object.keys(filters)?.length < 3 ? (
             <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
          ) : (
             <Table
@@ -148,22 +191,9 @@ const Products = (props) => {
                action={handle}
                headAction={
                   <StyledAction>
-                     {Object.keys(filters)?.map((item, index) => {
-                        return (
-                           <div className="filtered_button" key={index}>
-                              {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
-                              <IoMdCloseCircle
-                                 onClick={() => {
-                                    delete filters?.[item]
-                                    setFilters({ ...filters })
-                                 }}
-                                 className="custom_icon"
-                              />
-                           </div>
-                        )
-                     })}
+                     {renderFilters()}
 
-                     {Object.keys(filters)?.length > 0 && (
+                     {Object.keys(filters)?.length > 2 && (
                         <div onClick={() => setFilters({})} className="filtered_button v2">
                            <IoMdCloseCircle /> Цэвэрлэх
                         </div>
@@ -177,7 +207,7 @@ const Products = (props) => {
                loading={isLoading}
                columns={columnDef}
                data={data?.data?.hits?.hits?.map((item) => ({ id: item._id, ...item?._source })) ?? []}
-               setSearch={(val) => (setSearch(val), setPagination((prev) => ({ ...prev, pageIndex: 0 })))}
+               setSearch={(val) => searchValue(val)}
                searchValue={search}
                manualPagination
                pagination={pagination}
@@ -197,7 +227,7 @@ const Products = (props) => {
             />
          </Dialog>
          <Dialog drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
-            <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']} />
+            <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']}/>
          </Dialog>
       </>
    )

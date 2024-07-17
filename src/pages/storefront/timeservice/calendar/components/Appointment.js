@@ -1,15 +1,24 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, Checkbox, Table, TextInput } from 'components/custom';
-import React, { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import styled from 'styled-components';
-import { CommaPrice } from 'utils/CellRenders';
-import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
-import { validEmail, validPhoneNum } from 'utils/setErroToInput';
-import FillFormService from './FillFormService';
-import SelectOptions from './SelectOptions';
-
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { Button, Checkbox, SelectInput, Table, TextInput } from 'components/custom'
+import React, { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import styled from 'styled-components'
+import { CommaPrice } from 'utils/CellRenders'
+import { qKey } from 'utils/config/queryKeys'
+import request from 'utils/request'
+import { validEmail, validPhoneNum } from 'utils/setErroToInput'
+import FillFormService from './FillFormService'
+import SelectOptions from './SelectOptions'
+const pmnt_methods = [
+   { label: 'qpay', value: 'qpay' },
+   { label: 'socialpay', value: 'socialpay' },
+   { label: 'storepay', value: 'storepay' },
+   { label: 'khancard', value: 'khancard' },
+   { label: 'khanvisa', value: 'khanvisa' },
+   { label: 'monpay', value: 'monpay' },
+   { label: 'payon', value: 'payon' },
+   { label: 'pocket', value: 'pocket' },
+]
 const initial = {
    service_id: '',
    user: {
@@ -22,9 +31,10 @@ const initial = {
    slot_id: '',
    service_options: [],
    booking_form_data: [],
-};
+   pmnt_method: 'qpay',
+}
 const Appointment = ({ selected, closeDialog, refetch }) => {
-   const [slotData, setSlotData] = useState(selected);
+   const [slotData, setSlotData] = useState(selected)
    const { handleSubmit, control, watch, setValue } = useForm({
       defaultValues: {
          ...initial,
@@ -33,7 +43,7 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
          service_branch: slotData?.branch_id,
          service_room: slotData?.room_id,
       },
-   });
+   })
    useEffect(() => {
       if (slotData?.service_data?.price.type !== 'fixed') {
          setValue(
@@ -44,10 +54,10 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
                price: item.price,
                count: index === 0 ? 1 : 0,
             }))
-         );
+         )
       }
-   }, [slotData]);
-   const book = watch();
+   }, [slotData])
+   const book = watch()
    useQuery({
       queryKey: [`${qKey.slot}/${slotData?.service_data?.booking_limit_type}/${book?.slot_id}`],
       queryFn: () =>
@@ -56,17 +66,15 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
             url: `slot/${slotData?.service_data?.booking_limit_type}/id/${book?.slot_id}`,
          }),
       onSuccess: (resdata) => {
-         setSlotData({ ...resdata?._source, id: resdata?._id });
+         setSlotData({ ...resdata?._source, id: resdata?._id })
       },
-   });
+   })
    const rowAction = (name, condition, rowIndex) => {
       if (name === 'count') {
-         const newOne = book?.price_options?.map((item, index) =>
-            index === rowIndex ? { ...item, [name]: condition } : { ...item, count: 0 }
-         );
-         setValue('price_options', newOne);
+         const newOne = book?.price_options?.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : { ...item, count: 0 }))
+         setValue('price_options', newOne)
       }
-   };
+   }
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -74,29 +82,23 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
             method: 'post',
             url: `appointment/admin`,
             body: body ?? {},
+            successAlert: true,
          }),
       onSuccess: () => {
-         closeDialog();
-         refetch();
+         closeDialog()
+         refetch()
       },
-   });
+   })
 
    const submit = (data) => {
-      mutate(data);
-   };
+      mutate(data)
+   }
 
    return (
       <StyledContainer onSubmit={handleSubmit(submit)}>
          <div className="box">
             <div className="title">Хэрэглэгчийн мэдээлэл</div>
-            <TextInput
-               autoFocus={true}
-               name="user.full_name"
-               label="Овог нэр"
-               control={control}
-               rules={{ required: 'Овог нэр оруулна уу' }}
-               placeholder="Овог нэр..."
-            />
+            <TextInput autoFocus={true} name="user.full_name" label="Овог нэр" control={control} rules={{ required: 'Овог нэр оруулна уу' }} placeholder="Овог нэр..." />
             <div className="row">
                <TextInput
                   control={control}
@@ -129,14 +131,7 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
                <span>Үнэ</span>
             </div>
             <div className="row">
-               <TextInput
-                  value={slotData?.service_data?.price.price}
-                  label="Үндсэн үнэ"
-                  disabled
-                  addonAfter="₮"
-                  isNumeric
-                  className="half"
-               />
+               <TextInput value={slotData?.service_data?.price.price} label="Үндсэн үнэ" disabled addonAfter="₮" isNumeric className="half" />
                <StyledSlot>Боломжит захиалгийн тоо: {slotData?.available_slot}</StyledSlot>
             </div>
             {slotData?.service_data?.price.type !== 'fixed' && (
@@ -155,12 +150,7 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
             <div className="title">
                <span>Форм бөглөх</span>
             </div>
-            <FillFormService
-               setValue={setValue}
-               control={control}
-               name="booking_form_data"
-               formdata={slotData?.service_data?.booking_form}
-            />
+            <FillFormService setValue={setValue} control={control} name="booking_form_data" formdata={slotData?.service_data?.booking_form} />
          </div>
          {slotData?.service_data?.service_options?.length !== 0 && (
             <div className="box">
@@ -170,9 +160,7 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
                <SelectOptions
                   control={control}
                   name="service_options"
-                  data={slotData?.service_data?.service_options?.filter(
-                     (item) => item.branch === slotData?.branch_id && item.room === slotData?.room_id
-                  )}
+                  data={slotData?.service_data?.service_options?.filter((item) => item.branch === slotData?.branch_id && item.room === slotData?.room_id)}
                />
                {/* <FillFormService
                   setValue={setValue}
@@ -183,16 +171,21 @@ const Appointment = ({ selected, closeDialog, refetch }) => {
             </div>
          )}
 
+         <div className="box">
+            <div className="title">Төлбөрийн хэлбэр</div>
+            <SelectInput control={control} name="pmnt_method" options={pmnt_methods} label="Сонгох" isClearable={false} />
+         </div>
+
          <div className="footer">
             <Button loading={isLoading} type="submit">
                Цаг захиалах
             </Button>
          </div>
       </StyledContainer>
-   );
-};
+   )
+}
 
-export default Appointment;
+export default Appointment
 const StyledContainer = styled.form`
    .box {
       padding: 25px;
@@ -221,7 +214,7 @@ const StyledContainer = styled.form`
       display: flex;
       justify-content: end;
    }
-`;
+`
 const StyledSlot = styled.div`
    background: ${(props) => props.theme.lightTextColor};
    padding: 10px;
@@ -229,7 +222,7 @@ const StyledSlot = styled.div`
    color: #fff;
    width: 50%;
    align-self: center;
-`;
+`
 const columnDef = [
    {
       header: '',
@@ -239,12 +232,9 @@ const columnDef = [
       cell: ({ row }) => {
          return (
             <StyledCheck>
-               <Checkbox
-                  checked={row.original?.count === 1}
-                  onChange={(e) => (row.original?.rowAction ? row.original?.rowAction('count', e ? 1 : 0, row.index) : null)}
-               />
+               <Checkbox checked={row.original?.count === 1} onChange={(e) => (row.original?.rowAction ? row.original?.rowAction('count', e ? 1 : 0, row.index) : null)} />
             </StyledCheck>
-         );
+         )
       },
    },
    {
@@ -281,10 +271,10 @@ const columnDef = [
          //        </StyledPrice>
          //     );
          //  }
-         return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>;
+         return <StyledPrice>{CommaPrice(getValue())}</StyledPrice>
       },
    },
-];
+]
 const StyledPrice = styled.div`
    display: flex;
    justify-content: center;
@@ -299,8 +289,8 @@ const StyledPrice = styled.div`
       color: ${(props) => props.theme.lightTextColor};
       opacity: 0.8;
    }
-`;
+`
 const StyledCheck = styled.div`
    display: flex;
    justify-content: center;
-`;
+`

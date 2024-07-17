@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import { Button, Dialog, ImageHolder, Tabs, TextInput } from 'components/custom';
-import { useMutation } from '@tanstack/react-query';
-import request from 'utils/request';
-import styled from 'styled-components';
-import moment from 'moment';
-import Appointment from './Appointment';
-import SlotOrders from './SlotOrders';
+import React, { useState } from 'react'
+import { Button, Dialog, ImageHolder, Tabs, TextInput } from 'components/custom'
+import { useMutation } from '@tanstack/react-query'
+import request from 'utils/request'
+import styled from 'styled-components'
+import moment from 'moment'
+import Appointment from './Appointment'
+import SlotOrders from './SlotOrders'
 
 const SelectSlot = ({ selected, handle, refetch }) => {
-   const [modalOpen, setModalOpen] = useState(false);
-   const [current, setCurrent] = useState('main'); //mainconfig
+   const [modalOpen, setModalOpen] = useState(false)
+   const [current, setCurrent] = useState('main') //mainconfig
    const { mutate, isLoading } = useMutation({
       mutationFn: (type) =>
          request({
@@ -23,15 +23,15 @@ const SelectSlot = ({ selected, handle, refetch }) => {
             },
          }),
       onSuccess: () => {
-         refetch();
-         handle(false);
+         refetch()
+         handle(false)
          // refetch();
       },
-   });
+   })
    const closeDialog = () => {
-      handle(false);
-      setModalOpen(false);
-   };
+      handle(false)
+      setModalOpen(false)
+   }
    return (
       <StyledContent>
          <Tabs size="small" activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
@@ -120,10 +120,10 @@ const SelectSlot = ({ selected, handle, refetch }) => {
             <Appointment closeDialog={closeDialog} selected={selected?.data} refetch={refetch} />
          </Dialog>
       </StyledContent>
-   );
-};
+   )
+}
 
-export default SelectSlot;
+export default SelectSlot
 
 const items = [
    {
@@ -134,7 +134,7 @@ const items = [
       label: 'Захиалгууд',
       key: 'orders',
    },
-];
+]
 
 const StyledContent = styled.div`
    display: flex;
@@ -154,6 +154,7 @@ const StyledContent = styled.div`
       .title {
          font-weight: 600;
          font-size: ${(props) => props.theme.fs4};
+         color: ${(props) => props.theme.textColor};
       }
       .cc {
          display: flex;
@@ -162,6 +163,7 @@ const StyledContent = styled.div`
          .time {
             font-weight: 500;
             font-size: ${(props) => props.theme.fs3};
+            color: ${(props) => props.theme.textColor};
          }
       }
    }
@@ -187,6 +189,7 @@ const StyledContent = styled.div`
                .title {
                   font-weight: 600;
                   font-size: ${(props) => props.theme.fs2};
+                  color: ${(props) => props.theme.textColor};
                }
                .item-wrapper {
                   display: grid;
@@ -221,7 +224,7 @@ const StyledContent = styled.div`
          gap: 20px;
          position: sticky;
          bottom: 0;
-         background: #fff;
+         background: ${(props) => props.theme.boxBackground};
       }
    }
-`;
+`

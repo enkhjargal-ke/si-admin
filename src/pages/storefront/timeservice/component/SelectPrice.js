@@ -195,7 +195,7 @@ const SelectOptionsC = styled.div`
       margin-bottom: 0;
    }
    .new-field-action {
-      background-color: #fff;
+      background: ${(props) => props.boxBackground};
       border: dashed 1px #3899ec;
       border-radius: 6px;
       cursor: pointer;
