@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 // import { converts } from 'utils/hooks/queriesWithTranlate';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
 // import TableComponent from 'components/custom/Table';
-import { qKey } from 'utils/config/queryKeys';
-import { Table } from 'components/custom';
+import { qKey } from 'utils/config/queryKeys'
+import { Table, Dialog } from 'components/custom'
+import HistoryOfOrder from './HistoryOfOrder'
 
-const defaultpag = { pageSize: 10, pageIndex: 0 };
+const defaultpag = { pageSize: 10, pageIndex: 0 }
 const UserList = () => {
-   const [pagination, setPagination] = useState(defaultpag);
+   const [select, setSelect] = useState({ open: false, type: 'add', data: undefined })
+   const [pagination, setPagination] = useState(defaultpag)
 
    const { isLoading, data } = useQuery({
       queryKey: [qKey.storeuser, JSON.stringify([pagination.pageSize, pagination.pageIndex])],
@@ -23,33 +25,38 @@ const UserList = () => {
             pageSize: parseInt(resdata.pagination?.pageSize),
             pageIndex: parseInt(resdata.pagination?.page) - 1,
             total: resdata.pagination?.total,
-         });
+         })
       },
-   });
+   })
 
    return (
-      <div>
+      <>
          <Table
             loading={isLoading}
             columns={columnDef}
             data={data?.users ?? []}
-            // action={handle}
+            action={(isopen, type, data) => setSelect({ open: isopen, type: type, data: data })}
             // additionalBtn={({ data }) => (
             //    <div onClick={() => handle(true, 'copy', data)} className="action">
             //       <BiDuplicate />
             //    </div>
             // )}
             // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
-            hideHead
+            // hideHead
+            hideSearch
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
          />
-      </div>
-   );
-};
+         <Dialog title="Хэрэглэгчийн захиалгын жагсаалт" width={900} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
+            {/* <WebCreateAction setModalOpen={setSelect} select={select} /> */}
+            <HistoryOfOrder select={select}/>
+         </Dialog>
+      </>
+   )
+}
 
-export default UserList;
+export default UserList
 
 const columnDef = [
    {
@@ -69,4 +76,4 @@ const columnDef = [
       accessorKey: 'createdAt',
       cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
    },
-];
+]

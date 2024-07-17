@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import EmptyState from 'components/EmptyState'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
 import { qKey } from 'utils/config/queryKeys'
@@ -26,6 +26,7 @@ const staticKeys = ['payment_pending', 'payment_success', 'canceled', 'out_for_d
 const initialSort = { id: 'dt_created_at', desc: true }
 
 const OrderIndex = (props) => {
+   const { storeid } = useParams()
    const [alert, setAlert] = useState(false)
    const navigate = useNavigate()
    const [sort, setSort] = useState([initialSort])
@@ -37,6 +38,8 @@ const OrderIndex = (props) => {
    useEffect(() => {
       setSearch({ ...search, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
    }, [pagination])
+
+   const userId = props.user_id ? { ['user_id:contains']: props.user_id } : {}
 
    function convertSort(sortData) {
       if (sortData?.[0]) {
@@ -79,29 +82,14 @@ const OrderIndex = (props) => {
    })
 
    const { data = [], isLoading } = useQuery({
-      queryKey: [
-         qKey.order, 
-         { 
-            ...(search?.['dt_created_at:btwn[0]'] ? { ['dt_created_at:btwn[0]']: search?.['dt_created_at:btwn[0]'] } : {}),
-            ...(search?.['dt_created_at:btwn[1]'] ? { ['dt_created_at:btwn[1]']: search?.['dt_created_at:btwn[1]'] } : {}),
-            ...(search?.status ? { status: search.status } : {}), 
-            ...pagination, 
-            ...sort 
-         }
-      ],
+      queryKey: [qKey.order, { ...search, ...pagination, ...sort, ...userId }],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: 'order',
             fullResponse: true,
             // searchParams: {},
-            searchParams: { 
-               size: pagination?.pageSize, 
-               page: pagination?.pageIndex + 1, 
-               ...(search?.['dt_created_at:btwn[0]'] ? { ['dt_created_at:btwn[0]']: search?.['dt_created_at:btwn[0]'] } : {}),
-               ...(search?.['dt_created_at:btwn[1]'] ? { ['dt_created_at:btwn[1]']: search?.['dt_created_at:btwn[1]'] } : {}),
-               ...(search?.status ? { status: search.status } : {}), 
-               ...convertSort(sort) },
+            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...search, ...convertSort(sort), ...userId },
          }),
       onSuccess: (resdata) => {
          if (resdata) {
@@ -119,7 +107,7 @@ const OrderIndex = (props) => {
             url: 'order/export',
             fullResponse: true,
             responseType: 'blob',
-            searchParams: { ['dt_created_at:btwn[0]']: search?.['dt_created_at:btwn[0]'], ['dt_created_at:btwn[1]']: search?.['dt_created_at:btwn[1]'], ...(search?.status ? { status: search.status } : {}), ...convertSort(sort) },
+            searchParams: { ...search, ...convertSort(sort), ...userId },
          }),
       onSuccess: (resdata) => {
          const url = URL.createObjectURL(new Blob([resdata], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
@@ -133,7 +121,7 @@ const OrderIndex = (props) => {
    })
 
    const tableAction = (_, __, rowData) => {
-      navigate(rowData.id)
+      navigate(`/webspaces/${storeid}/order/${rowData.id}`)
    }
 
    // const FilteredComp = () => {
@@ -197,7 +185,7 @@ const OrderIndex = (props) => {
    }
    return (
       <>
-         <Header headerAsset={props?.headerAsset} title={props.name} />
+         {props.name && <Header headerAsset={props?.headerAsset} title={props.name} />}
          <Dialog title="Анхааруулга" open={alert} onCancel={(e) => setAlert(e)}>
             <StyledAlertEXCEL>
                <div className="title">Админ дээр харагдаж буй нийт тоогоор татна</div>
@@ -497,7 +485,7 @@ const StyledFilter = styled.div`
    }
 `
 
-const columnDef = [
+export const columnDef = [
    {
       header: 'Төлөх дүн',
       accessorKey: 'pmnt_items_total',
