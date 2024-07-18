@@ -48,6 +48,23 @@ const OrderIndex = (props) => {
       return {}
    }
 
+   function convertPagination(searchParams, offPagination) {
+      let finalparams = {}
+
+      if (!offPagination) {
+         finalparams = {
+            size: searchParams?.pageSize ? searchParams.pageSize : pagination?.pageSize,
+            page: searchParams?.pageIndex ? searchParams.pageIndex + 1 : pagination?.pageIndex + 1,
+            ...search,
+         }
+      }
+
+      delete finalparams.pageSize
+      delete finalparams.pageIndex
+
+      return finalparams
+   }
+
    useEffect(() => {
       if (!search?.['dt_created_at:btwn[0]'] && !search?.['dt_created_at:btwn[1]']) {
          const currentDate = new Date()
@@ -89,7 +106,7 @@ const OrderIndex = (props) => {
             url: 'order',
             fullResponse: true,
             // searchParams: {},
-            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...search, ...convertSort(sort), ...userId },
+            searchParams: { ...convertPagination(search), ...convertSort(sort), ...userId },
          }),
       onSuccess: (resdata) => {
          if (resdata) {
@@ -107,7 +124,7 @@ const OrderIndex = (props) => {
             url: 'order/export',
             fullResponse: true,
             responseType: 'blob',
-            searchParams: { ...search, ...convertSort(sort), ...userId },
+            searchParams: { ...convertPagination(search, true), ...convertSort(sort), ...userId },
          }),
       onSuccess: (resdata) => {
          const url = URL.createObjectURL(new Blob([resdata], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
