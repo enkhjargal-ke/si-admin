@@ -51,7 +51,6 @@ const mainDetail = {
       label: '₮ / Хөнгөлөлтийн дүн',
       cell: (data) => CommaPrice(data?.discount_amount),
    },
-
    remain_amount: {
       label: '₮ / Төлөх үлдэгдэл дүн',
       cell: (data) => CommaPrice(data?.pmnt_full_amount - data?.pmnt_total),

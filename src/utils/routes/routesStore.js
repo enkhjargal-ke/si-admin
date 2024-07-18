@@ -1,8 +1,11 @@
 import React from 'react'
 // import { qKey } from "utils/config/queryKeys";
+import { permissionKey } from 'components/PermissionWrapper'
+import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
 import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow } from 'components/svgs/menu'
-const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
+// const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
 
+const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
 const FormType = React.lazy(() => import('pages/storefront/form/formtype'))
@@ -11,7 +14,6 @@ const MediaLibrary = React.lazy(() => import('pages/storefront/MediaLibrary'))
 const Users = React.lazy(() => import('pages/storefront/adminusers/index'))
 const Websettings = React.lazy(() => import('pages/storefront/websettings/Index'))
 const RolesPage = React.lazy(() => import('pages/storefront/roles/index'))
-// const DashboardComp = React.lazy(() => import("pages/storefront/Dashboard"));
 // const MainSettings = React.lazy(() => import("pages/storefront/mainsettings/Index"));
 const HandleContent = React.lazy(() => import('pages/storefront/content/collectiondata/CDAction'))
 // const InApp = React.lazy(() => import('pages/storefront/inapp/Index')); // ashiglaltand oroh ued ni nem *********
@@ -52,7 +54,6 @@ const StoreUserSetting = React.lazy(() => import('pages/storefront/storeuser/Set
 const Payment = React.lazy(() => import('pages/storefront/payment'))
 const Inventory = React.lazy(() => import('pages/storefront/products/inventory'))
 const SettingsPage = React.lazy(() => import('pages/storefront/settings'))
-
 const Notification = React.lazy(() => import('pages/storefront/notification/config'))
 const Template = React.lazy(() => import('pages/storefront/notification/template'))
 const TestNotif = React.lazy(() => import('pages/storefront/notification/test'))
@@ -67,9 +68,6 @@ const HotelServiceAction = React.lazy(() => import('pages/storefront/hotel/servi
 const OrderReservation = React.lazy(() => import('pages/storefront/hotel/order'))
 const OrderCalendar = React.lazy(() => import('pages/storefront/hotel/orderCalendar'))
 
-import { permissionKey } from 'components/PermissionWrapper'
-
-import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
 export default [
@@ -86,6 +84,12 @@ export default [
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
+   // {
+   //    name: 'Хянах самбар',
+   //    path: 'dashboard',
+   //    icon: Dashboard,
+   //    Component: DashboardComp,
+   // },
    {
       name: 'Дэлгүүр',
       path: 'products',
