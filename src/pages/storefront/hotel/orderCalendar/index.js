@@ -1,87 +1,262 @@
-// MyCalendar.js
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import FullCalendar from '@fullcalendar/react'
 import resourceTimelinePlugin from '@fullcalendar/resource-timeline'
 import styled from 'styled-components'
-// const monthNamesMn = ['1-р сар', '2-р сар', '3-р сар', '4-р сар', '5-р сар', '6-р сар', '7-р сар', '8-р сар', '9-р сар', '10-р сар', '11-р сар', '12-р сар']
-
+import { qKey } from 'utils/config/queryKeys'
+import { useQuery } from '@tanstack/react-query'
+import request from 'utils/request'
+import moment from 'moment'
+import Event from './components/Event'
+import { DatePicker, Dialog } from 'components/custom'
+import Order from './components/Order'
 const MyCalendar = () => {
-   const resources = [
-      {
-         id: 'groupA',
-         title: 'Group A',
-         children: [
-            { id: 'resource1', title: 'Resource 1' },
-            { id: 'resource2', title: 'Resource 2' },
-         ],
-      },
-      {
-         id: 'groupB',
-         title: 'Group B',
-         children: [
-            { id: 'resource3', title: 'Resource 3' },
-            { id: 'resource4', title: 'Resource 4' },
-         ],
-      },
-   ]
+   const now = moment()
+   const [events, setEvents] = useState([])
+   const [parentEvents, setParentEvents] = useState([])
+   const [resources, setResources] = useState([])
+   const [bookedSlots, setBookedSlots] = useState([])
+   const [checkIn, setCheckin] = useState(now.startOf('month').format())
+   const [checkOut, setCheckout] = useState(now.endOf('month').format())
+   const [selected, setSelected] = useState({ isOpen: false, data: '' })
+   const calendarRef = useRef(null)
 
-   // Define your events
-   const events = [
-      { title: 'Event 1', start: '2024-07-01', end: '2024-07-02', resourceId: 'resource1' },
-      { title: 'Event 2', start: '2024-07-03', end: '2024-07-04', resourceId: 'resource2' },
-      { title: 'Event 3', start: '2024-07-05', end: '2024-07-06', resourceId: 'resource3' },
-      { title: 'Event 4', start: '2024-07-07', end: '2024-07-08', resourceId: 'resource4' },
-      { title: 'Event AAAAA', start: '2024-07-07', end: '2024-07-08', resourceId: 'groupA' },
-   ]
-   const renderEventContent = () => {
-      return <>item</>
+   useQuery({
+      queryKey: [`${qKey.reservationRoomType}/tree`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `${qKey.reservationRoomType}/tree`,
+         }),
+      onSuccess: (resdata) => {
+         const data = Object.keys(resdata).map((key) => ({
+            id: key,
+            title: resdata[key].name,
+            children: resdata[key].rooms.map((room) => ({ id: room?.id, title: room?.roomNumber })),
+            roomCount: resdata[key]?.roomCount ?? 0,
+         }))
+         setResources(data)
+      },
+   })
+
+   useQuery({
+      queryKey: [`${qKey.reservationRoomType}/findBookedSlotsByRoomTypes`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `${qKey.reservationRoomType}/findBookedSlotsByRoomTypes`,
+            searchParams: {
+               start: checkIn,
+               end: checkOut,
+            },
+         }),
+      onSuccess: (resdata) => {
+         setBookedSlots(resdata?.by_room_type?.buckets)
+      },
+   })
+
+   useQuery({
+      queryKey: [`${qKey.reservation}`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.order,
+            url: `${qKey.reservation}`,
+         }),
+      onSuccess: (resdata) => {
+         let data = []
+         resdata.map((order) => {
+            const item = order?.reservation_items.map((item) => ({
+               ...order,
+               item: item,
+               title: order?.user_name,
+               start: moment(item?.checkin_date).format(),
+               end: moment(item?.checkout_date).format(),
+               resourceId: item?.room_id,
+               backgroundColor: reservedColor,
+               borderRadius: '10px',
+            }))
+            data.push(...item)
+         })
+         setEvents(data)
+      },
+   })
+
+   useEffect(() => {
+      fetchEvents()
+   }, [checkIn, checkOut, resources, bookedSlots])
+
+   const fetchEvents = async () => {
+      if (calendarRef.current) {
+         const calendarApi = calendarRef.current.getApi()
+         const view = calendarApi.view
+         const start = new Date(view.activeStart)
+         const end = new Date(view.activeEnd)
+         const parentEvents = []
+         const fetchResourceEvents = async (item) => {
+            const bookedRoomType = bookedSlots?.find((roomType) => roomType?.key === item?.id)
+            for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+               let bookedCount = 0
+               if (bookedRoomType) {
+                  let findDay = bookedRoomType?.by_date?.buckets.find((slot) => moment(d).format('YYYY-MM-DD') === slot?.key_as_string?.substring(0, 10))
+                  if (findDay) {
+                     bookedCount = findDay?.doc_count
+                  }
+               }
+               parentEvents.push({
+                  title: `${bookedCount} / ${item?.roomCount}`,
+                  start: moment(d).startOf('day').format(),
+                  end: moment(d).endOf('day').format(),
+                  resourceId: item?.id,
+                  backgroundColor: 'rgb(245, 247, 249)',
+                  textColor: 'black',
+                  level: 0,
+                  roomCount: item?.roomCount,
+                  bookedCount,
+                  classNames: 'full-height-event',
+               })
+            }
+         }
+         await Promise.all(resources.map((item) => fetchResourceEvents(item)))
+         setParentEvents(parentEvents)
+      }
    }
    const handleEventClick = (info) => {
-      alert(info)
-      // console.log(info.jsEvent, info.event)
-      // console.log('Event: ' + info.event.title)
-      // console.log('Coordinates: ' + info.jsEvent.pageX + ',' + info.jsEvent.pageY)
-      // console.log('View: ' + info.view.type)
+      setSelected({ isOpen: true, data: info.event.extendedProps })
+   }
+   const renderSlotLabel = (arg) => {
+      if (arg.level === 0) {
+         const month = monthNames[arg.date.getMonth()]
+         const year = arg.date.getFullYear()
+         return `${month} ${year}`
+      } else if (arg.level === 1) {
+         const day = dayNames[arg.date.getDay()]
+         const dayOfMonth = arg.date.getDate()
+         return `${dayOfMonth} ${day}`
+      }
    }
    return (
       <StyledC>
+         <div className="header_toolbar">
+            <div className="dates">
+               <DatePicker onlyInp label="Эхлэх огноо" name="checkinDate" value={checkIn} onChange={(_, value) => setCheckin(value)} />
+               <DatePicker onlyInp label="Дуусах огноо" name="checkoutDate" value={checkOut} onChange={(_, value) => setCheckout(value)} />
+            </div>
+         </div>
          <FullCalendar
+            ref={calendarRef}
+            // datesSet={fetchEvents}
             schedulerLicenseKey="CC-Attribution-NonCommercial-NoDerivatives"
-            eventContent={renderEventContent}
+            eventContent={(props) => <Event data={props} />}
             resources={resources}
             plugins={[resourceTimelinePlugin]}
-            initialView="resourceTimelineMonth"
-            events={events}
+            initialView="pastAndFutureView"
+            events={[...events, ...parentEvents]}
             eventClick={handleEventClick}
-            resourceAreaHeaderContent="Classrooms"
-            contentHeight={'auto'}
+            resourceAreaHeaderContent="Өрөөнүүд"
+            contentHeight={620}
             headerToolbar={{
                left: '',
-               center: 'title',
-               right: 'prev,next today',
+               // center: 'title',
+               // right: 'prev,next today',
+               center: '',
+               right: '',
             }}
             titleFormat={{ year: 'numeric', month: 'long', day: 'numeric' }}
-            slotLabelFormat={{
-               month: 'long',
-               day: 'numeric',
-            }}
+            allDaySlot={true}
+            slotLabelFormat={[
+               { month: 'long', year: 'numeric' }, // top level of text
+               { weekday: 'short', day: 'numeric' }, // lower level of text
+            ]}
+            slotMinWidth={100}
             slotDuration={{ days: 1 }}
             slotLabelClassNames="fc-day-header"
-            buttonText={{
-               today: 'Today',
-               week: 'Weekly',
-               listWeek: 'List',
-               day: 'Day',
-               prev: 'Prev',
-               next: 'Next',
-               resourceTimelineDay: 'Daily',
+            slotLabelContent={renderSlotLabel}
+            views={{
+               pastAndFutureView: {
+                  type: 'resourceTimeline',
+                  visibleRange: {
+                     start: checkIn,
+                     end: checkOut,
+                  },
+               },
             }}
+            // buttonText={{
+            //    today: 'Өнөөдөр',
+            //    week: 'Weekly',
+            //    listWeek: 'List',
+            //    day: 'Day',
+            //    prev: 'Өмнөх',
+            //    next: 'Дараагийх',
+            //    resourceTimelineDay: 'Daily',
+            // }}
          />
+
+         <Dialog title="Захиалга" width={200} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
+            <Order selected={selected} />
+         </Dialog>
       </StyledC>
    )
 }
 
 const StyledC = styled.div`
    margin-top: 20px;
+   .header_toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 40px;
+      .dates {
+         display: flex;
+         gap: 24px;
+      }
+   }
+   .fc-timeline {
+      background-color: #fff;
+   }
+   .fc-event {
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+   }
+   .fc .fc-timeline-slot {
+   }
+   .fc-timeline-lane-frame,
+   .fc-datagrid-cell-frame {
+      min-height: 30px;
+   }
+   .fc-event.full-height-event {
+      height: 100% !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px; /* Optional: for rounded corners */
+   }
+
+   .fc-event.full-height-event .fc-event-main {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+   }
+   // fc-timeline-event-harness {
+   //    height: 100%;
+   // }
 `
 export default MyCalendar
+const monthNames = [
+   'Нэгдүгээр сар',
+   'Хоёрдугаар сар',
+   'Гуравдугаар сар',
+   'Дөрөвдүгээр сар',
+   'Тавдугаар сар',
+   'Зургаадугаар сар',
+   'Долоодугаар сар',
+   'Наймдугаар сар',
+   'Есдүгээр сар',
+   'Аравдугаар сар',
+   'Арваннэгдүгээр сар',
+   'Арванхоёрдугаар сар',
+]
+const dayNames = ['Ням', 'Дав', 'Мяг', 'Лха', 'Пүр', 'Баа', 'Бям']
+const reservedColor = '#5999ff'
+// const checkedInColor = '#25a55a'
+// const checkedOutColor = '#878AAD'

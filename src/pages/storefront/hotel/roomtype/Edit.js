@@ -24,7 +24,7 @@ const initial = {
    code: '',
    minStay: 0,
    maxStay: 0,
-   maxGuestCount: 8,
+   maxGuestCount: 1,
    maxAdultGuestCount: 0,
    maxChildGuestCount: 0,
    bedCount: 0,
@@ -237,22 +237,22 @@ const Edit = () => {
                </WrapperBox>
             </div>
             <WrapperBox padding="0" className="wrapbox2">
-               <CardTitle>Summary</CardTitle>
+               <CardTitle>Мэдээлэл</CardTitle>
                <div className="summary_wrap">
                   <div className="sum_box">
                      <div className="top">
                         <div className="name">Өрөөний дэлгэрэнгүй</div>
                         <div className="link" onClick={() => handleManage(`roomDesc`)}>
-                           Засах
+                           Тохируулах
                         </div>
                      </div>
                   </div>
-                  <div className="sum_box">
+                  {/* <div className="sum_box">
                      <div className="top">
                         <div className="name">Amenties</div>
                      </div>
                      <div className="bottom">{roomType?.featureIds.length}</div>
-                  </div>
+                  </div> */}
                   <div className="sum_box">
                      <div className="top">
                         <div className="name">Зураг</div>
@@ -263,7 +263,7 @@ const Edit = () => {
                      <div className="top">
                         <div className="name">Үнэ</div>
                         <div className="link" onClick={() => handleManage(`ratePlan`)}>
-                           Засах
+                           Тохируулах
                         </div>
                      </div>
                   </div>

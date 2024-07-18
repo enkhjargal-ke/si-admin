@@ -1,5 +1,5 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button, DatePicker, TextInput } from 'components/custom'
+import { useMutation } from '@tanstack/react-query'
+import { Button, TextInput } from 'components/custom'
 import React from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { GoArrowLeft } from 'react-icons/go'
@@ -12,8 +12,6 @@ import { MdCheck } from 'react-icons/md'
 import OrderItem from './components/OrderItem'
 
 const initial = {
-   start: '',
-   end: '',
    user_name: '',
    user_email: '',
    user_phone: '',
@@ -21,27 +19,19 @@ const initial = {
 }
 const initialItem = {
    room_type_id: '',
-   quantity: 0,
+   room_id: '',
    services: [],
+   checkinDate: '',
+   checkoutDate: '',
 }
 
 const Action = ({ setSelect, refetch }) => {
-   const { handleSubmit, control, watch } = useForm({ defaultValues: initial })
+   const { handleSubmit, control, watch, setValue } = useForm({ defaultValues: initial })
    const { fields, remove, append } = useFieldArray({
       control,
       name: 'items',
    })
    const order = watch()
-   const { data: roomTypes = [] } = useQuery({
-      queryKey: [`${qKey.reservationRoomType}`],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: `${qKey.reservationRoomType}?page=1&size=1000`,
-            method: 'get',
-         }),
-   })
-
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -62,10 +52,6 @@ const Action = ({ setSelect, refetch }) => {
    return (
       <StyledAction onSubmit={handleSubmit(onSubmit)}>
          <div className="wrapper">
-            <div className="half_row">
-               <DatePicker label="Эхлэх огноо" name="start" control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
-               <DatePicker label="Дуусах огноо" name="end" control={control} rules={{ required: 'Дуусах огноогоо оруулна уу' }} />
-            </div>
             <div className="three_row">
                <TextInput rules={{ required: 'Нэр оруулна уу' }} name="user_name" control={control} placeholder="Нэр" label="Нэр" />
                <TextInput
@@ -78,16 +64,16 @@ const Action = ({ setSelect, refetch }) => {
                   placeholder="И-мэйл"
                   label="И-мэйл"
                />
-               <TextInput type="number" rules={{ required: 'Оруулна уу', ...validPhoneNum }} name="user_phone" control={control} placeholder="Утасны дугаар" label="Утасны дугаар" />
+               <TextInput rules={{ required: 'Оруулна уу', ...validPhoneNum }} name="user_phone" control={control} placeholder="Утасны дугаар" label="Утасны дугаар" />
             </div>
 
-            <div className="title">Бүтээгдэхүүн</div>
+            <div className="title">Өрөө</div>
 
             {fields.map((item, index) => (
-               <OrderItem key={item.id} order={order} control={control} index={index} remove={remove} roomTypes={roomTypes} />
+               <OrderItem key={item.id} order={order} control={control} index={index} setValue={setValue} remove={remove} />
             ))}
             <div className="new-field-action" onClick={() => append(initialItem)}>
-               <AddTextButton text="Өрөөний төрөл нэмэх" />
+               <AddTextButton text="Өрөө нэмэх" />
             </div>
             <div className="action">
                <Button icon={<GoArrowLeft />} onClick={() => setSelect({ isOpen: false })} variant="secondary">

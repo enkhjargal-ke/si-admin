@@ -14,7 +14,7 @@ const initial = {
    typeId: '',
    bedroomCount: 0,
    bathroomCount: 0,
-   dimension: 50,
+   dimension: 0,
    bedCount: 0,
    bedType: '',
    image: '',
@@ -73,7 +73,7 @@ const HandleRoom = ({ select, setSelect, typeId, refetch }) => {
          </div>
          <div className="half_row">
             <TextInput type="number" name="dimension" label="Хэмжээ (м²)" placeholder="Хэмжээ (м²)" rules={{ required: true }} control={control} />
-            <TextInput name="bedType" isClearable={false} label="Орны төрөл" control={control} rules={{ required: true }} />
+            <TextInput name="bedType" isClearable={false} label="Орны төрөл" control={control} />
          </div>
          <div className="half_row">
             <TextInput type="number" name="bedCount" label="Орны тоо" placeholder="Орны тоо" rules={{ required: true }} control={control} />
