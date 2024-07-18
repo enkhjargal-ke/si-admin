@@ -32,12 +32,8 @@ const OrderIndex = (props) => {
    const [sort, setSort] = useState([initialSort])
    const [isOpen, setIsOpen] = useState(false)
    const [download, setDownload] = useState(false)
+   const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch, removeParam] = useCustomSearchParams({})
-   const [pagination, setPagination] = useState(defaultpag);
-
-   useEffect(() => {
-      setSearch({ ...search, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
-   }, [pagination])
 
    const userId = props.user_id ? { ['user_id:contains']: props.user_id } : {}
 
@@ -48,23 +44,6 @@ const OrderIndex = (props) => {
       return {}
    }
 
-   function convertPagination(searchParams, offPagination) {
-      let finalparams = {}
-
-      if (!offPagination) {
-         finalparams = {
-            size: searchParams?.pageSize ? searchParams.pageSize : pagination?.pageSize,
-            page: searchParams?.pageIndex ? searchParams.pageIndex + 1 : pagination?.pageIndex + 1,
-            ...search,
-         }
-      }
-
-      delete finalparams.pageSize
-      delete finalparams.pageIndex
-
-      return finalparams
-   }
-
    useEffect(() => {
       if (!search?.['dt_created_at:btwn[0]'] && !search?.['dt_created_at:btwn[1]']) {
          const currentDate = new Date()
@@ -72,22 +51,9 @@ const OrderIndex = (props) => {
          setSearch({
             ['dt_created_at:btwn[1]']: formatDateToCustomISO(endOfDay(currentDate))?.replace(' undefined', ''),
             ['dt_created_at:btwn[0]']: formatDateToCustomISO(startOfDay(pastDate))?.replace(' undefined', ''),
-            status:'payment_success',
-            pageIndex: 0,
-            pageSize: 10
          })
-      }else{
-         setPagination({ ...pagination, pageIndex: parseInt(search.pageIndex), pageSize: parseInt(search.pageSize) })
       }
    }, [])
-
-   useEffect(() => {
-      if(search.status == 'payment_success'){
-         setSort([{ id: 'sdt_payment_success', desc: true }])
-         return
-      }
-      setSort([initialSort])
-   }, [search.status])
 
    const { data: StatusData = [], isLoading: statusLoading } = useQuery({
       queryKey: [qKey.orderstatus],
@@ -106,7 +72,7 @@ const OrderIndex = (props) => {
             url: 'order',
             fullResponse: true,
             // searchParams: {},
-            searchParams: { ...convertPagination(search), ...convertSort(sort), ...userId },
+            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...search, ...convertSort(sort), ...userId },
          }),
       onSuccess: (resdata) => {
          if (resdata) {
@@ -117,14 +83,14 @@ const OrderIndex = (props) => {
 
    const { isFetching: excelLoading } = useQuery({
       enabled: download,
-      queryKey: [`${qKey.order}/excel`, { ['dt_created_at:btwn[0]']: search?.['dt_created_at:btwn[0]'], ['dt_created_at:btwn[1]']: search?.['dt_created_at:btwn[1]'], ...(search?.status ? { status: search.status } : {}), ...pagination, ...sort }],
+      queryKey: [`${qKey.order}/excel`, { ...search, ...pagination, ...sort }],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: 'order/export',
             fullResponse: true,
             responseType: 'blob',
-            searchParams: { ...convertPagination(search, true), ...convertSort(sort), ...userId },
+            searchParams: { ...search, ...convertSort(sort), ...userId },
          }),
       onSuccess: (resdata) => {
          const url = URL.createObjectURL(new Blob([resdata], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
@@ -200,6 +166,7 @@ const OrderIndex = (props) => {
          </DateFilterInp>
       )
    }
+
    return (
       <>
          {props.name && <Header headerAsset={props?.headerAsset} title={props.name} />}
@@ -237,11 +204,9 @@ const OrderIndex = (props) => {
                if (e === '') {
                   delete search?.status
                   setSearch(search)
-                  setPagination(defaultpag)
                   return
                }
                setSearch({ ...search, status: e })
-               setPagination(defaultpag)
             }}
          />
 
