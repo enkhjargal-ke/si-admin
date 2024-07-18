@@ -85,7 +85,7 @@ export const StyledContainer = styled.div`
       margin-bottom: 40px;
       .cards {
          max-width: 100%;
-         background: #fff;
+         background-color: ${(props) => props.theme.boxBackground};
          padding: 24px 30px 30px;
          min-height: 250px;
          height: 100%;
@@ -106,7 +106,7 @@ export const StyledContainer = styled.div`
                   justify-content: center;
                   outline: 0;
                   overflow: hidden;
-                  background: #e7f0ff;
+                  // background: #e7f0ff;
                   img,
                   svg {
                      width: 100%;

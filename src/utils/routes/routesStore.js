@@ -57,6 +57,16 @@ const SettingsPage = React.lazy(() => import('pages/storefront/settings'))
 const Notification = React.lazy(() => import('pages/storefront/notification/config'))
 const Template = React.lazy(() => import('pages/storefront/notification/template'))
 const TestNotif = React.lazy(() => import('pages/storefront/notification/test'))
+const Property = React.lazy(() => import('pages/storefront/hotel/property'))
+const PropertyAction = React.lazy(() => import('pages/storefront/hotel/property/Action'))
+const RoomType = React.lazy(() => import('pages/storefront/hotel/roomtype'))
+const RoomTypeEdit = React.lazy(() => import('pages/storefront/hotel/roomtype/Edit'))
+const RatePlan = React.lazy(() => import('pages/storefront/hotel/ratePlan'))
+const RoomDescription = React.lazy(() => import('pages/storefront/hotel/roomtype/components/RoomDescription'))
+const HotelService = React.lazy(() => import('pages/storefront/hotel/service'))
+const HotelServiceAction = React.lazy(() => import('pages/storefront/hotel/service/Action'))
+const OrderReservation = React.lazy(() => import('pages/storefront/hotel/order'))
+const OrderCalendar = React.lazy(() => import('pages/storefront/hotel/orderCalendar'))
 
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
@@ -116,6 +126,24 @@ export default [
          { name: '#', path: 'order/:app_number', Component: OrderAction },
       ],
    },
+   {
+      name: 'Буудал',
+      path: 'reservation',
+      icon: TimeOrder, // webbuilder
+      subMenu: [
+         { name: 'Үл хөдлөх', path: '', Component: Property },
+         { name: '#', path: ':propertyId', Component: PropertyAction },
+         { name: 'Өрөөний төрөл', path: 'roomType', Component: RoomType },
+         { name: '#', path: 'roomType/:roomTypeId', Component: RoomTypeEdit },
+         { name: '#', path: 'roomType/:roomTypeId/ratePlan', Component: RatePlan },
+         { name: '#', path: 'roomType/:roomTypeId/roomDesc', Component: RoomDescription },
+         { name: 'Үйлчилгээ', path: 'service', Component: HotelService },
+         { name: '#', path: 'service/:serviceId', Component: HotelServiceAction },
+         { name: 'Захиалга', path: 'order', Component: OrderReservation },
+         { name: 'Календарь (захиалга)', path: 'orderCalendar', Component: OrderCalendar },
+      ],
+   },
+
    {
       name: 'Захиалга',
       path: 'order',

@@ -1,35 +1,36 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
-import Sticky from 'components/custom/utils/Sticky';
-import Header from 'components/layouts/Header';
-import React, { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
-import { qKey } from 'utils/config/queryKeys';
-import request, { useReFetch } from 'utils/request';
-import RouteHeader from 'components/RouteHeader';
-import { Button, Checkbox, Dialog, SelectInput, TextInput } from 'components/custom';
-import { CiTrash } from 'react-icons/ci';
-import { TfiCheck } from 'react-icons/tfi';
-import { GoArrowLeft } from 'react-icons/go';
-import SelectForm from '../component/SelectForm';
-import { WrapperBox } from 'utils/elements/Styles';
-import ImagesAction from 'pages/storefront/products/container/ImagesAction';
-import SelectBranches from '../component/SelectBranches';
-import SelectRooms from '../component/SelectRooms';
-import SelectStaffs from '../component/SelectStaffs';
-import SelectPolicy from '../component/SelectPolicy';
+import { useMutation, useQuery } from '@tanstack/react-query'
+import Sticky from 'components/custom/utils/Sticky'
+import Header from 'components/layouts/Header'
+import React, { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useNavigate, useParams } from 'react-router-dom'
+import styled from 'styled-components'
+import { qKey } from 'utils/config/queryKeys'
+import request, { useReFetch } from 'utils/request'
+import RouteHeader from 'components/RouteHeader'
+import { Button, Checkbox, Dialog, SelectInput, TextInput } from 'components/custom'
+import { CiTrash } from 'react-icons/ci'
+import { TfiCheck } from 'react-icons/tfi'
+import { GoArrowLeft } from 'react-icons/go'
+import SelectForm from '../component/SelectForm'
+import { WrapperBox } from 'utils/elements/Styles'
+import ImagesAction from 'pages/storefront/products/container/ImagesAction'
+import SelectBranches from '../component/SelectBranches'
+import SelectRooms from '../component/SelectRooms'
+import SelectStaffs from '../component/SelectStaffs'
+import SelectPolicy from '../component/SelectPolicy'
 // import ChooseData from '../component/ChooseData';
-import SelectPrice from '../component/SelectPrice';
-import ServiceOptions from '../component/ServiceOptions';
-import WorkingHours from '../workschedule';
-import Accordion from 'components/custom/Accordion';
-import { CommaToPrice } from 'utils/CellRenders';
-import DeleteContent from 'components/DeleteContent';
+import SelectPrice from '../component/SelectPrice'
+import ServiceOptions from '../component/ServiceOptions'
+import WorkingHours from '../workschedule'
+import Accordion from 'components/custom/Accordion'
+import { CommaToPrice } from 'utils/CellRenders'
+import DeleteContent from 'components/DeleteContent'
+import SelectCategory from '../container/SelectCategory'
 const initial = {
    name: '',
    description: '',
-   category: [],
+   category: '',
    staff_ids: [],
    branches: [],
    rooms: [],
@@ -65,20 +66,20 @@ const initial = {
    booking_policy_active: false,
    booking_request: 'auto',
    type: 'appointment',
-};
+}
 const limitTypeOptions = Object.freeze([
    { value: 'limited', label: 'Хязгаартай' },
    { value: 'unlimited', label: 'Хязгааргүй' },
-]);
+])
 const bookingRequestOptions = Object.freeze([
    { value: 'auto', label: 'auto' },
    { value: 'manual', label: 'manual' },
-]);
+])
 const durationMeasureOptions = Object.freeze([
    { value: 'min', label: 'минут' },
    { value: 'hour', label: 'цаг' },
    { value: 'day', label: 'өдөр' },
-]);
+])
 const typeOptions = Object.freeze([
    { value: 'appointment', label: 'appointment' },
    { value: 'event', label: 'event' },
@@ -86,16 +87,16 @@ const typeOptions = Object.freeze([
    { value: 'rental', label: 'rental' },
    { value: 'class', label: 'class' },
    { value: 'other', label: 'other' },
-]);
+])
 
 const Action = () => {
-   const navigate = useNavigate();
-   const { serviceid, storeid } = useParams();
-   const isNew = serviceid === 'new';
-   const [confirm, setConfirm] = useState(false);
+   const navigate = useNavigate()
+   const { serviceid, storeid } = useParams()
+   const isNew = serviceid === 'new'
+   const [confirm, setConfirm] = useState(false)
    // const [optionalAccord, setOptionalAccord] = useState({ form: false, policy: false });
-   const { handleSubmit, control, reset, watch, setValue } = useForm({ defaultValues: initial });
-   const service = watch();
+   const { handleSubmit, control, reset, watch, setValue } = useForm({ defaultValues: initial })
+   const service = watch()
    const { isFetching } = useQuery({
       enabled: !isNew,
       queryKey: [qKey.services, serviceid],
@@ -105,28 +106,28 @@ const Action = () => {
             url: `services/${serviceid}`,
          }),
       onSuccess: (resdata) => {
-         reset({ ...resdata?._source, id: resdata?._id });
+         reset({ ...resdata?._source, id: resdata?._id })
       },
       onError: () => navigate(`/webspaces/${storeid}/timeservice/service`),
-   });
+   })
    const [accordions, setAccordions] = useState({
       data: { service: 'value-0', branches: 'value-0', form: 'value-0', policy: 'value-0' },
       event: null,
-   });
+   })
 
    useEffect(() => {
       if (accordions.event) {
          handleSubmit((data) => {
             if (!data.booking_form_active) {
-               delete data?.booking_form;
+               delete data?.booking_form
             }
             if (!data.booking_policy_active) {
-               delete data?.policy;
+               delete data?.policy
             }
-            mutate({ data: { ...data, price: { ...data.price, price: CommaToPrice(data?.price?.price) } }, method: isNew ? `post` : `put` });
-         })(accordions.event);
+            mutate({ data: { ...data, price: { ...data.price, price: CommaToPrice(data?.price?.price) } }, method: isNew ? `post` : `put` })
+         })(accordions.event)
       }
-   }, [accordions]);
+   }, [accordions])
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -137,26 +138,26 @@ const Action = () => {
             body: body.data ?? {},
          }),
       onSuccess: () => {
-         useReFetch(`${qKey.services}/search`);
-         navigate(`/webspaces/${storeid}/timeservice/service`);
+         useReFetch(`${qKey.services}/search`)
+         navigate(`/webspaces/${storeid}/timeservice/service`)
       },
-   });
+   })
 
    const finalSubmit = (event) => {
-      let cusdata = {};
+      let cusdata = {}
       for (const key in accordions?.data) {
-         cusdata[key] = accordions?.data[key];
+         cusdata[key] = accordions?.data[key]
          if (accordions?.data[key] === '') {
-            cusdata[key] = 'value-0';
+            cusdata[key] = 'value-0'
          }
       }
-      setAccordions({ event: event, data: cusdata });
-   };
+      setAccordions({ event: event, data: cusdata })
+   }
    return (
       <StyledServiceAction
          onSubmit={(e) => {
-            e.stopPropagation();
-            finalSubmit(e);
+            e.stopPropagation()
+            finalSubmit(e)
          }}
       >
          <Sticky stuckClasses="inscroll_header">
@@ -275,7 +276,7 @@ const Action = () => {
                   padding="0"
                   value={accordions?.data?.service}
                   onValueChange={(value) => {
-                     setAccordions((prev) => ({ event: null, data: { ...prev.data, service: value } }));
+                     setAccordions((prev) => ({ event: null, data: { ...prev.data, service: value } }))
                   }}
                   opions={[
                      {
@@ -349,7 +350,7 @@ const Action = () => {
                   padding="0"
                   value={accordions?.data?.branches}
                   onValueChange={(value) => {
-                     setAccordions((prev) => ({ event: null, data: { ...prev.data, branches: value } }));
+                     setAccordions((prev) => ({ event: null, data: { ...prev.data, branches: value } }))
                   }}
                   opions={[
                      {
@@ -421,7 +422,7 @@ const Action = () => {
                   padding="0"
                   value={accordions?.data?.form}
                   onValueChange={(value) => {
-                     setAccordions((prev) => ({ event: null, data: { ...prev.data, form: value } }));
+                     setAccordions((prev) => ({ event: null, data: { ...prev.data, form: value } }))
                   }}
                   opions={[
                      {
@@ -442,7 +443,7 @@ const Action = () => {
                   padding="0"
                   value={accordions?.data?.policy}
                   onValueChange={(value) => {
-                     setAccordions((prev) => ({ event: null, data: { ...prev.data, policy: value } }));
+                     setAccordions((prev) => ({ event: null, data: { ...prev.data, policy: value } }))
                   }}
                   opions={[
                      {
@@ -465,16 +466,17 @@ const Action = () => {
                      </WrapperBox>
                   </>
                )}
+               <SelectCategory control={control} name="category" isUpdate={!isNew} />
             </div>
          </div>
          <Dialog open={confirm} onCancel={() => setConfirm(false)}>
             <DeleteContent isLoading={isLoading} modal={setConfirm} handle={() => mutate({ method: 'delete' })} />
          </Dialog>
       </StyledServiceAction>
-   );
-};
+   )
+}
 
-export default Action;
+export default Action
 const StyledServiceAction = styled.form`
    margin-bottom: 80px;
    .service-body {
@@ -538,13 +540,13 @@ const StyledServiceAction = styled.form`
          justify-content: space-between;
       }
    }
-`;
+`
 const Content = styled.div`
    padding: ${(props) => props.padding ?? '24px'};
-   background: #fff;
+   background: ${(props) => props.boxBackground};
    .accord_wrapper {
       display: flex;
       flex-direction: column;
       gap: 10px;
    }
-`;
+`

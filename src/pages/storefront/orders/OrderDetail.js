@@ -3,17 +3,36 @@ import styled from 'styled-components'
 import { useParams, useNavigate } from 'react-router-dom'
 import RouteHeader from 'components/RouteHeader'
 import Header from 'components/layouts/Header'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import { CommaPrice } from 'utils/CellRenders'
 import { WrapperBox } from 'utils/elements/Styles'
 import { qKey } from 'utils/config/queryKeys'
-import { Table, TagActive } from 'components/custom'
+import { Table, TagActive, SelectInput, Button } from 'components/custom'
 import Label from '../products/component/Label'
 //daraa ene 2 iig 1 gazraas avdag bolgo
 import { StyledPrice } from '../products'
 import { CardTitle } from '../products/ProductAction'
 import messageAlert from 'utils/MessageAlert'
+
+const paymentStatus = [
+   {
+      label: 'Төлбөр хүлээгдэж байна', 
+      value: 'payment_pending'
+   },
+   {
+      label: 'Төлбөр төлөгдсөн', 
+      value: 'payment_success'
+   },
+   {
+      label: 'Цуцлагдсан', 
+      value: 'canceled'
+   },
+   {
+      label: 'Хүргэлтэнд гарсан', 
+      value: 'out_for_delivery'
+   }
+]
 
 const mainDetail = {
    pmnt_method: {
@@ -70,6 +89,37 @@ const OrderDetail = () => {
       },
    })
 
+   const { mutate } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.order,
+            url: `order/${typeid}`,
+            body: { ...body},
+            method: 'PUT'
+         }),
+      onSuccess: () => {
+         messageAlert('Захиалгын төлөв амжилттай солигдлоо.')
+         setTimeout(() => window.location.reload(), 1000)
+      },
+   })
+
+   const { mutate: check } = useMutation({
+      mutationFn: (number) => request({
+         mainUrl: window.urls.order,
+         url: `order/check/payment?order_number=${number}`,
+         method: 'GET'
+      }),
+      onSuccess: (data) => {
+         messageAlert(`${data.order_number} дугаартай захиалгын төлбөр ${data.is_paid ? 'амжилттай төлөгдсөн байна.' : 'төлөгдөөгүй байна.'}`, `${data.is_paid ? 'success' : 'warning'}`);
+      }
+   })
+   
+   const handleCheck = () => {
+      const orderNumber = data?.order?.order_number; // Make sure to provide the correct order number
+      if (orderNumber) {
+         check(orderNumber)
+      }
+   }
    return (
       <StyledOrderDetail>
          <Header
@@ -80,7 +130,7 @@ const OrderDetail = () => {
                <RouteHeader
                   height="auto"
                   data={[
-                     { title: 'Захиалга', onClick: () => navigate(`/webspaces/${storeid}/order`) },
+                     { title: 'Захиалга', onClick: () => navigate(-1) },
                      {
                         title: `Захиалгын задаргаа / ${data?.order?.order_number}`,
                         isActive: true,
@@ -184,6 +234,31 @@ const OrderDetail = () => {
                            <div className="info_sector one_line">{data?.order?.ebarimt_register}</div>
                         </div>
                      )}
+                  </div>
+               </WrapperBox>
+
+               <WrapperBox padding="0px">
+                  <CardTitle>Захиалагчийн төлөв өөрчлөх</CardTitle>
+                  <div className="info_body">
+                     <div className="info_parent">
+                           <Label className="label_v2" title="Төлөлт шалгах" />
+                           <div className="info_sector one_line">
+                             <Button onClick={handleCheck}>Шалгах</Button>
+                           </div>
+                     </div>
+                     <div className="info_parent">
+                           <Label className="label_v2" title="Төлөв" />
+                           <div className="info_sector one_line">
+                              <SelectInput 
+                                 name="status" 
+                                 value={data?.order.status}
+                                 options={paymentStatus} 
+                                 label="Сонгох" 
+                                 isClearable={false}
+                                 onChange={(val) => mutate({status: val})}
+                              />
+                           </div>
+                     </div>
                   </div>
                </WrapperBox>
             </div>
@@ -304,7 +379,7 @@ const columnDef = [
 
    {
       header: 'Сонгогдсон төрөлүүд',
-      accessorKey: 'pmnt_discount_amount',
+      accessorKey: 'pmnt_discount_amount1',
       cell: ({ row }) => {
          return (
             <StyledPrice>

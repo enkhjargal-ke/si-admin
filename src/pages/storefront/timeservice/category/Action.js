@@ -45,7 +45,7 @@ const Action = ({ setSelect, select }) => {
          }),
       onSuccess: (resdata) => {
          reset({ ...resdata?._source, id: resdata?._id });
-         setHeadNav({ paths: resdata?._source?.pathListName, parent_id: resdata?._source?.parent_id });
+         setHeadNav({ paths: resdata?._source?.path_list_name, parent_id: resdata?._source?.parent_id });
       },
    });
 
@@ -56,6 +56,7 @@ const Action = ({ setSelect, select }) => {
             method: isUpdate ? body.method ?? 'put' : 'post',
             url: `services/category${isUpdate ? `/${select.data.id}` : ``}`,
             body: isUpdate ? body : { ...body, parent_id: headNav?.parent_id },
+            successAlert: true
          }),
       onSuccess: () => {
          useReFetch(`${qKey.bookingCategory}/all`);
@@ -160,8 +161,7 @@ const Action = ({ setSelect, select }) => {
                   )}
 
                   <ul className="child_list">
-                     {dataOne?._source?.child_cat
-                          .map((item, ind) => {
+                     {dataOne?._source?.child_cat?.map((item, ind) => {
                            return (
                               <li
                                  onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item?._id } })}
@@ -205,13 +205,13 @@ export default Action;
 
 export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
    return (
-      headNav?.length > 0 && (
+      parentCat?.level > 1 && (
          <StyledHeader className="path_header" withSelect={withSelect}>
             {headNav?.map((item, index) => {
                return (
                   <React.Fragment key={index}>
                      <div
-                        onClick={index + 1 === headNav?.length ? onClick : () => null}
+                        onClick={index !== headNav?.length - 1 ? onClick : () => null}
                         className={`list_item ${withSelect === item ? `active_item` : ``}`}
                         key={index}
                      >
@@ -222,7 +222,6 @@ export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
                   </React.Fragment>
                );
             })}
-            {parentCat?.name && <div className="list_item active_item">{parentCat?.name}</div>}
          </StyledHeader>
       )
    );
