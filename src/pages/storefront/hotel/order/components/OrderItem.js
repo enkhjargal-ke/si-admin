@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { Button, SelectInput, TextInput } from 'components/custom'
-import React from 'react'
+import { Button, DatePicker, SelectInput, TextInput } from 'components/custom'
+import React, { useEffect, useState } from 'react'
 import { useFieldArray } from 'react-hook-form'
 import { CiTrash } from 'react-icons/ci'
 import { IoAddOutline } from 'react-icons/io5'
@@ -11,8 +11,27 @@ const initialServiceItem = {
    id: '',
    quantity: 0,
 }
-const OrderItem = ({ control, order, index, remove, roomTypes }) => {
+const OrderItem = ({ control, order, index, remove, setValue }) => {
    const item = order?.items[index]
+   const [roomTypes, setRoomTypes] = useState([])
+   const { isLoading: isLoadingRoomTypes } = useQuery({
+      enabled: item?.checkinDate && item?.checkoutDate ? true : false,
+      queryKey: [`${qKey.reservationRoomType}/findAvailable`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `${qKey.reservationRoomType}/findAvailable`,
+            method: 'get',
+            searchParams: {
+               checkinDate: item?.checkinDate,
+               checkoutDate: item?.checkoutDate,
+            },
+         }),
+      onSuccess: (resdata) => {
+         setRoomTypes(resdata)
+      },
+   })
+
    const { data: services = [] } = useQuery({
       queryKey: [`${qKey.reservationService}`, item?.room_type_id],
       queryFn: () =>
@@ -27,7 +46,33 @@ const OrderItem = ({ control, order, index, remove, roomTypes }) => {
             },
          }),
    })
+   const { data: rooms = [], isLoading } = useQuery({
+      enabled: item?.room_type_id ? true : false,
+      queryKey: [`${qKey.reservationRoom}`, item?.room_type_id],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `${qKey.reservationRoom}`,
+            method: 'get',
+            searchParams: {
+               page: '1',
+               size: '1000',
+               typeId: item?.room_type_id,
+            },
+         }),
+   })
+   useEffect(() => {
+      if (item?.room_type_id) {
+         setValue(`items.${index}.room_id`, '')
+      }
+   }, [item?.room_type_id])
 
+   useEffect(() => {
+      if (!item?.checkinDate || !item?.checkoutDate) {
+         setValue(`items.${index}.room_type_id`, '')
+         setRoomTypes([])
+      }
+   }, [item?.checkinDate, item?.checkoutDate])
    const {
       fields,
       remove: removeService,
@@ -40,7 +85,12 @@ const OrderItem = ({ control, order, index, remove, roomTypes }) => {
    return (
       <StyledC>
          <div className="half_row">
+            <DatePicker label="Эхлэх огноо" name={`items.${index}.checkinDate`} control={control} rules={{ required: 'Эхлэх огноогоо оруулна уу' }} />
+            <DatePicker label="Дуусах огноо" name={`items.${index}.checkoutDate`} control={control} rules={{ required: 'Дуусах огноогоо оруулна уу' }} />
+         </div>
+         <div className="half_row">
             <SelectInput
+               isLoading={isLoadingRoomTypes}
                label="Өрөөний төрөл"
                control={control}
                name={`items.${index}.room_type_id`}
@@ -48,7 +98,15 @@ const OrderItem = ({ control, order, index, remove, roomTypes }) => {
                rules={{ required: true }}
                options={roomTypes?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? []}
             />
-            <TextInput type="number" rules={{ required: 'Оруулна уу' }} name={`items.${index}.quantity`} control={control} placeholder="Тоо хэмжээ" label="Тоо хэмжээ" />
+            <SelectInput
+               isLoading={isLoading}
+               label="Өрөө"
+               control={control}
+               name={`items.${index}.room_id`}
+               isClearable={false}
+               rules={{ required: true }}
+               options={rooms?.map((item) => ({ value: item._id, label: item?._source?.roomNumber })) ?? []}
+            />
          </div>
          <div className="service_wrapper">
             {fields.length > 0 && <div className="service_title">Үйлчилгээнүүд</div>}

@@ -1,10 +1,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Dialog, ImageHolder, Table, TooltipComponent } from 'components/custom'
 import DeleteContent from 'components/DeleteContent'
-import EmptyState from 'components/EmptyState'
 import ContentImage from 'components/ImageContent'
 import Header from 'components/layouts/Header'
-import { ProductAdd } from 'components/svgs/advanced'
 import { StyledPrice } from 'pages/storefront/products'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -61,21 +59,17 @@ const index = (props) => {
    return (
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Үйлчилгээ нэмэх" />
-         {data.length === 0 ? (
-            <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны үйлчилгээ үүсгэх" actionTitle={`Шинэ үйлчилгээ`} />
-         ) : (
-            <Table
-               isScroll
-               action={handle}
-               loading={isLoading}
-               columns={columnDef}
-               data={data.map((item) => ({ id: item._id, ...item?._source })) ?? []}
-               manualPagination
-               pagination={pagination}
-               setPagination={setPagination}
-               manualSorting
-            />
-         )}
+         <Table
+            isScroll
+            action={handle}
+            loading={isLoading}
+            columns={columnDef}
+            data={data.map((item) => ({ id: item._id, ...item?._source })) ?? []}
+            manualPagination
+            pagination={pagination}
+            setPagination={setPagination}
+            manualSorting
+         />
 
          <Dialog open={confirm.isOpen} onCancel={(e) => setConfirm((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent

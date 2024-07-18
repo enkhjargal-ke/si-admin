@@ -15,7 +15,7 @@ const Amenties = ({ setValue, roomtype }) => {
             method: 'get',
          }),
       onSuccess: (resdata) => {
-         const items = resdata.hits.hits.map((item) => ({ id: item._id, ...item._source }))
+         const items = resdata?.map((item) => ({ id: item._id, ...item._source }))
          const result = Object.groupBy(items, ({ group }) => group)
          setFeatures(result)
       },

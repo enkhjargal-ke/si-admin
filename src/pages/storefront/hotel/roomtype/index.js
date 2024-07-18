@@ -1,10 +1,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Dialog, ImageHolder, Table, TagActive, TooltipComponent } from 'components/custom'
 import DeleteContent from 'components/DeleteContent'
-import EmptyState from 'components/EmptyState'
 import ContentImage from 'components/ImageContent'
 import Header from 'components/layouts/Header'
-import { ProductAdd } from 'components/svgs/advanced'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
@@ -53,22 +51,18 @@ const RoomType = (props) => {
    return (
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Өрөөний төрөл нэмэх" />
-         {data.length === 0 ? (
-            <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Өрөөний төрөл үүсгэх" actionTitle={`Шинэ өрөөний төрөл`} />
-         ) : (
-            <Table
-               isScroll
-               action={handle}
-               loading={isLoading}
-               columns={columnDef}
-               data={data.map((item) => ({ id: item._id, ...item?._source })) ?? []}
-               manualPagination
-               pagination={pagination}
-               setPagination={setPagination}
-               manualSorting
-               // protectedKey={permissionKey.ecom_product_update}
-            />
-         )}
+         <Table
+            isScroll
+            action={handle}
+            loading={isLoading}
+            columns={columnDef}
+            data={data.map((item) => ({ id: item._id, ...item?._source })) ?? []}
+            manualPagination
+            pagination={pagination}
+            setPagination={setPagination}
+            manualSorting
+            // protectedKey={permissionKey.ecom_product_update}
+         />
 
          <Dialog open={confirm.isOpen} onCancel={(e) => setConfirm((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent
