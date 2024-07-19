@@ -10,6 +10,7 @@ import { validEmail, validPhoneNum } from 'utils/setErroToInput'
 import AddTextButton from 'pages/storefront/products/component/AddTextButton'
 import { MdCheck } from 'react-icons/md'
 import OrderItem from './components/OrderItem'
+import messageAlert from 'utils/MessageAlert'
 
 const initial = {
    user_name: '',
@@ -46,6 +47,22 @@ const Action = ({ setSelect, refetch }) => {
       },
    })
    const onSubmit = (data) => {
+      if (data?.items.length === 0) {
+         messageAlert('Өрөө сонгоно уу', 'error')
+         return
+      }
+      const newData = []
+      data.items?.forEach((item) => {
+         const arr = item?.room_id.map((room_id) => ({
+            checkinDate: item?.checkinDate.substring(0, 10),
+            checkoutDate: item?.checkoutDate.substring(0, 10),
+            room_id: room_id,
+            room_type_id: item?.room_type_id,
+            services: item?.services,
+         }))
+         newData.push(...arr)
+      })
+      data.items = newData
       mutate({ data, method: `post` })
    }
 
@@ -127,3 +144,7 @@ const StyledAction = styled.form`
       }
    }
 `
+export const statusTranslate = {
+   success: 'Амжилттай',
+   pending: 'Хүлээгдэж буй',
+}

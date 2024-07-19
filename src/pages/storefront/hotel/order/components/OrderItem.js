@@ -106,6 +106,7 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
                isClearable={false}
                rules={{ required: true }}
                options={rooms?.map((item) => ({ value: item._id, label: item?._source?.roomNumber })) ?? []}
+               isMulti
             />
          </div>
          <div className="service_wrapper">

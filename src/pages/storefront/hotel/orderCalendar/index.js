@@ -7,8 +7,10 @@ import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import moment from 'moment'
 import Event from './components/Event'
-import { DatePicker, Dialog } from 'components/custom'
+import { Button, DatePicker, Dialog } from 'components/custom'
 import Order from './components/Order'
+import Action from '../order/Action'
+import { RiAddLine } from 'react-icons/ri'
 const MyCalendar = () => {
    const now = moment()
    const [events, setEvents] = useState([])
@@ -17,7 +19,7 @@ const MyCalendar = () => {
    const [bookedSlots, setBookedSlots] = useState([])
    const [checkIn, setCheckin] = useState(now.startOf('month').format())
    const [checkOut, setCheckout] = useState(now.endOf('month').format())
-   const [selected, setSelected] = useState({ isOpen: false, data: '' })
+   const [selected, setSelected] = useState({ isOpen: false, data: '', type: '' })
    const calendarRef = useRef(null)
 
    useQuery({
@@ -38,7 +40,7 @@ const MyCalendar = () => {
       },
    })
 
-   useQuery({
+   const { refetch: refetchBookedSlots } = useQuery({
       queryKey: [`${qKey.reservationRoomType}/findBookedSlotsByRoomTypes`],
       queryFn: () =>
          request({
@@ -54,7 +56,7 @@ const MyCalendar = () => {
       },
    })
 
-   useQuery({
+   const { refetch: refetchOrders } = useQuery({
       queryKey: [`${qKey.reservation}`],
       queryFn: () =>
          request({
@@ -63,18 +65,21 @@ const MyCalendar = () => {
          }),
       onSuccess: (resdata) => {
          let data = []
-         resdata.map((order) => {
-            const item = order?.reservation_items.map((item) => ({
-               ...order,
-               item: item,
-               title: order?.user_name,
-               start: moment(item?.checkin_date).format(),
-               end: moment(item?.checkout_date).format(),
-               resourceId: item?.room_id,
-               backgroundColor: reservedColor,
-               borderRadius: '10px',
-            }))
-            data.push(...item)
+         resdata.forEach((order) => {
+            order?.reservation_items.forEach((item) => {
+               data.push({
+                  order: {
+                     ...order,
+                     item,
+                  },
+                  title: order?.user_name,
+                  start: moment(item?.checkin_date).format(),
+                  end: moment(item?.checkout_date).subtract(1, 'days').format(),
+                  resourceId: item?.room_id,
+                  backgroundColor: reservedColor,
+                  borderRadius: '10px',
+               })
+            })
          })
          setEvents(data)
       },
@@ -120,7 +125,7 @@ const MyCalendar = () => {
       }
    }
    const handleEventClick = (info) => {
-      setSelected({ isOpen: true, data: info.event.extendedProps })
+      setSelected({ isOpen: true, data: info.event.extendedProps?.order, type: 'event' })
    }
    const renderSlotLabel = (arg) => {
       if (arg.level === 0) {
@@ -133,12 +138,22 @@ const MyCalendar = () => {
          return `${dayOfMonth} ${day}`
       }
    }
+
+   const handleOrder = () => {
+      refetchOrders()
+      refetchBookedSlots()
+   }
    return (
       <StyledC>
          <div className="header_toolbar">
             <div className="dates">
                <DatePicker onlyInp label="Эхлэх огноо" name="checkinDate" value={checkIn} onChange={(_, value) => setCheckin(value)} />
                <DatePicker onlyInp label="Дуусах огноо" name="checkoutDate" value={checkOut} onChange={(_, value) => setCheckout(value)} />
+            </div>
+            <div className="dd">
+               <Button variant="primary" icon={<RiAddLine />} onClick={() => setSelected({ isOpen: true, type: 'order' })}>
+                  Захиалга үүсгэх
+               </Button>
             </div>
          </div>
          <FullCalendar
@@ -190,8 +205,14 @@ const MyCalendar = () => {
             // }}
          />
 
-         <Dialog title="Захиалга" width={200} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
-            <Order selected={selected} />
+         <Dialog
+            title={selected?.type === 'event' ? 'Захиалга' : 'Захиалга үүсгэх'}
+            width={selected?.type === 'event' ? 200 : 800}
+            open={selected.isOpen}
+            onCancel={() => setSelected({ isOpen: false })}
+         >
+            {selected?.type === 'order' && <Action setSelect={setSelected} refetch={handleOrder} />}
+            {selected?.type === 'event' && <Order selected={selected} />}
          </Dialog>
       </StyledC>
    )
@@ -200,16 +221,16 @@ const MyCalendar = () => {
 const StyledC = styled.div`
    margin-top: 20px;
    .header_toolbar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-gap: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
       .dates {
          display: flex;
          gap: 24px;
       }
    }
    .fc-timeline {
-      background-color: #fff;
+      background-color: ${(props) => (props.theme.isDark ? `` : `#fff`)};
    }
    .fc-event {
       cursor: pointer;

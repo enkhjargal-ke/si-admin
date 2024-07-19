@@ -5,8 +5,8 @@ import React, { useState } from 'react'
 import { PiEyeLight } from 'react-icons/pi'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
+import Order from '../orderCalendar/components/Order'
 import Action from './Action'
-import OrderView from './components/OrderView'
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 const initialSort = { id: 'dt_created_at', desc: true }
 const index = (props) => {
@@ -62,9 +62,9 @@ const index = (props) => {
             }}
          />
 
-         <Dialog title={'Захиалга'} width={800} open={select.isOpen} onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}>
+         <Dialog title={'Захиалга'} width={select?.type === 'view' ? 200 : 800} open={select.isOpen} onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}>
             {select?.type === 'add' && <Action setSelect={setSelect} refetch={refetch} />}
-            {select?.type === 'view' && <OrderView select={select} setSelect={setSelect} />}
+            {select?.type === 'view' && <Order selected={select} />}
          </Dialog>
       </>
    )
