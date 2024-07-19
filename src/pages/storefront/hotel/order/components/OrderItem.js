@@ -16,15 +16,15 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
    const [roomTypes, setRoomTypes] = useState([])
    const { isLoading: isLoadingRoomTypes } = useQuery({
       enabled: item?.checkinDate && item?.checkoutDate ? true : false,
-      queryKey: [`${qKey.reservationRoomType}/findAvailable`],
+      queryKey: [`${qKey.reservationRoomType}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `${qKey.reservationRoomType}/findAvailable`,
+            url: `${qKey.reservationRoomType}`,
             method: 'get',
             searchParams: {
-               checkinDate: item?.checkinDate,
-               checkoutDate: item?.checkoutDate,
+               page: 1,
+               size: 1000,
             },
          }),
       onSuccess: (resdata) => {
@@ -48,16 +48,16 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
    })
    const { data: rooms = [], isLoading } = useQuery({
       enabled: item?.room_type_id ? true : false,
-      queryKey: [`${qKey.reservationRoom}`, item?.room_type_id],
+      queryKey: [`${qKey.reservationRoom}/findAvailable`, item?.room_type_id],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `${qKey.reservationRoom}`,
+            url: `${qKey.reservationRoom}/findAvailable`,
             method: 'get',
             searchParams: {
-               page: '1',
-               size: '1000',
-               typeId: item?.room_type_id,
+               roomTypeId: item?.room_type_id,
+               checkinDate: item?.checkinDate.substring(0, 10),
+               checkoutDate: item?.checkoutDate.substring(0, 10),
             },
          }),
    })
@@ -105,7 +105,7 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
                name={`items.${index}.room_id`}
                isClearable={false}
                rules={{ required: true }}
-               options={rooms?.map((item) => ({ value: item._id, label: item?._source?.roomNumber })) ?? []}
+               options={rooms?.map((item) => ({ value: item.id, label: item?.roomNumber, isDisabled: !item?.available })) ?? []}
                isMulti
             />
          </div>
