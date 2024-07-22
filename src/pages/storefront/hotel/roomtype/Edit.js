@@ -1,11 +1,11 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button, DatePicker, Dialog, TextInput } from 'components/custom'
+import { Button, DatePicker, Dialog, Switch, TextInput } from 'components/custom'
 import Sticky from 'components/custom/utils/Sticky'
 import Header from 'components/layouts/Header'
 import RouteHeader from 'components/RouteHeader'
 import ImagesAction from 'pages/storefront/products/container/ImagesAction'
 import React, { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { GoArrowLeft } from 'react-icons/go'
 import { TfiCheck } from 'react-icons/tfi'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -154,7 +154,18 @@ const Edit = () => {
          <div className="wrapper">
             <div className="left_wrap">
                <WrapperBox padding="0" className="wrapbox">
-                  <CardTitle>Ерөнхий мэдээлэл</CardTitle>
+                  <CardTitle className="space_between">
+                     <span>Ерөнхий мэдээлэл</span>
+                     {!isNew && (
+                        <Controller
+                           name="isPublished"
+                           control={control}
+                           render={({ field }) => {
+                              return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+                           }}
+                        />
+                     )}
+                  </CardTitle>
                   <div className="wrap_row">
                      <div className="half_row">
                         <RoomKind control={control} setValue={setValue} roomtype={roomType} paddingWrap={false} />
@@ -291,6 +302,11 @@ const StyledC = styled.form`
          display: flex;
          flex-direction: column;
          gap: 25px;
+      }
+      .wrapbox {
+         .space_between {
+            justify-content: space-between;
+         }
       }
       .wrapbox2 {
          height: max-content;

@@ -1,8 +1,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button, TextInput } from 'components/custom'
+import { Button, Switch, TextInput } from 'components/custom'
 import ImagesAction from 'pages/storefront/products/container/ImagesAction'
 import React, { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { GoArrowLeft } from 'react-icons/go'
 import { TfiCheck } from 'react-icons/tfi'
 import styled from 'styled-components'
@@ -63,7 +63,16 @@ const HandleRoom = ({ select, setSelect, typeId, refetch }) => {
 
    return (
       <StyledRoom onSubmit={handleSubmit(onSubmit)}>
-         <div className="half_row">
+         {isUpdate && (
+            <Controller
+               name="isPublished"
+               control={control}
+               render={({ field }) => {
+                  return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+               }}
+            />
+         )}
+         <div className="half_row" style={isUpdate ? { marginTop: '24px' } : {}}>
             <TextInput type="number" name="floor" label="Давхар" placeholder="Давхар" rules={{ required: true }} control={control} />
             <TextInput name="roomNumber" label="Өрөөний дугаар" placeholder="Дугаар" control={control} />
          </div>
