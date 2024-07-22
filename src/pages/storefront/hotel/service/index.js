@@ -11,6 +11,8 @@ import { qKey } from 'utils/config/queryKeys'
 import messageAlert from 'utils/MessageAlert'
 import request from 'utils/request'
 const defaultpag = { pageSize: 10, pageIndex: 0 }
+import moment from 'moment'
+
 const index = (props) => {
    const navigate = useNavigate()
    const [pagination, setPagination] = useState(defaultpag)
@@ -20,17 +22,23 @@ const index = (props) => {
       isLoading,
       refetch,
    } = useQuery({
-      queryKey: [`${qKey.reservationService}`, pagination],
+      queryKey: [`${qKey.reservationService}`, pagination?.pageSize, pagination?.pageIndex],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
             url: `${qKey.reservationService}`,
             method: 'get',
+            fullResponse: true,
             searchParams: {
                page: pagination?.pageIndex + 1,
                size: pagination.pageSize,
             },
          }),
+      onSuccess: (resdata) => {
+         if (resdata) {
+            setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
+         }
+      },
    })
    const { mutate, isLoading: updateLoading } = useMutation({
       mutationFn: (body) =>
@@ -64,7 +72,7 @@ const index = (props) => {
             action={handle}
             loading={isLoading}
             columns={columnDef}
-            data={data.map((item) => ({ id: item._id, ...item?._source })) ?? []}
+            data={data?.data?.map((item) => ({ id: item._id, ...item?._source })) ?? []}
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
@@ -121,13 +129,13 @@ const columnDef = [
    {
       header: 'Үүсгэсэн огноо',
       accessorKey: 'createdAt',
-      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD / HH:mm'),
       // defaultHide: true,
    },
    {
       header: 'Өөрчлөгдсөн огноо',
       accessorKey: 'updatedAt',
-      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD / HH:mm'),
    },
 ]
 

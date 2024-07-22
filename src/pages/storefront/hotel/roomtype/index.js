@@ -9,6 +9,8 @@ import styled from 'styled-components'
 import { qKey } from 'utils/config/queryKeys'
 import messageAlert from 'utils/MessageAlert'
 import request from 'utils/request'
+import moment from 'moment'
+
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 const RoomType = (props) => {
    const navigate = useNavigate()
@@ -19,14 +21,21 @@ const RoomType = (props) => {
       isLoading,
       refetch,
    } = useQuery({
-      queryKey: [`${qKey.reservationRoomType}`, pagination],
+      queryKey: [`${qKey.reservationRoomType}`, pagination?.pageSize, pagination?.pageIndex],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
             url: `${qKey.reservationRoomType}?page=${pagination?.pageIndex + 1}&size=${pagination.pageSize}`,
             method: 'get',
+            fullResponse: true,
          }),
+      onSuccess: (resdata) => {
+         if (resdata) {
+            setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
+         }
+      },
    })
+   
    const { mutate, isLoading: updateLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -56,7 +65,7 @@ const RoomType = (props) => {
             action={handle}
             loading={isLoading}
             columns={columnDef}
-            data={data.map((item) => ({ id: item._id, ...item?._source })) ?? []}
+            data={data?.data?.map((item) => ({ id: item._id, ...item?._source })) ?? []}
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
@@ -122,7 +131,7 @@ const columnDef = [
    {
       header: 'Үүсгэсэн огноо',
       accessorKey: 'createdAt',
-      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD / HH:mm'),
       // defaultHide: true,
    },
 ]

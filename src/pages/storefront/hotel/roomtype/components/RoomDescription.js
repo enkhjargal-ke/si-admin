@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button, Dialog, ImageHolder, Table, TooltipComponent } from 'components/custom'
+import { Button, Dialog, ImageHolder, Table, TagActive, TooltipComponent } from 'components/custom'
 import Sticky from 'components/custom/utils/Sticky'
 import DeleteContent from 'components/DeleteContent'
 import ContentImage from 'components/ImageContent'
@@ -176,6 +176,14 @@ const columnDef = [
       header: 'Хэмжээ(м²)',
       accessorKey: 'dimension',
       enableSorting: false,
+   },
+   {
+      header: 'Нийтэлсэн',
+      accessorKey: 'isPublished',
+      enableSorting: false,
+      cell: ({ getValue }) => {
+         return <TagActive isActive={getValue()}>{getValue() ? `Тийм` : `Үгүй`}</TagActive>
+      },
    },
    {
       header: 'Унтлагын өрөө',

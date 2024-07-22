@@ -6,7 +6,6 @@ import Header from 'components/layouts/Header'
 import RouteHeader from 'components/RouteHeader'
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { CiTrash } from 'react-icons/ci'
 import { GoArrowLeft } from 'react-icons/go'
 import { TfiCheck } from 'react-icons/tfi'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -103,18 +102,9 @@ const Action = () => {
                }
                btntext="Хадгалах"
                headAction={
-                  <>
-                     {!isNew ? (
-                        <Button onClick={() => setConfirm(true)} icon={<CiTrash />} danger>
-                           Устгах
-                        </Button>
-                     ) : (
-                        <div />
-                     )}
-                     <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/reservation/service`)} variant="secondary">
-                        Болих
-                     </Button>
-                  </>
+                  <Button icon={<GoArrowLeft />} onClick={() => navigate(`/webspaces/${storeid}/reservation/service`)} variant="secondary">
+                     Болих
+                  </Button>
                }
             />
          </Sticky>

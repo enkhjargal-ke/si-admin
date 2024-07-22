@@ -1,11 +1,11 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button, Dialog, TextInput } from 'components/custom'
+import { Button, Dialog, Switch, TextInput } from 'components/custom'
 import Sticky from 'components/custom/utils/Sticky'
 import DeleteContent from 'components/DeleteContent'
 import Header from 'components/layouts/Header'
 import RouteHeader from 'components/RouteHeader'
 import React, { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { CiTrash } from 'react-icons/ci'
 import { GoArrowLeft } from 'react-icons/go'
 import { TfiCheck } from 'react-icons/tfi'
@@ -21,6 +21,7 @@ const initial = {
    image: '',
    images: [],
    description: '',
+   isPublished: false,
    location: {
       city: '',
       district: '',
@@ -110,14 +111,22 @@ const Action = () => {
          <Container>
             <WrapperBox padding="0" className="wrapbox">
                <CardTitle>Ерөнхий мэдээлэл</CardTitle>
-               <div className="wrapper">
-                  <TextInput name="name" control={control} rules={{ required: 'Нэр оруулна уу' }} label="Нэр" placeholder="Нэр..." />
-                  {/* <div className="half_row">
-                     <SelectInput label="Ангилал" control={control} name="category" isClearable={false} options={categories} />
-                  </div> */}
-                  <div className="half_row">
-                     <ImagesAction state={property} setValue={setValue} onChange={setValue} />
+               <div className="wrapper half_row">
+                  <div className="">
+                     <TextInput name="name" control={control} rules={{ required: 'Нэр оруулна уу' }} label="Нэр" placeholder="Нэр..." />
                      <TextInput type="textarea" name="description" label="Тайлбар" placeholder="Тайлбар" rules={{ required: true }} control={control} />
+                     {!isNew && (
+                        <Controller
+                           name="isPublished"
+                           control={control}
+                           render={({ field }) => {
+                              return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+                           }}
+                        />
+                     )}
+                  </div>
+                  <div className="">
+                     <ImagesAction state={property} setValue={setValue} onChange={setValue} />
                   </div>
                </div>
             </WrapperBox>
@@ -170,16 +179,16 @@ const StyledProperty = styled.form`
    .wrapbox {
       .wrapper {
          padding: 25px;
-         .half_row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-gap: 40px;
-         }
-         .three_row {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            grid-gap: 40px;
-         }
+      }
+      .half_row {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         grid-gap: 40px;
+      }
+      .three_row {
+         display: grid;
+         grid-template-columns: 1fr 1fr 1fr;
+         grid-gap: 40px;
       }
    }
 `
