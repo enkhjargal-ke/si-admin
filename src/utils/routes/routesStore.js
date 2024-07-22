@@ -2,7 +2,7 @@ import React from 'react'
 // import { qKey } from "utils/config/queryKeys";
 import { permissionKey } from 'components/PermissionWrapper'
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
-import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow } from 'components/svgs/menu'
+import { Media, Settings,  Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow } from 'components/svgs/menu'
 // const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
@@ -86,8 +86,11 @@ export default [
    // {
    //    name: 'Хянах самбар',
    //    path: 'dashboard',
-   //    icon: Dashboard,
-   //    Component: DashboardComp,
+   //    icon: Monitoring,
+   //    subMenu: [
+   //       { name: 'Хянах самбар', path: '', Component: DashboardComp },
+   //       { name: 'Коллекц', path: 'hehe', Component: Collections },
+   //    ],
    // },
    {
       name: 'Дэлгүүр',

@@ -19,3 +19,4 @@ export { ReactComponent as Notif } from './notif.svg';
 export { ReactComponent as EditNotif } from './edit_notif.svg';
 export { ReactComponent as MarkChat } from './mark_chat.svg';
 export { ReactComponent as Flow } from './flow.svg';
+export { ReactComponent as Monitoring } from './monitoring.svg';

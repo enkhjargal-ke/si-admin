@@ -5,7 +5,7 @@ import { IoMdCheckmark } from 'react-icons/io';
 
 const WebList = ({ data, selected, navigate }) => {
    const Actions = (url) => {
-      navigate(url);
+      navigate?.(url);
    };
 
    return (
