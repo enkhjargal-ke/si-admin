@@ -132,7 +132,7 @@ export default DatePicker
 
 // const NU_LOCALE = 'ar-u-nu-arab';
 
-const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }) => {
+export const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }) => {
    const [selected, setSelected] = React.useState('')
 
    const clickHandle = (value) => {
@@ -146,7 +146,7 @@ const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }) => {
       }
 
       props.onChange?.(formatISO(value, "yyyy-MM-dd'T'HH:mm:ss'Z'"))
-      setIsOpen(false)
+      setIsOpen?.(false)
    }
 
    useEffect(() => {
