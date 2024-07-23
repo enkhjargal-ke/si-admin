@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Button, DatePicker, SelectInput, TextInput } from 'components/custom'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { useFieldArray } from 'react-hook-form'
 import { CiTrash } from 'react-icons/ci'
 import { IoAddOutline } from 'react-icons/io5'
@@ -13,8 +13,8 @@ const initialServiceItem = {
 }
 const OrderItem = ({ control, order, index, remove, setValue }) => {
    const item = order?.items[index]
-   const [roomTypes, setRoomTypes] = useState([])
-   const { isLoading: isLoadingRoomTypes } = useQuery({
+
+   const { data: roomTypes = [], isLoading: isLoadingRoomTypes } = useQuery({
       enabled: item?.checkinDate && item?.checkoutDate ? true : false,
       queryKey: [`${qKey.reservationRoomType}`],
       queryFn: () =>
@@ -27,9 +27,6 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
                size: 1000,
             },
          }),
-      onSuccess: (resdata) => {
-         setRoomTypes(resdata)
-      },
    })
 
    const { data: services = [] } = useQuery({
@@ -46,7 +43,11 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
             },
          }),
    })
-   const { data: rooms = [], isLoading } = useQuery({
+   const {
+      data: rooms = [],
+      isLoading,
+      isFetched: isFetchedRooms,
+   } = useQuery({
       enabled: item?.room_type_id ? true : false,
       queryKey: [`${qKey.reservationRoom}/findAvailable`, item?.room_type_id],
       queryFn: () =>
@@ -61,18 +62,16 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
             },
          }),
    })
-   useEffect(() => {
-      if (item?.room_type_id) {
-         setValue(`items.${index}.room_id`, '')
-      }
-   }, [item?.room_type_id])
 
    useEffect(() => {
-      if (!item?.checkinDate || !item?.checkoutDate) {
-         setValue(`items.${index}.room_type_id`, '')
-         setRoomTypes([])
+      if (item?.room_type_id && isFetchedRooms) {
+         const hasMatchingIds = item?.room_ids.some((id) => rooms.some((room) => room.id === id))
+         if (!hasMatchingIds) {
+            setValue(`items.${index}.room_ids`, [])
+         }
       }
-   }, [item?.checkinDate, item?.checkoutDate])
+   }, [item?.room_type_id, isFetchedRooms])
+
    const {
       fields,
       remove: removeService,
@@ -102,7 +101,7 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
                isLoading={isLoading}
                label="Өрөө"
                control={control}
-               name={`items.${index}.room_id`}
+               name={`items.${index}.room_ids`}
                isClearable={false}
                rules={{ required: true }}
                options={rooms?.map((item) => ({ value: item.id, label: item?.roomNumber, isDisabled: !item?.available })) ?? []}

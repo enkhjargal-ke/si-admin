@@ -1,6 +1,6 @@
-import { useMutation } from '@tanstack/react-query'
-import { Button, TextInput } from 'components/custom'
-import React from 'react'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { Button, Dialog, TextInput } from 'components/custom'
+import React, { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { GoArrowLeft } from 'react-icons/go'
 import styled from 'styled-components'
@@ -11,6 +11,7 @@ import AddTextButton from 'pages/storefront/products/component/AddTextButton'
 import { MdCheck } from 'react-icons/md'
 import OrderItem from './components/OrderItem'
 import messageAlert from 'utils/MessageAlert'
+import ActionStatus from './components/ActionStatus'
 
 const initial = {
    user_name: '',
@@ -20,14 +21,36 @@ const initial = {
 }
 const initialItem = {
    room_type_id: '',
-   room_id: '',
+   room_ids: [],
    services: [],
    checkinDate: '',
    checkoutDate: '',
 }
 
-const Action = ({ setSelect, refetch }) => {
-   const { handleSubmit, control, watch, setValue } = useForm({ defaultValues: initial })
+const Action = ({ select, setSelect, refetch }) => {
+   const { handleSubmit, control, watch, setValue, reset } = useForm({ defaultValues: initial })
+   const isNew = select?.type === 'add'
+   const [isOpen, setIsOpen] = useState(false)
+
+   useQuery({
+      enabled: !isNew,
+      queryKey: [`${qKey.reservation}/${select?.id}`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.order,
+            url: `${qKey.reservation}/${select?.id}`,
+            method: 'get',
+         }),
+      onSuccess: (resdata) => {
+         let data = { ...resdata }
+         data.items = transformData(resdata?.reservation_items)
+         reset(data)
+         // if (resdata) {
+         //    setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
+         // }
+      },
+   })
+
    const { fields, remove, append } = useFieldArray({
       control,
       name: 'items',
@@ -38,7 +61,7 @@ const Action = ({ setSelect, refetch }) => {
          request({
             mainUrl: window.urls.order,
             method: body.method,
-            url: `${qKey.reservation}/admin`,
+            url: body.url,
             body: body.data ?? {},
          }),
       onSuccess: () => {
@@ -53,7 +76,7 @@ const Action = ({ setSelect, refetch }) => {
       }
       const newData = []
       data.items?.forEach((item) => {
-         const arr = item?.room_id.map((room_id) => ({
+         const arr = item?.room_ids.map((room_id) => ({
             checkinDate: item?.checkinDate.substring(0, 10),
             checkoutDate: item?.checkoutDate.substring(0, 10),
             room_id: room_id,
@@ -63,7 +86,21 @@ const Action = ({ setSelect, refetch }) => {
          newData.push(...arr)
       })
       data.items = newData
-      mutate({ data, method: `post` })
+      mutate({ data, method: isNew ? `post` : 'put', url: isNew ? `${qKey.reservation}/admin` : `${qKey.reservation}/admin/${select?.id}` })
+   }
+
+   function transformData(data) {
+      const groupedData = {}
+
+      data?.forEach((item) => {
+         const key = `${item.checkin_date}-${item.checkout_date}-${item.room_type_id}`
+         if (!groupedData[key]) {
+            groupedData[key] = { room_ids: [], checkinDate: item.checkin_date, checkoutDate: item.checkout_date, room_type_id: item.room_type_id }
+         }
+         groupedData[key].room_ids.push(item.room_id)
+      })
+
+      return Object.values(groupedData)
    }
 
    return (
@@ -87,7 +124,7 @@ const Action = ({ setSelect, refetch }) => {
             <div className="title">Өрөө</div>
 
             {fields.map((item, index) => (
-               <OrderItem key={item.id} order={order} control={control} index={index} setValue={setValue} remove={remove} />
+               <OrderItem key={item.id} order={order} control={control} index={index} isNew={isNew} setValue={setValue} remove={remove} />
             ))}
             <div className="new-field-action" onClick={() => append(initialItem)}>
                <AddTextButton text="Өрөө нэмэх" />
@@ -101,6 +138,10 @@ const Action = ({ setSelect, refetch }) => {
                </Button>
             </div>
          </div>
+
+         <Dialog title="Төлөв өөрчлөх" width={400} open={isOpen} onCancel={(e) => setIsOpen(e)}>
+            <ActionStatus refetch={refetch} id={select?.id} setSelect={setIsOpen} />
+         </Dialog>
       </StyledAction>
    )
 }
@@ -108,6 +149,11 @@ const Action = ({ setSelect, refetch }) => {
 export default Action
 const StyledAction = styled.form`
    .wrapper {
+      .status_wrapper {
+         display: flex;
+         gap: 24px;
+         align-items: center;
+      }
       .half_row {
          display: grid;
          grid-template-columns: 1fr 1fr;
@@ -145,6 +191,9 @@ const StyledAction = styled.form`
    }
 `
 export const statusTranslate = {
+   payment_pending: 'Хүлээгдэж буй',
    success: 'Амжилттай',
-   pending: 'Хүлээгдэж буй',
+   canceled: 'Цуцлагдсан',
+   checked_in: 'Хүлээж авсан',
+   checked_out: 'Дууссан',
 }

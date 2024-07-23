@@ -1,11 +1,9 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button, Dialog, Table, TagActive } from 'components/custom'
 import Header from 'components/layouts/Header'
 import React, { useEffect, useState } from 'react'
-import { PiEyeLight } from 'react-icons/pi'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
-import Order from '../orderCalendar/components/Order'
 import Action, { statusTranslate } from './Action'
 import moment from 'moment'
 import { CommaPrice } from 'utils/CellRenders'
@@ -13,12 +11,18 @@ import styled from 'styled-components'
 import { LuListFilter } from 'react-icons/lu'
 import FilterComponent from './components/FilterComponent'
 import { IoMdCloseCircle } from 'react-icons/io'
+import { SlPencil } from 'react-icons/sl'
+import { GoTrash } from 'react-icons/go'
+import messageAlert from 'utils/MessageAlert'
+import DeleteContent from 'components/DeleteContent'
+import ActionStatus from './components/ActionStatus'
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
-const initialSort = { id: 'created_at', desc: true }
+const initialSort = { id: 'dt_created_at', desc: true }
 const index = (props) => {
    const [pagination, setPagination] = useState(defaultpag)
    const [select, setSelect] = useState({ isOpen: false, type: 'add', data: {} })
+   const [selectStatus, setSelectStatus] = useState({ isOpen: false, id: '' })
    const [filters, setFilters] = useState({})
    const [sort, setSort] = useState([initialSort])
    const [isOpen, setIsOpen] = useState(false)
@@ -28,11 +32,11 @@ const index = (props) => {
       isLoading,
       refetch,
    } = useQuery({
-      queryKey: [`${qKey.reservation}-item`, pagination?.pageSize, pagination?.pageIndex, sort, filters],
+      queryKey: [`${qKey.reservation}`, pagination?.pageSize, pagination?.pageIndex, sort, filters],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
-            url: `${qKey.reservation}-item`,
+            url: `${qKey.reservation}`,
             method: 'get',
             fullResponse: true,
             searchParams: {
@@ -45,6 +49,24 @@ const index = (props) => {
       onSuccess: (resdata) => {
          if (resdata) {
             setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
+         }
+      },
+   })
+
+   const { mutate, isLoading: updateLoading } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.order,
+            method: 'delete',
+            url: `${qKey.reservation}/${body.id}`,
+         }),
+      onSuccess: () => {
+         setSelect({ isOpen: false, id: '', type: '' })
+         messageAlert('Хүсэлт амжилттай')
+         refetch()
+         if (pagination.pageIndex > 0) {
+            setPagination(defaultpag)
+            return
          }
       },
    })
@@ -92,6 +114,14 @@ const index = (props) => {
       })
    }
 
+   const rowAction = (name, condition, id) => {
+      if (name === 'action') {
+         setSelect({ isOpen: true, type: condition, id })
+      } else if (name === 'status') {
+         setSelectStatus({ isOpen: true, id })
+      }
+   }
+
    return (
       <>
          <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => setSelect({ isOpen: true, type: 'add' })} btntext="Захиалга үүсгэх" />
@@ -100,7 +130,7 @@ const index = (props) => {
             loading={isLoading}
             columns={columnDef}
             headAction={
-               <StyledAction>
+               <StyledFilter>
                   {renderFilters()}
 
                   {Object.keys(filters)?.length > 2 && (
@@ -112,9 +142,9 @@ const index = (props) => {
                   <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
                      Шүүх
                   </Button>
-               </StyledAction>
+               </StyledFilter>
             }
-            data={data?.data}
+            data={data?.data?.map((item) => ({ ...item, rowAction }))}
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
@@ -122,22 +152,42 @@ const index = (props) => {
             sort={sort}
             setSort={setSort}
             hideAction
-            additionalBtn={(data) => {
-               return (
-                  <div onClick={() => setSelect({ isOpen: true, type: 'view', data: data?.data })} className="action">
-                     <PiEyeLight />
-                  </div>
-               )
-            }}
+            // additionalBtn={(data) => {
+            //    return (
+            //       <>
+            //          <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: data?.data })} className="action">
+            //             <SlPencil />
+            //          </div>
+            //          <div onClick={() => setSelect({ isOpen: true, type: 'delete', data: data?.data })} className="action">
+            //             <GoTrash />
+            //          </div>
+            //       </>
+            //    )
+            // }}
          />
 
-         <Dialog title={'Захиалга'} width={select?.type === 'view' ? 200 : 800} open={select.isOpen} onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}>
-            {select?.type === 'add' && <Action setSelect={setSelect} refetch={refetch} />}
-            {select?.type === 'view' && <Order selected={select} />}
+         <Dialog
+            title={`Захиалга ${select?.type === 'add' ? 'үүсгэх' : select?.type === 'edit' ? 'засах' : 'цуцлах'}`}
+            width={select?.type !== 'delete' ? 800 : ''}
+            open={select.isOpen}
+            onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}
+         >
+            {select?.type !== 'delete' && <Action select={select} setSelect={setSelect} refetch={refetch} />}
+            {select?.type === 'delete' && (
+               <DeleteContent
+                  //    protectedKey={permissionKey.ecom_product_delete}
+                  handle={() => mutate({ id: select?.id })}
+                  modal={(e) => setSelect({ id: '', isOpen: e })}
+                  isLoading={updateLoading}
+                  useMutation
+               />
+            )}
          </Dialog>
-
          <Dialog drawer title="Захиалга шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
             <FilterComponent filters={filters} setFilters={setFilters} roomTypeData={filterAsset['room_type_id']} />
+         </Dialog>
+         <Dialog title={`Төлөв өөрчлөх`} width={800} open={selectStatus.isOpen} onCancel={(e) => setSelectStatus((prev) => ({ ...prev, isOpen: e }))}>
+            <ActionStatus select={selectStatus} setSelect={setSelectStatus} refetch={refetch} />
          </Dialog>
       </>
    )
@@ -154,57 +204,113 @@ const columnDef = [
       header: 'Хэрэглэгчийн нэр',
       accessorKey: 'user_name',
       enableSorting: false,
-      cell: ({ row }) => row.original?.reservation?.user_name,
    },
    {
       header: 'Дугаар',
       accessorKey: 'user_phone',
       enableSorting: false,
       enableHiding: false,
-      cell: ({ row }) => row.original?.reservation?.user_phone,
    },
    {
       header: 'Төлөв',
       accessorKey: 'status',
       enableSorting: false,
-      cell: ({ row }) => (
-         <TagActive isActive={row.original?.reservation?.status === 'success' ? true : false}>
-            {statusTranslate[row.original?.reservation?.status] ?? row.original?.reservation?.status}
-         </TagActive>
+      cell: ({ row, getValue }) => (
+         <StatusWrapper>
+            <TagActive isActive={getValue() === 'success' ? true : false}>{statusTranslate[getValue()] ?? getValue()}</TagActive>
+            {getValue() !== 'canceled' && (
+               <Actionstyle className="table_actions">
+                  <div onClick={() => row.original?.rowAction('status', 'edit', row?.original?.id)} className="action">
+                     <SlPencil />
+                  </div>
+               </Actionstyle>
+            )}
+         </StatusWrapper>
       ),
    },
    {
       header: 'Захиалгын дүн',
-      accessorKey: 'pmnt_total',
+      accessorKey: 'pmnt_full_amount',
       cell: ({ getValue }) => `₮${CommaPrice(getValue())}`,
    },
    {
       header: 'Төлбөрийн төлөв',
       accessorKey: 'is_paid',
       enableSorting: false,
-      cell: ({ row }) => <TagActive isActive={true}>{row.original?.reservation?.is_paid === null ? '-' : row.original?.reservation?.is_paid}</TagActive>,
+      cell: ({ getValue }) => <TagActive isActive={true}>{getValue() === null ? '-' : getValue()}</TagActive>,
    },
-   {
-      header: 'Өрөөний төрөл',
-      accessorKey: 'room_type_name',
-   },
-   {
-      header: 'Эхлэх огноо',
-      accessorKey: 'checkin_date',
-      cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD'),
-   },
-   {
-      header: 'Дуусах огноо',
-      accessorKey: 'checkout_date',
-      cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD'),
-   },
+   // {
+   //    header: 'Эхлэх огноо',
+   //    accessorKey: 'checkin_date',
+   //    cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD'),
+   // },
+   // {
+   //    header: 'Дуусах огноо',
+   //    accessorKey: 'checkout_date',
+   //    cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD'),
+   // },
    {
       header: 'Үүсгэсэн огноо',
-      accessorKey: 'created_at',
+      accessorKey: 'dt_created_at',
       cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD / HH:mm'),
    },
+   {
+      header: '',
+      accessorKey: 'action',
+      size: 100,
+      enableSorting: false,
+      cell: ({ row }) => {
+         return (
+            row.original?.status !== 'canceled' && (
+               <Actionstyle className="table_actions">
+                  <div className="action" onClick={() => row.original?.rowAction('action', 'edit', row?.original?.id)}>
+                     <SlPencil />
+                  </div>
+                  <div className="action" onClick={() => row.original?.rowAction('action', 'delete', row?.original?.id)}>
+                     <GoTrash />
+                  </div>
+               </Actionstyle>
+            )
+         )
+      },
+   },
 ]
-const StyledAction = styled.div`
+
+const StatusWrapper = styled.div`
+   display: flex;
+   gap: 12px;
+`
+const Actionstyle = styled.div`
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   opacity: 0;
+   .action {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.boxBackground};
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      svg {
+         transition: all 0.2s ease;
+         // color: ${(props) => props.theme.lightTextColor};
+         color: ${(props) => props.theme.mainColor};
+         font-size: 16px;
+      }
+      &:hover {
+         background-color: ${(props) => props.theme.mainColor};
+         svg {
+            transform: scale(1.1);
+            color: #fff;
+         }
+      }
+   }
+`
+const StyledFilter = styled.div`
    display: flex;
    align-items: center;
    gap: 14px;
