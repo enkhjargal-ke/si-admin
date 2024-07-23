@@ -1,18 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-import { Checkbox, Dialog, Table, ImageHolder, ErrorMessage } from 'components/custom';
-import AddTextButton from 'pages/storefront/products/component/AddTextButton';
-import React, { useEffect, useRef, useState } from 'react';
-import { useController } from 'react-hook-form';
-import styled from 'styled-components';
-import { initialAction } from 'utils/config/enums';
-import { qKey } from 'utils/config/queryKeys';
-import request from 'utils/request';
+import { useQuery } from '@tanstack/react-query'
+import { Checkbox, Dialog, Table, ImageHolder, ErrorMessage } from 'components/custom'
+import AddTextButton from 'pages/storefront/products/component/AddTextButton'
+import React, { useEffect, useRef, useState } from 'react'
+import { useController } from 'react-hook-form'
+import styled from 'styled-components'
+import { initialAction } from 'utils/config/enums'
+import { qKey } from 'utils/config/queryKeys'
+import request from 'utils/request'
 
 const SelectRooms = ({ control, name, multiple, branches, padding, defaultRooms }) => {
-   const [selectData, setSelectData] = useState(initialAction);
-   const { field, fieldState } = useController({ control: control, name: name, rules: { required: 'Өрөө оруулна уу' } });
-   const [rooms, setRooms] = useState([]);
-   const mainRef = useRef();
+   const [selectData, setSelectData] = useState(initialAction)
+   const { field, fieldState } = useController({ control: control, name: name, rules: { required: 'Өрөө оруулна уу' } })
+   const [rooms, setRooms] = useState([])
+   const mainRef = useRef()
 
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.room}/search`],
@@ -31,33 +31,33 @@ const SelectRooms = ({ control, name, multiple, branches, padding, defaultRooms 
          //    const data = resdata.filter((item) => defaultRooms.find((it) => it.id === item._id));
          //    setData(data.map((item) => ({ ...item._source, id: item?._id })));
          // } else {
-         setRooms(resdata.map((item) => ({ ...item._source, id: item?._id })));
+         setRooms(resdata.map((item) => ({ ...item._source, id: item?._id })))
          // }
       },
-   });
+   })
    useEffect(() => {
       if (defaultRooms) {
-         const dd = data.filter((item) => defaultRooms.find((it) => it.id === item._id));
-         setRooms(dd.map((item) => ({ ...item._source, id: item?._id })));
+         const dd = data.filter((item) => defaultRooms.find((it) => it.id === item._id))
+         setRooms(dd.map((item) => ({ ...item._source, id: item?._id })))
       }
-   }, [defaultRooms]);
+   }, [defaultRooms])
 
    useEffect(() => {
       if (multiple) {
-         const activeRoom = rooms.filter((item) => branches.find((it) => it.id === item.branch));
+         const activeRoom = rooms.filter((item) => branches.find((it) => it.id === item.branch))
          if (field.value.length !== 0) {
-            field.onChange(field.value.filter((item) => activeRoom.find((it) => it.id === item.id)));
+            field.onChange(field.value.filter((item) => activeRoom.find((it) => it.id === item.id)))
          }
       } else {
-         field.onChange('');
+         field.onChange('')
       }
-   }, [branches]);
+   }, [branches])
 
    useEffect(() => {
       if (fieldState.error) {
-         mainRef.current.scrollIntoView();
+         mainRef.current.scrollIntoView()
       }
-   }, [fieldState.error]);
+   }, [fieldState.error])
 
    return (
       <StyledSelect padding={padding}>
@@ -77,21 +77,14 @@ const SelectRooms = ({ control, name, multiple, branches, padding, defaultRooms 
             <ErrorMessage error={fieldState.error} />
          </div>
 
-         <Dialog
-            depth={1}
-            width={550}
-            drawer
-            title="Өрөөнүүд"
-            open={selectData.isOpen}
-            onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}
-         >
+         <Dialog depth={1} width={550} drawer title="Өрөөнүүд" open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <ProductList branches={branches} field={field} data={rooms} selected={selectData} multiple={multiple} />
          </Dialog>
       </StyledSelect>
-   );
-};
+   )
+}
 
-export default SelectRooms;
+export default SelectRooms
 const ProductList = ({ data, field, branches, multiple }) => {
    return (
       <StyledList>
@@ -121,11 +114,11 @@ const ProductList = ({ data, field, branches, multiple }) => {
                                        <span className="name">{item?.name}</span>
                                     </div>
                                  )
-                              );
+                              )
                            })}
                         </div>
                      </div>
-                  );
+                  )
                })}
             </>
          ) : (
@@ -140,14 +133,14 @@ const ProductList = ({ data, field, branches, multiple }) => {
                               <span className="name">{item?.name}</span>
                            </div>
                         )
-                     );
+                     )
                   })}
                </div>
             </>
          )}
       </StyledList>
-   );
-};
+   )
+}
 const StyledList = styled.div`
    .branch-container {
       border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
@@ -177,7 +170,7 @@ const StyledList = styled.div`
          }
       }
    }
-`;
+`
 const StyledSelect = styled.div`
    margin-top: 24px;
    padding: ${(props) => props.padding ?? `0px`};
@@ -193,14 +186,14 @@ const StyledSelect = styled.div`
    .content {
       position: relative;
    }
-`;
+`
 const columnDef = [
    {
       header: '',
       accessorKey: 'index',
       size: 20,
       cell: ({ row }) => {
-         return <StyledIndex>{row.index + 1}.</StyledIndex>;
+         return <StyledIndex>{row.index + 1}.</StyledIndex>
       },
    },
    {
@@ -211,9 +204,9 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
+               <img src={getValue() ? `${getValue()}?w=100` : ImageHolder} alt="img" />
             </StyledImage>
-         );
+         )
       },
    },
    {
@@ -221,11 +214,11 @@ const columnDef = [
       accessorKey: 'name',
       size: 300,
    },
-];
+]
 const StyledIndex = styled.div`
    font-weight: ${(props) => props.theme.fontSemiBold};
    color: ${(props) => props.theme.lightTextColor};
-`;
+`
 const StyledImage = styled.div`
    display: grid;
    place-items: center;
@@ -236,4 +229,4 @@ const StyledImage = styled.div`
       overflow: hidden;
       object-fit: cover;
    }
-`;
+`

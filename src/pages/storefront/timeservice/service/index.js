@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
-import { StyledCategory } from 'pages/storefront/products/category';
-import Header from 'components/layouts/Header';
-import { useNavigate } from 'react-router-dom';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import request, { useReFetch } from 'utils/request';
-import { qKey } from 'utils/config/queryKeys';
-import { Dialog, Table, ImageHolder } from 'components/custom';
-import { initialAction } from 'utils/config/enums';
-import DeleteContent from 'components/DeleteContent';
-import styled from 'styled-components';
+import React, { useState } from 'react'
+import { StyledCategory } from 'pages/storefront/products/category'
+import Header from 'components/layouts/Header'
+import { useNavigate } from 'react-router-dom'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import request, { useReFetch } from 'utils/request'
+import { qKey } from 'utils/config/queryKeys'
+import { Dialog, Table, ImageHolder } from 'components/custom'
+import { initialAction } from 'utils/config/enums'
+import DeleteContent from 'components/DeleteContent'
+import styled from 'styled-components'
 
 const index = (props) => {
-   const navigate = useNavigate();
-   const [selectData, setSelectData] = useState(initialAction);
+   const navigate = useNavigate()
+   const [selectData, setSelectData] = useState(initialAction)
 
    const { data = [], isLoading } = useQuery({
       queryKey: [`${qKey.service}/search`],
@@ -26,8 +26,8 @@ const index = (props) => {
                pageSize: 10,
             },
          }),
-   });
-   
+   })
+
    const { mutate, isLoading: updateLoad } = useMutation({
       mutationFn: (body) =>
          request({
@@ -36,18 +36,18 @@ const index = (props) => {
             url: `services/${body.id}`,
          }),
       onSuccess: () => {
-         useReFetch(`${qKey.service}/search`);
+         useReFetch(`${qKey.service}/search`)
          // messageAlert('Хүсэлт амжилттай');
-         setSelectData({ isOpen: false });
+         setSelectData({ isOpen: false })
       },
-   });
+   })
    const handle = (isOpen, type, data) => {
       if (type === 'delete') {
-         setSelectData({ isOpen: isOpen, id: data.id });
-         return;
+         setSelectData({ isOpen: isOpen, id: data.id })
+         return
       }
-      navigate(`${data.id}`);
-   };
+      navigate(`${data.id}`)
+   }
    return (
       <StyledCategory>
          <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext={props.name + ' нэмэх'} />
@@ -65,17 +65,13 @@ const index = (props) => {
             // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
          />
          <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
-            <DeleteContent
-               handle={() => mutate({ id: selectData?.id })}
-               modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}
-               isLoading={updateLoad}
-            />
+            <DeleteContent handle={() => mutate({ id: selectData?.id })} modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))} isLoading={updateLoad} />
          </Dialog>
       </StyledCategory>
-   );
-};
+   )
+}
 
-export default index;
+export default index
 const columnDef = [
    {
       header: '',
@@ -85,9 +81,9 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
+               <img src={getValue() ? `${getValue()}?w=100` : ImageHolder} alt="img" />
             </StyledImage>
-         );
+         )
       },
    },
    {
@@ -98,10 +94,10 @@ const columnDef = [
       header: 'Үнэ',
       accessorKey: 'price',
       cell: ({ getValue }) => {
-         return <>{getValue().price} MNT </>;
+         return <>{getValue().price} MNT </>
       },
    },
-];
+]
 const StyledImage = styled.div`
    display: grid;
    place-items: center;
@@ -112,4 +108,4 @@ const StyledImage = styled.div`
       overflow: hidden;
       object-fit: cover;
    }
-`;
+`

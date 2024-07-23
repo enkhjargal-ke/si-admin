@@ -165,7 +165,7 @@ const columnDef = [
          return (
             <StyledImage>
                {' '}
-               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
+               <img src={getValue() ? `${getValue()}?w=100` : ImageHolder} alt="img" />
             </StyledImage>
          );
       },

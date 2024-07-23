@@ -35,7 +35,7 @@ const RoomType = (props) => {
          }
       },
    })
-   
+
    const { mutate, isLoading: updateLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -95,7 +95,7 @@ const columnDef = [
          return (
             <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="200px" content={<ContentImage value={getValue()} />}>
                <StyledImage>
-                  <img src={getValue() ? getValue() : ImageHolder} alt="img" />
+                  <img src={getValue() ? `${getValue()}?w=100` : ImageHolder} alt="img" />
                </StyledImage>
             </TooltipComponent>
          )
