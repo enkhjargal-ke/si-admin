@@ -24,7 +24,7 @@ const ActionStatus = ({ select, setSelect, refetch }) => {
    const { handleSubmit, control, reset } = useForm({ defaultValues: initial })
 
    const { isLoading: isLoadingOrder } = useQuery({
-      queryKey: [qKey.reservation],
+      queryKey: [`${qKey.reservation}/${select?.id}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,

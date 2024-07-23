@@ -31,9 +31,8 @@ const Action = ({ select, setSelect, refetch }) => {
    const { handleSubmit, control, watch, setValue, reset } = useForm({ defaultValues: initial })
    const isNew = select?.type === 'add'
    const [isOpen, setIsOpen] = useState(false)
-
    useQuery({
-      enabled: !isNew,
+      enabled: !isNew && (select?.id ? true : false),
       queryKey: [`${qKey.reservation}/${select?.id}`],
       queryFn: () =>
          request({
@@ -65,8 +64,8 @@ const Action = ({ select, setSelect, refetch }) => {
             body: body.data ?? {},
          }),
       onSuccess: () => {
-         refetch()
          setSelect({ isOpen: false })
+         refetch()
       },
    })
    const onSubmit = (data) => {
