@@ -49,7 +49,7 @@ const OrderItem = ({ control, order, index, remove, setValue }) => {
       isFetched: isFetchedRooms,
    } = useQuery({
       enabled: item?.room_type_id ? true : false,
-      queryKey: [`${qKey.reservationRoom}/findAvailable`, item?.room_type_id],
+      queryKey: [`${qKey.reservationRoom}/findAvailable`, item?.room_type_id, item?.checkinDate, item?.checkoutDate],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
