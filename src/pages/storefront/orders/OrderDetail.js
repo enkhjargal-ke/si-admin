@@ -17,44 +17,50 @@ import messageAlert from 'utils/MessageAlert'
 
 const paymentStatus = [
    {
-      label: 'Төлбөр хүлээгдэж байна', 
-      value: 'payment_pending'
+      label: 'Төлбөр хүлээгдэж байна',
+      value: 'payment_pending',
    },
    {
-      label: 'Төлбөр төлөгдсөн', 
-      value: 'payment_success'
+      label: 'Төлбөр төлөгдсөн',
+      value: 'payment_success',
    },
    {
-      label: 'Цуцлагдсан', 
-      value: 'canceled'
+      label: 'Цуцлагдсан',
+      value: 'canceled',
    },
    {
-      label: 'Хүргэлтэнд гарсан', 
-      value: 'out_for_delivery'
-   }
+      label: 'Хүргэлтэнд гарсан',
+      value: 'out_for_delivery',
+   },
 ]
 
 const mainDetail = {
-   pmnt_method: {
-      label: 'Төлбөрийн төрөл',
-      cell: (data) => data?.pmnt_method,
-   },
+   // pmnt_method: {
+   //    label: 'Төлбөрийн төрөл',
+   //    cell: (data) => data?.pmnt_method,
+   // },
    pmnt_total: {
-      label: '₮ / Төлөх дүн',
+      label: 'Нийт төлөх дүн',
+      cell: (data) => CommaPrice(data?.pmnt_full_amount),
+   },
+   to_access_amount: {
+      label: 'Баталгаажуулах дүн',
       cell: (data) => CommaPrice(data?.pmnt_total),
    },
-   delivery_price: {
-      label: '₮ / Хүргэлтийн дүн',
-      cell: (data) => CommaPrice(data?.delivery_price),
-   },
-   discount_amount: {
-      label: '₮ / Хөнгөлөлтийн дүн',
-      cell: (data) => CommaPrice(data?.discount_amount),
-   },
    remain_amount: {
-      label: '₮ / Төлөх үлдэгдэл дүн',
+      label: 'Төлөх үлдэгдэл дүн',
       cell: (data) => CommaPrice(data?.pmnt_full_amount - data?.pmnt_total),
    },
+
+   discount_amount: {
+      label: 'Хөнгөлөлтийн дүн',
+      cell: (data) => CommaPrice(data?.discount_amount),
+   },
+   delivery_price: {
+      label: 'Хүргэлтийн дүн',
+      cell: (data) => CommaPrice(data?.delivery_price),
+   },
+
    // ebarimt_turul: {
    //    label: 'Е-Баримт төрөл',
    //    cell: (data) => (data?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'),
@@ -94,8 +100,8 @@ const OrderDetail = () => {
          request({
             mainUrl: window.urls.order,
             url: `order/${typeid}`,
-            body: { ...body},
-            method: 'PUT'
+            body: { ...body },
+            method: 'PUT',
          }),
       onSuccess: () => {
          messageAlert('Захиалгын төлөв амжилттай солигдлоо.')
@@ -104,22 +110,24 @@ const OrderDetail = () => {
    })
 
    const { mutate: check } = useMutation({
-      mutationFn: (number) => request({
-         mainUrl: window.urls.order,
-         url: `order/check/payment?order_number=${number}`,
-         method: 'GET'
-      }),
+      mutationFn: (number) =>
+         request({
+            mainUrl: window.urls.order,
+            url: `order/check/payment?order_number=${number}`,
+            method: 'GET',
+         }),
       onSuccess: (data) => {
-         messageAlert(`${data.order_number} дугаартай захиалгын төлбөр ${data.is_paid ? 'амжилттай төлөгдсөн байна.' : 'төлөгдөөгүй байна.'}`, `${data.is_paid ? 'success' : 'warning'}`);
-      }
+         messageAlert(`${data.order_number} дугаартай захиалгын төлбөр ${data.is_paid ? 'амжилттай төлөгдсөн байна.' : 'төлөгдөөгүй байна.'}`, `${data.is_paid ? 'success' : 'warning'}`)
+      },
    })
-   
+
    const handleCheck = () => {
-      const orderNumber = data?.order?.order_number; // Make sure to provide the correct order number
+      const orderNumber = data?.order?.order_number // Make sure to provide the correct order number
       if (orderNumber) {
          check(orderNumber)
       }
    }
+
    return (
       <StyledOrderDetail>
          <Header
@@ -158,7 +166,6 @@ const OrderDetail = () => {
                         <Label className="label_v2" title="Үүсгэсэн огноо:" />
                         <div className="info_sector one_line">{data?.order?.dt_created_at?.slice(0, 10)}</div>
                      </div>
-
                      <div className="info_parent">
                         <Label className="label_v2" title="Төлбөр төлсөн эсэх:" />
                         <div className="info_sector one_line">
@@ -172,10 +179,13 @@ const OrderDetail = () => {
                   <CardTitle>Дүнгийн мэдээлэл</CardTitle>
                   <div className="info_body">
                      {Object.keys(mainDetail)?.map((item, index) => {
+                        if (!data?.order?.pmnt_is_partial && (item === 'to_access_amount' || item === 'remain_amount')) {
+                           return null
+                        }
                         return (
-                           <div key={index} className="info_parent">
+                           <div key={index} className={`info_parent ${item === 'pmnt_total' ? `info_parent_active` : `info_parent_sub`}`}>
                               <Label className="label_v2" title={`${mainDetail[item]?.label}:`} />
-                              <div className="info_sector one_line">{mainDetail[item]?.cell(data?.order)}</div>
+                              <div className="info_sector one_line"><span className='tugrug_symbol'>₮</span> {mainDetail[item]?.cell(data?.order)}</div>
                            </div>
                         )
                      })}
@@ -225,6 +235,12 @@ const OrderDetail = () => {
                      </div>
 
                      <div className="info_parent">
+                        <Label className="label_v2" title="Төлбөрийн төрөл:" />
+                        <div className="info_sector one_line">{data?.order.pmnt_method}</div>
+                     </div>
+
+
+                     <div className="info_parent">
                         <Label className="label_v2" title="Е-Баримт төрөл:" />
                         <div className="info_sector one_line">{data?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'}</div>
                      </div>
@@ -241,23 +257,16 @@ const OrderDetail = () => {
                   <CardTitle>Захиалагчийн төлөв өөрчлөх</CardTitle>
                   <div className="info_body">
                      <div className="info_parent">
-                           <Label className="label_v2" title="Төлөлт шалгах" />
-                           <div className="info_sector one_line">
-                             <Button onClick={handleCheck}>Шалгах</Button>
-                           </div>
+                        <Label className="label_v2" title="Төлөлт шалгах" />
+                        <div className="info_sector one_line">
+                           <Button onClick={handleCheck}>Шалгах</Button>
+                        </div>
                      </div>
                      <div className="info_parent">
-                           <Label className="label_v2" title="Төлөв" />
-                           <div className="info_sector one_line">
-                              <SelectInput 
-                                 name="status" 
-                                 value={data?.order.status}
-                                 options={paymentStatus} 
-                                 label="Сонгох" 
-                                 isClearable={false}
-                                 onChange={(val) => mutate({status: val})}
-                              />
-                           </div>
+                        <Label className="label_v2" title="Төлөв" />
+                        <div className="info_sector one_line">
+                           <SelectInput name="status" value={data?.order.status} options={paymentStatus} label="Сонгох" isClearable={false} onChange={(val) => mutate({ status: val })} />
+                        </div>
                      </div>
                   </div>
                </WrapperBox>
@@ -339,6 +348,27 @@ const StyledOrderDetail = styled.div`
                .info_v2 {
                   line-height: 22px;
                }
+               .tugrug_symbol{
+                  color: ${(props) => props.theme.lightTextColor};
+                  margin-right:8px;
+                  font-weight: 400;
+               }
+            }
+            .info_parent_sub {
+               .label_v2{
+                  padding-left: 18px;
+               }
+            }
+            .info_parent_active {
+               font-size: ${(props) => props.theme.fs3};
+               .label_v2 {
+                  font-size: ${(props) => props.theme.fs3};
+                  color: ${(props) => props.theme.textColor};
+               }
+               .info_sector{
+                  color: ${(props) => props.theme.mainColor};
+                  font-weight: ${(props) => props.theme.fontBold};
+               }
             }
          }
       }
@@ -390,5 +420,19 @@ const columnDef = [
             </StyledPrice>
          )
       },
+   },
+   {
+      header: 'Код',
+      accessorKey: 'product_sku',
+      // cell: ({ row }) => {
+      //    return (
+      //       <StyledPrice>
+      //          {Array.from({ length: 5 })?.map((_, index) => {
+      //             if (!row.original?.[`variant_option_${index + 1}_value`]) return
+      //             return <TagActive key={index}>{row.original?.[`variant_option_${index + 1}_value`]}</TagActive>
+      //          })}
+      //       </StyledPrice>
+      //    )
+      // },
    },
 ]

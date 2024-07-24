@@ -161,7 +161,7 @@ const Variants = ({ setValue, variantData, product, setError }) => {
             </div>
          )}
          {/* {action.isOpen <DeleteContent modal={e=>setAction({isOpen:e})} handle={deleteAction} /> */}
-         <Dialog title="Бүтээгдэхүүний сонголт" open={action.isOpen} onCancel={(e) => setAction({ isOpen: e })} width={600}>
+         <Dialog title="Бүтээгдэхүүний сонголт" open={action.isOpen} hideOverlay={variantList?.length > 4} onCancel={(e) => setAction({ isOpen: e })} width={600}>
             {action.type === 'delete' ? (
                <DeleteContent modal={(e) => setAction({ isOpen: e })} handle={deleteAction} />
             ) : (
@@ -304,18 +304,22 @@ const VariantAction = ({ setProductVariant, variantList = [], product, refetch, 
                      autoComplete="off"
                      rules={{
                         required: 'Утга оруулна уу',
+                        // >
+                        // songoltoor ni key hiij baigaa bolohoor ingesen gej bodoj bn
                         maxLength: {
-                           value: 15,
-                           message: 'Үсэгний урт 15-аас ихгүй байх',
+                           value: 150,
+                           message: 'Үсэгний урт 150-аас ихгүй байх',
                         },
                         minLength: {
-                           value: 3,
+                           value: 2,
                            message: 'Үсэгний урт 3-аас багагүй байх',
                         },
-                        pattern: {
-                           value: /^[a-zA-Z0-9а-яА-ЯЁёҮүӨө -]+$/,
-                           message: 'Тэмдэгт ашиглах боломжгүй ( - боломжтой )',
-                        },
+                        // pattern: {
+                        //    value: /^[a-zA-Z0-9а-яА-ЯЁёҮүӨө -]+$/,
+                        //    message: 'Тэмдэгт ашиглах боломжгүй ( - боломжтой )',
+                        // },
+                        // validate:(data)
+                        validate: (value) => (value?.includes('#') && value?.includes('>') ? '#, > Тэмдэгт ашиглах боломжгүй' : null),
                      }}
                      sizes="lg"
                      onlyInp
