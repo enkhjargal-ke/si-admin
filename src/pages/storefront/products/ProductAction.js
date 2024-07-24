@@ -268,7 +268,6 @@ const ProductAction = () => {
                               tooltip="Үлдэгдэл дууссан байсан ч захиалга авах боломжтой болно"
                            />
                         </div>
-
                         {/* <ShowUnit price={product.price} /> */}
                      </div>
                   </WrapperBox>

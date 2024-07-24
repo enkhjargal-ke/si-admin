@@ -39,7 +39,7 @@ const Discount = (props) => {
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
    const navigate = useNavigate()
    const [search, setSearch] = useState('')
-   const [selected, setSelected] = useState({ isOpen: false, type: 'add', data: undefined });
+   const [selected, setSelected] = useState({ isOpen: false, type: 'add', data: undefined })
    const [checkExcelData, setCheckExcelData] = useState(null)
    const [download, setDownload] = useState(false)
    const [sort, setSort] = useState([initialSort])
@@ -49,7 +49,7 @@ const Discount = (props) => {
 
    const [current, setCurrent] = useState('LIVE')
    const [pagination, setPagination] = useState(defaultpag)
-   
+
    const { isLoading, data, refetch, isRefetching } = useQuery({
       queryKey: [qKey.discount, JSON.stringify([pagination.pageSize, pagination.pageIndex, current, sort, search])],
       queryFn: () =>
@@ -98,44 +98,46 @@ const Discount = (props) => {
    })
 
    const { mutate: checkExcelImport, isLoading: fileLoading } = useMutation({
-      mutationFn: (formData) => request({
-         mainUrl: window.urls.product,
-         url: 'discount/check-import',
-         body: formData,
-         method: 'POST',
-         headers: {
-            'Content-Type': 'multipart/form-data',
-         }
-      }),
+      mutationFn: (formData) =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'discount/check-import',
+            body: formData,
+            method: 'POST',
+            headers: {
+               'Content-Type': 'multipart/form-data',
+            },
+         }),
       onSuccess: (resdata) => {
-         if(resdata.length > 0){
+         if (resdata.length > 0) {
             setCheckExcelData(resdata)
-         }else{
+         } else {
             messageAlert('Хоосон excel файл эсвэл буруу template', 'warning')
          }
-      }
+      },
    })
 
    const { mutate: discountImport, isLoading: uploading } = useMutation({
-      mutationFn: (formData) => request({
-         mainUrl: window.urls.product,
-         url: 'discount/import',
-         body: formData,
-         method: 'POST',
-         headers: {
-            'Content-Type': 'multipart/form-data',
-         }
-      }),
+      mutationFn: (formData) =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'discount/import',
+            body: formData,
+            method: 'POST',
+            headers: {
+               'Content-Type': 'multipart/form-data',
+            },
+         }),
       onSuccess: () => {
          setSelected({ isOpen: false })
          setCheckExcelData(null)
          messageAlert('Амжилттай хямдрал үүслээ.')
-      }
+      },
    })
 
    const handleFileChange = (e) => {
       const file = e.target.files[0]
-      if(file){
+      if (file) {
          const formData = new FormData()
          formData.append('file', file)
          formData.append('webId', storeid)
@@ -163,13 +165,22 @@ const Discount = (props) => {
 
    useEffect(() => {
       if (checkExcelData && Array.isArray(checkExcelData)) {
-        const filteredData = checkExcelData.filter(item => item.error)
-        setHasErrors(filteredData.length > 0)
+         const filteredData = checkExcelData.filter((item) => item.error)
+         setHasErrors(filteredData.length > 0)
       }
-    }, [checkExcelData])
+   }, [checkExcelData])
+
+   // console.log(checkExcelData, '--------->checkExcelData')
+
    return (
       <>
-         <Header protectedKey={permissionKey.ecom_discount_create} headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} headAction={<Button onClick={() => setSelected({ isOpen: true, type: 'add' })}>Excel Import</Button>}/>
+         <Header
+            protectedKey={permissionKey.ecom_discount_create}
+            headerAsset={props?.headerAsset}
+            onClick={() => handle(true, 'add', {})}
+            title={props.name}
+            headAction={<Button onClick={() => setSelected({ isOpen: true, type: 'add' })}>Excel Import</Button>}
+         />
 
          <Tabs
             items={discountTypes}
@@ -205,49 +216,45 @@ const Discount = (props) => {
             />
          </Dialog>
 
-         <Dialog title="Excel файлаар хямдрал үүсгэх" width={1100} open={selected.isOpen} onCancel={() => {setSelected({ isOpen: false }), setCheckExcelData(null)}}>
+         <Dialog
+            title="Excel файлаар хямдрал үүсгэх"
+            width={1100}
+            open={selected.isOpen}
+            onCancel={() => {
+               setSelected({ isOpen: false }), setCheckExcelData(null)
+            }}
+         >
             <ExcelImportStyles>
-               {!checkExcelData ? 
-                  <div className='body'>
-                     <div className='parent'>
+               {!checkExcelData ? (
+                  <div className="body">
+                     <div className="parent">
                         <Label className="label_v2" title="Excel Template татах" />
-                        <Button
-                           loading={exportTemplate}
-                           fullradius
-                           icon={<RiFileExcel2Line />}
-                           onClick={() => setDownload(true)}
-                        >
+                        <Button loading={exportTemplate} fullradius icon={<RiFileExcel2Line />} onClick={() => setDownload(true)}>
                            Татах
                         </Button>
                      </div>
-                     <div className='line'></div>
-                     <div className='parent'>
+                     <div className="line"></div>
+                     <div className="parent">
                         <Label className="label_v2" title="Excel файлаа шалгах" />
                         <div className={`upload-button ${fileLoading && `btn_loading`}`}>
                            {fileLoading && <Loading />}
-                           <div className='file-input'>
-                              <input
-                                 type="file"
-                                 id="file-input"
-                                 className="file-input__input"
-                                 accept=".xlsx"
-                                 onChange={handleFileChange}
-                              />
+                           <div className="file-input">
+                              <input type="file" id="file-input" className="file-input__input" accept=".xlsx" onChange={handleFileChange} />
                               <label className="file-input__label" htmlFor="file-input">
-                              <span>Upload file</span></label>
+                                 <span>Upload file</span>
+                              </label>
                            </div>
                         </div>
                      </div>
                   </div>
-               : 
-              <div className='wrapper'>
-                  <Button disabled={hasErrors} onClick={() => discountImport(excelData)} loading={uploading} className="submit">Хямдрал оруулах</Button>
-                  <Table
-                     columns={discountColumnDef}
-                     data={checkExcelData.map((item) => (item))}
-                  />
-              </div>
-               }
+               ) : (
+                  <div className="wrapper">
+                     <Button disabled={hasErrors} onClick={() => discountImport(excelData)} loading={uploading} className="submit">
+                        Хямдрал оруулах
+                     </Button>
+                     <Table columns={discountColumnDef} data={checkExcelData} />
+                  </div>
+               )}
             </ExcelImportStyles>
          </Dialog>
       </>
@@ -256,101 +263,100 @@ const Discount = (props) => {
 
 export default Discount
 
-
 const ExcelImportStyles = styled.div`
-.body{
-   display: flex;
-   width: 100%;
-   gap: 15px;
-   .parent{
-      width: 50%;
+   .body {
+      display: flex;
+      width: 100%;
+      gap: 15px;
+      .parent {
+         width: 50%;
+         display: flex;
+         flex-direction: column;
+         justify-content: center;
+         align-items: center;
+         .upload-button {
+            display: flex;
+            border: 1px solid ${(props) => props.theme.borderColor};
+            border-radius: 50px;
+            background-color: ${(props) => props.theme.boxBackground};
+            align-items: center;
+            padding: 0px 14px;
+            gap: 10px;
+            &:hover {
+               opacity: 0.8;
+               background-color: ${(props) => props.theme.bgHover};
+            }
+            .file-input {
+               .file-input__input {
+                  width: 0.1px;
+                  height: 0.1px;
+                  opacity: 0;
+                  overflow: hidden;
+                  position: absolute;
+                  z-index: -1;
+               }
+               .file-input__label {
+                  cursor: pointer;
+                  display: inline-flex;
+                  align-items: center;
+                  color: ${(props) => props.theme.mainColor};
+                  height: 34px;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  max-width: 100%;
+               }
+            }
+            svg {
+               fill: ${(props) => props.theme.mainColor};
+               color: ${(props) => props.theme.mainColor};
+               width: 15px;
+               height: 15px;
+               font-size: 18px;
+            }
+            &.btn_loading {
+               opacity: 0.6;
+               cursor: not-allowed !important;
+               svg {
+                  font-size: 16px;
+                  animation: rotate 0.7s linear infinite;
+               }
+               &:hover {
+                  opacity: 0.6;
+               }
+            }
+            @keyframes rotate {
+               from {
+                  transform: rotate(0deg);
+               }
+               to {
+                  transform: rotate(360deg);
+               }
+            }
+         }
+      }
+      .line {
+         height: 60px;
+         width: 1px;
+         background: ${(props) => props.theme.borderColor};
+      }
+   }
+   .wrapper {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      .upload-button{
-         display: flex;
-         border: 1px solid ${(props) => props.theme.borderColor};
-         border-radius: 50px;
-         background-color: ${(props) => props.theme.boxBackground};
-         align-items: center;
-         padding: 0px 14px;
-         gap: 10px;
-         &:hover {
-            opacity: 0.8;
-            background-color: ${(props) => props.theme.bgHover};
-         }
-         .file-input{
-            .file-input__input {
-               width: 0.1px;
-               height: 0.1px;
-               opacity: 0;
-               overflow: hidden;
-               position: absolute;
-               z-index: -1;
-            }
-            .file-input__label {
-               cursor: pointer;
-               display: inline-flex;
-               align-items: center;
-               color: ${(props) => props.theme.mainColor};
-               height: 34px;
-               text-overflow: ellipsis;
-               white-space: nowrap;
-               overflow: hidden;
-               max-width: 100%;
-            }
-         }
-         svg {
-            fill: ${(props) => props.theme.mainColor};
-            color: ${(props) => props.theme.mainColor};
-            width: 15px;
-            height: 15px;
-            font-size: 18px;
-         }
-         &.btn_loading {
-            opacity: 0.6;
-            cursor: not-allowed !important;
-            svg {
-               font-size: 16px;
-               animation: rotate 0.7s linear infinite;
-            }
-            &:hover {
-               opacity: 0.6;
-            }
-         }
-         @keyframes rotate{
-            from {
-               transform: rotate(0deg);
-            }
-            to {
-               transform: rotate(360deg);
-            }
-         }
+      position: relative;
+      padding-bottom: 60px;
+      & > div {
+         width: 100%;
+      }
+      .submit {
+         position: absolute !important;
+         right: 0;
+         bottom: 0;
       }
    }
-   .line{
-      height: 60px;
-      width: 1px;
-      background: ${(props) => props.theme.borderColor};
-   }
-}
-.wrapper{
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-   position: relative;
-   padding-bottom: 60px;
-   & > div{
-      width: 100%;
-   }
-   .submit{
-      position: absolute !important;
-      right: 0;
-      bottom: 0;
-   }
-}
 `
 
 const columnDef = [
@@ -402,7 +408,7 @@ const columnDef = [
 const discountColumnDef = [
    {
       header: 'Бүтээгдэхүүний нэр',
-      accessorKey: 'product_found',
+      accessorKey: 'product_found.name',
       cell: ({ row }) => {
          return <span>{row.original.product_found.name}</span>
       },
@@ -445,7 +451,7 @@ const discountColumnDef = [
    },
    {
       header: 'Хөнгөлөлтийн дараах үнэ',
-      accessorKey: 'product_found-->newSellingPrice',
+      accessorKey: 'product_found.newSellingPrice',
       cell: ({ row }) => {
          return (
             <StyledPrice>
@@ -458,8 +464,7 @@ const discountColumnDef = [
       header: 'Алдаатай эсэх',
       accessorKey: 'error',
       cell: ({ row }) => {
-         if(row.original.error)
-            return <TagActive danger>{row.original.error}</TagActive>
+         if (row.original.error) return <TagActive danger>{row.original.error}</TagActive>
       },
    },
 ]

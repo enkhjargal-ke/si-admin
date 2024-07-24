@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import MediaInp from 'pages/storefront/content/components/MediaInp'
 import styled, { keyframes } from 'styled-components'
 
-const ImagesAction = ({ state, setValue, onChange, errors }) => {
+const ImagesAction = ({ state, setValue, onChange, errors, onlyImages }) => {
    const mainRef = useRef()
    const [active, setActive] = useState({ id: null, url: '' })
 
@@ -46,17 +46,19 @@ const ImagesAction = ({ state, setValue, onChange, errors }) => {
 
    return (
       <StyledImages className="wrappers">
-         <div className="main_image" ref={mainRef}>
-            <MediaInp
-               width="100%"
-               onChange={(name, value) => onChange(name, value?.url)}
-               value={{ url: state.image }}
-               register={{ name: 'image' }}
-               // label="Үндсэн зураг"
-               aspectRatio="1 / 1"
-               errors={errors?.image}
-            />
-         </div>
+         {!onlyImages && (
+            <div className="main_image" ref={mainRef}>
+               <MediaInp
+                  width="100%"
+                  onChange={(name, value) => onChange(name, value?.url)}
+                  value={{ url: state.image }}
+                  register={{ name: 'image' }}
+                  // label="Үндсэн зураг"
+                  aspectRatio="1 / 1"
+                  errors={errors?.image}
+               />
+            </div>
+         )}
 
          {state?.images?.map((item, ind) => {
             return (
@@ -86,7 +88,7 @@ const ImagesAction = ({ state, setValue, onChange, errors }) => {
                            if (!data) {
                               onChange(
                                  'images',
-                                 state?.images.filter((el) => el !== value)
+                                 state?.images?.filter((el) => el !== value)
                               )
                               return
                            }
