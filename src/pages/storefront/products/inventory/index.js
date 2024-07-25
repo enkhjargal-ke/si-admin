@@ -136,7 +136,6 @@ const Inventory = (props) => {
     }, [checkExcelData])
 
    //  console.log(checkExcelData, "------>checkExcelData")
-
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    
    return (

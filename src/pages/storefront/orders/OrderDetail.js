@@ -172,6 +172,14 @@ const OrderDetail = () => {
                            <TagActive isActive={data?.order?.is_paid}>{data?.order?.is_paid ? `Тийм` : `Үгүй`}</TagActive>{' '}
                         </div>
                      </div>
+                     
+                     <div className="info_parent">
+                        <Label className="label_v2" title="VIP картын дугаар:" />
+                        <div className="info_sector one_line">
+                           <div className="info_sector one_line">{data?.order?.membership_card_id}</div>
+                        </div>
+                     </div>
+
                   </div>
                </WrapperBox>
 
