@@ -109,10 +109,14 @@ const StyledSelect = styled(WithForward)`
       border-color: ${(props) => (props.danger ? props.theme.dangerColor : props.theme.borderColor)};
       border-radius: ${(props) => props.theme.halfBorderRadius};
       // min-height: 36px;
+      height: max-content !important;
       width: ${(props) => props.width ?? `100%`};
       &:hover {
          border-color: ${(props) => (props.danger ? props.theme.dangerColor : props.theme.borderColor)};
          background-color: ${(props) => (props.isMulti ? `inheret` : props.theme.lightMainColor)};
+      }
+      .custom_select__value-container--is-multi {
+         height: max-content;
       }
       .custom_select__input-container {
          color: ${(props) => props.theme.textColor};
