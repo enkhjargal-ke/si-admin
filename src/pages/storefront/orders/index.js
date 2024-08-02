@@ -470,11 +470,14 @@ const StyledFilter = styled.div`
 export const columnDef = [
    {
       header: 'Төлөх дүн',
-      accessorKey: 'pmnt_items_total',
-      cell: ({ getValue }) => {
+      // accessorKey: 'pmnt_items_total',
+      accessorKey: 'pmnt_full_amount',
+      cell: ({ getValue, row }) => {
+         // console.log(row.original, 'row-->')
+
          return (
             <StyledPrice>
-               <span className="price">₮</span> {CommaPrice(getValue())}
+               <span className="price">₮</span> {CommaPrice(getValue()??row?.original?.pmnt_total)}
             </StyledPrice>
          )
       },

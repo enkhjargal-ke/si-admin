@@ -2,7 +2,7 @@ import React from 'react'
 // import { qKey } from "utils/config/queryKeys";
 import { permissionKey } from 'components/PermissionWrapper'
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
-import { Media, Settings,  Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow } from 'components/svgs/menu'
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow } from 'components/svgs/menu' // Monitoring
 // const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
@@ -89,7 +89,7 @@ export default [
    //    icon: Monitoring,
    //    subMenu: [
    //       { name: 'Хянах самбар', path: '', Component: DashboardComp },
-   //       { name: 'Коллекц', path: 'hehe', Component: Collections },
+   //       // { name: 'Коллекц', path: 'hehe', Component: Collections },
    //    ],
    // },
    {
@@ -108,6 +108,22 @@ export default [
          { name: 'Хөнгөлөлт', path: 'discount', Component: Discount },
          { name: '#', path: 'discount/:discountId', Component: DiscountAction },
       ],
+   },
+   {
+      name: 'Захиалга',
+      path: 'order',
+      icon: Shipping,
+      Component: Order,
+      protectedKey: permissionKey.order_read,
+      depth: { name: '#', path: ':typeid', Component: OrderDetail },
+      //  subHide:true,
+      // subMenu: [
+      //    { name: 'Захиалгын жагсаалт', path: '', Component: Order },
+      //    { name: '#', path: ':typeid', Component: OrderDetail },
+      //    // { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
+      //    // { name: '#', path: 'status/:statuskey', Component: StatusAction },
+      //    // { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
+      // ],
    },
    {
       name: 'Цаг захиалга',
@@ -146,22 +162,6 @@ export default [
       ],
    },
 
-   {
-      name: 'Захиалга',
-      path: 'order',
-      icon: Shipping,
-      Component: Order,
-      protectedKey: permissionKey.order_read,
-      depth: { name: '#', path: ':typeid', Component: OrderDetail },
-      //  subHide:true,
-      // subMenu: [
-      //    { name: 'Захиалгын жагсаалт', path: '', Component: Order },
-      //    { name: '#', path: ':typeid', Component: OrderDetail },
-      //    // { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
-      //    // { name: '#', path: 'status/:statuskey', Component: StatusAction },
-      //    // { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
-      // ],
-   },
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
    { name: 'Форм удирдах', path: 'form/*', icon: Form, Component: FormRoutes },
    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },

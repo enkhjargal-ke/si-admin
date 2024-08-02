@@ -16,7 +16,6 @@ const socket = io(process.env.REACT_APP_URL_SOCKET_ORDER, {
       webid: getWebId(),
       authorization: getJwt(),
    },
-
    // autoConnect: false,
    reconnectionAttempts: 3,
    reconnectionDelay: 3000,

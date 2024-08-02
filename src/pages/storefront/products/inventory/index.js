@@ -135,6 +135,7 @@ const Inventory = (props) => {
       }
     }, [checkExcelData])
 
+   //  console.log(checkExcelData, "------>checkExcelData")
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    
    return (
@@ -224,7 +225,7 @@ const Inventory = (props) => {
                   <Button disabled={hasErrors} onClick={() => discountImport(excelData)} loading={uploading} className="submit">Үлдэгдэл оруулах</Button>
                   <Table
                      columns={inventoryRef}
-                     data={checkExcelData.map((item) => (item))}
+                     data={checkExcelData}
                   />
               </div>
                }
@@ -358,14 +359,14 @@ const ExcelImportStyles = styled.div`
 const inventoryRef = [
    {
       header: 'Бүтээгдэхүүний нэр',
-      accessorKey: 'product',
-      cell: ({ row }) => {
-         return <span>{row.original.product?.name}</span>
+      accessorKey: 'product.name',
+      cell: ({ getValue }) => {
+         return <span>{getValue()}</span>
       },
    },
    {
       header: 'Бүтээгдэхүүний сонголт',
-      accessorKey: 'product',
+      accessorKey: 'variant.options',
       cell: ({ row }) => {
          if(row.original.variant){
             const firstKey = Object.keys(row.original.variant.options)[0]
@@ -383,9 +384,9 @@ const inventoryRef = [
    },
    {
       header: 'Үлдэгдэл',
-      accessorKey: 'inventory',
-      cell: ({ row }) => {
-         return <span>{row.original.variant?.new_stock ?? row.original.product?.new_stock}</span>
+      accessorKey: 'variant.new_stock',
+      cell: ({ row, getValue }) => {
+         return <span>{getValue() ?? row.original.product?.new_stock}</span>
       },
    },
    {
