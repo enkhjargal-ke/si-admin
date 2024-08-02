@@ -62,6 +62,10 @@ const MyCalendar = () => {
          request({
             mainUrl: window.urls.order,
             url: `${qKey.reservation}-item`,
+            searchParams: {
+               page: 1,
+               size: 1000,
+            },
          }),
       onSuccess: (resdata) => {
          let data = []
