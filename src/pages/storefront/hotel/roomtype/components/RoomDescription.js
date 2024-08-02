@@ -33,6 +33,7 @@ const RoomDescription = () => {
          request({
             mainUrl: window.urls.product,
             url: qKey.reservationRoom,
+            fullResponse: true,
             method: 'get',
             searchParams: {
                page: pagination?.pageIndex + 1,
@@ -40,8 +41,10 @@ const RoomDescription = () => {
                typeId: roomTypeId,
             },
          }),
-      onError: () => {
-         // navigate(`/webspaces/${storeid}/hotel/roomtype`)
+      onSuccess: (resdata) => {
+         if (resdata) {
+            setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
+         }
       },
    })
 
@@ -117,7 +120,7 @@ const RoomDescription = () => {
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
-            data={data?.map((item) => ({ id: item._id, ...item?._source }))}
+            data={data?.data?.map((item) => ({ id: item._id, ...item?._source }))}
             columns={columnDef}
          />
          <Dialog title={`Өрөө ${selected.type !== 'delete' ? 'үүсгэх' : 'устгах'}`} width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>

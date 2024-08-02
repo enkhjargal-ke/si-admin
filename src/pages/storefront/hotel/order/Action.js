@@ -190,9 +190,9 @@ const StyledAction = styled.form`
    }
 `
 export const statusTranslate = {
-   payment_pending: 'Хүлээгдэж буй',
-   success: 'Амжилттай',
-   canceled: 'Цуцлагдсан',
-   checked_in: 'Хүлээж авсан',
-   checked_out: 'Дууссан',
+   payment_pending: 'Payment Pending',
+   success: 'Success',
+   canceled: 'Canceled',
+   checked_in: 'Checked In',
+   checked_out: 'Checked out',
 }
