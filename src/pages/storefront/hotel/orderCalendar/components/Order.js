@@ -9,29 +9,29 @@ const Order = ({ selected }) => {
    return (
       <StyledC>
          <div className="top">
-            <div className="name">{data?.reservation?.user_name}</div>
-            <div className="status">{statusTranslate[data?.reservation?.status] ?? data?.reservation?.status}</div>
+            <div className="name">{data?.reservation_id?.user_name}</div>
+            <div className="status">{statusTranslate[data?.reservation_id?.status] ?? data?.reservation_id?.status}</div>
             <div className="box">
                <div className="label">Захиалгын дугаар :</div>
                <div className="value">{data?.order_number}</div>
             </div>
             <div className="box">
                <div className="label">Төлбөрийн төлөв :</div>
-               <TagActive isActive={true}>{data?.reservation?.is_paid ?? '-'}</TagActive>
+               <TagActive isActive={true}>{data?.reservation_id?.is_paid ?? '-'}</TagActive>
             </div>
             <div className="box">
                <div className="label">Утасны дугаар :</div>
-               <div className="value">{data?.reservation?.user_phone}</div>
+               <div className="value">{data?.reservation_id?.user_phone}</div>
             </div>
             <div className="box">
                <div className="label">Суваг :</div>
-               <div className="value">{data?.reservation?.pmnt_method}</div>
+               <div className="value">{data?.reservation_id?.pmnt_method}</div>
             </div>
             <div className="box">
                <div className="label">Нийт үнэ :</div>
                <div className="value">₮{CommaPrice(data?.pmnt_total)}</div>
             </div>
-            {/* {data?.item ? <OrderBox item={data?.item} /> : data?.reservation_items?.map((item, index) => )} */}
+            {/* {data?.item ? <OrderBox item={data?.item} /> : data?.reservation_id_items?.map((item, index) => )} */}
             <OrderBox item={data} />
          </div>
          <div className="border"></div>

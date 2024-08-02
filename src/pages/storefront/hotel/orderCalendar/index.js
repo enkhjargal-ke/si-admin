@@ -57,22 +57,22 @@ const MyCalendar = () => {
    })
 
    const { refetch: refetchOrders } = useQuery({
-      queryKey: [`${qKey.reservation}-item`],
+      queryKey: [`${qKey.reservation}-item`, checkIn, checkOut],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: `${qKey.reservation}-item`,
             searchParams: {
-               page: 1,
-               size: 1000,
+               start: moment(checkIn).format('YYYY-MM-DD'),
+               end: moment(checkOut).format('YYYY-MM-DD'),
             },
          }),
       onSuccess: (resdata) => {
          let data = []
-         resdata.forEach((order) => {
+         resdata?.data?.forEach((order) => {
             data.push({
                order,
-               title: order?.reservation?.user_name,
+               title: order?.reservation_id?.user_name,
                start: moment(order?.checkin_date).format(),
                end: moment(order?.checkout_date).subtract(1, 'days').format(),
                resourceId: order?.room_id,
