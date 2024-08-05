@@ -5,7 +5,7 @@ import Header from 'components/layouts/Header'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import messageAlert from 'utils/MessageAlert'
-import { CommaToPrice } from 'utils/CellRenders'
+import { CommaToPrice, CommaPrice } from 'utils/CellRenders'
 import Brands from './container/Brands'
 import { slugify, SlugOnContent } from 'utils/Slugify'
 import Sticky from 'components/custom/utils/Sticky'
@@ -45,17 +45,14 @@ const initial = {
    variants: [],
    stock: 0,
    canSupply: false,
-
    categoryId: '',
    brandId: '',
    properties: {},
    description: '', // required - iig avah
    taglist: [], // required - iig avah
-
    metaTitle: '',
    metaDescription: '',
    metaImage: '',
-
    slug: '',
    suggestedProducts: [],
 }
@@ -64,7 +61,6 @@ const ProductAction = () => {
    const { typeid } = useParams() //storeid
    const isUpdate = typeid !== 'new'
    const navigate = useNavigate()
-
    const {
       setValue,
       watch,
@@ -120,6 +116,7 @@ const ProductAction = () => {
          setError('image', { message: 'Үндсэн зурагаа оруулна уу' })
          return
       }
+
       if (data.hasVariants) {
          if (data.variants?.length === 0 || !data.variants) {
             messageAlert('Бүтээгдэхүүн сонголттой гэсэн сонголт хийсэн байна. Сонголтоо оруулна уу', 'error')
@@ -133,7 +130,6 @@ const ProductAction = () => {
          return
       }
       // delete data.variants;
-
       mutate({ ...data, price: CommaToPrice(data.price) })
    }
 
@@ -309,7 +305,17 @@ const ProductAction = () => {
                </div>
 
                <div className="right_sector">
+                  {(product.discountPerc > 0 || product.discountAmnt > 0) && (
+                     <WrapperBox padding="25px">
+                        <div className="discount_info">
+                           Хямдрал: <span className="count">{product.discountPerc > 0 ? `${product.discountPerc} %` : `${CommaPrice(product.discountAmnt)} ₮`} </span>
+                        </div>
+                     </WrapperBox>
+                  )}
+
                   <WrapperBox padding="25px">
+                     {/* <div className='discount_info'>Хямдрал: <span className='count'>20,000</span></div> */}
+
                      <TextInput control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
 
                      <Switch
@@ -389,7 +395,16 @@ const StyledAction = styled.form`
          display: flex;
          flex-direction: column;
          gap: 25px;
-
+         .discount_info {
+            display: flex;
+            justify-content: space-between;
+            // margin-bottom:12px;
+            font-size: ${(props) => props.theme.fs2};
+            .count {
+               font-size: ${(props) => props.theme.fs3};
+               font-weight: ${(props) => props.theme.fontBold};
+            }
+         }
          .wrappers {
             padding: 25px;
             display: flex;

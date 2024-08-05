@@ -143,6 +143,9 @@ const AppWrapperStyle = styled.div`
             height: 100%;
             overflow-y: auto;
             overflow-x: hidden;
+            // @media max-width(760px){
+            //    overflow-x: auto;
+            // }
             #section2 {
                scroll-margin-top: 150px;
             }

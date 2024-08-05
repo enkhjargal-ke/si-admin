@@ -20,7 +20,6 @@ import ContentImage from 'components/ImageContent'
 import { RiArrowRightSLine } from 'react-icons/ri'
 import { permissionKey } from 'components/PermissionWrapper'
 import { IoMdCloseCircle } from 'react-icons/io'
-
 // import {
 //    SelectCategory,
 //    // AdditionalInfo,
@@ -45,7 +44,6 @@ export const prodFetchBody = {
 }
 
 // const formatter = Intl.DateTimeFormat('mn')
-
 const Products = (props) => {
    const [sort, setSort] = useState([initialSort])
    const [filters, setFilters] = useCustomSearchParams()
@@ -54,16 +52,16 @@ const Products = (props) => {
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch] = useState('')
-   const excludedKeys = ["pageIndex", "pageSize"]
+   const excludedKeys = ['pageIndex', 'pageSize']
 
    useEffect(() => {
-      setFilters({...filters, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
+      setFilters({ ...filters, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
    }, [pagination])
 
    useEffect(() => {
-      if(filters.pageIndex && filters.pageSize){
+      if (filters.pageIndex && filters.pageSize) {
          setPagination({ ...pagination, pageIndex: parseInt(filters.pageIndex), pageSize: parseInt(filters.pageSize) })
-         if(filters.search){
+         if (filters.search) {
             setSearch(filters.search)
          }
       }
@@ -85,9 +83,8 @@ const Products = (props) => {
                size: pagination?.pageSize,
                page: pagination?.pageIndex + 1,
                search: search,
-               ...(filters?.category ? {category: filters.category} : {}),
-               ...(filters?.brand ? {brand: filters.brand} : {}),
-
+               ...(filters?.category ? { category: filters.category } : {}),
+               ...(filters?.brand ? { brand: filters.brand } : {}),
                ...convertSort(sort),
             },
          }),
@@ -150,33 +147,30 @@ const Products = (props) => {
 
    const renderFilters = () => {
       return Object.keys(filters)
-          .filter(key => !excludedKeys.includes(key)) // Exclude pageIndex and pageSize
-          .map((item, index) => {
-              return (
-                  <div className="filtered_button" key={index}>
-                      {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
-                      <IoMdCloseCircle
-                          onClick={() => {
-                              delete filters[item];
-                              setFilters({ ...filters }); // Update the filters state
-                          }}
-                          className="custom_icon"
-                      />
-                  </div>
-              );
-          });
-  };
+         .filter((key) => !excludedKeys.includes(key)) // Exclude pageIndex and pageSize
+         .map((item, index) => {
+            return (
+               <div className="filtered_button" key={index}>
+                  {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
+                  <IoMdCloseCircle
+                     onClick={() => {
+                        delete filters[item]
+                        setFilters({ ...filters }) // Update the filters state
+                     }}
+                     className="custom_icon"
+                  />
+               </div>
+            )
+         })
+   }
 
-  const searchValue = (value) => {
+   const searchValue = (value) => {
       setSearch(value)
-      if(value){
+      if (value) {
          setPagination((prev) => ({ ...prev, pageIndex: 0 }))
-         setFilters({...filters, search: value})
+         setFilters({ ...filters, search: value })
       }
    }
-  
-
-   // Dialog
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
@@ -192,13 +186,11 @@ const Products = (props) => {
                headAction={
                   <StyledAction>
                      {renderFilters()}
-
                      {Object.keys(filters)?.length > 2 && (
                         <div onClick={() => setFilters({})} className="filtered_button v2">
                            <IoMdCloseCircle /> Цэвэрлэх
                         </div>
                      )}
-
                      <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
                         Шүүх
                      </Button>
@@ -227,7 +219,7 @@ const Products = (props) => {
             />
          </Dialog>
          <Dialog drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
-            <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']}/>
+            <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']} />
          </Dialog>
       </>
    )
