@@ -305,7 +305,6 @@ const Container = styled.div`
          display: flex;
          flex-direction: column;
          gap: 18px;
-
          .info_item {
             display: flex;
             align-items: center;

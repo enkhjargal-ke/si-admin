@@ -406,7 +406,7 @@ const PopoverContentStyle = styled.div`
          font-weight: 500;
          padding: 0px 20px;
          padding-right: 50px;
-         user-select: none;
+         // user-select: none;
       }
       &:hover {
          background-color: ${(props) => props.theme.bgHover};
@@ -531,7 +531,7 @@ const Container = styled.div`
          z-index: 1;
       }
       table {
-         user-select: none;
+         // user-select: none;
          border-collapse: collapse;
          // table-layout:auto;
          table-layout: fixed;

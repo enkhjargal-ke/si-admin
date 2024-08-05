@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { getWeb, getWebList } from 'pages/general/components/useQueryFn'
+import { getWeb } from 'pages/general/components/useQueryFn'
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md'
 // import { Star } from 'components/svgs/menu';
 import { useAuth, useTheme, useWarning, useOrderNotify } from 'utils/hooks/useZustand'
 import SubMenu from './SubMenu'
 // import useSearchParams from 'utils/hooks/CustomSearchParams';
-import { MdKeyboardArrowDown } from 'react-icons/md'
-import WebList from './components/WebList'
+// import { MdKeyboardArrowDown } from 'react-icons/md'
+// import WebList from './components/WebList'
 import { Skeleton, Popover, TooltipWithTrigger } from 'components/custom'
 import UserPopUp from './components/UserPopup'
 import NameLetter from './components/NameLetter'
@@ -18,6 +18,8 @@ import OrderStatus from 'components/OrderStatus'
 import PermissionWrapper from 'components/PermissionWrapper'
 import { CheckPermission } from 'utils/hooks/useQueries'
 import { permissionKey } from 'components/PermissionWrapper'
+
+// getWebList
 
 const subHeight = 45
 const heightAddition = 32
@@ -42,7 +44,7 @@ const LeftMenu = ({ menuData }) => {
    const { user } = useAuth()
    const { storeid } = useParams()
    const { data: webData, isLoading } = getWeb({ storeid })
-   const { data: webs = [] } = getWebList()
+   // const { data: webs = [] } = getWebList()
    const { isAccess } = CheckPermission({ accessKey: permissionKey.order_read })
 
    useEffect(() => {
@@ -63,14 +65,16 @@ const LeftMenu = ({ menuData }) => {
                <div className="logo_parent" onClick={() => navigate('/')}>
                   <img src="/img/siro.svg" />
                </div>
-               {menuOpen && (
+
+               <div className='webselect'>{isLoading ? <Skeleton width="80px" height="18px" /> : webData?.name}</div>
+               {/* {menuOpen && (
                   <Popover align="start" side="right" sideOffset={10} content={<WebList navigate={navigate} data={webs} selected={webData} />}>
                      <div className="webselect">
                         {isLoading ? <Skeleton width="80px" height="18px" /> : webData?.name}
                         <MdKeyboardArrowDown />
                      </div>
                   </Popover>
-               )}
+               )} */}
             </div>
 
             <div className="menu_sector">

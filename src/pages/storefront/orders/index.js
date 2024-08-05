@@ -45,15 +45,16 @@ const OrderIndex = (props) => {
    }
 
    useEffect(() => {
-      if (!search?.['dt_created_at:btwn[0]'] && !search?.['dt_created_at:btwn[1]']) {
+      if (!search?.['dt_created_at:btwn[0]'] && !search?.['dt_created_at:btwn[1]'] && !search.status) {
          const currentDate = new Date()
          const pastDate = subDays(currentDate, 4)
          setSearch({
             ['dt_created_at:btwn[1]']: formatDateToCustomISO(endOfDay(currentDate))?.replace(' undefined', ''),
             ['dt_created_at:btwn[0]']: formatDateToCustomISO(startOfDay(pastDate))?.replace(' undefined', ''),
+            ['status']: 'payment_success',
          })
       }
-   }, [])
+   }, [search.status])
 
    const { data: StatusData = [], isLoading: statusLoading } = useQuery({
       queryKey: [qKey.orderstatus],
