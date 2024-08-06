@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { TextInput, Button, Switch, Dialog, Skeleton } from 'components/custom'
-import { slugify, SlugOnContent } from 'utils/Slugify'
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify'
 import { useForm, Controller } from 'react-hook-form'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import request, { useReFetch } from 'utils/request'
 import styled from 'styled-components'
+import SetErrorToInput from 'utils/setErroToInput'
 import MediaInp from 'pages/storefront/content/components/MediaInp'
 import { IoIosAdd } from 'react-icons/io'
 import { CiTrash } from 'react-icons/ci'
@@ -14,7 +15,7 @@ import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initial = { name: '', image: '', icon: '', slug: '', description:'', published: true }
+const initial = { name: '', image: '', icon: '', slug: '', description: '', published: true }
 const CategoryAction = ({ setSelect, select }) => {
    // const fromRef = useRef();
    const [headNav, setHeadNav] = useState({ paths: [], parentId: '0' })
@@ -26,6 +27,7 @@ const CategoryAction = ({ setSelect, select }) => {
       control,
       reset,
       watch,
+      setError,
       setValue,
       formState: { isDirty },
    } = useForm({ mode: 'onChange', defaultValues: initial })
@@ -61,6 +63,7 @@ const CategoryAction = ({ setSelect, select }) => {
             body: isUpdate ? body : { ...body, parentId: headNav?.parentId },
             successAlert: true,
          }),
+      onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
          useReFetch(`${qKey.category}/search`)
          setConfirm(false)
@@ -111,9 +114,10 @@ const CategoryAction = ({ setSelect, select }) => {
                         name="name"
                         control={control}
                         onChange={(value) => {
-                           if (!isUpdate) {
-                              setValue('slug', slugify(value))
-                           }
+                           setValue('slug', slugify(value))
+                           // if (!isUpdate) {
+                           //    setValue('slug', slugify(value))
+                           // }
                         }}
                         rules={{ required: 'Ангилалын нэр ээ оруулна уу' }}
                         placeholder="Ангилалын нэр..."
@@ -132,8 +136,8 @@ const CategoryAction = ({ setSelect, select }) => {
                   <TextInput
                      control={control}
                      name="slug"
-                     disabled={isUpdate}
-                     rules={{ required: 'Slug - оруулна уу' }}
+                     // disabled={isUpdate}
+                     rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
                      label="Холбоос (slug):"
                      placeholder="Slug"
                      tooltipStyle="max-width:100%; padding:5px;"

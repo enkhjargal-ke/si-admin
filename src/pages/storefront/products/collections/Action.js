@@ -5,6 +5,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { TextInput, Button, Switch, Dialog, Checkbox, Select } from 'components/custom'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import request, { useReFetch } from 'utils/request'
+import SetErrorToInput from 'utils/setErroToInput'
 import { qKey } from 'utils/config/queryKeys'
 import styled from 'styled-components'
 import ImagesAction from '../container/ImagesAction'
@@ -22,7 +23,7 @@ import RouteHeader from 'components/RouteHeader'
 import { GoArrowLeft } from 'react-icons/go'
 import SelectProduct from '../component/SelectProduct'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
-import { slugify, SlugOnContent } from 'utils/Slugify'
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify'
 
 const method = Object.freeze({
    manual: 'manual',
@@ -100,7 +101,7 @@ const Action = () => {
    const { collectid, storeid } = useParams()
    const isNew = collectid === 'new'
    const [confirm, setConfirm] = useState(false)
-   const { handleSubmit, control, reset, setValue, watch } = useForm({ defaultValues: initial })
+   const { handleSubmit, control, reset, setValue, watch, setError } = useForm({ defaultValues: initial })
    const collection = watch()
 
    const { isFetching } = useQuery({
@@ -126,6 +127,7 @@ const Action = () => {
             body: body.data ?? {},
             successAlert: true,
          }),
+      onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
          useReFetch(`${qKey.collection}/search`)
          navigate(`/webspaces/${storeid}/products/collections`)
@@ -182,26 +184,24 @@ const Action = () => {
             <div className="parent">
                <WrapperBox padding="30px 50px">
                   <div className="row">
-                     <TextInput 
-                        name="name" 
-                        label="Коллекцийн нэр" 
-                        control={control} 
-                        rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }} 
-                        placeholder="Коллекцийн нэр..." 
+                     <TextInput
+                        name="name"
+                        label="Коллекцийн нэр"
+                        control={control}
+                        rules={{ required: 'Коллекцийн нэр ээ оруулна уу' }}
+                        placeholder="Коллекцийн нэр..."
                         onChange={(value) => {
-                           if (!isNew) {
-                              setValue('slug', slugify(value))
-                           }
+                           setValue('slug', slugify(value))
                         }}
                      />
-                     <TextInput 
-                        name="slug" 
-                        label="Slug" 
-                        control={control} 
-                        rules={{ required: 'Slug - оруулна уу' }} 
-                        placeholder="Slug" 
+                     <TextInput
+                        name="slug"
+                        label="Slug"
+                        control={control}
+                        rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
+                        placeholder="Slug"
                         tooltipStyle="max-width:100%; padding:0px; overflow:hidden;"
-                        tooltip={<SlugOnContent route="product" slug={collection.slug} />}
+                        tooltip={<SlugOnContent route="collect" slug={collection.slug} />}
                      />
                      <Controller
                         name="isPublished"
@@ -382,8 +382,9 @@ const StyledCollectAction = styled.form`
       gap: ${(props) => props.theme.cardsGap}px;
       .row {
          display: grid;
-         grid-template-columns: 1fr 1fr;
-         gap: 25px;
+         grid-template-columns: 1fr 1fr auto;
+         column-gap: 30px;
+         margin-bottom: 0px;
       }
    }
    .select_type {

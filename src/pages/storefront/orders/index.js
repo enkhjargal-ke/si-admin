@@ -478,7 +478,7 @@ export const columnDef = [
 
          return (
             <StyledPrice>
-               <span className="price">₮</span> {CommaPrice(getValue()??row?.original?.pmnt_total)}
+               <span className="price">₮</span> {CommaPrice(getValue() ?? row?.original?.pmnt_total)}
             </StyledPrice>
          )
       },
