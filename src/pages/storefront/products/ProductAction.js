@@ -5,9 +5,10 @@ import Header from 'components/layouts/Header'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import messageAlert from 'utils/MessageAlert'
+import SetErrorToInput from 'utils/setErroToInput'
 import { CommaToPrice, CommaPrice } from 'utils/CellRenders'
 import Brands from './container/Brands'
-import { slugify, SlugOnContent } from 'utils/Slugify'
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify'
 import Sticky from 'components/custom/utils/Sticky'
 import { TfiCheck } from 'react-icons/tfi'
 import {
@@ -91,6 +92,7 @@ const ProductAction = () => {
             method: body?.method === 'delete' ? body?.method : isUpdate ? 'put' : 'post',
             url: `product${isUpdate ? `/${typeid}` : ``}`,
          }),
+      onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
          navigate(-1)
          messageAlert('Хүсэлт амжилттай')
@@ -189,9 +191,11 @@ const ProductAction = () => {
                               control={control}
                               onChange={(value) => {
                                  // setValue('metaTitle', value);
-                                 if (!isUpdate) {
-                                    setValue('slug', slugify(value))
-                                 }
+                                 setValue('slug', slugify(value))
+                                 clearErrors('slug')
+                                 // if (!isUpdate) {
+                                 //    setValue('slug', slugify(value))
+                                 // }
                               }}
                               name="name"
                               rules={{ required: 'Бүтээгдэхүүний нэр' }}
@@ -201,9 +205,10 @@ const ProductAction = () => {
 
                            <TextInput
                               control={control}
-                              disabled={isUpdate}
+                              // disabled={isUpdate}
                               name="slug"
-                              rules={{ required: 'Slug - оруулна уу' }}
+                              // rules={{ required: 'Slug - оруулна уу' }}
+                              rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
                               label="Slug"
                               placeholder="Slug"
                               tooltipStyle="max-width:100%; padding:0px; overflow:hidden;"

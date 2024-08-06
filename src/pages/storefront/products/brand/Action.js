@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { slugify, SlugOnContent } from 'utils/Slugify'
+import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify'
 import { useForm } from 'react-hook-form'
 import request from 'utils/request'
 import { useMutation } from '@tanstack/react-query'
@@ -8,13 +8,13 @@ import { actionTypes } from 'utils/config/enums'
 import styled from 'styled-components'
 import ImagesAction from '../container/ImagesAction'
 import DeleteContent from 'components/DeleteContent'
-// import SetErrorToInput from 'utils/setErroToInput';
+import SetErrorToInput from 'utils/setErroToInput'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
 const initial = { name: '', slug: '', image: '', images: [], icon: '' }
 
 const Action = ({ selected, handle, refetch }) => {
-   const { handleSubmit, control, watch, setValue, reset } = useForm({ mode: 'onChange', defaultValues: initial })
+   const { handleSubmit, control, watch, setValue, reset, clearErrors, setError } = useForm({ mode: 'onChange', defaultValues: initial })
    const brand = watch()
 
    useEffect(() => {
@@ -32,7 +32,7 @@ const Action = ({ selected, handle, refetch }) => {
             successAlert: true,
             body: body,
          }),
-      // onError: (err) => SetErrorToInput(err, setError),
+      onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
          refetch?.()
          handle(false, handle.type)
@@ -58,9 +58,11 @@ const Action = ({ selected, handle, refetch }) => {
                control={control}
                onChange={(value) => {
                   setValue('slug', slugify(value))
-                  if (selected.type !== 'add') {
-                     setValue('slug', slugify(value))
-                  }
+                  clearErrors('slug')
+                  // if (selected.type !== 'add') {
+                  //    setValue('slug', slugify(value))
+                  //    clearErrors("slug")
+                  // }
                }}
                placeholder="Брэндийн нэр"
                label="Брэндийн нэр"
@@ -69,8 +71,8 @@ const Action = ({ selected, handle, refetch }) => {
             <TextInput
                control={control}
                name="slug"
-               disabled={selected.type !== 'add'}
-               rules={{ required: 'Slug - оруулна уу' }}
+               // disabled={selected.type !== 'add'}
+               rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
                label="Холбоос (slug):"
                placeholder="Slug"
                tooltipStyle="max-width:100%; padding:5px;"
