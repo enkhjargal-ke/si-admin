@@ -1,12 +1,12 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button, Dialog, Table, TagActive } from 'components/custom'
+import { Button, DatePicker, Dialog, Table, TagActive } from 'components/custom'
 import Header from 'components/layouts/Header'
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
 import Action, { statusTranslate } from './Action'
 import moment from 'moment'
-import { CommaPrice } from 'utils/CellRenders'
+// import { CommaPrice } from 'utils/CellRenders'
 import styled from 'styled-components'
 import { LuListFilter } from 'react-icons/lu'
 import FilterComponent from './components/FilterComponent'
@@ -16,39 +16,42 @@ import { GoTrash } from 'react-icons/go'
 import messageAlert from 'utils/MessageAlert'
 import DeleteContent from 'components/DeleteContent'
 import ActionStatus from './components/ActionStatus'
+import { BsArrowRight } from 'react-icons/bs'
 
-const defaultpag = { pageSize: 10, pageIndex: 0 }
-const initialSort = { id: 'dt_created_at', desc: true }
+// const defaultpag = { pageSize: 10, pageIndex: 0 }
+const initialSort = { id: 'created_at', desc: true }
+const now = moment()
+
 const index = (props) => {
-   const [pagination, setPagination] = useState(defaultpag)
+   // const [pagination, setPagination] = useState(defaultpag)
    const [select, setSelect] = useState({ isOpen: false, type: 'add', data: {} })
    const [selectStatus, setSelectStatus] = useState({ isOpen: false, id: '' })
    const [filters, setFilters] = useState({})
    const [sort, setSort] = useState([initialSort])
+   const [range, setRange] = useState({
+      start: now.startOf('month').format('YYYY-MM-DD'),
+      end: now.endOf('month').format('YYYY-MM-DD'),
+   })
+   const [data, setData] = useState([])
    const [isOpen, setIsOpen] = useState(false)
-
-   const {
-      data = [],
-      isLoading,
-      refetch,
-   } = useQuery({
-      queryKey: [`${qKey.reservation}`, pagination?.pageSize, pagination?.pageIndex, sort, filters],
+   const { isLoading, refetch } = useQuery({
+      queryKey: [`${qKey.reservation}-item`, range, filters, sort],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
-            url: `${qKey.reservation}`,
+            url: `${qKey.reservation}-item`,
             method: 'get',
-            fullResponse: true,
             searchParams: {
-               page: pagination?.pageIndex + 1,
-               size: pagination.pageSize,
+               // page: pagination?.pageIndex + 1,
+               // size: pagination.pageSize,
                ...filters,
+               ...range,
                ...convertSort(sort),
             },
          }),
       onSuccess: (resdata) => {
          if (resdata) {
-            setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
+            setData(resdata?.data?.map((item) => ({ ...item, rowAction })))
          }
       },
    })
@@ -64,16 +67,12 @@ const index = (props) => {
          setSelect({ isOpen: false, id: '', type: '' })
          messageAlert('Хүсэлт амжилттай')
          refetch()
-         if (pagination.pageIndex > 0) {
-            setPagination(defaultpag)
-            return
-         }
+         // if (pagination.pageIndex > 0) {
+         //    setPagination(defaultpag)
+         //    return
+         // }
       },
    })
-
-   useEffect(() => {
-      setPagination((prev) => ({ ...prev, pageIndex: 0 }))
-   }, [filters?.checkin_date, filters?.checkout_date, filters?.room_type_id])
 
    const { data: roomTypeData = [] } = useQuery({
       queryKey: [`${qKey.reservationRoomType}`],
@@ -99,9 +98,7 @@ const index = (props) => {
       return Object.keys(filters).map((item, index) => {
          return (
             <div className="filtered_button" key={index}>
-               {item === 'checkin_date' || item === 'checkout_date'
-                  ? moment(filters[item]).format('YYYY-MM-DD')
-                  : filterAsset[item]?.find((element) => element.value === filters[item])?.label}
+               {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
                <IoMdCloseCircle
                   onClick={() => {
                      delete filters[item]
@@ -132,38 +129,45 @@ const index = (props) => {
             headAction={
                <StyledFilter>
                   {renderFilters()}
-
                   {Object.keys(filters)?.length > 2 && (
                      <div onClick={() => setFilters({})} className="filtered_button v2">
                         <IoMdCloseCircle /> Цэвэрлэх
                      </div>
                   )}
 
+                  <DateFilterInp>
+                     <DatePicker
+                        onlyInp={true}
+                        radiusfull
+                        sizes="sm"
+                        value={range?.start}
+                        name="start"
+                        onChange={(_, value) => setRange({ ...range, start: moment(value).format('YYYY-MM-DD') })}
+                        width={`100px`}
+                        hideClose
+                     />
+                     <BsArrowRight className="arrow" />
+                     <DatePicker
+                        onlyInp={true}
+                        sizes="sm"
+                        radiusfull
+                        value={range?.end}
+                        onChange={(_, value) => setRange({ ...range, end: moment(value).format('YYYY-MM-DD') })}
+                        width={`100px`}
+                        hideClose
+                     />
+                  </DateFilterInp>
+
                   <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
                      Шүүх
                   </Button>
                </StyledFilter>
             }
-            data={data?.data?.map((item) => ({ ...item, rowAction }))}
-            manualPagination
-            pagination={pagination}
-            setPagination={setPagination}
+            data={data}
             manualSorting
             sort={sort}
             setSort={setSort}
             hideAction
-            // additionalBtn={(data) => {
-            //    return (
-            //       <>
-            //          <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: data?.data })} className="action">
-            //             <SlPencil />
-            //          </div>
-            //          <div onClick={() => setSelect({ isOpen: true, type: 'delete', data: data?.data })} className="action">
-            //             <GoTrash />
-            //          </div>
-            //       </>
-            //    )
-            // }}
          />
 
          <Dialog
@@ -196,20 +200,34 @@ const index = (props) => {
 export default index
 const columnDef = [
    {
-      header: 'Захиалгын дугаар',
-      accessorKey: 'order_number',
-      enableHiding: false,
-   },
-   {
       header: 'Хэрэглэгчийн нэр',
       accessorKey: 'user_name',
       enableSorting: false,
+      size: 180,
+      cell: ({ row }) => row?.original?.reservation_id?.user_name,
    },
    {
-      header: 'Дугаар',
-      accessorKey: 'user_phone',
-      enableSorting: false,
+      header: 'Check In',
+      accessorKey: 'checkin_date',
       enableHiding: false,
+      cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD / HH:mm'),
+   },
+   {
+      header: 'Check Out',
+      accessorKey: 'checkout_date',
+      enableHiding: false,
+      cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD / HH:mm'),
+   },
+   {
+      header: 'Өрөөний дугаар',
+      accessorKey: 'room_number',
+      enableHiding: false,
+   },
+   {
+      header: 'Утасны дугаар',
+      accessorKey: 'user_phone',
+      enableHiding: false,
+      cell: ({ row }) => row?.original?.reservation_id?.user_phone,
    },
    {
       header: 'Төлөв',
@@ -220,7 +238,7 @@ const columnDef = [
             <TagActive isActive={getValue() === 'success' ? true : false}>{statusTranslate[getValue()] ?? getValue()}</TagActive>
             {getValue() !== 'canceled' && (
                <Actionstyle className="table_actions">
-                  <div onClick={() => row.original?.rowAction('status', 'edit', row?.original?.id)} className="action">
+                  <div onClick={() => row.original?.rowAction('status', 'edit', row?.original?.reservation_id?.id)} className="action">
                      <SlPencil />
                   </div>
                </Actionstyle>
@@ -229,31 +247,35 @@ const columnDef = [
       ),
    },
    {
-      header: 'Захиалгын дүн',
-      accessorKey: 'pmnt_full_amount',
-      cell: ({ getValue }) => `₮${CommaPrice(getValue())}`,
-   },
-   {
       header: 'Төлбөрийн төлөв',
       accessorKey: 'is_paid',
       enableSorting: false,
-      cell: ({ getValue }) => <TagActive isActive={true}>{getValue() === null ? '-' : getValue()}</TagActive>,
+      cell: ({ row }) => <TagActive isActive={true}>{row?.original?.reservation_id?.is_paid === null ? '-' : row?.original?.reservation_id?.is_paid}</TagActive>,
    },
-   // {
-   //    header: 'Эхлэх огноо',
-   //    accessorKey: 'checkin_date',
-   //    cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD'),
-   // },
-   // {
-   //    header: 'Дуусах огноо',
-   //    accessorKey: 'checkout_date',
-   //    cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD'),
-   // },
+   {
+      header: 'Суваг',
+      accessorKey: 'channel',
+      enableSorting: false,
+      enableHiding: false,
+      cell: ({ row }) => row?.original?.reservation_id?.channel,
+   },
    {
       header: 'Үүсгэсэн огноо',
-      accessorKey: 'dt_created_at',
+      accessorKey: 'created_at',
       cell: ({ getValue }) => moment(getValue()).format('YYYY-MM-DD / HH:mm'),
    },
+   {
+      header: 'Захиалгын дугаар',
+      accessorKey: 'order_number',
+      enableHiding: false,
+   },
+
+   // {
+   //    header: 'Захиалгын дүн',
+   //    accessorKey: 'pmnt_full_amount',
+   //    cell: ({ getValue }) => `₮${CommaPrice(getValue())}`,
+   // },
+
    {
       header: '',
       accessorKey: 'action',
@@ -263,10 +285,10 @@ const columnDef = [
          return (
             row.original?.status !== 'canceled' && (
                <Actionstyle className="table_actions">
-                  <div className="action" onClick={() => row.original?.rowAction('action', 'edit', row?.original?.id)}>
+                  <div className="action" onClick={() => row.original?.rowAction('action', 'edit', row?.original?.reservation_id?.id)}>
                      <SlPencil />
                   </div>
-                  <div className="action" onClick={() => row.original?.rowAction('action', 'delete', row?.original?.id)}>
+                  <div className="action" onClick={() => row.original?.rowAction('action', 'delete', row?.original?.reservation_id?.id)}>
                      <GoTrash />
                   </div>
                </Actionstyle>
@@ -355,5 +377,28 @@ const StyledFilter = styled.div`
       svg {
          font-size: 16px;
       }
+   }
+`
+const DateFilterInp = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   .custom_inp {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      .label {
+         margin-bottom: 0;
+      }
+   }
+   .label {
+      border-bottom: none;
+      padding-bottom: 0px;
+      margin-bottom: 8px;
+   }
+   .arrow {
+      font-size: 36px;
+      color: ${(props) => props.theme.mainColor};
    }
 `

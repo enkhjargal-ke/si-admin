@@ -6,7 +6,7 @@ import { GoArrowLeft } from 'react-icons/go'
 import styled from 'styled-components'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
-import { validEmail, validPhoneNum } from 'utils/setErroToInput'
+import { validPhoneNum } from 'utils/setErroToInput'
 import AddTextButton from 'pages/storefront/products/component/AddTextButton'
 import { MdCheck } from 'react-icons/md'
 import OrderItem from './components/OrderItem'
@@ -108,10 +108,10 @@ const Action = ({ select, setSelect, refetch }) => {
             <div className="three_row">
                <TextInput rules={{ required: 'Нэр оруулна уу' }} name="user_name" control={control} placeholder="Нэр" label="Нэр" />
                <TextInput
-                  rules={{
-                     required: 'И-мэйл оруулна уу',
-                     ...validEmail,
-                  }}
+                  // rules={{
+                  //    required: 'И-мэйл оруулна уу',
+                  //    ...validEmail,
+                  // }}
                   name="user_email"
                   control={control}
                   placeholder="И-мэйл"

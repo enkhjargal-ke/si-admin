@@ -22,7 +22,7 @@ function isDateOrNot(dateValue) {
    return ''
 }
 
-const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, typeOFDate, onlyInp, ...props }) => {
+const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, typeOFDate, onlyInp, hideClose, ...props }) => {
    const [isOpen, setIsOpen] = useState(false)
 
    return (
@@ -74,7 +74,7 @@ const DatePicker = ({ width, tooltip, label, sizes, radiusfull, className, typeO
                   // value={props?.value ? format(props?.value, 'yyyy-MM-dd') : ''}
                   value={isDateOrNot(props?.value)}
                   onChange={() => setIsOpen(true)}
-                  addonAfter={props?.value ? <IoClose onClick={() => props.onChange(props.register?.name ?? props?.name, null, 'date')} /> : <DateSvg />}
+                  addonAfter={hideClose ? '' : props?.value ? <IoClose onClick={() => props.onChange(props.register?.name ?? props?.name, null, 'date')} /> : <DateSvg />}
                   placeholder={props?.value ? format(props?.value, 'yyyy-MM-dd') : `Сонгох`}
                />
             </Popover>
