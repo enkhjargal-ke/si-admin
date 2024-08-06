@@ -10,7 +10,7 @@ import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
 const initial = {
    floor: 1,
-   roomNumber: '100',
+   roomNumber: 100,
    typeId: '',
    bedroomCount: 0,
    bathroomCount: 0,
@@ -58,7 +58,8 @@ const HandleRoom = ({ select, setSelect, typeId, refetch }) => {
       },
    })
    const onSubmit = (data) => {
-      mutate({ body: { ...data, typeId }, method: select.type !== 'add' ? 'put' : 'post' })
+
+      mutate({ body: { ...data, roomNumber : parseInt(data?.roomNumber), typeId }, method: select.type !== 'add' ? 'put' : 'post' })
    }
 
    return (
@@ -74,7 +75,7 @@ const HandleRoom = ({ select, setSelect, typeId, refetch }) => {
          )}
          <div className="half_row" style={isUpdate ? { marginTop: '24px' } : {}}>
             <TextInput type="number" name="floor" label="Давхар" placeholder="Давхар" rules={{ required: true }} control={control} />
-            <TextInput name="roomNumber" label="Өрөөний дугаар" placeholder="Дугаар" control={control} />
+            <TextInput type="number" name="roomNumber" label="Өрөөний дугаар" placeholder="Дугаар" control={control} />
          </div>
          <div className="half_row">
             <TextInput type="number" name="bathroomCount" label="Угаалгын өрөө (тоо)" placeholder="Угаалгын өрөө (тоо)" control={control} />
