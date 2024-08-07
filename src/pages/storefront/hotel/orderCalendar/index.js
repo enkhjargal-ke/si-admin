@@ -41,7 +41,7 @@ const MyCalendar = () => {
    })
 
    const { refetch: refetchBookedSlots } = useQuery({
-      queryKey: [`${qKey.reservationRoomType}/findBookedSlotsByRoomTypes`],
+      queryKey: [`${qKey.reservationRoomType}/findBookedSlotsByRoomTypes`, checkIn, checkOut],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
@@ -235,6 +235,9 @@ const StyledC = styled.div`
       cursor: pointer;
       border-radius: 8px;
       border: none;
+   }
+   .fc-timeline-event {
+      background: none !important
    }
    .fc .fc-timeline-slot {
    }

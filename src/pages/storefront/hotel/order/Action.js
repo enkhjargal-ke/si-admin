@@ -7,24 +7,29 @@ import styled from 'styled-components'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
 import { validPhoneNum } from 'utils/setErroToInput'
-import AddTextButton from 'pages/storefront/products/component/AddTextButton'
 import { MdCheck } from 'react-icons/md'
 import OrderItem from './components/OrderItem'
 import messageAlert from 'utils/MessageAlert'
 import ActionStatus from './components/ActionStatus'
+import { RiAddLine } from 'react-icons/ri'
+import ServiceItem from './components/ServiceItem'
 
 const initial = {
    user_name: '',
    user_email: '',
    user_phone: '',
    items: [],
+   services: [],
 }
 const initialItem = {
    room_type_id: '',
    room_ids: [],
-   services: [],
    checkinDate: '',
    checkoutDate: '',
+}
+const initialService = {
+   id: '',
+   quantity: 1,
 }
 
 const Action = ({ select, setSelect, refetch }) => {
@@ -32,6 +37,8 @@ const Action = ({ select, setSelect, refetch }) => {
    const isNew = select?.type === 'add'
 
    const [isOpen, setIsOpen] = useState(false)
+   const order = watch()
+
    useQuery({
       enabled: !isNew && (select?.id ? true : false),
       queryKey: [`${qKey.reservation}/${select?.id}`],
@@ -51,11 +58,48 @@ const Action = ({ select, setSelect, refetch }) => {
       },
    })
 
+   const { data: roomTypes = [] } = useQuery({
+      // enabled: item?.checkinDate && item?.checkoutDate ? true : false,
+      queryKey: [`${qKey.reservationRoomType}`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `${qKey.reservationRoomType}`,
+            method: 'get',
+            searchParams: {
+               page: 1,
+               size: 1000,
+            },
+         }),
+   })
+
+   const { data: services = [] } = useQuery({
+      queryKey: [`${qKey.reservationService}`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `${qKey.reservationService}`,
+            method: 'get',
+            searchParams: {
+               page: '1',
+               size: '1000',
+            },
+         }),
+   })
+
    const { fields, remove, append } = useFieldArray({
       control,
       name: 'items',
    })
-   const order = watch()
+   const {
+      fields: fieldsService,
+      remove: removeService,
+      append: appendService,
+   } = useFieldArray({
+      control,
+      name: 'services',
+   })
+
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
          request({
@@ -81,7 +125,6 @@ const Action = ({ select, setSelect, refetch }) => {
             checkoutDate: item?.checkoutDate.substring(0, 10),
             room_id: room_id,
             room_type_id: item?.room_type_id,
-            services: item?.services,
          }))
          newData.push(...arr)
       })
@@ -121,14 +164,41 @@ const Action = ({ select, setSelect, refetch }) => {
                <TextInput rules={{ required: 'Оруулна уу', ...validPhoneNum }} name="user_phone" control={control} placeholder="Утасны дугаар" label="Утасны дугаар" />
             </div>
 
-            <div className="title">Өрөө</div>
-
-            {fields.map((item, index) => (
-               <OrderItem key={item.id} order={order} control={control} index={index} isNew={isNew} setValue={setValue} remove={remove} />
-            ))}
-            <div className="new-field-action" onClick={() => append(initialItem)}>
-               <AddTextButton text="Өрөө нэмэх" />
+            <div className="section_wrapper">
+               <div className="section_head">
+                  <div className="title">Өрөө</div>
+                  <Button onClick={() => append(initialItem)} loading={isLoading} icon={<RiAddLine />}>
+                     Өрөө нэмэх
+                  </Button>
+               </div>
+               {fields.length > 0 && (
+                  <div className="item_wrapper">
+                     {fields.map((item, index) => (
+                        <OrderItem key={item.id} order={order} control={control} index={index} isNew={isNew} roomTypes={roomTypes} setValue={setValue} remove={remove} />
+                     ))}
+                  </div>
+               )}
             </div>
+            {/* <div className="border" /> */}
+            <div className="section_wrapper">
+               <div className="section_head">
+                  <div className="title">Үйлчилгээ</div>
+                  <Button onClick={() => appendService(initialService)} loading={isLoading} icon={<RiAddLine />}>
+                     Үйлчилгээ нэмэх
+                  </Button>
+               </div>
+               {fieldsService.length > 0 && (
+                  <div className="item_wrapper">
+                     {fieldsService.map((item, index) => (
+                        <ServiceItem key={item.id} order={order} control={control} index={index} isNew={isNew} services={services} remove={removeService} />
+                     ))}
+                  </div>
+               )}
+            </div>
+
+            {/* <div className="new-field-action" onClick={() => append(initialItem)}>
+               <AddTextButton text="Өрөө нэмэх" />
+            </div> */}
             <div className="action">
                <Button icon={<GoArrowLeft />} onClick={() => setSelect({ isOpen: false })} variant="secondary">
                   Болих
@@ -149,6 +219,29 @@ const Action = ({ select, setSelect, refetch }) => {
 export default Action
 const StyledAction = styled.form`
    .wrapper {
+      .section_wrapper {
+         width: 100%;
+         border: 1px solid ${(props) => props.theme.sectionBorderColor};
+         padding: 24px;
+         border-radius: 8px;
+         display: flex;
+         flex-direction: column;
+         gap: 24px;
+         margin-bottom: 24px;
+         .section_head {
+            display: flex;
+            justify-content: space-between;
+         }
+      }
+      .item_wrapper {
+         display: flex;
+         flex-direction: column;
+         gap: 24px;
+      }
+      // .border {
+      //    margin: 15px 0;
+      //    border: 1px solid ${(props) => props.theme.sectionBorderColor};
+      // }
       .status_wrapper {
          display: flex;
          gap: 24px;
@@ -182,10 +275,8 @@ const StyledAction = styled.form`
          display: flex;
          justify-content: end;
          gap: 24px;
-         margin-top: 24px;
       }
       .title {
-         margin-bottom: 24px;
          font-weight: ${(props) => props.theme.fontBold};
       }
    }
