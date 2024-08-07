@@ -150,7 +150,7 @@ const MyCalendar = () => {
                <DatePicker onlyInp label="Дуусах огноо" name="checkoutDate" value={checkOut} onChange={(_, value) => setCheckout(value)} />
             </div>
             <div className="dd">
-               <Button variant="primary" icon={<RiAddLine />} onClick={() => setSelected({ isOpen: true, type: 'order' })}>
+               <Button variant="primary" icon={<RiAddLine />} onClick={() => setSelected({ isOpen: true, type: 'add' })}>
                   Захиалга үүсгэх
                </Button>
             </div>
@@ -210,7 +210,7 @@ const MyCalendar = () => {
             open={selected.isOpen}
             onCancel={() => setSelected({ isOpen: false })}
          >
-            {selected?.type === 'order' && <Action setSelect={setSelected} refetch={handleOrder} />}
+            {selected?.type === 'add' && <Action select={selected} setSelect={setSelected} refetch={handleOrder} />}
             {selected?.type === 'event' && <Order selected={selected} />}
          </Dialog>
       </StyledC>
