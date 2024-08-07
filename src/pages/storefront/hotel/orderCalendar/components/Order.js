@@ -10,7 +10,7 @@ const Order = ({ selected }) => {
       <StyledC>
          <div className="top">
             <div className="name">{data?.reservation_id?.user_name}</div>
-            <div className="status">{statusTranslate[data?.reservation_id?.status] ?? data?.reservation_id?.status}</div>
+            <div className="status">{statusTranslate[data?.status] ?? data?.status}</div>
             <div className="box">
                <div className="label">Захиалгын дугаар :</div>
                <div className="value">{data?.order_number}</div>

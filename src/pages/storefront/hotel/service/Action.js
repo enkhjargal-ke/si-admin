@@ -120,7 +120,7 @@ const Action = () => {
                      <SelectInput label="Захиалгын төрөл" control={control} name="chargeType" rules={{ required: true }} isClearable={false} options={chargeTypeOprions} />
                      <SelectInput
                         isLoading={isLoadingRoomTypes}
-                        label="Өрөөний төрлүүд"
+                        label="Өрөөний төрөл"
                         control={control}
                         name="roomTypeIds"
                         isClearable={false}
