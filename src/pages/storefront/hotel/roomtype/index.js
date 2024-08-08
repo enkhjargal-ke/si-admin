@@ -106,6 +106,7 @@ const columnDef = [
       header: 'Нэр',
       accessorKey: 'name',
       enableHiding: false,
+      cell: ({ row }) => `${row?.original?.name} (${row?.original?.code})`,
    },
    {
       header: 'Том хүн',

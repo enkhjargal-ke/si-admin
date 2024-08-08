@@ -17,9 +17,9 @@ const MyCalendar = () => {
    const [parentEvents, setParentEvents] = useState([])
    const [resources, setResources] = useState([])
    const [bookedSlots, setBookedSlots] = useState([])
-   const [checkIn, setCheckin] = useState(now.startOf('month').format())
-   const [checkOut, setCheckout] = useState(now.endOf('month').format())
-   const [selected, setSelected] = useState({ isOpen: false, data: '', type: '' })
+   const [checkIn, setCheckin] = useState(now.startOf('month').format('YYYY-MM-DD'))
+   const [checkOut, setCheckout] = useState(now.endOf('month').format('YYYY-MM-DD'))
+   const [selected, setSelected] = useState({ isOpen: false, id: '', type: '' })
    const calendarRef = useRef(null)
 
    useQuery({
@@ -32,7 +32,7 @@ const MyCalendar = () => {
       onSuccess: (resdata) => {
          const data = Object.keys(resdata).map((key) => ({
             id: key,
-            title: resdata[key].name,
+            title: `${resdata[key].name} (${resdata[key].code})`,
             children: resdata[key].rooms.map((room) => ({ id: room?.id, title: room?.roomNumber })),
             roomCount: resdata[key]?.roomCount ?? 0,
          }))
@@ -47,8 +47,8 @@ const MyCalendar = () => {
             mainUrl: window.urls.product,
             url: `${qKey.reservationRoomType}/findBookedSlotsByRoomTypes`,
             searchParams: {
-               start: checkIn,
-               end: checkOut,
+               start: moment(checkIn).format('YYYY-MM-DD'),
+               end: moment(checkOut).format('YYYY-MM-DD'),
             },
          }),
       onSuccess: (resdata) => {
@@ -124,7 +124,7 @@ const MyCalendar = () => {
       }
    }
    const handleEventClick = (info) => {
-      setSelected({ isOpen: true, data: info.event.extendedProps?.order, type: 'event' })
+      setSelected({ isOpen: true, id: info.event.extendedProps?.order?.reservation_id?.id, type: 'event' })
    }
    const renderSlotLabel = (arg) => {
       if (arg.level === 0) {
@@ -206,7 +206,7 @@ const MyCalendar = () => {
 
          <Dialog
             title={selected?.type === 'event' ? 'Захиалга' : 'Захиалга үүсгэх'}
-            width={selected?.type === 'event' ? 200 : 800}
+            width={selected?.type === 'event' ? 600 : 800}
             open={selected.isOpen}
             onCancel={() => setSelected({ isOpen: false })}
          >
@@ -237,7 +237,7 @@ const StyledC = styled.div`
       border: none;
    }
    .fc-timeline-event {
-      background: none !important
+      background: none !important;
    }
    .fc .fc-timeline-slot {
    }

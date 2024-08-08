@@ -17,6 +17,8 @@ import messageAlert from 'utils/MessageAlert'
 import DeleteContent from 'components/DeleteContent'
 import ActionStatus from './components/ActionStatus'
 import { BsArrowRight } from 'react-icons/bs'
+import { PiEyeLight } from 'react-icons/pi'
+import Order from '../orderCalendar/components/Order'
 
 // const defaultpag = { pageSize: 10, pageIndex: 0 }
 const initialSort = { id: 'created_at', desc: true }
@@ -171,12 +173,13 @@ const index = (props) => {
          />
 
          <Dialog
-            title={`Захиалга ${select?.type === 'add' ? 'үүсгэх' : select?.type === 'edit' ? 'засах' : 'цуцлах'}`}
-            width={select?.type !== 'delete' ? 800 : ''}
+            title={`Захиалга ${select?.type === 'add' ? 'үүсгэх' : select?.type === 'edit' ? 'засах' : select?.type === 'show' ? 'дэлгэрэнгүй' : 'цуцлах'}`}
+            width={select?.type === 'add' || select?.type === 'edit' ? 800 : 600}
             open={select.isOpen}
             onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}
          >
-            {select?.type !== 'delete' && <Action select={select} setSelect={setSelect} refetch={refetch} />}
+            {(select?.type === 'add' || select?.type === 'edit') && <Action select={select} setSelect={setSelect} refetch={refetch} />}
+            {select?.type === 'show' && <Order selected={select} />}
             {select?.type === 'delete' && (
                <DeleteContent
                   //    protectedKey={permissionKey.ecom_product_delete}
@@ -224,12 +227,6 @@ const columnDef = [
       enableHiding: false,
    },
    {
-      header: 'Утасны дугаар',
-      accessorKey: 'user_phone',
-      enableHiding: false,
-      cell: ({ row }) => row?.original?.reservation_id?.user_phone,
-   },
-   {
       header: 'Төлөв',
       accessorKey: 'status',
       enableSorting: false,
@@ -247,17 +244,25 @@ const columnDef = [
       ),
    },
    {
+      header: 'Утасны дугаар',
+      accessorKey: 'user_phone',
+      enableHiding: false,
+      cell: ({ row }) => row?.original?.reservation_id?.user_phone,
+   },
+   {
       header: 'Төлбөрийн төлөв',
       accessorKey: 'is_paid',
       enableSorting: false,
-      cell: ({ row }) => <TagActive isActive={true}>{row?.original?.reservation_id?.is_paid === null ? '-' : row?.original?.reservation_id?.is_paid}</TagActive>,
+      cell: ({ row }) => (
+         <TagActive isActive={row?.original?.reservation_id?.is_paid ? true : false}>{row?.original?.reservation_id?.is_paid ? 'Төлбөр төлөгдсөн' : 'Хүлээгдэж буй'}</TagActive>
+      ),
    },
    {
       header: 'Суваг',
       accessorKey: 'channel',
       enableSorting: false,
       enableHiding: false,
-      cell: ({ row }) => row?.original?.reservation_id?.channel,
+      cell: ({ row }) => (row?.original?.reservation_id?.channel === null ? 'admin' : row?.original?.reservation_id?.channel),
    },
    {
       header: 'Үүсгэсэн огноо',
@@ -279,12 +284,15 @@ const columnDef = [
    {
       header: '',
       accessorKey: 'action',
-      size: 100,
+      size: 150,
       enableSorting: false,
       cell: ({ row }) => {
          return (
             row.original?.status !== 'canceled' && (
                <Actionstyle className="table_actions">
+                  <div className="action" onClick={() => row.original?.rowAction('action', 'show', row?.original?.reservation_id?.id)}>
+                     <PiEyeLight />
+                  </div>
                   <div className="action" onClick={() => row.original?.rowAction('action', 'edit', row?.original?.reservation_id?.id)}>
                      <SlPencil />
                   </div>
