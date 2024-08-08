@@ -50,7 +50,8 @@ const Action = ({ select, setSelect, refetch }) => {
          }),
       onSuccess: (resdata) => {
          let data = { ...resdata }
-         data.items = transformData(resdata?.reservation_items)
+         data.items = transformItems(resdata?.reservation_items)
+         data.services = resdata?.reservation_services?.map((service) => ({ id: service?.service_id, quantity: service?.quantity }))
          reset(data)
          // if (resdata) {
          //    setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
@@ -132,9 +133,8 @@ const Action = ({ select, setSelect, refetch }) => {
       mutate({ data, method: isNew ? `post` : 'put', url: isNew ? `${qKey.reservation}/admin` : `${qKey.reservation}/admin/${select?.id}` })
    }
 
-   function transformData(data) {
+   function transformItems(data) {
       const groupedData = {}
-
       data?.forEach((item) => {
          const key = `${item.checkin_date}-${item.checkout_date}-${item.room_type_id}`
          if (!groupedData[key]) {

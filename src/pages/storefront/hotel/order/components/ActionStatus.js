@@ -16,7 +16,7 @@ const initial = {
 
 const ActionStatus = ({ select, setSelect, refetch }) => {
    const statusOptions = [
-      { label: statusTranslate['payment_pending'], value: 'payment_pending' },
+      // { label: statusTranslate['payment_pending'], value: 'payment_pending' },
       { label: statusTranslate['success'], value: 'success' },
       { label: statusTranslate['checked_in'], value: 'checked_in' },
       { label: statusTranslate['checked_out'], value: 'checked_out' },
