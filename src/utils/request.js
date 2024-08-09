@@ -72,6 +72,7 @@ export default async ({
          if (successAlert) {
             messageAlert('Хүсэлт амжилттай', 'success');
          }
+         
          // console.log(fullResponse, "----------->")
          // console.log(res.data, "------------res2")
          // if(fullResponse){

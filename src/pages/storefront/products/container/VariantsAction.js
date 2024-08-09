@@ -1,27 +1,28 @@
-import React from 'react';
-import styled from 'styled-components';
-import { Table, Checkbox, TextInput, Switch, Button, TooltipComponent } from 'components/custom';
+import React, { useState } from 'react'
+import styled from 'styled-components'
+import { Table, Checkbox, TextInput, Switch, Button, TooltipComponent, Dialog } from 'components/custom'
 // import { initialAction } from 'utils/config/enums';
-import MediaInp from 'pages/storefront/content/components/MediaInp';
-import { CardTitle } from '../ProductAction';
-import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
-import { CommaToPrice } from 'utils/CellRenders';
-import { GoTrash } from 'react-icons/go';
-import ContentImage from 'components/ImageContent';
+import MediaInp from 'pages/storefront/content/components/MediaInp'
+import { CardTitle } from '../ProductAction'
+import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi'
+import { CommaToPrice } from 'utils/CellRenders'
+import { SlPencil } from 'react-icons/sl'
+import ImagesAction from './ImagesAction'
+import ContentImage from 'components/ImageContent'
 
 export default function Variants({ setValue, data, skipKeys = [], setIsOpen }) {
    // const [select, setSelect] = useState(initialAction);
 
    const rowAction = (name, condition, rowIndex) => {
       if (name === 'isDefault' && condition) {
-         const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : { ...item, [name]: false }));
-         setValue('variants', newOne);
-         return;
+         const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : { ...item, [name]: false }))
+         setValue('variants', newOne)
+         return
       }
 
-      const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : item));
-      setValue('variants', newOne);
-   };
+      const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : item))
+      setValue('variants', newOne)
+   }
 
    // const rowClick = () => {
    //    setSelect({ isOpen: true });
@@ -57,7 +58,7 @@ export default function Variants({ setValue, data, skipKeys = [], setIsOpen }) {
             </Button>
          </div>
       </StyledVariants>
-   );
+   )
 }
 
 // export default Variants;
@@ -68,7 +69,7 @@ const StyledContent = styled.div`
       display: flex;
       justify-content: flex-end;
    }
-`;
+`
 
 const StyledVariants = styled.div`
    .variant_header {
@@ -83,12 +84,12 @@ const StyledVariants = styled.div`
    .sticky_footer {
       padding: 20px 25px;
    }
-`;
+`
 
 const StyledCheck = styled.div`
    display: flex;
    justify-content: center;
-`;
+`
 
 const columnDef = [
    {
@@ -101,7 +102,7 @@ const columnDef = [
             <StyledCheck>
                <Checkbox checked={getValue()} onChange={() => (row.original?.rowAction ? row.original?.rowAction('isDefault', true, row.index) : null)} />
             </StyledCheck>
-         );
+         )
       },
    },
    {
@@ -129,7 +130,7 @@ const columnDef = [
                   onChange={(name, value) => row.original?.rowAction(name, CommaToPrice(value), row.index)}
                />{' '}
             </StyledPrice>
-         );
+         )
       },
    },
    {
@@ -142,7 +143,7 @@ const columnDef = [
             <StyledPrice>
                <TextInput name="sku" sizes="sm" onlyInp value={getValue() ?? ''} onChange={(name, value) => row.original?.rowAction(name, value, row.index)} />{' '}
             </StyledPrice>
-         );
+         )
       },
    },
    {
@@ -155,7 +156,7 @@ const columnDef = [
             <StyledPrice>
                <TextInput type="number" name="stock" sizes="sm" onlyInp value={getValue() ?? ''} onChange={(name, value) => row.original?.rowAction(name, value, row.index)} />{' '}
             </StyledPrice>
-         );
+         )
       },
    },
    {
@@ -165,12 +166,12 @@ const columnDef = [
       enableSorting: false,
       cell: ({ row, getValue }) => {
          function clickAction(condition) {
-            if (!row.original?.rowAction) return;
+            if (!row.original?.rowAction) return
 
-            row.original?.rowAction('canSupply', condition, row.index);
+            row.original?.rowAction('canSupply', condition, row.index)
          }
 
-         return <Switch checked={getValue()} onChange={clickAction} />;
+         return <Switch checked={getValue()} onChange={clickAction} />
       },
    },
    {
@@ -179,31 +180,27 @@ const columnDef = [
       size: 130,
       enableSorting: false,
       cell: ({ row, getValue }) => {
+         const [isOpen, setIsOpen] = useState(false)
+
          return (
             <StyledImages>
-               {getValue()?.map((item, index) => {
-                  if (index > 2) return;
-                  return (
-                     <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="300px" key={index} content={<ContentImage value={item} />}>
-                        <div
-                           onClick={() =>
-                              row.original?.rowAction(
-                                 'images',
-                                 [...(getValue() ?? [])]?.filter((element) => element !== item),
-                                 row.index
-                              )
-                           }
-                           key={index}
-                           className="image_item"
-                        >
-                           <img src={item} alt="img" />
-                           <div className="ghost">
-                              <GoTrash />
+               {getValue()
+                  ?.slice(0, 2)
+                  ?.map((item, index) => {
+                     // if (index > 2) return;
+                     return (
+                        <TooltipComponent padding="0px" borderRadius="50%" side="bottom" sideOffset={10} width="200px" key={index} content={<ContentImage value={item} />}>
+                           <div onClick={() => setIsOpen(true)} key={index} className="image_item">
+                              <img src={item} alt="img" />
+                              <div className="ghost">
+                                 <SlPencil />
+                              </div>
                            </div>
-                        </div>
-                     </TooltipComponent>
-                  );
-               })}
+                        </TooltipComponent>
+                     )
+                  })}
+
+               {getValue()?.length > 2 && <div onClick={() => setIsOpen(true)} className="addition">+{getValue()?.length - 2}</div>}
 
                <MediaInp
                   width="100%"
@@ -211,16 +208,34 @@ const columnDef = [
                   register={{ name: 'images' }}
                   onChange={(name, data) => {
                      if (!getValue()?.find((item) => item === data?.url)) {
-                        // onChange(name, [...getValue()??[], data?.url]);
-                        row.original?.rowAction(name, [data?.url, ...(getValue() ?? [])], row.index);
+                        row.original?.rowAction(name, [data?.url, ...(getValue() ?? [])], row.index)
                      }
                   }}
                   value={null}
                   secondary
                   aspectRatio="1 / 1"
                />
+
+               <Dialog padding="25px" title={`${row?.original?.vname} зурагнууд`} width={700} open={isOpen} onCancel={(e) => setIsOpen(e)}>
+                  <div>
+                     <ImagesAction
+                        onlyImages
+                        state={{ images: getValue() ?? [] }}
+                        setValue={(name, data) => {
+                           row.original?.rowAction(name, data, row.index)
+                        }}
+                        onChange={(name, data) => {
+                           row.original?.rowAction(name, data, row.index)
+                        }}
+                     />
+
+                     <Button type="button" onClick={() => setIsOpen(false)}>
+                        Болсон
+                     </Button>
+                  </div>
+               </Dialog>
             </StyledImages>
-         );
+         )
       },
    },
    {
@@ -230,19 +245,18 @@ const columnDef = [
       enableSorting: false,
       cell: ({ row, getValue }) => {
          function clickAction(condition) {
-            if (!row.original?.rowAction) return;
-
-            row.original?.rowAction('isPublished', condition, row.index);
+            if (!row.original?.rowAction) return
+            row.original?.rowAction('isPublished', condition, row.index)
          }
 
          return (
             <StyledStatus is_active={getValue() ? getValue()?.toString() : ``}>
                {getValue() ? <PiEyeLight className="active" onClick={() => clickAction(false)} /> : <PiEyeSlashLight onClick={() => clickAction(true)} />}
             </StyledStatus>
-         );
+         )
       },
    },
-];
+]
 
 const StyledPrice = styled.div`
    display: flex;
@@ -253,7 +267,7 @@ const StyledPrice = styled.div`
       color: ${(props) => props.theme.lightTextColor};
       opacity: 0.8;
    }
-`;
+`
 
 const StyledStatus = styled.div`
    display: flex;
@@ -266,12 +280,20 @@ const StyledStatus = styled.div`
          opacity: 0.8;
       }
    }
-`;
+`
 
 const StyledImages = styled.div`
    display: flex;
    align-items: center;
    gap: 5px;
+   .addition {
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      &:hover {
+         color: ${(props) => props.theme.lightTextColor};
+      }
+   }
    .image_item {
       position: relative;
       width: 32px;
@@ -305,4 +327,4 @@ const StyledImages = styled.div`
          object-fit: cover;
       }
    }
-`;
+`
