@@ -568,13 +568,13 @@ const Fields = ({ control, variant, register, selected, actionType }) => {
                         rules={{
                            required: 'Сонголтоо оруулна уу',
                            maxLength: {
-                              value: 15,
-                              message: 'Үсэгний урт 15-аас ихгүй байх',
+                              value: 20,
+                              message: 'Үсэгний урт 20-аас ихгүй байх',
                            },
-                           pattern: {
-                              value: /^[a-zA-Z0-9а-яА-ЯЁёҮүӨө ]+$/,
-                              message: 'Тэмдэгт ашиглаж болохгүй',
-                           },
+                           // pattern: {
+                           //    value: /^[a-zA-Z0-9а-яА-ЯЁёҮүӨө ]+$/,
+                           //    message: 'Тэмдэгт ашиглаж болохгүй',
+                           // },
                            validate: (val) => {
                               return [...valueState, ...additionList()].filter((_, ind) => actionType === 'add' && ind !== index).find((el) => el.name?.toLowerCase() === val?.toLowerCase())
                                  ? 'Гарчиг давхцаж байна'
