@@ -1,5 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
 import { Popover, Button, Checkbox, Table, TextInput } from 'components/custom'
 import { DateContent } from 'components/custom/DatePicker'
 import { Date as DateSvg } from 'components/custom/assets/svgs'
@@ -8,6 +10,23 @@ import { WrapperBox } from 'utils/elements/Styles'
 import { CartesianGrid, XAxis, YAxis, Tooltip, Legend, AreaChart, Area, ResponsiveContainer, BarChart, Bar } from 'recharts'
 
 const Dashboard = () => {
+   const { data } = useQuery({
+      queryKey: ['dashboard'],
+      queryFn: () =>
+         request({
+            url: `analytic/dashboard`,
+            method: 'post',
+            successAlert: false,
+            mainUrl: window.urls.collector,
+            body: {
+               start: '2024-07-05T08:02:28.789Z',
+               end: '2024-08-08T08:02:28.791Z',
+               // unit:'monthly',
+               agg_type: 'dashboard',
+            },
+         }),
+   })
+
    return (
       <Container>
          <div className="header">
@@ -17,26 +36,25 @@ const Dashboard = () => {
                {/* <DatePicker onlyInp /> */}
             </div>
          </div>
-
          <WrapperBox padding="16px 25px" className="wrapbox wrapper_v2">
             {/* <CardTitle>Вебсайт-аар зочилсон хүний тоо</CardTitle> */}
             <div className="main_header">
                <div className="lg_info">
                   <div className="items">
-                     <div className="title">Хандалт</div>
-                     <div className="count">1.33k</div>
+                     <div className="title">Нийт хандалт</div>
+                     <div className="count">{data?.result?.total_views ?? 0}</div>
                   </div>
                   <div className="items">
                      <div className="title">Хандсан хэрэглэгч</div>
-                     <div className="count">1.12k</div>
+                     <div className="count">{data?.result?.total_user_visitors ?? 0}</div>
                   </div>
                   <div className="items">
                      <div className="title">Bounce rate</div>
-                     <div className="count">57%</div>
+                     <div className="count">{data?.result?.bounced_sessions?.toString()?.slice(0, 5) ?? 0}%</div>
                   </div>
                   <div className="items">
-                     <div className="title">Нийт хугацаа</div>
-                     <div className="count">2м 48сек</div>
+                     <div className="title">Давхцаагүй тоо</div>
+                     <div className="count">{data?.result?.total_unique_visits ?? 0}</div>
                   </div>
                </div>
 
@@ -77,7 +95,7 @@ const Dashboard = () => {
          <WrapperBox padding="0" className="wrapbox">
             <CardTitle>Вебсайт-аар зочилсон хүний тоо</CardTitle>
             <ResponsiveContainer width="100%" aspect={4}>
-               <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 20 }}>
+               <AreaChart data={dataDashboard} margin={{ top: 10, right: 30, left: 0, bottom: 20 }}>
                   <defs>
                      <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8} />
@@ -167,7 +185,7 @@ const Dashboard = () => {
                   <Line type="monotone" dataKey="uv" stroke="#82ca9d" />
                </LineChart> */}
 
-               <BarChart width={730} height={250} data={data}>
+               <BarChart width={730} height={250} data={dataDashboard}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="name" />
                   <YAxis />
@@ -392,7 +410,7 @@ const StyledDatePick = styled.div`
    }
 `
 
-const data = [
+const dataDashboard = [
    {
       name: '07 / 19',
       uv: 4000,
