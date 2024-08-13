@@ -2,8 +2,8 @@ import React from 'react'
 // import { qKey } from "utils/config/queryKeys";
 import { permissionKey } from 'components/PermissionWrapper'
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
-import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow } from 'components/svgs/menu' // Monitoring
-// const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow, Monitoring } from 'components/svgs/menu' // Monitoring
+const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
@@ -70,7 +70,6 @@ const OrderCalendar = React.lazy(() => import('pages/storefront/hotel/orderCalen
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
 export default [
-   // { name: 'Хянах самбар', path: '', icon: Dashboard, Component:DashboardComp, group:"" },
    {
       name: 'Веб сайт',
       path: 'mainsetting',
@@ -83,15 +82,15 @@ export default [
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
-   // {
-   //    name: 'Хянах самбар',
-   //    path: 'dashboard',
-   //    icon: Monitoring,
-   //    subMenu: [
-   //       { name: 'Хянах самбар', path: '', Component: DashboardComp },
-   //       // { name: 'Коллекц', path: 'hehe', Component: Collections },
-   //    ],
-   // },
+   {
+      name: 'Хянах самбар',
+      path: 'dashboard',
+      icon: Monitoring,
+      subMenu: [
+         { name: 'Хянах самбар', path: '', Component: DashboardComp },
+         // { name: 'Коллекц', path: 'hehe', Component: Collections },
+      ],
+   },
    {
       name: 'Дэлгүүр',
       path: 'products',

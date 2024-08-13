@@ -64,6 +64,20 @@ export const useFrame = create((set) => {
    }
 })
 
+export const useDateForDashboard = create((set) => {
+   return {
+      dates: {
+         start: '',
+         end: '',
+         preset: '',
+         month: '',
+      },
+      setDates: (prev) => {
+         return set({ dates: prev })
+      },
+   }
+})
+
 // export const useDefaultConfig = create((set) => {
 //    return {
 //       orderConfig: { data: null, isCreated: false },
@@ -117,8 +131,8 @@ export const useOrderNotify = create((set) => {
       orderInfo: [],
       activeUserCount: 1,
       // orderAudio:new Audio(`/voice/new.mp3`),
-      setOrderList: (state)=> {
-         return set((prev) => ({ ...prev, orderInfo: [ ...prev.orderInfo, state ] }))
+      setOrderList: (state) => {
+         return set((prev) => ({ ...prev, orderInfo: [...prev.orderInfo, state] }))
       },
       setOrder: (state) => {
          // if (typeof state['orderSoundOn'] !== 'undefined') {
