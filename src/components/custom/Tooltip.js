@@ -1,19 +1,19 @@
-import * as Tooltip from '@radix-ui/react-tooltip';
-import { TooltipIcon } from 'components/svgs/menu';
-import React from 'react';
-import styled, { keyframes } from 'styled-components';
+import * as Tooltip from '@radix-ui/react-tooltip'
+import { TooltipIcon } from 'components/svgs/menu'
+import React from 'react'
+import styled, { keyframes } from 'styled-components'
 
 const TooltipWithTrigger = ({ content, children, sideOffset, className, insideInp, side, contentstyle = '', width }) => {
    return (
       <TooltipComponent sideOffset={sideOffset ?? 5} side={side ?? 'top'} align="center" content={content ?? ''} contentstyle={contentstyle} width={width}>
          <StyledTrigger insideinp={insideInp?.toString() ?? ''} className={className}>
-            {children ?? <TooltipIcon className='custom_svg' />}
+            {children ?? <TooltipIcon className="custom_svg" />}
          </StyledTrigger>
       </TooltipComponent>
-   );
-};
+   )
+}
 
-export default TooltipWithTrigger;
+export default TooltipWithTrigger
 
 const StyledTrigger = styled.div`
    position: relative;
@@ -27,7 +27,7 @@ const StyledTrigger = styled.div`
       fill: ${(props) => props.theme.lightTextColor};
       opacity: 0.8;
    }
-`;
+`
 
 export const TooltipComponent = ({ content, children, rootProps = {}, ...props }) => {
    return (
@@ -51,8 +51,8 @@ export const TooltipComponent = ({ content, children, rootProps = {}, ...props }
             </Tooltip.Portal>
          </Tooltip.Root>
       </Tooltip.Provider>
-   );
-};
+   )
+}
 
 const slideClosed = keyframes`
    from {
@@ -63,7 +63,7 @@ const slideClosed = keyframes`
       opacity: 0;
       transform: translateY(10px) scale(0.9);;
    }
-`;
+`
 const slideDownAndFade = keyframes`
    from {
       opacity: 0;
@@ -73,7 +73,7 @@ const slideDownAndFade = keyframes`
       opacity: 1;
       transform: translateY(0) scale(1);
    }
-`;
+`
 
 const slideLeftAndFade = keyframes`
    from {
@@ -84,17 +84,17 @@ const slideLeftAndFade = keyframes`
       opacity: 1;
       transform: translateX(0);
    }
-`;
+`
 const slideUpAndFade = keyframes`
-from {
-   opacity: 0;
-   transform: translateY(6px);
- }
- to {
-   opacity: 1;
-   transform: translateY(0);
- }
-`;
+   from {
+      opacity: 0;
+      transform: translateY(6px);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+`
 
 const TooltipContent = styled(Tooltip.Content)`
    border-radius: ${(props) => props.theme.halfBorderRadius};
@@ -128,7 +128,7 @@ const TooltipContent = styled(Tooltip.Content)`
    }
 
    ${(props) => props.contentstyle}
-`;
+`
 const TooltipArrow = styled(Tooltip.Arrow)`
    fill: #000624;
-`;
+`

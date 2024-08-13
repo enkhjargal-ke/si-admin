@@ -172,6 +172,9 @@ export const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }) => {
          components={{
             Caption: CustomCaption,
          }}
+         // classNames={{
+         //    day_range_middle:monthCaptionStyle
+         // }}
          selected={selected}
          onSelect={clickHandle}
          // footer={<FooterAction />}
