@@ -59,7 +59,7 @@ const Order = ({ selected }) => {
                   </div>
                </div>
                <div className="border"></div>
-               {data?.reservation_services.length > 0 && (
+               {data?.reservation_services?.length > 0 && (
                   <div className="section">
                      <div className="title">Үйлчилгээ</div>
                      <div className="order_wrapper">
