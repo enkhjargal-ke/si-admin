@@ -30,11 +30,12 @@ const MyCalendar = () => {
             url: `${qKey.reservationRoomType}/tree`,
          }),
       onSuccess: (resdata) => {
-         const data = Object.keys(resdata).map((key) => ({
+         const data = Object.keys(resdata).map((key, index) => ({
             id: key,
             title: `${resdata[key].name} (${resdata[key].code})`,
-            children: resdata[key].rooms.map((room) => ({ id: room?.id, title: room?.roomNumber })),
+            children: resdata[key].rooms.map((room, ind) => ({ id: room?.id, title: room?.roomNumber, customOrder: ind + 1 })),
             roomCount: resdata[key]?.roomCount ?? 0,
+            customOrder: index + 1 
          }))
          setResources(data)
       },
@@ -161,6 +162,9 @@ const MyCalendar = () => {
             schedulerLicenseKey="CC-Attribution-NonCommercial-NoDerivatives"
             eventContent={(props) => <Event data={props} />}
             resources={resources}
+            resourceOrder={function (a, b) {
+               return a.customOrder - b.customOrder
+            }}
             plugins={[resourceTimelinePlugin]}
             initialView="pastAndFutureView"
             events={[...events, ...parentEvents]}
