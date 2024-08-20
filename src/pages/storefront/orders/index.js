@@ -224,6 +224,7 @@ const OrderIndex = (props) => {
                      </div>
                   )
                }}
+               columnCacheKey="order"
                hideSearch
                hideAction
                headAction={
@@ -482,6 +483,7 @@ export const columnDef = [
             </StyledPrice>
          )
       },
+      // enableHiding:false
    },
    {
       header: 'Төлбөр',

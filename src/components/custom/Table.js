@@ -33,6 +33,8 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
    const defaultData = useMemo(() => [], [])
    const [globalFilter, setGlobalFilter] = useState('')
 
+   // const [columnVisibility, setColumnVisibility] = useState()
+
    const pagState = useMemo(() => {
       return props.pagination
    }, [props.pagination?.pageIndex, props.pagination?.pageSize])
@@ -122,6 +124,33 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
       ...tableType(!!props.manualPagination),
    })
 
+   const [isInitial, setIsInitial] = useState(false)
+
+   useEffect(() => {
+      if (props.columnCacheKey) {
+         const cachedItem = localStorage.getItem(props.columnCacheKey)
+         if(cachedItem !== null){
+            table
+            ?.getAllLeafColumns()
+            .filter((item) => item.id !== 'action')
+            .forEach((column) => {
+               if (JSON.parse(cachedItem)?.includes(column.id)) {
+                  column.toggleVisibility(true)
+                  return
+               }
+               column.toggleVisibility(false)
+            })
+         }
+      }
+      setIsInitial(true)
+   }, [])
+
+   useEffect(() => {
+      if (!isInitial) return
+      const tableCols = table.getVisibleLeafColumns()?.filter((item) => item.id !== 'action')
+      localStorage.setItem(props.columnCacheKey, JSON.stringify(tableCols.map((item) => item.id)))
+   }, [table.getVisibleLeafColumns(), isInitial])
+
    return (
       <Container hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
          <div className={`table_container ${props.asTable ? `asTable` : ``}`}>
@@ -131,7 +160,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                      <DebouncedInput
                         value={props.setSearch ? props.searchValue : globalFilter ?? ''}
                         onChange={(value) => props.setSearch?.(String(value)) ?? setGlobalFilter(String(value))}
-                        placeholder={props.searchPlaceHolder??"Бүх талбараар хайх..."}
+                        placeholder={props.searchPlaceHolder ?? 'Бүх талбараар хайх...'}
                      />
                   ) : (
                      <div />
@@ -688,7 +717,18 @@ export function DebouncedInput({ value: initialValue, onChange, debounce = 700, 
       return () => clearTimeout(timeout)
    }, [debounce, value])
 
-   return <TextInput onlyInp={props.onlyInp??true} addonBefore={<IoSearchOutline />} width={props.width??`250px`} sizes={props.sizes??"sm"}radiusfull {...props} value={value} onChange={(_, value) => setValue(value)} />
+   return (
+      <TextInput
+         onlyInp={props.onlyInp ?? true}
+         addonBefore={<IoSearchOutline />}
+         width={props.width ?? `250px`}
+         sizes={props.sizes ?? 'sm'}
+         radiusfull
+         {...props}
+         value={value}
+         onChange={(_, value) => setValue(value)}
+      />
+   )
 }
 
 const Actionstyle = styled.div`
