@@ -503,7 +503,6 @@ export const columnDef = [
          return formatDateToCustomISO(new Date(getValue()))?.slice(0, 16)?.replace('T', ' / ')
       },
    },
-
    {
       header: 'Т / Төлсөн цаг',
       accessorKey: 'sdt_payment_success',

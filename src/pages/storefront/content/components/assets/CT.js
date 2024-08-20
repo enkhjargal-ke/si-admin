@@ -37,6 +37,12 @@ export default {
       description: 'Мэдээллүүдээ ангилах грүплэхэд ашиглана',
       type: ctypes.category,
    },
+   [ctypes.array_media]: {
+      icon: '/content/media.svg',
+      title: 'Медиа олон',
+      description: 'Зураг, бичлэг 1ба түүнээс дээш...',
+      type: ctypes.array_media,
+   },
    // [ctypes.boolean]: {
    //    icon: '/content/boolean.svg',
    //    title: 'Тийм ба үгүй',
