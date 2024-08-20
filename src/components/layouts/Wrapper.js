@@ -142,7 +142,7 @@ const AppWrapperStyle = styled.div`
             max-height: 100%;
             height: 100%;
             overflow-y: auto;
-            overflow-x: hidden;
+            overflow-x: auto;
             // @media max-width(760px){
             //    overflow-x: auto;
             // }
