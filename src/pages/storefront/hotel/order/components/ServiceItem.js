@@ -3,8 +3,7 @@ import React from 'react'
 import { CiTrash } from 'react-icons/ci'
 import styled from 'styled-components'
 
-const ServiceItem = ({ control, order, index, remove, services }) => {
-   const roomTypeIds = [...new Set(order?.items.map((room) => room.room_type_id))]
+const ServiceItem = ({ control, index, remove, services }) => {
    return (
       <StyledC>
          <div className="half_row">
@@ -15,7 +14,11 @@ const ServiceItem = ({ control, order, index, remove, services }) => {
                isClearable={false}
                rules={{ required: true }}
                options={
-                  services?.map((item) => ({ value: item._id, label: item?._source?.name, isDisabled: !item?._source?.roomTypeIds.some((element) => roomTypeIds.includes(element)) })) ?? []
+                  services?.map((item) => ({
+                     value: item._id,
+                     label: item?._source?.name,
+                     //  isDisabled: !item?._source?.roomTypeIds.some((element) => roomTypeIds.includes(element)),
+                  })) ?? []
                }
             />
             <TextInput type="number" rules={{ required: 'Оруулна уу' }} name={`services.${index}.quantity`} control={control} placeholder="Тоо хэмжээ" label="Тоо хэмжээ" />

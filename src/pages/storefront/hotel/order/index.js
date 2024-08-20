@@ -204,10 +204,9 @@ export default index
 const columnDef = [
    {
       header: 'Хэрэглэгчийн нэр',
-      accessorKey: 'user_name',
+      accessorKey: 'reservation_id.user_name',
       enableSorting: false,
       size: 180,
-      cell: ({ row }) => row?.original?.reservation_id?.user_name,
    },
    {
       header: 'Check In',
@@ -228,7 +227,7 @@ const columnDef = [
    },
    {
       header: 'Төлөв',
-      accessorKey: 'status',
+      accessorKey: 'reservation_id.status',
       enableSorting: false,
       cell: ({ row, getValue }) => (
          <StatusWrapper>
@@ -245,13 +244,12 @@ const columnDef = [
    },
    {
       header: 'Утасны дугаар',
-      accessorKey: 'user_phone',
+      accessorKey: 'reservation_id.user_phone',
       enableHiding: false,
-      cell: ({ row }) => row?.original?.reservation_id?.user_phone,
    },
    {
       header: 'Төлбөрийн төлөв',
-      accessorKey: 'is_paid',
+      accessorKey: 'reservation_id.is_paid',
       enableSorting: false,
       cell: ({ row }) => (
          <TagActive isActive={row?.original?.reservation_id?.is_paid ? true : false}>{row?.original?.reservation_id?.is_paid ? 'Төлбөр төлөгдсөн' : 'Хүлээгдэж буй'}</TagActive>
@@ -259,7 +257,7 @@ const columnDef = [
    },
    {
       header: 'Суваг',
-      accessorKey: 'channel',
+      accessorKey: 'reservation_id.channel',
       enableSorting: false,
       enableHiding: false,
       cell: ({ row }) => (row?.original?.reservation_id?.channel === null ? 'admin' : row?.original?.reservation_id?.channel),
