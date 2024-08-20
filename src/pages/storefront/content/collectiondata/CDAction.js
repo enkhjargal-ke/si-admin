@@ -9,7 +9,7 @@ import { BsDatabaseUp } from 'react-icons/bs';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import request, { useReFetch } from 'utils/request';
 import { useGetCT } from 'utils/hooks/useQueries';
-import CD, { ttypes, _blank, addType } from 'pages/storefront/content/components/assets/CD';
+import CD, { _blank, addType } from 'pages/storefront/content/components/assets/CD';
 import { saveType } from 'utils/config/enums';
 import { useForm } from 'react-hook-form';
 import Status from './Status';
@@ -75,11 +75,10 @@ const CDAction = () => {
       collectiondata?._source?.data
          ?.filter((items) => !!Object.keys(final).find((item) => item === items.key))
          ?.forEach((el) => {
-            if (ttypes.includes(el.type)) {
-               // object[el.key] = el.value[el.type]?.[getDefaultLang()]
-               object[el.key] = el.value[el.type];
-            } else {
-               object[el.key] = el.value[el.type];
+            if(el.type === "array_media"){
+               object[el.key] = el.value[el.type]?.map(item=>item.url)
+            }else{
+               object[el.key] = el.value[el.type]
             }
          });
       reset(object);
@@ -140,7 +139,7 @@ const CDAction = () => {
                         {el.type === 'richtext' ? (
                            <Final.Component value={state?.[el.key]} setChange={setChange} label={el.label} name={el.key} />
                         ) : (
-                           <div className="rows">
+                           <div className={`rows ${el.type==='array_media'?`full_width`:``}`}>
                               <Final.Component
                                  register={register(el.key, { required: false })}
                                  onChange={setChange}
@@ -182,6 +181,9 @@ const Container = styled.div`
          gap: 30px;
          .rows {
             width: calc(50% - 30px);
+         }
+         .full_width{
+            width:100%;
          }
       }
    }
