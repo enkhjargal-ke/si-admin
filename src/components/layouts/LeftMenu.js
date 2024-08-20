@@ -66,7 +66,7 @@ const LeftMenu = ({ menuData }) => {
                   <img src="/img/siro.svg" />
                </div>
 
-               <div className='webselect'>{isLoading ? <Skeleton width="80px" height="18px" /> : webData?.name}</div>
+               {menuOpen && <div className="webselect">{isLoading ? <Skeleton width="80px" height="18px" /> : webData?.name}</div>}
                {/* {menuOpen && (
                   <Popover align="start" side="right" sideOffset={10} content={<WebList navigate={navigate} data={webs} selected={webData} />}>
                      <div className="webselect">
@@ -347,6 +347,7 @@ const Container = styled.nav`
          .logo_parent {
             cursor: pointer;
             max-width: ${(props) => (props.menuOpen ? `50%` : `95%`)};
+            min-width: ${(props) => (props.menuOpen ? `73px` : `44px`)};
             img {
                width: 100%;
                height: auto;
@@ -356,16 +357,13 @@ const Container = styled.nav`
          .webselect {
             border-radius: ${(props) => props.theme.halfBorderRadius};
             cursor: pointer;
-            padding: 8px 15px;
+            padding: 0px 15px;
             display: flex;
             align-items: center;
             gap: 4px;
             font-size: ${(props) => props.theme.fs2};
             font-weight: ${(props) => props.theme.fontSemiBold};
             color: ${(props) => props.theme.textColor};
-            &:hover {
-               background-color: ${(props) => props.theme.inputBackground};
-            }
             svg {
                color: ${(props) => props.theme.lightTextColor};
                font-size: 18px;
