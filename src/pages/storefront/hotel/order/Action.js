@@ -190,7 +190,7 @@ const Action = ({ select, setSelect, refetch }) => {
                {fieldsService.length > 0 && (
                   <div className="item_wrapper">
                      {fieldsService.map((item, index) => (
-                        <ServiceItem key={item.id} order={order} control={control} index={index} isNew={isNew} services={services} remove={removeService} />
+                        <ServiceItem key={item.id} control={control} index={index} isNew={isNew} services={services} remove={removeService} />
                      ))}
                   </div>
                )}
