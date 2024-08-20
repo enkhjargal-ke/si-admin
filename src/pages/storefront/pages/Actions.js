@@ -1,15 +1,15 @@
-import { useMutation } from '@tanstack/react-query';
-import request, { afterSuccess, getDefaultLang } from 'utils/request';
-import React, { useEffect } from 'react';
-import DeleteContent from 'components/DeleteContent';
-import { useForm } from 'react-hook-form';
-import SetErrorToInput from 'utils/setErroToInput';
-import styled from 'styled-components';
-import { Button, TextInput } from 'components/custom';
-import { BiDuplicate } from 'react-icons/bi';
-import { actionTypes } from 'utils/config/enums';
-import { qKey } from 'utils/config/queryKeys';
-import MediaInp from 'pages/storefront/content/components/MediaInp';
+import { useMutation } from '@tanstack/react-query'
+import request, { afterSuccess, getDefaultLang } from 'utils/request'
+import React, { useEffect } from 'react'
+import DeleteContent from 'components/DeleteContent'
+import { useForm } from 'react-hook-form'
+import SetErrorToInput from 'utils/setErroToInput'
+import styled from 'styled-components'
+import { Button, TextInput, SelectInput } from 'components/custom'
+import { BiDuplicate } from 'react-icons/bi'
+import { actionTypes } from 'utils/config/enums'
+import { qKey } from 'utils/config/queryKeys'
+import MediaInp from 'pages/storefront/content/components/MediaInp'
 
 const type = {
    ...actionTypes,
@@ -18,9 +18,21 @@ const type = {
       method: 'post',
       icon: <BiDuplicate />,
    },
-};
+}
 
-const initial = { name: '', slug: '', seoTitle: '', seoDescription: '', seoMedia: {} };
+const initial = {
+   name: '',
+   slug: '',
+   seoTitle: '',
+   seoDescription: '',
+   seoMedia: {},
+   layout: [],
+   // pageConfig: { layout: ['sticky'] }
+}
+const configAsset = [
+   // layout: ['sticky'],
+   { key: 'sticky' },
+]
 
 const PageActions = ({ handle, selected }) => {
    const { mutate, isLoading } = useMutation({
@@ -37,49 +49,48 @@ const PageActions = ({ handle, selected }) => {
             resdata: resdata,
             type: selected.type === 'copy' ? `add` : selected.type,
             dataid: selected?.data?.id,
-         });
-         handle(false);
-         reset(initial);
+         })
+         handle(false)
+         reset(initial)
       },
       onError: (err) => SetErrorToInput(err, setError),
-   });
+   })
 
-   const { handleSubmit, control, watch, setError, reset, setValue } = useForm({ defaultValues: initial });
+   const { handleSubmit, control, watch, setError, reset, setValue } = useForm({ defaultValues: initial })
 
-   const info = watch();
+   const info = watch()
 
    useEffect(() => {
       // daraa ene seo g zas media ntr tei ni`
-
-      const setReset = { ...selected.data, seoMedia: { url: selected.data.seoMedia } };
+      const setReset = { ...selected.data, seoMedia: { url: selected.data.seoMedia } }
       if (selected.type === 'copy') {
-         reset({ ...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' });
+         reset({ ...setReset, name: selected.data.name + '-copy', slug: selected.data.slug + '-copy' })
       } else {
-         reset(setReset);
+         reset(setReset)
       }
-   }, []);
+   }, [])
 
    const submitHandle = (data) => {
-      let body = { ...data, seoMedia: data.seoMedia?.url };
+      let body = { ...data, seoMedia: data.seoMedia?.url, pageConfig: { layout: data.layout ?? [] } }
       if (selected.type === 'copy') {
-         body = { ...selected.data, ...body };
+         body = { ...selected.data, ...body }
       }
-      mutate(body);
-   };
+      mutate(body)
+   }
 
    if (selected.type === 'delete') {
-      return <DeleteContent isLoading={isLoading} modal={handle} handle={() => submitHandle(selected.data)} />;
+      return <DeleteContent isLoading={isLoading} modal={handle} handle={() => submitHandle(selected.data)} />
    }
 
    const onChange = (name, value) => {
       // if(name === "media") return  setValue(name, data);
-      setValue(name, value);
+      setValue(name, value)
 
       if (name === 'name' && selected.type === 'add') {
-         setValue('slug', `/${value}`);
-         setValue('seoTitle', value);
+         setValue('slug', `/${value}`)
+         setValue('seoTitle', value)
       }
-   };
+   }
 
    return (
       <>
@@ -100,12 +111,17 @@ const PageActions = ({ handle, selected }) => {
                   onChange={(value) => onChange('name', value)}
                   placeholder="Хуудасны нэр"
                />
-               <TextInput
-                  label="Холбоос (URL)"
-                  name="slug"
+               <TextInput label="Холбоос (URL)" name="slug" control={control} rules={{ required: 'Холбоос аа оруулна уу' }} placeholder="Жнь: /pages" />
+               <SelectInput
+                  name="layout"
+                  // rules={{ required: 'Хэрэглэгчийн эрх сонгонуу' }}
                   control={control}
-                  rules={{ required: 'Холбоос аа оруулна уу' }}
-                  placeholder="Жнь: /pages"
+                  label="Нэмэлт тохиргоо"
+                  isMulti
+                  placeholder="Нэмэлт тохиргоо"
+                  options={configAsset}
+                  selectValue="key"
+                  selectLabel="key"
                />
             </form>
             <div className="seo_sector">
@@ -127,12 +143,7 @@ const PageActions = ({ handle, selected }) => {
                   />
                </div>
                <div className="image_sector">
-                  <MediaInp
-                     register={{ name: 'seoMedia' }}
-                     width={'100%'}
-                     value={info.seoMedia}
-                     onChange={(name, data) => setValue(name, data)}
-                  />
+                  <MediaInp register={{ name: 'seoMedia' }} width={'100%'} value={info.seoMedia} onChange={(name, data) => setValue(name, data)} />
                </div>
             </div>
             <div className="button_par">
@@ -142,10 +153,10 @@ const PageActions = ({ handle, selected }) => {
             </div>
          </SettingComp>
       </>
-   );
-};
+   )
+}
 
-export default PageActions;
+export default PageActions
 
 const CopyStyle = styled.div`
    display: flex;
@@ -162,7 +173,7 @@ const CopyStyle = styled.div`
    svg {
       font-size: 16px;
    }
-`;
+`
 
 const SettingComp = styled.div`
    padding-top: 10px;
@@ -188,6 +199,7 @@ const SettingComp = styled.div`
       }
    }
    .handle_body {
+      padding-bottom: 12px;
       .inputs_parent {
          width: 50%;
          .picker {
@@ -208,4 +220,4 @@ const SettingComp = styled.div`
          }
       }
    }
-`;
+`

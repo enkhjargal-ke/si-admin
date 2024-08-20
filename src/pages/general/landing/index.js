@@ -6,6 +6,8 @@ import { Skeleton, QueueAnimate, TextInput, Button, Dialog } from 'components/cu
 import { rotate } from 'components/custom/Loading'
 import { getWebList } from 'pages/general/components/useQueryFn'
 import { StickyHeader } from 'components/layouts/Header'
+// import { CheckoutHome } from 'checkout-lib-react';
+// import 'checkout-lib-react/style.css';
 import styled from 'styled-components'
 import { useNavigate } from 'react-router-dom'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
@@ -44,7 +46,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
       <Container>
          {/* <TestDrag /> */}
          <StickyHeader btntext="Шинээр сайт үүсгэх" className="container" onClick={() => setSelect({ open: true, type: 'add' })} title="Сайтууд" />
-
+         {/* <CheckoutHome hideButton /> */}
          <div className="container webs_parent">
             <div className="header">
                <div className="title">

@@ -12,7 +12,6 @@ import { CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, BarC
 import DahsboardHeader from './DahsboardHeader'
 import { useParams } from 'react-router-dom'
 // import { Table } from 'components/custom'
-
 // const agg_types = 'dashboard' | 'referrer' | 'device' | 'os' | 'browser' | 'country' | 'city' | 'events'
 
 export const getDefault = () => {

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Header from 'components/layouts/Header'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import EmptyState from 'components/EmptyState'
+import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
 import { useForm } from 'react-hook-form'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
 import { Table, Dialog, ImageHolder, TooltipComponent, Button, SelectInput } from 'components/custom'
@@ -69,7 +70,7 @@ const Products = (props) => {
 
    function convertSort(sortData) {
       if (sortData?.[0]) {
-         return { sort: `${sortData?.[0].id}=${sortData?.[0].desc ? `desc` : `asc`}` }
+         return { sort: `${sortData?.[0].id}:${sortData?.[0].desc ? `desc` : `asc`}` }
       }
       return {}
    }
@@ -196,6 +197,7 @@ const Products = (props) => {
                      </Button>
                   </StyledAction>
                }
+               columnCacheKey="product"
                loading={isLoading}
                columns={columnDef}
                data={data?.data?.hits?.hits?.map((item) => ({ id: item._id, ...item?._source })) ?? []}
@@ -328,11 +330,13 @@ const columnDef = [
          )
       },
       enableHiding: false,
+      enableSorting: false,
    },
    {
       header: 'Бүтээгдэхүүний нэр',
       accessorKey: 'name',
       enableHiding: false,
+      enableSorting: false,
    },
    {
       header: 'Үндсэн үнэ',
@@ -350,7 +354,8 @@ const columnDef = [
    {
       header: 'Өөрчлөгдсөн огноо',
       accessorKey: 'updatedAt',
-      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      // cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      cell: ({ getValue }) => formatDateToCustomISO(new Date(getValue()))?.slice(0, 16)?.replace('T', ' / '),
    },
    {
       header: 'Хөнгөлөлт',
@@ -363,6 +368,7 @@ const columnDef = [
             </StyledPrice>
          )
       },
+      enableSorting: false,
    },
    {
       header: 'Брэнд',
@@ -381,6 +387,7 @@ const columnDef = [
          ) : null
       },
       defaultHide: true,
+      enableSorting: false,
    },
    {
       header: 'Ангилал',
@@ -398,18 +405,21 @@ const columnDef = [
             </StyledCategory>
          )
       },
+      enableSorting: false,
       // defaultHide: true,
    },
    {
       header: 'SKU',
       accessorKey: 'sku',
       defaultHide: true,
+      enableSorting: false,
    },
 
    {
       header: 'Үүсгэсэн огноо',
       accessorKey: 'createdAt',
-      cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      // cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
+      cell: ({ getValue }) => formatDateToCustomISO(new Date(getValue()))?.slice(0, 16)?.replace('T', ' / '),
       defaultHide: true,
    },
 
@@ -437,6 +447,7 @@ const columnDef = [
          )
       },
       defaultHide: true,
+      enableSorting: false,
    },
    {
       header: 'Төлөв',

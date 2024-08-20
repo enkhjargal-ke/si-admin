@@ -5,6 +5,7 @@ import styled from 'styled-components'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Button, Skeleton } from 'components/custom'
 // import { Design } from 'components/svgs/menu';
+import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
 import { IoSettingsOutline } from 'react-icons/io5'
 import { PiEyeLight } from 'react-icons/pi'
 import { TfiPencil } from 'react-icons/tfi'
@@ -49,7 +50,8 @@ const MainAction = (props) => {
                         <div className="title">{data?.name}</div>
                         <div className="items">
                            {/* <span className="field">Үүсгэсэн:</span> */}
-                           <span className="value">{data?.createdAt?.replace('T', ' / ')?.slice(0, 18)} - д үүсгэсэн</span>
+                           {/* <span className="value">{data?.createdAt?.replace('T', ' / ')?.slice(0, 18)} - д үүсгэсэн</span> */}
+                           <span className="value">{formatDateToCustomISO(new Date(data?.createdAt))?.slice(0, 16)?.replace('T', ' / ')} - т үүсгэсэн</span>
                         </div>
                      </div>
                      <div className="section">
