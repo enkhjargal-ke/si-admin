@@ -1,39 +1,39 @@
-import React, { useEffect, useState } from 'react';
-import { TextInput, Button, Dialog, Skeleton } from 'components/custom';
-import { useForm, Controller } from 'react-hook-form';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import request, { useReFetch } from 'utils/request';
-import styled from 'styled-components';
-import MediaInp from 'pages/storefront/content/components/MediaInp';
-import { IoIosAdd } from 'react-icons/io';
-import { CiTrash } from 'react-icons/ci';
-import { MdCheck } from 'react-icons/md';
-import { HiMiniChevronRight } from 'react-icons/hi2';
-import { qKey } from 'utils/config/queryKeys';
-import DeleteContent from 'components/DeleteContent';
+import React, { useEffect, useState } from 'react'
+import { TextInput, Button, Dialog, Skeleton } from 'components/custom'
+import { useForm, Controller } from 'react-hook-form'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import request from 'utils/request'
+import styled from 'styled-components'
+import MediaInp from 'pages/storefront/content/components/MediaInp'
+import { IoIosAdd } from 'react-icons/io'
+import { CiTrash } from 'react-icons/ci'
+import { MdCheck } from 'react-icons/md'
+import { HiMiniChevronRight } from 'react-icons/hi2'
+import { qKey } from 'utils/config/queryKeys'
+import DeleteContent from 'components/DeleteContent'
 
-const initial = { name: '', description: '', image: '', icon: '' };
-const Action = ({ setSelect, select }) => {
+const initial = { name: '', description: '', image: '', icon: '' }
+const Action = ({ setSelect, select, refetch }) => {
    // const fromRef = useRef();
-   const [headNav, setHeadNav] = useState({ paths: [], parent_id: '0' });
-   const isUpdate = select?.type !== 'add';
+   const [headNav, setHeadNav] = useState({ paths: [], parent_id: '0' })
+   const isUpdate = select?.type !== 'add'
    // const [actionType, setActionType] = useState({ type: "default", data:{} });
-   const [confirm, setConfirm] = useState(false);
+   const [confirm, setConfirm] = useState(false)
    const {
       handleSubmit,
       control,
       reset,
       watch,
       formState: { isDirty },
-   } = useForm({ defaultValues: initial });
+   } = useForm({ defaultValues: initial })
 
-   const parentCat = watch();
+   const parentCat = watch()
 
    useEffect(() => {
       if (!isUpdate) {
-         reset(initial);
+         reset(initial)
       }
-   }, [select?.type]);
+   }, [select?.type])
 
    const { isLoading: fetchLoad, data: dataOne } = useQuery({
       enabled: Boolean(select?.data?.id),
@@ -44,10 +44,10 @@ const Action = ({ setSelect, select }) => {
             url: `services/category/${select?.data?.id}`,
          }),
       onSuccess: (resdata) => {
-         reset({ ...resdata?._source, id: resdata?._id });
-         setHeadNav({ paths: resdata?._source?.path_list_name, parent_id: resdata?._source?.parent_id });
+         reset({ ...resdata?._source, id: resdata?._id })
+         setHeadNav({ paths: resdata?._source?.path_list_name, parent_id: resdata?._source?.parent_id })
       },
-   });
+   })
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -56,31 +56,31 @@ const Action = ({ setSelect, select }) => {
             method: isUpdate ? body.method ?? 'put' : 'post',
             url: `services/category${isUpdate ? `/${select.data.id}` : ``}`,
             body: isUpdate ? body : { ...body, parent_id: headNav?.parent_id },
-            successAlert: true
+            successAlert: true,
          }),
       onSuccess: () => {
-         useReFetch(`${qKey.bookingCategory}/all`);
-         setConfirm(false);
+         // useReFetch(`${qKey.bookingCategory}/all`)
+         setConfirm(false)
          if (headNav.parent_id === '0') {
-            setSelect({ isOpen: false });
-            return;
+            setSelect({ isOpen: false })
+            refetch && refetch()
+            return
          }
-         setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parent_id } });
+         setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parent_id } })
+         refetch && refetch()
       },
-   });
+   })
    return (
       <>
-         <ParentPath
-            headNav={headNav?.paths?.map((item) => item) ?? []}
-            parentCat={parentCat}
-            onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parent_id } })}
-         />
+         {headNav?.paths.length !== 1 && (
+            <ParentPath headNav={headNav?.paths ?? []} parentCat={parentCat} onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: headNav?.parent_id } })} />
+         )}
 
          <StyledCategory
             // onSubmit={handleSubmit((data) => mutate(data))}
             onSubmit={(e) => {
-               e.stopPropagation();
-               handleSubmit((data) => mutate(data))(e);
+               e.stopPropagation()
+               handleSubmit((data) => mutate(data))(e)
             }}
          >
             <div className="button_header">
@@ -126,14 +126,7 @@ const Action = ({ setSelect, select }) => {
                      control={control}
                      rules={{ required: false }}
                      render={({ field }) => {
-                        return (
-                           <MediaInp
-                              label="Ковер зураг"
-                              width={'100%'}
-                              value={{ url: field.value }}
-                              onChange={(_, data) => field.onChange(data?.url ?? '')}
-                           />
-                        );
+                        return <MediaInp label="Ковер зураг" width={'100%'} value={{ url: field.value }} onChange={(_, data) => field.onChange(data?.url ?? '')} />
                      }}
                   />
                </>
@@ -146,10 +139,7 @@ const Action = ({ setSelect, select }) => {
                            {parentCat.name} <HiMiniChevronRight />
                         </div>
                         <Button
-                           onClick={() => (
-                              setHeadNav((prev) => ({ parent_id: parentCat.id, paths: [...prev.paths, parentCat.name]  })),
-                              setSelect({ isOpen: true, type: 'add' })
-                           )}
+                           onClick={() => (setHeadNav((prev) => ({ parent_id: parentCat.id, paths: [...prev.paths, parentCat.name] })), setSelect({ isOpen: true, type: 'add' }))}
                            loading={isLoading}
                            sizes="sm"
                            icon={<IoIosAdd />}
@@ -162,16 +152,12 @@ const Action = ({ setSelect, select }) => {
 
                   <ul className="child_list">
                      {dataOne?._source?.child_cat?.map((item, ind) => {
-                           return (
-                              <li
-                                 onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item?._id } })}
-                                 key={ind}
-                                 className="child_item"
-                              >
-                                 {item._source?.name}
-                              </li>
-                           );
-                        })}
+                        return (
+                           <li onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item?._id } })} key={ind} className="child_item">
+                              {item._source?.name}
+                           </li>
+                        )
+                     })}
                   </ul>
                </div>
             )}
@@ -185,9 +171,11 @@ const Action = ({ setSelect, select }) => {
                         { method: 'delete' },
                         {
                            onSuccess: () => {
-                              if (parentCat?.depth === 0) {
-                                 setSelect({ isOpen: false });
-                                 return;
+                              if (parentCat?.level === 1) {
+                                 setSelect({ isOpen: false })
+                                 refetch && refetch()
+
+                                 return
                               }
                               // NavLink(parentCat.depth - 1);
                            },
@@ -198,34 +186,31 @@ const Action = ({ setSelect, select }) => {
             </Dialog>
          </StyledCategory>
       </>
-   );
-};
+   )
+}
 
-export default Action;
+export default Action
 
-export const ParentPath = ({ headNav, parentCat, onClick, withSelect }) => {
+export const ParentPath = ({ headNav, onClick, withSelect }) => {
    return (
-      parentCat?.level > 1 && (
+      headNav?.length > 0 && (
          <StyledHeader className="path_header" withSelect={withSelect}>
             {headNav?.map((item, index) => {
                return (
                   <React.Fragment key={index}>
-                     <div
-                        onClick={index !== headNav?.length - 1 ? onClick : () => null}
-                        className={`list_item ${withSelect === item ? `active_item` : ``}`}
-                        key={index}
-                     >
+                     <div onClick={index + 1 === headNav?.length ? onClick : () => null} className={`list_item ${withSelect === item ? `active_item` : ``}`} key={index}>
                         {item}
                      </div>
-                     {index + 1 < headNav?.length ? <span className="slash">/</span> : <span className="slash">{`<`}</span>}
+                     {index < headNav?.length ? <span className="slash">/</span> : <span className="slash">{`<`}</span>}
                      {/* {withSelect === item ? `...` : ''} */}
                   </React.Fragment>
-               );
+               )
             })}
+            {/* {parentCat?.name && <div className="list_item active_item">{parentCat?.name}</div>} */}
          </StyledHeader>
       )
-   );
-};
+   )
+}
 
 const StyledHeader = styled.div`
    padding: 15px 25px;
@@ -260,7 +245,7 @@ const StyledHeader = styled.div`
       padding: 15px 25px;
    `
          : ``}
-`;
+`
 
 const StyledCategory = styled.form`
    padding: 20px 30px;
@@ -322,4 +307,4 @@ const StyledCategory = styled.form`
       background-color: ${(props) => props.theme.boxBackground};
       // border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
    }
-`;
+`
