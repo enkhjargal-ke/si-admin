@@ -54,6 +54,7 @@ const Payment = React.lazy(() => import('pages/storefront/payment'))
 const Inventory = React.lazy(() => import('pages/storefront/products/inventory'))
 const SettingsPage = React.lazy(() => import('pages/storefront/settings'))
 const Notification = React.lazy(() => import('pages/storefront/notification/config'))
+const OrderNotification = React.lazy(() => import('pages/storefront/notification/timeservicenotif'))
 const Template = React.lazy(() => import('pages/storefront/notification/template'))
 const TestNotif = React.lazy(() => import('pages/storefront/notification/test'))
 const Property = React.lazy(() => import('pages/storefront/hotel/property'))
@@ -71,6 +72,17 @@ const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Д�
 
 export default [
    {
+      name: 'Хянах самбар',
+      path: 'dashboard',
+      icon: Monitoring,
+      Component: DashboardComp,
+      // subMenu: [
+      //    { name: 'Хянах самбар', path: '', Component: DashboardComp },
+      //    // { name: 'Коллекц', path: 'hehe', Component: Collections },
+      // ],
+   },
+
+   {
       name: 'Веб сайт',
       path: 'mainsetting',
       icon: Dashboard, // webbuilder
@@ -82,15 +94,7 @@ export default [
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
-   {
-      name: 'Хянах самбар',
-      path: 'dashboard',
-      icon: Monitoring,
-      subMenu: [
-         { name: 'Хянах самбар', path: '', Component: DashboardComp },
-         // { name: 'Коллекц', path: 'hehe', Component: Collections },
-      ],
-   },
+  
    {
       name: 'Дэлгүүр',
       path: 'products',
@@ -207,7 +211,7 @@ export default [
             icon: <PiTranslateLight />,
             group: group.website,
          },
-
+         { name: '#', path: 'translate/:translateid', Component: TranslateDetail },
          {
             name: 'Хэрэглэгчдийн тохиргоо',
             path: 'storeuser',
@@ -256,12 +260,13 @@ export default [
             group: group.storefront,
          },
          // notification_config
+
          {
             name: 'Мэдэгдлийн тохиргоо',
             path: 'notifconfig',
             protectedKey: permissionKey.notification_config,
             icon: <Notif />,
-            description: 'Мессеж болон Е-мэйл - тохиргоог тохируулах',
+            description: 'Е-мэйл болон Мессеж  - тохиргоог тохируулах',
             Component: Notification,
             group: group.notification,
          },
@@ -275,6 +280,15 @@ export default [
             group: group.notification,
          },
          {
+            name: 'Цаг захиалга мэдэгдэл',
+            path: 'timeservicenotif',
+            protectedKey: permissionKey.notification_config,
+            icon: <Notif />,
+            description: 'Мессеж хүлээн авах дугаар тохируулах цаг захиалга дээр',
+            Component: OrderNotification,
+            group: group.notification,
+         },
+         {
             name: 'Мэдэгдэл шалгах',
             path: 'notiftest',
             protectedKey: permissionKey.notification_config,
@@ -283,7 +297,6 @@ export default [
             Component: TestNotif,
             group: group.notification,
          },
-         { name: '#', path: 'translate/:translateid', Component: TranslateDetail },
          // { name: 'Үндсэн тохиргоо', path: 'mainsettings', Component:MainSettings },
       ],
    },

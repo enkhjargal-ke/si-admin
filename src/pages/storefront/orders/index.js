@@ -9,8 +9,8 @@ import { qKey } from 'utils/config/queryKeys'
 import Header from 'components/layouts/Header'
 import { CommaPrice } from 'utils/CellRenders'
 import { FaEye } from 'react-icons/fa'
-import { Button, Table, TagActive, DatePicker, Label, Tabs, Dialog, TooltipWithTrigger } from 'components/custom'
-// import { DebouncedInput } from 'components/custom/Table';
+import { Button, Table, TagActive, DatePicker, Label, Tabs, Dialog, TooltipWithTrigger, Select } from 'components/custom'
+import { DebouncedInput } from 'components/custom/Table'
 import { StyledPrice } from '../products'
 import styled from 'styled-components'
 // import { LuListFilter } from 'react-icons/lu'
@@ -35,11 +35,21 @@ const OrderIndex = (props) => {
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch, removeParam] = useCustomSearchParams({})
 
+   const [filter, setFilter] = useState({ type: '', search: '' })
+
    const userId = props.user_id ? { ['user_id:contains']: props.user_id } : {}
 
    function convertSort(sortData) {
       if (sortData?.[0]) {
          return { sort: `${sortData?.[0].id}:${sortData?.[0].desc ? `desc` : `asc`}` }
+      }
+      return {}
+   }
+
+   function convertFilter(fdata) {
+      if (fdata.type) {
+         // return `${fdata.type}:contains=${fdata.search}`
+         return { [`${fdata.type}:contains`]: `${fdata.search}` }
       }
       return {}
    }
@@ -66,14 +76,13 @@ const OrderIndex = (props) => {
    })
 
    const { data = [], isLoading } = useQuery({
-      queryKey: [qKey.order, { ...search, ...pagination, ...sort, ...userId }],
+      queryKey: [qKey.order, { ...search, ...pagination, ...sort, ...userId, search: filter.search }],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: 'order',
             fullResponse: true,
-            // searchParams: {},
-            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...search, ...convertSort(sort), ...userId },
+            searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...search, ...convertSort(sort), ...convertFilter(filter), ...userId },
          }),
       onSuccess: (resdata) => {
          if (resdata) {
@@ -147,9 +156,9 @@ const OrderIndex = (props) => {
                sizes="sm"
                value={search?.[`dt_created_at:btwn[0]`]}
                onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[0]') : setSearch({ ...search, ['dt_created_at:btwn[0]']: value }))}
-               label="Эхлэх огноо:"
+               // label="Эхлэх огноо:"
                typeOFDate="startOf"
-               className={fromEXCEL ? `` : 'custom_inp'}
+               // className={fromEXCEL ? `` : 'custom_inp'}
                width={fromEXCEL ? `180px` : '150px'}
             />
             <BsArrowRight className="arrow" />
@@ -160,13 +169,17 @@ const OrderIndex = (props) => {
                radiusfull
                value={search?.[`dt_created_at:btwn[1]`]}
                onChange={(_, value) => (!value ? removeParam('dt_created_at:btwn[1]') : setSearch({ ...search, ['dt_created_at:btwn[1]']: value }))}
-               label="Дуусах огноо:"
-               className={fromEXCEL ? `` : 'custom_inp'}
+               // label="Дуусах огноо:"
+               // className={fromEXCEL ? `` : 'custom_inp'}
                width={fromEXCEL ? `180px` : '150px'}
             />
          </DateFilterInp>
       )
    }
+
+   // order_number
+   // user_name
+
 
    return (
       <>
@@ -226,6 +239,38 @@ const OrderIndex = (props) => {
                }}
                columnCacheKey="order"
                hideSearch
+               additionalRight={
+                  props.user_id ? null : (
+                     <StyledTableFilter>
+                        <Select
+                           value={filter.type}
+                           onChange={(value) => {
+                              setFilter({ search: '', type: value })
+                           }}
+                           triggerClassName="custom_select one_line"
+                           placeholder="Шүүх..."
+                           onlyInp
+                           options={[
+                              { label: 'Хэрэглэгч нэрээр', value: 'user_name' },
+                              { label: 'Захиалга дугаараар', value: 'order_number' },
+                           ]}
+                        />
+                        <DebouncedInput
+                           disabled={!filter.type}
+                           value={filter.search}
+                           width="200px"
+                           onChange={(value) => {
+                              setFilter((prev) => ({ ...prev, search: prev.type ? value : '' }))
+                           }}
+                           placeholder={filter.type === 'order_number' ? 'Захиалга дугаараар' : 'Хэрэглэгчийн нэрээр хайх...'}
+                        />
+                     </StyledTableFilter>
+                  )
+               }
+               // searchValue=""
+               // setSearch={(value) => {
+               //    console.log(value, 'value')
+               // }}
                hideAction
                headAction={
                   <StyledHeadButtons>
@@ -309,6 +354,17 @@ const OrderIndex = (props) => {
 }
 
 export default OrderIndex
+
+const StyledTableFilter = styled.div`
+   display: flex;
+   gap: 8px;
+   align-items: center;
+   .custom_select {
+      border-radius: 50px;
+      width: 260px;
+      max-width: 260px;
+   }
+`
 
 const StyledAlertEXCEL = styled.div`
    display: flex;
@@ -404,15 +460,15 @@ const DateFilterInp = styled.div`
    display: flex;
    align-items: center;
    gap: 8px;
-   .custom_inp {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 2px;
-      .label {
-         margin-bottom: 0;
-      }
-   }
+   // .custom_inp {
+   //    display: flex;
+   //    flex-direction: row;
+   //    align-items: center;
+   //    gap: 2px;
+   //    .label {
+   //       margin-bottom: 0;
+   //    }
+   // }
    .label {
       border-bottom: none;
       padding-bottom: 0px;
