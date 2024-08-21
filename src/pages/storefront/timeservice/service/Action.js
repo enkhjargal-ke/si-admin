@@ -106,7 +106,7 @@ const Action = () => {
             url: `services/${serviceid}`,
          }),
       onSuccess: (resdata) => {
-         reset({ ...resdata?._source, id: resdata?._id })
+         reset({ ...resdata?._source, id: resdata?._id, category: resdata?._source?.category?._id ?? '' })
       },
       onError: () => navigate(`/webspaces/${storeid}/timeservice/service`),
    })

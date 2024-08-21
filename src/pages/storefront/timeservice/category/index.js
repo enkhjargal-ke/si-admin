@@ -1,38 +1,36 @@
-import React, { useState } from 'react';
-import Header from 'components/layouts/Header';
-import styled from 'styled-components';
-import { Dialog, Skeleton } from 'components/custom';
-import { BiDotsHorizontalRounded } from 'react-icons/bi';
-import { Empty as EmptySVG } from 'components/svgs/advanced';
+import React, { useState } from 'react'
+import Header from 'components/layouts/Header'
+import styled from 'styled-components'
+import { Dialog, Skeleton } from 'components/custom'
+import { BiDotsHorizontalRounded } from 'react-icons/bi'
+import { Empty as EmptySVG } from 'components/svgs/advanced'
 // import { Empty } from 'component/custom/assets/svgs';
-import { Empty } from 'components/custom/assets/svgs';
-import EmptyState from 'components/EmptyState';
-import { initialAction } from 'utils/config/enums';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
-import { qKey } from 'utils/config/queryKeys';
-import CategoryAction from './Action';
+import { Empty } from 'components/custom/assets/svgs'
+import EmptyState from 'components/EmptyState'
+import { initialAction } from 'utils/config/enums'
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
+import { qKey } from 'utils/config/queryKeys'
+import CategoryAction from './Action'
 
 const Category = (props) => {
-   const [select, setSelect] = useState(initialAction);
-   const { data, isLoading } = useQuery({
-      queryKey: [`${qKey.bookingCategory}/all`],
+   const [select, setSelect] = useState(initialAction)
+   const { data, isLoading, refetch } = useQuery({
+      queryKey: [`${qKey.bookingCategory}/search`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: 'services/catlist/all',
+            url: 'services/catlist/search',
             method: 'post',
             body: {
-               parent_id: '0',
-               sort: [
-                  {
-                     field: 'createdAt',
-                     order: 'desc',
-                  },
-               ],
+               parentId: '0',
+               sort: {
+                  field: 'createdAt',
+                  order: 'desc',
+               },
             },
          }),
-   });
+   })
    return (
       <StyledCategory>
          <Header
@@ -70,11 +68,9 @@ const Category = (props) => {
                                     {item._source.children?.data?.map((el, ind) => {
                                        return (
                                           <div key={ind} className="child_names">
-                                             {' '}
                                              {el._source?.name}
-                                             {/* {el._source?.published ? <PiEyeLight /> : <PiEyeSlashLight />} */}
                                           </div>
-                                       );
+                                       )
                                     })}
                                  </div>
                               ) : (
@@ -84,20 +80,20 @@ const Category = (props) => {
                               )}
                            </div>
                         </StyledCard>
-                     );
+                     )
                   })
                )}
             </div>
          )}
 
          <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
-            <CategoryAction {...{ setSelect, select }} />
+            <CategoryAction refetch={refetch} {...{ setSelect, select }} />
          </Dialog>
       </StyledCategory>
-   );
-};
+   )
+}
 
-export default Category;
+export default Category
 
 export const StyledCard = styled.div`
    ${(props) =>
@@ -111,7 +107,7 @@ export const StyledCard = styled.div`
          background:rgba(22, 45, 61, 0.5) linear-gradient(233deg, #ebdce1, #aae0eb 71%);
          background-blend-mode: multiply;
 `}
-`;
+`
 
 export const StyledCategory = styled.div`
    .card_parent {
@@ -255,4 +251,4 @@ export const StyledCategory = styled.div`
          // }
       }
    }
-`;
+`

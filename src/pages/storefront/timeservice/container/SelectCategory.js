@@ -16,52 +16,43 @@ import { ParentPath } from '../category/Action'
 import AddTextButton from 'pages/storefront/products/component/AddTextButton'
 import { EmptySm } from 'components/EmptyState'
 import { CgClose } from 'react-icons/cg'
-// import { CardTitle } from '../ProductAction';
-// import { IoAdd, IoCloseOutline } from 'react-icons/io5';
-// import { SlArrowRight } from "react-icons/sl";
-// const initial = { isOpen: false, value: '' };
 
 const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
    const refs = useRef()
    const [select, setSelect] = useState(initialAction)
    const [headNav, setHeadNav] = useState({ id: '0' })
    const [popover, setPopover] = useState(false)
-   // const [initial, setInitial] = useState(false);
 
    const {
       field,
       fieldState: { error },
    } = useController({ name, control, rules: { required: 'Ангилалаа сонгоно уу' } })
 
-   // hamgiin deed taliig ni avahdaa l ashiglana
    const { data, isSuccess, isLoading, isRefetching } = useQuery({
-      enabled: headNav?.id === '0',
-      queryKey: [`${qKey.bookingCategory}/all`],
+      queryKey: [`${qKey.bookingCategory}/catlist/search`, `${headNav?.id}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: 'services/catlist/all',
+            url: 'services/catlist/search',
             method: 'post',
             body: {
-               parentId: '0',
-               sort: [{
+               parentId: headNav?.id,
+               sort: {
                   field: 'createdAt',
                   order: 'desc',
-               },]
+               },
             },
          }),
    })
-
    const { data: findSelected, isSuccess: successSelect } = useQuery({
-      enabled: !!field.value,
-      queryKey: [`${qKey.bookingCategory}/find`, typeof field.value === 'object' ? field.value._id : field.value],
+      enabled: field.value === '' ? false : true,
+      queryKey: [`${qKey.bookingCategory}/find`, field.value],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `services/category/alt/${typeof field.value === 'object' ? field.value._id : field.value}`,
+            url: `services/category/${field.value}`,
          }),
    })
-
    const {
       data: dataOne,
       isSuccess: successOfOne,
@@ -72,72 +63,29 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `services/category/alt/${headNav?.id}`,
+            url: `services/category/${headNav?.id}`,
          }),
    })
    const renderData = useMemo(() => {
-      function cn(key, parentId) {
-         let filtered = dataOne?._source?.children?.categories_by_depth?.buckets?.find((item) => item.key === key)?.categories_by_parent?.buckets
-
-         if (parentId) {
-            // zowhon nested childrens iin toog avahiin tuld ashiglaj baigaa
-            filtered = filtered?.find((item) => item.key === parentId)
-         } else {
-            filtered = filtered?.at(0)
-         }
-
-         return filtered?.categories?.hits?.hits ?? []
-      }
-
-      let temparr = []
-
-      if (dataOne?._source?.depth === 0) {
-         temparr =
-            cn(1)?.map((item) => {
-               let child = []
-               cn(2, item._id)?.forEach((element) => {
-                  if (element._source.parentId === item._id) {
-                     child.push(element)
-                  }
-               })
-
-               return { ...item, _source: { ...item._source, children: { data: child } } }
-            }) ?? []
-      }
-
-      if (dataOne?._source?.depth === 1) {
-         temparr = cn(2)
-      }
-
-      // if (isSuccess && successOfOne) {
-      //    setInitial(true);
-      // }
-
-      return headNav?.id !== '0' ? temparr ?? [] : data?.data ?? []
+      return data?.data ?? []
    }, [isSuccess, isRefetching, successOfOne])
-
-   //zarim ued set hiihguin ulmaas shuud ashiglav find iig
-   // const selectedVal = useMemo(() => {
-   //    const value = renderData.find((item) => item._id === field.value)?._source?.name;
-   //    return value;
-   // }, [field.value, initial]);
 
    useQuery({
       enabled: isUpdate && Boolean(field.value),
-      queryKey: [`${qKey.bookingCategory}/setDefault`, `${typeof field.value === 'object' ? field.value._id : field.value}`],
+      queryKey: [`${qKey.bookingCategory}/setDefault`, `${field.value}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
-            url: `services/category/alt/${typeof field.value === 'object' ? field.value._id : field.value}`,
+            url: `services/category/${field.value}`,
          }),
       onSuccess: (resdata) => {
-         setHeadNav({ id: resdata?._source?.parentId })
+         setHeadNav({ id: resdata?._source?.parent_id })
       },
    })
 
    const catPats = useMemo(() => {
       return {
-         headNav: findSelected?._source?.parents ?? [],
+         headNav: findSelected?._source?.parent_cat ?? [],
          parentCat: { name: findSelected?._source?.name },
       }
    }, [successSelect])
@@ -154,8 +102,9 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
                   {headNav?.id !== '0' && (
                      <ParentPath
                         withSelect={dataOne?._source?.name}
-                        headNav={[...(dataOne?._source?.parents ?? []), dataOne?._source?.name] ?? []}
-                        onClick={() => setHeadNav({ id: dataOne?._source?.parentId })}
+                        headNav={[...(dataOne?._source?.path_list_name ?? [])]}
+                        onClick={() => setHeadNav({ id: dataOne?._source?.parent_id })}
+                        parentCat={{ ...dataOne?._source, id: dataOne?._id }}
                      />
                   )}
 
@@ -178,7 +127,7 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
                                        <MdOutlineKeyboardArrowRight /> <div className="count">{item?._source?.children?.data?.length}</div>
                                     </div>
                                  ) : (
-                                    <div/>
+                                    <div />
                                  )}
                               </div>
                            )
@@ -192,7 +141,7 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
                <span className={`text ${field.value ? `` : `holder`}`}>{findSelected?._source?.name ?? `Ангилал сонгох..`}</span>
 
                {field.value ? (
-                  <StyledClose onClick={()=>field.onChange('')}>
+                  <StyledClose onClick={() => field.onChange('')}>
                      <CgClose />
                   </StyledClose>
                ) : (
@@ -214,25 +163,23 @@ const SelectCategory = ({ name, control, isUpdate, fromFilter }) => {
 
 export default SelectCategory
 
-
-
-const StyledClose= styled.button`
-   background-color:${(props) => props.theme.bgHover};
-   border-radius:50%;
-   height:auto;
-   aspect-ratio:1/1;
-   padding:5px;
-   display:grid;
-   place-items:center;
-   border:1px solid ${(props) => props.theme.borderColor};
-   &:hover{
-      background-color:${(props) => props.theme.mainColor};
-      svg{
-         color:#FFF;
+const StyledClose = styled.button`
+   background-color: ${(props) => props.theme.bgHover};
+   border-radius: 50%;
+   height: auto;
+   aspect-ratio: 1/1;
+   padding: 5px;
+   display: grid;
+   place-items: center;
+   border: 1px solid ${(props) => props.theme.borderColor};
+   &:hover {
+      background-color: ${(props) => props.theme.mainColor};
+      svg {
+         color: #fff;
       }
    }
-   svg{
-      font-size:14px;
+   svg {
+      font-size: 14px;
    }
 `
 const StyledSelectSearch = styled(WrapperBox)`
