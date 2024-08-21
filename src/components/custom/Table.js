@@ -94,12 +94,17 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                   {additionalBtn?.({ data: row.original })}
                   {!props.hideAction && (
                      <>
-                        <div onClick={() => action?.(true, 'edit', row.original)} className="action">
-                           <SlPencil />
-                        </div>
-                        <div onClick={() => action?.(true, 'delete', row.original)} className="action">
-                           <GoTrash />
-                        </div>
+                        {props.hideActionType !== 'edit' && (
+                           <div onClick={() => action?.(true, 'edit', row.original)} className="action">
+                              <SlPencil />
+                           </div>
+                        )}
+
+                        {props.hideActionType !== 'delete' && (
+                           <div onClick={() => action?.(true, 'delete', row.original)} className="action">
+                              <GoTrash />
+                           </div>
+                        )}
                      </>
                   )}
                </Actionstyle>
@@ -129,17 +134,17 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
    useEffect(() => {
       if (props.columnCacheKey) {
          const cachedItem = localStorage.getItem(props.columnCacheKey)
-         if(cachedItem !== null){
+         if (cachedItem !== null) {
             table
-            ?.getAllLeafColumns()
-            .filter((item) => item.id !== 'action')
-            .forEach((column) => {
-               if (JSON.parse(cachedItem)?.includes(column.id)) {
-                  column.toggleVisibility(true)
-                  return
-               }
-               column.toggleVisibility(false)
-            })
+               ?.getAllLeafColumns()
+               .filter((item) => item.id !== 'action')
+               .forEach((column) => {
+                  if (JSON.parse(cachedItem)?.includes(column.id)) {
+                     column.toggleVisibility(true)
+                     return
+                  }
+                  column.toggleVisibility(false)
+               })
          }
       }
       setIsInitial(true)
@@ -157,13 +162,16 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
             {!props.hideHead && (
                <div className="header_parent">
                   {!props.hideSearch ? (
-                     <DebouncedInput
-                        value={props.setSearch ? props.searchValue : globalFilter ?? ''}
-                        onChange={(value) => props.setSearch?.(String(value)) ?? setGlobalFilter(String(value))}
-                        placeholder={props.searchPlaceHolder ?? 'Бүх талбараар хайх...'}
-                     />
+                     <>
+                        {props.additionalRight}
+                        <DebouncedInput
+                           value={props.setSearch ? props.searchValue : globalFilter ?? ''}
+                           onChange={(value) => (props.setSearch ? props.setSearch?.(String(value)) : setGlobalFilter(String(value)))}
+                           placeholder={props.searchPlaceHolder ?? 'Бүх талбараар хайх...'}
+                        />
+                     </>
                   ) : (
-                     <div />
+                     props.additionalRight ?? <div />
                   )}
                   <div className="right">
                      {headAction}
@@ -703,7 +711,7 @@ const Container = styled.div`
 
 // A debounced input react component
 export function DebouncedInput({ value: initialValue, onChange, debounce = 700, ...props }) {
-   const [value, setValue] = useState(initialValue)
+   const [value, setValue] = useState('')
 
    useEffect(() => {
       setValue(initialValue)

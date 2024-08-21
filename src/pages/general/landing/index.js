@@ -121,7 +121,7 @@ const StoreCard = ({ data, setModalOpen, animprop, setSearch }) => {
 
    const asLinkTag = (id, type) => {
       function link() {
-         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}/mainsetting`)
+         if (type === 'admin' || !data?.plan?.id) return navigate(`webspaces/${id}/dashboard`)  //mainsetting
          if (type === 'builder' || !data?.plan?.id) return window.open(`${window.urls.builder}/${data.id}?slug=/&type=page`, '_blank')
 
          window.open(`https://${id}`, '_blank')

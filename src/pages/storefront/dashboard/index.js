@@ -26,6 +26,16 @@ const IconsOfDevices = {
    tablet: MdOutlineTabletMac,
 }
 
+// const CountUp = (toNumber) => {
+//    console.log(toNumber, "-------->toNumber")
+//    const initial = 0
+//    for (let i = 0; i < toNumber; i++) {
+//       console.log("hello")
+//       initial + 1
+//       // return 
+//    }
+// }
+
 const Dashboard = (props) => {
    const { storeid } = useParams()
    const { dates, setDates } = useDateForDashboard()

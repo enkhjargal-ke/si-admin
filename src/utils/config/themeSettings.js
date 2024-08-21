@@ -251,7 +251,19 @@ export const GlobalStyles = createGlobalStyle`
       gap: 15px;
       padding: 25px 0px;
     }
-
+    .button_footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        padding-top: 6px;
+        button {
+           display: flex;
+           align-items: center;
+           svg {
+              font-size: 17px;
+           }
+        }
+     }
     [data-scrollable]{
         &::-webkit-scrollbar {
             width: 2px;

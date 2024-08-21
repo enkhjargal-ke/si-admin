@@ -1,25 +1,37 @@
-import React, { forwardRef } from 'react'
+import React, { forwardRef, useState } from 'react'
 import * as Select from '@radix-ui/react-select'
 import styled, { keyframes } from 'styled-components'
 import { DownArrow, CheckOnly } from './assets/svgs'
+import { CgClose } from 'react-icons/cg'
 
 const SelectInput = forwardRef(({ options, disabled, trigger, width, triggerClassName = '', ...props }, forwardRef) => {
+   const [key, setKey] = useState(+new Date())
    // saijruulaad buh gazar ashigla
    return (
-      <Select.Root disabled={disabled} defaultValue={props.defaultValue} value={props.value || props.value?.length > 0 ? props.value : undefined} onValueChange={props.onChange}>
+      <Select.Root key={key} disabled={disabled} defaultValue={props.defaultValue} value={!!props.value || props.value?.length > 0 ? props.value : undefined} onValueChange={props.onChange}>
          {trigger ? (
             <Select.SelectTrigger asChild>
                <div>{trigger}</div>
             </Select.SelectTrigger>
          ) : (
-            <SelectTrigger width={width} height={props.height??''} className={` input-${props.sizes ?? `md`} ${triggerClassName}`}>
-               <Select.Value className="values" placeholder={props.placeholder ?? 'Сонго...'} />
-
-               {!props.hideIcon && (
-                  <SelectIcon>
-                     <DownArrow />
-                  </SelectIcon>
-               )}
+            <SelectTrigger width={width} height={props.height ?? ''} className={` input-${props.sizes ?? `md`} ${triggerClassName}`}>
+               <Select.Value className="values" placeholder={<span className="text-primary-500">{props.placeholder ?? 'Сонго...'}</span>} />
+               {!props.hideIcon &&
+                  (!props.value ? (
+                     <SelectIcon>
+                        <DownArrow />
+                     </SelectIcon>
+                  ) : (
+                     <SelectIcon
+                        onClick={(e) => {
+                           e.stopPropagation()
+                           props.onChange?.(undefined)
+                           setKey(+new Date())
+                        }}
+                     >
+                        <CgClose />
+                     </SelectIcon>
+                  ))}
             </SelectTrigger>
          )}
          <Select.Portal>
@@ -90,7 +102,7 @@ const SelectTrigger = styled(Select.SelectTrigger)`
    padding: 5px 10px;
    padding-left: 10px;
    padding-right: 5px;
-   height: ${(props) => (props.height ?? `auto`)};
+   height: ${(props) => props.height ?? `auto`};
    gap: 8px;
    background-color: ${(props) => props.theme.boxBackground};
    color: ${(props) => props.theme.lightTextColor};

@@ -1,15 +1,20 @@
 import React, { useState } from 'react'
-// import { converts } from 'utils/hooks/queriesWithTranlate';
 import request from 'utils/request'
 import { useQuery } from '@tanstack/react-query'
+import { GrList } from 'react-icons/gr'
 // import TableComponent from 'components/custom/Table';
+// import { converts } from 'utils/hooks/queriesWithTranlate';
 import { qKey } from 'utils/config/queryKeys'
 import { Table, Dialog } from 'components/custom'
 import HistoryOfOrder from './HistoryOfOrder'
+// import { RiVipCrown2Line } from 'react-icons/ri'
+// import UserAction from './UserAction'
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 const UserList = () => {
    const [select, setSelect] = useState({ open: false, type: 'add', data: undefined })
+   // const [selectAction, setSelectAction] = useState({ open: false, type: 'add', data: undefined })
+
    const [pagination, setPagination] = useState(defaultpag)
 
    const { isLoading, data } = useQuery({
@@ -35,23 +40,32 @@ const UserList = () => {
             loading={isLoading}
             columns={columnDef}
             data={data?.users ?? []}
-            action={(isopen, type, data) => setSelect({ open: isopen, type: type, data: data })}
-            // additionalBtn={({ data }) => (
-            //    <div onClick={() => handle(true, 'copy', data)} className="action">
-            //       <BiDuplicate />
-            //    </div>
-            // )}
-            // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
             // hideHead
+            additionalBtn={({ data }) => {
+               return (
+                  <>
+                     {/* <div onClick={() => setSelectAction({ open: true, type: 'edit', data: data })} className="action">
+                        <RiVipCrown2Line />
+                     </div> */}
+                     <div onClick={() => setSelect({ open: true, type: 'edit', data: data })} className="action">
+                        <GrList />
+                     </div>
+                  </>
+               )
+            }}
+            hideAction
             hideSearch
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
          />
          <Dialog title="Хэрэглэгчийн захиалгын жагсаалт" width={900} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
-            {/* <WebCreateAction setModalOpen={setSelect} select={select} /> */}
-            <HistoryOfOrder select={select}/>
+            <HistoryOfOrder select={select} />
          </Dialog>
+
+         {/* <Dialog title="Vip дугаарыг нэмдэх" width={400} onCancel={() => setSelectAction({ open: false, type: 'add' })} open={selectAction.open}>
+            <UserAction select={select} handle={() => setSelectAction({ open: false, type: 'add' })} />
+         </Dialog> */}
       </>
    )
 }
