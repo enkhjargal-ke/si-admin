@@ -17,7 +17,7 @@ const SelectInput = forwardRef(({ options, disabled, trigger, width, triggerClas
             <SelectTrigger width={width} height={props.height ?? ''} className={` input-${props.sizes ?? `md`} ${triggerClassName}`}>
                <Select.Value className="values" placeholder={<span className="text-primary-500">{props.placeholder ?? 'Сонго...'}</span>} />
                {!props.hideIcon &&
-                  (!props.value ? (
+                  (!props.value || !props.withCloseIcon ? (
                      <SelectIcon>
                         <DownArrow />
                      </SelectIcon>

@@ -247,6 +247,7 @@ const OrderIndex = (props) => {
                            onChange={(value) => {
                               setFilter({ search: '', type: value })
                            }}
+                           withCloseIcon
                            triggerClassName="custom_select one_line"
                            placeholder="Шүүх..."
                            onlyInp
