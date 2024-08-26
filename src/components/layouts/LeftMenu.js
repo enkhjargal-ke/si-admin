@@ -21,7 +21,7 @@ import { permissionKey } from 'components/PermissionWrapper'
 
 // getWebList
 
-const subHeight = 45
+const subHeight = 36
 const heightAddition = 32
 
 const orderWarn = {
@@ -253,7 +253,7 @@ const StyledMenu = styled.div`
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 9px 10px;
+      padding: 8px 10px;
       cursor: pointer;
       .toooltipv2 {
          position: absolute;
@@ -270,13 +270,13 @@ const StyledMenu = styled.div`
          fill: ${(props) => props.theme.lightTextColor};
       }
       .basic_icon {
-         width: 24px;
-         height: 24px;
+         width: 20px;
+         height: 20px;
       }
       .text {
-         font-size: ${(props) => props.theme.fs2};
+         font-size: ${(props) => props.theme.fs};
          color: ${(props) => props.theme.lightTextColor};
-         // font-weight: ${(props) => props.theme.fontSemiBold};
+         font-weight: ${(props) => props.theme.fontSemiBold};
       }
       .arrow_icon {
          position: absolute;

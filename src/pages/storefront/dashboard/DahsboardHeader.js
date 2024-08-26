@@ -180,9 +180,15 @@ const DahsboardHeader = () => {
                >
                   <div className="date_select">
                      <div className="values">
-                        <span>{dates.start?.slice(0, 10)}</span>
-                        <span>-</span>
-                        <span> {dates.end?.slice(0, 10)}</span>
+                        {PRESETS.find((item) => item.name === watch('preset')) ? (
+                           PRESETS.find((item) => item.name === watch('preset'))?.label
+                        ) : (
+                           <>
+                              <span>{dates.start?.slice(0, 10)}</span>
+                              <span>-</span>
+                              <span> {dates.end?.slice(0, 10)}</span>
+                           </>
+                        )}
                      </div>
 
                      <DateSvg />

@@ -126,12 +126,12 @@ const Container = styled.nav`
          .active_arrow{
             display:none;
             position:absolute;
-            top:-8px;
+            top:-10px;
             right:0%;
          }
       }
       .actives{
-         transform:translateY(8px);
+         transform:translateY(4px);
          display:block;
          .active_arrow{
             display:block;
