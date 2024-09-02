@@ -2,7 +2,7 @@ import React from 'react'
 // import { qKey } from "utils/config/queryKeys";
 import { permissionKey } from 'components/PermissionWrapper'
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
-import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow, Monitoring } from 'components/svgs/menu' // Monitoring
+import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow, Monitoring, Trip as TripIcon } from 'components/svgs/menu' // Monitoring
 const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
@@ -67,6 +67,16 @@ const HotelService = React.lazy(() => import('pages/storefront/hotel/service'))
 const HotelServiceAction = React.lazy(() => import('pages/storefront/hotel/service/Action'))
 const OrderReservation = React.lazy(() => import('pages/storefront/hotel/order'))
 const OrderCalendar = React.lazy(() => import('pages/storefront/hotel/orderCalendar'))
+const Trip = React.lazy(() => import('pages/storefront/trip'))
+const TripAction = React.lazy(() => import('pages/storefront/trip/TripAction'))
+const TripDestination = React.lazy(() => import('pages/storefront/trip/Destination'))
+const TripDestinationAction = React.lazy(() => import('pages/storefront/trip/Destination/Action'))
+const TripSchedule = React.lazy(() => import('pages/storefront/trip/Schedule'))
+const TripScheduleAction = React.lazy(() => import('pages/storefront/trip/Schedule/Action'))
+const TripCategory = React.lazy(() => import('pages/storefront/trip/Category'))
+const TripCategoryAction = React.lazy(() => import('pages/storefront/trip/Category/Action'))
+const TripOrder = React.lazy(() => import('pages/storefront/trip/Order'))
+const TripOrderAction = React.lazy(() => import('pages/storefront/trip/Order/Action'))
 
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
@@ -162,6 +172,23 @@ export default [
          { name: '#', path: 'service/:serviceId', Component: HotelServiceAction },
          { name: 'Захиалга', path: 'order', Component: OrderReservation },
          { name: 'Календарь (захиалга)', path: 'orderCalendar', Component: OrderCalendar },
+      ],
+   },
+   {
+      name: 'Аялал',
+      path: 'trip',
+      icon: TripIcon, // webbuilder
+      subMenu: [
+         { name: 'Аялал', path: '', Component: Trip },
+         { name: '#', path: ':tripId', Component: TripAction },
+         { name: 'Аялалын хуваарь', path: 'schedule', Component: TripSchedule },
+         { name: '#', path: 'schedule/:scheduleId', Component: TripScheduleAction },
+         { name: 'Аялалын ангилал', path: 'category', Component: TripCategory },
+         { name: '#', path: 'category/:categoryId', Component: TripCategoryAction },
+         { name: 'Аялалын очих газар', path: 'destination', Component: TripDestination },
+         { name: '#', path: 'destination/:destinationId', Component: TripDestinationAction },
+         { name: 'Захиалга', path: 'order', Component: TripOrder },
+         { name: '#', path: 'order/:orderId', Component: TripOrderAction },
       ],
    },
 

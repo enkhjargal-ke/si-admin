@@ -1,0 +1,311 @@
+import React, { useState } from 'react'
+import Header from 'components/layouts/Header'
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
+import { qKey } from 'utils/config/queryKeys'
+import { DatePicker, Dialog, ImageHolder, Table, TooltipComponent } from 'components/custom'
+import Action from './Action'
+import { initialAction } from 'utils/config/enums'
+import moment from 'moment'
+import styled from 'styled-components'
+import { BsArrowRight } from 'react-icons/bs'
+import ContentImage from 'components/ImageContent'
+import { PiEyeLight } from 'react-icons/pi'
+const now = moment()
+// const initialSort = { id: 'created_at', desc: true }
+const defaultpag = { pageSize: 10, pageIndex: 0 }
+
+function index(props) {
+   const [select, setSelect] = useState(initialAction)
+   const [pagination, setPagination] = useState(defaultpag)
+
+   //  const [filters, setFilters] = useState({})
+   //  const [sort, setSort] = useState([initialSort])
+
+   const {
+      data: trips = [],
+      isLoading: isLoadingTrips,
+      refetch: refetchTrips,
+   } = useQuery({
+      queryKey: [`${qKey.trip}`, pagination?.pageSize, pagination?.pageIndex],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `${qKey.trip}`,
+            searchParams: {
+               page: pagination?.pageIndex + 1,
+               size: pagination.pageSize,
+            },
+            method: 'get',
+         }),
+      onSuccess: (resdata) => {
+         if (resdata) {
+            setPagination((prev) => ({ ...prev, total: resdata.meta?.itemCount }))
+         }
+      },
+   })
+
+   //  const handle = (isOpen, type, data) => {
+   //     setSelect({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
+   //  }
+   const rowAction = (name, condition, data) => {
+      if (name === 'action') {
+         setSelect({ isOpen: true, type: condition, data })
+      }
+   }
+   return (
+      <>
+         <Header onClick={() => setSelect({ isOpen: true, type: 'add', data: {} })} title={props.name} />
+         <Table
+            isScroll
+            loading={isLoadingTrips}
+            columns={columnDef}
+            data={trips?.map((item) => ({ id: item?._id, ...item?._source, rowAction })) ?? []}
+            manualPagination
+            pagination={pagination}
+            setPagination={setPagination}
+            // manualSorting
+            // sort={sort}
+            // setSort={setSort}
+         />
+         <Dialog width={500} title={props.name} open={select.isOpen && select?.type === 'show'} drawer onCancel={() => setSelect((prev) => ({ ...prev, isOpen: false }))}>
+            <Schedules setSelect={setSelect} select={select} />
+         </Dialog>
+         <Dialog width={500} title={props.name} open={select.isOpen && select?.type !== 'show'} drawer onCancel={() => setSelect((prev) => ({ ...prev, isOpen: false }))}>
+            <Action setSelect={setSelect} select={select} refetch={refetchTrips} />
+         </Dialog>
+      </>
+   )
+}
+
+const Schedules = ({ select, setSelect }) => {
+   const [range, setRange] = useState({
+      startDate: now.startOf('month').format('YYYY-MM-DD'),
+      endDate: now.endOf('month').format('YYYY-MM-DD'),
+   })
+   const { isLoading, data } = useQuery({
+      queryKey: [qKey.trip, range, select],
+      queryFn: () =>
+         request({
+            url: `${qKey.trip}-schedule`,
+            mainUrl: window.urls.product,
+            searchParams: {
+               tripId: select?.data?.id,
+               ...range,
+            },
+         }),
+   })
+
+   const handle = (isOpen, type, data) => {
+      setSelect({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
+   }
+
+   return (
+      <StyledSchdule>
+         <StyledFilter>
+            <DateFilterInp>
+               <DatePicker
+                  onlyInp={true}
+                  radiusfull
+                  sizes="sm"
+                  value={range?.startDate}
+                  name="startDate"
+                  onChange={(_, value) => setRange({ ...range, startDate: moment(value).format('YYYY-MM-DD') })}
+                  width={`100px`}
+                  hideClose
+               />
+               <BsArrowRight className="arrow" />
+               <DatePicker
+                  onlyInp={true}
+                  sizes="sm"
+                  radiusfull
+                  value={range?.endDate}
+                  onChange={(_, value) => setRange({ ...range, endDate: moment(value).format('YYYY-MM-DD') })}
+                  width={`100px`}
+                  hideClose
+               />
+            </DateFilterInp>
+         </StyledFilter>
+
+         <Table hideHead isScroll loading={isLoading} columns={columnDefSchedule} action={handle} data={data?.map((item) => ({ id: item?._id, ...item?._source })) ?? []} />
+      </StyledSchdule>
+   )
+}
+
+export default index
+const StyledSchdule = styled.div`
+   //  align-items: center;
+   padding: 10px 25px;
+`
+const StyledFilter = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   margin-bottom: 25px;
+   .filtered_button {
+      max-width: 200px;
+      width: max-content;
+      border-radius: 50px;
+      padding: 6px 10px;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.lightMainColor};
+      color: ${(props) => props.theme.mainColor};
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      .custom_icon {
+         position: absolute;
+         right: -6px;
+         top: -40%;
+         opacity: 0;
+         scale: 0.5;
+         transition: all 0.2s ease;
+         cursor: pointer;
+         font-size: 20px;
+         color: red;
+         &:hover {
+            color: ${(props) => props.theme.dangerColor};
+         }
+      }
+      &:hover {
+         .custom_icon {
+            opacity: 1;
+            scale: 1;
+         }
+      }
+   }
+   .v2 {
+      cursor: pointer;
+      &:hover {
+         background-color: ${(props) => props.theme.bgHover};
+      }
+      svg {
+         font-size: 16px;
+      }
+   }
+`
+const DateFilterInp = styled.div`
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   .custom_inp {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      .label {
+         margin-bottom: 0;
+      }
+   }
+   .label {
+      border-bottom: none;
+      padding-bottom: 0px;
+      margin-bottom: 8px;
+   }
+   .arrow {
+      font-size: 36px;
+      color: ${(props) => props.theme.mainColor};
+   }
+`
+const columnDefSchedule = [
+   {
+      header: 'Эхлэх огноо',
+      accessorKey: 'startDate',
+      size: 50,
+      enableHiding: false,
+   },
+   {
+      header: 'Дуусах огноо',
+      accessorKey: 'endDate',
+      size: 50,
+      enableHiding: false,
+   },
+]
+const columnDef = [
+   {
+      header: 'Зураг',
+      accessorKey: 'image',
+      size: 50,
+      cell: ({ getValue }) => {
+         return (
+            <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="200px" content={<ContentImage value={getValue()} />}>
+               <StyledImage>
+                  <img src={getValue() ? `${getValue()}?w=100` : ImageHolder} alt="img" />
+               </StyledImage>
+            </TooltipComponent>
+         )
+      },
+      enableHiding: false,
+   },
+   {
+      header: 'Аялалын нэр',
+      accessorKey: 'name',
+      enableHiding: false,
+   },
+
+   {
+      header: 'Хуваарийн тоо',
+      accessorKey: 'schedules',
+      enableSorting: false,
+      cell: ({ getValue }) => {
+         return <>{getValue() ? getValue()?.length : 'Хуваарь олдсонгүй'}</>
+      },
+   },
+   {
+      header: '',
+      accessorKey: 'action',
+      size: 150,
+      enableSorting: false,
+      cell: ({ row }) => {
+         return (
+            <Actionstyle className="table_actions">
+               <div className="action" onClick={() => row.original?.rowAction('action', 'show', row?.original)}>
+                  <PiEyeLight />
+               </div>
+            </Actionstyle>
+         )
+      },
+   },
+]
+const StyledImage = styled.div`
+   display: grid;
+   place-items: left;
+   img {
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      width: 35px;
+      height: 35px;
+      overflow: hidden;
+      object-fit: cover;
+   }
+`
+const Actionstyle = styled.div`
+   display: flex;
+   align-items: center;
+   justify-content: start;
+   gap: 8px;
+   opacity: 0;
+   .action {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid ${(props) => props.theme.borderColor};
+      background-color: ${(props) => props.theme.boxBackground};
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      svg {
+         transition: all 0.2s ease;
+         // color: ${(props) => props.theme.lightTextColor};
+         color: ${(props) => props.theme.mainColor};
+         font-size: 16px;
+      }
+      &:hover {
+         background-color: ${(props) => props.theme.mainColor};
+         svg {
+            transform: scale(1.1);
+            color: #fff;
+         }
+      }
+   }
+`

@@ -53,7 +53,7 @@ const index = (props) => {
          }),
       onSuccess: (resdata) => {
          if (resdata) {
-            setData(resdata?.data?.map((item) => ({ ...item, rowAction })))
+            setData(resdata?.data?.map((item) => ({ ...item, rowAction })) ?? [])
          }
       },
    })
