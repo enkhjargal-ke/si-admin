@@ -30,6 +30,7 @@ export const qKey = Object.freeze({
    reservationRatePlan: 'reservation/rate-plan',
    reservationService: 'reservation/service',
    reservationRoom: 'reservation/room',
+   trip: 'trip',
    bookingCategory: 'services/catlist',
    services: 'services',
    inventory: 'inventory',

@@ -36,7 +36,7 @@ const StyledSwitch = styled.div`
    display: flex;
    align-items: center;
    justify-content: start;
-   flex-direction: row ${(props) => (props.reverse ? `-reverse` : ``)};
+   flex-direction: row${(props) => (props.reverse ? `-reverse` : ``)};
    gap: 14px;
    .label {
       font-size: ${(props) => props.theme.fs2};
