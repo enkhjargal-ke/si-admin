@@ -354,9 +354,18 @@ const columnDef = [
    {
       header: 'Өөрчлөгдсөн огноо',
       accessorKey: 'updatedAt',
-      // cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
       cell: ({ getValue }) => formatDateToCustomISO(new Date(getValue()))?.slice(0, 16)?.replace('T', ' / '),
    },
+   {
+      header: 'Үлдэгдэл',
+      accessorKey: 'stock',
+      size: 80,
+      cell: ({ getValue }) => {
+         return <StyledPrice>{getValue()}</StyledPrice>
+      },
+      // enableSorting: false,
+   },
+
    {
       header: 'Хөнгөлөлт',
       accessorKey: 'discount',
@@ -369,6 +378,7 @@ const columnDef = [
          )
       },
       enableSorting: false,
+      defaultHide: true,
    },
    {
       header: 'Брэнд',

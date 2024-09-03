@@ -78,6 +78,9 @@ const TripCategoryAction = React.lazy(() => import('pages/storefront/trip/Catego
 const TripOrder = React.lazy(() => import('pages/storefront/trip/Order'))
 const TripOrderAction = React.lazy(() => import('pages/storefront/trip/Order/Action'))
 
+// const Loyalty = React.lazy(() => import('pages/storefront/loyalty'))
+// const LoyaltyAction = React.lazy(() => import('pages/storefront/loyalty/LoyaltyAction'))
+
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
 export default [
@@ -101,6 +104,10 @@ export default [
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
          { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
+
+         // { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
+         // { name: '#', path: 'loyalty/:loyalty', Component: LoyaltyAction },
+         
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },

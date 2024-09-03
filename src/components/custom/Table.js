@@ -160,7 +160,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
       <Container hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
          <div className={`table_container ${props.asTable ? `asTable` : ``}`}>
             {!props.hideHead && (
-               <div className="header_parent">
+               <div className={`header_parent ${props.headerReverse ? `header_parent_reverse` : ``}`}>
                   {!props.hideSearch ? (
                      <>
                         {props.additionalRight}
@@ -175,36 +175,38 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                   )}
                   <div className="right">
                      {headAction}
-                     <Popover
-                        content={
-                           <PopoverContentStyle>
-                              {table
-                                 .getAllLeafColumns()
-                                 .filter((item) => item.id !== 'action')
-                                 .map((column) => {
-                                    return (
-                                       <div key={column?.id} className={`check_items ${column.getCanHide() ? `` : `disabled`}`}>
-                                          <label className="label_item">
-                                             <input
-                                                disabled={!column.getCanHide()}
-                                                {...{
-                                                   type: 'checkbox',
-                                                   checked: column.getIsVisible(),
-                                                   onChange: column.getToggleVisibilityHandler(),
-                                                }}
-                                             />
-                                             {column?.columnDef?.header?.toString()}
-                                          </label>
-                                       </div>
-                                    )
-                                 })}
-                           </PopoverContentStyle>
-                        }
-                     >
-                        <Button sizes="sm" fullradius variant="default" className="select_btn">
-                           {table.getVisibleLeafColumns()?.filter((item) => item.id !== 'action').length} <MdKeyboardArrowDown />
-                        </Button>
-                     </Popover>
+                     {!props.isHideColumnAction && (
+                        <Popover
+                           content={
+                              <PopoverContentStyle>
+                                 {table
+                                    .getAllLeafColumns()
+                                    .filter((item) => item.id !== 'action')
+                                    .map((column) => {
+                                       return (
+                                          <div key={column?.id} className={`check_items ${column.getCanHide() ? `` : `disabled`}`}>
+                                             <label className="label_item">
+                                                <input
+                                                   disabled={!column.getCanHide()}
+                                                   {...{
+                                                      type: 'checkbox',
+                                                      checked: column.getIsVisible(),
+                                                      onChange: column.getToggleVisibilityHandler(),
+                                                   }}
+                                                />
+                                                {column?.columnDef?.header?.toString()}
+                                             </label>
+                                          </div>
+                                       )
+                                    })}
+                              </PopoverContentStyle>
+                           }
+                        >
+                           <Button sizes="sm" fullradius variant="default" className="select_btn">
+                              {table.getVisibleLeafColumns()?.filter((item) => item.id !== 'action').length} <MdKeyboardArrowDown />
+                           </Button>
+                        </Popover>
+                     )}
                   </div>
                   {/* {table.getAllLeafColumns().map((column) => {
                return (
@@ -567,6 +569,13 @@ const Container = styled.div`
          top: 0;
          z-index: 1;
       }
+      .header_parent_reverse {
+         flex-direction: row-reverse;
+         // justify-content: space-between;
+         // display: grid;
+         // grid-template-columns: 1fr auto;
+         // grid-auto-flow: dense;
+      }
       table {
          // user-select: none;
          border-collapse: collapse;
@@ -636,6 +645,7 @@ const Container = styled.div`
                padding: 28px 0px;
                .text_empty {
                   color: ${(props) => props.theme.sectionBorderColor};
+                  font-size: ${(props) => props.theme.fs3};
                }
             }
             .td_rows {
@@ -726,7 +736,7 @@ export function DebouncedInput({ value: initialValue, onChange, debounce = 700, 
    }, [debounce, value])
 
    return (
-      <TextInput
+      <StyledDebounceInput
          onlyInp={props.onlyInp ?? true}
          addonBefore={<IoSearchOutline />}
          width={props.width ?? `250px`}
@@ -738,6 +748,10 @@ export function DebouncedInput({ value: initialValue, onChange, debounce = 700, 
       />
    )
 }
+
+const StyledDebounceInput = styled(TextInput)`
+   width:max-content;
+`
 
 const Actionstyle = styled.div`
    display: flex;
