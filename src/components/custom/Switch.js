@@ -43,7 +43,7 @@ const StyledSwitch = styled.div`
       color: ${(props) => props.theme.lightTextColor};
       display:flex;
       align-items:center;
-      gap:10px;
+      gap:8px;
    }
 `;
 

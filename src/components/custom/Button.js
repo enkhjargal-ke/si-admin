@@ -173,8 +173,8 @@ const ButtonStyle = styled.div`
       font-size: ${(props) => props.theme.fs3};
       svg {
          font-size: 19px;
-         width: 22px;
-         height: 22px;
+         width: 20px;
+         height: 20px;
       }
    }
 
