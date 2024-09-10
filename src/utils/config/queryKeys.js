@@ -48,7 +48,12 @@ export const qKey = Object.freeze({
 
    methodlist:'method/list',
    credential:'credential',
-   permission:'permission'
+   permission:'permission',
+
+
+   earn_list:'earn/list',
+   redeem_config:'redeem/config',
+   expiry_config:'expiry/config',
 });
 
 
