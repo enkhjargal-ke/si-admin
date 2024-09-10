@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Header from 'components/layouts/Header'
 import EmptyState from 'components/EmptyState'
 import { TranslateSVG } from 'components/svgs/advanced'
-import Action from './Action'
+import LanguageSelectAction from './LanguageSelectAction'
 import { WrapperBox } from 'utils/elements/Styles'
 import { Skeleton, Dialog } from 'components/custom'
 import { MNG } from 'components/svgs/flags'
@@ -288,7 +288,7 @@ const Translate = (props) => {
             </div>
          )}
          <Dialog title="Хэл сонгох" width={300} open={select.isOpen} onCancel={(e) => setSelect((prev) => ({ ...prev, isOpen: e }))}>
-            <Action setSelect={setSelect} listdata={langlist?.languages ?? []} refetch={refetch} />
+            <LanguageSelectAction setSelect={setSelect} listdata={langlist?.languages ?? []} refetch={refetch} />
          </Dialog>
       </Container>
    )

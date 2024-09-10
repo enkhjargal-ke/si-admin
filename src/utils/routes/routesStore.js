@@ -68,7 +68,7 @@ const HotelServiceAction = React.lazy(() => import('pages/storefront/hotel/servi
 const OrderReservation = React.lazy(() => import('pages/storefront/hotel/order'))
 const OrderCalendar = React.lazy(() => import('pages/storefront/hotel/orderCalendar'))
 
-// const Loyalty = React.lazy(() => import('pages/storefront/loyalty'))
+const Loyalty = React.lazy(() => import('pages/storefront/loyalty'))
 // const LoyaltyAction = React.lazy(() => import('pages/storefront/loyalty/LoyaltyAction'))
 
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
@@ -95,7 +95,7 @@ export default [
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
          { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
 
-         // { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
+         { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
          // { name: '#', path: 'loyalty/:loyalty', Component: LoyaltyAction },
          
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },

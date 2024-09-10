@@ -12,7 +12,7 @@ const Action = ({ setSelect, listdata, refetch }) => {
    const { storeid } = useParams();
    const { control, setValue, watch, reset } = useForm({ defaultValues: initial });
    const state = watch();
-   const { data } = useQuery({ queryKey: ['language'], queryFn: () => request({ url: 'web/language/list' }) });
+   const { data } = useQuery({ queryKey: ['language'], queryFn: () => request({ url: 'web/language/list' }) })
 
    const { mutate } = useMutation({
       mutationKey: ['language'],
@@ -20,8 +20,8 @@ const Action = ({ setSelect, listdata, refetch }) => {
          request({ mainUrl: window.urls.web, body: {}, method: 'post', url: `web/language/${body.key}`, headerBody: { webId: storeid } }),
       onSuccess: () => {
          useReFetch(qKey.web, storeid);
-         setSelect({ isOpen: false, data: state });
-         refetch();
+         setSelect?.({ isOpen: false, data: state });
+         refetch?.();
       },
    });
 
@@ -48,7 +48,6 @@ const Action = ({ setSelect, listdata, refetch }) => {
                selectValue="key"
                selectLabel="name"
             />
-           
          </div>
          <Button disabled={!state.key} onClick={saveAction} className="submit_btn">
             Хадгалах
