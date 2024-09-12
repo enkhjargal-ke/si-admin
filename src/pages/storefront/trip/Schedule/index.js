@@ -23,7 +23,7 @@ function index(props) {
    //  const [sort, setSort] = useState([initialSort])
 
    const {
-      data: trips = [],
+      data: trips,
       isLoading: isLoadingTrips,
       refetch: refetchTrips,
    } = useQuery({
@@ -53,6 +53,7 @@ function index(props) {
          setSelect({ isOpen: true, type: condition, data })
       }
    }
+
    return (
       <>
          <Header onClick={() => setSelect({ isOpen: true, type: 'add', data: {} })} title={props.name} />
@@ -60,7 +61,7 @@ function index(props) {
             isScroll
             loading={isLoadingTrips}
             columns={columnDef}
-            data={trips?.map((item) => ({ id: item?._id, ...item?._source, rowAction })) ?? []}
+            data={trips?.data?.map((item) => ({ id: item?._id, ...item?._source, rowAction })) ?? []}
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
