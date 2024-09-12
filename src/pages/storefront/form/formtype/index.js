@@ -16,10 +16,13 @@ import { BsTrash3 } from 'react-icons/bs'
 import SelectWithIcon from 'components/SelectWithIcon'
 import { columns, StyledItem, selectTypes, ftAssets } from '../components/SelectItems'
 
+import { Properties } from 'pages/storefront/products/container'
+import { WrapperBox } from 'utils/elements/Styles'
+
 import DeleteContent from 'components/DeleteContent'
 
 const initialchoice = { value: 'Сонголт 1', label: 'Сонголт 1', focus: true }
-const initial = { title: '', description: '' }
+const initial = { title: '', description: '', properties: {} }
 const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice: [initialchoice] }
 // const = [ 'active', 'inactive', 'exceeded', 'expired' ]
 
@@ -68,7 +71,6 @@ const Forms = () => {
          },
       },
    })
-
    // .[getDefaultLang()]
 
    const mainState = watch()
@@ -109,6 +111,9 @@ const Forms = () => {
       }
 
       const bodyData = { ...data, onlyAuth: false, status: 'active', fields: withError }
+
+      // console.log(data, '---------->data')
+      // console.log(bodyData, "------------->bodyData")
       mutate({ url: '/full', method: 'patch', data: bodyData }, { onSuccess: () => navigate(`/webspaces/${storeid}/form`) })
    }
 
@@ -245,6 +250,7 @@ const Forms = () => {
                               </StyledInput>
                            </div>
                         </StyledCard>
+
                         {cardlist?.map((item, index) => {
                            const findedCol = columns(ftAssets)?.find((el) => el.value === item.type)
                            const isFocus = item.focus && cardlist.length > 1
@@ -375,6 +381,10 @@ const Forms = () => {
                               // </QueueAnimate>
                            )
                         })}
+
+                        <WrapperBox padding="0px" className="wrap_box">
+                           <Properties {...{ setValue, product: mainState }} />
+                        </WrapperBox>
                      </>
                   )}
                </div>
@@ -431,7 +441,11 @@ const Container = styled.div`
       width: 100%;
       max-width: 700px;
    }
-
+   .wrap_box {
+      width:100%;
+      margin-bottom: 0px;
+     
+   }
    .form_parent {
       display: flex;
       justify-content: center;
