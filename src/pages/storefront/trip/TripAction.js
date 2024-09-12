@@ -68,7 +68,12 @@ function TripAction() {
       queryKey: [qKey.trip, tripId],
       queryFn: () => request({ mainUrl: window.urls.product, url: `trip/${tripId}` }),
       onSuccess: (resdata) => {
-         reset({ ...resdata._source, id: resdata?._id })
+         reset({
+            ...resdata._source,
+            id: resdata?._id,
+            includedItems: resdata._source?.includedItems?.map((item) => ({ ...item, icon: { url: item.icon } })) ?? [],
+            notIncludedItems: resdata._source?.notIncludedItems?.map((item) => ({ ...item, icon: { url: item.icon } })) ?? [],
+         })
       },
    })
 
@@ -91,10 +96,12 @@ function TripAction() {
          }
       },
    })
+
    const onChange = (name, value) => {
       clearErrors()
       setValue(name, value)
    }
+
    const onSubmit = (data) => {
       if (data?.itineraries.length === 0) {
          messageAlert('Аялалын хөтөлбөр оруулна уу', 'error')
@@ -104,7 +111,11 @@ function TripAction() {
          messageAlert('Аялалын дэлгэрэнгүй оруулна уу', 'error')
          return
       }
-      mutate(data)
+      mutate({
+         ...data,
+         includedItems: data?.includedItems?.map((item) => ({ ...item, icon: item.icon?.url })) ?? [],
+         notIncludedItems: data?.notIncludedItems?.map((item) => ({ ...item, icon: item.icon?.url })) ?? [],
+      })
    }
 
    return (
@@ -181,7 +192,7 @@ function TripAction() {
                         width="240px"
                         name={`description`}
                         value={trip?.description}
-                        setChange={(name, value) => {
+                        setChange={(_, value) => {
                            setValue(`description`, value)
                         }}
                         label="Аялалын дэлгэрэнгүй"

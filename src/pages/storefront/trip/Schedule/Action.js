@@ -55,7 +55,7 @@ function Action({ setSelect, select, refetch, tripId }) {
       },
    })
 
-   const { data: trips = [], isLoading: isLoadingTrips } = useQuery({
+   const { data: trips, isLoading: isLoadingTrips } = useQuery({
       queryKey: [`${qKey.trip}`],
       queryFn: () =>
          request({
@@ -127,7 +127,7 @@ function Action({ setSelect, select, refetch, tripId }) {
                   isClearable={false}
                   rules={{ required: true }}
                   isDisabled={tripId ? true : isUpdate ? true : false}
-                  options={trips?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? []}
+                  options={trips?.data?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? []}
                />
                <div className="half_row">
                   <DatePicker label="Эхлэх огноо" name={`startDate`} control={control} rules={{ required: 'Огноо оруулна уу' }} />

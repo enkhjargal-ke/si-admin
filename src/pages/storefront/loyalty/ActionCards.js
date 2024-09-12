@@ -133,7 +133,6 @@ const StyledCards = styled.div`
             font-size: ${(props) => props.theme.fs2};
             color: ${(props) => props.theme.lightTextColor};
             margin-bottom: 25px;
-
          }
          .action_parent {
             display: flex;
