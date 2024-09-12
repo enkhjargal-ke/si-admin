@@ -101,7 +101,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                         )}
 
                         {props.hideActionType !== 'delete' && (
-                           <div onClick={() => action?.(true, 'delete', row.original)} className="action">
+                           <div onClick={() => action?.(true, 'delete', row.original)} className="action delete">
                               <GoTrash />
                            </div>
                         )}
@@ -780,6 +780,11 @@ const Actionstyle = styled.div`
             transform: scale(1.1);
             color: #fff;
          }
+      }
+   }
+   .delete{
+      &:hover {
+         background-color: ${(props) => props.theme.dangerColor};
       }
    }
 `

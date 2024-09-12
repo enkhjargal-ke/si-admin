@@ -1,23 +1,25 @@
 import React, { useState } from 'react'
 import request from 'utils/request'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useMutation } from '@tanstack/react-query'
 import { GrList } from 'react-icons/gr'
 // import TableComponent from 'components/custom/Table';
 // import { converts } from 'utils/hooks/queriesWithTranlate';
 import { qKey } from 'utils/config/queryKeys'
 import { Table, Dialog } from 'components/custom'
 import HistoryOfOrder from './HistoryOfOrder'
+import DeleteContent from 'components/DeleteContent'
+
 // import { RiVipCrown2Line } from 'react-icons/ri'
 // import UserAction from './UserAction'
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 const UserList = () => {
    const [select, setSelect] = useState({ open: false, type: 'add', data: undefined })
-   // const [selectAction, setSelectAction] = useState({ open: false, type: 'add', data: undefined })
+   const [selectAction, setSelectAction] = useState({ open: false, type: 'add', data: undefined })
 
    const [pagination, setPagination] = useState(defaultpag)
 
-   const { isLoading, data } = useQuery({
+   const { isLoading, data, refetch } = useQuery({
       queryKey: [qKey.storeuser, JSON.stringify([pagination.pageSize, pagination.pageIndex])],
       queryFn: () =>
          request({
@@ -31,6 +33,21 @@ const UserList = () => {
             pageIndex: parseInt(resdata.pagination?.page) - 1,
             total: resdata.pagination?.total,
          })
+      },
+   })
+
+   const { mutate, isLoading: deleteLoad } = useMutation({
+      mutationFn: (body) =>
+         request({
+            url: `admin/delete/user?web_user_id=${body?.id}`,
+            method: 'delete',
+            mainUrl: window.urls.userservice,
+            // body: body,
+            successAlert: true,
+         }),
+      onSuccess: () => {
+         refetch()
+         setSelectAction({ open: false })
       },
    })
 
@@ -53,14 +70,20 @@ const UserList = () => {
                   </>
                )
             }}
-            hideAction
+            action={(cond, type, data) => setSelectAction({ open: cond, type: type, data: data })}
+            hideActionType="edit"
             hideSearch
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
          />
+
          <Dialog title="Хэрэглэгчийн захиалгын жагсаалт" width={900} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
             <HistoryOfOrder select={select} />
+         </Dialog>
+
+         <Dialog title="" width={600} onCancel={() => setSelectAction({ open: false })} open={selectAction.open}>
+            <DeleteContent isLoading={deleteLoad} modal={() => setSelectAction({ open: false })} handle={() => mutate(selectAction.data)} />
          </Dialog>
 
          {/* <Dialog title="Vip дугаарыг нэмдэх" width={400} onCancel={() => setSelectAction({ open: false, type: 'add' })} open={selectAction.open}>
