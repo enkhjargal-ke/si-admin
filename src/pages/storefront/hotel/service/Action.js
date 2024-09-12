@@ -16,8 +16,8 @@ import { WrapperBox } from 'utils/elements/Styles'
 import request, { useReFetch } from 'utils/request'
 import ImagesAction from '../../products/container/ImagesAction'
 const chargeTypeOprions = [
-   { value: 'per_stay', label: 'per_stay' },
-   { value: 'per_night', label: 'per_night' },
+   { value: 'per_stay', label: 'Нэг удаа төлбөр төлөх' },
+   { value: 'per_night', label: 'Үйлчлүүлсэн хоногоор төлбөр төлөх' },
 ]
 const initial = {
    name: '',
