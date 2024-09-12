@@ -1,6 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { MdShortText, MdRadioButtonChecked, MdOutlineArrowDropDownCircle, MdOutlineEmail } from 'react-icons/md'
+import { MdOutlineAttachFile } from "react-icons/md";
 import { BsCalendar2Date, BsTextParagraph } from 'react-icons/bs'
 import { BiCheckSquare } from 'react-icons/bi'
 import { PiListNumbers } from 'react-icons/pi'
@@ -105,6 +106,14 @@ export const ftAssets = {
       label: 'E-мэйл',
       icon: <MdOutlineEmail />,
       group: 'write',
+   },
+
+   file: {
+      ellipsis: true,
+      className: 'min_width_text',
+      label: 'Файл',
+      icon: <MdOutlineAttachFile />,
+      group: 'advanced',
    },
 }
 
