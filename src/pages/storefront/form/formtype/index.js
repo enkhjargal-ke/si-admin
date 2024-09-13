@@ -66,7 +66,7 @@ const Forms = () => {
       qId: typeid,
       options: {
          onSuccess: (resdata) => {
-            reset({ _id: resdata._id, description: resdata?._source?.description })
+            reset({ _id: resdata._id, description: resdata?._source?.description, properties: resdata?._source?.properties })
             setdata(resdata?._source?.title?.split(''), resdata)
          },
       },
@@ -383,7 +383,7 @@ const Forms = () => {
                         })}
 
                         <WrapperBox padding="0px" className="wrap_box">
-                           <Properties {...{ setValue, product: mainState }} />
+                           <Properties {...{ setValue, product: mainState, isFromForm: true }} />
                         </WrapperBox>
                      </>
                   )}
@@ -442,9 +442,8 @@ const Container = styled.div`
       max-width: 700px;
    }
    .wrap_box {
-      width:100%;
+      width: 100%;
       margin-bottom: 0px;
-     
    }
    .form_parent {
       display: flex;
