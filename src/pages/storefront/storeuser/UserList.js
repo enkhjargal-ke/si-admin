@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
 import request from 'utils/request'
+import styled from 'styled-components'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import { GrList } from 'react-icons/gr'
 // import TableComponent from 'components/custom/Table';
 // import { converts } from 'utils/hooks/queriesWithTranlate';
 import { qKey } from 'utils/config/queryKeys'
-import { Table, Dialog } from 'components/custom'
+import { Table, Dialog, Select } from 'components/custom'
+import { DebouncedInput } from 'components/custom/Table'
 import HistoryOfOrder from './HistoryOfOrder'
 import DeleteContent from 'components/DeleteContent'
 
@@ -16,16 +18,17 @@ const defaultpag = { pageSize: 10, pageIndex: 0 }
 const UserList = () => {
    const [select, setSelect] = useState({ open: false, type: 'add', data: undefined })
    const [selectAction, setSelectAction] = useState({ open: false, type: 'add', data: undefined })
+   const [filter, setFilter] = useState({ type: '', search: '' })
 
    const [pagination, setPagination] = useState(defaultpag)
 
    const { isLoading, data, refetch } = useQuery({
-      queryKey: [qKey.storeuser, JSON.stringify([pagination.pageSize, pagination.pageIndex])],
+      queryKey: [qKey.storeuser, JSON.stringify([pagination.pageSize, pagination.pageIndex, { search: filter.search }])],
       queryFn: () =>
          request({
             mainUrl: window.urls.userservice,
             url: `admin/users`,
-            searchParams: { pageSize: pagination?.pageSize, page: pagination?.pageIndex + 1 },
+            searchParams: { pageSize: pagination?.pageSize, page: pagination?.pageIndex + 1, [filter.type]: filter.search },
          }),
       onSuccess: (resdata) => {
          setPagination({
@@ -76,6 +79,33 @@ const UserList = () => {
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
+            additionalRight={
+               <StyledTableFilter>
+                  <Select
+                     value={filter.type}
+                     onChange={(value) => {
+                        setFilter({ search: '', type: value })
+                     }}
+                     withCloseIcon
+                     triggerClassName="custom_select one_line"
+                     placeholder="Шүүх..."
+                     onlyInp
+                     options={[
+                        { label: 'Е-мэйлээр', value: 'email' },
+                        { label: 'Утасны дугаараар', value: 'phoneNumber' },
+                     ]}
+                  />
+                  <DebouncedInput
+                     disabled={!filter.type}
+                     value={filter.search}
+                     width="300px"
+                     onChange={(value) => {
+                        setFilter((prev) => ({ ...prev, search: prev.type ? value : '' }))
+                     }}
+                     placeholder={filter.type === 'email' ? 'Е-мэйлээр' : 'Утасны дугаараар...'}
+                  />
+               </StyledTableFilter>
+            }
          />
 
          <Dialog title="Хэрэглэгчийн захиалгын жагсаалт" width={900} onCancel={() => setSelect({ open: false, type: 'add' })} open={select.open}>
@@ -114,3 +144,14 @@ const columnDef = [
       cell: ({ getValue }) => getValue()?.slice(0, 16)?.replace('T', ' / ') ?? '',
    },
 ]
+
+const StyledTableFilter = styled.div`
+   display: flex;
+   gap: 8px;
+   align-items: center;
+   .custom_select {
+      border-radius: 50px;
+      width: 200px;
+      max-width: 200px;
+   }
+`

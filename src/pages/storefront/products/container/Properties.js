@@ -1,24 +1,24 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import styled from 'styled-components';
-import { StyledVariant, StyledFields, StyledVariantAction } from './VariantOptions';
-import { Button, Dialog, TextInput, SelectInput } from 'components/custom';
-import { useForm, useController } from 'react-hook-form';
-import { CardTitle } from '../ProductAction';
+import React, { useState, useEffect, useMemo } from 'react'
+import styled from 'styled-components'
+import { StyledVariant, StyledFields, StyledVariantAction } from './VariantOptions'
+import { Button, Dialog, TextInput, SelectInput } from 'components/custom'
+import { useForm, useController } from 'react-hook-form'
+import { CardTitle } from '../ProductAction'
 // import { StyledAdditional } from './AdditionalInfo';
-import AddTextButton from '../component/AddTextButton';
-import { GoTrash } from 'react-icons/go';
-import { VscListSelection } from 'react-icons/vsc';
-import { initialAction } from 'utils/config/enums';
-import { CollectionList } from 'components/svgs/advanced';
-import { BsPencil } from 'react-icons/bs';
-import { IoAdd } from 'react-icons/io5';
-import Default from '../component/Default';
-import DeleteContent from 'components/DeleteContent';
-import { useQuery, useMutation } from '@tanstack/react-query';
-import { slugify } from 'utils/Slugify';
-import request from 'utils/request';
-import { qKey } from 'utils/config/queryKeys';
-import { MdOutlineCheck } from 'react-icons/md';
+import AddTextButton from '../component/AddTextButton'
+import { GoTrash } from 'react-icons/go'
+import { VscListSelection } from 'react-icons/vsc'
+import { initialAction } from 'utils/config/enums'
+import { CollectionList } from 'components/svgs/advanced'
+import { BsPencil } from 'react-icons/bs'
+import { IoAdd } from 'react-icons/io5'
+import Default from '../component/Default'
+import DeleteContent from 'components/DeleteContent'
+import { useQuery, useMutation } from '@tanstack/react-query'
+import { slugify } from 'utils/Slugify'
+import request from 'utils/request'
+import { qKey } from 'utils/config/queryKeys'
+import { MdOutlineCheck } from 'react-icons/md'
 
 // import { v4 as uuidv4 } from 'uuid';
 
@@ -27,13 +27,14 @@ const StyledContent = styled(StyledVariantAction)`
       grid-template-columns: 1fr;
       grid-gap: 30px;
    }
-`;
+`
 
-const Properties = ({ product, setValue }) => {
-   const [select, setSelect] = useState(initialAction);
-   const [list, setList] = useState([]);
+const Properties = ({ product, setValue, isFromForm }) => {
+   const [select, setSelect] = useState(initialAction)
+   const [list, setList] = useState([])
 
    const { data: properties } = useQuery({
+      enabled: !isFromForm,
       queryKey: [qKey.property, JSON.stringify(product?.properties)],
       queryFn: () => request({ mainUrl: window.urls.product, url: 'property' }),
       onSuccess: (resdata) => {
@@ -46,24 +47,30 @@ const Properties = ({ product, setValue }) => {
                      ...item?._source,
                      value: product.properties[item?._source?.key] ?? '',
                   })) ?? []
-            );
+            )
 
-            return;
+            return
          }
-         setList([]);
+         setList([])
       },
-   });
+   })
+
+   useEffect(() => {
+      if (isFromForm) {
+         setList(Object.keys(product?.properties ?? {})?.map((item) => ({ label: item, value: product?.properties?.[item] })))
+      }
+   }, [product.properties])
 
    function deleteAction() {
-      const newobj = {};
-      const filtered = Object.keys(product?.properties)?.filter((item) => item !== select.data.key);
+      const newobj = {}
+      const filtered = Object.keys(product?.properties)?.filter((item) => (isFromForm ? item !== select.data?.label : item !== select.data.key))
       if (filtered?.length > 0) {
          filtered.forEach((item) => {
-            newobj[item] = product?.properties[item];
-         });
+            newobj[item] = product?.properties[item]
+         })
       }
-      setValue('properties', newobj);
-      setSelect({ isOpen: false });
+      setValue('properties', newobj)
+      setSelect({ isOpen: false })
    }
 
    return (
@@ -103,23 +110,18 @@ const Properties = ({ product, setValue }) => {
                            </div>
                         </div>
                      </div>
-                  );
+                  )
                })}
                <AddTextButton padding="14px 25px" onClick={() => setSelect({ isOpen: true, type: 'add' })} />
             </div>
          )}
 
-         <Dialog
-            title="Бүтээгдэхүүний үзүүлэлтүүд"
-            width={600}
-            open={select.isOpen}
-            hideOverlay
-            onCancel={() => setSelect((prev) => ({ ...prev, isOpen: false }))}
-         >
+         <Dialog title="Бүтээгдэхүүний үзүүлэлтүүд" width={600} open={select.isOpen} hideOverlay onCancel={() => setSelect((prev) => ({ ...prev, isOpen: false }))}>
             {select.type === 'delete' ? (
                <DeleteContent modal={(e) => setSelect({ isOpen: e, type: 'delete' })} handle={deleteAction} />
             ) : (
                <AdditionAction
+                  isFromForm={isFromForm}
                   setProdValue={setValue}
                   propList={properties?.map((item) => ({
                      id: item?._id,
@@ -132,30 +134,30 @@ const Properties = ({ product, setValue }) => {
             )}
          </Dialog>
       </StyledVariant>
-   );
-};
+   )
+}
 
-export default Properties;
+export default Properties
 
-const initial = { id: null, label: '', key: '', value: '' };
-const initialtype = 'add'; //| 'add';
+const initial = { id: null, label: '', key: '', value: '' }
+const initialtype = 'add' //| 'add';
 
-const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdValue }) => {
-   const isNew = select.type === 'add';
+const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdValue, isFromForm }) => {
+   const isNew = select.type === 'add'
    // const [isOpen, setIsOpen] = useState(false);
-   const [actionType, setActionType] = useState(initialtype);
-   const { control, handleSubmit, setValue, watch, reset } = useForm({ mode: 'onChange', defaultValues: initial });
+   const [actionType, setActionType] = useState(initialtype)
+   const { control, handleSubmit, setValue, watch, reset } = useForm({ mode: 'onChange', defaultValues: initial })
 
-   const property = watch();
+   const property = watch()
 
    useEffect(() => {
       if (!isNew) {
-         reset(select.data);
-         setActionType('select');
-         return;
+         reset(select.data)
+         setActionType('select')
+         return
       }
-      reset(initial);
-   }, [select.isOpen]);
+      reset(initial)
+   }, [select.isOpen])
 
    const { mutate, isLoading } = useMutation({
       mutationFn: ({ method, data }) =>
@@ -166,42 +168,49 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
             body: data,
          }),
       onSuccess: () => {
-         setProdValue('properties', { ...usedValues, [property.key]: property.value });
-         setSelect({ isOpen: false });
+         setProdValue('properties', { ...usedValues, [property.key]: property.value })
+         setSelect({ isOpen: false })
       },
-   });
+   })
 
    const unusedList = useMemo(() => {
-      const filtered = propList?.filter((item) => !Object.keys(usedValues)?.includes(item?.key) && item?.key !== select?.data?.key) ?? [];
+      const filtered = propList?.filter((item) => !Object.keys(usedValues)?.includes(item?.key) && item?.key !== select?.data?.key) ?? []
       if (filtered.length > 0) {
-         setActionType('select');
+         setActionType('select')
       }
       if (!isNew) {
-         filtered.push(select.data);
+         filtered.push(select.data)
       }
-      return select.isOpen ? filtered : [];
-   }, [select.isOpen]);
+      return select.isOpen ? filtered : []
+   }, [select.isOpen])
 
    function onSubmit(data) {
-      const found = propList?.find((item) => item.id === property.id);
+      const found = propList?.find((item) => item.id === property.id)
+
+      if (isFromForm) {
+         setProdValue('properties', { ...usedValues, [property.key]: property.value })
+         setSelect({ isOpen: false })
+
+         return
+      }
       mutate({
          method: actionType === 'add' ? 'post' : 'put',
          data: { ...data, values: found ? [...(found?.values ?? []), data.value] : [data.value] },
-      });
+      })
    }
 
    return (
       <StyledContent
          onSubmit={(e) => {
-            e.stopPropagation();
-            handleSubmit(onSubmit)(e);
+            e.stopPropagation()
+            handleSubmit(onSubmit)(e)
          }}
          // className="modal"
       >
          <div className={`row ${isNew ? `` : `disabledheader`} `}>
             <div className="ghost" />
             <div className="name_sector">
-               {actionType === 'add' ? (
+               {actionType === 'add' || isFromForm ? (
                   <TextInput
                      control={control}
                      name="label"
@@ -240,9 +249,9 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
                      label="Төрөл сонгох"
                      // selectLabel="label"
                      onChange={(item) => {
-                        setValue('label', item?.label ?? null);
-                        setValue('id', item?.id ?? null);
-                        setValue('value', item?.values?.at(0) ?? '');
+                        setValue('label', item?.label ?? null)
+                        setValue('id', item?.id ?? null)
+                        setValue('value', item?.values?.at(0) ?? '')
                         // setValue('type', item?.type);
                         // clearErrors();
                         // setIsOpen(false);
@@ -250,11 +259,13 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
                   />
                )}
 
-               {unusedList.length > 0 && (
-                  <div onClick={() => (setActionType((prev) => (prev === 'add' ? `select` : `add`)), reset(initial))} className="add_btn">
-                     {actionType === 'add' ? <VscListSelection /> : <IoAdd />}
-                  </div>
-               )}
+               {isFromForm
+                  ? null
+                  : unusedList.length > 0 && (
+                       <div onClick={() => (setActionType((prev) => (prev === 'add' ? `select` : `add`)), reset(initial))} className="add_btn">
+                          {actionType === 'add' ? <VscListSelection /> : <IoAdd />}
+                       </div>
+                    )}
             </div>
          </div>
          {/* // end hassan value nuudiig nemdeg bolgo */}
@@ -265,14 +276,14 @@ const AdditionAction = ({ select, setSelect, propList, usedValues = {}, setProdV
             </Button>
          </div>
       </StyledContent>
-   );
-};
+   )
+}
 
 const Fields = ({ control, select, actionType, propList, property, setValue }) => {
    const filtered = useMemo(() => {
-      const found = propList?.find((item) => item.id === property.id);
-      return found?.values?.filter((item) => property.value !== item) ?? [];
-   }, [select, property.key, property.value, actionType]);
+      const found = propList?.find((item) => item.id === property.id)
+      return found?.values?.filter((item) => property.value !== item) ?? []
+   }, [select, property.key, property.value, actionType])
 
    const { field } = useController({
       name: 'value',
@@ -288,7 +299,7 @@ const Fields = ({ control, select, actionType, propList, property, setValue }) =
          //    message: 'Тэмдэгт ашиглаж болохгүй',
          // },
       },
-   });
+   })
 
    return (
       <StyledFields>
@@ -298,15 +309,7 @@ const Fields = ({ control, select, actionType, propList, property, setValue }) =
                <MdOutlineCheck />
             </span>
             <div className="value_parent">
-               <TextInput
-                  control={control}
-                  value={field.value}
-                  name={field.name}
-                  onChange={field.onChange}
-                  onlyInp
-                  placeholder="грамм, кг, мг.., гэх мэт"
-                  className="values"
-               />
+               <TextInput control={control} value={field.value} name={field.name} onChange={field.onChange} onlyInp placeholder="грамм, кг, мг.., гэх мэт" className="values" />
             </div>
          </div>
 
@@ -316,9 +319,9 @@ const Fields = ({ control, select, actionType, propList, property, setValue }) =
                   <div onClick={() => setValue('value', item)} className="items" key={ind}>
                      {item}
                   </div>
-               );
+               )
             })}
          </div>
       </StyledFields>
-   );
-};
+   )
+}
