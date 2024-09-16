@@ -89,7 +89,7 @@ function TripAction() {
       onSuccess: (data) => {
          messageAlert('Хүсэлт амжилттай')
          if (!data?._source?.alwaysOpen && !isUpdate) {
-            setSelect({ id: data?._id, isOpen: true, type: 'add' })
+            setSelect({ id: data?._id, isOpen: true, type: "add" })
          } else {
             useReFetch(qKey.trip)
             navigate(`/webspaces/${storeid}/trip`)

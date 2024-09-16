@@ -1,40 +1,67 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from 'components/layouts/Header'
 import request from 'utils/request'
 import { useQuery } from '@tanstack/react-query'
 import { qKey } from 'utils/config/queryKeys'
-import { DatePicker, Dialog, ImageHolder, Table, TooltipComponent } from 'components/custom'
+import { DatePicker, Dialog, Table, SelectInput } from 'components/custom'
 import Action from './Action'
 import { initialAction } from 'utils/config/enums'
 import moment from 'moment'
 import styled from 'styled-components'
 import { BsArrowRight } from 'react-icons/bs'
-import ContentImage from 'components/ImageContent'
 import { PiEyeLight } from 'react-icons/pi'
 const now = moment()
 // const initialSort = { id: 'created_at', desc: true }
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 function index(props) {
+   const [tripId, setTripId] = useState('')
    const [select, setSelect] = useState(initialAction)
    const [pagination, setPagination] = useState(defaultpag)
-
-   //  const [filters, setFilters] = useState({})
-   //  const [sort, setSort] = useState([initialSort])
 
    const {
       data: trips,
       isLoading: isLoadingTrips,
-      refetch: refetchTrips,
+      isFetchedAfterMount,
    } = useQuery({
-      queryKey: [`${qKey.trip}`, pagination?.pageSize, pagination?.pageIndex],
+      queryKey: [`${qKey.trip}`],
       queryFn: () =>
          request({
             mainUrl: window.urls.product,
             url: `${qKey.trip}`,
             searchParams: {
+               page: 1,
+               size: 1000,
+            },
+            method: 'get',
+         }),
+   })
+
+   useEffect(() => {
+      if (isFetchedAfterMount) {
+         setTripId(trips?.[0]?._id ?? '')
+      }
+   }, [isFetchedAfterMount])
+
+   //  const [filters, setFilters] = useState({})
+   //  const [sort, setSort] = useState([initialSort])
+
+   const {
+      data: tripsSchedule,
+      isLoading: isLoadingSchedule,
+      refetch: refetchTrips,
+   } = useQuery({
+      enabled: !!tripId,
+      queryKey: [`${qKey.trip_schedule}`, [pagination?.pageSize, pagination?.pageIndex, tripId]],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: `trip-schedule`,
+            fullResponse: true,
+            searchParams: {
                page: pagination?.pageIndex + 1,
                size: pagination.pageSize,
+               tripId: tripId,
             },
             method: 'get',
          }),
@@ -59,12 +86,27 @@ function index(props) {
          <Header onClick={() => setSelect({ isOpen: true, type: 'add', data: {} })} title={props.name} />
          <Table
             isScroll
-            loading={isLoadingTrips}
+            loading={isLoadingSchedule}
             columns={columnDef}
-            data={trips?.data?.map((item) => ({ id: item?._id, ...item?._source, rowAction })) ?? []}
+            data={tripsSchedule?.data?.map((item) => ({ id: item?._id, ...item?._source, rowAction })) ?? []}
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
+            isHideColumnAction
+            headAction={
+               <StyledHead>
+                  <div className='label'>Аялал сонгох:</div>
+                  <SelectInput
+                     isLoading={isLoadingTrips}
+                     value={tripId}
+                     onChange={setTripId}
+                     width="200px"
+                     onlyInp
+                     isClearable={false}
+                     options={trips?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? []}
+                  />
+               </StyledHead>
+            }
             // manualSorting
             // sort={sort}
             // setSort={setSort}
@@ -78,6 +120,15 @@ function index(props) {
       </>
    )
 }
+
+const StyledHead = styled.div`
+   display: flex;
+   align-items:center;
+   gap:12px;
+   .label{
+      width:160px;
+   }
+`
 
 const Schedules = ({ select, setSelect }) => {
    const [range, setRange] = useState({
@@ -224,34 +275,38 @@ const columnDefSchedule = [
    },
 ]
 const columnDef = [
+   // {
+   //    header: 'Зураг',
+   //    accessorKey: 'image',
+   //    size: 50,
+   //    cell: ({ getValue }) => {
+   //       return (
+   //          <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="200px" content={<ContentImage value={getValue()} />}>
+   //             <StyledImage>
+   //                <img src={getValue() ? `${getValue()}?w=100` : ImageHolder} alt="img" />
+   //             </StyledImage>
+   //          </TooltipComponent>
+   //       )
+   //    },
+   //    enableHiding: false,
+   // },
    {
-      header: 'Зураг',
-      accessorKey: 'image',
-      size: 50,
-      cell: ({ getValue }) => {
-         return (
-            <TooltipComponent padding="0px" borderRadius="50%" side="top" sideOffset={10} width="200px" content={<ContentImage value={getValue()} />}>
-               <StyledImage>
-                  <img src={getValue() ? `${getValue()}?w=100` : ImageHolder} alt="img" />
-               </StyledImage>
-            </TooltipComponent>
-         )
-      },
+      header: 'Үүсгэсэн огноо',
+      accessorKey: 'startDate',
       enableHiding: false,
    },
    {
-      header: 'Аялалын нэр',
-      accessorKey: 'name',
+      header: 'Дуусах огноо',
+      accessorKey: 'endDate',
       enableHiding: false,
    },
-
    {
-      header: 'Хуваарийн тоо',
-      accessorKey: 'schedules',
-      enableSorting: false,
-      cell: ({ getValue }) => {
-         return <>{getValue() ? getValue()?.length : 'Хуваарь олдсонгүй'}</>
-      },
+      header: 'Боломжит суудал',
+      accessorKey: 'slots',
+   },
+   {
+      header: 'Үлдсэн суудал',
+      accessorKey: 'remainingSlots',
    },
    {
       header: '',
@@ -269,17 +324,7 @@ const columnDef = [
       },
    },
 ]
-const StyledImage = styled.div`
-   display: grid;
-   place-items: left;
-   img {
-      border-radius: ${(props) => props.theme.halfBorderRadius};
-      width: 35px;
-      height: 35px;
-      overflow: hidden;
-      object-fit: cover;
-   }
-`
+
 const Actionstyle = styled.div`
    display: flex;
    align-items: center;

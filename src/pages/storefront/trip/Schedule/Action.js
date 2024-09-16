@@ -36,13 +36,7 @@ function Action({ setSelect, select, refetch, tripId }) {
       formState: { isDirty },
    } = useForm({ defaultValues: initial })
 
-   useEffect(() => {
-      if (!isUpdate) {
-         reset({ ...initial, tripId: tripId ?? '' })
-      }
-   }, [select?.type])
-
-   const { isLoading: fetchLoad } = useQuery({
+   const { isFetching } = useQuery({ 
       enabled: Boolean(select?.data?.id),
       queryKey: [`${qKey.trip}-schedule/${select?.data?.id}`],
       queryFn: () =>
@@ -68,6 +62,12 @@ function Action({ setSelect, select, refetch, tripId }) {
             method: 'get',
          }),
    })
+
+   useEffect(() => {
+      if (tripId) {
+         reset({ ...initial, tripId: tripId ?? '' })
+      }
+   }, [tripId])
 
    const { mutate, isLoading } = useMutation({
       mutationFn: (body) =>
@@ -112,7 +112,7 @@ function Action({ setSelect, select, refetch, tripId }) {
                Хадгалах
             </Button>
          </div>
-         {isUpdate && fetchLoad ? (
+         {isUpdate && isFetching ? (
             <div className="loading">
                <Skeleton width="100%" height="40px" />
                <Skeleton width="100%" height="220px" />
@@ -123,11 +123,11 @@ function Action({ setSelect, select, refetch, tripId }) {
                   isLoading={isLoadingTrips}
                   label="Аялал"
                   control={control}
-                  name={`tripId`}
+                  name="tripId"
                   isClearable={false}
                   rules={{ required: true }}
                   isDisabled={tripId ? true : isUpdate ? true : false}
-                  options={trips?.data?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? []}
+                  options={trips?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? []}
                />
                <div className="half_row">
                   <DatePicker label="Эхлэх огноо" name={`startDate`} control={control} rules={{ required: 'Огноо оруулна уу' }} />
