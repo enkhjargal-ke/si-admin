@@ -20,6 +20,7 @@ export const ctypes = Object.freeze({
    category: 'category',
    boolean: 'boolean',
    array_media: 'array_media',
+   form: 'form'
 });
 
 // export const saveTypeAsset = Object.freeze({
