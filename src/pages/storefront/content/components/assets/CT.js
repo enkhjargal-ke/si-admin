@@ -1,4 +1,4 @@
-import { ctypes } from "utils/config/enums";
+import { ctypes } from 'utils/config/enums'
 
 export default {
    [ctypes.text]: {
@@ -43,10 +43,16 @@ export default {
       description: 'Зураг, бичлэг 1ба түүнээс дээш...',
       type: ctypes.array_media,
    },
+   [ctypes.form]: {
+      icon: '/content/form.svg',
+      title: 'Форм',
+      description: 'Форм бэлдэх боломжтой',
+      type: ctypes.form,
+   },
    // [ctypes.boolean]: {
    //    icon: '/content/boolean.svg',
    //    title: 'Тийм ба үгүй',
    //    description: 'Зөвхөн тийм ба үгүй гэсэн утга сонгоно',
    //    type: ctypes.boolean,
    // },
-};
+}
