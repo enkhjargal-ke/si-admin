@@ -23,7 +23,7 @@ const initial = {
    on_book: true,
 
    reward_rate: 100, // togtmol 100% aar yvj bga odoogoor
-   // condition_value: 2, //  sequence_order, per_instance - zowhon ene 2 deer ajillana ( 2 dahi hudaltan avaltan deer geh met )
+   condition_value: "", //  sequence_order, per_instance - zowhon ene 2 deer ajillana ( 2 dahi hudaltan avaltan deer geh met )
    // trigger_type: '',
    // tier_id: '',
 }
@@ -70,7 +70,6 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
       } else {
          TrierMutate()
       }
-      // mutate(data)
    }
 
    return (
@@ -90,6 +89,9 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
                   if (val?.condition_type === 'confirm') {
                      setValue('reward_type', 'fixed')
                   }
+                  if (val?.condition_type === 'greater_than') {
+                     setValue('reward_type', 'fixed')
+                  }
                }}
             />
             <Controller
@@ -101,15 +103,29 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
             />
          </div>
          <div className="row row_v2">
-            <SelectInput
-               isDisabled={watch('condition_type') === 'confirm'}
-               rules={{ required: 'Онооны төрөл сонгоно уу' }}
-               control={control}
-               name="reward_type"
-               isLoading={isLoading}
-               label="Онооны төрөл"
-               options={rewardType}
-            />
+            {watch('condition_type') === 'greater_than' ? (
+               <TextInput
+                  addonAfter="₮"
+                  rules={{ required: `Нөхцөлт дүнгээ оруулна уу` }}
+                  control={control}
+                  name="condition_value"
+                  type="number"
+                  placeholder="Үнийн дүн"
+                  label="Нөхцөлт дүн"
+                  tooltip="Энд оруулсан дүн-ээс дээш худалдан авалт хийх үеп оноо авна"
+               />
+            ) : (
+               <SelectInput
+                  isDisabled={watch('condition_type') === 'confirm' || watch('condition_type') === 'greater_than'}
+                  rules={{ required: 'Онооны төрөл сонгоно уу' }}
+                  control={control}
+                  name="reward_type"
+                  isLoading={isLoading}
+                  label="Онооны төрөл"
+                  options={rewardType}
+               />
+            )}
+
             <TextInput
                addonAfter={watch('reward_type') === 'rate' ? '%' : ''}
                rules={{ required: ` ${watch('reward_type') === 'rate' ? `Бодох хувь` : `Авах оноо`} оруулна уу` }}
