@@ -399,7 +399,7 @@ const columnDef = [
       header: 'Бүтээгдэхүүний тоо',
       accessorKey: 'productIds',
       cell: ({ row }) => {
-         return <TagActive>{row.original.productIds.length}</TagActive>
+         return <TagActive>{row.original?.productIds?.length}</TagActive>
       },
       enableSorting: false,
    },
@@ -410,7 +410,7 @@ const discountColumnDef = [
       header: 'Бүтээгдэхүүний нэр',
       accessorKey: 'product_found.name',
       cell: ({ row }) => {
-         return <span>{row.original.product_found.name}</span>
+         return <span>{row.original?.product_found?.name}</span>
       },
    },
    {
@@ -444,7 +444,7 @@ const discountColumnDef = [
       cell: ({ row }) => {
          return (
             <StyledPrice>
-               {CommaPrice(row.original.product_found.price)} <span className="price">₮</span>
+               {CommaPrice(row?.original?.product_found?.price)} <span className="price">₮</span>
             </StyledPrice>
          )
       },
@@ -455,7 +455,7 @@ const discountColumnDef = [
       cell: ({ row }) => {
          return (
             <StyledPrice>
-               {CommaPrice(row.original.product_found.newSellingPrice)} <span className="price">₮</span>
+               {CommaPrice(row.original?.product_found?.newSellingPrice)} <span className="price">₮</span>
             </StyledPrice>
          )
       },
@@ -464,7 +464,7 @@ const discountColumnDef = [
       header: 'Алдаатай эсэх',
       accessorKey: 'error',
       cell: ({ row }) => {
-         if (row.original.error) return <TagActive danger>{row.original.error}</TagActive>
+         if (row?.original?.error) return <TagActive danger>{row?.original?.error}</TagActive>
       },
    },
 ]
