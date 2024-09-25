@@ -9,7 +9,7 @@ import { webAction } from 'pages/general/components/useQueryFn'
 import MediaInp from 'pages/storefront/content/components/MediaInp'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initial = { name: '', description: '', containerWidth: '', thumbnail: '', thumbnail_sm: '' }
+const initial = { name: '', description: '', containerWidth: '', thumbnail: '', thumbnail_sm: '', siro_space_name: '' }
 
 const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    const { storeid } = useParams()
@@ -46,7 +46,7 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
    // const onChange = (name, data) => {
    //    setValue(name, data?.url ?? '');
    // };
-
+   // /^[A-Za-z]+$/
    return (
       <Container>
          <div className="section">
@@ -55,6 +55,20 @@ const MainConfig = ({ parentData, isSuccess, setCurrent }) => {
                   <TextInput label="Вебийн гарчиг" name="name" rules={{ required: 'Вебийн гарчиг' }} control={control} placeholder="example.com" />
                   <TextInput label="Ерөнхий өргөн" name="containerWidth" rules={{ required: 'Ерөнхий өргөн' }} control={control} placeholder="1450" type="number" addonAfter="px" />
                   <TextInput areaheight="120px" type="textarea" label="Вебийн тайлбар" name="description" rules={{ required: 'Вебийн тайлбар' }} control={control} />
+
+                  <TextInput
+                     label="Siro space - нэр"
+                     name="siro_space_name"
+                     rules={{
+                        required: 'Siro space - нэр',
+                        pattern: {
+                           value:/^[a-z]+$/,
+                           message: 'Тусгай тэмдэгт болон Том жижиг үсэг тоо ашиглахгүй',
+                        },
+                     }}
+                     control={control}
+                     placeholder="Siro space - нэр"
+                  />
                </div>
             </form>
             <div className="handle_body">
