@@ -10,24 +10,20 @@ import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import SetErrorToInput from 'utils/setErroToInput'
 import moment from 'moment'
-import { useNavigate, useParams } from 'react-router-dom'
-
 const initial = {
    tripId: '',
    startDate: '',
    endDate: '',
    price: {
-      adult: 0,
-      child: 0,
+      adult: '',
+      child: '',
       infant: 0,
    },
-   slots: 0,
+   slots: 1,
 }
-function Action({ setSelect, select, refetch, tripId }) {
+function Action({ setSelect, select, refetch, tripId, onHandled }) {
    const isUpdate = select?.type !== 'add'
    const [confirm, setConfirm] = useState(false)
-   const { storeid } = useParams()
-   const navigate = useNavigate()
    const {
       handleSubmit,
       control,
@@ -36,7 +32,7 @@ function Action({ setSelect, select, refetch, tripId }) {
       formState: { isDirty },
    } = useForm({ defaultValues: initial })
 
-   const { isFetching } = useQuery({ 
+   const { isFetching } = useQuery({
       enabled: Boolean(select?.data?.id),
       queryKey: [`${qKey.trip}-schedule/${select?.data?.id}`],
       queryFn: () =>
@@ -75,7 +71,7 @@ function Action({ setSelect, select, refetch, tripId }) {
             mainUrl: window.urls.product,
             method: isUpdate ? body.method ?? 'put' : 'post',
             url: `${qKey.trip}-schedule${isUpdate ? `/${select.data.id}` : ``}`,
-            body: body,
+            body: body?.data,
             successAlert: true,
          }),
       onError: (err) => SetErrorToInput(err, setError),
@@ -83,14 +79,14 @@ function Action({ setSelect, select, refetch, tripId }) {
          refetch && refetch()
          setConfirm(false)
          setSelect({ isOpen: false })
-         tripId && navigate(`/webspaces/${storeid}/trip`)
+         onHandled && onHandled()
       },
    })
 
    const onHandle = (data) => {
       data.startDate = moment(data?.startDate).format('YYYY-MM-DD')
       data.endDate = moment(data?.endDate).format('YYYY-MM-DD')
-      mutate(data)
+      mutate({ data })
    }
 
    return (
