@@ -31,6 +31,7 @@ import ImagesAction from './container/ImagesAction'
 import { qKey } from 'utils/config/queryKeys'
 import HeadAction from './container/HeadAction'
 import RouteHeader from 'components/RouteHeader'
+import SelectProduct from './component/SelectProduct'
 import { GoArrowLeft } from 'react-icons/go'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
@@ -303,10 +304,10 @@ const ProductAction = () => {
                      </div>
                   </WrapperBox>
 
-                  {/* <WrapperBox padding="0px 0px 25px 0px" className="wrap_box">
+                  <WrapperBox padding="0px 0px 25px 0px" className="wrap_box">
                      <CardTitle className="title">Санал болгох бүтээгдэхүүн</CardTitle>
                      <SelectProduct padding="10px 30px 0px 30px" name="suggestedProducts" control={control} selfId={typeid} />
-                  </WrapperBox> */}
+                  </WrapperBox>
                </div>
 
                <div className="right_sector">

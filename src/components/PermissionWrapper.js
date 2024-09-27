@@ -58,6 +58,42 @@ export const permissionKey = Object.freeze({
    payment_credential: 'payment-credential',
 })
 
+// {
+//    "name": "appointment-create",
+//    "nameMon": "Цаг захиалга үүсгэх эрх",
+//    "group": "Appointment",
+//    "description": "Self explaining",
+//    "type": "NORMAL"
+//  },
+//  {
+//    "name": "appointment-status",
+//    "nameMon": "Цаг захиалгын төлөвийн тохиргоо засах эрх",
+//    "group": "Appointment",
+//    "description": "Self explaining",
+//    "type": "NORMAL"
+//  },
+//  {
+//    "name": "appointment-update",
+//    "nameMon": "Цаг захиалга засах эрх",
+//    "group": "Appointment",
+//    "description": "Self explaining",
+//    "type": "NORMAL"
+//  },
+//  {
+//    "name": "appointment-read",
+//    "nameMon": "Цаг захиалгын жагсаалт, дэлгэрэнгүйг харах эрх",
+//    "group": "Appointment",
+//    "description": "Self explaining",
+//    "type": "NORMAL"
+//  },
+//  {
+//    "name": "appointment-config",
+//    "nameMon": "Цаг захиалгын тохиргоо засах эрх",
+//    "group": "Appointment",
+//    "description": "Self explaining",
+//    "type": "NORMAL"
+//  },
+
 const PermissionWrapper = ({ children, fullwidth, fullradius, accessKey, beforeLoad, forceSkip = false, forceOpen = false, ...rest }) => {
    const [isOpen, setIsOpen] = useState(false)
    const { isAccess, permissionLoading, isSuccess } = CheckPermission({ accessKey })

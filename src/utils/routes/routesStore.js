@@ -94,7 +94,6 @@ export default [
       //    // { name: 'Коллекц', path: 'hehe', Component: Collections },
       // ],
    },
-
    {
       name: 'Веб сайт',
       path: 'mainsetting',
@@ -111,7 +110,6 @@ export default [
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
-  
    {
       name: 'Дэлгүүр',
       path: 'products',
