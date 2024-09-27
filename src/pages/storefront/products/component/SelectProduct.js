@@ -55,6 +55,29 @@ const SelectProduct = ({ control, name, padding }) => {
 
    return (
       <StyledSelectProduct padding={padding ?? `0px`}>
+          <div className="column">
+            <div className="label v2_label">
+               Сонгосон бүтээгдэхүүн <span>Сонгогдсон: {productList?.filter((item) => field.value.includes(item.id))?.length}</span>
+            </div>
+            <div className="scrollable">
+               <Table
+                  loading={productLoad}
+                  columns={columnDef}
+                  data={productList?.filter((item) => field.value.includes(item.id))}
+                  hidePagination
+                  hideHead
+                  hideAction
+                  additionalBtn={(rowdata) => {
+                     return (
+                        <div onClick={() => addHandle(rowdata?.data, 'delete')} className="action">
+                           <GoTrash />
+                        </div>
+                     )
+                  }}
+               />
+            </div>
+         </div>
+
          <div className="column">
             <div className="label">
                Бүтээгдэхүүний жагсаалт <span>Нийт: {defualtList?.length}</span>
@@ -89,28 +112,7 @@ const SelectProduct = ({ control, name, padding }) => {
             </div>
          </div>
 
-         <div className="column">
-            <div className="label v2_label">
-               Сонгосон бүтээгдэхүүн <span>Сонгогдсон: {productList?.filter((item) => field.value.includes(item.id))?.length}</span>
-            </div>
-            <div className="scrollable">
-               <Table
-                  loading={productLoad}
-                  columns={columnDef}
-                  data={productList?.filter((item) => field.value.includes(item.id))}
-                  hidePagination
-                  hideHead
-                  hideAction
-                  additionalBtn={(rowdata) => {
-                     return (
-                        <div onClick={() => addHandle(rowdata?.data, 'delete')} className="action">
-                           <GoTrash />
-                        </div>
-                     )
-                  }}
-               />
-            </div>
-         </div>
+        
       </StyledSelectProduct>
    )
 }
@@ -118,7 +120,8 @@ const SelectProduct = ({ control, name, padding }) => {
 export default SelectProduct
 
 const StyledSelectProduct = styled.div`
-   display: flex;
+   display: grid;
+   // grid-template-columns: 1fr 1fr;
    gap: 30px;
    margin-top: 8px;
    padding: ${(props) => props.padding};
