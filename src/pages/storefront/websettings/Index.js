@@ -15,7 +15,6 @@ import OtherService from './OtherService'
 import { IoAdd } from 'react-icons/io5'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
 //daraa 3 handle function iig 1 bolgoj bolno
