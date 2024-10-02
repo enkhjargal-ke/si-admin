@@ -361,10 +361,10 @@ export const forms = [
    },
 ]
 
-const generatedMenu = [...mainRoutes].map((item) => ({
-   menu_key: item.path,
-   name: item.name,
-   subMenu: item.subMenu?.filter((el) => el.name !== '#')?.map((el) => ({ name: el.name, menu_key: el.path ? el.path : item.path, parent_key: item.path })),
-}))
+// const generatedMenu = [...mainRoutes].map((item) => ({
+//    menu_key: item.path,
+//    name: item.name,
+//    subMenu: item.subMenu?.filter((el) => el.name !== '#')?.map((el) => ({ name: el.name, menu_key: el.path ? el.path : item.path, parent_key: item.path })),
+// }))
 
-console.log(generatedMenu, '------------------>generatedMenu')
+// console.log(generatedMenu, '------------------>generatedMenu')
