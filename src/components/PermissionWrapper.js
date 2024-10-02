@@ -56,43 +56,16 @@ export const permissionKey = Object.freeze({
    order_update: 'order-update', // ene zowhon order dotorh toloviig hucheer oorchlohod ashiglana
 
    payment_credential: 'payment-credential',
-})
 
-// {
-//    "name": "appointment-create",
-//    "nameMon": "Цаг захиалга үүсгэх эрх",
-//    "group": "Appointment",
-//    "description": "Self explaining",
-//    "type": "NORMAL"
-//  },
-//  {
-//    "name": "appointment-status",
-//    "nameMon": "Цаг захиалгын төлөвийн тохиргоо засах эрх",
-//    "group": "Appointment",
-//    "description": "Self explaining",
-//    "type": "NORMAL"
-//  },
-//  {
-//    "name": "appointment-update",
-//    "nameMon": "Цаг захиалга засах эрх",
-//    "group": "Appointment",
-//    "description": "Self explaining",
-//    "type": "NORMAL"
-//  },
-//  {
-//    "name": "appointment-read",
-//    "nameMon": "Цаг захиалгын жагсаалт, дэлгэрэнгүйг харах эрх",
-//    "group": "Appointment",
-//    "description": "Self explaining",
-//    "type": "NORMAL"
-//  },
-//  {
-//    "name": "appointment-config",
-//    "nameMon": "Цаг захиалгын тохиргоо засах эрх",
-//    "group": "Appointment",
-//    "description": "Self explaining",
-//    "type": "NORMAL"
-//  },
+
+   // eniig hiine
+   appointment_create: "appointment-create",
+   appointment_status: "appointment-status",
+   appointment_update: "appointment-update",
+   appointment_read: "appointment-read",
+   appointment_config: "appointment-config",
+   
+})
 
 const PermissionWrapper = ({ children, fullwidth, fullradius, accessKey, beforeLoad, forceSkip = false, forceOpen = false, ...rest }) => {
    const [isOpen, setIsOpen] = useState(false)

@@ -77,13 +77,12 @@ const TripCategory = React.lazy(() => import('pages/storefront/trip/Category'))
 const TripCategoryAction = React.lazy(() => import('pages/storefront/trip/Category/Action'))
 const TripOrder = React.lazy(() => import('pages/storefront/trip/Order'))
 const TripOrderAction = React.lazy(() => import('pages/storefront/trip/Order/Action'))
-
 const Loyalty = React.lazy(() => import('pages/storefront/loyalty'))
 // const LoyaltyAction = React.lazy(() => import('pages/storefront/loyalty/LoyaltyAction'))
 
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
-export default [
+const mainRoutes = [
    {
       name: 'Хянах самбар',
       path: 'dashboard',
@@ -103,10 +102,8 @@ export default [
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
          { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
-
          { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
          // { name: '#', path: 'loyalty/:loyalty', Component: LoyaltyAction },
-         
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },
@@ -196,7 +193,6 @@ export default [
          { name: '#', path: 'order/:orderId', Component: TripOrderAction },
       ],
    },
-
    { name: 'Контент удирдах', path: 'content/*', icon: Storage, Component: ContentRoute },
    { name: 'Форм удирдах', path: 'form/*', icon: Form, Component: FormRoutes },
    { name: 'Media Library', path: 'media', icon: Media, Component: MediaLibrary },
@@ -252,7 +248,6 @@ export default [
             icon: <PiUserSwitchLight />,
             group: group.website,
          },
-
          {
             name: 'Захиалгын тохиргоо',
             path: 'orderconfig',
@@ -271,7 +266,6 @@ export default [
             icon: <Flow />,
             group: group.storefront,
          },
-
          { name: '#', path: 'status/:statuskey', Component: StatusAction },
          {
             name: 'Төлөвийн жагсаалт',
@@ -292,7 +286,6 @@ export default [
             group: group.storefront,
          },
          // notification_config
-
          {
             name: 'Мэдэгдлийн тохиргоо',
             path: 'notifconfig',
@@ -334,6 +327,8 @@ export default [
    },
 ]
 
+export default mainRoutes
+
 const CollectionData = React.lazy(() => import('pages/storefront/content/ContentAction'))
 
 export const content = [
@@ -365,3 +360,11 @@ export const forms = [
       subMenu: [{ name: '#', path: ':typeid', Component: FormData }],
    },
 ]
+
+const generatedMenu = [...mainRoutes].map((item) => ({
+   menu_key: item.path,
+   name: item.name,
+   subMenu: item.subMenu?.filter((el) => el.name !== '#')?.map((el) => ({ name: el.name, menu_key: el.path ? el.path : item.path, parent_key: item.path })),
+}))
+
+console.log(generatedMenu, '------------------>generatedMenu')

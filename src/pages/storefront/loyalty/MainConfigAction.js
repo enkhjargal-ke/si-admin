@@ -21,6 +21,7 @@ const initial = {
    on_order: true,
    on_res: true,
    on_book: true,
+   on_trip: true,
 
    reward_rate: 100, // togtmol 100% aar yvj bga odoogoor
    condition_value: "", //  sequence_order, per_instance - zowhon ene 2 deer ajillana ( 2 dahi hudaltan avaltan deer geh met )
@@ -165,6 +166,14 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
                      // description: 'Шинэ бүртгэлд → 50 оноо',
                      key: 'on_book',
                      isActive: watch('on_book'),
+                  },
+                  {
+                     icon: <Loyalty_Signup />,
+                     title: 'Аялал захиалга хийхэд',
+                     rowAction: setValue,
+                     // description: 'Шинэ бүртгэлд → 50 оноо',
+                     key: 'on_trip',
+                     isActive: watch('on_trip'),
                   },
                ]}
                hideHead
