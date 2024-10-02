@@ -335,7 +335,9 @@ const ProductAction = () => {
                      />
                   </WrapperBox>
                   <WrapperBox padding="25px">
-                     {product.toggleSortOrder && <TextInput control={control} type="number" name="order" rules={{ required: 'Эрэмбэ' }} label="Эрэмбэ" placeholder="Эрэмбэ оруулах" />}
+                     {product.toggleSortOrder && (
+                        <TextInput control={control} type="number" step="0.1" name="order" rules={{ required: 'Эрэмбэ' }} label="Эрэмбэ" placeholder="Эрэмбэ оруулах" />
+                     )}
                      <Switch onChange={(e) => setValue('toggleSortOrder', e)} checked={product.toggleSortOrder} label="Эрэмбэ оруулах эсэх" padding="0px 0px 30px 0px" />
                   </WrapperBox>
 
