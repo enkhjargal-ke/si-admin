@@ -104,7 +104,7 @@ function Action({ select, setSelect, refetch }) {
       data.start_date = moment(data?.startDate).format('YYYY-MM-DD')
       mutate({ data, method: isNew ? `post` : 'put', url: isNew ? `${qKey.trip}-booking/admin` : `${qKey.trip}-booking/${select?.id}` })
    }
-   const getTripData = () => trips?.data?.find((trip) => trip._id === order?.trip_id)
+   const getTripData = () => trips?.find((trip) => trip._id === order?.trip_id)
    const getScheduleData = () => schedules?.find((schedule) => schedule._id === order?.schedule_id)
 
    const getScheduleOptions = (data) => {
@@ -139,7 +139,7 @@ function Action({ select, setSelect, refetch }) {
                   control={control}
                   placeholder="Аялал сонгох"
                   rules={{ required: true }}
-                  options={trips?.data?.data?.map((item) => ({ label: item?._source?.name, value: item?._id }))??[]}
+                  options={trips?.map((item) => ({ label: item?._source?.name, value: item?._id })) ?? []}
                />
                {!getTripData()?._source?.alwaysOpen && (
                   <SelectInput

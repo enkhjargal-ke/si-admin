@@ -57,6 +57,8 @@ const initial = {
    metaImage: '',
    slug: '',
    suggestedProducts: [],
+   toggleSortOrder: false,
+   order: 0,
 }
 
 const ProductAction = () => {
@@ -331,6 +333,10 @@ const ProductAction = () => {
                         tooltip={product.isPublished ? null : 'Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй'}
                         padding="0px 0px 30px 0px"
                      />
+                  </WrapperBox>
+                  <WrapperBox padding="25px">
+                     {product.toggleSortOrder && <TextInput control={control} type="number" name="order" rules={{ required: 'Эрэмбэ' }} label="Эрэмбэ" placeholder="Эрэмбэ оруулах" />}
+                     <Switch onChange={(e) => setValue('toggleSortOrder', e)} checked={product.toggleSortOrder} label="Эрэмбэ оруулах эсэх" padding="0px 0px 30px 0px" />
                   </WrapperBox>
 
                   <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
