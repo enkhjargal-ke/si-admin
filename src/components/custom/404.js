@@ -6,7 +6,7 @@ const NotFound = () => {
     const navigate = useNavigate()
 
     useEffect(() => {
-        setTimeout(() => navigate(-1), 3000)
+        setTimeout(() => navigate(`/`), 3000)
     }, [])
 
     return (
