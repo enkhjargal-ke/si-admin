@@ -34,7 +34,7 @@ function index(props) {
    //  const [isOpen, setIsOpen] = useState(false)
 
    const { isLoading, refetch, data } = useQuery({
-      queryKey: [`${qKey.trip}-booking`],
+      queryKey: [`${qKey.trip}-booking`, pagination, sort],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
@@ -43,6 +43,8 @@ function index(props) {
             fullResponse: true,
             searchParams: {
                ...convertSort(sort),
+               size: pagination?.pageSize,
+               page: pagination?.pageIndex + 1,
             },
          }),
       onSuccess: (resdata) => {
