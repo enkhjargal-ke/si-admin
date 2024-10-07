@@ -15,7 +15,7 @@ import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initial = { name: '', image: '', icon: '', slug: '', description: '', published: true }
+const initial = { name: '', image: '', icon: '', slug: '', description: '', published: true, order: 0, toggleSortOrder: false }
 const CategoryAction = ({ setSelect, select }) => {
    // const fromRef = useRef();
    const [headNav, setHeadNav] = useState({ paths: [], parentId: '0' })
@@ -131,6 +131,13 @@ const CategoryAction = ({ setSelect, select }) => {
                            return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
                         }}
                      />
+                  </div>
+
+                  <div className="row">
+                     <Switch onlyInp onChange={(e) => setValue('toggleSortOrder', e)} checked={parentCat.toggleSortOrder} label="Эрэмбэ оруулах эсэх" padding="0px 0px 30px 0px" />
+                     {parentCat?.toggleSortOrder && (
+                        <TextInput onlyInp control={control} type="number" step="0.1" name="order" rules={{ required: 'Эрэмбэ' }} label="Эрэмбэ" placeholder="Эрэмбэ оруулах" />
+                     )}
                   </div>
 
                   <TextInput
