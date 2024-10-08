@@ -198,7 +198,8 @@ const CategoryAction = ({ setSelect, select }) => {
                      {dataOne?._source?.children?.categories_by_depth?.buckets
                         ?.find((item) => item.key === parentCat.depth + 1)
                         ?.categories_by_parent?.buckets?.at(0)
-                        ?.categories?.hits?.hits?.map((item, ind) => {
+                        ?.categories?.hits?.hits?.sort((a, b) => a._source?.order - b._source?.order)
+                        ?.map((item, ind) => {
                            return (
                               <li onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item?._id } })} key={ind} className="child_item">
                                  {item._source?.name}
