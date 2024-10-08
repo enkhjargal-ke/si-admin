@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
-import Header from 'components/layouts/Header';
-import styled from 'styled-components';
-import { Dialog, Skeleton } from 'components/custom';
-import { BiDotsHorizontalRounded } from 'react-icons/bi';
-import { Empty as EmptySVG } from 'components/svgs/advanced';
+import React, { useState } from 'react'
+import Header from 'components/layouts/Header'
+import styled from 'styled-components'
+import { Dialog, Skeleton } from 'components/custom'
+import { BiDotsHorizontalRounded } from 'react-icons/bi'
+import { Empty as EmptySVG } from 'components/svgs/advanced'
 // import { Empty } from 'component/custom/assets/svgs';
-import { Empty } from 'components/custom/assets/svgs';
-import EmptyState from 'components/EmptyState';
-import { initialAction } from 'utils/config/enums';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
-import { qKey } from 'utils/config/queryKeys';
-import CategoryAction from './CategoryAction';
-import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi';
+import { Empty } from 'components/custom/assets/svgs'
+import EmptyState from 'components/EmptyState'
+import { initialAction } from 'utils/config/enums'
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
+import { qKey } from 'utils/config/queryKeys'
+import CategoryAction from './CategoryAction'
+import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi'
 import { permissionKey } from 'components/PermissionWrapper'
 
 const fecthBodyCategory = {
@@ -26,13 +26,13 @@ const fecthBodyCategory = {
          order: 'desc',
       },
    },
-};
+}
 const Category = (props) => {
-   const [select, setSelect] = useState(initialAction);
+   const [select, setSelect] = useState(initialAction)
    const { data, isLoading } = useQuery({
       queryKey: [`${qKey.category}/search`],
       queryFn: () => request(fecthBodyCategory),
-   });
+   })
 
    return (
       <StyledCategory>
@@ -51,40 +51,44 @@ const Category = (props) => {
                {isLoading ? (
                   <Skeleton range={3} width="100%" height="214px" />
                ) : (
-                  data?.data.map((item, ind) => {
-                     return (
-                        <StyledCard bgImage={item._source?.image ?? null} key={ind} className="cards">
-                           <div className="headers">
-                              <div className={`active_tag ${item._source.published ? `publish_true` : ``}`}>{item._source.published ? `Нээлттэй` : `Хаалттай`}</div>
-                              <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id } })} className="action">
-                                 <BiDotsHorizontalRounded />
-                              </div>
-                           </div>
-                           <div className="body_parent">
-                              <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id } })} className="name_title">
-                                 <span className="text one_line">{item._source?.name} </span>
-                                 <span className="count"> {item._source.children?.data?.length ?? 0} </span>
-                              </div>
-                              {item._source.children?.data?.length > 0 ? (
-                                 <div className="child_body">
-                                    {item._source.children?.data?.map((el, ind) => {
-                                       return (
-                                          <div key={ind} className="child_names">
-                                             {' '}
-                                             {el._source?.name} {el._source?.published ? <PiEyeLight /> : <PiEyeSlashLight />}
-                                          </div>
-                                       );
-                                    })}
+                  data?.data
+                     ?.sort((a, b) => a._source?.order - b._source?.order)
+                     ?.map((item, ind) => {
+                        return (
+                           <StyledCard bgImage={item._source?.image ?? null} key={ind} className="cards">
+                              <div className="headers">
+                                 <div className={`active_tag ${item._source.published ? `publish_true` : ``}`}>{item._source.published ? `Нээлттэй` : `Хаалттай`}</div>
+                                 <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id } })} className="action">
+                                    <BiDotsHorizontalRounded />
                                  </div>
-                              ) : (
-                                 <div className="empty">
-                                    <Empty /> Хоосон байна
+                              </div>
+                              <div className="body_parent">
+                                 <div onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item._id } })} className="name_title">
+                                    <span className="text one_line">{item._source?.name} </span>
+                                    <span className="count"> {item._source.children?.data?.length ?? 0} </span>
                                  </div>
-                              )}
-                           </div>
-                        </StyledCard>
-                     );
-                  })
+                                 {item._source.children?.data?.length > 0 ? (
+                                    <div className="child_body">
+                                       {item._source.children?.data
+                                          ?.sort((a, b) => a._source?.order - b._source?.order)
+                                          ?.map((el, ind) => {
+                                             return (
+                                                <div key={ind} className="child_names">
+                                                   {' '}
+                                                   {el._source?.name} {el._source?.published ? <PiEyeLight /> : <PiEyeSlashLight />}
+                                                </div>
+                                             )
+                                          })}
+                                    </div>
+                                 ) : (
+                                    <div className="empty">
+                                       <Empty /> Хоосон байна
+                                    </div>
+                                 )}
+                              </div>
+                           </StyledCard>
+                        )
+                     })
                )}
             </div>
          )}
@@ -93,10 +97,10 @@ const Category = (props) => {
             <CategoryAction {...{ setSelect, select }} />
          </Dialog>
       </StyledCategory>
-   );
-};
+   )
+}
 
-export default Category;
+export default Category
 
 export const StyledCard = styled.div`
    ${(props) =>
@@ -110,7 +114,7 @@ export const StyledCard = styled.div`
          background:rgba(22, 45, 61, 0.5) linear-gradient(233deg, #ebdce1, #aae0eb 71%);
          background-blend-mode: multiply;
 `}
-`;
+`
 
 export const StyledCategory = styled.div`
    .card_parent {
@@ -254,4 +258,4 @@ export const StyledCategory = styled.div`
          // }
       }
    }
-`;
+`
