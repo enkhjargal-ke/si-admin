@@ -17,7 +17,7 @@ import { CheckPermission } from 'utils/hooks/useQueries'
 import { permissionKey } from 'components/PermissionWrapper'
 import { useOrderSocket } from 'utils/hooks/SocketHooks'
 
-const Wrapper = ({ data, withStore }) => {
+const Wrapper = ({ withStore }) => { //data
    const { setWarnAssets } = useWarning()
    const { setOrder } = useOrderNotify()
    // const { isFrame } = useFrame();
@@ -104,7 +104,8 @@ const Wrapper = ({ data, withStore }) => {
                {!storeid && <TopNav />}
                <div className="main_parent">
                   <Suspense fallback={<LoadWithSkeleton type="withlefttmenu" load={true} />}>
-                     {storeid && <LeftMenu menuData={data} />}
+                     {storeid && <LeftMenu  />} 
+                     {/* menuData={data} */}
                      <div className={`main_sector`}>
                         <NotificiationContent />
                         <div className="content_body__main">

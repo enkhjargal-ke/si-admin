@@ -57,14 +57,22 @@ export const permissionKey = Object.freeze({
 
    payment_credential: 'payment-credential',
 
-
    // eniig hiine
    appointment_create: "appointment-create",
    appointment_status: "appointment-status",
    appointment_update: "appointment-update",
    appointment_read: "appointment-read",
    appointment_config: "appointment-config",
-   
+
+   // trip_create: "trip-create",
+   // trip_delete: "trip-delete",
+   // trip_update: "trip-update",
+   // trip_read: "trip-read",
+
+   // reservation_create: "reservation-create",
+   // reservation_delete: "reservation-delete",
+   // reservation_update: "reservation-update",
+   // reservation_read: "reservation-read",
 })
 
 const PermissionWrapper = ({ children, fullwidth, fullradius, accessKey, beforeLoad, forceSkip = false, forceOpen = false, ...rest }) => {
