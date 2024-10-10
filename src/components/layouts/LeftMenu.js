@@ -14,6 +14,7 @@ import UserPopUp from './components/UserPopup'
 import NameLetter from './components/NameLetter'
 import { RiArrowLeftSLine } from 'react-icons/ri'
 import WarnTrigger from 'components/WarnToolTip'
+import useMenu from 'utils/hooks/useMenu'
 import OrderStatus from 'components/OrderStatus'
 import PermissionWrapper from 'components/PermissionWrapper'
 import { CheckPermission } from 'utils/hooks/useQueries'
@@ -34,7 +35,38 @@ const orderWarn = {
    group: 'order',
 }
 
-const LeftMenu = ({ menuData }) => {
+export const FilterEnabledMenu = (localMenu, fetchedMenu) =>{
+   const tempMenu = []
+   localMenu?.forEach((item) => {
+      const foundParent = fetchedMenu?.find((el) => el.menu_key === item.path && !el.parent_key)
+      const subMenus = []
+
+      item.subMenu?.forEach((subitem) => {
+         let subpath = subitem.path === '' ? item.path : subitem.path
+         const foundSub = fetchedMenu?.find((el) => el.menu_key === subpath && el.parent_key === item.path)
+         if (!foundSub) {
+            subMenus.push(subitem)
+         } else {
+            if (foundSub.status) {
+               subMenus.push(subitem)
+            }
+         }
+      })
+
+      if (!foundParent) {
+         tempMenu.push({ ...item, subMenu: subMenus?.length > 0 ? subMenus : undefined })
+      } else {
+         if (foundParent.status) {
+            tempMenu.push({ ...item, subMenu: subMenus?.length > 0 ? subMenus : undefined })
+         }
+      }
+   })
+
+   return tempMenu
+}
+
+const LeftMenu = () => {
+   // const [coreMenu, setCoreMenu] = useState([])
    const { orderInfo, setOrder } = useOrderNotify()
    const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive))
    const { menuOpen, setMenuOpen } = useTheme()
@@ -46,6 +78,7 @@ const LeftMenu = ({ menuData }) => {
    const { data: webData, isLoading } = getWeb({ storeid })
    // const { data: webs = [] } = getWebList()
    const { isAccess } = CheckPermission({ accessKey: permissionKey.order_read })
+   const {  enabledMenu, menuLoading } = useMenu({ storeid })
 
    useEffect(() => {
       if (pathname.includes(`webspaces/${storeid}/order`)) {
@@ -80,22 +113,26 @@ const LeftMenu = ({ menuData }) => {
             <div className="menu_sector">
                <div className="menu">
                   <div className="menu_parent">
-                     {menuData
-                        .map((item) => (item.path === 'settings' ? { ...item, warning: warnInSetting } : item))
-                        .map((item) => (item.path === 'order' ? { ...item, warning: orderInfo?.length > 0 ? [orderWarn] : [] } : item))
-                        // ?.filter((item) => !item.hide)
-                        .map((El, ind) => {
-                           return (
-                              <MenuItems
-                                 menuOpen={menuOpen}
-                                 Data={El}
-                                 subMenuHeight={El.subMenu?.filter((item) => item.name !== '#')?.length * subHeight}
-                                 key={ind}
-                                 storeid={storeid}
-                                 pathname={pathname}
-                              />
-                           )
-                        })}
+                     {menuLoading ? (
+                        <Skeleton range={10} height="36px" styles="margin-bottom:8px;" />
+                     ) : (
+                        enabledMenu
+                           .map((item) => (item.path === 'settings' ? { ...item, warning: warnInSetting } : item))
+                           .map((item) => (item.path === 'order' ? { ...item, warning: orderInfo?.length > 0 ? [orderWarn] : [] } : item))
+                           // ?.filter((item) => !item.hide)
+                           .map((El, ind) => {
+                              return (
+                                 <MenuItems
+                                    menuOpen={menuOpen}
+                                    Data={El}
+                                    subMenuHeight={El.subMenu?.filter((item) => item.name !== '#')?.length * subHeight}
+                                    key={ind}
+                                    storeid={storeid}
+                                    pathname={pathname}
+                                 />
+                              )
+                           })
+                     )}
                   </div>
                </div>
             </div>

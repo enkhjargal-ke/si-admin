@@ -4,16 +4,24 @@ import { Link } from 'react-router-dom'
 import { WrapperBox } from 'utils/elements/Styles'
 import styled from 'styled-components'
 import { IoSearchOutline } from 'react-icons/io5'
-import { TextInput } from 'components/custom' // Ta
+import { Skeleton, TextInput } from 'components/custom' // Ta
 import WarnTrigger from 'components/WarnToolTip'
+import { useParams } from 'react-router-dom'
+import useMenu from 'utils/hooks/useMenu'
 import { useWarning } from 'utils/hooks/useZustand'
 import PermissionWrapper from 'components/PermissionWrapper'
 
 const Settings = (props) => {
+   const { storeid } = useParams()
    const warnInSetting = useWarning((state) => state.warnAssets.filter((item) => item.group === 'settings' && item.isActive))
+   const { enabledMenu, menuLoading } = useMenu({ storeid })
+
    const [searchWeb, setSearchWeb] = useState('')
    const groupBy = Object.groupBy(
-      props.subMenu.filter((item) => item.name !== '#' && !item.hideSub)?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase())) ?? [],
+      enabledMenu
+         ?.find((item) => item.path === 'settings')
+         ?.subMenu.filter((item) => item.name !== '#' && !item.hideSub)
+         ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase())) ?? [],
       ({ group }) => group
    )
 
@@ -35,40 +43,44 @@ const Settings = (props) => {
             }
          />
          <WrapperBox padding="0px" margin="0px 0px 30px 0px">
-            {Object.keys(groupBy ?? {})?.map((element, index) => {
-               return (
-                  <React.Fragment key={index}>
-                     <StyledTitle className="title">{element}</StyledTitle>
-                     <StyledCardParent>
-                        {groupBy[element].map((item, index) => {
-                           const PrivateComp = () => {
-                              const foundWarn = warnInSetting.find((element) => element.key === item.path)
-                              return (
-                                 <Link to={`${item.path}`} className="card">
-                                    <div className="custom_svg">
-                                       {item.icon ?? ''} <WarnTrigger size="sm" side="top" data={foundWarn} />{' '}
-                                    </div>
-                                    <div className="text_parent">
-                                       <div className="title one_line">{item.name}</div>
-                                       <p className="description">{item.description}</p>
-                                    </div>
-                                 </Link>
-                              )
-                           }
-                           if (item.protectedKey) {
-                              return (
-                                 <PermissionWrapper key={index} accessKey={item.protectedKey}>
-                                    <PrivateComp />
-                                 </PermissionWrapper>
-                              )
-                           }
+            {menuLoading ? (
+               <Skeleton height="400px" />
+            ) : (
+               Object.keys(groupBy ?? {})?.map((element, index) => {
+                  return (
+                     <React.Fragment key={index}>
+                        <StyledTitle className="title">{element}</StyledTitle>
+                        <StyledCardParent>
+                           {groupBy[element].map((item, index) => {
+                              const PrivateComp = () => {
+                                 const foundWarn = warnInSetting.find((element) => element.key === item.path)
+                                 return (
+                                    <Link to={`${item.path}`} className="card">
+                                       <div className="custom_svg">
+                                          {item.icon ?? ''} <WarnTrigger size="sm" side="top" data={foundWarn} />{' '}
+                                       </div>
+                                       <div className="text_parent">
+                                          <div className="title one_line">{item.name}</div>
+                                          <p className="description">{item.description}</p>
+                                       </div>
+                                    </Link>
+                                 )
+                              }
+                              if (item.protectedKey) {
+                                 return (
+                                    <PermissionWrapper key={index} accessKey={item.protectedKey}>
+                                       <PrivateComp />
+                                    </PermissionWrapper>
+                                 )
+                              }
 
-                           return <PrivateComp key={index} />
-                        })}
-                     </StyledCardParent>
-                  </React.Fragment>
-               )
-            })}
+                              return <PrivateComp key={index} />
+                           })}
+                        </StyledCardParent>
+                     </React.Fragment>
+                  )
+               })
+            )}
 
             {/* {props.subMenu
                   ?.filter((item) => item.name?.toLowerCase()?.includes(searchWeb.toLowerCase()))

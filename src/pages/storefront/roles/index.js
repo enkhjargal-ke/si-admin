@@ -20,7 +20,7 @@ const RolesPage = (props) => {
    return (
       <>
          <Header protectedKey={permissionKey.create_role} headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
-         <Table 
+         <Table
             loading={isLoading}
             protectedKey={permissionKey.read_role}
             action={handle} 
