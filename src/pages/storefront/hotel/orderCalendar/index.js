@@ -3,6 +3,7 @@ import FullCalendar from '@fullcalendar/react'
 import resourceTimelinePlugin from '@fullcalendar/resource-timeline'
 import styled from 'styled-components'
 import { qKey } from 'utils/config/queryKeys'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import moment from 'moment'
@@ -35,7 +36,7 @@ const MyCalendar = () => {
             title: `${resdata[key].name} (${resdata[key].code})`,
             children: resdata[key].rooms.map((room, ind) => ({ id: room?.id, title: room?.roomNumber, customOrder: ind + 1 })),
             roomCount: resdata[key]?.roomCount ?? 0,
-            customOrder: index + 1 
+            customOrder: index + 1,
          }))
          setResources(data)
       },
@@ -151,9 +152,11 @@ const MyCalendar = () => {
                <DatePicker onlyInp label="Дуусах огноо" name="checkoutDate" value={checkOut} onChange={(_, value) => setCheckout(value)} />
             </div>
             <div className="dd">
-               <Button variant="primary" icon={<RiAddLine />} onClick={() => setSelected({ isOpen: true, type: 'add' })}>
-                  Захиалга үүсгэх
-               </Button>
+               <PermissionWrapper accessKey={permissionKey.reservation_create}>
+                  <Button variant="primary" icon={<RiAddLine />} onClick={() => setSelected({ isOpen: true, type: 'add' })}>
+                     Захиалга үүсгэх
+                  </Button>
+               </PermissionWrapper>
             </div>
          </div>
          <FullCalendar

@@ -15,6 +15,7 @@ import SetErrorToInput from 'utils/setErroToInput'
 import { TfiCheck } from 'react-icons/tfi'
 import RouteHeader from 'components/RouteHeader'
 import { WrapperBox } from 'utils/elements/Styles'
+import { permissionKey } from 'components/PermissionWrapper'
 import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify'
 import { CardTitle } from '../hotel/service/Action'
 import ImagesAction from '../products/container/ImagesAction'
@@ -145,7 +146,7 @@ function TripAction() {
                className="header_v2"
                htmlType="submit"
                Icon={isUpdate ? TfiCheck : null}
-               //  protectedKey={isUpdate ? permissionKey.ecom_product_update : permissionKey.ecom_product_create}
+               protectedKey={isUpdate ? permissionKey.trip_update : permissionKey.trip_create}
                title={
                   <RouteHeader
                      height="auto"

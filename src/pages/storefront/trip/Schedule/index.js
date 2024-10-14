@@ -5,6 +5,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { qKey } from 'utils/config/queryKeys'
 import { Dialog, Table, SelectInput } from 'components/custom'
 import Action from './Action'
+import { permissionKey } from 'components/PermissionWrapper'
 import { initialAction } from 'utils/config/enums'
 import styled from 'styled-components'
 import DeleteContent from 'components/DeleteContent'
@@ -96,7 +97,7 @@ function index(props) {
 
    return (
       <>
-         <Header onClick={() => setSelect({ isOpen: true, type: 'add', data: {} })} title={props.name} />
+         <Header protectedKey={permissionKey.trip_create} onClick={() => setSelect({ isOpen: true, type: 'add', data: {} })} title={props.name} />
          <Table
             isScroll
             action={handle}
