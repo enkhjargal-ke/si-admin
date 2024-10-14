@@ -15,7 +15,7 @@ import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
-const initial = { name: '', image: '', icon: '', slug: '', description: '', published: true }
+const initial = { name: '', image: '', icon: '', slug: '', description: '', published: true, order: 0, toggleSortOrder: false }
 const CategoryAction = ({ setSelect, select }) => {
    // const fromRef = useRef();
    const [headNav, setHeadNav] = useState({ paths: [], parentId: '0' })
@@ -133,6 +133,13 @@ const CategoryAction = ({ setSelect, select }) => {
                      />
                   </div>
 
+                  <div className="row">
+                     <Switch onlyInp onChange={(e) => setValue('toggleSortOrder', e)} checked={parentCat.toggleSortOrder} label="Эрэмбэ оруулах эсэх" padding="0px 0px 30px 0px" />
+                     {parentCat?.toggleSortOrder && (
+                        <TextInput onlyInp control={control} type="number" step="0.1" name="order" rules={{ required: 'Эрэмбэ' }} label="Эрэмбэ" placeholder="Эрэмбэ оруулах" />
+                     )}
+                  </div>
+
                   <TextInput
                      control={control}
                      name="slug"
@@ -191,7 +198,8 @@ const CategoryAction = ({ setSelect, select }) => {
                      {dataOne?._source?.children?.categories_by_depth?.buckets
                         ?.find((item) => item.key === parentCat.depth + 1)
                         ?.categories_by_parent?.buckets?.at(0)
-                        ?.categories?.hits?.hits?.map((item, ind) => {
+                        ?.categories?.hits?.hits?.sort((a, b) => a._source?.order - b._source?.order)
+                        ?.map((item, ind) => {
                            return (
                               <li onClick={() => setSelect({ isOpen: true, type: 'edit', data: { id: item?._id } })} key={ind} className="child_item">
                                  {item._source?.name}

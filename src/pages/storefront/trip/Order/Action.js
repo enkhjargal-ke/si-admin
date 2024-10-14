@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button, DatePicker, Dialog, SelectInput, TextInput } from 'components/custom'
+import { Button, DatePicker, Dialog, SelectInput, TagActive, TextInput } from 'components/custom'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { GoArrowLeft } from 'react-icons/go'
@@ -11,6 +11,7 @@ import { validPhoneNum } from 'utils/setErroToInput'
 import { MdCheck } from 'react-icons/md'
 import ActionStatus from './components/ActionStatus'
 import moment from 'moment'
+import { CommaPrice } from 'utils/CellRenders'
 
 const initial = {
    trip_id: '',
@@ -105,15 +106,24 @@ function Action({ select, setSelect, refetch }) {
       data.start_date = moment(data?.startDate).format('YYYY-MM-DD')
       mutate({ data, method: isNew ? `post` : 'put', url: isNew ? `${qKey.trip}-booking/admin` : `${qKey.trip}-booking/${select?.id}` })
    }
-   const getTripData = () => trips?.data?.find((trip) => trip._id === order?.trip_id)
+   const getTripData = () => trips?.find((trip) => trip._id === order?.trip_id)
    const getScheduleData = () => schedules?.find((schedule) => schedule._id === order?.schedule_id)
-
    const getScheduleOptions = (data) => {
       return {
          label: `${data?._source?.startDate} - ${data?._source?.endDate} ( Сул зай ${data?._source?.remainingSlots}ш )`,
          value: data?._id,
       }
    }
+   const calculateAdults = getTripData()?._source?.alwaysOpen
+      ? getTripData()?._source?.price?.adult * order?.guests?.adults
+      : getScheduleData()?._source?.price?.adult * order?.guests?.adults
+   const calculateChildren = getTripData()?._source?.alwaysOpen
+      ? getTripData()?._source?.price?.child * order?.guests?.children
+      : getScheduleData()?._source?.price?.child * order?.guests?.children
+   const calculateInfants = getTripData()?._source?.alwaysOpen
+      ? getTripData()?._source?.price?.infant * order?.guests?.infants
+      : getScheduleData()?._source?.price?.infant * order?.guests?.infants
+
    return (
       <StyledAction onSubmit={handleSubmit(onSubmit)}>
          <div className="wrapper">
@@ -140,7 +150,7 @@ function Action({ select, setSelect, refetch }) {
                   control={control}
                   placeholder="Аялал сонгох"
                   rules={{ required: true }}
-                  options={trips?.data?.data?.map((item) => ({ label: item?._source?.name, value: item?._id })) ?? []}
+                  options={trips?.map((item) => ({ label: item?._source?.name, value: item?._id })) ?? []}
                />
                {!getTripData()?._source?.alwaysOpen && (
                   <SelectInput
@@ -166,9 +176,34 @@ function Action({ select, setSelect, refetch }) {
                ''
             )}
             <div className="three_row">
-               <TextInput type="number" name={`guests.adults`} label="Том хүн" placeholder="Том хүн" rules={{ required: true }} control={control} />
-               <TextInput type="number" name={`guests.children`} label="Хүүхэд" placeholder="Хүүхэд" rules={{ required: true }} control={control} />
-               <TextInput type="number" name={`guests.infants`} label="Нярай" placeholder="Нярай" rules={{ required: true }} control={control} />
+               <TextInput
+                  type="number"
+                  name={`guests.adults`}
+                  label="Том хүн"
+                  placeholder="Том хүн"
+                  rules={{ required: true }}
+                  control={control}
+                  addonAfter={<TagActive isActive>{CommaPrice(calculateAdults)}₮</TagActive>}
+               />
+               <TextInput
+                  type="number"
+                  name={`guests.children`}
+                  label="Хүүхэд"
+                  placeholder="Хүүхэд"
+                  rules={{ required: true }}
+                  control={control}
+                  addonAfter={<TagActive isActive>{CommaPrice(calculateChildren)}₮</TagActive>}
+               />
+               <TextInput
+                  type="number"
+                  name={`guests.infants`}
+                  label="Нярай"
+                  placeholder="Нярай"
+                  rules={{ required: true }}
+                  control={control}
+                  addonAfter={<TagActive isActive>{CommaPrice(calculateInfants)}₮</TagActive>}
+               />
+               <TextInput disabled label="Нийт үнэ" placeholder="Нийт үнэ" value={`${CommaPrice(calculateAdults + calculateChildren + calculateInfants)}₮`} />
             </div>
             <div className="action">
                <Button icon={<GoArrowLeft />} onClick={() => setSelect({ isOpen: false })} variant="secondary">
