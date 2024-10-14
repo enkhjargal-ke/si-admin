@@ -10,6 +10,7 @@ import { validPhoneNum } from 'utils/setErroToInput'
 import { MdCheck } from 'react-icons/md'
 import OrderItem from './components/OrderItem'
 import messageAlert from 'utils/MessageAlert'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 import ActionStatus from './components/ActionStatus'
 import { RiAddLine } from 'react-icons/ri'
 import ServiceItem from './components/ServiceItem'
@@ -203,9 +204,11 @@ const Action = ({ select, setSelect, refetch }) => {
                <Button icon={<GoArrowLeft />} onClick={() => setSelect({ isOpen: false })} variant="secondary">
                   Болих
                </Button>
-               <Button loading={isLoading} icon={<MdCheck />} type="submit">
-                  Хадгалах
-               </Button>
+               <PermissionWrapper accessKey={isNew ? permissionKey.reservation_create : permissionKey.reservation_update}>
+                  <Button loading={isLoading} icon={<MdCheck />} type="submit">
+                     Хадгалах
+                  </Button>
+               </PermissionWrapper>
             </div>
          </div>
 

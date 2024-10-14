@@ -64,15 +64,15 @@ export const permissionKey = Object.freeze({
    appointment_read: "appointment-read",
    appointment_config: "appointment-config",
 
-   // trip_create: "trip-create",
-   // trip_delete: "trip-delete",
-   // trip_update: "trip-update",
-   // trip_read: "trip-read",
+   trip_create: "trip-create",
+   trip_delete: "trip-delete",
+   trip_update: "trip-update",
+   trip_read: "trip-read",
 
-   // reservation_create: "reservation-create",
-   // reservation_delete: "reservation-delete",
-   // reservation_update: "reservation-update",
-   // reservation_read: "reservation-read",
+   reservation_create: "reservation-create",
+   reservation_delete: "reservation-delete",
+   reservation_update: "reservation-update",
+   reservation_read: "reservation-read",
 })
 
 const PermissionWrapper = ({ children, fullwidth, fullradius, accessKey, beforeLoad, forceSkip = false, forceOpen = false, ...rest }) => {

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { qKey } from 'utils/config/queryKeys'
 import { DatePicker, Dialog, Table, SelectInput } from 'components/custom'
 import Action from './Action'
+import { permissionKey } from 'components/PermissionWrapper'
 import { initialAction } from 'utils/config/enums'
 import moment from 'moment'
 import styled from 'styled-components'
@@ -83,7 +84,7 @@ function index(props) {
 
    return (
       <>
-         <Header onClick={() => setSelect({ isOpen: true, type: 'add', data: {} })} title={props.name} />
+         <Header protectedKey={permissionKey.trip_create} onClick={() => setSelect({ isOpen: true, type: 'add', data: {} })} title={props.name} />
          <Table
             isScroll
             loading={isLoadingSchedule}

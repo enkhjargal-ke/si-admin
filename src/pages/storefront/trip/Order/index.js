@@ -8,6 +8,7 @@ import Action from './Action'
 import moment from 'moment'
 import styled from 'styled-components'
 // import { IoMdCloseCircle } from 'react-icons/io'
+import { permissionKey } from 'components/PermissionWrapper'
 import { SlPencil } from 'react-icons/sl'
 import { GoTrash } from 'react-icons/go'
 import messageAlert from 'utils/MessageAlert'
@@ -106,7 +107,7 @@ function index(props) {
 
    return (
       <>
-         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => setSelect({ isOpen: true, type: 'add' })} btntext="Захиалга үүсгэх" />
+         <Header  protectedKey={permissionKey.trip_create} headerAsset={props?.headerAsset} title={props.name} onClick={() => setSelect({ isOpen: true, type: 'add' })} btntext="Захиалга үүсгэх" />
          <Table
             isScroll
             loading={isLoading}

@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
 import { initialAction } from 'utils/config/enums'
 import { qKey } from 'utils/config/queryKeys'
+import { permissionKey } from 'components/PermissionWrapper'
 import request, { useReFetch } from 'utils/request'
 import { getDayName } from '../workschedule'
 import Filters from '../calendar/components/Filters'
@@ -58,7 +59,7 @@ const index = (props) => {
 
    return (
       <StyledContainer>
-         <Header headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
+         <Header protectedKey={permissionKey.appointment_create} headerAsset={props?.headerAsset} onClick={() => navigate('new')} title={props.name} btntext="Цагийн хуваарь үүсгэх" />
 
          <div className="body-wrapper">
             <WrapperBox padding="0px" className="wrapper">

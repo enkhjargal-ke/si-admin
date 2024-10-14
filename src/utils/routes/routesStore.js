@@ -143,6 +143,7 @@ const mainRoutes = [
    {
       name: 'Цаг захиалга',
       path: 'timeservice',
+      protectedKey: permissionKey.appointment_read,
       icon: TimeOrder, // webbuilder
       subMenu: [
          { name: 'Салбар', path: '', Component: Branches },
@@ -163,6 +164,7 @@ const mainRoutes = [
       name: 'Буудал',
       path: 'reservation',
       icon: TimeOrder, // webbuilder
+      protectedKey: permissionKey.reservation_read,
       subMenu: [
          { name: 'Үл хөдлөх', path: '', Component: Property },
          { name: '#', path: ':propertyId', Component: PropertyAction },
@@ -180,6 +182,7 @@ const mainRoutes = [
       name: 'Аялал',
       path: 'trip',
       icon: TripIcon, // webbuilder
+      protectedKey: permissionKey.trip_read,
       subMenu: [
          { name: 'Аялал', path: '', Component: Trip },
          { name: '#', path: ':tripId', Component: TripAction },

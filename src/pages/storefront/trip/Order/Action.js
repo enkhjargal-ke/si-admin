@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { GoArrowLeft } from 'react-icons/go'
 import styled from 'styled-components'
+import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
 import { validPhoneNum } from 'utils/setErroToInput'
@@ -139,7 +140,7 @@ function Action({ select, setSelect, refetch }) {
                   control={control}
                   placeholder="Аялал сонгох"
                   rules={{ required: true }}
-                  options={trips?.data?.data?.map((item) => ({ label: item?._source?.name, value: item?._id }))??[]}
+                  options={trips?.data?.data?.map((item) => ({ label: item?._source?.name, value: item?._id })) ?? []}
                />
                {!getTripData()?._source?.alwaysOpen && (
                   <SelectInput
@@ -173,9 +174,11 @@ function Action({ select, setSelect, refetch }) {
                <Button icon={<GoArrowLeft />} onClick={() => setSelect({ isOpen: false })} variant="secondary">
                   Болих
                </Button>
-               <Button loading={isLoading} icon={<MdCheck />} type="submit">
-                  Хадгалах
-               </Button>
+               <PermissionWrapper accessKey={isNew ? permissionKey.reservation_create : permissionKey.reservation_update}>
+                  <Button loading={isLoading} icon={<MdCheck />} type="submit">
+                     Хадгалах
+                  </Button>
+               </PermissionWrapper>
             </div>
          </div>
          <Dialog title="Төлөв өөрчлөх" width={400} open={isOpen} onCancel={(e) => setIsOpen(e)}>

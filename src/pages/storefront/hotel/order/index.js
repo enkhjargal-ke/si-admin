@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
 import Action, { statusTranslate } from './Action'
+import { permissionKey } from 'components/PermissionWrapper'
 import moment from 'moment'
 // import { CommaPrice } from 'utils/CellRenders'
 import styled from 'styled-components'
@@ -123,7 +124,7 @@ const index = (props) => {
 
    return (
       <>
-         <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => setSelect({ isOpen: true, type: 'add' })} btntext="Захиалга үүсгэх" />
+         <Header protectedKey={permissionKey.reservation_create} headerAsset={props?.headerAsset} title={props.name} onClick={() => setSelect({ isOpen: true, type: 'add' })} btntext="Захиалга үүсгэх" />
          <Table
             isScroll
             loading={isLoading}
@@ -182,7 +183,7 @@ const index = (props) => {
             {select?.type === 'show' && <Order selected={select} />}
             {select?.type === 'delete' && (
                <DeleteContent
-                  //    protectedKey={permissionKey.ecom_product_delete}
+                  protectedKey={permissionKey.reservation_delete}
                   handle={() => mutate({ id: select?.id })}
                   modal={(e) => setSelect({ id: '', isOpen: e })}
                   isLoading={updateLoading}
