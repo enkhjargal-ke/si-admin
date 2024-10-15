@@ -10,7 +10,7 @@ import { IoMdAdd } from 'react-icons/io'
 import { GoTrash } from 'react-icons/go'
 import { CommaPrice } from 'utils/CellRenders'
 
-const SelectProduct = ({ control, name, padding }) => {
+const SelectProduct = ({ control, name, padding, isRow }) => {
    const [search, setSearch] = useState('')
    const { field } = useController({ control: control, name: name ?? 'productIds', defaultValue: [] })
    const { data: products, isLoading: productLoad } = useQuery({
@@ -54,8 +54,8 @@ const SelectProduct = ({ control, name, padding }) => {
    }, [field.value, search, productLoad])
 
    return (
-      <StyledSelectProduct padding={padding ?? `0px`}>
-          <div className="column">
+      <StyledSelectProduct isRow={isRow} padding={padding ?? `0px`}>
+         <div className="column">
             <div className="label v2_label">
                Сонгосон бүтээгдэхүүн <span>Сонгогдсон: {productList?.filter((item) => field.value.includes(item.id))?.length}</span>
             </div>
@@ -111,8 +111,6 @@ const SelectProduct = ({ control, name, padding }) => {
                />
             </div>
          </div>
-
-        
       </StyledSelectProduct>
    )
 }
@@ -121,7 +119,7 @@ export default SelectProduct
 
 const StyledSelectProduct = styled.div`
    display: grid;
-   // grid-template-columns: 1fr 1fr;
+   grid-template-columns: ${props=>props.isRow ? `1fr` : ``} 1fr;
    gap: 30px;
    margin-top: 8px;
    padding: ${(props) => props.padding};

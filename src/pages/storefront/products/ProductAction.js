@@ -305,11 +305,6 @@ const ProductAction = () => {
                         <SEO product={product} setValue={setValue} />
                      </div>
                   </WrapperBox>
-
-                  <WrapperBox padding="0px 0px 25px 0px" className="wrap_box">
-                     <CardTitle className="title">Санал болгох бүтээгдэхүүн</CardTitle>
-                     <SelectProduct padding="10px 30px 0px 30px" name="suggestedProducts" control={control} selfId={typeid} />
-                  </WrapperBox>
                </div>
 
                <div className="right_sector">
@@ -360,6 +355,11 @@ const ProductAction = () => {
                </WrapperBox> */}
                </div>
             </div>
+
+            <WrapperBox margin="30px 0px 0px 0px" padding="0px 0px 25px 0px" className="wrap_box">
+               <CardTitle className="title">Санал болгох бүтээгдэхүүн</CardTitle>
+               <SelectProduct isRow padding="10px 30px 0px 30px" name="suggestedProducts" control={control} selfId={typeid} />
+            </WrapperBox>
          </PermissionWrapper>
       </StyledAction>
    )
