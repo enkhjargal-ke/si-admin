@@ -202,6 +202,7 @@ const index = (props) => {
 }
 
 export default index
+
 const columnDef = [
    {
       header: 'Хэрэглэгчийн нэр',
