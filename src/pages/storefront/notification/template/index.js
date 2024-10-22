@@ -35,6 +35,7 @@ export function TagString({ selected }) {
       navigator.clipboard.writeText(text)
       messageAlert('Амжилттай хуулагдлаа')
    }
+   
    return (
       <StyledTagString>
          <div className="title">
@@ -49,7 +50,7 @@ export function TagString({ selected }) {
                      {`{{ ${p} }}`}
                      <div className="svg_btn">
                         <PiCopySimpleLight />
-                     </div>{' '}
+                     </div>
                   </div>
                </div>
             ))}
@@ -57,7 +58,7 @@ export function TagString({ selected }) {
    )
 }
 
-const StyledTagString = styled.div`
+export const StyledTagString = styled.div`
    display: flex;
    flex-direction: column;
    gap: 1rem;
@@ -66,6 +67,12 @@ const StyledTagString = styled.div`
       font-weight: ${(props) => props.theme.fontSemiBold};
       border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
       padding-bottom: 10px;
+   }
+   .notify_v2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
    }
    .tag_items {
       display: flex;

@@ -31,7 +31,6 @@ const DynamicForms = ({ name }) => {
 
    const { data: resdata, isLoading } = useQuery({
       queryKey: [qKey.ft],
-      // enabled: !!'formtype',
       queryFn: () => request(formBody),
    });
 

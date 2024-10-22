@@ -35,7 +35,7 @@ const Content = (props) => {
       <StyledContent>
          <Header onClick={() => setSelected({ isOpen: true, type: 'add' })} title={props.name} btntext="Контент үүсгэх" />
          <Landing resdata={resdata} isLoading={isLoading} setSelected={setSelected} render={render} />
-         <Dialog title="Контент" width={500} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
+         <Dialog title="Контент" width={600} open={selected.isOpen} onCancel={() => setSelected({ isOpen: false })}>
             <HandleCollection selected={selected} setSelected={setSelected} />
          </Dialog>
       </StyledContent>
