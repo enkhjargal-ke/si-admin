@@ -274,12 +274,12 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                                              </TooltipComponent>
                                           )}
                                           {/* {header.column.getCanResize() && (
-                                 <div
-                                    onMouseDown={header.getResizeHandler()}
-                                    onTouchStart={header.getResizeHandler()}
-                                    className={`resizer ${header.column.getIsResizing() ? 'isResizing' : ''}`}
-                                 ></div>
-                              )} */}
+                                                   <div
+                                                      onMouseDown={header.getResizeHandler()}
+                                                      onTouchStart={header.getResizeHandler()}
+                                                      className={`resizer ${header.column.getIsResizing() ? 'isResizing' : ''}`}
+                                                   ></div>
+                                          )} */}
                                        </th>
                                     )
                                  })}
@@ -300,14 +300,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                         ) : (
                            table.getRowModel().rows.map((row) => {
                               return (
-                                 <tr
-                                    key={row.id}
-                                    className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}
-                                    // onClick={() => {
-                                    //    props?.rowClick?.(row.original);
-                                    // }}
-                                    // onDoubleClick={() => action?.(true, 'edit', row.original)}
-                                 >
+                                 <tr key={row.id} className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}>
                                     {row.getVisibleCells().map((cell) => {
                                        return (
                                           <TableData
@@ -321,17 +314,11 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                                              {...{
                                                 className: cell.column.id === 'action' ? `` : 'one_line_row',
                                                 key: cell.id,
-                                                // style={{
-                                                //    width: `${cell.column.getSize()}px`,
-                                                // }}
-                                                // actionSector: cell.column.id === 'action' ?? undefined,
                                                 rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
                                                 action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
                                                 style: {
                                                    width: `${cell.column.getSize()}px`,
                                                    maxWidth: `${cell.column.getSize()}px`,
-                                                   // position: cell.column.id === "action" ? `sticky` : `visible`,
-                                                   // right: cell.column.id === "action" ? `0` : ``,
                                                 },
                                              }}
                                           >
@@ -751,7 +738,7 @@ export function DebouncedInput({ value: initialValue, onChange, debounce = 700, 
 }
 
 const StyledDebounceInput = styled(TextInput)`
-   width:max-content;
+   width: max-content;
 `
 
 const Actionstyle = styled.div`
@@ -783,7 +770,7 @@ const Actionstyle = styled.div`
          }
       }
    }
-   .delete{
+   .delete {
       &:hover {
          background-color: ${(props) => props.theme.dangerColor};
       }

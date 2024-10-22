@@ -84,6 +84,6 @@ const StyledWarnIcon = styled.div`
       width: ${(props) => (props.size === 'md' ? `16` : `14`)}px !important;
       height: ${(props) => (props.size === 'md' ? `16` : `14`)}px !important;
       transition: rotate 0.3s ease;
-      transform:rotate(15deg);
+      transform: rotate(15deg);
    }
 `
