@@ -55,6 +55,8 @@ export const qKey = Object.freeze({
    earn_list:'earn/list',
    redeem_config:'redeem/config',
    expiry_config:'expiry/config',
+
+   coupon_config:'coupon/config',
 });
 
 

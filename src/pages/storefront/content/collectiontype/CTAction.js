@@ -73,13 +73,11 @@ const CTAction = ({ selected, setSelected }) => {
       if (selected.type === 'edit') {
          if (selected?.data?._source?.notify_form_users) {
             let tempStr = selected?.data?._source?.template
-            formTypes
-               ?.find((item) => item._id === selected?.data?._source?.notify_form_id)
-               ?._source?.fields?.forEach((item) => {
-                  if (selected?.data?._source?.template.includes(item.key)) {
-                     tempStr = tempStr?.replaceAll(item.key, item.label)
-                  }
-               })
+            selected?.data?._source?.fields?.forEach((item) => {
+               if (selected?.data?._source?.template.includes(item.key)) {
+                  tempStr = tempStr?.replaceAll(item.key, item.label)
+               }
+            })
 
             reset({ ...selected?.data?._source, template: tempStr })
             return
@@ -97,13 +95,11 @@ const CTAction = ({ selected, setSelected }) => {
 
       if (inputdata?.notify_form_users) {
          let tempStr = inputdata?.template
-         formTypes
-            ?.find((item) => item._id === inputdata?.notify_form_id)
-            ?._source?.fields?.forEach((item) => {
-               if (inputdata?.template.includes(`{{${item.label}}}`)) {
-                  tempStr = tempStr?.replaceAll(item.label, item.key)
-               }
-            })
+         selected.data?._source?.fields?.forEach((item) => {
+            if (inputdata?.template.includes(`{{${item.label}}}`)) {
+               tempStr = tempStr?.replaceAll(item.label, item.key)
+            }
+         })
 
          mutate({ ...inputdata, template: tempStr })
          return
@@ -211,25 +207,23 @@ const CTAction = ({ selected, setSelected }) => {
                         Утга дамжуулах жишээ{' '}
                         <TooltipWithTrigger
                            width="300px"
-                           content="Загварын агуулга оруулахдаа. Жнь: {{Санал хүсэлт}} гэсэн утга оруулахад энэ утагыг форм-дээр орсон мэдээлэлээс автомат аар авж хэрэглэгчид харуулна"
+                           content="Загварын агуулга оруулахдаа. Жнь: {{Санал хүсэлт}} гэсэн утга оруулахад энэ утагыг content-дээр орсон мэдээлэлээс автомат аар авж хэрэглэгчид харуулна"
                         />
                      </div>
                      {watch('notify_form_id') ? (
                         <div className="notify_v2">
-                           {formTypes
-                              ?.find((item) => item._id === watch('notify_form_id'))
-                              ?._source?.fields?.map((item, index) => {
-                                 return (
-                                    <div key={index} className="tag_items">
-                                       <div onClick={() => copy(`{{${item.label}}}`)} className="tag_syntax">
-                                          {`{{ ${item.label} }}`}
-                                          <div className="svg_btn">
-                                             <PiCopySimpleLight />
-                                          </div>{' '}
-                                       </div>
+                           {selected?.data?._source?.fields?.map((item, index) => {
+                              return (
+                                 <div key={index} className="tag_items">
+                                    <div onClick={() => copy(`{{${item.label}}}`)} className="tag_syntax">
+                                       {`{{ ${item.label} }}`}
+                                       <div className="svg_btn">
+                                          <PiCopySimpleLight />
+                                       </div>{' '}
                                     </div>
-                                 )
-                              })}
+                                 </div>
+                              )
+                           })}
                         </div>
                      ) : (
                         []

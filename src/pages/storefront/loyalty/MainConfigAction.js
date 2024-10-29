@@ -24,7 +24,7 @@ const initial = {
    on_trip: true,
 
    reward_rate: 100, // togtmol 100% aar yvj bga odoogoor
-   condition_value: "", //  sequence_order, per_instance - zowhon ene 2 deer ajillana ( 2 dahi hudaltan avaltan deer geh met )
+   condition_value: 0, //  sequence_order, per_instance - zowhon ene 2 deer ajillana ( 2 dahi hudaltan avaltan deer geh met )
    // trigger_type: '',
    // tier_id: '',
 }
