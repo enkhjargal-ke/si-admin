@@ -15,7 +15,7 @@ const HeadAction = ({ isLoading, mutate, addition, isUpdate }) => {
             content={
                <StyledContent>
                   <div onClick={() => setConfirm(true)} className="item">
-                     <CiTrash /> Бүтээгдэхүүн устгах
+                     <CiTrash />  Устгах
                   </div>
                </StyledContent>
             }

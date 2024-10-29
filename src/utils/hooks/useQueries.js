@@ -17,19 +17,12 @@ export const useSyncMutation = (mutationFn, options) => {
 }
 
 export const useGetCT = ({ qId = null, options }) => {
-   const {
-      data = {},
-      isLoading,
-      isFetched,
-      isSuccess,
-   } = useQuery({
+   return useQuery({
       enabled: !!qId,
       queryKey: [qKey.ct, qId],
       queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/collection/ct/getCt`, method: 'post', body: { _id: qId } }),
       ...options,
    })
-
-   return { data, isLoading, isFetched, isSuccess }
 }
 
 export const useGetFT = ({ qId = null, options }) => {

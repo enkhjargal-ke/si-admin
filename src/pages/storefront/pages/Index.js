@@ -1,23 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 // import { converts } from 'utils/hooks/queriesWithTranlate';
-import Header from 'components/layouts/Header';
-import request from 'utils/request';
-import { useQuery } from '@tanstack/react-query';
+import Header from 'components/layouts/Header'
+import request from 'utils/request'
+import { useQuery } from '@tanstack/react-query'
 // import TableComponent from 'components/custom/Table';
-import { qKey } from 'utils/config/queryKeys';
-import { Dialog, Table } from 'components/custom';
-import Action from './Actions';
-import { BiDuplicate } from 'react-icons/bi';
+import { qKey } from 'utils/config/queryKeys'
+import { Dialog, Table } from 'components/custom'
+import Action from './Actions'
+import { BiDuplicate } from 'react-icons/bi'
 
-const initalModal = { isOpen: false, type: 'add', data: {} };
+const initalModal = { isOpen: false, type: 'add', data: {} }
 
 const Index = (props) => {
-   const [selectData, setSelectData] = useState(initalModal);
-   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) });
+   const [selectData, setSelectData] = useState(initalModal)
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) })
 
    const handle = (isOpen, type, data) => {
-      setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} });
-   };
+      setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
+   }
 
    return (
       <>
@@ -38,18 +38,18 @@ const Index = (props) => {
             <Action handle={handle} selected={selectData} />
          </Dialog>
       </>
-   );
-};
+   )
+}
 
-export default Index;
+export default Index
 
 const columnDef = [
    {
       header: 'Хуудасны нэр',
-      accessorKey: 'name'
+      accessorKey: 'name',
    },
    {
       header: 'Холбоос (slug)',
-      accessorKey: 'slug'
-   }
-];
+      accessorKey: 'slug',
+   },
+]

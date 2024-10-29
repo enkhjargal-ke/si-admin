@@ -142,7 +142,7 @@ const DahsboardHeader = () => {
                                           return
                                        }
                                        if (!value?.to) {
-                                          setValue('start', formatISO(endOfDay(watch('end')), "yyyy-MM-dd'T'HH:mm:ss'Z'"))
+                                          setValue('start', formatISO(startOfDay(watch('end')), "yyyy-MM-dd'T'HH:mm:ss'Z'"))
                                           return
                                        }
 
@@ -246,7 +246,7 @@ const StyledHeader = styled.div`
    }
 `
 
-const StyledDatePick = styled.div`
+export const StyledDatePick = styled.div`
    padding: 20px;
    .main_sector {
       display: grid;
