@@ -40,6 +40,17 @@ const Detail = ({ selected, formData, setCurrentTab }) => {
       },
    })
 
+
+   const { mutate:downloadMutate } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl:body.url,
+         }),
+      // onSuccess: (resdata) => {
+      //    console.log(resdata, "------------->resdata")
+      // },
+   })
+
    return (
       <Container>
          <StyledCard className="detail_card">
@@ -82,11 +93,14 @@ const Detail = ({ selected, formData, setCurrentTab }) => {
                            })}
                         </div>
                      ) : item.type === 'file' ? (
-                        <a className="text_type file_type" target="_blank" rel="noreferrer" href={selected?.fdata[item.key]} download={item.label}>
-                           {/* {acceptedImageTypes.includes(selected?.fdata[item.key]) ? <img src={selected?.fdata[item.key]} /> : <MdOutlineAttachFile />} */}
+                        <div className="text_type file_type" onClick={()=>downloadMutate({ url:selected?.fdata[item.key] })}>
                            {selected?.fdata[item.key] && <MdOutlineAttachFile />} {selected?.fdata[item.key]}
-                        </a>
+                        </div>
                      ) : (
+                        // <a className="text_type file_type" target="_blank" rel="noreferrer" href={selected?.fdata[item.key]} download={item.label}>
+                        //    {/* {acceptedImageTypes.includes(selected?.fdata[item.key]) ? <img src={selected?.fdata[item.key]} /> : <MdOutlineAttachFile />} */}
+                        //    {selected?.fdata[item.key] && <MdOutlineAttachFile />} {selected?.fdata[item.key]}
+                        // </a>
                         <div className="text_type">{selected?.fdata[item.key]}</div>
                      )}
                   </div>
