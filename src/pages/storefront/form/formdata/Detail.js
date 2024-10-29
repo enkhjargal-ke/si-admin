@@ -5,6 +5,8 @@ import { Button, Tabs } from 'components/custom'
 import { selectTypes, ftAssets } from '../components/SelectItems'
 import { useMutation } from '@tanstack/react-query'
 import request from 'utils/request'
+import { MdOutlineAttachFile } from 'react-icons/md'
+
 // import { qKey } from 'utils/config/queryKeys'
 
 // [ pending, verified, cancelled ]
@@ -79,6 +81,11 @@ const Detail = ({ selected, formData, setCurrentTab }) => {
                               )
                            })}
                         </div>
+                     ) : item.type === 'file' ? (
+                        <a className="text_type file_type" target="_blank" rel="noreferrer" href={selected?.fdata[item.key]} download={item.label}>
+                           {/* {acceptedImageTypes.includes(selected?.fdata[item.key]) ? <img src={selected?.fdata[item.key]} /> : <MdOutlineAttachFile />} */}
+                           {selected?.fdata[item.key] && <MdOutlineAttachFile />} {selected?.fdata[item.key]}
+                        </a>
                      ) : (
                         <div className="text_type">{selected?.fdata[item.key]}</div>
                      )}
@@ -101,6 +108,14 @@ const Container = styled.div`
          .text_type {
             padding: 12px 0px;
             border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+         }
+         .file_type {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            svg {
+               font-size: 22px;
+            }
          }
          .select_body {
             .select_items {
