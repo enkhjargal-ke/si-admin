@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { ftAssets, tableAddition } from '../components/SelectItems'
 import request from 'utils/request'
-import { useQuery } from '@tanstack/react-query'
-import { Table, TagActive } from 'components/custom'
+import { RiFileExcel2Line } from 'react-icons/ri'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { Table, TagActive, Button } from 'components/custom'
 import { PiEyeLight } from 'react-icons/pi'
 import { formStatus } from './Detail'
 
-const List = ({ setSelect, formData, isSuccess, currentTab }) => {
+const List = ({ setSelect, formData, isSuccess, currentTab, formtype }) => {
    const { typeid } = useParams()
    const [pagination, setPagination] = useState({ pageSize: 10, pageIndex: 0 })
    const [columns, setColumns] = useState([])
@@ -70,27 +71,59 @@ const List = ({ setSelect, formData, isSuccess, currentTab }) => {
    const handle = (cond, type, fdata) => {
       setSelect({ cond: cond, type: type, fdata })
    }
+   // console.log(formtype, "---------->formtype")
+
+   const { isFetching: excelLoading, mutate: downloadMutate } = useMutation({
+      mutationFn: () =>
+         request({
+            mainUrl: window.urls.mainservice,
+            url: `/formdata/export?formId=${formtype?._id}`,
+            fullResponse: true,
+            responseType: 'blob',
+         }),
+      onSuccess: (resdata) => {
+         const url = URL.createObjectURL(new Blob([resdata], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
+         const link = document.createElement('a')
+         link.href = url
+         link.setAttribute('download', `${formtype?._source?.title}.xlsx`)
+         link.click()
+      },
+   })
 
    return (
-      <div>
+      <>
          <Table
             isScroll
             loading={isLoading}
             columns={columns}
             data={ftdata?.data?.map((item) => ({ id: item._id, ...item._source, ...convertObject(item) })) ?? []}
             action={handle}
-            hideHead
+            hideSearch
+            // hideHead
+            additionalRight={
+               <Button
+                  disabled={!!ftdata?.data && ftdata?.data?.length === 0}
+                  loading={excelLoading}
+                  onClick={() => downloadMutate()}
+                  variant="secondary"
+                  sizes="sm"
+                  fullradius
+                  icon={<RiFileExcel2Line />}
+               >
+                  Татах
+               </Button>
+            }
             manualPagination
+            hideAction
             pagination={pagination}
             setPagination={setPagination}
-            hideAction
             additionalBtn={({ data }) => (
                <div onClick={() => handle(true, 'edit', data)} className="action">
                   <PiEyeLight />
                </div>
             )}
          />
-      </div>
+      </>
    )
 }
 

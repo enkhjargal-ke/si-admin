@@ -23,7 +23,7 @@ const FormData = () => {
       queryFn: () => request({ mainUrl: window.urls.mainservice, url: `/formdata/count/${typeid}` }),
    })
 
-   const { isError, isLoading } = useQuery({
+   const { isError, isLoading, data } = useQuery({
       queryKey: [qKey.ft, [typeid, currentTab]],
       queryFn: () =>
          request({
@@ -62,7 +62,7 @@ const FormData = () => {
                   <Tabs className="custom_tabs" activeKey={currentTab} items={items} onChange={setCurrentTab} fill />
                </StyledCard>
                <div className="body_sector">
-                  {items.find((item) => item.key === currentTab)?.Component({ setSelect, selected, formData, isSuccess: formData?._id, setCurrentTab, currentTab })}
+                  {items.find((item) => item.key === currentTab)?.Component({ setSelect, selected, formData, formtype:data, isSuccess: formData?._id, setCurrentTab, currentTab })}
                </div>
             </div>
          )}

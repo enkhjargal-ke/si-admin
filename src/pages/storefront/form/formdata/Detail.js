@@ -40,11 +40,15 @@ const Detail = ({ selected, formData, setCurrentTab }) => {
       },
    })
 
-
-   const { mutate:downloadMutate } = useMutation({
+   const { mutate: downloadMutate } = useMutation({
       mutationFn: (body) =>
          request({
-            mainUrl:body.url,
+            // mainUrl: window.urls.mainservice,
+            mainUrl: body.url,
+            // headerBody: { "Content-Type": "multipart/form-data" }
+            // headerBody: { 'Content-Type': 'image/png' },
+            // headerBody: { Accept: '*' },
+            // url: body.url,
          }),
       // onSuccess: (resdata) => {
       //    console.log(resdata, "------------->resdata")
@@ -93,7 +97,7 @@ const Detail = ({ selected, formData, setCurrentTab }) => {
                            })}
                         </div>
                      ) : item.type === 'file' ? (
-                        <div className="text_type file_type" onClick={()=>downloadMutate({ url:selected?.fdata[item.key] })}>
+                        <div className="text_type file_type" onClick={() => downloadMutate({ url: selected?.fdata[item.key] })}>
                            {selected?.fdata[item.key] && <MdOutlineAttachFile />} {selected?.fdata[item.key]}
                         </div>
                      ) : (
