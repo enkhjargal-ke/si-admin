@@ -97,7 +97,7 @@ const CTAction = ({ selected, setSelected }) => {
          let tempStr = inputdata?.template
          selected.data?._source?.fields?.forEach((item) => {
             if (inputdata?.template.includes(`{{${item.label}}}`)) {
-               tempStr = tempStr?.replaceAll(item.label, item.key)
+               tempStr = tempStr?.replaceAll(`{{${item.label}}}`, `{{${item.key}}}`)
             }
          })
 
@@ -113,11 +113,19 @@ const CTAction = ({ selected, setSelected }) => {
       messageAlert('Амжилттай хуулагдлаа')
    }
 
+   // console.log(watch('template'), 'hehehe')
+
    if (selected.type === 'delete') return <DeleteContent handle={() => subhandle({})} modal={(e) => setSelected({ isOpen: e })} isLoading={isLoading} />
 
    return (
       <Container>
-         <form onSubmit={handleSubmit(subhandle)}>
+         <form
+            onSubmit={handleSubmit(subhandle)}
+            // onSubmit={(e) => {
+            //    e.stopPropagation()
+            //    handleSubmit((data) => subhandle(data))(e)
+            // }}
+         >
             <div className={`row ${selected?.data?._id ? `` : `row_v2`}`}>
                <TextInput
                   name="name"

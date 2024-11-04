@@ -10,7 +10,15 @@ const DialogCustom = ({ children, open, padding, onCancel, defaultOpen, title, w
       <Dialog.Root open={open} onOpenChange={onCancel} defaultOpen={defaultOpen} modal={true}>
          <Dialog.Portal>
             {!hideOverlay && <DialogOverlay depth={depth} />}
-            <DialogContent padding={padding} width={width} asChild drawer={drawer ? drawer.toString() : null} depth={depth} drawerplace={drawerplace}>
+            <DialogContent
+               padding={padding}
+               width={width}
+               asChild
+               drawer={drawer ? drawer.toString() : null}
+               depth={depth}
+               drawerplace={drawerplace}
+               // onOpenAutoFocus={(e) => e.preventDefault()}
+            >
                {/* data-radix-focus-guard */}
                <div>
                   <DialogHeader>
