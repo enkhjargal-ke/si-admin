@@ -203,7 +203,7 @@ const OrderDetail = () => {
 
                         <div className="info_parent">
                            <Label className="label_v2" title="Е-Баримт төрөл:" />
-                           <div className="info_sector one_line">{data?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'}</div>
+                           <div className="info_sector one_line">{data?.order?.ebarimt_turul === 'baiguullaga' ? 'Байгууллага' : 'Хувь хүн'}</div>
                         </div>
                         {data?.order.ebarimt_turul === 'baiguullaga' && (
                            <div className="info_parent">

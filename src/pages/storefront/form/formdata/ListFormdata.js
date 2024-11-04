@@ -71,7 +71,6 @@ const List = ({ setSelect, formData, isSuccess, currentTab, formtype }) => {
    const handle = (cond, type, fdata) => {
       setSelect({ cond: cond, type: type, fdata })
    }
-   // console.log(formtype, "---------->formtype")
 
    const { isFetching: excelLoading, mutate: downloadMutate } = useMutation({
       mutationFn: () =>
