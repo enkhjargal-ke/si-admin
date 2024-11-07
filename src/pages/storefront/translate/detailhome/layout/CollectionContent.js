@@ -23,32 +23,6 @@ const CollectionContent = ({ translateid }) => {
    // const collectiontype = queryData(qKey.ct);
    // const ctdata = collectiontype?.find?.((item) => item?._id === search.id);
 
-   const { mutate } = useMutation({
-      mutationFn: (body) =>
-         request({
-            headerBody: { lang: search.secLang },
-            mainUrl: window.urls.mainservice,
-            url: `/collection/cd/updateCd`,
-            body: body,
-            method: 'put',
-         }),
-      onSuccess: (resdata) => {
-         setDefData((prev) =>
-            prev?.map((item) => {
-               if (item?._id === resdata?._id) {
-                  return {
-                     ...resdata,
-                     data: convert(resdata?._source?.data),
-                  }
-               } else {
-                  return item
-               }
-            })
-         )
-      },
-      onSettled: () => setAutoLoading(false),
-   })
-
    function convert(data) {
       const newdata = data
          ?.filter((el) => ttypes.includes(el.type))
@@ -79,7 +53,7 @@ const CollectionContent = ({ translateid }) => {
          }),
    })
 
-   const { isLoading } = useQuery({
+   const { isLoading, refetch } = useQuery({
       enabled: !!search.id && isFetchedAfterMount,
       queryKey: [`${translateid}/${search.secLang}`, [search.id, isFetchedAfterMount]],
       queryFn: () =>
@@ -98,6 +72,21 @@ const CollectionContent = ({ translateid }) => {
             }))
          )
       },
+   })
+
+   const { mutate } = useMutation({
+      mutationFn: (body) =>
+         request({
+            headerBody: { lang: search.secLang },
+            mainUrl: window.urls.mainservice,
+            url: `/collection/cd/updateCd`,
+            body: body,
+            method: 'put',
+         }),
+      onSuccess: () => {
+         refetch()
+      },
+      onSettled: () => setAutoLoading(false),
    })
 
    // const saveAction = () => {
