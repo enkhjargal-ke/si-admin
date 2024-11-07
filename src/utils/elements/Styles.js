@@ -285,6 +285,7 @@ export const StyledContainer = styled.div`
             //    display:flex;
             // }
             .with_content {
+               overflow:hidden;
                padding: 0rem;
                .withicon {
                   display: flex;

@@ -132,8 +132,12 @@ const Container = styled.div`
             display: flex;
             align-items: center;
             gap: 12px;
+            cursor:pointer;
             svg {
                font-size: 22px;
+            }
+            &:hover{
+               color:blue;
             }
          }
          .select_body {
