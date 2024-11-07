@@ -43,16 +43,17 @@ const Detail = ({ selected, formData, setCurrentTab }) => {
    const { mutate: downloadMutate } = useMutation({
       mutationFn: (body) =>
          request({
-            // mainUrl: window.urls.mainservice,
             mainUrl: body.url,
-            // headerBody: { "Content-Type": "multipart/form-data" }
-            // headerBody: { 'Content-Type': 'image/png' },
-            // headerBody: { Accept: '*' },
-            // url: body.url,
+            responseType: 'blob',
+            fullResponse: true,
          }),
-      // onSuccess: (resdata) => {
-      //    console.log(resdata, "------------->resdata")
-      // },
+      onSuccess: (res, variables) => {
+         const url = URL.createObjectURL(new Blob([res]))
+         const link = document.createElement('a')
+         link.href = url
+         link.setAttribute('download', variables.url.split('/').pop())
+         link.click()
+      },
    })
 
    return (
@@ -131,8 +132,12 @@ const Container = styled.div`
             display: flex;
             align-items: center;
             gap: 12px;
+            cursor:pointer;
             svg {
                font-size: 22px;
+            }
+            &:hover{
+               color:blue;
             }
          }
          .select_body {

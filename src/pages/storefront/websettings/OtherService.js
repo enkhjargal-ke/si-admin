@@ -1,7 +1,7 @@
 import { Button, Switch } from 'components/custom'
 import React, { useEffect, useState } from 'react'
 import messageAlert from 'utils/MessageAlert'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import styled from 'styled-components'
 import request, { queryData } from 'utils/request'
 import { useParams } from 'react-router-dom'
@@ -13,11 +13,22 @@ const OtherService = () => {
    const { storeid } = useParams()
    const [webData, setWebData] = useState({})
    const web = queryData('web', storeid)
+
+   const { data: statusDetail, refetch } = useQuery({
+      queryKey: [qKey.web, storeid],
+      enabled: !!storeid,
+      queryFn: () => request({ url: `web/${storeid}` }),
+      // onError:() => removeCookie('defaultLang'),
+      refetchOnWindowFocus: true,
+      refetchInterval: 3000,
+   })
+
    const { isLoading, mutate } = useMutation({
       mutationKey: ['redeploy'],
       mutationFn: () => request({ mainUrl: window.urls.web, url: `web/redeploy/${storeid}`, method: 'post' }),
       onSuccess: () => {
          messageAlert('Хүсэлт амжилттай')
+         refetch()
       },
    })
 
@@ -44,7 +55,7 @@ const OtherService = () => {
             <div className="btn_par">
                <div className="label">Redeploy</div>
                <div>
-                  <Button loading={isLoading} onClick={mutate}>
+                  <Button loading={isLoading || statusDetail?.renderData?.mainconfig?.deploymentStatus === 'DEPLOYING'} onClick={mutate}>
                      Redeploy
                   </Button>
                </div>
