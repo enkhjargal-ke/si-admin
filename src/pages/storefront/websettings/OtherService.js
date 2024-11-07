@@ -55,7 +55,7 @@ const OtherService = () => {
             <div className="btn_par">
                <div className="label">Redeploy</div>
                <div>
-                  <Button loading={isLoading || statusDetail?.renderData?.mainconfig?.deploymentStatus === 'DEPLOYING'} onClick={mutate}>
+                  <Button loading={isLoading || statusDetail?.deploymentStatus === 'DEPLOYING'} onClick={mutate}>
                      Redeploy
                   </Button>
                </div>
