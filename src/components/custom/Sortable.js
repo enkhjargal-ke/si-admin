@@ -3,9 +3,15 @@ import { closestCenter, defaultDropAnimationSideEffects, DndContext, DragOverlay
 import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifiers'
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-// import { Slot } from '@radix-ui/react-slot';
-import { composeRefs } from '@/lib/compose-refs'
-// import Button from '@/components/ui/button';
+import Button from './Button'
+
+function setRef(ref, value) {
+   if (typeof ref === 'function') {
+      ref(value)
+   } else if (ref !== null && ref !== undefined) {
+      ref.current = value
+   }
+}
 
 function composeRefs(...refs) {
    return (node) => refs.forEach((ref) => setRef(ref, node))
@@ -93,7 +99,7 @@ function useSortableItem() {
    return context
 }
 
-const SortableItem = React.forwardRef(({ className, value, ...props }, ref) => {
+const SortableItem = React.forwardRef(({ value, ...props }, ref) => {
    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: value })
 
    const context = React.useMemo(
@@ -104,6 +110,7 @@ const SortableItem = React.forwardRef(({ className, value, ...props }, ref) => {
       [attributes, listeners]
    )
    const style = {
+      width: '100%',
       opacity: isDragging ? 0.4 : undefined,
       transform: CSS.Translate.toString(transform),
       transition,
@@ -120,11 +127,12 @@ const SortableItem = React.forwardRef(({ className, value, ...props }, ref) => {
 })
 SortableItem.displayName = 'SortableItem'
 
-const SortableDragHandle = React.forwardRef(({ className, ...props }, ref) => {
+const SortableDragHandle = React.forwardRef(({ ...props }, ref) => {
    const { attributes, listeners } = useSortableItem()
    //    className={cn('cursor-grab hover:bg-card-bg hover:shadow-sm', className)}
-   return <button ref={composeRefs(ref)} {...attributes} {...listeners} {...props} />
+   return <Button variant="secondary" sizes="icon" ref={composeRefs(ref)} {...attributes} {...listeners} {...props} type="button" />
 })
+
 
 SortableDragHandle.displayName = 'SortableDragHandle'
 
