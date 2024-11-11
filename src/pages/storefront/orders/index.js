@@ -180,7 +180,6 @@ const OrderIndex = (props) => {
    // order_number
    // user_name
 
-
    return (
       <>
          {props.name && <Header headerAsset={props?.headerAsset} title={props.name} />}
@@ -253,6 +252,7 @@ const OrderIndex = (props) => {
                            onlyInp
                            options={[
                               { label: 'Хэрэглэгч нэрээр', value: 'user_name' },
+                              { label: 'Утасны дугаараар', value: 'user_phone' },
                               { label: 'Захиалга дугаараар', value: 'order_number' },
                            ]}
                         />
@@ -263,19 +263,14 @@ const OrderIndex = (props) => {
                            onChange={(value) => {
                               setFilter((prev) => ({ ...prev, search: prev.type ? value : '' }))
                            }}
-                           placeholder={filter.type === 'order_number' ? 'Захиалга дугаараар' : 'Хэрэглэгчийн нэрээр хайх...'}
+                           placeholder="Хайх..."
                         />
                      </StyledTableFilter>
                   )
                }
-               // searchValue=""
-               // setSearch={(value) => {
-               //    console.log(value, 'value')
-               // }}
                hideAction
                headAction={
                   <StyledHeadButtons>
-                     {/* <FilteredComp /> */}
                      <FilteredComp2Date />
                      <Button
                         disabled={!!data && data.data?.length === 0}
