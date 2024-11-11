@@ -16,16 +16,16 @@ export const fadeInUp = keyframes`
 `;
 
 export const StyledSelectBody = styled.div`
-   padding-bottom: 24px;
+   padding-bottom: 20px;
    .choice_items {
       animation: ${fadeInUp} 0.4s ease;
       display: flex;
       align-items: center;
       gap: 14px;
-      // padding: 12px 0px;
+      padding: 0px 25px;
       svg {
          color: ${(props) => props.theme.lightTextColor};
-         font-size: 25px;
+         font-size: 20px;
       }
       .close_button {
          all: unset;
@@ -52,7 +52,6 @@ export const StyledSelectBody = styled.div`
          height: 100%;
          display: flex;
          align-items: center;
-         padding-top: 10px;
          svg {
             opacity: 0.5;
          }
@@ -60,9 +59,9 @@ export const StyledSelectBody = styled.div`
       .styled_input {
          width: 100%;
          input {
-            padding-top: 22px;
+            // padding-top: 22px;
             background-color: transparent;
-            font-size: ${(props) => props.theme.fs2};
+            font-size: ${(props) => props.theme.fs};
          }
       }
    }
