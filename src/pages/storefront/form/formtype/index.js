@@ -23,7 +23,7 @@ import DeleteContent from 'components/DeleteContent'
 
 const initialchoice = { value: 'Сонголт 1', label: 'Сонголт 1', focus: true }
 const initial = { title: '', description: '', properties: {} }
-const initalcard = { label: '', type: 'stringInput', required: false, focus: true, choice: [initialchoice] }
+const initalcard = { label: '', type: 'stringInput', required: false, order: 0, focus: true, choice: [initialchoice] }
 // const = [ 'active', 'inactive', 'exceeded', 'expired' ]
 
 const chAction = (length) => {
@@ -110,7 +110,7 @@ const Forms = () => {
          return
       }
 
-      const bodyData = { ...data, onlyAuth: false, status: 'active', fields: withError }
+      const bodyData = { ...data, onlyAuth: false, status: 'active', fields: withError?.map((item, index) => ({ ...item, order: index })) }
 
       // console.log(data, '---------->data')
       // console.log(bodyData, "------------->bodyData")
@@ -198,10 +198,12 @@ const Forms = () => {
       )
    }
 
+   // console.log(cardlist, '----------->cardlist')
+
    return (
       <Container>
          <form form="submit" onSubmit={handleSubmit(saveAction)} onKeyDown={(e) => checkKeyDown(e)} className="form_container">
-            <Header className="header_v2" isLoading={isLoading} headAction={<Buttons />} Icon={BsDatabase} title="Форм" btntext="Хадгалах" htmlType="submit" />
+            <Header className="header_v2" isLoading={isLoading} headAction={<Buttons />} Icon={BsDatabase} btntext="Хадгалах" htmlType="submit" />
             <div className="form_parent">
                <div className="card_sector">
                   {loading ? (
@@ -433,9 +435,14 @@ const InputComponent = ({ item, onChangeContent, index }) => {
 const Container = styled.div`
    display: flex;
    justify-content: center;
-   padding-top: 30px;
+   // padding-top: 30px;
    .header_v2 {
-      padding: 5px 0px 34px 0px;
+      // padding: 5px 0px 34px 0px;
+      padding: 18px 0px;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: ${(props) => props.theme.bodyBackground};
    }
    .form_container {
       width: 100%;

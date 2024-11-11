@@ -98,6 +98,9 @@ const CDAction = () => {
             // when update
             body = { _id: collectiondata?._id, status: body.status, cd: body };
          }
+
+         console.log(body, "================>body")
+
          mutate(body, {
             onSuccess: () => {
                useReFetch(qKey.cd, typeid);

@@ -383,8 +383,8 @@ const Container = styled.nav`
          justify-content: space-between;
          .logo_parent {
             cursor: pointer;
-            max-width: ${(props) => (props.menuOpen ? `50%` : `95%`)};
-            min-width: ${(props) => (props.menuOpen ? `73px` : `44px`)};
+            max-width: ${(props) => (props.menuOpen ? `46%` : `95%`)};
+            min-width: ${(props) => (props.menuOpen ? `68px` : `44px`)};
             img {
                width: 100%;
                height: auto;
@@ -394,7 +394,7 @@ const Container = styled.nav`
          .webselect {
             border-radius: ${(props) => props.theme.halfBorderRadius};
             cursor: pointer;
-            padding: 0px 15px;
+            padding-left: 15px;
             display: flex;
             align-items: center;
             gap: 4px;
