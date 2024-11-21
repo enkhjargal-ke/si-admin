@@ -10,6 +10,7 @@ import { ImageHolder, TooltipComponent } from 'components/custom'
 import { HtmlToText, DateRender, Comma } from 'utils/CellRenders'
 import { saveType } from 'utils/config/enums'
 import ImagesAction from 'pages/storefront/products/container/ImagesAction'
+import FormInp from '../FormInp'
 
 // 35000.2455.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2,style: 'currency', currency: 'USD' })
 
@@ -66,6 +67,11 @@ export default {
    },
    category: {
       Component: SelectInp,
+      defaultValue: undefined,
+      ellipsis: true,
+   },
+   form: {
+      Component: FormInp,
       defaultValue: undefined,
       ellipsis: true,
    },

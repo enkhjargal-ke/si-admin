@@ -25,6 +25,9 @@ import MediaInp from '../content/components/MediaInp'
 import SelectCategory from './components/SelectCategory'
 import SelectDestination from './components/SelectDestination'
 import Action from './Schedule/Action'
+import { BsImage } from 'react-icons/bs'
+import MediaIndex from 'siro-media-library'
+import SelectSchedule from './components/SelectSchedule'
 
 const initial = {
    name: '',
@@ -43,6 +46,7 @@ const initial = {
       infant: 0,
    },
    alwaysOpen: false,
+   isPublished: true,
    duration: '',
 }
 
@@ -61,9 +65,9 @@ function TripAction() {
       reset,
       formState: { errors },
    } = useForm({ defaultValues: initial })
+   const [mediaOpen, setMediaOpen] = useState(false)
 
    const trip = watch()
-
    const { isFetching } = useQuery({
       enabled: isUpdate,
       queryKey: [qKey.trip, tripId],
@@ -117,6 +121,15 @@ function TripAction() {
          includedItems: data?.includedItems?.map((item) => ({ ...item, icon: item.icon?.url })) ?? [],
          notIncludedItems: data?.notIncludedItems?.map((item) => ({ ...item, icon: item.icon?.url })) ?? [],
       })
+   }
+   const handleCancel = () => {
+      setSelect({ isOpen: false })
+      useReFetch(qKey.trip)
+      navigate(`/webspaces/${storeid}/trip`)
+   }
+   const selectFile = (data) => {
+      setMediaOpen(false)
+      setValue('fileUrl', data?.url)
    }
 
    return (
@@ -198,6 +211,13 @@ function TripAction() {
                         }}
                         label="Аялалын дэлгэрэнгүй"
                      />
+
+                     <div className="file_header">
+                        <Button icon={<BsImage />} type="button" sizes="sm" onClick={() => setMediaOpen(true)}>
+                           Файл оруулах
+                        </Button>
+                        <TextInput disabled control={control} name="fileUrl" placeholder="Файлын хаяг оруулна уу" />
+                     </div>
                   </div>
                </WrapperBox>
                <WrapperBox padding="0px" className="wrap_box">
@@ -396,10 +416,11 @@ function TripAction() {
             </div>
             <div className="right_sector">
                <WrapperBox className="top_box" padding="25px">
-                  <Switch checked={trip.alwaysOpen} onChange={(e) => setValue('alwaysOpen', e)} label="Үргэлж нээлттэй" />
+                  <Switch checked={trip.alwaysOpen} onChange={(e) => setValue('alwaysOpen', e)} label="Байнгын эсэх" />
                   {trip?.alwaysOpen && (
                      <TextInput type="number" name={`duration`} onlyInp label="Үргэлжлэх хугацаа (өдөр)" placeholder="Хугацаа" rules={{ required: true }} control={control} />
                   )}
+                  <Switch checked={trip.isPublished} onChange={(e) => setValue('isPublished', e)} label="Нээлттэй эсэх" />
                </WrapperBox>
                {trip?.alwaysOpen && (
                   <WrapperBox padding="0px" className="wrap_box">
@@ -414,12 +435,14 @@ function TripAction() {
                <WrapperBox padding="25px">
                   <SelectCategory control={control} name="categoryIds" isUpdate={isUpdate} />
                   <SelectDestination control={control} name="destinationIds" isUpdate={isUpdate} />
+                  {isUpdate && !trip?.alwaysOpen && <SelectSchedule tripId={tripId} />}
                </WrapperBox>
             </div>
          </div>
 
-         <Dialog title="Хуваарь оруулах" width={550} open={select?.isOpen} drawer={select.type !== 'delete'}>
-            <Action tripId={select?.id} select={select} setSelect={setSelect} />
+         <MediaIndex setImage={selectFile} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+         <Dialog title="Хуваарь оруулах" width={550} open={select?.isOpen} drawer={select.type !== 'delete'} onCancel={handleCancel}>
+            <Action tripId={select?.id} select={select} setSelect={setSelect} onHandled={() => navigate(`/webspaces/${storeid}/trip`)} />
          </Dialog>
       </StyledAction>
    )
@@ -498,6 +521,11 @@ const StyledAction = styled.form`
    }
    .padding {
       padding: 25px;
+   }
+   .file_header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
    }
 `
 const StyledCont = styled.div`

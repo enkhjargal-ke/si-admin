@@ -6,7 +6,7 @@ import EmptyState from 'components/EmptyState'
 import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
 import { useForm } from 'react-hook-form'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
-import { Table, Dialog, ImageHolder, TooltipComponent, Button, SelectInput } from 'components/custom'
+import { Table, Dialog, ImageHolder, TooltipComponent, Button, SelectInput, TagActive } from 'components/custom'
 import request from 'utils/request'
 // import Brands from './container/Brands'
 import { qKey } from 'utils/config/queryKeys'
@@ -474,6 +474,23 @@ const columnDef = [
          return <StyledStatus isAction={row.original?.rowAction}>{getValue() ? <PiEyeLight /> : <PiEyeSlashLight className="inactive" />}</StyledStatus>
       },
       // defaultHide: true,
+   },
+   {
+      header: 'Эрэмбэлэх эсэх',
+      accessorKey: 'toggleSortOrder',
+      // size: 100,
+      enableSorting: false,
+      defaultHide: true,
+      cell: ({ getValue }) => {
+         return <TagActive isActive={getValue()}>{getValue() ? 'Тийм' : 'Үгүй'}</TagActive>
+      },
+      // defaultHide: true,
+   },
+   {
+      header: 'Эрэмбэ',
+      accessorKey: 'order',
+      enableSorting: true,
+      defaultHide: true,
    },
 ]
 

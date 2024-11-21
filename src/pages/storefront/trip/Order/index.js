@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import {  Dialog, Table, TagActive } from 'components/custom'
+import { Dialog, Table, TagActive } from 'components/custom'
 import Header from 'components/layouts/Header'
 import React, { useState } from 'react'
 import { qKey } from 'utils/config/queryKeys'
@@ -26,22 +26,27 @@ function index(props) {
    const [selectStatus, setSelectStatus] = useState({ isOpen: false, id: '' })
    const [pagination, setPagination] = useState(defaultpag)
 
-  //  const [filters, setFilters] = useState({})
+   //  const [filters, setFilters] = useState({})
    const [sort, setSort] = useState([initialSort])
-  //  const [range, setRange] = useState({
-  //     start: now.startOf('month').format('YYYY-MM-DD'),
-  //     end: now.endOf('month').format('YYYY-MM-DD'),
-  //  })
-  //  const [isOpen, setIsOpen] = useState(false)
+   //  const [range, setRange] = useState({
+   //     start: now.startOf('month').format('YYYY-MM-DD'),
+   //     end: now.endOf('month').format('YYYY-MM-DD'),
+   //  })
+   //  const [isOpen, setIsOpen] = useState(false)
 
    const { isLoading, refetch, data } = useQuery({
-      queryKey: [`${qKey.trip}-booking`],
+      queryKey: [`${qKey.trip}-booking`, pagination, sort],
       queryFn: () =>
          request({
             mainUrl: window.urls.order,
             url: `${qKey.trip}-booking`,
             method: 'get',
             fullResponse: true,
+            searchParams: {
+               ...convertSort(sort),
+               size: pagination?.pageSize,
+               page: pagination?.pageIndex + 1,
+            },
          }),
       onSuccess: (resdata) => {
          if (resdata) {
@@ -77,33 +82,40 @@ function index(props) {
          setSelectStatus({ isOpen: true, id })
       }
    }
-  //  function convertSort(sortData) {
-  //     if (sortData?.[0]) {
-  //        return { sort: `${sortData?.[0].id}:${sortData?.[0].desc ? `desc` : `asc`}` }
-  //     }
-  //     return {}
-  //  }
 
-  //  const renderFilters = () => {
-  //     return Object.keys(filters).map((item, index) => {
-  //        return (
-  //           <div className="filtered_button" key={index}>
-  //              {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
-  //              <IoMdCloseCircle
-  //                 onClick={() => {
-  //                    delete filters[item]
-  //                    setFilters({ ...filters }) // Update the filters state
-  //                 }}
-  //                 className="custom_icon"
-  //              />
-  //           </div>
-  //        )
-  //     })
-  //  }
+   function convertSort(sortData) {
+      if (sortData?.[0]) {
+         return { sort: `${sortData?.[0].id}:${sortData?.[0].desc ? `desc` : `asc`}` }
+      }
+      return {}
+   }
+   //  function convertSort(sortData) {
+   //     if (sortData?.[0]) {
+   //        return { sort: `${sortData?.[0].id}:${sortData?.[0].desc ? `desc` : `asc`}` }
+   //     }
+   //     return {}
+   //  }
 
-  //  const filterAsset = {
-  //     // room_type_id: roomTypeData?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? [],
-  //  }
+   //  const renderFilters = () => {
+   //     return Object.keys(filters).map((item, index) => {
+   //        return (
+   //           <div className="filtered_button" key={index}>
+   //              {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
+   //              <IoMdCloseCircle
+   //                 onClick={() => {
+   //                    delete filters[item]
+   //                    setFilters({ ...filters }) // Update the filters state
+   //                 }}
+   //                 className="custom_icon"
+   //              />
+   //           </div>
+   //        )
+   //     })
+   //  }
+
+   //  const filterAsset = {
+   //     // room_type_id: roomTypeData?.map((item) => ({ value: item._id, label: item?._source?.name })) ?? [],
+   //  }
 
    return (
       <>
