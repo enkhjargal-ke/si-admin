@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 const UseVersions = () => {
-   return <StyledUseVersion>1.5</StyledUseVersion>;
+   return <StyledUseVersion>1.6</StyledUseVersion>;
 };
 
 export default UseVersions;

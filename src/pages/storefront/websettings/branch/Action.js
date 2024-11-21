@@ -71,7 +71,7 @@ const Action = ({ selected, handle }) => {
       // console.log(data?.env, '========>data?.env')
       // console.log(fields, '----fields')
       // console.log(tempEnv, '----tempEnv')
-      mutate({ ...data, env: tempEnv })
+      mutate({ ...data, domain:`${data.domain}.siro.mn`, env: tempEnv })
    }
 
    // console.log(selected, '------->selected')
@@ -102,7 +102,7 @@ const Action = ({ selected, handle }) => {
 
             {selected.type === 'edit' && (
                <>
-                  <RedepoloyBtn isFlexRow />
+                  <RedepoloyBtn isFlexRow branchname={selected?.data?.name} />
                   <Controller
                      control={control}
                      name="is_preview"
@@ -159,10 +159,10 @@ const Action = ({ selected, handle }) => {
                            name={`env.${index}.value`}
                            rules={{
                               required: true,
-                              pattern: {
-                                 value: /^\S+$/,
-                                 message: 'Зай авах боломжгүй',
-                              },
+                              // pattern: {
+                              //    value: /^\S+$/,
+                              //    message: 'Зай авах боломжгүй',
+                              // },
                            }}
                            placeholder="Value..."
                         />
