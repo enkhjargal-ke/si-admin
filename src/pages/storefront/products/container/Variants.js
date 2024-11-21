@@ -35,7 +35,7 @@ export default function Variants(props) {
             </Button>
          </div>
 
-         <StyledContent className="variant_parent">
+         <StyledContent>
             <Table
                hideHead
                hidePagination

@@ -78,7 +78,6 @@ const StyledTabs = styled.div`
          display: flex;
          align-items: center;
          gap: 10px;
-         
          white-space: nowrap;
          svg {
             font-size: 18px;

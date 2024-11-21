@@ -12,7 +12,6 @@ import ContentImage from 'components/ImageContent'
 
 export default function Variants({ setValue, data, skipKeys = [], setIsOpen }) {
    // const [select, setSelect] = useState(initialAction);
-
    const rowAction = (name, condition, rowIndex) => {
       if (name === 'isDefault' && condition) {
          const newOne = data.map((item, index) => (index === rowIndex ? { ...item, [name]: condition } : { ...item, [name]: false }))
@@ -34,7 +33,7 @@ export default function Variants({ setValue, data, skipKeys = [], setIsOpen }) {
             <CardTitle className="title"> Бүтээгдэхүүний төрөл {data?.length > 0 ? ` / ${data?.length}` : ``} </CardTitle>
          </div>
 
-         <StyledContent className="variant_parent">
+         <StyledContent>
             <Table
                editable
                hideHead
@@ -282,7 +281,7 @@ const StyledStatus = styled.div`
    }
 `
 
-const StyledImages = styled.div`
+export const StyledImages = styled.div`
    display: flex;
    align-items: center;
    gap: 5px;

@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import Header from 'components/layouts/Header'
 import request from 'utils/request'
 import { useParams, useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
@@ -11,7 +10,7 @@ import DeleteContent from 'components/DeleteContent'
 import PermissionWrapper, { permissionKey } from 'components/PermissionWrapper'
 
 // delete ni ajillahgui baigaa
-const DeleteWeb = (props) => {
+const DeleteWeb = () => {
    const navigate = useNavigate()
    const { storeid } = useParams()
    const [confirm, setConfirm] = useState(false)
@@ -27,10 +26,9 @@ const DeleteWeb = (props) => {
    }
 
    return (
-      <>
-         <Header title={props.name} />
+      <div>
          <Container>
-            <div className="row">
+            <div className="rows">
                <div className="delete_par">
                   <div className="label">Вебийг бүхэлд нь устгах</div>
                   <PermissionWrapper accessKey={permissionKey.delete_web}>
@@ -50,7 +48,7 @@ const DeleteWeb = (props) => {
                <DeleteContent isLoading={isLoading} modal={setConfirm} handle={finalDelete} />
             </Dialog>
          </Container>
-      </>
+      </div>
    )
 }
 
@@ -58,7 +56,7 @@ export default DeleteWeb
 
 const Container = styled.div`
    background-color: ${(props) => props.theme.boxBackground};
-   padding: 30px 0px;
+   // padding: 30px 0px;
    .label {
       margin-bottom: 16px;
       font-size: ${(props) => props.theme.fs2};
@@ -70,7 +68,7 @@ const Container = styled.div`
          width: 200px;
       }
    }
-   .row {
+   .rows {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-column-gap: 20px;

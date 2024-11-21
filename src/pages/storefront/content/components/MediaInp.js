@@ -1,59 +1,65 @@
-import styled from 'styled-components';
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import messageAlert from 'utils/MessageAlert';
-import { LabelStyle } from './RichText';
-import { Media } from 'components/svgs/menu';
-import { AiFillDelete } from 'react-icons/ai';
-import { MdEdit } from 'react-icons/md';
-import { IoAdd } from 'react-icons/io5';
-import { BiLink } from 'react-icons/bi';
+import styled from 'styled-components'
+import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import messageAlert from 'utils/MessageAlert'
+import { LabelStyle } from './RichText'
+import { Media } from 'components/svgs/menu'
+import { AiFillDelete } from 'react-icons/ai'
+import { MdEdit } from 'react-icons/md'
+import { IoAdd } from 'react-icons/io5'
+import { BiLink } from 'react-icons/bi'
 // import MediaIndex from 'pages/media/MediaIndex';
-import MediaIndex from 'siro-media-library';
-import { AiOutlineDrag } from "react-icons/ai";
+import MediaIndex from 'siro-media-library'
+import { AiOutlineDrag } from 'react-icons/ai'
 
 const MediaInp = (props) => {
-   const { typeid } = useParams();
-   const [mediaOpen, setMediaOpen] = useState(false);
-   const [image, setImage] = useState({});
+   const { typeid } = useParams()
+   const [mediaOpen, setMediaOpen] = useState(false)
+   const [image, setImage] = useState({})
 
    useEffect(() => {
-      setImage(props.value ?? {});
-   }, [typeid, props.value]);
+      setImage(props.value ?? {})
+   }, [typeid, props.value])
 
    const selectImage = (data) => {
-      props.onChange(props?.register?.name, data);
-      setMediaOpen(false);
-   };
+      props.onChange(props?.register?.name, data)
+      setMediaOpen(false)
+   }
 
    const ClickCopy = (url) => {
-      messageAlert('Амжилттай хуулагдлаа');
-      navigator.clipboard.writeText(url);
-   };
+      messageAlert('Амжилттай хуулагдлаа')
+      navigator.clipboard.writeText(url)
+   }
 
    return (
-      <Container className={props.className ?? ''} bgurl={image?.url} width={props.width} aspectratio={props.aspectRatio??''} size={props.size??``}>
+      <Container className={props.className ?? ''} bgurl={image?.url} width={props.width} aspectratio={props.aspectRatio ?? ''} size={props.size ?? ``}>
          {props.errors && <LabelStyle witherror={true}>{props.errors.message}</LabelStyle>}
-         
+
          {props.label && <LabelStyle className="label">{props.label}</LabelStyle>}
          {image.url ? (
             <div className="image_par">
                <div className="image_parent">
                   <div className="my_img" id={props?.dragid}>
-                     {props.dragid && !props.dragActiveId ? <div className="drag_icon"><AiOutlineDrag /></div> : null}
-                     {props.dragid && props.dragActiveId ? null : (
-                        <div className={props.secondary ? `secondary_btn buttons` : `buttons`}>
-                           <div className="btn_svg" onClick={() => ClickCopy(image?.url)}>
-                              <BiLink />
-                           </div>
-                           <div onClick={() => setMediaOpen(true)} className="btn_svg">
-                              <MdEdit />
-                           </div>
-                           <div onClick={() => props.onChange(props.register?.name, null)} className="btn_svg">
-                              <AiFillDelete />
-                           </div>
+                     {props.dragid && !props.dragActiveId ? (
+                        <div className="drag_icon">
+                           <AiOutlineDrag />
                         </div>
-                     )}
+                     ) : null}
+                     {props.dragid && props.dragActiveId
+                        ? null
+                        : !props?.fromDetail && (
+                             <div className={props.secondary ? `secondary_btn buttons` : `buttons`}>
+                                <div className="btn_svg" onClick={() => ClickCopy(image?.url)}>
+                                   <BiLink />
+                                </div>
+                                <div onClick={() => setMediaOpen(true)} className="btn_svg">
+                                   <MdEdit />
+                                </div>
+                                <div onClick={() => props.onChange(props.register?.name, null)} className="btn_svg">
+                                   <AiFillDelete />
+                                </div>
+                             </div>
+                          )}
                   </div>
                   {/* {image?.title && <div className="text">{image?.title}</div>} */}
                </div>
@@ -67,7 +73,7 @@ const MediaInp = (props) => {
                </div>
             </div>
          ) : (
-            <div onClick={() => setMediaOpen(true)} className={`image_par image_holder ${props.errors?`witherror`:``}`}>
+            <div onClick={() => setMediaOpen(true)} className={`image_par image_holder ${props.errors ? `witherror` : ``}`}>
                <Media className="holder" />
                <div className="desc">
                   {/* <IoAdd />  */}
@@ -78,10 +84,10 @@ const MediaInp = (props) => {
 
          <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </Container>
-   );
-};
+   )
+}
 
-export default MediaInp;
+export default MediaInp
 
 // label iig neg gazar style aa zarlah
 const Container = styled.div`
@@ -117,10 +123,10 @@ const Container = styled.div`
                top: 40%;
                left: 50%;
                display: none;
-               transform:translate(-50%,-50%);
-               svg{
-                  font-size:36px;
-                  color:#FFF;
+               transform: translate(-50%, -50%);
+               svg {
+                  font-size: 36px;
+                  color: #fff;
                }
             }
 
@@ -202,16 +208,16 @@ const Container = styled.div`
       }
    }
    .secondary {
-      padding: ${props=>props.size==='sm'?`3px`:`10px`};
+      padding: ${(props) => (props.size === 'sm' ? `3px` : `10px`)};
       .icons {
-         width: ${props=>props.size==='sm'?`26px`:`100%`};
-         height: ${props=>props.size==='sm'?`26px`:`100%`};
-         font-size: ${props=>props.size==='sm'?`17px`:`28px`};
+         width: ${(props) => (props.size === 'sm' ? `26px` : `100%`)};
+         height: ${(props) => (props.size === 'sm' ? `26px` : `100%`)};
+         font-size: ${(props) => (props.size === 'sm' ? `17px` : `28px`)};
          color: ${(props) => props.theme.mainColor};
          border: 1px dashed ${(props) => props.theme.mainColor};
          display: grid;
          place-items: center;
-         border-radius: ${props=>props.size==='sm'?`5px`:props.theme.halfBorderRadius};
+         border-radius: ${(props) => (props.size === 'sm' ? `5px` : props.theme.halfBorderRadius)};
       }
    }
    .image_holder {
@@ -222,14 +228,13 @@ const Container = styled.div`
          background-color: ${(props) => props.theme.lightMainColor};
       }
    }
-   .witherror{
+   .witherror {
       border: 1px solid ${(props) => props.theme.dangerColor};
-      .holder{
-         fill:${(props) => props.theme.dangerColor};
+      .holder {
+         fill: ${(props) => props.theme.dangerColor};
       }
       .desc {
          color: ${(props) => props.theme.dangerColor};
-       
       }
    }
-`;
+`

@@ -7,6 +7,7 @@ import ChooseTemplate from './ChooseTemplate';
 import styled from 'styled-components';
 import { useMutation } from '@tanstack/react-query';
 import messageAlert from 'utils/MessageAlert';
+import { validDomain } from 'utils/setErroToInput';
 
 const initial = { name: '', description: '', freetrial: true, domain: '' };
 // [ LANDING, BLOG, STORE ]
@@ -144,18 +145,7 @@ const WebAction = ({ mutate, isLoading }) => {
                control={control}
                rules={{
                   required: 'Домайн нэр ээ оруулна уу',
-                  maxLength: {
-                     value: 20,
-                     message: 'Үсэгний урт 20-аас ихгүй байх',
-                  },
-                  minLength: {
-                     value: 3,
-                     message: 'Үсэгний урт 3-аас багагүй байх',
-                  },
-                  pattern: {
-                     value: /^[a-z0-9]+$/,
-                     message: 'Зөвхөн жижиг энгийн англи текст болон тоо ашиглана зай авалгүйгээр',
-                  },
+                  ...validDomain
                }}
                placeholder="Домайн нэр оруулах. Жнь: "
             />

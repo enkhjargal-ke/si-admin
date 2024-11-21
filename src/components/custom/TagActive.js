@@ -34,7 +34,7 @@ export default TagActive
 
 export const StyledTag = styled.span`
    padding: 0px 10px;
-   border-radius: ${(props) => (props.fullradius ? `50px` : `6px`)};
+   border-radius: ${(props) => (props.fullradius ? `50px` : `4px`)};
    background-color: ${({ stat, theme }) => (theme.status === 'dark' ? '#181826' : status[stat]?.bgColor)};
    border: 1px solid ${({ stat }) => status[stat]?.border};
    color: ${({ stat }) => status[stat]?.fontcolor};

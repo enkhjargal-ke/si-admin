@@ -133,7 +133,6 @@ const SortableDragHandle = React.forwardRef(({ ...props }, ref) => {
    return <Button variant="secondary" sizes="icon" ref={composeRefs(ref)} {...attributes} {...listeners} {...props} type="button" />
 })
 
-
 SortableDragHandle.displayName = 'SortableDragHandle'
 
 export { Sortable, SortableDragHandle, SortableItem, SortableOverlay }

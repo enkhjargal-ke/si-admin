@@ -58,3 +58,18 @@ export const validPhoneNum = {
       message: 'Утасны дугаар 8 оронтой тоо байх ёстой',
    },
 };
+
+export const validDomain = {
+   maxLength: {
+      value: 20,
+      message: 'Үсэгний урт 20-аас ихгүй байх',
+   },
+   minLength: {
+      value: 3,
+      message: 'Үсэгний урт 3-аас багагүй байх',
+   },
+   pattern: {
+      value: /^[a-z0-9]+$/,
+      message: 'Зөвхөн жижиг энгийн англи текст болон тоо ашиглана зай авалгүйгээр',
+   },
+};
