@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 // import history from './history'; if you want changes listener
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { CookiesProvider } from 'react-cookie'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+// import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import ReactDOM from 'react-dom/client'
 import ThemeProvider from 'contexts/theme'
 import { Loading } from 'components/custom'
@@ -49,7 +49,7 @@ root.render(
                   <StoreRoute />
                </ThemeProvider>
             </BrowserRouter>
-            <ReactQueryDevtools position="bottom-right" initialIsOpen={false} />
+            {/* <ReactQueryDevtools position="bottom-right" initialIsOpen={false} /> */}
          </QueryClientProvider>
       </InitialWrapper>
    </CookiesProvider>

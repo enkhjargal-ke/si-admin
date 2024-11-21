@@ -78,6 +78,24 @@ export const useDateForDashboard = create((set) => {
    }
 })
 
+export const addToCart = create((set) => {
+   return {
+      products: [],
+      setProducts: (state) => {
+         set((prev) => {
+            localStorage.setItem('products_order', JSON.stringify([...prev.products, state]))
+            localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+            return { products: [...prev.products, state] }
+         })
+      },
+      setMassProducts: (state) => {
+         localStorage.setItem('products_order', JSON.stringify(state))
+         localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+         set({ products: state })
+      },
+   }
+})
+
 // export const useDefaultConfig = create((set) => {
 //    return {
 //       orderConfig: { data: null, isCreated: false },
@@ -99,7 +117,6 @@ export const useWarning = create((set) => {
             key: 'orderconfig',
             group: 'settings',
          },
-
          {
             isActive: false,
             label: 'Төлбөрийн тохиргоо хийгдээгүй байна',

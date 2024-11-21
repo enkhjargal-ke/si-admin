@@ -2,11 +2,13 @@ import { Button, Switch } from 'components/custom'
 import React, { useEffect, useState } from 'react'
 import messageAlert from 'utils/MessageAlert'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import styled from 'styled-components'
 import request, { queryData } from 'utils/request'
+import styled from 'styled-components'
 import { useParams } from 'react-router-dom'
 import DeleteWeb from './DeleteWeb'
 import { qKey } from 'utils/config/queryKeys'
+import { WrapperBox } from 'utils/elements/Styles'
+import WebBranch from './branch/index'
 // import Accordning from 'components/custom/Accordning';
 
 const OtherService = () => {
@@ -14,23 +16,7 @@ const OtherService = () => {
    const [webData, setWebData] = useState({})
    const web = queryData('web', storeid)
 
-   const { data: statusDetail, refetch } = useQuery({
-      queryKey: [qKey.web, storeid],
-      enabled: !!storeid,
-      queryFn: () => request({ url: `web/${storeid}` }),
-      // onError:() => removeCookie('defaultLang'),
-      refetchOnWindowFocus: true,
-      refetchInterval: 3000,
-   })
-
-   const { isLoading, mutate } = useMutation({
-      mutationKey: ['redeploy'],
-      mutationFn: () => request({ mainUrl: window.urls.web, url: `web/redeploy/${storeid}`, method: 'post' }),
-      onSuccess: () => {
-         messageAlert('Хүсэлт амжилттай')
-         refetch()
-      },
-   })
+   const { data: dataBranch, isLoading: branchLoading } = useQuery({ queryKey: [qKey.web_branch], queryFn: () => request({ url: `web-branch` }) })
 
    const { mutate: webMutate } = useMutation({
       mutationKey: [qKey.web],
@@ -51,42 +37,72 @@ const OtherService = () => {
 
    return (
       <Container>
-         <div className="row">
-            <div className="btn_par">
-               <div className="label">Redeploy</div>
-               <div>
-                  <Button loading={isLoading || statusDetail?.deploymentStatus === 'DEPLOYING'} onClick={mutate}>
-                     Redeploy
-                  </Button>
-               </div>
-            </div>
-            <div className="btn_par">
-               <div className="label">Preview mode</div>
-               <div>
-                  <Switch checked={webData.previewModeOn} onChange={switchPreview} />
-               </div>
-            </div>
-         </div>
+         <WrapperBox padding="25px" margin="0 0 25px 0" className="row">
+            {!dataBranch?.length > 0 && (
+               <>
+                  <RedepoloyBtn />
+                  <div className="btn_par">
+                     <div className="label">Preview mode</div>
+                     <div>
+                        <Switch checked={webData.previewModeOn} onChange={switchPreview} />
+                     </div>
+                  </div>
+               </>
+            )}
+            <DeleteWeb />
+         </WrapperBox>
 
-         <DeleteWeb />
+         <WebBranch {...{ dataBranch, branchLoading }} />
       </Container>
    )
 }
 
 export default OtherService
 
+export const RedepoloyBtn = ({ isFlexRow }) => {
+   const { storeid } = useParams()
+
+   const { data: statusDetail, refetch } = useQuery({
+      queryKey: [qKey.web, storeid],
+      enabled: !!storeid,
+      queryFn: () => request({ url: `web/${storeid}` }),
+      // onError:() => removeCookie('defaultLang'),
+      refetchOnWindowFocus: true,
+      refetchInterval: 3000,
+   })
+
+   const { isLoading, mutate } = useMutation({
+      mutationKey: ['redeploy'],
+      mutationFn: () => request({ mainUrl: window.urls.web, url: `web/redeploy/${storeid}`, method: 'post' }),
+      onSuccess: () => {
+         messageAlert('Хүсэлт амжилттай')
+         refetch()
+      },
+   })
+
+   return (
+      <div className="btn_par">
+         {!isFlexRow && <div className="label">Redeploy</div>}
+         <Button loading={isLoading || statusDetail?.deploymentStatus === 'DEPLOYING'} onClick={mutate}>
+            Redeploy
+         </Button>
+      </div>
+   )
+}
+
 const Container = styled.div`
-   background-color: ${(props) => props.theme.boxBackground};
-   border-radius: ${(props) => props.theme.halfBorderRadius};
-   box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
-   padding: 30px 50px;
    .row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      background-color: ${(props) => props.theme.boxBackground};
+      border-radius: ${(props) => props.theme.halfBorderRadius};
+      box-shadow: rgba(33, 33, 52, 0.1) 0px 1px 4px;
    }
    .btn_par {
       width: 50%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
    }
 `

@@ -50,7 +50,7 @@ export const StyledHeader = styled.div`
       &[data-state='true'] {
          opacity:1;
          color: ${(props) => props.theme.textColor};
-         font-weight: ${(props) => props.theme.fontSemiBold};
+         font-weight: ${(props) => props.theme.fontBold};
       }
    }
    .line {

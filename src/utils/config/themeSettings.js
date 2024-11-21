@@ -1,7 +1,7 @@
-import { createGlobalStyle, keyframes } from 'styled-components';
+import { createGlobalStyle, keyframes } from 'styled-components'
 
 export const getThemeSettings = (darkMode) => {
-   const config_main = { mainColor: darkMode ? '#0f62e6' : '#0f62e6' }; //#4945ff  #0496ff
+   const config_main = { mainColor: darkMode ? '#0f62e6' : '#0f62e6' } //#4945ff  #0496ff
    // const config_main = { mainColor: darkMode ? '#0496ff' : '#4945ff' } //#4945ff  #0496ff
    const config = {
       // background: darkMode ? '#212134' : '#fcfcfc',
@@ -21,7 +21,7 @@ export const getThemeSettings = (darkMode) => {
 
       inputBackground: darkMode ? '#343541' : '#E9ECEFA6',
       bgHover: darkMode ? '#334155' : '#f4f7ff', //#e3e7ed - left menu bg
-      ghostBg:darkMode ? 'rgb(102 105 133 / 60%)' : 'rgb(95 118 152 / 50%)', //#e3e7ed - left menu bg
+      ghostBg: darkMode ? 'rgb(102 105 133 / 60%)' : 'rgb(95 118 152 / 50%)', //#e3e7ed - left menu bg
       // bgHover: darkMode ? "#3a3b3c" : "#f2f4f8", //#e3e7ed - left menu bg #f4f7ff
       isDark: darkMode,
       leftMenuWidth: 260,
@@ -43,7 +43,7 @@ export const getThemeSettings = (darkMode) => {
       heightSm: 30,
       heightLg: 40,
       ...StatusPathTheme(darkMode),
-   };
+   }
    return {
       ...config,
       ...config_main,
@@ -54,15 +54,15 @@ export const getThemeSettings = (darkMode) => {
       fs5: '20px',
       fs6: '24px',
       xl: '30px',
-   };
-};
+   }
+}
 
 // rgba(255, 255, 255, 0.12)
 
 const animate = keyframes`
     0% { transform:scale(1.06); opacity:1; }
     100% { transform:scale(1); opacity:1;  }
-`;
+`
 
 export const getToastSettings = () => {
    return {
@@ -72,8 +72,8 @@ export const getToastSettings = () => {
       visibleToasts: 3,
       style: { '--width': '300px' },
       position: 'bottom-right',
-   };
-};
+   }
+}
 
 export const GlobalStyles = createGlobalStyle`
     *,
@@ -289,7 +289,7 @@ export const GlobalStyles = createGlobalStyle`
           opacity: 0;
         }
     }
-`;
+`
 
 export const StatusPathTheme = (darkMode) => {
    return {
@@ -305,8 +305,8 @@ export const StatusPathTheme = (darkMode) => {
       controlsBgHover: darkMode ? '#676768' : '#eee',
       controlsColor: darkMode ? '#dddddd' : '#222',
       controlsBorder: darkMode ? '#676768' : '#ddd',
-   };
-};
+   }
+}
 
 // export const lightTheme = {
 //    bg: '#fff',

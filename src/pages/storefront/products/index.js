@@ -11,6 +11,7 @@ import request from 'utils/request'
 // import Brands from './container/Brands'
 import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
+import CartButton from './purchase/CartButton'
 import { CommaPrice } from 'utils/CellRenders'
 import { ProductAdd } from 'components/svgs/advanced'
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi'
@@ -175,7 +176,8 @@ const Products = (props) => {
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
-      <>
+      <StyledProduct>
+          <CartButton />
          <Header protectedKey={permissionKey.ecom_product_create} headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
          {!search && data?.data?.hits?.hits?.length === 0 && Object.keys(filters)?.length < 3 ? (
             <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
@@ -223,11 +225,15 @@ const Products = (props) => {
          <Dialog drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
             <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']} />
          </Dialog>
-      </>
+      </StyledProduct>
    )
 }
 
 export default Products
+
+const StyledProduct = styled.div`
+   margin-bottom:80px;
+`
 
 const StyledAction = styled.div`
    display: flex;

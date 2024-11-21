@@ -119,11 +119,12 @@ export default SelectProduct
 
 const StyledSelectProduct = styled.div`
    display: grid;
-   grid-template-columns: ${props=>props.isRow ? `1fr` : ``} 1fr;
+   grid-template-columns: ${(props) => (props.isRow ? `1fr 1fr` : `1fr`)};
    gap: 30px;
    margin-top: 8px;
    padding: ${(props) => props.padding};
    .column {
+      max-width: 100%;
       .label {
          font-size: ${(props) => props.theme.fs2};
          font-weight: ${(props) => props.theme.fontSemiBold};
@@ -167,7 +168,7 @@ const columnDef = [
    {
       header: 'Нэр',
       accessorKey: 'name',
-      size: 240,
+      // size: 240,
       enableSorting: false,
    },
    {

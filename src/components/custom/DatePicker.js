@@ -132,7 +132,7 @@ export default DatePicker
 
 // const NU_LOCALE = 'ar-u-nu-arab';
 
-export const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }) => {
+export const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }, ref) => {
    const [selected, setSelected] = React.useState('')
 
    const clickHandle = (value) => {
@@ -169,6 +169,7 @@ export const DateContent = forwardRef(({ setIsOpen, typeOFDate, ...props }) => {
          mode="single"
          locale={mn}
          ISOWeek
+         ref={ref}
          components={{
             Caption: CustomCaption,
          }}

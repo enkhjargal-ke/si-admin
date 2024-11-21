@@ -124,17 +124,18 @@ const StyledInputParent = styled.div`
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
       svg {
          font-size: 18px;
          color: ${(props) => props.theme.mainColor};
       }
    }
    .addonAfter {
-      right: 5px;
+      right: 7px;
+      font-weight: ${(props) => props.theme.fontSemiBold};
    }
    .addonBefore {
-      left: 5px;
+      left: 7px;
    }
    .password_inp {
       position: absolute;
@@ -229,6 +230,7 @@ export const InputStyle = styled.div`
       background-color: ${(props) => props.theme.boxBackground};
       height: 100%;
       width: 100%;
+      max-width:100%;
       &[disabled] {
          background-color: ${(props) => props.theme.inputBackground};
          opacity: 0.7;
