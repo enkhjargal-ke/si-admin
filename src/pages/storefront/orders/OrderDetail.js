@@ -253,14 +253,18 @@ const OrderDetail = () => {
                            <Label className="label_v2" title="Дүүрэг:" />
                            <div className="info_sector one_line">{data?.order?.addr_district}</div>
                         </div>
-                        <div className="info_parent">
-                           <Label className="label_v2" title="Гудамж 1:" />
-                           <div className="info_sector one_line">{data?.order?.addr_street_line_1}</div>
-                        </div>
-                        <div className="info_parent">
-                           <Label className="label_v2" title="Гудамж 2:" />
-                           <div className="info_sector one_line">{data?.order?.addr_street_line_2}</div>
-                        </div>
+                        {data?.order?.addr_street_line_1 && (
+                           <div className="info_parent">
+                              <Label className="label_v2" title="Гудамж 1:" />
+                              <div className="info_sector one_line">{data?.order?.addr_street_line_1}</div>
+                           </div>
+                        )}
+                        {data?.order?.addr_street_line_2 && (
+                           <div className="info_parent">
+                              <Label className="label_v2" title="Гудамж 2:" />
+                              <div className="info_sector one_line">{data?.order?.addr_street_line_2}</div>
+                           </div>
+                        )}
                         <div className="info_parent">
                            <Label className="label_v2" title="Дэлгэрэнгүй хаяг:" />
                            <div className="info_sector info_v2">{data?.order?.addr_details}</div>

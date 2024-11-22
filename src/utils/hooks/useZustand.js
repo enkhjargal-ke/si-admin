@@ -89,8 +89,13 @@ export const addToCart = create((set) => {
          })
       },
       setMassProducts: (state) => {
-         localStorage.setItem('products_order', JSON.stringify(state))
-         localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+         if (state.length === 0) {
+            localStorage.removeItem('products_order')
+            localStorage.removeItem('ordered_date')
+         } else {
+            localStorage.setItem('products_order', JSON.stringify(state))
+            localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+         }
          set({ products: state })
       },
    }

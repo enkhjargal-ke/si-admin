@@ -2,41 +2,45 @@ import React, { useEffect, useRef, useState } from 'react'
 import { addToCart } from 'utils/hooks/useZustand'
 import { useNavigate, useParams } from 'react-router-dom'
 import RouteHeader from 'components/RouteHeader'
-import { useQuery, useQueries } from '@tanstack/react-query'
+import { useQuery, useQueries, useMutation } from '@tanstack/react-query'
 import request from 'utils/request'
 import styled from 'styled-components'
 import { WrapperBox } from 'utils/elements/Styles'
 import { Button, SelectInput, Skeleton, TagActive, TextInput } from 'components/custom'
 import { AiOutlineDelete } from 'react-icons/ai'
 import { QuantityActions } from './ProductDetail'
+import messageAlert from 'utils/MessageAlert'
 import { CardTitle } from '../ProductAction'
 import { CommaPrice } from 'utils/CellRenders'
 import { qKey } from 'utils/config/queryKeys'
 import { useForm } from 'react-hook-form'
 import AddressAsset from './AddressAsset'
 import { useStorageProducts } from './CartButton'
+import { validEmail, validPhoneNum } from 'utils/setErroToInput'
 
 const initial = {
-   //  user: {
-   //     id: 'string',
-   //     email: 'string',
-   //     firstName: 'string',
-   //     lastName: 'string',
-   //     phoneNumber: 'string',
-   //     roles: ['string'],
-   //  },
+   pmnt_method: 'qpay',
+   ebarimt_turul: 'huvi',
+   delivery_type: 'ondemand',
    addr_city: '',
    addr_district: '',
+   addr_details: '',
+   user_type: '',
+   user_id: '',
+   user: {
+      firstName: '',
+      lastName: '',
+      email: '',
+      phoneNumber: '',
+      // id: 'string',
+      // roles: ['string'],
+   },
    //  addr_street_line_1: 'string', //ashiglahgui
    //  addr_street_line_2: 'string', ashiglahgui
-   addr_details: '',
-   coupon_code: '',
-   //  delivery_type: 'ondemand',
+   // coupon_code: '',
    //  items: [],
-   // ebarimt_turul: 'huvi',
    //  ebarimt_register: 'string',
    //  membership_card_id: 'string',
-   //  pmnt_method: 'qpay',
    //  pmnt_phone_number: 'string',
 }
 
@@ -44,10 +48,15 @@ const Checkout = () => {
    useStorageProducts()
    const { storeid } = useParams()
    const navigate = useNavigate()
-   const { control, watch, setValue } = useForm({ defaultValues: initial })
+   const { control, watch, setValue, handleSubmit } = useForm({ defaultValues: initial })
    const [totalPrice, setTotalPrice] = useState({ price: 0, sellingPrice: 0 })
    const { products, setMassProducts } = addToCart() //setProducts
    const selectRef = useRef()
+
+   const resetCart = () => {
+      setMassProducts([])
+      navigate(`/webspaces/${storeid}/products`)
+   }
 
    const results = useQueries({
       queries: products?.map((prod) => ({
@@ -73,6 +82,14 @@ const Checkout = () => {
             url: `admin/users`,
             searchParams: { pageSize: 10000 },
          }),
+   })
+
+   const { mutate, isPending } = useMutation({
+      mutationFn: (body) => request({ mainUrl: window.urls.order, url: `order/admin`, body: body, method: 'post' }),
+      onSuccess: () => {
+         resetCart()
+         messageAlert('Амжилттай захиалга үүслээ')
+      },
    })
 
    useEffect(() => {
@@ -120,6 +137,14 @@ const Checkout = () => {
       }
    }, [queryLoading, products])
 
+   const onSubmitHandle = (data) => {
+      if (products?.length > 0) {
+         delete data.user_id
+         delete data.user_type
+         mutate({ ...data, items: products })
+      }
+   }
+
    return (
       <>
          <RouteHeader
@@ -134,11 +159,11 @@ const Checkout = () => {
                //  },
             ]}
          />
-         <StyledCheckout>
+         <StyledCheckout onSubmit={handleSubmit(onSubmitHandle)}>
             <div className="products_section">
                <div className="title_section">
                   <span className="title">Миний сагс</span>
-                  <Button sizes="sm" variant="secondary">
+                  <Button onClick={() => resetCart()} sizes="sm" variant="secondary">
                      <AiOutlineDelete /> Сагс хоослох
                   </Button>
                </div>
@@ -184,7 +209,17 @@ const Checkout = () => {
                                  <div className="sell_price">{productItem?.price} ₮</div>
                                  <div className="prod_price">{productItem?.price} ₮</div>
                               </div>
-                              <Button className="delete_btn" sizes="sm">
+                              <Button
+                                 onClick={() => {
+                                    if (havVariant) {
+                                       setMassProducts(products?.filter((item) => item.variant_id !== item?.variant_id))
+                                    } else {
+                                       setMassProducts(products?.filter((item) => item.product_id !== item?.product_id))
+                                    }
+                                 }}
+                                 className="delete_btn"
+                                 sizes="sm"
+                              >
                                  <AiOutlineDelete />
                               </Button>
                            </div>
@@ -232,18 +267,60 @@ const Checkout = () => {
                <WrapperBox padding="25px">
                   <div className="row">
                      <SelectInput
-                        selectValue="id"
-                        selectLabel="fullName"
-                        isLoading={isLoading}
-                        options={data?.users?.map((item) => ({ ...item, fullName: `${item.firstName} ${item.lastName}` })) ?? []}
-                        rules={{ required: 'Хэрэглэгч сонгогүй байна' }}
-                        onlyInp
+                        rules={{ required: 'Төрөлөө сонгоно уу' }}
+                        onlyInp={watch('user_type') !== 'manual'}
                         control={control}
-                        name="user"
-                        label="Хэрэглэгч"
+                        name="user_type"
+                        onChange={() => {
+                           setValue('user', {})
+                           setValue('user_id', '')
+                        }}
+                        label="Хэрэглэгч сонгох ба оруулах"
+                        options={[
+                           { label: 'Хэрэглэгч сонгох', value: 'choose' },
+                           { label: 'Гараар оруулах', value: 'manual' },
+                        ]}
                      />
-                     <TextInput onlyInp control={control} name="coupon_code" label="Купон" placeholder="Купон код оруулах" />
+
+                     {watch('user_type') === 'choose' && (
+                        <SelectInput
+                           name="user_id"
+                           isLoading={isLoading}
+                           options={data?.users?.map((item) => ({ ...item, fullName: `${item.firstName} ${item.lastName}` })) ?? []}
+                           selectValue="id"
+                           selectLabel="fullName"
+                           onChange={(value) => {
+                              setValue('user', value)
+                           }}
+                           rules={{ required: 'Хэрэглэгч сонгогүй байна' }}
+                           onlyInp
+                           control={control}
+                           label="Хэрэглэгч"
+                        />
+                     )}
+                     {/* <TextInput onlyInp control={control} name="coupon_code" label="Купон" placeholder="Купон код оруулах" /> */}
                   </div>
+
+                  {watch('user_type') === 'manual' && (
+                     <>
+                        <div className="row">
+                           <TextInput control={control} name="user.firstName" label="Хэрэглэгчийн нэр" rules={{ required: 'Хэрэглэгчийн нэр оруулна уу' }} placeholder="Нэр оруулах" />
+                           <TextInput control={control} name="user.lastName" label="Хэрэглэгчийн овог" rules={{ required: 'Хэрэглэгчийн овог оруулна уу' }} placeholder="Овог оруулах" />
+                        </div>
+
+                        <div className="row">
+                           <TextInput control={control} name="user.email" label="Е-мэйл" rules={{ required: 'Хэрэглэгчийн Е-мэйл оруулна уу', ...validEmail }} placeholder="Е-мэйл оруулах" />
+                           <TextInput
+                              control={control}
+                              name="user.phoneNumber"
+                              label="Утасны дугаар"
+                              rules={{ required: 'Хэрэглэгчийн Утасны дугаар оруулна уу', ...validPhoneNum }}
+                              placeholder="Утасны дугаар оруулах"
+                              type="number"
+                           />
+                        </div>
+                     </>
+                  )}
                </WrapperBox>
             </div>
             <div className="price_section">
@@ -263,7 +340,7 @@ const Checkout = () => {
                      </div>
                   </div>
                </WrapperBox>
-               <Button width="100%" sizes="lg">
+               <Button loading={isPending} type="submit" width="100%" sizes="lg">
                   Захиалга үүсгэх
                </Button>
             </div>
@@ -274,7 +351,7 @@ const Checkout = () => {
 
 export default Checkout
 
-const StyledCheckout = styled.div`
+const StyledCheckout = styled.form`
    display: grid;
    grid-template-columns: 1fr 33%;
    gap: 30px;
@@ -399,7 +476,6 @@ const StyledCheckout = styled.div`
                font-weight: 600;
                font-size: ${(props) => props.theme.fs4};
                color: ${(props) => props.theme.textColor};
-               
             }
             .value_bigger {
                font-size: ${(props) => props.theme.fs5};

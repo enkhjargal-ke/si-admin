@@ -30,7 +30,7 @@ const OtherService = () => {
    // useEffect(() => {
    //    setWebData(web)
    // }, [])
-
+   
    // const switchPreview = (e) => {
    //    webMutate({ ...webData, previewModeOn: e })
    // }
@@ -51,7 +51,6 @@ const OtherService = () => {
             )} */}
             <DeleteWeb />
          </WrapperBox>
-
          <WebBranch {...{ dataBranch, branchLoading }} />
       </Container>
    )
