@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import MediaInp from 'pages/storefront/content/components/MediaInp'
 import styled, { keyframes } from 'styled-components'
 
-const ImagesAction = ({ state, setValue, onChange, errors, onlyImages, fromDetail }) => {
+const ImagesAction = ({ state, setValue, onChange, errors, onlyImages, fromDetail, isFileType }) => {
    const mainRef = useRef()
    const [active, setActive] = useState({ id: null, url: '' })
 
@@ -131,6 +131,7 @@ const ImagesAction = ({ state, setValue, onChange, errors, onlyImages, fromDetai
                value={null}
                secondary
                aspectRatio="1 / 1"
+               isFileType={isFileType}
             />
          )}
       </StyledImages>

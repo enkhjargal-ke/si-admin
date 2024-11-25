@@ -82,7 +82,7 @@ const MediaInp = (props) => {
             </div>
          )}
 
-         <MediaIndex setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
+         <MediaIndex type={props.isFileType ? `file` : `image`} setImage={selectImage} open={mediaOpen} onCancel={() => setMediaOpen(false)} />
       </Container>
    )
 }

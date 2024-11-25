@@ -74,12 +74,16 @@ const Items = {
       table: {
          columns: [
             {
-               header: 'Төрөл',
+               header: 'Үндсэн Төрөл',
                accessorKey: 'type',
             },
             {
-               header: 'Холбоос (url)',
+               header: 'Холбоос (утга)',
                accessorKey: 'url',
+            },
+            {
+               header: 'Дэд төрөл',
+               accessorKey: 'sub_type',
             },
          ],
       },
