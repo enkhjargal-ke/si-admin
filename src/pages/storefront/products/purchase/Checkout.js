@@ -20,8 +20,8 @@ import { validEmail, validPhoneNum } from 'utils/setErroToInput'
 
 const initial = {
    pmnt_method: 'qpay',
-   ebarimt_turul: 'huvi',
    delivery_type: 'ondemand',
+   ebarimt_turul: 'huvi', // nemj design hii
    addr_city: '',
    addr_district: '',
    addr_details: '',

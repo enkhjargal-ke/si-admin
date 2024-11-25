@@ -1,36 +1,38 @@
-import React, { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useEffect } from 'react'
+import { useParams } from 'react-router-dom'
 // import { PlusOutlined } from '@ant-design/icons';
-import DeleteContent from 'components/DeleteContent';
-import { afterSuccess } from 'utils/request';
-import { webAction } from 'pages/general/components/useQueryFn';
-import { CheckSubmit } from './Index';
-import { Button, TextInput, Switch } from 'components/custom';
-import { useForm, useController } from 'react-hook-form';
-import styled from 'styled-components';
+import DeleteContent from 'components/DeleteContent'
+import { afterSuccess } from 'utils/request'
+import { webAction } from 'pages/general/components/useQueryFn'
+import { CheckSubmit } from './Index'
+import { Button, TextInput, Switch } from 'components/custom'
+import { useForm, useController } from 'react-hook-form'
+import styled from 'styled-components'
+// import ImagesAction from '../products/container/ImagesAction'
 
-const initial = { key: '', value: '', url: '', isDefault: false };
+const initial = { key: '', value: '', url: '', isDefault: false, images: [] }
 
 const SelectFont = ({ parentData, handle, selected }) => {
-   const { storeid } = useParams();
+   const { storeid } = useParams()
    const { mutate, isLoading } = webAction({
       storeid: storeid,
       method: 'put',
       onSuccess: (data) => {
-         afterSuccess({ isOne: true, key: 'web', id: data.id, data: data });
-         handle(false);
+         afterSuccess({ isOne: true, key: 'web', id: data.id, data: data })
+         handle(false)
       },
-   });
+   })
 
    const { handleSubmit, control, reset, setError } = useForm({
       defaultValues: initial,
-   });
-   const { field } = useController({ name: 'isDefault', control });
+   })
+   
+   const { field } = useController({ name: 'isDefault', control })
 
    useEffect(() => {
-      if (selected.type) reset(initial);
-      reset(selected.data);
-   }, [selected.data?.id, selected.type]);
+      if (selected.type) reset(initial)
+      reset(selected.data)
+   }, [selected.data?.id, selected.type])
 
    const submitHandle = (data) => {
       const { success, data: bodyData } = CheckSubmit({
@@ -44,14 +46,14 @@ const SelectFont = ({ parentData, handle, selected }) => {
          selected,
          data,
          mainKey: 'font',
-      });
-      if (!success) return setError('key', { message: 'Нэр давхцаж байна' });
+      })
+      if (!success) return setError('key', { message: 'Нэр давхцаж байна' })
 
-      mutate(bodyData);
-   };
+      mutate(bodyData)
+   }
 
    if (selected.type === 'delete') {
-      return <DeleteContent modal={handle} handle={submitHandle} />;
+      return <DeleteContent modal={handle} handle={submitHandle} />
    }
 
    return (
@@ -62,23 +64,9 @@ const SelectFont = ({ parentData, handle, selected }) => {
                   <TextInput name="key" rules={{ required: 'Нэрлэх' }} control={control} label="Нэрлэх" placeholder="Жишээ нь: font1" />
                   <Switch name="isDefault" checked={field.value} onChange={(e) => field.onChange(e)} label="Үндсэн фонт" />
                </div>
-
-               <TextInput
-                  name="value"
-                  rules={{ required: 'Фонтны утга' }}
-                  control={control}
-                  label="Фонтны утга"
-                  placeholder="font-family: 'Manrope', sans-serif;"
-                  cname="inputs_parent"
-               />
-               <TextInput
-                  name="url"
-                  rules={{ required: 'Линк' }}
-                  control={control}
-                  label="Линк"
-                  placeholder="<link href=''>"
-                  cname="inputs_parent"
-               />
+               <TextInput name="value" rules={{ required: 'Фонтны утга' }} control={control} label="Фонтны утга" placeholder="font-family: 'Manrope', sans-serif;" cname="inputs_parent" />
+               <TextInput name="url" rules={{ required: 'Линк' }} control={control} label="Линк" placeholder="<link href=''>" cname="inputs_parent" />
+               {/* <ImagesAction isFileType onlyImages state={watch()} setValue={setValue} onChange={setValue} /> */}
             </div>
             <div className="button_par">
                <Button
@@ -91,10 +79,10 @@ const SelectFont = ({ parentData, handle, selected }) => {
             </div>
          </form>
       </SettingComp>
-   );
-};
+   )
+}
 
-export default SelectFont;
+export default SelectFont
 
 const SettingComp = styled.div`
    padding-top: 30px;
@@ -115,4 +103,4 @@ const SettingComp = styled.div`
       justify-content: flex-end;
       gap: 15px;
    }
-`;
+`
