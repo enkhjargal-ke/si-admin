@@ -26,7 +26,7 @@ const SelectFont = ({ parentData, handle, selected }) => {
    const { handleSubmit, control, reset, setError } = useForm({
       defaultValues: initial,
    })
-   
+
    const { field } = useController({ name: 'isDefault', control })
 
    useEffect(() => {

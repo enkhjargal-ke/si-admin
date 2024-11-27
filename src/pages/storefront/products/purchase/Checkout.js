@@ -144,6 +144,7 @@ const Checkout = () => {
          mutate({ ...data, items: products })
       }
    }
+   // console.log(results, "=========>results")
 
    return (
       <>
@@ -206,8 +207,8 @@ const Checkout = () => {
                                  smSize
                               />{' '}
                               <div className="prices">
-                                 <div className="sell_price">{productItem?.price} ₮</div>
-                                 <div className="prod_price">{productItem?.price} ₮</div>
+                                 <div className="sell_price">{productItem?.sellingPrice * item?.quantity} ₮</div>
+                                 <div className="prod_price">{productItem?.price * item?.quantity} ₮</div>
                               </div>
                               <Button
                                  onClick={() => {
