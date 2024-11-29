@@ -39,6 +39,7 @@ const Action = ({ selected, handle }) => {
       if (selected?.type === 'edit') {
          reset({
             ...selected?.data,
+            name:"123 aAA",
             env:
                Object.keys(selected?.data?.env)
                   ?.filter((item) => item)
@@ -71,7 +72,7 @@ const Action = ({ selected, handle }) => {
       // console.log(data?.env, '========>data?.env')
       // console.log(fields, '----fields')
       // console.log(tempEnv, '----tempEnv')
-      mutate({ ...data, domain:`${data.domain}.siro.mn`, env: tempEnv })
+      mutate({ ...data, domain: `${data.domain}.siro.mn`, env: tempEnv })
    }
 
    // console.log(selected, '------->selected')
@@ -80,6 +81,22 @@ const Action = ({ selected, handle }) => {
 
    if (selected.type === 'delete') {
       return <DeleteContent isLoading={isLoading} modal={handle} handle={() => submitHandle(selected.data)} />
+   }
+
+   const IsCheck = (type) => {
+      if (selected.type === 'edit') {
+         return {}
+      }
+      if (type === 'domain') {
+         return validDomain
+      }
+
+      return {
+         pattern: {
+            value: /^[a-z]{0,8}$/,
+            message: 'Дээд тал нь 8-тэмдэгтийн урттай жижиг текст ашиглана уу',
+         },
+      }
    }
 
    return (
@@ -92,10 +109,7 @@ const Action = ({ selected, handle }) => {
                control={control}
                rules={{
                   required: 'Нэр ээ оруулна уу',
-                  pattern: {
-                     value: /^[a-z]{0,8}$/,
-                     message: 'Дээд тал нь 8-тэмдэгтийн урттай жижиг текст ашиглана уу',
-                  },
+                  ...IsCheck(),
                }}
                placeholder="Нэр"
             />
@@ -120,7 +134,7 @@ const Action = ({ selected, handle }) => {
                name="domain"
                addonAfter=".siro.mn"
                control={control}
-               rules={{ required: 'Домайн нэр ээ оруулна уу', ...validDomain }}
+               rules={{ required: 'Домайн нэр ээ оруулна уу', ...IsCheck('domain') }}
                placeholder="Домайн нэр"
             />
 
