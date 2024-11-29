@@ -164,18 +164,6 @@ const ProductAction = () => {
                htmlType={currentTab === 'purchase' ? null : 'submit'}
                Icon={isUpdate ? TfiCheck : null}
                protectedKey={isUpdate ? permissionKey.ecom_product_update : permissionKey.ecom_product_create}
-               // title={
-               //    <RouteHeader
-               //       height="auto"
-               //       data={[
-               //          { title: 'Бүтээгдэхүүн', onClick: () => navigate(-1) },
-               //          {
-               //             title: isUpdate ? product?.name ?? '...' : 'Бүтээгдэхүүн үүсгэх',
-               //             isActive: true,
-               //          },
-               //       ]}
-               //    />
-               // }
                backAction={
                   <StyledHeadActions>
                      <Tabs className="head_tab" activeKey={currentTab} items={items} onChange={setCurrentTab} />
@@ -192,6 +180,18 @@ const ProductAction = () => {
                      }
                   />
                }
+               // title={
+               //    <RouteHeader
+               //       height="auto"
+               //       data={[
+               //          { title: 'Бүтээгдэхүүн', onClick: () => navigate(-1) },
+               //          {
+               //             title: isUpdate ? product?.name ?? '...' : 'Бүтээгдэхүүн үүсгэх',
+               //             isActive: true,
+               //          },
+               //       ]}
+               //    />
+               // }
             />
          </Sticky>
 
@@ -207,7 +207,6 @@ const ProductAction = () => {
                               <TextInput
                                  control={control}
                                  onChange={(value) => {
-                                    // setValue('metaTitle', value);
                                     setValue('slug', slugify(value))
                                     clearErrors('slug')
                                     // if (!isUpdate) {
@@ -222,8 +221,8 @@ const ProductAction = () => {
 
                               <TextInput
                                  control={control}
-                                 // disabled={isUpdate}
                                  name="slug"
+                                 // disabled={isUpdate}
                                  // rules={{ required: 'Slug - оруулна уу' }}
                                  rules={{ required: 'Slug - оруулна уу', ...onlySlug }}
                                  label="Slug"

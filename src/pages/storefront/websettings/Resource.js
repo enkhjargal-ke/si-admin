@@ -57,7 +57,9 @@ const Resource = ({ parentData, handle, selected }) => {
          <form onSubmit={handleSubmit(submitHandle)}>
             <div className="handle_body">
                <SelectInput label="Үндсэн төрөл" name="type" control={control} rules={{ required: 'Үндсэн төрлөө сонгоно уу' }} options={selectdata} isClearable={false} />
-               {watch('type') === 'js' && <SelectInput label="Дэд төрөл" name="sub_type" control={control} rules={{ required: 'Дэд төрлөө сонгоно уу' }} options={sub_options} isClearable={false} />}
+               {watch('type') === 'js' && (
+                  <SelectInput label="Дэд төрөл" name="sub_type" control={control} rules={{ required: 'Дэд төрлөө сонгоно уу' }} options={sub_options} isClearable={false} />
+               )}
             </div>
 
             <TextInput type="textarea" label="Холбоос" name="url" rules={{ required: true }} control={control} placeholder="https://example.com" />
