@@ -330,9 +330,7 @@ const ProductAction = () => {
                         </WrapperBox>
                      )}
 
-                     <WrapperBox padding="25px">
-                        {/* <div className='discount_info'>Хямдрал: <span className='count'>20,000</span></div> */}
-
+                     {/* <WrapperBox padding="25px">
                         <TextInput control={control} name="sku" rules={{ required: 'SKU - код оруулна уу' }} label="SKU" placeholder="SKU" />
 
                         <Switch
@@ -342,14 +340,15 @@ const ProductAction = () => {
                            tooltip={product.isPublished ? null : 'Хаалттай үед бүтээгдэхүүн дэлгүүр дээр харагдахгүй'}
                            padding="0px 0px 30px 0px"
                         />
-                     </WrapperBox>
+                     </WrapperBox> */}
 
-                     <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
+                     {/* <SelectCategory control={control} name="categoryId" isUpdate={isUpdate} />
 
                      <WrapperBox padding="0px">
                         <Brands {...{ setValue, product }} />
-                        {/* <TagList control={control} /> */}
-                     </WrapperBox>
+                     </WrapperBox> */}
+                     {/* <TagList control={control} /> */}
+
                      {/* )} */}
 
                      <WrapperBox padding="25px">
@@ -365,6 +364,7 @@ const ProductAction = () => {
                            padding="0px 0px 30px 0px"
                         />
                      </WrapperBox>
+
                      <WrapperBox padding="25px">
                         {product.toggleSortOrder && (
                            <TextInput control={control} type="number" step="0.1" name="order" rules={{ required: 'Эрэмбэ' }} label="Эрэмбэ" placeholder="Эрэмбэ оруулах" />
