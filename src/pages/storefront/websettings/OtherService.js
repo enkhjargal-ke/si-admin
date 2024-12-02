@@ -1,22 +1,17 @@
 import { Button } from 'components/custom' // Switch
 import React from 'react'
 import messageAlert from 'utils/MessageAlert'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import request from 'utils/request'
 import styled from 'styled-components'
 import { useParams } from 'react-router-dom'
 import DeleteWeb from './DeleteWeb'
-import { qKey } from 'utils/config/queryKeys'
 import { WrapperBox } from 'utils/elements/Styles'
 import WebBranch from './branch/index'
 // import Accordning from 'components/custom/Accordning';
 
 const OtherService = () => {
-   // const { storeid } = useParams()
-   // const [webData, setWebData] = useState({})
-   // const web = queryData('web', storeid)
-
-   const { data: dataBranch, isLoading: branchLoading } = useQuery({ queryKey: [qKey.web_branch], queryFn: () => request({ url: `web-branch` }) })
+   // const { data: dataBranch, isLoading: branchLoading } = useQuery({ queryKey: [qKey.web_branch], queryFn: () => request({ url: `web-branch` }) })
 
    // const { mutate: webMutate } = useMutation({
    //    mutationKey: [qKey.web],
@@ -30,7 +25,7 @@ const OtherService = () => {
    // useEffect(() => {
    //    setWebData(web)
    // }, [])
-   
+
    // const switchPreview = (e) => {
    //    webMutate({ ...webData, previewModeOn: e })
    // }
@@ -38,52 +33,43 @@ const OtherService = () => {
    return (
       <Container>
          <WrapperBox padding="25px" margin="0 0 25px 0" className="row">
-            {/* {!dataBranch?.length > 0 && (
-               <>
-                  <RedepoloyBtn />
-                  <div className="btn_par">
-                     <div className="label">Preview mode</div>
-                     <div>
-                        <Switch checked={webData.previewModeOn} onChange={switchPreview} />
-                     </div>
-                  </div>
-               </>
-            )} */}
             <DeleteWeb />
          </WrapperBox>
-         <WebBranch {...{ dataBranch, branchLoading }} />
+         <WebBranch />
       </Container>
    )
 }
 
 export default OtherService
 
-export const RedepoloyBtn = ({ isFlexRow, branchname }) => {
+export const RedepoloyBtn = ({ isFlexRow, branchname, deploymentStatus }) => {
    const { storeid } = useParams()
 
-   const { data: statusDetail, refetch } = useQuery({
-      queryKey: [qKey.web, storeid],
-      enabled: !!storeid,
-      queryFn: () => request({ url: `web/${storeid}` }),
-      // onError:() => removeCookie('defaultLang'),
-      refetchOnWindowFocus: true,
-      refetchInterval: 3000,
-   })
+   // const { data: statusDetail, refetch } = useQuery({
+   //    queryKey: [qKey.web, storeid],
+   //    enabled: !!storeid,
+   //    queryFn: () => request({ url: `web/${storeid}` }),
+   //    // onError:() => removeCookie('defaultLang'),
+   // refetchOnWindowFocus: true,
+   // refetchInterval: 3000,
+   // })
 
    const { isLoading, mutate } = useMutation({
       mutationKey: ['redeploy'],
       mutationFn: () => request({ mainUrl: window.urls.web, url: `web/redeploy/${storeid}`, method: 'post', body: { branch: branchname } }),
       onSuccess: () => {
          messageAlert('Хүсэлт амжилттай')
-         refetch()
+         // refetch()
       },
    })
+
+   // || statusDetail?.deploymentStatus === 'DEPLOYING'
 
    return (
       <div className="btn_par">
          {!isFlexRow && <div className="label">Redeploy</div>}
-         <Button loading={isLoading || statusDetail?.deploymentStatus === 'DEPLOYING'} onClick={mutate}>
-            Redeploy
+         <Button loading={isLoading || deploymentStatus === 'DEPLOYING'} onClick={mutate}>
+            {deploymentStatus === 'DEPLOYING' ? `Redeploying`:`Redeploy`}  
          </Button>
       </div>
    )

@@ -1,17 +1,39 @@
-import React, { useState } from 'react'
-import { Table, Dialog, Button } from 'components/custom'
+import React, { useEffect, useState } from 'react'
+import { Table, Dialog, Button, TagActive, Switch } from 'components/custom'
 import { IoAdd } from 'react-icons/io5'
 import Action from './Action'
 import styled from 'styled-components'
+import { useQuery } from '@tanstack/react-query'
+import { qKey } from 'utils/config/queryKeys'
+import { useParams } from 'react-router-dom'
+import request from 'utils/request'
 
 const initalModal = { isOpen: false, type: 'add', data: {} }
 
-const index = ({ dataBranch, branchLoading }) => {
+const index = () => {
+   const { storeid } = useParams()
    const [selectData, setSelectData] = useState(initalModal)
+
+   const {
+      data: dataBranch,
+      isLoading: branchLoading,
+      isRefetching,
+   } = useQuery({
+      queryKey: [qKey.web_branch, storeid],
+      queryFn: () => request({ url: `web-branch` }),
+      refetchOnWindowFocus: true,
+      refetchInterval: 3000,
+   })
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
    }
+
+   useEffect(() => {
+      if (selectData.isOpen) {
+         setSelectData((prev) => ({ ...prev, data: { ...prev.data, status: dataBranch?.find((item) => item.id === selectData?.data?.id)?.status } }))
+      }
+   }, [isRefetching])
 
    return (
       <div>
@@ -50,12 +72,26 @@ const columnDef = [
       accessorKey: 'name',
    },
    {
+      header: 'Домайн',
+      accessorKey: 'domain',
+   },
+   {
       header: 'Өөрийн домайн',
       accessorKey: 'custom_domain',
    },
    {
-      header: 'Домайн',
-      accessorKey: 'domain',
+      header: 'Is Preview',
+      accessorKey: 'is_preview',
+      cell: ({ getValue }) => {
+         return <Switch checked={getValue()} />
+      },
+   },
+   {
+      header: 'Төлөв',
+      accessorKey: 'status',
+      cell: ({ getValue }) => {
+         return <TagActive fullRadius>{getValue()}</TagActive>
+      },
    },
    //    {
    //       header: 'ENV.Key',

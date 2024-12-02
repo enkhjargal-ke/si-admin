@@ -58,6 +58,7 @@ export const qKey = Object.freeze({
    expiry_config:'expiry/config',
 
    coupon_config:'coupon/config',
+   segment:'segment',
 });
 
 
