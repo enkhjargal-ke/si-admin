@@ -9,19 +9,15 @@ import { BiDuplicate } from 'react-icons/bi'
 
 const SegmentHome = (props) => {
    const [selectData, setSelectData] = useState({ isOpen: false, type: 'add', data: {} })
-   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.pages], queryFn: () => request({ url: `page` }) })
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.segment], queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/list`, method: 'post' }) })
 
    const handle = (isOpen, type, data) => {
       setSelectData({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })
    }
 
    return (
-      <div>
-         <Header
-            headerAsset={props?.headerAsset}
-            //   onClick={() => handle(true, 'add', {})}
-            title={props.name}
-         />
+      <>
+         <Header headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
 
          <Table
             loading={isLoading}
@@ -35,10 +31,10 @@ const SegmentHome = (props) => {
             )}
             // headAction={<Button sizes='sm' onClick={() => handle(true, 'add')} fullradius icon={<IoAdd />} variant="primary">Нэмэх</Button>}
          />
-         <Dialog title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
+         <Dialog width={800} title={props.name} open={selectData.isOpen} onCancel={() => setSelectData((prev) => ({ ...prev, isOpen: false }))}>
             <Action handle={handle} selected={selectData} />
          </Dialog>
-      </div>
+      </>
    )
 }
 
@@ -46,11 +42,11 @@ export default SegmentHome
 
 const columnDef = [
    {
-      header: 'Хуудасны нэр',
-      accessorKey: 'name',
+      header: 'Сегментийн нэр',
+      accessorKey: 'title',
    },
    {
-      header: 'Холбоос (slug)',
-      accessorKey: 'slug',
+      header: 'Тайлбар',
+      accessorKey: 'description',
    },
 ]

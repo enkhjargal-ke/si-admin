@@ -85,7 +85,7 @@ const CouponAction = React.lazy(() => import('pages/storefront/coupon/couponActi
 
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
-// const SegmentHome = React.lazy(() => import('pages/storefront/storeuser/segment'))
+const SegmentHome = React.lazy(() => import('pages/storefront/storeuser/segment'))
 
 const mainRoutes = [
    {
@@ -107,7 +107,7 @@ const mainRoutes = [
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
          { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
-         // { name: 'User Segment', path: 'segment', Component: SegmentHome },
+         { name: 'Хэрэглэгчийн сегмент', path: 'segment', Component: SegmentHome },
          { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
          { name: 'Купон', path: 'coupon', Component: Coupon },
          { name: '#', path: 'coupon/:typeid', Component: CouponAction },

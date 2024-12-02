@@ -4,6 +4,7 @@ import { qKey } from 'utils/config/queryKeys'
 import { useMutation } from '@tanstack/react-query'
 import request, { useReFetch } from 'utils/request'
 import SetErrorToInput from 'utils/setErroToInput'
+import { useParams } from 'react-router-dom'
 import DeleteContent from 'components/DeleteContent'
 import { actionTypes } from 'utils/config/enums'
 import { TextInput, Switch, Button } from 'components/custom'
@@ -28,6 +29,7 @@ const initial = {
 
 // /^[a-z]{8}$/
 const Action = ({ selected, handle }) => {
+   const { storeid } = useParams()
    const { handleSubmit, control, setError, reset } = useForm({ defaultValues: initial })
 
    const { fields, remove, append } = useFieldArray({
@@ -39,7 +41,6 @@ const Action = ({ selected, handle }) => {
       if (selected?.type === 'edit') {
          reset({
             ...selected?.data,
-            name:"123 aAA",
             env:
                Object.keys(selected?.data?.env)
                   ?.filter((item) => item)
@@ -56,7 +57,7 @@ const Action = ({ selected, handle }) => {
             body: body,
          }),
       onSuccess: () => {
-         useReFetch(qKey.web_branch)
+         useReFetch(qKey.web_branch, storeid)
          handle(false)
          reset(initial)
       },
@@ -116,7 +117,7 @@ const Action = ({ selected, handle }) => {
 
             {selected.type === 'edit' && (
                <>
-                  <RedepoloyBtn isFlexRow branchname={selected?.data?.name} />
+                  <RedepoloyBtn deploymentStatus={selected?.data?.status} isFlexRow branchname={selected?.data?.name} />
                   <Controller
                      control={control}
                      name="is_preview"
