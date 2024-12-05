@@ -4,9 +4,9 @@ import React, { useEffect } from 'react'
 import DeleteContent from 'components/DeleteContent'
 import { useForm, useFieldArray } from 'react-hook-form'
 import { GoTrash } from 'react-icons/go'
-import SetErrorToInput from 'utils/setErroToInput'
+import { IoSaveOutline } from 'react-icons/io5'
 import styled from 'styled-components'
-import { Button, TextInput, SelectInput } from 'components/custom' // SelectInput
+import { Button, TextInput, SelectInput, Checkbox } from 'components/custom' // SelectInput // Popover
 import { actionTypes } from 'utils/config/enums'
 import { qKey } from 'utils/config/queryKeys'
 
@@ -19,9 +19,27 @@ const initial = {
 const initialCondition = {
    type: '',
    sub_type: '',
-
    operation: '',
+   service: '',
+
+   value_num: 0,
+   value_str: '',
+   values:[]
 }
+
+const services = {
+   customer: [
+      { value: 'trip-service', label: 'Аялал захиалга' },
+      { value: 'order-service', label: 'Бүтээгдэхүүн захиалга' },
+      { value: 'booking-service', label: 'Цаг захиалга' },
+      { value: 'reservation-service', label: 'Буудал захиалга' },
+   ],
+   demographic: [{ value: 'user-service', label: 'Хэрэглэгч' }],
+}
+
+// const valuesType = {
+
+// }
 
 // {
 //    "type": "string",
@@ -29,7 +47,7 @@ const initialCondition = {
 //    "description": "string",
 //    "service": "string",
 //    "operation": "string",
-//    "value_str": "string",
+//    "value_num": "string",
 //    "value_num": 0,
 //    "values": [
 //      null
@@ -38,8 +56,14 @@ const initialCondition = {
 //    "end_date": "string"
 //  }
 
-const PageActions = ({ handle, selected }) => {
-   const { handleSubmit, control, setError, reset, watch } = useForm({ defaultValues: initial })
+const PageActions = ({ setSelect, selected }) => {
+   const {
+      handleSubmit,
+      control,
+      reset,
+      // watch,
+      // formState: { isValid },
+   } = useForm({ defaultValues: initial })
 
    const { fields, remove, append, update } = useFieldArray({
       control,
@@ -61,77 +85,190 @@ const PageActions = ({ handle, selected }) => {
             method: actionTypes[selected.type]?.method,
             body: body,
          }),
-      onSuccess: () => {
+      onSuccess: (resdata) => {
          useReFetch(qKey.segment)
-         handle(false)
+         setSelect((prev) => ({ ...prev, type: 'edit', data: { ...resdata, _id: resdata?.id } }))
       },
-      onError: (err) => SetErrorToInput(err, setError),
    })
+
+   const { isLoading: conditionLoading, mutate: conditionMutate } = useMutation({
+      mutationFn: (body) =>
+         request({
+            mainUrl: window.urls.userservice,
+            url: `segment/${body.method === 'delete' ? `condition/${body?.data?._id}` : selected.data?.id}`,
+            method: body.method,
+            body: body.data,
+         }),
+      onSuccess: (resdata, variables) => {
+         useReFetch(qKey.segment)
+         // setSelect((prev) => ({ ...prev, type: 'edit', data: resdata }))
+         // append(initialCondition)
+         if (variables?.method === 'delete') {
+            remove(variables.index)
+            return
+         }
+
+         update(variables.index, { ...resdata, _id: resdata?.id })
+      },
+   })
+
    useEffect(() => {
       if (selected.type !== 'add') {
-         reset(selected.data)
+         reset({ ...selected.data, condition: selected.data?.conditions?.map((item) => ({ ...item, _id: item.id })) })
+         if (selected?.data?.conditions?.length > 0) {
+            return
+         }
+         append(initialCondition)
       }
-   }, [])
+   }, [selected.type])
 
    const submitHandle = (data) => {
-      mutate(data)
+      if (selected.type !== 'edit') {
+         mutate(data)
+         return
+      }
+      let temp = data.condition?.slice(data.condition?.length - 1, data.condition?.length)?.[0]
+      delete temp.id
+      // console.log(temp, '----------->temp')
+      conditionMutate({ data: temp, index: data.condition?.length - 1, method: 'post' })
    }
+
+   // const conditionHandle = (data) => {
+   //    console.log(fields.pop(), '--------->fields.pop()')
+   //    // conditionMutate(data)
+   // }
 
    if (selected.type === 'delete') {
-      return <DeleteContent isLoading={isLoading} modal={handle} handle={() => submitHandle(selected.data)} />
+      return (
+         <DeleteContent
+            isLoading={isLoading}
+            handle={() => {
+               submitHandle(selected.data)
+               setSelect({ isOpen: false })
+            }}
+         />
+      )
    }
 
-   // console.log(conditionActions, '------------<conditionActions')
-   // console.log(subTypeRef, '------------------>subTypeRef')
-   // console.log(opRef, '------------------>opRef')
-   // console.log(watch(), '--------------watch')
-   // console.log(Object.keys(conditionActions[item.type]), "--------------Object.keys(conditionActions[item.type])")
+   // console.log(selected, 'conditionActions')
+   // console.log(watch(), 'hehehe')
 
    return (
       <StyledAction onSubmit={handleSubmit(submitHandle)}>
          <div className="row">
-            <TextInput label="Сегментийн нэр" name="title" control={control} rules={{ required: 'Нэр ээ оруулна уу' }} placeholder="Нэр..." />
-            <TextInput label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
+            <TextInput disabled={selected.type !== 'add'} label="Сегментийн нэр" name="title" control={control} rules={{ required: 'Нэр ээ оруулна уу' }} placeholder="Нэр..." />
+            <TextInput disabled={selected.type !== 'add'} label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
          </div>
 
          {fields.length > 0 && (
             <div className="item_wrapper">
                {fields.map((item, index) => {
+                  const valueType = conditionActions?.condition_inputs?.[item.sub_type]?.[item.operation]
+                  // console.log(valueType, '------->valueType')
+                  // console.log(conditionActions?.condition_inputs?.[item.sub_type]?.[item.operation], 'heheheh')
+                  // console.log(item.operation, '------------>item.operation')
                   return (
                      <div key={item.id} className="items_row">
                         <SelectInput
+                           isDisabled={!!item.segment_id}
                            control={control}
                            name={`condition[${index}].type`}
                            isLoading={condLoading}
-                           options={Object.keys(conditionActions)?.map((item) => ({ value: item, label: item }))}
-                           onChange={() => update(index, { ...item, sub_type: '' })}
+                           options={Object.keys(conditionActions?.condition_types ?? {})?.map((item) => ({ value: item, label: item }))}
+                           onChange={(value) => {
+                              if (value?.value === 'demographic') {
+                                 update(index, { ...item, operation: '', sub_type: '', service: 'user-service' })
+                                 return
+                              }
+                              update(index, { ...item, operation: '', sub_type: '', service: '' })
+                           }}
                            onlyInp
+                           label={index === 0 && 'Үндсэн нөхцөл'}
+                           rules={{ required: true }}
                         />
-                        {item.type ? (
+
+                        {item.type === 'customer' ? (
                            <SelectInput
+                              isDisabled={!!item.segment_id}
                               control={control}
-                              name={`condition[${index}].sub_type`}
-                              isLoading={condLoading}
-                              options={Object.keys(conditionActions[item.type] ?? {})?.map((item) => ({ value: item, label: subTypeRef?.find((el) => el.key === item)?.name }))}
-                              onChange={() => update(index, { ...item, operation: '' })}
+                              name={`condition[${index}].service`}
+                              width="200px"
+                              options={services.customer}
+                              onChange={() => update(index, { ...item, operation: '', sub_type: '' })}
+                              label={index === 0 && 'Төрөл'}
+                              rules={{ required: true }}
                               onlyInp
                            />
                         ) : (
                            <div />
                         )}
-                        {!!item.type && !!item.sub_type ? (
+
+                        {item.service ? (
                            <SelectInput
+                              isDisabled={!!item.segment_id}
+                              control={control}
+                              name={`condition[${index}].sub_type`}
+                              isLoading={condLoading}
+                              options={Object.keys(conditionActions?.condition_types?.[item.type] ?? {})?.map((item) => ({
+                                 value: item,
+                                 label: subTypeRef?.find((el) => el.key === item)?.name,
+                              }))}
+                              onChange={() => update(index, { ...item, operation: '' })}
+                              onlyInp
+                              label={index === 0 && 'Дэд нөхцөл'}
+                              rules={{ required: true }}
+                           />
+                        ) : (
+                           <div />
+                        )}
+
+                        {item.sub_type ? (
+                           <SelectInput
+                              isDisabled={!!item.segment_id}
                               control={control}
                               name={`condition[${index}].operation`}
                               isLoading={condLoading}
                               onlyInp
-                              options={conditionActions?.[item.type][item.sub_type]?.map((item) => ({ value: item, label: opRef?.find((el) => el.key === item)?.name }))}
+                              options={conditionActions?.condition_types?.[item.type][item.sub_type]?.map((item) => ({ value: item, label: opRef?.find((el) => el.key === item)?.name }))}
+                              label={index === 0 && 'Нөхцөл'}
+                              onChange={() => update(index, valueType ? { ...item, [valueType]: '' } : item)}
+                              rules={{ required: true }}
                            />
                         ) : (
                            <div />
                         )}
-                        <div className="close_btn" onClick={() => remove(index)}>
-                           <GoTrash />
+
+                        {item.operation && valueType ? (
+                           valueType === 'value_arr' ? (
+                              <div>arrr</div>
+                           ) : (
+                              <TextInput
+                                 disabled={!!item.segment_id}
+                                 type={valueType === 'value_num' ? `number` : `text`}
+                                 control={control}
+                                 name={`condition[${index}].${valueType}`}
+                                 onlyInp
+                                 label={index === 0 && 'Утга'}
+                                 rules={{ required: true }}
+                              />
+                           )
+                        ) : (
+                           <div />
+                        )}
+
+                        <div className={`action_buttons ${index === 0 ? `first` : ``}`}>
+                           {item.segment_id ? <Checkbox checked /> : <Button loading={conditionLoading} variant="secondary" icon={<IoSaveOutline />} className="close_btn" type="submit" />}
+                           {/* <Popover content={<div>heheh</div>}> */}
+                           <Button
+                              disabled={!item.segment_id && fields.length === 1}
+                              loading={conditionLoading}
+                              variant="secondary"
+                              className="close_btn"
+                              onClick={() => (item.segment_id ? conditionMutate({ data: item, index: index, method: 'delete' }) : remove(index))}
+                              type="button"
+                              icon={<GoTrash />}
+                           />
+                           {/* </Popover> */}
                         </div>
                      </div>
                   )
@@ -139,15 +276,31 @@ const PageActions = ({ handle, selected }) => {
             </div>
          )}
 
-         <Button disabled={!watch('title')} onClick={() => append(initialCondition)} fullradius variant="secondary" loading={isLoading} type="button" icon={actionTypes['add']?.icon}>
-            Нөхцөл нэмэх
-         </Button>
-
-         <div className="button_par">
-            <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
-               {actionTypes[selected.type]?.button_text}
+         {selected.type !== 'add' && fields?.every((item) => !!item.segment_id) && (
+            <Button
+               // disabled={!watch('title')}
+               // onClick={() => (isValid ? conditionHandle() : null)}
+               onClick={() => append(initialCondition)}
+               variant="secondary"
+               loading={isLoading}
+               // width="100%"
+               // type={!isValid ? 'submit' : 'button'}
+               // type="submit"
+               type="button"
+               icon={actionTypes['add']?.icon}
+            >
+               {/* {isValid ? `Хадгалах` : `Нөхцөл нэмэх`} */}
+               Нөхцөл нэмэх
             </Button>
-         </div>
+         )}
+
+         {selected.type === 'add' && (
+            <div className="button_par">
+               <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
+                  {actionTypes[selected.type]?.button_text}
+               </Button>
+            </div>
+         )}
       </StyledAction>
    )
 }
@@ -156,13 +309,13 @@ export default PageActions
 
 const StyledAction = styled.form`
    .item_wrapper {
-      margin-bottom: 18px;
+      margin-bottom: 35px;
       display: flex;
       flex-direction: column;
       gap: 20px;
       .items_row {
          display: grid;
-         grid-template-columns: 1fr 35% 1fr auto;
+         grid-template-columns: 1fr auto 1fr 1fr 1fr auto;
          align-items: center;
          gap: 20px;
       }
@@ -177,23 +330,33 @@ const StyledAction = styled.form`
    .button_par {
       display: flex;
       justify-content: flex-end;
-      padding-top: 38px;
+      padding-top: 0px;
    }
-
-   .close_btn {
-      margin-left: auto;
-      width: 25px;
-      min-width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      border: 1px solid ${(props) => props.theme.sectionBorderColor};
+   .action_buttons {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: ${(props) => props.theme.lightTextColor};
-      &:hover {
-         background-color: ${(props) => props.theme.lightMainColor};
+      gap: 10px;
+      .close_btn {
+         width: 28px;
+         min-width: 28px;
+         height: 28px;
+         border-radius: 50%;
+         padding: 0;
       }
    }
+   .first {
+      margin-top: 24px;
+   }
 `
+
+// {
+//    birth_date: ['eq']
+//    birth_date: {
+//       eq: ['value_str'],
+//       neq: ['value_str']
+//    }
+
+//   condition:{
+//    eq: ['value_str'],
+//    neq: ['value_str']
+//   }
+// }
