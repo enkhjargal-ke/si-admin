@@ -158,7 +158,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
    }, [table.getVisibleLeafColumns(), isInitial])
 
    return (
-      <Container hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
+      <TableContainer hidehead={props.hideHead?.toString()} isscroll={isScroll ? isScroll?.toString() : ``} editable={props.editable} hideth={hideTh ? hideTh?.toString() : ``}>
          <div className={`table_container ${props.asTable ? `asTable` : ``}`}>
             {!props.hideHead && (
                <div className={`header_parent ${props.headerReverse ? `header_parent_reverse` : ``}`}>
@@ -405,7 +405,7 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                </div>
             </div>
          )}
-      </Container>
+      </TableContainer>
    )
 }
 
@@ -413,7 +413,7 @@ export default TableComponent
 
 // const StyledColContent = styled.div``;
 
-const TableData = styled.td`
+export const TableData = styled.td`
    width: ${(props) => `${props.width}px` ?? `100%`};
    max-width: ${(props) => `${props.width}px` ?? `100%`};
    ${(props) => (props.action === 'true' ? `position:sticky; right:0; background-color:${props.theme.boxBackground}; ` : ``)}
@@ -450,7 +450,7 @@ const PopoverContentStyle = styled.div`
 
 const tdPadding = '14px'
 
-const Container = styled.div`
+export const TableContainer = styled.div`
    // padding-bottom: 20px;
    .footer_parent {
       padding: 10px 0px;
@@ -631,6 +631,9 @@ const Container = styled.div`
                gap: 15px;
                margin-block: 32px;
                padding: 28px 0px;
+               svg {
+                  opacity: 0.6;
+               }
                .text_empty {
                   color: ${(props) => props.theme.sectionBorderColor};
                   font-size: ${(props) => props.theme.fs3};
@@ -741,7 +744,7 @@ const StyledDebounceInput = styled(TextInput)`
    width: max-content;
 `
 
-const Actionstyle = styled.div`
+export const Actionstyle = styled.div`
    display: flex;
    align-items: center;
    justify-content: center;

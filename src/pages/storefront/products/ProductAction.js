@@ -393,7 +393,7 @@ const ProductAction = () => {
 
                <WrapperBox margin="30px 0px 0px 0px" padding="0px 0px 25px 0px" className="wrap_box">
                   <CardTitle className="title">Санал болгох бүтээгдэхүүн</CardTitle>
-                  <SelectProduct isRow padding="10px 30px 0px 30px" name="suggestedProducts" control={control} selfId={typeid} />
+                  <SelectProduct isRow padding="10px 30px 0px 30px" name="suggestedProducts" control={control} />
                </WrapperBox>
             </PermissionWrapper>
          )}

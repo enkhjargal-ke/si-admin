@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { qKey } from 'utils/config/queryKeys'
 import request from 'utils/request'
 import styled from 'styled-components'
-import { Table, ImageHolder } from 'components/custom'
+import { Table, ImageHolder, VirtualTable } from 'components/custom'
 import { useController } from 'react-hook-form'
 import { DebouncedInput } from 'components/custom/Table'
 import { IoMdAdd } from 'react-icons/io'
@@ -20,7 +20,7 @@ const SelectProduct = ({ control, name, padding, isRow }) => {
             url: `product/search`,
             mainUrl: window.urls.product,
             searchParams: {
-               size: 1000,
+               size: 10000,
                // search: search,
                sort: `createdAt:desc`,
             },
@@ -83,33 +83,29 @@ const SelectProduct = ({ control, name, padding, isRow }) => {
                Бүтээгдэхүүний жагсаалт <span>Нийт: {defualtList?.length}</span>
             </div>
             <DebouncedInput disabled={productLoad} onlyInp={false} value={search} onChange={(value) => setSearch?.(String(value))} width="100%" sizes="md" placeholder="Нэрээр хайх..." />
-            <div className="scrollable">
-               <Table
-                  loading={productLoad}
-                  columns={columnDef}
-                  data={productList
-                     ?.filter((item) => !field.value.includes(item.id))
-                     ?.filter((item) => {
-                        if (search?.length < 2) {
-                           return item
-                        }
-                        if (item.name?.toLowerCase()?.includes(search.toLowerCase())) {
-                           return item
-                        }
-                     })}
-                  // data={listProduct}
-                  hidePagination
-                  hideHead
-                  hideAction
-                  additionalBtn={(rowdata) => {
-                     return (
-                        <div onClick={() => addHandle(rowdata?.data, 'add')} className="action">
-                           <IoMdAdd />
-                        </div>
-                     )
-                  }}
-               />
-            </div>
+            <VirtualTable
+               loading={productLoad}
+               height={435}
+               columns={columnDef}
+               data={productList
+                  ?.filter((item) => !field.value.includes(item.id))
+                  ?.filter((item) => {
+                     if (search?.length < 2) {
+                        return item
+                     }
+                     if (item.name?.toLowerCase()?.includes(search.toLowerCase())) {
+                        return item
+                     }
+                  })}
+               additionalBtn={(rowdata) => {
+                  return (
+                     <div onClick={() => addHandle(rowdata?.data, 'add')} className="action">
+                        <IoMdAdd />
+                     </div>
+                  )
+               }}
+               hideAction
+            />
          </div>
       </StyledSelectProduct>
    )
@@ -137,8 +133,7 @@ const StyledSelectProduct = styled.div`
          color: ${(props) => props.theme.mainColor};
       }
       .scrollable {
-         height: 50vh;
-         max-height: 50vh;
+         height: 494px;
          overflow-y: auto;
       }
    }
