@@ -23,6 +23,7 @@ export { default as Steps } from "./Steps"
 export { default as Ranger } from "./Ranger"
 export { default as DatePicker } from "./DatePicker"
 export { default as Accordion } from "./Accordion"
+export { default as VirtualTable } from "./VirtualTable"
 // export { default as SelectWithController } from "./SelectWithController"
 
 

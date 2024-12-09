@@ -6,9 +6,10 @@ import { useForm, useFieldArray } from 'react-hook-form'
 import { GoTrash } from 'react-icons/go'
 import { IoSaveOutline } from 'react-icons/io5'
 import styled from 'styled-components'
-import { Button, TextInput, SelectInput, Checkbox } from 'components/custom' // SelectInput // Popover
+import { Button, TextInput, SelectInput, Checkbox, Dialog } from 'components/custom' // SelectInput // Popover
 import { actionTypes } from 'utils/config/enums'
 import { qKey } from 'utils/config/queryKeys'
+import SelectProduct from 'pages/storefront/products/component/SelectProduct'
 
 const initial = {
    title: '',
@@ -21,10 +22,11 @@ const initialCondition = {
    sub_type: '',
    operation: '',
    service: '',
-
    value_num: 0,
    value_str: '',
-   values:[]
+   values: [],
+
+   isOpen: false,
 }
 
 const services = {
@@ -61,7 +63,7 @@ const PageActions = ({ setSelect, selected }) => {
       handleSubmit,
       control,
       reset,
-      // watch,
+      watch,
       // formState: { isValid },
    } = useForm({ defaultValues: initial })
 
@@ -167,6 +169,7 @@ const PageActions = ({ setSelect, selected }) => {
                   // console.log(valueType, '------->valueType')
                   // console.log(conditionActions?.condition_inputs?.[item.sub_type]?.[item.operation], 'heheheh')
                   // console.log(item.operation, '------------>item.operation')
+
                   return (
                      <div key={item.id} className="items_row">
                         <SelectInput
@@ -238,9 +241,28 @@ const PageActions = ({ setSelect, selected }) => {
                            <div />
                         )}
 
+                        <Dialog
+                           key={item.id}
+                           width={1000}
+                           title="Бүтээгдэхүүн сонгох"
+                           open={item.isOpen}
+                           onCancel={() => update(index, { ...watch('condition')?.find((el) => el.isOpen), isOpen: false })}
+                        >
+                           <StyledProductList>
+                              <SelectProduct isRow name={`condition[${index}].values`} control={control} />
+                              <div className="btn_par">
+                                 <Button type="button" onClick={() => update(index, { ...watch('condition')?.find((el) => el.isOpen), isOpen: false })}>
+                                    Болсон
+                                 </Button>
+                              </div>
+                           </StyledProductList>
+                        </Dialog>
+
                         {item.operation && valueType ? (
                            valueType === 'value_arr' ? (
-                              <div>arrr</div>
+                              <Button disabled={!!item.segment_id} width="100%" onClick={() => update(index, { ...item, isOpen: true })} size="lg" variant="secondary">
+                                 Сонгосон: {item.values?.length}
+                              </Button>
                            ) : (
                               <TextInput
                                  disabled={!!item.segment_id}
@@ -306,6 +328,14 @@ const PageActions = ({ setSelect, selected }) => {
 }
 
 export default PageActions
+
+const StyledProductList = styled.div`
+   .btn_par {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+   }
+`
 
 const StyledAction = styled.form`
    .item_wrapper {
