@@ -1,15 +1,20 @@
 import { useQuery, useMutation } from '@tanstack/react-query'
 import request, { useReFetch } from 'utils/request'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import DeleteContent from 'components/DeleteContent'
 import { useForm, useFieldArray } from 'react-hook-form'
+import { useNavigate, useParams } from 'react-router-dom'
 import { GoTrash } from 'react-icons/go'
 import { IoSaveOutline } from 'react-icons/io5'
+import Header from 'components/layouts/Header'
 import styled from 'styled-components'
 import { Button, TextInput, SelectInput, Checkbox, Dialog } from 'components/custom' // SelectInput // Popover
 import { actionTypes } from 'utils/config/enums'
+import { CardTitle } from 'pages/storefront/dashboard'
 import { qKey } from 'utils/config/queryKeys'
 import SelectProduct from 'pages/storefront/products/component/SelectProduct'
+import { WrapperBox } from 'utils/elements/Styles'
+import SegmentUsers from './SegmentUsers'
 
 const initial = {
    title: '',
@@ -58,7 +63,11 @@ const services = {
 //    "end_date": "string"
 //  }
 
-const PageActions = ({ setSelect, selected }) => {
+const PageActions = (props) => {
+   const navigate = useNavigate()
+   const { typeid, storeid } = useParams()
+   const isCreate = typeid === 'create'
+   const [deleteAction, setDeleteAction] = useState(false)
    const {
       handleSubmit,
       control,
@@ -72,10 +81,17 @@ const PageActions = ({ setSelect, selected }) => {
       name: 'condition',
    })
 
+   const { data: singleSegment, isFetchedAfterMount } = useQuery({
+      enabled: !isCreate,
+      queryKey: [qKey.segment, typeid],
+      queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/single/${typeid}` }),
+   })
+
    const { data: conditionActions, isLoading: condLoading } = useQuery({
       queryKey: [`${qKey.segment}/conditionAction`],
       queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/condition/actions` }),
    })
+
    const { data: subTypeRef } = useQuery({ queryKey: [`${qKey.segment}/subtype`], queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/sub_type/ref` }) })
    const { data: opRef } = useQuery({ queryKey: [`${qKey.segment}/opref`], queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/op/ref` }) })
 
@@ -83,13 +99,22 @@ const PageActions = ({ setSelect, selected }) => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.userservice,
-            url: `segment${selected.data.id ? `/${selected.data.id}` : ``}`,
-            method: actionTypes[selected.type]?.method,
+            url: `segment${singleSegment?.id ? `/${singleSegment?.id}` : ``}`,
+            // method: actionTypes?.[selected?.type]?.method,
+            method: body?.method === 'delete' ? `delete` : isCreate ? `post` : `put`,
             body: body,
          }),
-      onSuccess: (resdata) => {
-         useReFetch(qKey.segment)
-         setSelect((prev) => ({ ...prev, type: 'edit', data: { ...resdata, _id: resdata?.id } }))
+      onSuccess: (resdata, variables) => {
+         if (variables?.method === 'delete') {
+            setDeleteAction(false)
+            navigate(-1)
+         }
+         if (isCreate) {
+            navigate(`/webspaces/${storeid}/mainsetting/segment/${resdata?.id}`)
+            return
+         }
+         // useReFetch(qKey.segment)
+         // setSelect((prev) => ({ ...prev, type: 'edit', data: { ...resdata, _id: resdata?.id } }))
       },
    })
 
@@ -97,7 +122,7 @@ const PageActions = ({ setSelect, selected }) => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.userservice,
-            url: `segment/${body.method === 'delete' ? `condition/${body?.data?._id}` : selected.data?.id}`,
+            url: `segment/${body.method === 'delete' ? `condition/${body?.data?._id}` : singleSegment?.id}`,
             method: body.method,
             body: body.data,
          }),
@@ -115,215 +140,230 @@ const PageActions = ({ setSelect, selected }) => {
    })
 
    useEffect(() => {
-      if (selected.type !== 'add') {
-         reset({ ...selected.data, condition: selected.data?.conditions?.map((item) => ({ ...item, _id: item.id })) })
-         if (selected?.data?.conditions?.length > 0) {
+      if (isFetchedAfterMount && !isCreate) {
+         reset({ ...singleSegment, condition: singleSegment?.conditions?.map((item) => ({ ...item, _id: item.id })) })
+         if (singleSegment?.conditions?.length > 0) {
             return
          }
          append(initialCondition)
       }
-   }, [selected.type])
+   }, [isFetchedAfterMount, typeid])
 
    const submitHandle = (data) => {
-      if (selected.type !== 'edit') {
+      if (isCreate) {
          mutate(data)
          return
       }
       let temp = data.condition?.slice(data.condition?.length - 1, data.condition?.length)?.[0]
       delete temp.id
-      // console.log(temp, '----------->temp')
       conditionMutate({ data: temp, index: data.condition?.length - 1, method: 'post' })
    }
 
-   // const conditionHandle = (data) => {
-   //    console.log(fields.pop(), '--------->fields.pop()')
-   //    // conditionMutate(data)
-   // }
-
-   if (selected.type === 'delete') {
-      return (
-         <DeleteContent
-            isLoading={isLoading}
-            handle={() => {
-               submitHandle(selected.data)
-               setSelect({ isOpen: false })
-            }}
-         />
-      )
-   }
-
-   // console.log(selected, 'conditionActions')
-   // console.log(watch(), 'hehehe')
-
    return (
-      <StyledAction onSubmit={handleSubmit(submitHandle)}>
-         <div className="row">
-            <TextInput disabled={selected.type !== 'add'} label="Сегментийн нэр" name="title" control={control} rules={{ required: 'Нэр ээ оруулна уу' }} placeholder="Нэр..." />
-            <TextInput disabled={selected.type !== 'add'} label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
-         </div>
+      <>
+         <Dialog title={'segment'} open={deleteAction} onCancel={() => setDeleteAction(false)}>
+            <DeleteContent
+               isLoading={isLoading}
+               handle={() => {
+                  mutate({ data: singleSegment, method: 'delete' })
+                  // navigate(-1)
+               }}
+            />
+         </Dialog>
 
-         {fields.length > 0 && (
-            <div className="item_wrapper">
-               {fields.map((item, index) => {
-                  const valueType = conditionActions?.condition_inputs?.[item.sub_type]?.[item.operation]
-                  // console.log(valueType, '------->valueType')
-                  // console.log(conditionActions?.condition_inputs?.[item.sub_type]?.[item.operation], 'heheheh')
-                  // console.log(item.operation, '------------>item.operation')
-
-                  return (
-                     <div key={item.id} className="items_row">
-                        <SelectInput
-                           isDisabled={!!item.segment_id}
-                           control={control}
-                           name={`condition[${index}].type`}
-                           isLoading={condLoading}
-                           options={Object.keys(conditionActions?.condition_types ?? {})?.map((item) => ({ value: item, label: item }))}
-                           onChange={(value) => {
-                              if (value?.value === 'demographic') {
-                                 update(index, { ...item, operation: '', sub_type: '', service: 'user-service' })
-                                 return
-                              }
-                              update(index, { ...item, operation: '', sub_type: '', service: '' })
-                           }}
-                           onlyInp
-                           label={index === 0 && 'Үндсэн нөхцөл'}
-                           rules={{ required: true }}
-                        />
-
-                        {item.type === 'customer' ? (
-                           <SelectInput
-                              isDisabled={!!item.segment_id}
-                              control={control}
-                              name={`condition[${index}].service`}
-                              width="200px"
-                              options={services.customer}
-                              onChange={() => update(index, { ...item, operation: '', sub_type: '' })}
-                              label={index === 0 && 'Төрөл'}
-                              rules={{ required: true }}
-                              onlyInp
-                           />
-                        ) : (
-                           <div />
-                        )}
-
-                        {item.service ? (
-                           <SelectInput
-                              isDisabled={!!item.segment_id}
-                              control={control}
-                              name={`condition[${index}].sub_type`}
-                              isLoading={condLoading}
-                              options={Object.keys(conditionActions?.condition_types?.[item.type] ?? {})?.map((item) => ({
-                                 value: item,
-                                 label: subTypeRef?.find((el) => el.key === item)?.name,
-                              }))}
-                              onChange={() => update(index, { ...item, operation: '' })}
-                              onlyInp
-                              label={index === 0 && 'Дэд нөхцөл'}
-                              rules={{ required: true }}
-                           />
-                        ) : (
-                           <div />
-                        )}
-
-                        {item.sub_type ? (
-                           <SelectInput
-                              isDisabled={!!item.segment_id}
-                              control={control}
-                              name={`condition[${index}].operation`}
-                              isLoading={condLoading}
-                              onlyInp
-                              options={conditionActions?.condition_types?.[item.type][item.sub_type]?.map((item) => ({ value: item, label: opRef?.find((el) => el.key === item)?.name }))}
-                              label={index === 0 && 'Нөхцөл'}
-                              onChange={() => update(index, valueType ? { ...item, [valueType]: '' } : item)}
-                              rules={{ required: true }}
-                           />
-                        ) : (
-                           <div />
-                        )}
-
-                        <Dialog
-                           key={item.id}
-                           width={1000}
-                           title="Бүтээгдэхүүн сонгох"
-                           open={item.isOpen}
-                           onCancel={() => update(index, { ...watch('condition')?.find((el) => el.isOpen), isOpen: false })}
-                        >
-                           <StyledProductList>
-                              <SelectProduct isRow name={`condition[${index}].values`} control={control} />
-                              <div className="btn_par">
-                                 <Button type="button" onClick={() => update(index, { ...watch('condition')?.find((el) => el.isOpen), isOpen: false })}>
-                                    Болсон
-                                 </Button>
-                              </div>
-                           </StyledProductList>
-                        </Dialog>
-
-                        {item.operation && valueType ? (
-                           valueType === 'value_arr' ? (
-                              <Button disabled={!!item.segment_id} width="100%" onClick={() => update(index, { ...item, isOpen: true })} size="lg" variant="secondary">
-                                 Сонгосон: {item.values?.length}
-                              </Button>
-                           ) : (
-                              <TextInput
-                                 disabled={!!item.segment_id}
-                                 type={valueType === 'value_num' ? `number` : `text`}
-                                 control={control}
-                                 name={`condition[${index}].${valueType}`}
-                                 onlyInp
-                                 label={index === 0 && 'Утга'}
-                                 rules={{ required: true }}
-                              />
-                           )
-                        ) : (
-                           <div />
-                        )}
-
-                        <div className={`action_buttons ${index === 0 ? `first` : ``}`}>
-                           {item.segment_id ? <Checkbox checked /> : <Button loading={conditionLoading} variant="secondary" icon={<IoSaveOutline />} className="close_btn" type="submit" />}
-                           {/* <Popover content={<div>heheh</div>}> */}
-                           <Button
-                              disabled={!item.segment_id && fields.length === 1}
-                              loading={conditionLoading}
-                              variant="secondary"
-                              className="close_btn"
-                              onClick={() => (item.segment_id ? conditionMutate({ data: item, index: index, method: 'delete' }) : remove(index))}
-                              type="button"
-                              icon={<GoTrash />}
-                           />
-                           {/* </Popover> */}
-                        </div>
-                     </div>
+         <StyledAction onSubmit={handleSubmit(submitHandle)}>
+            {/* {!isCreate && ( */}
+            <Header
+               headAction={
+                  !isCreate && (
+                     <Button danger onClick={() => setDeleteAction(true)} type="button">
+                        Устгах
+                     </Button>
                   )
-               })}
-            </div>
-         )}
+               }
+               headerAsset={props?.headerAsset}
+               title="Сегмент"
+               btntext={isCreate && 'Хадгалах'}
+               htmlType={isCreate && 'submit'}
+            />
 
-         {selected.type !== 'add' && fields?.every((item) => !!item.segment_id) && (
-            <Button
-               // disabled={!watch('title')}
-               // onClick={() => (isValid ? conditionHandle() : null)}
-               onClick={() => append(initialCondition)}
-               variant="secondary"
-               loading={isLoading}
-               // width="100%"
-               // type={!isValid ? 'submit' : 'button'}
-               // type="submit"
-               type="button"
-               icon={actionTypes['add']?.icon}
-            >
-               {/* {isValid ? `Хадгалах` : `Нөхцөл нэмэх`} */}
-               Нөхцөл нэмэх
-            </Button>
-         )}
-
-         {selected.type === 'add' && (
-            <div className="button_par">
-               <Button loading={isLoading} type="submit" icon={actionTypes[selected.type]?.icon}>
-                  {actionTypes[selected.type]?.button_text}
-               </Button>
+            <div className="row">
+               <TextInput disabled={!isCreate} label="Сегментийн нэр" name="title" control={control} rules={{ required: 'Нэр ээ оруулна уу' }} placeholder="Нэр..." />
+               <TextInput disabled={!isCreate} label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
             </div>
-         )}
-      </StyledAction>
+
+            <WrapperBox padding="0px">
+               <CardTitle className="title">Нөхцөлүүд</CardTitle>
+               <div className="wrap">
+                  {fields.length > 0 && (
+                     <div className="item_wrapper">
+                        {fields.map((item, index) => {
+                           const valueType = conditionActions?.condition_inputs?.[item.sub_type]?.[item.operation]
+                           return (
+                              <div key={item.id} className="items_row">
+                                 <SelectInput
+                                    isDisabled={!!item.segment_id}
+                                    control={control}
+                                    name={`condition[${index}].type`}
+                                    isLoading={condLoading}
+                                    options={Object.keys(conditionActions?.condition_types ?? {})?.map((item) => ({ value: item, label: item }))}
+                                    onChange={(value) => {
+                                       if (value?.value === 'demographic') {
+                                          update(index, { ...item, operation: '', sub_type: '', service: 'user-service' })
+                                          return
+                                       }
+                                       update(index, { ...item, operation: '', sub_type: '', service: '' })
+                                    }}
+                                    onlyInp
+                                    label={index === 0 && 'Үндсэн нөхцөл'}
+                                    rules={{ required: true }}
+                                 />
+
+                                 {item.type === 'customer' ? (
+                                    <SelectInput
+                                       isDisabled={!!item.segment_id}
+                                       control={control}
+                                       name={`condition[${index}].service`}
+                                       width="200px"
+                                       options={services.customer}
+                                       onChange={() => update(index, { ...item, operation: '', sub_type: '' })}
+                                       label={index === 0 && 'Төрөл'}
+                                       rules={{ required: true }}
+                                       onlyInp
+                                    />
+                                 ) : (
+                                    <div />
+                                 )}
+
+                                 {item.service ? (
+                                    <SelectInput
+                                       isDisabled={!!item.segment_id}
+                                       control={control}
+                                       name={`condition[${index}].sub_type`}
+                                       isLoading={condLoading}
+                                       options={Object.keys(conditionActions?.condition_types?.[item.type] ?? {})?.map((item) => ({
+                                          value: item,
+                                          label: subTypeRef?.find((el) => el.key === item)?.name,
+                                       }))}
+                                       onChange={() => update(index, { ...item, operation: '' })}
+                                       onlyInp
+                                       label={index === 0 && 'Дэд нөхцөл'}
+                                       rules={{ required: true }}
+                                    />
+                                 ) : (
+                                    <div />
+                                 )}
+
+                                 {item.sub_type ? (
+                                    <SelectInput
+                                       isDisabled={!!item.segment_id}
+                                       control={control}
+                                       name={`condition[${index}].operation`}
+                                       isLoading={condLoading}
+                                       onlyInp
+                                       options={conditionActions?.condition_types?.[item.type][item.sub_type]?.map((item) => ({
+                                          value: item,
+                                          label: opRef?.find((el) => el.key === item)?.name,
+                                       }))}
+                                       label={index === 0 && 'Нөхцөл'}
+                                       onChange={() => update(index, valueType ? { ...item, [valueType]: '' } : item)}
+                                       rules={{ required: true }}
+                                    />
+                                 ) : (
+                                    <div />
+                                 )}
+
+                                 <Dialog
+                                    key={item.id}
+                                    width={1000}
+                                    title="Бүтээгдэхүүн сонгох"
+                                    open={item.isOpen}
+                                    onCancel={() => update(index, { ...watch('condition')?.find((el) => el.isOpen), isOpen: false })}
+                                 >
+                                    <StyledProductList>
+                                       <SelectProduct isRow name={`condition[${index}].values`} control={control} />
+                                       <div className="btn_par">
+                                          <Button type="button" onClick={() => update(index, { ...watch('condition')?.find((el) => el.isOpen), isOpen: false })}>
+                                             Болсон
+                                          </Button>
+                                       </div>
+                                    </StyledProductList>
+                                 </Dialog>
+
+                                 {item.operation && valueType ? (
+                                    valueType === 'value_arr' ? (
+                                       <Button disabled={!!item.segment_id} width="100%" onClick={() => update(index, { ...item, isOpen: true })} size="lg" variant="secondary">
+                                          Сонгосон: {item.values?.length}
+                                       </Button>
+                                    ) : (
+                                       <TextInput
+                                          disabled={!!item.segment_id}
+                                          type={valueType === 'value_num' ? `number` : `text`}
+                                          control={control}
+                                          name={`condition[${index}].${valueType}`}
+                                          onlyInp
+                                          label={index === 0 && 'Утга'}
+                                          rules={{ required: true }}
+                                       />
+                                    )
+                                 ) : (
+                                    <div />
+                                 )}
+
+                                 <div className={`action_buttons ${index === 0 ? `first` : ``}`}>
+                                    {item.segment_id ? (
+                                       <Checkbox checked />
+                                    ) : (
+                                       <Button loading={conditionLoading} variant="secondary" icon={<IoSaveOutline />} className="close_btn" type="submit" />
+                                    )}
+                                    {/* <Popover content={<div>heheh</div>}> */}
+                                    <Button
+                                       disabled={!item.segment_id && fields.length === 1}
+                                       loading={conditionLoading}
+                                       variant="secondary"
+                                       className="close_btn"
+                                       onClick={() => (item.segment_id ? conditionMutate({ data: item, index: index, method: 'delete' }) : remove(index))}
+                                       type="button"
+                                       icon={<GoTrash />}
+                                    />
+                                    {/* </Popover> */}
+                                 </div>
+                              </div>
+                           )
+                        })}
+                     </div>
+                  )}
+                  {!isCreate && fields?.every((item) => !!item.segment_id) && (
+                     <Button
+                        // disabled={!watch('title')}
+                        // onClick={() => (isValid ? conditionHandle() : null)}
+                        onClick={() => append(initialCondition)}
+                        variant="secondary"
+                        loading={isLoading}
+                        // width="100%"
+                        // type={!isValid ? 'submit' : 'button'}
+                        // type="submit"
+                        type="button"
+                        icon={actionTypes['add']?.icon}
+                     >
+                        {/* {isValid ? `Хадгалах` : `Нөхцөл нэмэх`} */}
+                        Нөхцөл нэмэх
+                     </Button>
+                  )}
+               </div>
+            </WrapperBox>
+
+            {!isCreate && <SegmentUsers segment_id={singleSegment?.id} segment_name={watch('title')} />}
+
+            {/* {!isCreate && (
+               <div className="button_par">
+                  <Button loading={isLoading} type="submit">
+                     Хадгалах
+                  </Button>
+               </div>
+            )} */}
+         </StyledAction>
+      </>
    )
 }
 
@@ -354,13 +394,8 @@ const StyledAction = styled.form`
       display: grid;
       grid-template-columns: 34% 1fr;
       gap: 35px;
-      border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
-      margin-bottom: 24px;
-   }
-   .button_par {
-      display: flex;
-      justify-content: flex-end;
-      padding-top: 0px;
+      // border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+      // margin-bottom: 24px;
    }
    .action_buttons {
       display: flex;
@@ -375,6 +410,9 @@ const StyledAction = styled.form`
    }
    .first {
       margin-top: 24px;
+   }
+   .wrap{
+      padding:0px 25px 25px 25px;
    }
 `
 
