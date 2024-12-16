@@ -155,7 +155,7 @@ const AppWrapperStyle = styled.div`
             }
             .content_body__main {
                padding: 0px ${(props) => (props.mainPadding ? props.theme.mainPadding : 15)}px;
-               max-width: ${(props) => (props.storeid && props.mainPadding ? `1248px` : `100%`)};
+               // max-width: ${(props) => (props.storeid && props.mainPadding ? `1248px` : `100%`)};
                min-width: 1048px;
                margin: 0 auto;
             }

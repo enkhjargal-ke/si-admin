@@ -40,7 +40,7 @@ const CodesAction = ({ config_id, setSelect, select }) => {
    const { handleSubmit, control } = useForm({ defaultValues: { code: '', count: 1 } })
 
    const { mutate, isLoading } = useMutation({
-      mutationFn: (body) => request({ mainUrl: window.urls.order, url: `admin/config/${body.method === 'delete' ? `removeCode` : `addCode`}`, method: 'post', body: body }),
+      mutationFn: (body) => request({ mainUrl: window.urls.order, url: `coupon-config/${body.method === 'delete' ? `removeCode` : `addCode`}`, method: 'post', body: body }),
       onSuccess: () => {
          setSelect({ isOpen: false })
          useReFetch(qKey.coupon_config, typeid)

@@ -61,7 +61,7 @@ const CouponAction = () => {
    const { data, isFetchedAfterMount, isRefetching } = useQuery({
       enabled: isUpdate,
       queryKey: [qKey.coupon_config, typeid],
-      queryFn: () => request({ mainUrl: window.urls.order, url: `admin/config/${typeid}` }),
+      queryFn: () => request({ mainUrl: window.urls.order, url: `coupon-config/${typeid}` }),
    })
 
    useEffect(() => {
@@ -81,7 +81,7 @@ const CouponAction = () => {
             mainUrl: window.urls.order,
             body: body,
             method: body?.method === 'delete' ? body?.method : isUpdate ? 'put' : 'post',
-            url: `admin/config${isUpdate ? (body?.method === 'delete' ? `/${typeid}` : `/config/${typeid}`) : ``}`,
+            url: `coupon-config${isUpdate ? (body?.method === 'delete' ? `/${typeid}` : `/config/${typeid}`) : ``}`,
          }),
       onSuccess: () => {
          navigate(-1)

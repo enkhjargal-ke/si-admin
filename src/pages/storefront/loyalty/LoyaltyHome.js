@@ -33,7 +33,7 @@ const LoyaltyHome = ({ props, earnData }) => {
          request({
             fullResponse: true,
             mainUrl: window.urls.order,
-            url: 'txn/wallet/list',
+            url: 'loyalty-txn/wallet/list',
             searchParams: { size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...convertSort(sort) }, //search: search,
          }),
       onSuccess: (resdata) => {

@@ -13,7 +13,7 @@ const index = (props) => {
 
    const { isLoading, data = [] } = useQuery({
       queryKey: ['coupons', { ...pagination, storeid: storeid }],
-      queryFn: () => request({ mainUrl: window.urls.order, url: `admin/config?page=${pagination.pageIndex + 1}&size=${pagination.pageSize}&web_id=${storeid}`, fullResponse: true }),
+      queryFn: () => request({ mainUrl: window.urls.order, url: `coupon-config?page=${pagination.pageIndex + 1}&size=${pagination.pageSize}&web_id=${storeid}`, fullResponse: true }),
       onSuccess: (result) => {
          setPagination({ pageIndex: result.meta.page - 1, pageSize: result.meta.size, total: result.meta.itemCount })
       },
