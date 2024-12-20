@@ -11,6 +11,7 @@ import Confirm from './Confirm'
 import { validPhoneNum } from 'utils/setErroToInput'
 // import { ButtonStyle } from 'utils/elements/Styles';
 import { TextInput, Button } from 'components/custom'
+import EnableTwoFactor from './EnableTwoFactor'
 
 export async function confirmHandle(handleSignIn, navigate, userInfo) {
    const { success, type } = await handleSignIn(userInfo?.username?.toString() ?? '', userInfo.password)
@@ -25,6 +26,7 @@ export async function confirmHandle(handleSignIn, navigate, userInfo) {
 const SigninPage = () => {
    const [openModal, setOpenModal] = useState(false)
    const [loading, setLoading] = useState(false)
+   const [requireConfirm, setRequireConfirm] = useState(false)
    const { handleSignIn } = useAuthHook()
    const navigate = useNavigate()
 
@@ -62,9 +64,16 @@ const SigninPage = () => {
             return
          }
 
+         if (type === 'CONFIRM_SIGN_IN_WITH_TOTP_CODE') {
+            setRequireConfirm(true)
+            return
+         }
+
          messageAlert(type, 'error')
       }
    }
+
+   
 
    return (
       <Container>
@@ -77,54 +86,58 @@ const SigninPage = () => {
          />
 
          <MiddleBody className="middle_body">
-            <div className="input_body">
-               <div className="logo">
-                  <Siro className="logo_img" />
-               </div>
-               <div className="title">
-                  <div className="text">Нэвтрэх</div>
-               </div>
-               <form onSubmit={handleSubmit(userHandle)}>
-                  <TextInput
-                     control={control}
-                     // tooltip="Бүртгэлтэй утасны дугаараар нэвтэрнэ"
-                     name="username"
-                     rules={{
-                        required: 'Нэвтрэх нэр',
-                        ...validPhoneNum,
-                     }}
-                     sizes="lg"
-                     type="number"
-                     // label="Нэврэх нэр"
-                     placeholder="Утасны дугаар"
-                  />
-
-                  <TextInput
-                     control={control}
-                     name="password"
-                     sizes="lg"
-                     rules={{
-                        required: 'Нууц үгээ оруулна уу',
-                     }}
-                     type="password"
-                     placeholder="Нууц үг"
-                  />
-                  <Text>
-                     <Link to="/changepassword">Нууц үг мартсан</Link>
-                  </Text>
-                  <Button sizes="lg" fullradius loading={loading} type="submit" width="100%">
-                     Нэвтрэх
-                  </Button>
-               </form>
-               <Addition className="addition">
-                  <div className="line_par">
-                     <div className="line_text">Эсвэл</div>
+            {requireConfirm ? (
+               <EnableTwoFactor isOnlyConfirm />
+            ) : (
+               <div className="input_body">
+                  <div className="logo">
+                     <Siro className="logo_img" />
                   </div>
-                  <Button sizes="lg" fullradius variant="default" onClick={() => navigate('/signup')} width="100%">
-                     Бүртгүүлэх
-                  </Button>
-               </Addition>
-            </div>
+                  <div className="title">
+                     <div className="text">Нэвтрэх</div>
+                  </div>
+                  <form onSubmit={handleSubmit(userHandle)}>
+                     <TextInput
+                        control={control}
+                        // tooltip="Бүртгэлтэй утасны дугаараар нэвтэрнэ"
+                        name="username"
+                        rules={{
+                           required: 'Нэвтрэх нэр',
+                           ...validPhoneNum,
+                        }}
+                        sizes="lg"
+                        type="number"
+                        // label="Нэврэх нэр"
+                        placeholder="Утасны дугаар"
+                     />
+
+                     <TextInput
+                        control={control}
+                        name="password"
+                        sizes="lg"
+                        rules={{
+                           required: 'Нууц үгээ оруулна уу',
+                        }}
+                        type="password"
+                        placeholder="Нууц үг"
+                     />
+                     <Text>
+                        <Link to="/changepassword">Нууц үг мартсан</Link>
+                     </Text>
+                     <Button sizes="lg" fullradius loading={loading} type="submit" width="100%">
+                        Нэвтрэх
+                     </Button>
+                  </form>
+                  <Addition className="addition">
+                     <div className="line_par">
+                        <div className="line_text">Эсвэл</div>
+                     </div>
+                     <Button sizes="lg" fullradius variant="default" onClick={() => navigate('/signup')} width="100%">
+                        Бүртгүүлэх
+                     </Button>
+                  </Addition>
+               </div>
+            )}
          </MiddleBody>
       </Container>
    )

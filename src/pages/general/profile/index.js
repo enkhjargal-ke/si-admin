@@ -1,32 +1,32 @@
-import { TextInput } from 'components/custom';
-import React, { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import styled from 'styled-components';
-import { useAuth } from 'utils/hooks/useZustand';
-import ThemeSettings from './ThemeSettings';
+import { TextInput } from 'components/custom'
+import React, { useEffect } from 'react'
+import { useParams } from 'react-router-dom'
+import styled from 'styled-components'
+import { useAuth } from 'utils/hooks/useZustand'
+import ThemeSettings from './ThemeSettings'
 // import { usePrompt } from 'miscs/useBlocker'
-import { validEmail, validPhoneNum } from 'utils/setErroToInput';
-import { useForm } from 'react-hook-form';
-import AuthInstructions from './CreateAuthInstructions';
-import Header from 'components/layouts/Header';
+import { validEmail, validPhoneNum } from 'utils/setErroToInput'
+import { useForm } from 'react-hook-form'
+import AuthInstructions from './CreateAuthInstructions'
+import Header from 'components/layouts/Header'
 
-const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' };
+const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 const ProfilePage = () => {
-   const { storeid } = useParams();
-   const { user } = useAuth();
+   const { storeid } = useParams()
+   const { user } = useAuth()
    const { handleSubmit, control, reset } = useForm({
       defaultValues: initial,
-   });
+   })
 
    useEffect(() => {
-      if (user) reset(user);
-      return;
-   }, [user]);
+      if (user) reset(user)
+      return
+   }, [user])
 
    const submitHandle = () => {
-      reset(user);
-   };
+      reset(user)
+   }
 
    // usePrompt(null, isDirty);
 
@@ -115,10 +115,10 @@ const ProfilePage = () => {
          <ThemeSettings />
          {user?.type === 'SUPER' && <AuthInstructions />}
       </Container>
-   );
-};
+   )
+}
 
-export default ProfilePage;
+export default ProfilePage
 
 const Container = styled.div`
    ${(props) => (props.padding ? `padding:0px 56px;` : `padding:0px 100px;`)}
@@ -159,4 +159,4 @@ const Container = styled.div`
          }
       }
    }
-`;
+`

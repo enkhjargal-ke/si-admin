@@ -5,7 +5,7 @@ import { useCookies } from 'react-cookie'
 import axios from 'axios'
 import { useAuth, setDate } from 'utils/hooks/useZustand'
 import messageAlert from 'utils/MessageAlert'
-import { getCurrentUser, signIn, signOut, fetchAuthSession } from 'aws-amplify/auth'
+import { getCurrentUser, signIn, signOut, fetchAuthSession, confirmSignIn } from 'aws-amplify/auth'
 import { CookieStorage } from 'aws-amplify/utils'
 import { cognitoUserPoolsTokenProvider } from 'aws-amplify/auth/cognito'
 
@@ -52,6 +52,7 @@ export const useAuthHook = () => {
       try {
          const { accessToken } = (await fetchAuthSession()).tokens ?? {}
          setAuth((prev) => ({ ...prev, isAuthenticated: true }))
+
          setCookie('jwt', accessToken.toString(), {
             path: '/',
             expires: setDate(365),
@@ -74,7 +75,6 @@ export const useAuthHook = () => {
    const handleSignIn = async (username, password) => {
       try {
          const { isSignedIn, nextStep } = await signIn({ username, password, options: { authFlowType: 'USER_PASSWORD_AUTH' } })
-
          if (isSignedIn) {
             currentSession()
             return { success: true }
@@ -84,6 +84,17 @@ export const useAuthHook = () => {
       } catch (error) {
          const confirm = JSON.parse(JSON.stringify(error)).name
          return { success: false, type: confirm }
+      }
+   }
+
+   const signInWithConfirm = async (totp) => {
+      try {
+         const output = await confirmSignIn({
+            challengeResponse: totp,
+         });
+         return output
+      } catch (error) {
+         return JSON.parse(JSON.stringify(error))?.name
       }
    }
 
@@ -98,7 +109,7 @@ export const useAuthHook = () => {
       }
    }
 
-   return { checkAuth, handleSignOut, handleSignIn }
+   return { checkAuth, handleSignOut, handleSignIn, signInWithConfirm, currentSession }
 }
 
 const InitialWrapper = ({ children }) => {

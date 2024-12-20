@@ -17,14 +17,13 @@ import { CheckPermission } from 'utils/hooks/useQueries'
 import { permissionKey } from 'components/PermissionWrapper'
 import { useOrderSocket } from 'utils/hooks/SocketHooks'
 
-const Wrapper = ({ withStore }) => { //data
+const Wrapper = ({ withStore }) => {
+   //data
    const { setWarnAssets } = useWarning()
    const { setOrder } = useOrderNotify()
    // const { isFrame } = useFrame();
    const { storeid, translateid } = useParams()
-
    useOrderSocket({ enabled: !withStore })
-
    const { menuOpen, setMainPadding, mainPadding } = useTheme()
    const [cookie, setCookie, removeCookie] = useCookies(['webid', 'defaultLang'])
    const { checkPlan, statusLoad, isError } = useCheckPlan({ id: storeid })
@@ -104,7 +103,7 @@ const Wrapper = ({ withStore }) => { //data
                {!storeid && <TopNav />}
                <div className="main_parent">
                   <Suspense fallback={<LoadWithSkeleton type="withlefttmenu" load={true} />}>
-                     {storeid && <LeftMenu  />} 
+                     {storeid && <LeftMenu />}
                      {/* menuData={data} */}
                      <div className={`main_sector`}>
                         <NotificiationContent />
