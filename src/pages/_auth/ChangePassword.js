@@ -60,8 +60,6 @@ const SendCode = ({ setCurrent }) => {
          // setConfirmModal(true) // end logic iin soli
       } catch (err) {
          SetErrorToInput(err.response?.data, setError)
-         // console.log(err)
-         // messageAlert(err?.response?.data.message, 'error');
       } finally {
          setLoading(false)
       }
@@ -197,7 +195,7 @@ const EnterNewPassword = ({ current }) => {
    )
 }
 
-const StyledOtp = styled.div`
+export const StyledOtp = styled.div`
    padding-bottom: 15px;
    .custom_otp {
       margin-bottom: 40px;
@@ -234,5 +232,12 @@ const StyledOtp = styled.div`
          padding-left: 5px;
          font-weight: ${(props) => props.theme.fontSemiBold};
       }
+   }
+   .error_message {
+      font-size: 13px;
+      color: #dc3c1e;
+      text-align: right;
+      padding-top: 5px;
+      height: 12px;
    }
 `
