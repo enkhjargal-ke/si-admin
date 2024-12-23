@@ -1,9 +1,9 @@
-import { TextInput } from 'components/custom'
+import { TextInput, Switch } from 'components/custom'
 import React, { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import styled from 'styled-components'
-import { useAuth } from 'utils/hooks/useZustand'
-import ThemeSettings from './ThemeSettings'
+import { useAuth, useTheme } from 'utils/hooks/useZustand'
+import TwoFactor from './TwoFactor'
 // import { usePrompt } from 'miscs/useBlocker'
 import { validEmail, validPhoneNum } from 'utils/setErroToInput'
 import { useForm } from 'react-hook-form'
@@ -14,6 +14,8 @@ const initial = { firstName: '', lastName: '', email: '', phoneNumber: '' }
 
 const ProfilePage = () => {
    const { storeid } = useParams()
+   const { darkMode, setDarkMode } = useTheme()
+
    const { user } = useAuth()
    const { handleSubmit, control, reset } = useForm({
       defaultValues: initial,
@@ -93,8 +95,10 @@ const ProfilePage = () => {
                            // onChange={el => handleChange("phoneNumber", el?.toString())}
                         />
                      </div>
+                     <Switch label="Шөнийн горим" checked={darkMode} onChange={(e) => setDarkMode({ darkMode: e })} />
                   </div>
                </div>
+
                {/* <div className='wrap'>
                         <h3>Нууц үг солих</h3>
                         <div className='inpt-wrap'>
@@ -112,7 +116,7 @@ const ProfilePage = () => {
             </div>
          </form>
 
-         <ThemeSettings />
+         <TwoFactor />
          {user?.type === 'SUPER' && <AuthInstructions />}
       </Container>
    )
