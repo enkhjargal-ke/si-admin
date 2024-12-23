@@ -22,9 +22,9 @@ const status = {
    },
 }
 
-const TagActive = ({ isActive, children, fullRadius, className, icon, danger }) => {
+const TagActive = ({ isActive, children, fullRadius, className, icon, danger, onClick }) => {
    return (
-      <StyledTag className={className} fullradius={fullRadius?.toString() ?? ''} stat={danger ? `danger` : isActive ? `active` : `inactive`}>
+      <StyledTag onClick={()=>onClick?.()} className={className} fullradius={fullRadius?.toString() ?? ''} stat={danger ? `danger` : isActive ? `active` : `inactive`}>
          {icon} {children}
       </StyledTag>
    )

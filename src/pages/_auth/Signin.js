@@ -73,8 +73,6 @@ const SigninPage = () => {
       }
    }
 
-   
-
    return (
       <Container>
          <Confirm
@@ -87,7 +85,9 @@ const SigninPage = () => {
 
          <MiddleBody className="middle_body">
             {requireConfirm ? (
-               <EnableTwoFactor isOnlyConfirm />
+               <div className="two_factor">
+                  <EnableTwoFactor isOnlyConfirm />
+               </div>
             ) : (
                <div className="input_body">
                   <div className="logo">

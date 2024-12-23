@@ -196,9 +196,9 @@ const EnterNewPassword = ({ current }) => {
 }
 
 export const StyledOtp = styled.div`
-   padding-bottom: 15px;
+   padding-top: 15px;
    .custom_otp {
-      margin-bottom: 40px;
+      margin-bottom: 30px;
       display: flex;
       width: 100%;
       .custom_inputs {

@@ -39,6 +39,7 @@ export const Container = styled.div`
     flex-direction:column;
     align-items:center;
     justify-content:center;
+    
     .middle_body{
         animation: ${animate} .4s ease;
         width:440px;
@@ -54,6 +55,10 @@ export const Container = styled.div`
            width:100%;
            padding:0px 15px;
            padding-top:4rem;
+        }
+        .two_factor{
+            width:100%;
+            padding:25px 0px;
         }
         .input_body{
             // width:400px;

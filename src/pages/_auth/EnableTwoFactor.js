@@ -6,12 +6,16 @@ import { QRCodeCanvas } from 'qrcode.react'
 import { useAuthHook } from 'contexts/InitialWrapper'
 import styled from 'styled-components'
 import { Button, Label } from 'components/custom'
+import { IoMdCheckmark } from 'react-icons/io'
 import OtpInput from 'react-otp-input'
 import { StyledOtp } from './ChangePassword'
+import messageAlert from 'utils/MessageAlert'
+import AppLinks from 'pages/general/profile/AppLinks'
 
 const EnableTwoFactor = ({ isOnlyConfirm, isActiveTFA, onFinish }) => {
    const [loading, setLoading] = useState(false)
    const { signInWithConfirm, currentSession } = useAuthHook()
+   const [isDownloaded, setIsDownloaded] = useState(false)
    const navigate = useNavigate()
    const {
       watch,
@@ -32,7 +36,11 @@ const EnableTwoFactor = ({ isOnlyConfirm, isActiveTFA, onFinish }) => {
       if (!isOnlyConfirm) {
          TOTP()
       }
-   }, [isOnlyConfirm])
+
+      if(isOnlyConfirm || isActiveTFA){
+         setIsDownloaded(true)
+      }
+   }, [isOnlyConfirm, isActiveTFA])
 
    const confirmSubmit = async (toptp) => {
       const output = await signInWithConfirm(toptp)
@@ -40,6 +48,8 @@ const EnableTwoFactor = ({ isOnlyConfirm, isActiveTFA, onFinish }) => {
       if (output?.isSignedIn) {
          try {
             await currentSession()
+
+            messageAlert('Давхар баталгаажуулалт амжилттай хийгдлээ')
             navigate('/')
          } catch (err) {
             setError('otpCode', { message: 'Та code - оо дахин шалгана уу' })
@@ -74,32 +84,51 @@ const EnableTwoFactor = ({ isOnlyConfirm, isActiveTFA, onFinish }) => {
    return (
       <STyledForm onSubmit={handleSubmit(handleVerifyMFA)}>
          {/* <h2>Баталгаажуулах код оруулах</h2> */}
+
          {!isOnlyConfirm && !isActiveTFA && QR && (
-            <div className="qr_section">
-               <h3>Энэхүү QR-кодыг Authenticator App дээрээ уншуулна уу</h3>
-               <QRCodeCanvas size={200} value={QR} />
-            </div>
+            <>
+               {!isDownloaded && (
+                  <div className="warn_section">
+                     <div className="warn">Та үүнийг идэвхжүүлэхээсээ өмнө баталгаажуулалт хийх Апп-аа утсан дээрээ татна уу.</div>
+                     <AppLinks />
+                     <Button type="button" onClick={() => setIsDownloaded(true)} sizes="lg" variant="secondary" fullradius width="100%">
+                        <IoMdCheckmark /> Апп-аа татсан
+                     </Button>
+                  </div>
+               )}
+
+               {isDownloaded && (
+                  <div className="qr_section">
+                     <h3>QR-кодыг баталгаажуулах Апп-дээрээ уншуулна уу</h3>
+                     <QRCodeCanvas size={300} value={QR} />
+                  </div>
+               )}
+            </>
          )}
 
          {/* <TextInput control={control} name="otpCode" rules={{ required: true }} placeholder="Enter MFA Code" /> */}
 
-         <StyledOtp>
-            <Label label="Баталгаажуулах код" />
-            <OtpInput
-               containerStyle="custom_otp"
-               inputStyle="custom_inputs"
-               value={watch('otpCode')}
-               shouldAutoFocus
-               onChange={(value) => setValue('otpCode', value)}
-               numInputs={6}
-               renderInput={(props) => <input {...props} style={{ ...props.style, width: '3em', height: '3em' }} />}
-            />
-            {errors?.otpCode && <span className="error_message">{errors?.otpCode?.message}</span>}
-         </StyledOtp>
+         {isDownloaded && (
+            <StyledOtp>
+               <Label label="Баталгаажуулах код оруулах" />
+               <OtpInput
+                  containerStyle="custom_otp"
+                  inputStyle="custom_inputs"
+                  value={watch('otpCode')}
+                  shouldAutoFocus
+                  onChange={(value) => setValue('otpCode', value)}
+                  numInputs={6}
+                  renderInput={(props) => <input {...props} style={{ ...props.style, width: '3em', height: '3em' }} />}
+               />
+               {errors?.otpCode && <span className="error_message">{errors?.otpCode?.message}</span>}
+            </StyledOtp>
+         )}
 
-         <Button onClick={() => handleVerifyMFA()} loading={loading} type="button">
-            {isOnlyConfirm ? `Баталгаажуулах` : isActiveTFA ? `Идэвхгүй болгох` : `Идэвхтэй болгох`}
-         </Button>
+         {isDownloaded && (
+            <Button width="100%" fullradius onClick={() => handleVerifyMFA()} loading={loading} type="button">
+               {isOnlyConfirm ? `Баталгаажуулах` : isActiveTFA ? `Идэвхгүй болгох` : `Идэвхтэй болгох`}
+            </Button>
+         )}
       </STyledForm>
    )
 }
@@ -112,10 +141,27 @@ const STyledForm = styled.form`
    // justify-content: center;
    gap: 12px;
    flex-direction: column;
-   padding: 25px;
+   padding: 0px 25px;
    .qr_section {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      margin-bottom:14px;
       h3 {
          margin-bottom: 14px;
+         line-height:20px;
+         color:${props=>props.theme.lightTextColor};
+      }
+   }
+   .warn_section {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      .warn {
+         font-size: 15px;
+         font-weight: 500;
+         line-height: 25px;
+         // color: #d69d0e;
       }
    }
 `
