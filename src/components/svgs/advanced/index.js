@@ -20,4 +20,5 @@ export { ReactComponent as LoyaltyRevard } from "./Loyalty_revard.svg"
 export { ReactComponent as LoyaltyHome } from "./Loyalty_Home.svg"
 
 export { ReactComponent as LoyaltyTranslate } from "./Loyalty_translate.svg"
+export { ReactComponent as MFA } from "./MFA.svg"
 // export { ReactComponent as AdditionInfo } from "./AdditionInfo.svg"

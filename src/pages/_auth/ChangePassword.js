@@ -197,8 +197,21 @@ const EnterNewPassword = ({ current }) => {
 
 export const StyledOtp = styled.div`
    padding-top: 15px;
+   .section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom:20px;
+      .action{
+         padding:20px;
+         .desc{
+            line-height:22px;
+            margin-top:40px;
+            font-weight: ${(props) => props.theme.fontSemiBold};
+         }
+      }
+   }
    .custom_otp {
-      margin-bottom: 30px;
+      margin-bottom: 8px;
       display: flex;
       width: 100%;
       .custom_inputs {

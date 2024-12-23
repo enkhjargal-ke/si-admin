@@ -12,6 +12,7 @@ import { validPhoneNum } from 'utils/setErroToInput'
 // import { ButtonStyle } from 'utils/elements/Styles';
 import { TextInput, Button } from 'components/custom'
 import EnableTwoFactor from './EnableTwoFactor'
+import { WrapperBox } from 'utils/elements/Styles'
 
 export async function confirmHandle(handleSignIn, navigate, userInfo) {
    const { success, type } = await handleSignIn(userInfo?.username?.toString() ?? '', userInfo.password)
@@ -83,12 +84,12 @@ const SigninPage = () => {
             userInfo={{ ...userInfo, phoneNumber: userInfo.username }}
          />
 
-         <MiddleBody className="middle_body">
-            {requireConfirm ? (
-               <div className="two_factor">
-                  <EnableTwoFactor isOnlyConfirm />
-               </div>
-            ) : (
+         {requireConfirm ? (
+            <WrapperBox padding="25px">
+               <EnableTwoFactor isOnlyConfirm />
+            </WrapperBox>
+         ) : (
+            <MiddleBody className="middle_body">
                <div className="input_body">
                   <div className="logo">
                      <Siro className="logo_img" />
@@ -137,8 +138,8 @@ const SigninPage = () => {
                      </Button>
                   </Addition>
                </div>
-            )}
-         </MiddleBody>
+            </MiddleBody>
+         )}
       </Container>
    )
 }

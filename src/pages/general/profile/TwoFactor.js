@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
-import { Button, Dialog } from 'components/custom'
+import { Button, Dialog, TagActive } from 'components/custom'
 import { fetchMFAPreference } from 'aws-amplify/auth'
 import EnableTwoFactor from 'pages/_auth/EnableTwoFactor'
 import { IoQrCodeOutline } from 'react-icons/io5'
@@ -22,7 +22,10 @@ const TwoFactor = () => {
    return (
       <>
          <Container>
-            <h2 className="title">Давхар баталгаажуулалт</h2>
+            <h2 className="title">
+               Давхар баталгаажуулалт
+               <TagActive fullRadius isActive={isActiveTFA}>{isActiveTFA?`Идэвхтэй`:`Идэвхгүй`}</TagActive>
+            </h2>
             <div className="row_item">
                <IoQrCodeOutline className="main_svg" />
                <div className="info_section">
@@ -37,13 +40,13 @@ const TwoFactor = () => {
                   }}
                   sizes="lg"
                   fullradius
-                  variant={isActiveTFA ? `default` : `secondary`}
+                  variant={isActiveTFA ? `primary` : `secondary`}
                >
                   {isActiveTFA ? `Унтраах` : `Идэвхжүүлэх`}
                </Button>
             </div>
          </Container>
-         <Dialog width={400} open={open} onCancel={() => setOpen(false)}>
+         <Dialog title="QR-кодыг Апп-дээрээ уншуулна уу" width={670} open={open} onCancel={() => setOpen(false)}>
             <EnableTwoFactor
                isActiveTFA={isActiveTFA}
                onFinish={() => {
@@ -93,5 +96,7 @@ const Container = styled.div`
       padding: 18px 30px;
       border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
       font-size: ${(props) => props.theme.fs4};
+      display:flex;
+      justify-content:space-between;
    }
 `
