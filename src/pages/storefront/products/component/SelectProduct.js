@@ -13,6 +13,7 @@ import { CommaPrice } from 'utils/CellRenders'
 const SelectProduct = ({ control, name, padding, isRow }) => {
    const [search, setSearch] = useState('')
    const { field } = useController({ control: control, name: name ?? 'productIds', defaultValue: [] })
+   
    const { data: products, isLoading: productLoad } = useQuery({
       queryKey: [`${qKey.product}/search`],
       queryFn: () =>
@@ -52,6 +53,8 @@ const SelectProduct = ({ control, name, padding, isRow }) => {
             }) ?? []
       )
    }, [field.value, search, productLoad])
+
+   // console.log(products, "------------------->products")
 
    return (
       <StyledSelectProduct isRow={isRow} padding={padding ?? `0px`}>

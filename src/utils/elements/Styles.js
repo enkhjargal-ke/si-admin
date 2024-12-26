@@ -106,6 +106,16 @@ const contentShow = keyframes`
     100% { opacity: 1; transform: translateY(0%); }
 `;
 
+export const CardTitle = styled.div`
+   padding: 10px 25px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   font-size: ${(props) => props.theme.fs3};
+   font-weight: ${(props) => props.theme.fontBold};
+   border-bottom: 1px solid ${(props) => props.theme.sectionBorderColor};
+`
+
 export const WrapperBox = styled.div`
    padding: 5px 25px;
    padding-bottom:20px;

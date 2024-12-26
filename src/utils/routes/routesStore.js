@@ -88,8 +88,8 @@ const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Д�
 const SegmentHome = React.lazy(() => import('pages/storefront/storeuser/segment'))
 const SegmentAction = React.lazy(() => import('pages/storefront/storeuser/segment/Action'))
 
-// const Membership = React.lazy(() => import('pages/storefront/membership'))
-// const MembershipAction = React.lazy(() => import('pages/storefront/membership/Action'))
+const Membership = React.lazy(() => import('pages/storefront/membership'))
+const MembershipAction = React.lazy(() => import('pages/storefront/membership/Action'))
 
 const mainRoutes = [
    {
@@ -112,8 +112,8 @@ const mainRoutes = [
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
          { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
          { name: 'Хэрэглэгчийн сегмент', path: 'segment', Component: SegmentHome },
-         // { name: 'Гишүүнчлэл', path: 'membership', Component: Membership },
-         // { name: '#', path: 'membership/:typeid', Component: MembershipAction },
+         { name: 'Гишүүнчлэл', path: 'membership', Component: Membership },
+         { name: '#', path: 'membership/:typeid', Component: MembershipAction },
          { name: '#', path: 'segment/:typeid', Component: SegmentAction },
          { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
          { name: 'Купон', path: 'coupon', Component: Coupon },

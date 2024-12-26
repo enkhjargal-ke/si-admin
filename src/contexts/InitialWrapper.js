@@ -52,7 +52,6 @@ export const useAuthHook = () => {
       try {
          const { accessToken } = (await fetchAuthSession()).tokens ?? {}
          setAuth((prev) => ({ ...prev, isAuthenticated: true }))
-
          setCookie('jwt', accessToken.toString(), {
             path: '/',
             expires: setDate(365),
@@ -74,7 +73,8 @@ export const useAuthHook = () => {
 
    const handleSignIn = async (username, password) => {
       try {
-         const { isSignedIn, nextStep } = await signIn({ username, password, options: { authFlowType: 'USER_PASSWORD_AUTH' } })
+         const { isSignedIn, nextStep,  } = await signIn({ username, password, options: { authFlowType: 'USER_PASSWORD_AUTH' } })
+
          if (isSignedIn) {
             currentSession()
             return { success: true }
@@ -91,7 +91,7 @@ export const useAuthHook = () => {
       try {
          const output = await confirmSignIn({
             challengeResponse: totp,
-         });
+         })
          return output
       } catch (error) {
          return JSON.parse(JSON.stringify(error))?.name
