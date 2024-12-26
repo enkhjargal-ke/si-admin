@@ -161,7 +161,7 @@ const PageActions = (props) => {
 
    return (
       <>
-         <Dialog title={'segment'} open={deleteAction} onCancel={() => setDeleteAction(false)}>
+         <Dialog open={deleteAction} onCancel={() => setDeleteAction(false)}>
             <DeleteContent
                isLoading={isLoading}
                handle={() => {
@@ -411,8 +411,8 @@ const StyledAction = styled.form`
    .first {
       margin-top: 24px;
    }
-   .wrap{
-      padding:0px 25px 25px 25px;
+   .wrap {
+      padding: 0px 25px 25px 25px;
    }
 `
 

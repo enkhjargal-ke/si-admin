@@ -59,7 +59,7 @@ export const qKey = Object.freeze({
 
    coupon_config:'coupon/config',
    segment:'segment',
-   membership:'membership/list',
+   membership:'membership',
 });
 
 

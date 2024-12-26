@@ -102,6 +102,7 @@ const StyledVariants = styled.div`
       }
    }
 `;
+
 const StyledImage = styled.div`
    display: grid;
    place-items: center;

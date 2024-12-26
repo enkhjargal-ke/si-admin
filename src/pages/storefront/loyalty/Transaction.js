@@ -66,7 +66,7 @@ const Transaction = ({ select }) => {
          request({
             fullResponse: true,
             mainUrl: window.urls.order,
-            url: `txn/list/${current}`,
+            url: `loyalty-txn/list/${current}`,
             searchParams: { ...user_id, size: pagination?.pageSize, page: pagination?.pageIndex + 1, ...convertSort(sort) },
          }),
       onSuccess: (resdata) => {

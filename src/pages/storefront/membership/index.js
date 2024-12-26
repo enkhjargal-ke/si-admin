@@ -4,17 +4,15 @@ import { useNavigate } from 'react-router-dom'
 import request from 'utils/request'
 import { useQuery } from '@tanstack/react-query'
 import { qKey } from 'utils/config/queryKeys'
-import { Table } from 'components/custom'
+import styled from 'styled-components'
+import { Table, ImageHolder } from 'components/custom'
 
 const Membership = (props) => {
    const navigate = useNavigate()
-   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.membership], queryFn: () => request({ mainUrl: window.urls.userservice, url: qKey.membership }) })
+   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.membership], queryFn: () => request({ mainUrl: window.urls.userservice, url: `${qKey.membership}/list` }) })
 
    const handle = (_, type, data) => {
-      if (type === 'add') {
-         navigate('create')
-         return
-      }
+      if (type === 'add') return navigate('create')
       navigate(data?.id)
    }
 
@@ -44,5 +42,25 @@ const columnDef = [
    {
       header: 'Зураг',
       accessorKey: 'icon',
-   }
+      size: 50,
+      cell: ({ getValue }) => {
+         return (
+            <StyledImage>
+               <img src={getValue() ? getValue() : ImageHolder} alt="img" />
+            </StyledImage>
+         )
+      },
+   },
 ]
+
+const StyledImage = styled.div`
+   display: grid;
+   place-items: center;
+   img {
+      border-radius: 50px;
+      width: 40px;
+      height: 40px;
+      overflow: hidden;
+      object-fit: cover;
+   }
+`
