@@ -26,7 +26,6 @@ const SelectProduct = ({ control, name, padding, isRow }) => {
                sort: `createdAt:desc`,
             },
          }),
-      onSuccess: () => {},
    })
 
    const addHandle = (data, type) => {
@@ -53,8 +52,6 @@ const SelectProduct = ({ control, name, padding, isRow }) => {
             }) ?? []
       )
    }, [field.value, search, productLoad])
-
-   // console.log(products, "------------------->products")
 
    return (
       <StyledSelectProduct isRow={isRow} padding={padding ?? `0px`}>

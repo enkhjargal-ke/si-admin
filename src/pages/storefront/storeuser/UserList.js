@@ -58,7 +58,7 @@ const UserList = () => {
       <>
          <Table
             loading={isLoading}
-            columns={columnDef}
+            columns={columnDefCustomer}
             data={data?.users ?? []}
             // hideHead
             additionalBtn={({ data }) => {
@@ -125,7 +125,7 @@ const UserList = () => {
 
 export default UserList
 
-const columnDef = [
+export const columnDefCustomer = [
    {
       header: 'Нэр',
       accessorKey: 'firstName',

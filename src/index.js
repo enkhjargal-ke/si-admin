@@ -21,7 +21,7 @@ window.urls = {
    order: process.env.REACT_APP_URL_ORDER,
    payment: process.env.REACT_APP_URL_PAYMENT,
    notification: process.env.REACT_APP_URL_NOTIFICATION,
-   collector: process.env.REACT_APP_URL_COLLECTOR,
+   collector: process.env.REACT_APP_URL_COLLECTOR
 }
 
 export const queryClient = new QueryClient({

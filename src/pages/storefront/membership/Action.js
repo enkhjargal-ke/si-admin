@@ -11,22 +11,17 @@ import { qKey } from 'utils/config/queryKeys'
 import styled from 'styled-components'
 import MediaInp from 'pages/storefront/content/components/MediaInp'
 import messageAlert from 'utils/MessageAlert'
-import SelectProduct from '../products/component/SelectProduct'
+import SelectCustomer from './SelectCustomer'
+import SelectPerk from './SelectPerk'
 
 const initial = {
    name: '',
    description: '',
    level: 1,
    icon: '',
-   members:[]
+   members: [],
+   perks: [],
 }
-
-// {
-//   "name": "string",
-//   "description": "string",
-//   "level": 1,
-//   "icon": "string"
-// }
 
 const MembershipAction = (props) => {
    const navigate = useNavigate()
@@ -45,7 +40,7 @@ const MembershipAction = (props) => {
       isFetchedAfterMount,
       isFetching,
       refetch,
-      isRefetching
+      isRefetching,
    } = useQuery({
       enabled: !isCreate,
       queryKey: [qKey.membership, typeid],
@@ -57,7 +52,6 @@ const MembershipAction = (props) => {
          request({
             mainUrl: window.urls.userservice,
             url: `${qKey.membership}${singleMembership?.id ? `/${singleMembership?.id}` : ``}`,
-            // method: actionTypes?.[selected?.type]?.method,
             method: body?.method,
             body: body.data,
          }),
@@ -87,7 +81,7 @@ const MembershipAction = (props) => {
    }
 
    return (
-      <>
+      <StyledComponent>
          <Header
             headAction={
                !isCreate && (
@@ -105,13 +99,12 @@ const MembershipAction = (props) => {
                isLoading={isLoading}
                handle={() => {
                   mutate({ data: singleMembership, method: 'delete' })
-                  // navigate(-1)
                }}
             />
          </Dialog>
 
          <StyledForm onSubmit={handleSubmit(submitHandle)}>
-            <WrapperBox padding="0px">
+            <WrapperBox padding="0px" margin="0 0 25px 0">
                <CardTitle className="title">
                   <span>Гишүүнчлэлийн мэдээлэл</span>
                   <Button loading={isLoading} fullradius disabled={!isDirty} type="submit">
@@ -148,22 +141,31 @@ const MembershipAction = (props) => {
                   />
                </div>
             </WrapperBox>
-
-            <SelectProduct control={control} name="members" isRow />
          </StyledForm>
-      </>
+         {!isCreate && (
+            <WrapperBox padding="20px 25px 0px 25px" margin="0 0 25px 0">
+               <SelectCustomer refetch={refetch} typeid={typeid} control={control} name="members" isRow />
+            </WrapperBox>
+         )}
+
+         {!isCreate && <SelectPerk typeid={typeid} />}
+      </StyledComponent>
    )
 }
 
 export default MembershipAction
 
-const StyledForm = styled.form`
+const StyledComponent = styled.div`
+   padding-bottom: 50px;
    .title {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
    }
+`
+
+const StyledForm = styled.form`
    .wrapper {
       display: grid;
       grid-template-columns: 1fr 20%;
