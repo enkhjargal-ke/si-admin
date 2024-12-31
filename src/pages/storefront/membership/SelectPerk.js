@@ -5,6 +5,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import { IoMdAdd } from 'react-icons/io'
 import moment from 'moment'
+import DeleteContent from 'components/DeleteContent'
 
 const perkList = [
    { type_field: 'order', label: 'Бүтээгдэхүүн худалдан авахад' },
@@ -24,7 +25,7 @@ function PerkAction({ typeid }) {
       queryKey: [`membership/perks/list`],
       queryFn: () =>
          request({
-            url: `membership/perks/list?`,
+            url: `membership/perks/list`,
             mainUrl: window.urls.userservice,
             searchParams: {
                size: 10000,
@@ -65,10 +66,10 @@ const SelectPerk = ({ typeid, refetch, setSelect, selected }) => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.userservice,
-            url: `membership/perk`,
-            // url: `membership/member${body?.method === 'delete' ? `/${body?.id}` : ``}`,
+            // url: `membership/perk`,
+            url: `membership/perk${body?.method !== 'post' ? `/${values?.id}` : ``}`,
             // method: body.method,
-            method: 'post',
+            method: body.method,
             body: body?.data,
          }),
       onSuccess: () => {
@@ -78,7 +79,11 @@ const SelectPerk = ({ typeid, refetch, setSelect, selected }) => {
    })
 
    const finalSubmit = () => {
-      mutate({ data: { ms_tier_id: typeid, ...values } })
+      if (selected?.type === 'add') {
+         mutate({ method: 'post', data: { ms_tier_id: typeid, ...values } })
+         return
+      }
+      mutate({ method: 'put', data: { ms_tier_id: typeid, ...values } })
    }
 
    useEffect(() => {
@@ -86,6 +91,18 @@ const SelectPerk = ({ typeid, refetch, setSelect, selected }) => {
          setValues(selected.data)
       }
    }, [])
+
+   if (selected.type === 'delete') {
+      return (
+         <DeleteContent
+            isLoading={isLoading}
+            handle={() => {
+               mutate({ method: 'delete' })
+               // navigate(-1)
+            }}
+         />
+      )
+   }
 
    return (
       <StyledContainer>
