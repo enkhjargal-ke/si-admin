@@ -106,6 +106,7 @@ const mainRoutes = [
       name: 'Веб сайт',
       path: 'mainsetting',
       icon: Dashboard, // webbuilder
+      // chainHead: true,
       subMenu: [
          { name: 'Веб сайт', path: '', Component: WebMainAction },
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },

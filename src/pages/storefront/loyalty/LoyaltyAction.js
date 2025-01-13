@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Header from 'components/layouts/Header'
 import { WrapperBox } from 'utils/elements/Styles'
 import { Button, TagActive, Table, Dialog, Tabs } from 'components/custom'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { Settings } from 'components/svgs/menu' // Monitoring
 import styled from 'styled-components'
 import ActionCards from './ActionCards'
@@ -14,6 +14,7 @@ import Transaction, { convertSort, items } from './Transaction'
 import { initialAction } from 'utils/config/enums'
 import { RiUser3Line } from 'react-icons/ri'
 import UserSelect from './UserSelect'
+import RouteHeader from 'components/RouteHeader'
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 
@@ -21,9 +22,10 @@ const initialSort = { id: 'created_at', desc: true }
 
 const tabItems = [{ key: 'users', label: 'Хэрэглэгчид' }, ...items]
 
-const LoyaltyAction = () => {
+const LoyaltyAction = (props) => {
    //earnData
-   const { typeid } = useParams()
+   const navigate = useNavigate()
+   const { typeid, storeid } = useParams()
    const [isOpen, setIsOpen] = useState(false)
    const [select, setSelect] = useState(initialAction)
    const [selectUsers, setSelectUsers] = useState(initialAction)
@@ -61,10 +63,22 @@ const LoyaltyAction = () => {
 
    return (
       <>
+         <StyledRoute>
+            <RouteHeader
+               className="custom_header"
+               height="auto"
+               data={[
+                  { title: props?.headerAsset?.name, onClick: () => navigate(`/webspaces/${storeid}/mainsetting`) },
+                  { title: 'Лояалти жагсаалт', onClick: () => navigate(`/webspaces/${storeid}/mainsetting/loyalty`) },
+                  {
+                     title: 'Лояалти хөтөлбөр',
+                     isActive: true,
+                  },
+               ]}
+            />
+         </StyledRoute>
          <Header
-            // headerAsset={props?.headerAsset}
-            // title={props.name}
-            title={'Лояалтийн хөтөлбөр'}
+            title="Лояалтийн хөтөлбөр"
             headAction={
                <>
                   <Button onClick={() => setSelectUsers({ isOpen: true })} icon={<RiUser3Line />} fullradius variant="secondary">
@@ -182,6 +196,12 @@ const columnDef = [
       accessorKey: 'on_hold',
    },
 ]
+
+const StyledRoute = styled.div`
+   .custom_header {
+      padding: 14px 0px 6px 0px;
+   }
+`
 
 const StyledCard = styled.div`
    .row {
