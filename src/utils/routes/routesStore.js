@@ -78,10 +78,10 @@ const TripCategoryAction = React.lazy(() => import('pages/storefront/trip/Catego
 const TripOrder = React.lazy(() => import('pages/storefront/trip/Order'))
 const TripOrderAction = React.lazy(() => import('pages/storefront/trip/Order/Action'))
 const Loyalty = React.lazy(() => import('pages/storefront/loyalty'))
+const LoyaltyAction = React.lazy(() => import('pages/storefront/loyalty/LoyaltyAction'))
 
 const Coupon = React.lazy(() => import('pages/storefront/coupon'))
 const CouponAction = React.lazy(() => import('pages/storefront/coupon/couponAction'))
-// const LoyaltyAction = React.lazy(() => import('pages/storefront/loyalty/LoyaltyAction'))
 
 const group = { admin: 'Админ', website: 'Вебсайт', storefront: 'Дэлгүүр', notification: 'Мэдэгдэл' }
 
@@ -116,9 +116,9 @@ const mainRoutes = [
          { name: '#', path: 'membership/:typeid', Component: MembershipAction },
          { name: '#', path: 'segment/:typeid', Component: SegmentAction },
          { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
+         { name: '#', path: 'loyalty/:typeid', Component: LoyaltyAction },
          { name: 'Купон', path: 'coupon', Component: Coupon },
          { name: '#', path: 'coupon/:typeid', Component: CouponAction },
-         // { name: '#', path: 'loyalty/:loyalty', Component: LoyaltyAction },
          // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
       ],
    },

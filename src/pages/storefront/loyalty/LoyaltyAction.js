@@ -1,11 +1,8 @@
 import React, { useState } from 'react'
 import Header from 'components/layouts/Header'
-// import { BsArrowRight } from 'react-icons/bs'
-// import { WrapperBox } from 'utils/elements/Styles'
-// import { useNavigate } from 'react-router-dom'
-// import MainConfig from './MainConfig'
 import { WrapperBox } from 'utils/elements/Styles'
-import { Button, TagActive, Table, Dialog } from 'components/custom'
+import { Button, TagActive, Table, Dialog, Tabs } from 'components/custom'
+import { useParams } from 'react-router-dom'
 import { Settings } from 'components/svgs/menu' // Monitoring
 import styled from 'styled-components'
 import ActionCards from './ActionCards'
@@ -13,19 +10,36 @@ import MainConfigAction, { getRefConfig, rewardType } from './MainConfigAction'
 import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import { CgDetailsMore } from 'react-icons/cg'
-import Transaction, { convertSort } from './Transaction'
+import Transaction, { convertSort, items } from './Transaction'
 import { initialAction } from 'utils/config/enums'
+import { RiUser3Line } from 'react-icons/ri'
+import UserSelect from './UserSelect'
 
 const defaultpag = { pageSize: 10, pageIndex: 0 }
 
 const initialSort = { id: 'created_at', desc: true }
 
-const LoyaltyHome = ({ props, earnData }) => {
+const tabItems = [{ key: 'users', label: 'Хэрэглэгчид' }, ...items]
+
+const LoyaltyAction = () => {
+   //earnData
+   const { typeid } = useParams()
    const [isOpen, setIsOpen] = useState(false)
    const [select, setSelect] = useState(initialAction)
+   const [selectUsers, setSelectUsers] = useState(initialAction)
    const [sort, setSort] = useState([initialSort])
    const [pagination, setPagination] = useState(defaultpag)
+   const [currentTab, setCurrentTab] = useState('users')
    // const [search, setSearch] = useState('gang')
+
+   const { data: earnData } = useQuery({
+      queryKey: ['loyalty-config/earn/id', typeid],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.order,
+            url: `loyalty-config/earn/id/${typeid}`,
+         }),
+   })
 
    const { data: userList, isLoading } = useQuery({
       queryKey: ['wallet/list', { ...pagination, ...sort }], //, search: search
@@ -48,16 +62,32 @@ const LoyaltyHome = ({ props, earnData }) => {
    return (
       <>
          <Header
-            headerAsset={props?.headerAsset}
-            title={props.name}
+            // headerAsset={props?.headerAsset}
+            // title={props.name}
+            title={'Лояалтийн хөтөлбөр'}
             headAction={
-               <Button onClick={() => setIsOpen(true)} icon={<Settings />} sizes="lg" fullradius variant="secondary">
-                  Хөтөлбөрийн удирдлага
-               </Button>
+               <>
+                  <Button onClick={() => setSelectUsers({ isOpen: true })} icon={<RiUser3Line />} fullradius variant="secondary">
+                     Хэрэглэгч оруулах
+                  </Button>
+                  <Button onClick={() => setIsOpen(true)} icon={<Settings />} fullradius>
+                     Хөтөлбөрийн удирдлага
+                  </Button>
+               </>
             }
          />
 
-         <Dialog padding="10px 25px 25px 25px" width={900} title="Онооны гүйлгээний түүх" open={select.isOpen} onCancel={() => setSelect({ isOpen: false })}>
+         <Dialog padding="10px 25px 25px 25px" width={800} title="Хэрэглэгч сонгох" open={selectUsers.isOpen} onCancel={() => setSelectUsers({ isOpen: false })}>
+            <UserSelect select={selectUsers} />
+         </Dialog>
+
+         <Dialog
+            padding="10px 25px 25px 25px"
+            width={900}
+            title={select?.data?.user?.email + ' - ' + 'Онооны гүйлгээний түүх'}
+            open={select.isOpen}
+            onCancel={() => setSelect({ isOpen: false })}
+         >
             <Transaction select={select} />
          </Dialog>
 
@@ -76,61 +106,63 @@ const LoyaltyHome = ({ props, earnData }) => {
                <div className="row">
                   <div className="items">
                      <div className="field">Дүрэмний төрөл</div>
-                     <div className="value">{data?.find((item) => item.condition_type === earnData.condition_type)?.label}</div>
+                     <div className="value">{data?.find((item) => item.condition_type === earnData?.condition_type)?.label}</div>
                   </div>
                   <div className="items">
                      <div className="field">Онооны төрөл</div>
-                     <div className="value">{rewardType?.find((item) => item.value === earnData.reward_type)?.label}</div>
+                     <div className="value">{rewardType?.find((item) => item.value === earnData?.reward_type)?.label}</div>
                   </div>
                   <div className="items">
-                     <div className="field"> {earnData.reward_type === 'rate' ? `Бодох хувь` : `Авах оноо`} </div>
+                     <div className="field"> {earnData?.reward_type === 'rate' ? `Бодох хувь` : `Авах оноо`} </div>
                      <div className="value">
-                        {earnData.reward_amount} {earnData.reward_type === 'rate' ? `%` : ''}
+                        {earnData?.reward_amount} {earnData?.reward_type === 'rate' ? `%` : ''}
                      </div>
                   </div>
                   <div className="items">
                      <div className="field">Төлөв</div>
                      <div className="value">
-                        <TagActive isActive={earnData.is_active ? 'active' : ''}>{earnData.is_active ? `Асаалттай` : `Хаалттай`}</TagActive>
+                        <TagActive isActive={earnData?.is_active ? 'active' : ''}>{earnData?.is_active ? `Асаалттай` : `Хаалттай`}</TagActive>
                      </div>
                   </div>
                </div>
             </StyledCard>
          </WrapperBox>
 
-         <ActionCards earnData={earnData} />
-         <Table
-            additionalBtn={({ data }) => {
-               return (
-                  <div onClick={() => setSelect({ isOpen: true, data: data })} className="action">
-                     <CgDetailsMore />
-                  </div>
-               )
-            }}
-            action={(cond, type, data) => setSelect({ isOpen: cond, type: type, data: data })}
-            hideSearch
-            hideAction
-            loading={isLoading}
-            columns={columnDef}
-            data={userList?.data?.filter((item) => !!item?.user) ?? []}
-            isHideColumnAction
-            headAction={<h2>Хэрэглэгчид</h2>}
-            headerReverse
-            manualPagination
-            pagination={pagination}
-            setPagination={setPagination}
-            manualSorting
-            sort={sort}
-            setSort={setSort}
-            // searchValue={search}
-            // setSearch={setSearch}
-         />
-         {/* <MainConfig title={props.name} /> */}
+         {earnData && <ActionCards earnData={earnData} />}
+
+         <Tabs className="tab" items={tabItems} activeKey={currentTab} onChange={setCurrentTab} />
+         {currentTab === 'users' ? (
+            <Table
+               additionalBtn={({ data }) => {
+                  return (
+                     <div onClick={() => setSelect({ isOpen: true, data: data })} className="action">
+                        <CgDetailsMore />
+                     </div>
+                  )
+               }}
+               action={(cond, type, data) => setSelect({ isOpen: cond, type: type, data: data })}
+               hideHead
+               hideAction
+               loading={isLoading}
+               columns={columnDef}
+               data={userList?.data?.filter((item) => !!item?.user) ?? []}
+               manualPagination
+               pagination={pagination}
+               setPagination={setPagination}
+               manualSorting
+               sort={sort}
+               setSort={setSort}
+               // searchValue={search}
+               // setSearch={setSearch}
+            />
+         ) : (
+            <Transaction userList={userList?.data} transType={currentTab} />
+         )}
       </>
    )
 }
 
-export default LoyaltyHome
+export default LoyaltyAction
 
 const columnDef = [
    {

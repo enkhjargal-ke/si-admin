@@ -5,18 +5,21 @@ import { MdCheck } from 'react-icons/md'
 import { Button, Dialog } from 'components/custom'
 import { PiShootingStarThin } from 'react-icons/pi'
 import MainConfigAction from './MainConfigAction'
+import { useNavigate } from 'react-router-dom'
 
 const LoyaltyStarter = () => {
+   const navigate = useNavigate()
    const [isOpen, setIsOpen] = useState(false)
-
-   const onSuccessed = () => {
-      setIsOpen(false)
-   }
 
    return (
       <StyledStarter>
          <Dialog width={700} title="Лояалти хөтөлбөрийн тохиргоо" open={isOpen} onCancel={() => setIsOpen(false)}>
-            <MainConfigAction onSuccessed={onSuccessed} />
+            <MainConfigAction
+               onSuccessed={(resdata) => {
+                  setIsOpen(false)
+                  navigate(resdata?.id)
+               }}
+            />
          </Dialog>
          <div className="info_sector">
             <div className="title">Хэрэглэгчидээ лояалти хөтөлбөрөөр урамшуулах</div>

@@ -10,7 +10,7 @@ import { IoMdAdd } from 'react-icons/io'
 import { GoTrash } from 'react-icons/go'
 import { columnDefCustomer } from '../storeuser/UserList'
 
-const SelectCustomer = ({ control, name, padding, isRow, refetch, typeid }) => {
+const SelectCustomer = ({ control, name, padding, isRow, refetch, typeid, title }) => {
    const [search, setSearch] = useState('')
    const { field } = useController({ control: control, name: name ?? 'members', defaultValue: [] })
 
@@ -71,7 +71,7 @@ const SelectCustomer = ({ control, name, padding, isRow, refetch, typeid }) => {
       <StyledSelectCustomer isRow={isRow} padding={padding ?? `0px`}>
          <div className="column">
             <div className="label v2_label">
-               Сонгосон бүтээгдэхүүн <span>Сонгогдсон: {field.value?.length}</span>
+               Сонгосон {title ?? `бүтээгдэхүүн`} <span>Сонгогдсон: {field.value?.length}</span>
             </div>
             <VirtualTable
                loading={productLoad || membersLoading}
