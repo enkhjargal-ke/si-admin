@@ -20,7 +20,7 @@ const initial = {
    level: 1,
    icon: '',
    members: [],
-   perks: [],
+   perks: []
 }
 
 const MembershipAction = (props) => {
@@ -28,6 +28,7 @@ const MembershipAction = (props) => {
    const { typeid, storeid } = useParams()
    const isCreate = typeid === 'create'
    const [deleteAction, setDeleteAction] = useState(false)
+
    const {
       handleSubmit,
       control,
@@ -103,6 +104,8 @@ const MembershipAction = (props) => {
             />
          </Dialog>
 
+         
+
          <StyledForm onSubmit={handleSubmit(submitHandle)}>
             <WrapperBox padding="0px" margin="0 0 25px 0">
                <CardTitle className="title">
@@ -142,14 +145,14 @@ const MembershipAction = (props) => {
                </div>
             </WrapperBox>
          </StyledForm>
-         
-         {!isCreate && (
-            <WrapperBox padding="20px 25px 0px 25px" margin="0 0 25px 0">
-               <SelectCustomer refetch={refetch} typeid={typeid} control={control} name="members" isRow />
-            </WrapperBox>
-         )}
 
          {!isCreate && <SelectPerk typeid={typeid} />}
+        
+         {!isCreate && (
+            <WrapperBox padding="20px 25px 0px 25px" margin="25px 0 0 0">
+               <SelectCustomer title="хэрэглэгчид" refetch={refetch} typeid={typeid} control={control} name="members" isRow />
+            </WrapperBox>
+         )}
       </StyledComponent>
    )
 }

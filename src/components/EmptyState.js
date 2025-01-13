@@ -72,15 +72,6 @@ const StyledEmptySm = styled.div`
       opacity:0.7;
    }
    svg {
-      width: 50px;
-      ${(props) =>
-         props.theme.isDark
-            ? `path {
-         fill: rgba(255, 255, 255, 0.2) !important;
-      }
-      ellipse {
-         fill: rgba(255, 255, 255, 0.2) !important;
-      }`
-            : ``};
+     border-radius: 10px;
    }
 `;

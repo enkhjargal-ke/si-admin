@@ -180,7 +180,7 @@ const columnDef = [
       accessorKey: 'booking_value',
       cell: ({ getValue, row }) => (
          <span>
-            {getValue()} {getValue() ? (row.original.bookin_type === 'percent' ? '%' : '₮') : ``}
+            {getValue()} {getValue() ? (row.original.booking_type === 'percent' ? '%' : '₮') : ``}
          </span>
       ),
    },

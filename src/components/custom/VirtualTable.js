@@ -54,7 +54,7 @@ export default function VirtualTable({ data = [], columns = [], height = 600, lo
       onSortingChange: setSorting,
       getCoreRowModel: getCoreRowModel(),
       getSortedRowModel: getSortedRowModel(),
-      debugTable: true,
+      // debugTable: true,
    })
 
    const { rows } = table.getRowModel()
@@ -70,7 +70,23 @@ export default function VirtualTable({ data = [], columns = [], height = 600, lo
 
    return (
       <StyledTableContainer ref={parentRef} height={height}>
+         {/* <div className="header_parent">
+            {!props.hideSearch ? (
+               <>
+                  {props.additionalRight}
+                  <DebouncedInput
+                     value={props.setSearch ? props.searchValue : globalFilter ?? ''}
+                     onChange={(value) => (props.setSearch ? props.setSearch?.(String(value)) : setGlobalFilter(String(value)))}
+                     placeholder={props.searchPlaceHolder ?? 'Бүх талбараар хайх...'}
+                  />
+               </>
+            ) : (
+               props.additionalRight ?? <div />
+            )}
+         </div> */}
+
          {loading && <Loading load inside />}
+
          <TableContainer hidehead="true">
             <div className="table_container" style={{ height: `${virtualizer.getTotalSize()}px` }}>
                <table>

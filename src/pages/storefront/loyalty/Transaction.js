@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
 import request from 'utils/request'
@@ -22,7 +22,6 @@ const initialSort = { id: 'created_at', desc: true }
 //   PURCHASE = 'purchase',
 //   GIFT = 'gift',
 //   MANUAL = 'manual',
-
 //   EXPIRATION = 'expiration',
 //   CANCELLATION = 'cancellation',
 // }
@@ -52,7 +51,7 @@ export function convertSort(sortData) {
    return {}
 }
 
-const Transaction = ({ select }) => {
+const Transaction = ({ select, transType, userList }) => {
    const [current, setCurrent] = useState('income')
    const [sort, setSort] = useState([initialSort])
    const [pagination, setPagination] = useState(defaultpag)
@@ -76,43 +75,48 @@ const Transaction = ({ select }) => {
       },
    })
 
-   //  const { data: ExpenseData } = useQuery({ queryKey: ['list/expense'], queryFn: () => request({ fullResponse: true, mainUrl: window.urls.order, url: 'txn/list/expense' }) })
+   useEffect(() => {
+      if (transType) {
+         setCurrent(transType)
+      }
+   }, [transType])
 
-   // console.log(IncomeAndExpenseData, '------------>IncomeData')
-   // console.log(ExpenseData, '------------>ExpenseData')
 
    return (
-      <div>
-         <Tabs activeKey={current} items={items} onChange={(e) => setCurrent(e)} />
+      <>
+         {!transType && <Tabs activeKey={current} items={items} onChange={(e) => setCurrent(e)} />}
          <Table
             hideSearch
             hideAction
             loading={isLoading}
             columns={[
-               ...columnDef,
+               {
+                  header: 'Хэрэглэгч',
+                  accessorKey: 'user_id',
+                  cell: ({ getValue }) => {
+                     return <span>{transType ? userList?.find((item) => item.user_id === getValue())?.user?.email : select.data?.user?.email}</span>
+                  },
+               },
+               ...columnDefTrans,
                {
                   header: 'Ямар шугамаар?',
                   accessorKey: 'action_type',
                   cell: ({ getValue }) => {
-                     return <TagActive>{current === 'income' ? IncomeType?.[getValue()] : ExpenseType?.[getValue()]}</TagActive> 
+                     return <TagActive>{current === 'income' ? IncomeType?.[getValue()] : ExpenseType?.[getValue()]}</TagActive>
                   },
                },
             ]}
             data={IncomeAndExpenseData?.data ?? []}
             isHideColumnAction
             hideHead
-            // headAction={<h2>Хэрэглэгчид</h2>}
-            // headerReverse
             manualPagination
             pagination={pagination}
             setPagination={setPagination}
             manualSorting
             sort={sort}
             setSort={setSort}
-            // searchValue={search}
-            // setSearch={setSearch}
          />
-      </div>
+      </>
    )
 }
 
@@ -131,7 +135,7 @@ export const items = [
    },
 ]
 
-const columnDef = [
+const columnDefTrans = [
    //going to write different componnet by type on next Modnay ( Income - Expense )
    // {
    //    header: 'Төрөл',

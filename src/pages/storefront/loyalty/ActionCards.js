@@ -18,8 +18,9 @@ const ActionCards = ({ earnData }) => {
    // const [selectLang, setSelectLang] = useState(initialAction)
 
    const { data, isFetchedAfterMount, isLoading } = useQuery({
-      queryKey: [qKey.redeem_config],
-      queryFn: () => request({ mainUrl: window.urls.order, fullResponse: true, url: `loyalty-config/redeem/tier/${earnData.tier_id}` }),
+      enabled:!!earnData.tier_id,
+      queryKey: [qKey.redeem_config, earnData?.tier_id],
+      queryFn: () => request({ mainUrl: window.urls.order, fullResponse: true, url: `loyalty-config/redeem/tier/${earnData?.tier_id}` }),
    })
 
    const { data: ExpiryData } = useQuery({
