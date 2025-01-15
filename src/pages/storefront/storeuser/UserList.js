@@ -162,7 +162,7 @@ export const FilterSelect = ({ filter, setFilter }) => {
          <DebouncedInput
             disabled={!filter.type}
             value={filter.search}
-            width="250px"
+            width="200px"
             onChange={(value) => {
                setFilter((prev) => ({ ...prev, search: prev.type ? value : '' }))
             }}

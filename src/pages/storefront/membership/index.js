@@ -7,9 +7,13 @@ import { qKey } from 'utils/config/queryKeys'
 import styled from 'styled-components'
 import { Table, ImageHolder } from 'components/custom'
 
+export const useMembership = ({ disabled = false }) => {
+   return useQuery({ enabled: !disabled, queryKey: [qKey.membership], queryFn: () => request({ mainUrl: window.urls.userservice, url: `${qKey.membership}/list` }) })
+}
+
 const Membership = (props) => {
    const navigate = useNavigate()
-   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.membership], queryFn: () => request({ mainUrl: window.urls.userservice, url: `${qKey.membership}/list` }) })
+   const { isLoading, data = [] } = useMembership({ disabled:false })
 
    const handle = (_, type, data) => {
       if (type === 'add') return navigate('create')

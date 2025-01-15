@@ -51,7 +51,7 @@ export function convertSort(sortData) {
    return {}
 }
 
-const Transaction = ({ select, transType, userList }) => {
+const Transaction = ({ select, transType, userList, isRefetching }) => {
    const [current, setCurrent] = useState('income')
    const [sort, setSort] = useState([initialSort])
    const [pagination, setPagination] = useState(defaultpag)
@@ -59,7 +59,11 @@ const Transaction = ({ select, transType, userList }) => {
 
    const user_id = select?.data?.id ? { user_id: select?.data?.user_id } : {}
 
-   const { data: IncomeAndExpenseData, isLoading } = useQuery({
+   const {
+      data: IncomeAndExpenseData,
+      isLoading,
+      refetch,
+   } = useQuery({
       queryKey: [`list/${current}`, { ...pagination, ...sort, ...user_id, current: current }],
       queryFn: () =>
          request({
@@ -81,6 +85,9 @@ const Transaction = ({ select, transType, userList }) => {
       }
    }, [transType])
 
+   useEffect(() => {
+      refetch()
+   }, [isRefetching])
 
    return (
       <>
