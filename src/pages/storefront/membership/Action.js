@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { useNavigate, useParams } from 'react-router-dom'
-import Header from 'components/layouts/Header'
 import DeleteContent from 'components/DeleteContent'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import request from 'utils/request'
@@ -10,9 +9,11 @@ import { WrapperBox, CardTitle } from 'utils/elements/Styles'
 import { qKey } from 'utils/config/queryKeys'
 import styled from 'styled-components'
 import MediaInp from 'pages/storefront/content/components/MediaInp'
+import { GoTrash } from 'react-icons/go'
 import messageAlert from 'utils/MessageAlert'
 import SelectCustomer from './SelectCustomer'
 import SelectPerk from './SelectPerk'
+import RouteHeader from 'components/RouteHeader'
 
 const initial = {
    name: '',
@@ -20,7 +21,15 @@ const initial = {
    level: 1,
    icon: '',
    members: [],
-   perks: []
+   perks: [],
+}
+
+export const useMembershipUsers = ({ membership_id, enabled }) => {
+   return useQuery({
+      enabled: enabled,
+      queryKey: [qKey.membership, membership_id],
+      queryFn: () => request({ mainUrl: window.urls.userservice, url: `${qKey.membership}/id/${membership_id}` }),
+   })
 }
 
 const MembershipAction = (props) => {
@@ -33,6 +42,7 @@ const MembershipAction = (props) => {
       handleSubmit,
       control,
       formState: { isDirty },
+      watch,
       reset,
    } = useForm({ defaultValues: initial })
 
@@ -42,11 +52,7 @@ const MembershipAction = (props) => {
       isFetching,
       refetch,
       isRefetching,
-   } = useQuery({
-      enabled: !isCreate,
-      queryKey: [qKey.membership, typeid],
-      queryFn: () => request({ mainUrl: window.urls.userservice, url: `${qKey.membership}/id/${typeid}` }),
-   })
+   } = useMembershipUsers({ membership_id: typeid, enabled: !isCreate })
 
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>
@@ -60,11 +66,11 @@ const MembershipAction = (props) => {
          messageAlert('Хүсэлт амжилттай')
          if (variables?.method === 'delete') {
             setDeleteAction(false)
-            navigate(`/webspaces/${storeid}/mainsetting/membership`)
+            navigate(`/webspaces/${storeid}/customers/membership`)
          }
 
          if (variables.method === 'post') {
-            navigate(`/webspaces/${storeid}/mainsetting/membership/${resdata?.id}`)
+            navigate(`/webspaces/${storeid}/customers/membership/${resdata?.id}`)
          }
 
          if (variables.method === 'put') refetch()
@@ -83,28 +89,34 @@ const MembershipAction = (props) => {
 
    return (
       <StyledComponent>
-         <Header
-            headAction={
+         <RouteHeader
+            // className="custom_header"
+            height="80px"
+            data={[
+               { title: props?.headerAsset?.name, onClick: () => navigate(`/webspaces/${storeid}/customers`) },
+               { title: 'Гишүүнчлэл жагсаалт', onClick: () => navigate(`/webspaces/${storeid}/customers/membership`) },
+               {
+                  title: watch('name'),
+                  isActive: true,
+               },
+            ]}
+            rightAction={
                !isCreate && (
-                  <Button danger onClick={() => setDeleteAction(true)} type="button">
+                  <Button icon={<GoTrash />} fullradius danger onClick={() => setDeleteAction(true)} type="button">
                      Устгах
                   </Button>
                )
             }
-            headerAsset={props?.headerAsset}
-            title="Гишүүнчлэл"
          />
-
          <Dialog open={deleteAction} onCancel={() => setDeleteAction(false)}>
             <DeleteContent
                isLoading={isLoading}
+               modal={() => setDeleteAction(false)}
                handle={() => {
                   mutate({ data: singleMembership, method: 'delete' })
                }}
             />
          </Dialog>
-
-         
 
          <StyledForm onSubmit={handleSubmit(submitHandle)}>
             <WrapperBox padding="0px" margin="0 0 25px 0">
@@ -147,7 +159,7 @@ const MembershipAction = (props) => {
          </StyledForm>
 
          {!isCreate && <SelectPerk typeid={typeid} />}
-        
+
          {!isCreate && (
             <WrapperBox padding="20px 25px 0px 25px" margin="25px 0 0 0">
                <SelectCustomer title="хэрэглэгчид" refetch={refetch} typeid={typeid} control={control} name="members" isRow />

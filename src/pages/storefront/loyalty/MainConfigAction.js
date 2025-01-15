@@ -3,7 +3,7 @@ import { useForm, Controller } from 'react-hook-form'
 import styled from 'styled-components'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import request, { useReFetch } from 'utils/request'
-import { SelectInput, Switch, TextInput, Table, Button } from 'components/custom'
+import { SelectInput, Switch, TextInput, Table, Button, TagActive } from 'components/custom'
 import { Loyalty_Product, Loyalty_Book, Loyalty_Signup } from 'components/svgs/advanced'
 import { qKey } from 'utils/config/queryKeys'
 
@@ -43,7 +43,7 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
       }
    }, [])
 
-   const { mutate, isLoading:mutateLoading } = useMutation({
+   const { mutate, isLoading: mutateLoading } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.order,
@@ -96,13 +96,20 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
                   }
                }}
             />
-            <Controller
-               name="is_active"
-               control={control}
-               render={({ field }) => {
-                  return <Switch disabled={isPreview} checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
-               }}
-            />
+            {isPreview ? (
+               <div className="tag">
+                  <span className="text">Төлөв:</span>
+                  <TagActive isActive={watch('is_active')}>{watch('is_active') ? `Нээлттэй` : `Хаалттай`}</TagActive>
+               </div>
+            ) : (
+               <Controller
+                  name="is_active"
+                  control={control}
+                  render={({ field }) => {
+                     return <Switch disabled={isPreview} checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+                  }}
+               />
+            )}
          </div>
          <div className="row row_v2">
             {watch('condition_type') === 'greater_than' ? (
@@ -201,8 +208,9 @@ export default MainConfigAction
 const StyledMainConfig = styled.form`
    .row {
       display: grid;
+      align-items: center;
       grid-template-columns: 1fr 1fr;
-      gap: ${({isPreview})=>isPreview?`16px`:`50px`} ;
+      gap: ${({ isPreview }) => (isPreview ? `16px` : `50px`)};
    }
    .row_v2 {
       margin-bottom: 10px;
@@ -211,6 +219,12 @@ const StyledMainConfig = styled.form`
       display: flex;
       justify-content: flex-end;
       padding-top: 25px;
+   }
+   .tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
    }
 `
 

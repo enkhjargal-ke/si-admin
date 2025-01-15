@@ -7,13 +7,17 @@ import { RiFileExcel2Line } from 'react-icons/ri'
 import { Table, Button } from 'components/custom'
 // import Action from './Action'
 
-const SegmentUsers = ({ segment_id, segment_name }) => {
-   //    const [select, setSelect] = useState({ isOpen: false, type: 'add', data: {} })
-   const { isLoading, data = [] } = useQuery({
+export const useSegmentUsers = ({ segment_id }) => {
+   return useQuery({
       enabled: !!segment_id,
       queryKey: [qKey.segment, `users/${segment_id}`],
       queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/users/${segment_id}` }),
    })
+}
+
+const SegmentUsers = ({ segment_id, segment_name }) => {
+   //    const [select, setSelect] = useState({ isOpen: false, type: 'add', data: {} })
+   const { isLoading, data = [] } = useSegmentUsers({ segment_id })
 
    //    const handle = (isOpen, type, data) => {
    //       setSelect({ isOpen: isOpen, type: type ?? 'add', data: data ?? {} })

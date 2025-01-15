@@ -152,7 +152,7 @@ const ButtonStyle = styled.div`
 
    .button-size-sm {
       font-size: 11px;
-      height: 27px;
+      height: 29px;
       svg {
          width: 14px;
          height: 14px;

@@ -84,6 +84,10 @@ export default async ({
          // }
          return resolve ? resolve(fullResponse ? res?.data : res?.data?.data) : fullResponse ? res?.data : res?.data?.data ?? res?.data
       } catch (e) {
+         if(e.response?.data?.message === 'Unauthorized'){
+            window.location.reload()
+         }
+
          if (Array.isArray(e.response?.data?.message)) {
             messageAlert(e.response?.data?.message?.at(0)?.message, 'error')
          } else if (e.response?.data?.message) {

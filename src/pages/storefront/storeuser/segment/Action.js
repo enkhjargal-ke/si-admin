@@ -8,13 +8,17 @@ import { GoTrash } from 'react-icons/go'
 import { IoSaveOutline } from 'react-icons/io5'
 import Header from 'components/layouts/Header'
 import styled from 'styled-components'
-import { Button, TextInput, SelectInput, Checkbox, Dialog } from 'components/custom' // SelectInput // Popover
+import { Button, TextInput, SelectInput, Checkbox, Dialog, TagActive } from 'components/custom' // SelectInput // Popover
 import { actionTypes } from 'utils/config/enums'
 import { CardTitle } from 'pages/storefront/dashboard'
 import { qKey } from 'utils/config/queryKeys'
 import SelectProduct from 'pages/storefront/products/component/SelectProduct'
 import { WrapperBox } from 'utils/elements/Styles'
 import SegmentUsers from './SegmentUsers'
+import RouteHeader from 'components/RouteHeader'
+import { CiStreamOn } from 'react-icons/ci'
+import { IoWarningOutline } from 'react-icons/io5'
+import { IoMdCheckmark } from 'react-icons/io'
 
 const initial = {
    title: '',
@@ -81,7 +85,12 @@ const PageActions = (props) => {
       name: 'condition',
    })
 
-   const { data: singleSegment, isFetchedAfterMount } = useQuery({
+   const {
+      data: singleSegment,
+      isFetchedAfterMount,
+      isRefetching,
+      refetch
+   } = useQuery({
       enabled: !isCreate,
       queryKey: [qKey.segment, typeid],
       queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/single/${typeid}` }),
@@ -110,12 +119,21 @@ const PageActions = (props) => {
             navigate(-1)
          }
          if (isCreate) {
-            navigate(`/webspaces/${storeid}/mainsetting/segment/${resdata?.id}`)
+            navigate(`/webspaces/${storeid}/customers/segment/${resdata?.id}`)
             return
          }
          // useReFetch(qKey.segment)
          // setSelect((prev) => ({ ...prev, type: 'edit', data: { ...resdata, _id: resdata?.id } }))
       },
+   })
+
+   const { isLoading: initLoading, mutate: initMutate } = useMutation({
+      mutationFn: () =>
+         request({
+            mainUrl: window.urls.userservice,
+            url: `segment/initiate?segment_id=${singleSegment?.id}`,
+         }),
+      onSuccess: () => refetch(),
    })
 
    const { isLoading: conditionLoading, mutate: conditionMutate } = useMutation({
@@ -147,7 +165,7 @@ const PageActions = (props) => {
          }
          append(initialCondition)
       }
-   }, [isFetchedAfterMount, typeid])
+   }, [isFetchedAfterMount, typeid, isRefetching])
 
    const submitHandle = (data) => {
       if (isCreate) {
@@ -172,25 +190,51 @@ const PageActions = (props) => {
          </Dialog>
 
          <StyledAction onSubmit={handleSubmit(submitHandle)}>
-            {/* {!isCreate && ( */}
             <Header
                headAction={
-                  !isCreate && (
-                     <Button danger onClick={() => setDeleteAction(true)} type="button">
-                        Устгах
-                     </Button>
-                  )
+                  <>
+                     {!isCreate && singleSegment?.status !== 'init' ? (
+                        <StyledTag isActive={singleSegment?.status === 'active'}>
+                           {singleSegment?.status === 'active' ? (
+                              <>
+                                 <IoMdCheckmark />
+                                 {`Сегмент идэвхитэй`}
+                              </>
+                           ) : (
+                              `Алдаатай`
+                           )}
+                        </StyledTag>
+                     ) : null}
+                     {!isCreate && (
+                        <Button danger onClick={() => setDeleteAction(true)} type="button">
+                           Устгах
+                        </Button>
+                     )}
+                  </>
                }
                headerAsset={props?.headerAsset}
-               title="Сегмент"
+               // title="Сегмент"
+               title={
+                  <RouteHeader
+                     height="auto"
+                     data={[
+                        { title: props?.headerAsset?.name, onClick: () => navigate(`/webspaces/${storeid}/customers`) },
+                        { title: 'Сегмент жагсаалт', onClick: () => navigate(`/webspaces/${storeid}/customers/segment`) },
+                        {
+                           title: watch('title'),
+                           isActive: true,
+                        },
+                     ]}
+                  />
+               }
                btntext={isCreate && 'Хадгалах'}
                htmlType={isCreate && 'submit'}
             />
 
-            <div className="row">
+            <WrapperBox padding="20px 25px 0 25px" margin="0 0 25px 0" className="row">
                <TextInput disabled={!isCreate} label="Сегментийн нэр" name="title" control={control} rules={{ required: 'Нэр ээ оруулна уу' }} placeholder="Нэр..." />
                <TextInput disabled={!isCreate} label="Тайлбар" name="description" control={control} placeholder="Тайлбар..." />
-            </div>
+            </WrapperBox>
 
             <WrapperBox padding="0px">
                <CardTitle className="title">Нөхцөлүүд</CardTitle>
@@ -317,15 +361,19 @@ const PageActions = (props) => {
                                        <Button loading={conditionLoading} variant="secondary" icon={<IoSaveOutline />} className="close_btn" type="submit" />
                                     )}
                                     {/* <Popover content={<div>heheh</div>}> */}
-                                    <Button
-                                       disabled={!item.segment_id && fields.length === 1}
-                                       loading={conditionLoading}
-                                       variant="secondary"
-                                       className="close_btn"
-                                       onClick={() => (item.segment_id ? conditionMutate({ data: item, index: index, method: 'delete' }) : remove(index))}
-                                       type="button"
-                                       icon={<GoTrash />}
-                                    />
+                                    {singleSegment?.status !== 'active' ? (
+                                       <Button
+                                          disabled={!item.segment_id && fields.length === 1}
+                                          loading={conditionLoading}
+                                          variant="secondary"
+                                          className="close_btn"
+                                          onClick={() => (item.segment_id ? conditionMutate({ data: item, index: index, method: 'delete' }) : remove(index))}
+                                          type="button"
+                                          icon={<GoTrash />}
+                                       />
+                                    ) : (
+                                       <div />
+                                    )}
                                     {/* </Popover> */}
                                  </div>
                               </div>
@@ -333,7 +381,7 @@ const PageActions = (props) => {
                         })}
                      </div>
                   )}
-                  {!isCreate && fields?.every((item) => !!item.segment_id) && (
+                  {!isCreate && singleSegment?.status !== 'active' && fields?.every((item) => !!item.segment_id) && (
                      <Button
                         // disabled={!watch('title')}
                         // onClick={() => (isValid ? conditionHandle() : null)}
@@ -343,6 +391,7 @@ const PageActions = (props) => {
                         // width="100%"
                         // type={!isValid ? 'submit' : 'button'}
                         // type="submit"
+                        fullradius
                         type="button"
                         icon={actionTypes['add']?.icon}
                      >
@@ -352,8 +401,31 @@ const PageActions = (props) => {
                   )}
                </div>
             </WrapperBox>
+            {singleSegment?.status === 'init' && (
+               <StyledActionToActive>
+                  <span className="warn_text">
+                     <IoWarningOutline />
+                     {fields?.filter((item) => !!item.segment_id)?.length === 0
+                        ? `Оруулсан нөхцөлүүдээ хадгалсны дараа Сегмэнт-г идэвхжүүлэх боломжтой`
+                        : `Сегментийг идэвхжүүлсний дараа бүх нөхцөлүүдийг засах болон устгах боломжгүй болохыг анхаарна уу!`}
+                  </span>
+                  <Button
+                     disabled={fields?.filter((item) => !!item.segment_id)?.length === 0}
+                     loading={initLoading}
+                     onClick={() => initMutate()}
+                     icon={<CiStreamOn />}
+                     sizes="lg"
+                     width="280px"
+                     variant="secondary"
+                     type="button"
+                     fullradius
+                  >
+                     Сегмент идэвхжүүлэх
+                  </Button>
+               </StyledActionToActive>
+            )}
 
-            {!isCreate && <SegmentUsers segment_id={singleSegment?.id} segment_name={watch('title')} />}
+            {!isCreate && singleSegment?.status === 'active' && <SegmentUsers segment_id={singleSegment?.id} segment_name={watch('title')} />}
 
             {/* {!isCreate && (
                <div className="button_par">
@@ -369,6 +441,36 @@ const PageActions = (props) => {
 
 export default PageActions
 
+const StyledActionToActive = styled.div`
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 30px;
+   margin-top: 20px;
+   .warn_text {
+      color: ${(props) => props.theme.warnColor};
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      svg {
+         font-size: 18px;
+      }
+   }
+`
+const StyledTag = styled(TagActive)`
+   // width: 100%;
+   display: flex;
+   justify-content: center;
+   gap: 10px;
+   padding: 6px 10px;
+   font-size: 12px;
+   margin-bottom: 12px;
+   border-radius: 8px;
+   svg {
+      font-size: 15px;
+   }
+`
 const StyledProductList = styled.div`
    .btn_par {
       width: 100%;

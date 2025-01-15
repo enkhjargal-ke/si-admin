@@ -93,34 +93,37 @@ const MembershipAction = React.lazy(() => import('pages/storefront/membership/Ac
 
 const mainRoutes = [
    {
-      name: 'Хянах самбар',
+      // name: 'Хянах самбар',
+      name: 'Веб сайт',
       path: 'dashboard',
       icon: Monitoring,
       Component: DashboardComp,
-      // subMenu: [
-      //    { name: 'Хянах самбар', path: '', Component: DashboardComp },
-      //    // { name: 'Коллекц', path: 'hehe', Component: Collections },
-      // ],
+      subMenu: [
+         { name: 'Хянах самбар', path: '', Component: DashboardComp },
+         { name: 'Веб сайт', path: 'website', Component: WebMainAction },
+         { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
+       
+         // { name: 'Коллекц', path: 'hehe', Component: Collections },
+      ],
    },
    {
-      name: 'Веб сайт',
-      path: 'mainsetting',
+      name: 'Хэрэглэгчид',
+      path: 'customers',
       icon: Dashboard, // webbuilder
       // chainHead: true,
       subMenu: [
-         { name: 'Веб сайт', path: '', Component: WebMainAction },
-         { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
-         // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
-         { name: 'Хэрэглэгчид', path: 'storeuser', Component: StoreUser },
-         { name: 'Хэрэглэгчийн сегмент', path: 'segment', Component: SegmentHome },
+         // { name: 'Веб сайт', path: '', Component: WebMainAction },
+         { name: 'Нийт хэрэглэгчид', path: '', Component: StoreUser },
+         { name: 'Сегмент', path: 'segment', Component: SegmentHome },
          { name: 'Гишүүнчлэл', path: 'membership', Component: Membership },
          { name: '#', path: 'membership/:typeid', Component: MembershipAction },
          { name: '#', path: 'segment/:typeid', Component: SegmentAction },
          { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
          { name: '#', path: 'loyalty/:typeid', Component: LoyaltyAction },
+        
          { name: 'Купон', path: 'coupon', Component: Coupon },
          { name: '#', path: 'coupon/:typeid', Component: CouponAction },
-         // { name: 'Web Builder', push: true, path: '_playground', pushLink: `https://www.builder.siro.mn` },
+         // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
       ],
    },
    {

@@ -56,7 +56,7 @@ const ChooseTemplate = ({ webdata, setSteps }) => {
                         <RxExternalLink />
                         Web Builder
                      </Button>
-                     <Button sizes="lg" onClick={() => navigate(`webspaces/${data.id}/mainsetting`)}>
+                     <Button sizes="lg" onClick={() => navigate(`webspaces/${data.id}/dashboard/website`)}>
                         <MdAdminPanelSettings /> Admin
                      </Button>
                   </div>
