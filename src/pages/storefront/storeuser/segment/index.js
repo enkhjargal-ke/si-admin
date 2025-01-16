@@ -6,9 +6,13 @@ import { useQuery } from '@tanstack/react-query'
 import { qKey } from 'utils/config/queryKeys'
 import { Table } from 'components/custom'
 
+export const useSegment = ({ disabled }) => {
+   return useQuery({ enabled: !disabled, queryKey: [qKey.segment], queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/list`, method: 'post' }) })
+}
+
 const SegmentHome = (props) => {
    const navigate = useNavigate()
-   const { isLoading, data = [] } = useQuery({ queryKey: [qKey.segment], queryFn: () => request({ mainUrl: window.urls.userservice, url: `segment/list`, method: 'post' }) })
+   const { isLoading, data = [] } = useSegment({ disabled: false })
 
    const handle = (_, type, data) => {
       if (type === 'add') {

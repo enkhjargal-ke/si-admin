@@ -33,7 +33,7 @@ export const getRefConfig = () => {
    return useQuery({ queryKey: ['ref/config'], queryFn: () => request({ mainUrl: window.urls.order, url: 'loyalty-config/ref/list', method: 'post' }) })
 }
 
-const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
+const MainConfigAction = ({ onSuccessed, earnData }) => {
    const { data, isLoading } = getRefConfig()
    const { control, setValue, watch, handleSubmit, reset } = useForm({ defaultValues: initial })
 
@@ -43,7 +43,7 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
       }
    }, [])
 
-   const { mutate, isLoading:mutateLoading } = useMutation({
+   const { mutate, isLoading: mutateLoading } = useMutation({
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.order,
@@ -74,13 +74,12 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
    }
 
    return (
-      <StyledMainConfig onSubmit={handleSubmit(onSubmit)} isPreview={isPreview}>
+      <StyledMainConfig onSubmit={handleSubmit(onSubmit)}>
          {/* <SelectInput isLoading={isLoading} label="Төрөл" /> */}
          <div className="row">
             <SelectInput
                isLoading={isLoading}
                name="condition_type"
-               isDisabled={isPreview}
                control={control}
                label="Дүрэмний төрөл"
                rules={{ required: 'Дүрэмний төрөл сонгоно уу' }}
@@ -100,7 +99,7 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
                name="is_active"
                control={control}
                render={({ field }) => {
-                  return <Switch disabled={isPreview} checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
+                  return <Switch checked={field.value} onChange={(e) => field.onChange(e)} label="Нээлттэй эсэх" />
                }}
             />
          </div>
@@ -111,7 +110,6 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
                   rules={{ required: `Нөхцөлт дүнгээ оруулна уу` }}
                   control={control}
                   name="condition_value"
-                  disabled={isPreview}
                   type="number"
                   placeholder="Үнийн дүн"
                   label="Нөхцөлт дүн"
@@ -119,7 +117,7 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
                />
             ) : (
                <SelectInput
-                  isDisabled={watch('condition_type') === 'confirm' || watch('condition_type') === 'greater_than' || isPreview}
+                  isDisabled={watch('condition_type') === 'confirm' || watch('condition_type') === 'greater_than'}
                   rules={{ required: 'Онооны төрөл сонгоно уу' }}
                   control={control}
                   name="reward_type"
@@ -134,13 +132,12 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
                rules={{ required: ` ${watch('reward_type') === 'rate' ? `Бодох хувь` : `Авах оноо`} оруулна уу` }}
                control={control}
                name="reward_amount"
-               disabled={isPreview}
                type="number"
                label={`${watch('reward_type') === 'rate' ? `Бодох хувь` : `Авах оноо`}`}
             />
          </div>
 
-         {watch('trigger_type') === 'paid' && !isPreview && (
+         {watch('trigger_type') === 'paid' && (
             <Table
                columns={columnDef}
                // action={() => null}
@@ -183,13 +180,11 @@ const MainConfigAction = ({ onSuccessed, earnData, isPreview }) => {
                hidePagination
             />
          )}
-         {!isPreview && (
-            <div className="btn_par">
-               <Button loading={mutateLoading} type="submit" fullradius>
-                  Хадгалах
-               </Button>
-            </div>
-         )}
+         <div className="btn_par">
+            <Button loading={mutateLoading} type="submit" fullradius>
+               Хадгалах
+            </Button>
+         </div>
       </StyledMainConfig>
    )
 }
@@ -201,8 +196,9 @@ export default MainConfigAction
 const StyledMainConfig = styled.form`
    .row {
       display: grid;
+      align-items: center;
       grid-template-columns: 1fr 1fr;
-      gap: ${({isPreview})=>isPreview?`16px`:`50px`} ;
+      gap: 50px;
    }
    .row_v2 {
       margin-bottom: 10px;
@@ -211,6 +207,12 @@ const StyledMainConfig = styled.form`
       display: flex;
       justify-content: flex-end;
       padding-top: 25px;
+   }
+   .tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
    }
 `
 

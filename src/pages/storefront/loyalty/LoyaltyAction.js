@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import Header from 'components/layouts/Header'
 import { WrapperBox } from 'utils/elements/Styles'
 import { Button, TagActive, Table, Dialog, Tabs } from 'components/custom'
 import { useParams, useNavigate } from 'react-router-dom'
@@ -22,28 +21,33 @@ const initialSort = { id: 'created_at', desc: true }
 
 const tabItems = [{ key: 'users', label: 'Хэрэглэгчид' }, ...items]
 
-const LoyaltyAction = (props) => {
+const LoyaltyAction = ({ props, earnData, refetch }) => {
    //earnData
    const navigate = useNavigate()
-   const { typeid, storeid } = useParams()
+   const { storeid } = useParams()
    const [isOpen, setIsOpen] = useState(false)
    const [select, setSelect] = useState(initialAction)
-   const [selectUsers, setSelectUsers] = useState(initialAction)
+   const [selectUser, setSelectUser] = useState(false)
    const [sort, setSort] = useState([initialSort])
    const [pagination, setPagination] = useState(defaultpag)
    const [currentTab, setCurrentTab] = useState('users')
    // const [search, setSearch] = useState('gang')
 
-   const { data: earnData } = useQuery({
-      queryKey: ['loyalty-config/earn/id', typeid],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.order,
-            url: `loyalty-config/earn/id/${typeid}`,
-         }),
-   })
+   // const { data: earnData, refetch } = useQuery({
+   //    queryKey: ['loyalty-config/earn/id', typeid],
+   //    queryFn: () =>
+   //       request({
+   //          mainUrl: window.urls.order,
+   //          url: `loyalty-config/earn/id/${typeid}`,
+   //       }),
+   // })
 
-   const { data: userList, isLoading } = useQuery({
+   const {
+      data: userList,
+      isLoading,
+      refetch: usersRefetch,
+      isRefetching
+   } = useQuery({
       queryKey: ['wallet/list', { ...pagination, ...sort }], //, search: search
       queryFn: () =>
          request({
@@ -63,25 +67,19 @@ const LoyaltyAction = (props) => {
 
    return (
       <>
-         <StyledRoute>
-            <RouteHeader
-               className="custom_header"
-               height="auto"
-               data={[
-                  { title: props?.headerAsset?.name, onClick: () => navigate(`/webspaces/${storeid}/mainsetting`) },
-                  { title: 'Лояалти жагсаалт', onClick: () => navigate(`/webspaces/${storeid}/mainsetting/loyalty`) },
-                  {
-                     title: 'Лояалти хөтөлбөр',
-                     isActive: true,
-                  },
-               ]}
-            />
-         </StyledRoute>
-         <Header
-            title="Лояалтийн хөтөлбөр"
-            headAction={
+         <RouteHeader
+            height="80px"
+            data={[
+               { title: props?.headerAsset?.name, onClick: () => navigate(`/webspaces/${storeid}/customers`) },
+               { title: 'Лояалти жагсаалт', onClick: () => navigate(`/webspaces/${storeid}/customers/loyalty`) },
+               {
+                  title: 'Лояалти хөтөлбөр',
+                  isActive: true,
+               },
+            ]}
+            rightAction={
                <>
-                  <Button onClick={() => setSelectUsers({ isOpen: true })} icon={<RiUser3Line />} fullradius variant="secondary">
+                  <Button onClick={() => setSelectUser(true)} icon={<RiUser3Line />} fullradius variant="secondary">
                      Хэрэглэгч оруулах
                   </Button>
                   <Button onClick={() => setIsOpen(true)} icon={<Settings />} fullradius>
@@ -91,8 +89,14 @@ const LoyaltyAction = (props) => {
             }
          />
 
-         <Dialog padding="10px 25px 25px 25px" width={800} title="Хэрэглэгч сонгох" open={selectUsers.isOpen} onCancel={() => setSelectUsers({ isOpen: false })}>
-            <UserSelect select={selectUsers} />
+         <Dialog padding="10px 25px 25px 25px" width={800} title="Хэрэглэгч сонгох" open={selectUser} onCancel={() => setSelectUser(false)}>
+            <UserSelect
+               onSuccess={() => {
+                  usersRefetch()
+                  setSelectUser(false)
+                  
+               }}
+            />
          </Dialog>
 
          <Dialog
@@ -106,7 +110,13 @@ const LoyaltyAction = (props) => {
          </Dialog>
 
          <Dialog width={700} title="Лояалти хөтөлбөрийн тохиргоо" open={isOpen} onCancel={() => setIsOpen(false)}>
-            <MainConfigAction earnData={earnData} onSuccessed={() => setIsOpen(false)} />
+            <MainConfigAction
+               earnData={earnData}
+               onSuccessed={() => {
+                  setIsOpen(false)
+                  refetch()
+               }}
+            />
          </Dialog>
 
          <WrapperBox padding="0px" margin="0px 0px 26px 0px">
@@ -170,7 +180,7 @@ const LoyaltyAction = (props) => {
                // setSearch={setSearch}
             />
          ) : (
-            <Transaction userList={userList?.data} transType={currentTab} />
+            <Transaction isRefetching={isRefetching} userList={userList?.data} transType={currentTab} />
          )}
       </>
    )
@@ -196,12 +206,6 @@ const columnDef = [
       accessorKey: 'on_hold',
    },
 ]
-
-const StyledRoute = styled.div`
-   .custom_header {
-      padding: 14px 0px 6px 0px;
-   }
-`
 
 const StyledCard = styled.div`
    .row {
