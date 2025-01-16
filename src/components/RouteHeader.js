@@ -9,7 +9,7 @@ const RouteHeader = ({ data = [], height, className = '', rightAction }) => {
 
    return (
       <StyledHeader height={height} className={className}>
-         <div className="route_header">
+         <div className="route_header_item">
             {data?.map((item, ind) => {
                return (
                   <React.Fragment key={ind}>
@@ -25,7 +25,7 @@ const RouteHeader = ({ data = [], height, className = '', rightAction }) => {
                )
             })}
          </div>
-         {rightAction && <div className='action'>{rightAction}</div>}
+         {rightAction ? <div className="action">{rightAction}</div> : <div />}
       </StyledHeader>
    )
 }
@@ -37,15 +37,16 @@ export const StyledHeader = styled.div`
    align-items: center;
    gap: 12px;
    justify-content: space-between;
-   .action{
+   .action {
       display: flex;
       align-items: center;
       gap: 12px;
    }
-   .route_header {
+   .route_header_item {
       height: ${(props) => props.height ?? `${props.theme.routeHeader}px`};
       display: flex;
       align-items: center;
+      justify-content: start;
       gap: 12px;
       color: ${(props) => props.theme.lightTextColor};
       opacity: 0.8;
