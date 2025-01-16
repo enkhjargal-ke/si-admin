@@ -3,14 +3,18 @@ import styled from 'styled-components'
 import Header from 'components/layouts/Header'
 import request from 'utils/request'
 import { useQuery } from '@tanstack/react-query'
-import { MdOutlineDesktopMac, MdOutlineTabletMac, MdPhoneIphone } from 'react-icons/md'
 import { WrapperBox } from 'utils/elements/Styles'
 import { CommaPrice } from 'utils/CellRenders'
 import { formatISO, startOfDay, endOfDay, subDays } from 'date-fns'
 import { useDateForDashboard } from 'utils/hooks/useZustand'
-import { CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, BarChart, Bar } from 'recharts' //AreaChart, Area,
 import DahsboardHeader from './DahsboardHeader'
 import { useParams } from 'react-router-dom'
+import * as icons from './dashboard_icons'
+import VisitChart from './VisitChart'
+import Country from './Country'
+import ReactCountryFlag from 'react-country-flag'
+import { SocialIcon } from 'react-social-icons'
+import { FaArrowDownLong, FaArrowUpLong } from 'react-icons/fa6'
 // import { Table } from 'components/custom'
 // const agg_types = 'dashboard' | 'referrer' | 'device' | 'os' | 'browser' | 'country' | 'city' | 'events'
 
@@ -21,9 +25,26 @@ export const getDefault = () => {
 }
 
 const IconsOfDevices = {
-   desktop: MdOutlineDesktopMac,
-   mobile: MdPhoneIphone,
-   tablet: MdOutlineTabletMac,
+   desktop: icons.Desktop,
+   mobile: icons.Mobile,
+   tablet: icons.Tablet,
+   Chrome: icons.Chrome,
+   Facebook: icons.Facebook,
+   Safari: icons.Safari,
+   Instagram: icons.Instagram,
+   'Mobile Safari': icons.Safari,
+   Edge: icons.EdgeChromium,
+   EdgeChromium: icons.EdgeChromium,
+   Opera: icons.Opera,
+   Firefox: icons.Firefox,
+   iOS: icons.Ios,
+   Android: icons.AndroidOS,
+   Samsung: icons.Samsung,
+   'Samsung Internet': icons.Samsung,
+   Yandex: icons.YandexBrowser,
+   'Mac OS': icons.MacOs,
+   Windows: icons.Windows,
+   Linux: icons.Linux,
 }
 
 // const CountUp = (toNumber) => {
@@ -32,7 +53,7 @@ const IconsOfDevices = {
 //    for (let i = 0; i < toNumber; i++) {
 //       console.log("hello")
 //       initial + 1
-//       // return 
+//       // return
 //    }
 // }
 
@@ -84,6 +105,22 @@ const Dashboard = (props) => {
       ...getDefaultReq('browser'),
       queryFn: () => request(getDefaultBody('browser')),
    })
+   const { data: visits } = useQuery({
+      ...getDefaultReq('visits'),
+      queryFn: () => request(getDefaultBody('visits')),
+   })
+   const { data: countries } = useQuery({
+      ...getDefaultReq('country'),
+      queryFn: () => request(getDefaultBody('country')),
+   })
+   const { data: referrers } = useQuery({
+      ...getDefaultReq('referrer'),
+      queryFn: () => request(getDefaultBody('referrer')),
+   })
+   const { data: paths } = useQuery({
+      ...getDefaultReq('path'),
+      queryFn: () => request(getDefaultBody('path')),
+   })
 
    return (
       <Container>
@@ -93,71 +130,118 @@ const Dashboard = (props) => {
                <div className="items">
                   <div className="title">Нийт хандалт</div>
                   <div className="count">{CommaPrice(data?.result?.total_views)}</div>
-               </div>
-               <div className="items">
-                  <div className="title">Хандсан хэрэглэгч</div>
-                  <div className="count">{data?.result?.total_user_visitors ?? 0}</div>
-               </div>
-               <div className="items">
-                  <div className="title">Bounce rate</div>
-                  <div className="count">{data?.result?.bounced_sessions?.toString()?.slice(0, 5) ?? 0}%</div>
+                  <MetricCard percentage={data?.result?.total_views_change_percentile} />
                </div>
                <div className="items">
                   <div className="title">Давхцаагүй тоо</div>
                   <div className="count">{CommaPrice(data?.result?.total_unique_visits)}</div>
+                  <MetricCard percentage={data?.result?.total_unique_visits_change_percentile} />
+               </div>
+               <div className="items">
+                  <div className="title">Хандсан хэрэглэгч</div>
+                  <div className="count">{data?.result?.total_user_visitors ?? 0}</div>
+                  <MetricCard percentage={data?.result?.total_user_visitors_change_percentile} />
+               </div>
+               <div className="items">
+                  <div className="title">Bounce rate</div>
+                  <div className="count">{data?.result?.bounced_sessions?.toString()?.slice(0, 5) ?? 0}%</div>
+                  <MetricCard percentage={data?.result?.bounced_sessions_change_percentile} />
                </div>
             </div>
             <DahsboardHeader />
          </WrapperBox>
          <WrapperBox padding="0" className="wrapbox">
-            <CardTitle>Вебсайтын хандалт - Browsers</CardTitle>
-            <ResponsiveContainer width="100%" aspect={4}>
-               <BarChart width={730} height={260} data={browserData?.result}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="key" />
-                  <YAxis dataKey="doc_count" />
-                  <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="doc_count" fill="#8884d8" />
-                  <Legend
-                     content={
-                        <div style={{ color: '#8884d8', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
-                           <div style={{ backgroundColor: '#8884d8', width: '25px', height: '10px', borderRadius: '2px' }}></div> - Хандсан хэрэглэгчдийн тоо
-                        </div>
-                     }
-                  />
-               </BarChart>
-            </ResponsiveContainer>
+            <CardTitle>Хандалт</CardTitle>
+            <VisitChart data={visits} />
          </WrapperBox>
+         <div className="section_row section_row2">
+            <WrapperBox padding="0" className="wrapbox">
+               <CardTitle>Хуудсууд</CardTitle>
+               <div className="info_section">
+                  {paths?.map((item, index) => (
+                     <div key={index} className="info_item">
+                        <div className="field">
+                           {item?.key}
+                        </div>
+                        <div className="stats">
+                           <span className="value">{CommaPrice(item?.doc_count)}</span>
+                           <div className="divider"></div>
+                           <span className="per">{CommaPrice(item?.percentage)}%</span>
+                        </div>
+                     </div>
+                  ))}
+               </div>
+            </WrapperBox>
+            <WrapperBox padding="0" className="wrapbox">
+               <CardTitle>Referrers</CardTitle>
+               <div className="info_section">
+                  {referrers?.result?.map((item, index) => (
+                     <div key={index} className="info_item">
+                        <div className="field">
+                           <SocialIcon style={{ width: 16, height: 16 }} url={item?.key} />
+                           {item?.key}
+                        </div>
+                        <div className="stats">
+                           <span className="value">{CommaPrice(item?.doc_count)}</span>
+                           <div className="divider"></div>
+                           <span className="per">{CommaPrice(item?.percentage)}%</span>
+                        </div>
+                     </div>
+                  ))}
+               </div>
+            </WrapperBox>
+         </div>
          <div className="section_row">
+            <WrapperBox padding="0" className="wrapbox">
+               <CardTitle>Вебсайтын хандалт - Browsers</CardTitle>
+               <div className="info_section">
+                  {browserData?.result?.map((item, index) => (
+                     <SectionData key={index} item={item} />
+                  ))}
+               </div>
+            </WrapperBox>
             <WrapperBox padding="0" className="wrapbox">
                <CardTitle>Төхөөрөмжийн төрөл</CardTitle>
                <div className="info_section">
-                  {Device?.result?.map((item, index) => {
-                     const Icon = IconsOfDevices[item.key]
-                     return (
-                        <div key={index} className="info_item">
-                           <div className="field">
-                              <Icon /> <span className="labels">{item.key}</span>
-                           </div>
-                           <span className="value">{CommaPrice(item.doc_count)}</span>
-                        </div>
-                     )
-                  })}
+                  {Device?.result?.map((item, index) => (
+                     <SectionData key={index} item={item} />
+                  ))}
                </div>
             </WrapperBox>
             <WrapperBox padding="0" className="wrapbox">
                <CardTitle>Төхөөрөмж - OS</CardTitle>
                <div className="info_section">
-                  {OsData?.result?.map((item, index) => {
-                     return (
-                        <div key={index} className="info_item">
-                           <div className="field">
-                              <MdOutlineDesktopMac /> <span>{item.key}</span>
-                           </div>
-                           <span className="value">{CommaPrice(item.doc_count)}</span>
+                  {OsData?.result?.map((item, index) => (
+                     <SectionData key={index} item={item} />
+                  ))}
+               </div>
+            </WrapperBox>
+         </div>
+         <div className="section_row section_row2_1">
+            <Country data={countries?.result} />
+            <WrapperBox padding="0" className="wrapbox">
+               <CardTitle>Улс орон</CardTitle>
+               <div className="info_section">
+                  {countries?.result?.map((item, index) => (
+                     <div key={index} className="info_item">
+                        <div className="field">
+                           <ReactCountryFlag
+                              countryCode={item.code}
+                              svg
+                              style={{
+                                 width: '20px',
+                                 height: '13px',
+                              }}
+                           />
+                           {item.key}
                         </div>
-                     )
-                  })}
+                        <div className="stats">
+                           <span className="value">{CommaPrice(item?.uniq?.value)}</span>
+                           <div className="divider"></div>
+                           <span className="per">{CommaPrice(item?.percentage)}%</span>
+                        </div>
+                     </div>
+                  ))}
                </div>
             </WrapperBox>
          </div>
@@ -251,6 +335,29 @@ const Dashboard = (props) => {
    )
 }
 
+const SectionData = ({ item }) => {
+   return (
+      <div className="info_item">
+         <div className="field">
+            <img src={IconsOfDevices[item.key] ?? icons.defaultIcon} /> <span className="labels">{item.key}</span>
+         </div>
+         <div className="stats">
+            <span className="value">{CommaPrice(item?.uniq?.value)}</span>
+            <div className="divider"></div>
+            <span className="per">{CommaPrice(item?.percentage)}%</span>
+         </div>
+      </div>
+   )
+}
+const MetricCard = ({ percentage }) => {
+   return (
+      <div className={`metric_item ${percentage > 0 ? 'inc' : 'dec'}`}>
+         {percentage > 0 ? <FaArrowUpLong fill="#15a46e" /> : <FaArrowDownLong fill="#f75c46" />}
+         <span>{percentage} %</span>
+      </div>
+   )
+}
+
 export default Dashboard
 
 const Container = styled.div`
@@ -270,12 +377,37 @@ const Container = styled.div`
          .count {
             font-size: ${(props) => props.theme.xl};
             font-weight: 700;
+            margin-bottom: 10px;
+         }
+         .metric_item {
+            width: max-content;
+            padding: 6px;
+            display: flex;
+            gap: 6px;
+            border-radius: 5px;
+            span {
+               font-weight: 700;
+            }
+         }
+         .inc {
+            background: #cef8e0;
+            color: #15a46e;
+         }
+         .dec {
+            background: #ffebe7;
+            color: #f75c46;
          }
       }
    }
+   .section_row2_1 {
+      grid-template-columns: 2fr 1fr !important;
+   }
+   .section_row2 {
+      grid-template-columns: 1fr 1fr !important;
+   }
    .section_row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 30px;
       .info_section {
          padding: 20px;
@@ -283,6 +415,8 @@ const Container = styled.div`
          display: flex;
          flex-direction: column;
          gap: 18px;
+         max-height: 350px;
+         overflow-y: scroll;
          .info_item {
             display: flex;
             align-items: center;
@@ -297,8 +431,21 @@ const Container = styled.div`
                .labels {
                   text-transform: capitalize;
                }
-               svg {
-                  font-size: 18px;
+               img {
+                  width: 16px;
+                  height: 16px;
+                  // font-size: 18px;
+               }
+            }
+            .stats {
+               display: flex;
+               gap: 4px;
+               .divider {
+                  // width: 1px;
+                  border-left: 1px solid #6e6e6e;
+               }
+               .per {
+                  color: #6e6e6e;
                }
             }
          }
@@ -306,6 +453,13 @@ const Container = styled.div`
    }
    .wrapbox {
       margin-bottom: 25px;
+      .legend {
+         display: flex;
+         gap: 16px;
+         justify-content: center;
+         margin-top: 10px;
+         margin-bottom: 10px;
+      }
    }
    .wrapper_v2 {
       position: sticky;
@@ -409,32 +563,3 @@ export const CardTitle = styled.div`
 // }
 
 // console.log(generateRandomData(5));
-
-const CustomTooltip = ({ active, payload, label }) => {
-   if (active && payload && payload.length) {
-      return (
-         <StyledToolTip>
-            <p className="label">{label}</p>
-            <p className="intro">Нийт: {payload[0].value}</p>
-         </StyledToolTip>
-      )
-   }
-   return null
-}
-
-const StyledToolTip = styled.div`
-   border-radius: ${(props) => props.theme.halfBorderRadius};
-   background-color: ${(props) => props.theme.boxBackground};
-   box-shadow: hsl(206 22% 7% / 35%) 0px 10px 20px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
-   padding: 15px;
-   border: 1px solid ${(props) => props.theme.borderColor};
-   font-size: ${(props) => props.theme.fs3};
-   font-weight: ${(props) => props.theme.fontSemiBold};
-   .label {
-      margin-bottom: 12px;
-   }
-   .intro {
-      font-weight: ${(props) => props.theme.fontBold};
-      color: ${(props) => props.theme.mainColor};
-   }
-`
