@@ -21,10 +21,10 @@ const initialSort = { id: 'created_at', desc: true }
 
 const tabItems = [{ key: 'users', label: 'Хэрэглэгчид' }, ...items]
 
-const LoyaltyAction = (props) => {
+const LoyaltyAction = ({ props, earnData, refetch }) => {
    //earnData
    const navigate = useNavigate()
-   const { typeid, storeid } = useParams()
+   const { storeid } = useParams()
    const [isOpen, setIsOpen] = useState(false)
    const [select, setSelect] = useState(initialAction)
    const [selectUser, setSelectUser] = useState(false)
@@ -33,14 +33,14 @@ const LoyaltyAction = (props) => {
    const [currentTab, setCurrentTab] = useState('users')
    // const [search, setSearch] = useState('gang')
 
-   const { data: earnData, refetch } = useQuery({
-      queryKey: ['loyalty-config/earn/id', typeid],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.order,
-            url: `loyalty-config/earn/id/${typeid}`,
-         }),
-   })
+   // const { data: earnData, refetch } = useQuery({
+   //    queryKey: ['loyalty-config/earn/id', typeid],
+   //    queryFn: () =>
+   //       request({
+   //          mainUrl: window.urls.order,
+   //          url: `loyalty-config/earn/id/${typeid}`,
+   //       }),
+   // })
 
    const {
       data: userList,

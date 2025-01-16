@@ -107,7 +107,7 @@ const mainRoutes = [
       ],
    },
    {
-      name: 'Хэрэглэгчид',
+      name: 'Хэрэглэгч, Маркетинг',
       path: 'customers',
       icon: Dashboard, // webbuilder
       // chainHead: true,

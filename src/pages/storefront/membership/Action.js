@@ -24,14 +24,6 @@ const initial = {
    perks: [],
 }
 
-export const useMembershipUsers = ({ membership_id, enabled }) => {
-   return useQuery({
-      enabled: enabled,
-      queryKey: [qKey.membership, membership_id],
-      queryFn: () => request({ mainUrl: window.urls.userservice, url: `${qKey.membership}/id/${membership_id}` }),
-   })
-}
-
 const MembershipAction = (props) => {
    const navigate = useNavigate()
    const { typeid, storeid } = useParams()
@@ -52,7 +44,11 @@ const MembershipAction = (props) => {
       isFetching,
       refetch,
       isRefetching,
-   } = useMembershipUsers({ membership_id: typeid, enabled: !isCreate })
+   } = useQuery({
+      enabled: !isCreate,
+      queryKey: [qKey.membership, typeid],
+      queryFn: () => request({ mainUrl: window.urls.userservice, url: `${qKey.membership}/id/${typeid}` }),
+   })
 
    const { isLoading, mutate } = useMutation({
       mutationFn: (body) =>

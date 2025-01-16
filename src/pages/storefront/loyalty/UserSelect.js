@@ -4,18 +4,17 @@ import styled from 'styled-components'
 import { CiFilter } from 'react-icons/ci'
 import { VscListFilter } from 'react-icons/vsc'
 import { useForm } from 'react-hook-form'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import { useGetUsers, columnDefCustomer, FilterSelect } from '../storeuser/UserList'
 import { useSegment } from '../storeuser/segment'
 import { useSegmentUsers } from '../storeuser/segment/SegmentUsers'
 import { useMembership } from '../membership'
-// import { useMembershipUsers } from '../membership/Action'
 
 const items = [
    { key: 'users', label: 'Нийт хэрэглэгчид' },
    { key: 'segment', label: 'Сегментийн хэрэглэгчид' },
-   // { key: 'membership', label: 'Гишүүнчлэл' },
+   { key: 'membership', label: 'Гишүүнчлэл' },
 ]
 
 const initial = {
@@ -38,12 +37,19 @@ const UserSelect = ({ onSuccess }) => {
    const { data: segmentUsers, isFetchedAfterMount: segmentAfter, isFetching } = useSegmentUsers({ segment_id: watch('segment') })
 
    const { data: memberships, isLoading: membershipLoad } = useMembership({ disabled: current !== 'membership' })
-   // const {
-   //    data: membershipUsers,
-   // } = useMembershipUsers({
-   //    enabled: !!watch('membership') && current === 'membership',
-   //    membership_id: watch('membership'),
-   // })
+   const {
+      data: membershipUsers,
+      isFetching: MSUserFetching,
+      isFetchedAfterMount: afterMSUser,
+   } = useQuery({
+      queryKey: ['membershipUsers', watch('membership')],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.userservice,
+            url: `membership/members/list?ms_tier_id=${watch('membership')}`,
+         }),
+      enabled: !!watch('membership') && current === 'membership',
+   })
 
    useEffect(() => {
       if (segmentAfter) {
@@ -53,6 +59,15 @@ const UserSelect = ({ onSuccess }) => {
          )
       }
    }, [segmentAfter, watch('segment'), isFetching])
+
+   useEffect(() => {
+      if (afterMSUser) {
+         setValue(
+            'user_ids',
+            membershipUsers?.map((item) => item?.user?.id)
+         )
+      }
+   }, [afterMSUser, watch('membership'), MSUserFetching])
 
    const { mutate } = useMutation({
       mutationFn: (body) =>
@@ -84,14 +99,18 @@ const UserSelect = ({ onSuccess }) => {
       let filtered = []
       if (current === 'segment') {
          if (watch('segment') === '') return []
-         filtered = segmentUsers?.map((item) => ({ ...item, is_selected: !!watch('user_ids')?.find((el) => el === item.id), rowAction })) ?? []
+         filtered = segmentUsers ?? []
+      } else if (current === 'membership') {
+         if (watch('membership') === '') return []
+         filtered = membershipUsers?.map((item) => item.user)?.filter((item) => item?.id) ?? []
       } else {
-         filtered = data?.users?.map((item) => ({ ...item, is_selected: !!watch('user_ids')?.find((el) => el === item.id), rowAction })) ?? []
+         filtered = data?.users
       }
-      return switchSelected ? filtered?.filter((item) => !!watch('user_ids')?.find((el) => el === item.id)) : filtered ?? []
-   }, [switchSelected, watch('user_ids'), isFetchedAfterMount, segmentAfter, current, watch('segment')])
 
-   // console.log(membershipUsers, '-------->membershipUsers')
+      const addedAction = filtered?.map((item) => ({ ...item, is_selected: watch('user_ids')?.some((el) => el === item.id), rowAction }))
+
+      return switchSelected ? addedAction?.filter((item) => !!watch('user_ids')?.find((el) => el === item.id)) : addedAction ?? []
+   }, [switchSelected, watch('user_ids'), isFetchedAfterMount, segmentAfter, current, watch('segment'), watch('membership'), afterMSUser])
 
    return (
       <>
@@ -121,7 +140,7 @@ const UserSelect = ({ onSuccess }) => {
                      setValue('segment', '')
                      setPagination({ pageSize: 10, pageIndex: 0 })
                      setFilter({ type: '', search: '' })
-                     if(value === 'users') {
+                     if (value === 'users') {
                         refetch()
                      }
                   }}
@@ -146,7 +165,7 @@ const UserSelect = ({ onSuccess }) => {
                   />
                )}
                <Table
-                  loading={isLoading || segmentLoad}
+                  loading={isLoading || isFetching || MSUserFetching}
                   columns={[
                      {
                         header: '',
@@ -156,7 +175,7 @@ const UserSelect = ({ onSuccess }) => {
                            return (
                               <div>
                                  <Checkbox
-                                    checked={row.original.is_selected}
+                                    checked={row.original?.is_selected}
                                     onChange={(event) => {
                                        row.original?.rowAction(row.original, event)
                                     }}
@@ -174,8 +193,8 @@ const UserSelect = ({ onSuccess }) => {
                   manualPagination
                   pagination={pagination}
                   setPagination={setPagination}
-                  hideHead={filteredUsers?.length === 0}
-                  additionalRight={filteredUsers?.length > 0 && <FilterSelect {...{ filter, setFilter }} />}
+                  hideHead={filteredUsers?.length === 0 || current !== 'users'}
+                  additionalRight={<FilterSelect {...{ filter, setFilter }} />}
                   headAction={
                      current === 'users' && (
                         <Button

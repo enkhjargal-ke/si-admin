@@ -11,7 +11,6 @@ const ActionHome = () => {
    return (
       <>
          <CollectionData setCTActive={setCTActive} />
-
          <Dialog title="Контент удирдах" width={370} drawer open={ctActive} onCancel={(e) => setCTActive(e)}>
             <CollectionType setCTActive={setCTActive} />
          </Dialog>
