@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
 import Header from 'components/layouts/Header'
 import request from 'utils/request'
@@ -8,13 +8,15 @@ import { CommaPrice } from 'utils/CellRenders'
 import { formatISO, startOfDay, endOfDay, subDays } from 'date-fns'
 import { useDateForDashboard } from 'utils/hooks/useZustand'
 import DahsboardHeader from './DahsboardHeader'
-import { useParams } from 'react-router-dom'
+import { useParams, useSearchParams } from 'react-router-dom'
 import * as icons from './dashboard_icons'
 import VisitChart from './VisitChart'
 import Country from './Country'
 import ReactCountryFlag from 'react-country-flag'
 import { SocialIcon } from 'react-social-icons'
-import { FaArrowDownLong, FaArrowUpLong } from 'react-icons/fa6'
+import { FaArrowDownLong, FaArrowUpLong, FaArrowRightLong, FaArrowLeftLong } from 'react-icons/fa6'
+import { IoSearchOutline } from 'react-icons/io5'
+import { TextInput } from 'components/custom'
 // import { Table } from 'components/custom'
 // const agg_types = 'dashboard' | 'referrer' | 'device' | 'os' | 'browser' | 'country' | 'city' | 'events'
 
@@ -46,7 +48,14 @@ const IconsOfDevices = {
    Windows: icons.Windows,
    Linux: icons.Linux,
 }
-
+const viewSideItems = [
+   { label: 'Page', key: 'path' },
+   { label: 'Referrer', key: 'referrer' },
+   { label: 'Country', key: 'country' },
+   { label: 'Browsers', key: 'browser' },
+   { label: 'OS', key: 'os' },
+   { label: 'Device', key: 'device' },
+]
 // const CountUp = (toNumber) => {
 //    console.log(toNumber, "-------->toNumber")
 //    const initial = 0
@@ -60,6 +69,8 @@ const IconsOfDevices = {
 const Dashboard = (props) => {
    const { storeid } = useParams()
    const { dates, setDates } = useDateForDashboard()
+   const [searchParams, setSearchParams] = useSearchParams()
+   const view = searchParams.get('view')
 
    const getDefaultReq = (qkey) => {
       return {
@@ -122,6 +133,71 @@ const Dashboard = (props) => {
       queryFn: () => request(getDefaultBody('path')),
    })
 
+   const ListData = ({ data, name, hideMore = false }) => {
+      const [search, setSearch] = useState('')
+      return (
+         <div className="info_wrap">
+            {hideMore && (
+               <TextInput
+                  width="250px"
+                  addonBefore={<IoSearchOutline />}
+                  className="search_inp"
+                  radiusfull
+                  onlyInp
+                  value={search}
+                  onChange={(_, value) => setSearch(value)}
+                  placeholder="Хайх..."
+               />
+            )}
+            <div className="info_section">
+               {data
+                  ?.filter((it) => it.key.includes(search))
+                  ?.map((item, index) => (
+                     <div key={index} className="info_item">
+                        {name === 'browser' || name === 'os' || name === 'device' ? (
+                           <div className="field">
+                              <img src={IconsOfDevices[item.key] ?? icons.defaultIcon} /> <span className="labels">{item.key}</span>
+                           </div>
+                        ) : name === 'referrer' ? (
+                           <div className="field">
+                              <SocialIcon style={{ width: 16, height: 16, flexShrink: 0 }} url={item?.key} />
+                              <span className="label">{item.key}</span>
+                           </div>
+                        ) : name === 'country' ? (
+                           <div className="field">
+                              <ReactCountryFlag
+                                 countryCode={item.code}
+                                 svg
+                                 style={{
+                                    width: '20px',
+                                    height: '13px',
+                                 }}
+                              />
+                              {item.key}
+                           </div>
+                        ) : (
+                           <div className="field">
+                              <span className="label">{item.key}</span>
+                           </div>
+                        )}
+                        <div className="stats">
+                           <span className="value">{item?.uniq?.value ? CommaPrice(item?.uniq?.value) : CommaPrice(item?.doc_count)}</span>
+                           <div className="divider"></div>
+                           <span className="per">{CommaPrice(item?.percentage)}%</span>
+                        </div>
+                     </div>
+                  ))}
+            </div>
+            {!hideMore && (
+               <div className="more" onClick={() => setSearchParams({ view: name })}>
+                  Дэлгэрэнгүй
+                  <FaArrowRightLong />
+               </div>
+            )}
+         </div>
+      )
+   }
+
    return (
       <Container>
          <Header title={props.name} />
@@ -154,97 +230,66 @@ const Dashboard = (props) => {
             <CardTitle>Хандалт</CardTitle>
             <VisitChart data={visits} />
          </WrapperBox>
-         <div className="section_row section_row2">
-            <WrapperBox padding="0" className="wrapbox">
-               <CardTitle>Хуудсууд</CardTitle>
-               <div className="info_section">
-                  {paths?.map((item, index) => (
-                     <div key={index} className="info_item">
-                        <div className="field">
-                           {item?.key}
+         {view ? (
+            <div className="section_row section_row1_5">
+               <WrapperBox padding="0" className="view_wrap">
+                  <div className="back arg_item" onClick={() => setSearchParams({ view: '' })}>
+                     <FaArrowLeftLong />
+                     Буцах
+                  </div>
+                  <div className="arg_list">
+                     {viewSideItems.map((item, index) => (
+                        <div onClick={() => setSearchParams({ view: item?.key })} key={index} className={`arg_item ${item.key === view ? 'active' : ''}`}>
+                           {item?.label}
                         </div>
-                        <div className="stats">
-                           <span className="value">{CommaPrice(item?.doc_count)}</span>
-                           <div className="divider"></div>
-                           <span className="per">{CommaPrice(item?.percentage)}%</span>
-                        </div>
-                     </div>
-                  ))}
+                     ))}
+                  </div>
+               </WrapperBox>
+               <WrapperBox padding="0" className="wrapbox view_wrap">
+                  {view === 'path' && <ListData name={view} data={paths} hideMore />}
+                  {view === 'browser' && <ListData name={view} data={browserData?.result} hideMore />}
+                  {view === 'device' && <ListData name={view} data={Device?.result} hideMore />}
+                  {view === 'country' && <ListData name={view} data={countries?.result} hideMore />}
+                  {view === 'referrer' && <ListData name={view} data={referrers?.result} hideMore />}
+                  {view === 'os' && <ListData name={view} data={OsData?.result} hideMore />}
+               </WrapperBox>
+            </div>
+         ) : (
+            <>
+               <div className="section_row section_row2">
+                  <WrapperBox padding="0" className="wrapbox2">
+                     <CardTitle>Хуудсууд</CardTitle>
+                     <ListData name="path" data={paths?.slice([0], [10])} />
+                  </WrapperBox>
+                  <WrapperBox padding="0" className="wrapbox2">
+                     <CardTitle>Referrers</CardTitle>
+                     <ListData name="referrer" data={referrers?.result?.slice([0], [10])} />
+                  </WrapperBox>
                </div>
-            </WrapperBox>
-            <WrapperBox padding="0" className="wrapbox">
-               <CardTitle>Referrers</CardTitle>
-               <div className="info_section">
-                  {referrers?.result?.map((item, index) => (
-                     <div key={index} className="info_item">
-                        <div className="field">
-                           <SocialIcon style={{ width: 16, height: 16 }} url={item?.key} />
-                           {item?.key}
-                        </div>
-                        <div className="stats">
-                           <span className="value">{CommaPrice(item?.doc_count)}</span>
-                           <div className="divider"></div>
-                           <span className="per">{CommaPrice(item?.percentage)}%</span>
-                        </div>
-                     </div>
-                  ))}
+               <div className="section_row">
+                  <WrapperBox padding="0" className="wrapbox2">
+                     <CardTitle>Вебсайтын хандалт - Browsers</CardTitle>
+                     <ListData name="browser" data={browserData?.result?.slice([0], [10])} />
+                  </WrapperBox>
+                  <WrapperBox padding="0" className="wrapbox2">
+                     <CardTitle>Төхөөрөмжийн төрөл</CardTitle>
+                     <ListData name="device" data={Device?.result?.slice([0], [10])} />
+                  </WrapperBox>
+                  <WrapperBox padding="0" className="wrapbox2">
+                     <CardTitle>Төхөөрөмж - OS</CardTitle>
+                     <ListData name="os" data={OsData?.result?.slice([0], [10])} />
+                  </WrapperBox>
                </div>
-            </WrapperBox>
-         </div>
-         <div className="section_row">
-            <WrapperBox padding="0" className="wrapbox">
-               <CardTitle>Вебсайтын хандалт - Browsers</CardTitle>
-               <div className="info_section">
-                  {browserData?.result?.map((item, index) => (
-                     <SectionData key={index} item={item} />
-                  ))}
+               <div className="section_row section_row2_1">
+                  <Country data={countries?.result} />
+                  <WrapperBox padding="0" className="wrapbox2">
+                     <CardTitle>Улс орон</CardTitle>
+                     <ListData name="country" data={countries?.result?.slice([0], [10])} />
+                  </WrapperBox>
                </div>
-            </WrapperBox>
-            <WrapperBox padding="0" className="wrapbox">
-               <CardTitle>Төхөөрөмжийн төрөл</CardTitle>
-               <div className="info_section">
-                  {Device?.result?.map((item, index) => (
-                     <SectionData key={index} item={item} />
-                  ))}
-               </div>
-            </WrapperBox>
-            <WrapperBox padding="0" className="wrapbox">
-               <CardTitle>Төхөөрөмж - OS</CardTitle>
-               <div className="info_section">
-                  {OsData?.result?.map((item, index) => (
-                     <SectionData key={index} item={item} />
-                  ))}
-               </div>
-            </WrapperBox>
-         </div>
-         <div className="section_row section_row2_1">
-            <Country data={countries?.result} />
-            <WrapperBox padding="0" className="wrapbox">
-               <CardTitle>Улс орон</CardTitle>
-               <div className="info_section">
-                  {countries?.result?.map((item, index) => (
-                     <div key={index} className="info_item">
-                        <div className="field">
-                           <ReactCountryFlag
-                              countryCode={item.code}
-                              svg
-                              style={{
-                                 width: '20px',
-                                 height: '13px',
-                              }}
-                           />
-                           {item.key}
-                        </div>
-                        <div className="stats">
-                           <span className="value">{CommaPrice(item?.uniq?.value)}</span>
-                           <div className="divider"></div>
-                           <span className="per">{CommaPrice(item?.percentage)}%</span>
-                        </div>
-                     </div>
-                  ))}
-               </div>
-            </WrapperBox>
-         </div>
+            </>
+         )}
+
          {/* <WrapperBox padding="0" className="wrapbox">
             <CardTitle>Вебсайт-аар зочилсон хүний тоо</CardTitle>
             <ResponsiveContainer width="100%" aspect={4}>
@@ -334,21 +379,6 @@ const Dashboard = (props) => {
       </Container>
    )
 }
-
-const SectionData = ({ item }) => {
-   return (
-      <div className="info_item">
-         <div className="field">
-            <img src={IconsOfDevices[item.key] ?? icons.defaultIcon} /> <span className="labels">{item.key}</span>
-         </div>
-         <div className="stats">
-            <span className="value">{CommaPrice(item?.uniq?.value)}</span>
-            <div className="divider"></div>
-            <span className="per">{CommaPrice(item?.percentage)}%</span>
-         </div>
-      </div>
-   )
-}
 const MetricCard = ({ percentage }) => {
    return (
       <div className={`metric_item ${percentage > 0 ? 'inc' : 'dec'}`}>
@@ -399,6 +429,9 @@ const Container = styled.div`
          }
       }
    }
+   .section_row1_5 {
+      grid-template-columns: 1fr 5fr !important;
+   }
    .section_row2_1 {
       grid-template-columns: 2fr 1fr !important;
    }
@@ -410,13 +443,10 @@ const Container = styled.div`
       grid-template-columns: 1fr 1fr 1fr;
       gap: 30px;
       .info_section {
-         padding: 20px;
-         padding-top: 0px;
+         padding: 0 20px 20px 20px;
          display: flex;
          flex-direction: column;
          gap: 18px;
-         max-height: 350px;
-         overflow-y: scroll;
          .info_item {
             display: flex;
             align-items: center;
@@ -431,6 +461,12 @@ const Container = styled.div`
                .labels {
                   text-transform: capitalize;
                }
+               .label {
+                  text-overflow: ellipsis;
+                  width: 280px;
+                  white-space: nowrap;
+                  overflow: hidden;
+               }
                img {
                   width: 16px;
                   height: 16px;
@@ -441,13 +477,56 @@ const Container = styled.div`
                display: flex;
                gap: 4px;
                .divider {
-                  // width: 1px;
                   border-left: 1px solid #6e6e6e;
                }
                .per {
                   color: #6e6e6e;
                }
             }
+         }
+      }
+   }
+   .view_wrap {
+      padding: 20px;
+      margin-bottom: 25px;
+      .back {
+         justify-content: center;
+         margin-bottom: 10px;
+      }
+      .arg_list {
+         display: flex;
+         flex-direction: column;
+         gap: 4px;
+      }
+      .info_section {
+         padding: 0 !important;
+      }
+      .arg_item {
+         font-size: ${(props) => props.theme.fs3};
+         gap: 8px;
+         display: flex;
+         cursor: pointer;
+         border-radius: 6px;
+         padding: 10px;
+         :hover {
+            background: #fafafa;
+         }
+      }
+      .active {
+         font-weight: 700;
+      }
+      .search_inp {
+         margin-bottom: 16px;
+      }
+      .field {
+         overflow-x: scroll;
+         overflow-y: hidden;
+         .label {
+            width: auto !important;
+            white-space: unset !important;
+            // width: 280px;
+            // white-space: nowrap;
+            // overflow: hidden;
          }
       }
    }
@@ -459,6 +538,30 @@ const Container = styled.div`
          justify-content: center;
          margin-top: 10px;
          margin-bottom: 10px;
+      }
+   }
+   .wrapbox2 {
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      .info_wrap {
+         display: flex;
+         flex-direction: column;
+         height: 100%;
+         justify-content: space-between;
+         .more {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 8px;
+            cursor: pointer;
+            width: max-content;
+            align-self: center;
+            padding: 10px 20px;
+            :hover {
+               background: #f5f5f5;
+               border-radius: 8px;
+            }
+         }
       }
    }
    .wrapper_v2 {
