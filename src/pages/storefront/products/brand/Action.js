@@ -79,11 +79,11 @@ const Action = ({ selected, handle, refetch }) => {
                tooltip={<SlugOnContent route="brands" slug={brand.slug} />}
             />
 
-            <div className="slugify">
+            <StyledSlugify>
                <span className="text_value">
                   Холбоос (slug): <TagActive className="custom">{brand.slug}</TagActive>
                </span>
-            </div>
+            </StyledSlugify>
 
             <ImagesAction state={brand} setValue={setValue} onChange={setValue} />
             <div className="button_par">
@@ -98,22 +98,24 @@ const Action = ({ selected, handle, refetch }) => {
 
 export default Action
 
-const StyledAction = styled.form`
-   padding: 25px 30px;
-   .slugify {
-      padding-bottom: 55px;
-      color: ${(props) => props.theme.lightTextColor};
-      font-weight: ${(props) => props.theme.fontSemiBold};
-      .text_value {
-         display: flex;
-         align-items: center;
-         gap: 10px;
-         font-size: ${(props) => props.theme.fs2};
-         .custom {
-            font-size: ${(props) => props.theme.fs};
-         }
+export const StyledSlugify = styled.div`
+   padding-bottom: 55px;
+   color: ${(props) => props.theme.lightTextColor};
+   font-weight: ${(props) => props.theme.fontSemiBold};
+   .text_value {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: ${(props) => props.theme.fs2};
+      .custom {
+         font-size: ${(props) => props.theme.fs};
       }
    }
+`
+
+const StyledAction = styled.form`
+   padding: 25px 30px;
+
    .button_par {
       display: flex;
       justify-content: flex-end;

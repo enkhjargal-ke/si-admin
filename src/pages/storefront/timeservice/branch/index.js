@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { qKey } from 'utils/config/queryKeys';
 import request from 'utils/request';
 import { BiDotsHorizontalRounded } from 'react-icons/bi';
-import { StyledCard, StyledCategory } from 'pages/storefront/products/category';
+import { StyledCard, StyledCardWithBG } from 'pages/storefront/products/category';
 import { Skeleton } from 'components/custom';
 import EmptyState from 'components/EmptyState';
 import { Empty as EmptySVG } from 'components/svgs/advanced';
@@ -30,7 +30,7 @@ const Branches = (props) => {
    });
 
    return (
-      <StyledCategory>
+      <StyledCardWithBG>
          <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext={props.name + ' нэмэх'} />
 
          {!isLoading && data?.length === 0 ? (
@@ -77,7 +77,7 @@ const Branches = (props) => {
                )}
             </div>
          )}
-      </StyledCategory>
+      </StyledCardWithBG>
    );
 };
 export default Branches;

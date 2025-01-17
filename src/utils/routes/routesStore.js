@@ -78,7 +78,7 @@ const TripCategoryAction = React.lazy(() => import('pages/storefront/trip/Catego
 const TripOrder = React.lazy(() => import('pages/storefront/trip/Order'))
 const TripOrderAction = React.lazy(() => import('pages/storefront/trip/Order/Action'))
 const Loyalty = React.lazy(() => import('pages/storefront/loyalty'))
-const LoyaltyAction = React.lazy(() => import('pages/storefront/loyalty/LoyaltyAction'))
+const LoyaltyAction = React.lazy(() => import('pages/storefront/loyalty/ActionPage'))
 
 const Coupon = React.lazy(() => import('pages/storefront/coupon'))
 const CouponAction = React.lazy(() => import('pages/storefront/coupon/couponAction'))

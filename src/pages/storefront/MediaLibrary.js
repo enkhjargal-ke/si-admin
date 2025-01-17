@@ -10,6 +10,5 @@ const MediaLibrary = () => {
 export default MediaLibrary
 
 const Container = styled.div`
-    // padding:0px ${props=>props.theme.mainPadding}px;
     position:relative;
 `

@@ -1,6 +1,6 @@
 import React from 'react';
 import Header from 'components/layouts/Header';
-import { StyledCategory, StyledCard } from '../category';
+import { StyledCardWithBG, StyledCard } from '../category';
 // import { initialAction } from 'utils/config/enums';
 // import Action from './Action';
 import { useNavigate } from 'react-router-dom';
@@ -25,14 +25,11 @@ const Collections = (props) => {
             mainUrl: window.urls.product,
             url: 'collection/search',
             method: 'post',
-            // body: {
-            //    parentId: '0',
-            // },
          }),
    });
 
    return (
-      <StyledCategory>
+      <StyledCardWithBG>
          <Header
             headerAsset={props.headerAsset}
             title={props.name}
@@ -93,7 +90,7 @@ const Collections = (props) => {
          {/* <Dialog padding="25px 0px" width={700} title={name} open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
             <Action {...{ setSelect, select }} />
          </Dialog> */}
-      </StyledCategory>
+      </StyledCardWithBG>
    );
 };
 

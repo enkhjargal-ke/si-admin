@@ -15,27 +15,27 @@ import CategoryAction from './CategoryAction'
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi'
 import { permissionKey } from 'components/PermissionWrapper'
 
-const fecthBodyCategory = {
-   mainUrl: window.urls.product,
-   url: 'category/search',
-   method: 'post',
-   body: {
-      parentId: '0',
-      sort: {
-         field: 'createdAt',
-         order: 'desc',
-      },
-   },
-}
 const Category = (props) => {
    const [select, setSelect] = useState(initialAction)
    const { data, isLoading } = useQuery({
       queryKey: [`${qKey.category}/search`],
-      queryFn: () => request(fecthBodyCategory),
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'category/search',
+            method: 'post',
+            body: {
+               parentId: '0',
+               sort: {
+                  field: 'createdAt',
+                  order: 'desc',
+               },
+            },
+         }),
    })
 
    return (
-      <StyledCategory>
+      <StyledCardWithBG>
          <Header
             headerAsset={props.headerAsset}
             title={`${props.name}  ${data?.itemCount ? ` / ${data?.itemCount} ` : ``}`}
@@ -96,7 +96,7 @@ const Category = (props) => {
          <Dialog drawer title="Ангилал" open={select.isOpen} onCancel={(e) => setSelect({ isOpen: e })}>
             <CategoryAction {...{ setSelect, select }} />
          </Dialog>
-      </StyledCategory>
+      </StyledCardWithBG>
    )
 }
 
@@ -116,13 +116,13 @@ export const StyledCard = styled.div`
 `}
 `
 
-export const StyledCategory = styled.div`
+export const StyledCardWithBG = styled.div`
    .card_parent {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      // @media (min-width: 1700px) {
-      //    grid-template-columns: repeat(4, 1fr);
-      // }
+      @media (min-width: 1500px) {
+         grid-template-columns: repeat(4, 1fr);
+      }
       grid-gap: 30px;
       margin-bottom: 40px;
       .cards {
@@ -159,11 +159,11 @@ export const StyledCategory = styled.div`
             .name_title {
                color: #fff;
                font-weight: ${(props) => props.theme.fontSemiBold};
-               font-size: 17px;
+               font-size: 15px;
                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
                letter-spacing: 0.3px;
                padding: 0px 15px;
-               height: 48px;
+               height: 40px;
                cursor: pointer;
                display: flex;
                align-items: center;
@@ -205,19 +205,19 @@ export const StyledCategory = styled.div`
             align-items: center;
             justify-content: space-between;
             padding: 0px 15px;
-            height: 48px;
+            height: 42px;
             .active_tag {
                position: relative;
                z-index: 1;
                background-color: #7a92a5;
                color: #fff;
-               height: 22px;
+               height: 20px;
                padding: 0px 10px;
                display: grid;
                place-items: center;
                border-radius: ${(props) => props.theme.halfBorderRadius};
                font-weight: ${(props) => props.theme.fontSemiBold};
-               font-size: 10.5px;
+               font-size: 10px;
                letter-spacing: 0.4px;
             }
             .publish_true {
@@ -228,15 +228,15 @@ export const StyledCategory = styled.div`
                z-index: 1;
                cursor: pointer;
                border-radius: 50%;
-               height: 28px;
-               width: 28px;
+               height: 26px;
+               width: 26px;
                display: flex;
                color: #fff;
                align-items: center;
                justify-content: center;
                svg {
                   color: #fff;
-                  font-size: 20px;
+                  font-size: 18px;
                }
                &:hover {
                   background-color: ${(props) => props.theme.boxBackground};
