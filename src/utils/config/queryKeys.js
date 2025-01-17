@@ -52,8 +52,8 @@ export const qKey = Object.freeze({
    credential:'credential',
    permission:'permission',
 
-
    earn_list:'earn/list',
+   get_config:'loyalty-config/ref/id',
    redeem_config:'redeem/config',
    expiry_config:'expiry/config',
 
