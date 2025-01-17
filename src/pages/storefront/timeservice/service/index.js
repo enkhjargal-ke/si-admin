@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { StyledCategory } from 'pages/storefront/products/category'
+import { StyledCardWithBG } from 'pages/storefront/products/category'
 import Header from 'components/layouts/Header'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -49,7 +49,7 @@ const index = (props) => {
       navigate(`${data.id}`)
    }
    return (
-      <StyledCategory>
+      <StyledCardWithBG>
          <Header headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext={props.name + ' нэмэх'} />
          <Table
             loading={isLoading}
@@ -67,7 +67,7 @@ const index = (props) => {
          <Dialog open={selectData.isOpen} onCancel={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))}>
             <DeleteContent handle={() => mutate({ id: selectData?.id })} modal={(e) => setSelectData((prev) => ({ ...prev, isOpen: e }))} isLoading={updateLoad} />
          </Dialog>
-      </StyledCategory>
+      </StyledCardWithBG>
    )
 }
 

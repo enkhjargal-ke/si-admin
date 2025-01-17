@@ -71,7 +71,7 @@ const LoyaltyAction = ({ props, earnData, refetch }) => {
             height="80px"
             data={[
                { title: props?.headerAsset?.name, onClick: () => navigate(`/webspaces/${storeid}/customers`) },
-               { title: 'Лояалти жагсаалт', onClick: () => navigate(`/webspaces/${storeid}/customers/loyalty`) },
+               // { title: 'Лояалти жагсаалт', onClick: () => navigate(`/webspaces/${storeid}/customers/loyalty`) },
                {
                   title: 'Лояалти хөтөлбөр',
                   isActive: true,
@@ -82,6 +82,9 @@ const LoyaltyAction = ({ props, earnData, refetch }) => {
                   <Button onClick={() => setSelectUser(true)} icon={<RiUser3Line />} fullradius variant="secondary">
                      Хэрэглэгч оруулах
                   </Button>
+                  {/* <Button onClick={() => navigate(earnData?.id)} icon={<Settings />} fullradius>
+                     Хөтөлбөрийн удирдлага
+                  </Button> */}
                   <Button onClick={() => setIsOpen(true)} icon={<Settings />} fullradius>
                      Хөтөлбөрийн удирдлага
                   </Button>

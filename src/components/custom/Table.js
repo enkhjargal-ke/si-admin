@@ -20,6 +20,7 @@ import { MdKeyboardArrowDown } from 'react-icons/md'
 import { GoTrash } from 'react-icons/go'
 import { TooltipComponent } from 'components/custom'
 import PermissionWrapper from 'components/PermissionWrapper'
+import { StyledCardWithBG } from 'pages/storefront/products/category'
 
 // interface ReactTableProps<TData, TValue> {
 //    data: TData[]
@@ -220,119 +221,110 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
             )}
             {loading && <Loading load inside />}
             <PermissionWrapper forceSkip={!props.protectedKey || loading} size="lg" accessKey={props.protectedKey}>
-               {props.asTable ?? (
-                  <table
-                  // {...{
-                  //    style: {
-                  //       width: table.getCenterTotalSize(),
-                  //    },
-                  // }}
-                  >
-                     {/* <colgroup>
-                        <col style="width: 20px;" />
-                        <col style="width: 30px;" />
-                        <col style="width: 20px;" />
-                        <col style="width: 20px;" />
-                        <col style="width: 20px;" />
-                     </colgroup> */}
-
-                     {hideTh ? null : (
-                        <thead>
-                           {table.getHeaderGroups().map((headerGroup) => (
-                              <tr key={headerGroup.id}>
-                                 {headerGroup.headers.map((header) => {
-                                    return (
-                                       <th
-                                          key={header.id}
-                                          colSpan={header.colSpan}
-                                          style={{
-                                             // width: header.column.columnDef.size,
-                                             // maxWidth: header.column.columnDef.size,
-                                             // minWidth: header.column.columnDef.size,
-                                             width: `${header.column.getSize()}px`,
-                                             maxWidth: `${header.column.getSize()}px`,
-                                             position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
-                                             right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
-                                          }}
-                                          {...{
-                                             className: header.column.getCanSort() ? `${header.column.getIsSorted() ? `sorted_head` : ``}` : 'normal_th',
-                                             onClick: header.column.getToggleSortingHandler(),
-                                          }}
-                                       >
-                                          {header.isPlaceholder ? null : (
-                                             <TooltipComponent sideOffset={4} content={header.column.columnDef.header}>
-                                                <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
-                                                   {flexRender(header.column.columnDef.header, header.getContext())}
-                                                   <div className="sort_svg">
-                                                      {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
-                                                      {{
-                                                         asc: <ToTopArrow />,
-                                                         desc: <ToTopArrow className="desc_icon" />,
-                                                      }[header.column.getIsSorted()] ?? null}
-                                                   </div>
-                                                </div>
-                                             </TooltipComponent>
-                                          )}
-                                          {/* {header.column.getCanResize() && (
-                                                   <div
-                                                      onMouseDown={header.getResizeHandler()}
-                                                      onTouchStart={header.getResizeHandler()}
-                                                      className={`resizer ${header.column.getIsResizing() ? 'isResizing' : ''}`}
-                                                   ></div>
-                                          )} */}
-                                       </th>
-                                    )
-                                 })}
-                              </tr>
-                           ))}
-                        </thead>
-                     )}
-                     <tbody>
-                        {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
-                           <tr>
-                              <td colSpan={table.getVisibleLeafColumns()?.length}>
-                                 <div className="empty_table">
-                                    <Empty />
-                                    <div className="text_empty">Мэдээлэл байхгүй байна</div>
-                                 </div>
-                              </td>
-                           </tr>
-                        ) : (
-                           table.getRowModel().rows.map((row) => {
-                              return (
-                                 <tr key={row.id} className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}>
-                                    {row.getVisibleCells().map((cell) => {
+               {props.asTable ??
+                  (props.isCardView ? (
+                     <StyledCardWithBG>
+                        <span />
+                     </StyledCardWithBG>
+                  ) : (
+                     <table>
+                        {hideTh ? null : (
+                           <thead>
+                              {table.getHeaderGroups().map((headerGroup) => (
+                                 <tr key={headerGroup.id}>
+                                    {headerGroup.headers.map((header) => {
                                        return (
-                                          <TableData
-                                             key={cell.id}
-                                             onClick={() => {
-                                                const accKey = cell.column.columnDef.accessorKey
-                                                if (accKey !== 'action' && !cell?.column?.columnDef?.asAction) {
-                                                   action?.(true, 'edit', row.original)
-                                                }
+                                          <th
+                                             key={header.id}
+                                             colSpan={header.colSpan}
+                                             style={{
+                                                // width: header.column.columnDef.size,
+                                                // maxWidth: header.column.columnDef.size,
+                                                // minWidth: header.column.columnDef.size,
+                                                width: `${header.column.getSize()}px`,
+                                                maxWidth: `${header.column.getSize()}px`,
+                                                position: isScroll && header.column.columnDef.accessorKey === 'action' ? `sticky` : `visible`,
+                                                right: isScroll && header.column.columnDef.accessorKey === 'action' ? `0` : ``,
                                              }}
                                              {...{
-                                                className: cell.column.id === 'action' ? `` : 'one_line_row',
-                                                key: cell.id,
-                                                rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
-                                                action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
-                                                style: {
-                                                   width: `${cell.column.getSize()}px`,
-                                                   maxWidth: `${cell.column.getSize()}px`,
-                                                },
+                                                className: header.column.getCanSort() ? `${header.column.getIsSorted() ? `sorted_head` : ``}` : 'normal_th',
+                                                onClick: header.column.getToggleSortingHandler(),
                                              }}
                                           >
-                                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                          </TableData>
+                                             {header.isPlaceholder ? null : (
+                                                <TooltipComponent sideOffset={4} content={header.column.columnDef.header}>
+                                                   <div className={`${header.column.columnDef.accessorKey === 'action' ? `` : `one_line_row`} thead_item`}>
+                                                      {flexRender(header.column.columnDef.header, header.getContext())}
+                                                      <div className="sort_svg">
+                                                         {/* {header.column.getCanSort() && !header.column.getIsSorted() && <TwoSideArrow />} */}
+                                                         {{
+                                                            asc: <ToTopArrow />,
+                                                            desc: <ToTopArrow className="desc_icon" />,
+                                                         }[header.column.getIsSorted()] ?? null}
+                                                      </div>
+                                                   </div>
+                                                </TooltipComponent>
+                                             )}
+                                             {/* {header.column.getCanResize() && (
+                                                <div
+                                                   onMouseDown={header.getResizeHandler()}
+                                                   onTouchStart={header.getResizeHandler()}
+                                                   className={`resizer ${header.column.getIsResizing() ? 'isResizing' : ''}`}
+                                                ></div>
+                                       )} */}
+                                          </th>
                                        )
                                     })}
                                  </tr>
-                              )
-                           })
+                              ))}
+                           </thead>
                         )}
-                     </tbody>
-                  </table>
-               )}
+                        <tbody>
+                           {data?.length <= 0 || table.getFilteredRowModel().rows?.length <= 0 ? (
+                              <tr>
+                                 <td colSpan={table.getVisibleLeafColumns()?.length}>
+                                    <div className="empty_table">
+                                       <Empty />
+                                       <div className="text_empty">Мэдээлэл байхгүй байна</div>
+                                    </div>
+                                 </td>
+                              </tr>
+                           ) : (
+                              table.getRowModel().rows.map((row) => {
+                                 return (
+                                    <tr key={row.id} className={props.editable ? `` : `td_rows ${row.original?.isCollapsed ? 'collapsed' : ''}`}>
+                                       {row.getVisibleCells().map((cell) => {
+                                          return (
+                                             <TableData
+                                                key={cell.id}
+                                                onClick={() => {
+                                                   const accKey = cell.column.columnDef.accessorKey
+                                                   if (accKey !== 'action' && !cell?.column?.columnDef?.asAction) {
+                                                      action?.(true, 'edit', row.original)
+                                                   }
+                                                }}
+                                                {...{
+                                                   className: cell.column.id === 'action' ? `` : 'one_line_row',
+                                                   key: cell.id,
+                                                   rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
+                                                   action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
+                                                   style: {
+                                                      width: `${cell.column.getSize()}px`,
+                                                      maxWidth: `${cell.column.getSize()}px`,
+                                                   },
+                                                }}
+                                             >
+                                                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                             </TableData>
+                                          )
+                                       })}
+                                    </tr>
+                                 )
+                              })
+                           )}
+                        </tbody>
+                     </table>
+                  ))}
             </PermissionWrapper>
          </div>
 
