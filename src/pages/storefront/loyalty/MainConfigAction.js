@@ -1,11 +1,12 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import styled from 'styled-components'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import request, { useReFetch } from 'utils/request'
-import { SelectInput, Switch, TextInput, Table, Button } from 'components/custom'
+import { SelectInput, Switch, TextInput, Table, Button, Dialog } from 'components/custom'
 import { Loyalty_Product, Loyalty_Book, Loyalty_Signup } from 'components/svgs/advanced'
 import { qKey } from 'utils/config/queryKeys'
+import DeleteContent from 'components/DeleteContent'
 
 export const rewardType = [
    { value: 'fixed', label: 'Тогтмол оноогоор' },
@@ -22,7 +23,6 @@ const initial = {
    on_res: true,
    on_book: true,
    on_trip: true,
-
    reward_rate: 100, // togtmol 100% aar yvj bga odoogoor
    condition_value: 0, //  sequence_order, per_instance - zowhon ene 2 deer ajillana ( 2 dahi hudaltan avaltan deer geh met )
    // trigger_type: '',
@@ -33,7 +33,8 @@ export const getRefConfig = () => {
    return useQuery({ queryKey: ['ref/config'], queryFn: () => request({ mainUrl: window.urls.order, url: 'loyalty-config/ref/list', method: 'post' }) })
 }
 
-const MainConfigAction = ({ onSuccessed, earnData }) => {
+const MainConfigAction = ({ onSuccessed, earnData, createdWays, actionType }) => {
+   const [confirmDelete, setConfirmDelete] = useState(false)
    const { data, isLoading } = getRefConfig()
    const { control, setValue, watch, handleSubmit, reset } = useForm({ defaultValues: initial })
 
@@ -47,7 +48,7 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
       mutationFn: (body) =>
          request({
             mainUrl: window.urls.order,
-            url: `loyalty-config/earn/${earnData ? `update/${earnData?.id}` : `create`}`,
+            url: `loyalty-config/earn/${earnData?.id ? `update/${earnData?.id}` : `create`}`,
             method: earnData?.id ? 'put' : 'post',
             body: body,
             successAlert: true,
@@ -65,8 +66,23 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
       },
    })
 
+   // /loyalty-config/earn/delete/{ruleid}
+
+   const { mutate: deleteMutate, isLoading: deleteLoading } = useMutation({
+      mutationFn: () =>
+         request({
+            mainUrl: window.urls.order,
+            url: `loyalty-config/earn/delete/${earnData?.id}`,
+            method: `delete`,
+         }),
+      onSuccess: () => {
+         onSuccessed()
+         useReFetch(qKey.earn_list)
+      },
+   })
+
    const onSubmit = (data) => {
-      if (earnData) {
+      if (earnData?.id) {
          mutate(data)
       } else {
          TrierMutate()
@@ -75,7 +91,9 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
 
    return (
       <StyledMainConfig onSubmit={handleSubmit(onSubmit)}>
-         {/* <SelectInput isLoading={isLoading} label="Төрөл" /> */}
+         <Dialog depth={2} open={confirmDelete} onCancel={() => setConfirmDelete(false)}>
+            <DeleteContent handle={() => deleteMutate()} modal={(e) => setConfirmDelete(e)} isLoading={deleteLoading} />
+         </Dialog>
          <div className="row">
             <SelectInput
                isLoading={isLoading}
@@ -83,7 +101,8 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
                control={control}
                label="Дүрэмний төрөл"
                rules={{ required: 'Дүрэмний төрөл сонгоно уу' }}
-               options={data ?? []}
+               isDisabled={actionType === 'edit'}
+               options={actionType === 'edit' ? data : data?.filter((item) => !createdWays?.includes(item.condition_type)) ?? []}
                selectValue="condition_type"
                onChange={(val) => {
                   setValue('trigger_type', data?.find((item) => item.condition_type === val?.condition_type)?.trigger_type ?? '')
@@ -181,6 +200,9 @@ const MainConfigAction = ({ onSuccessed, earnData }) => {
             />
          )}
          <div className="btn_par">
+            <Button onClick={() => setConfirmDelete(true)} loading={deleteLoading} danger type="button" fullradius>
+               Устгах
+            </Button>
             <Button loading={mutateLoading} type="submit" fullradius>
                Хадгалах
             </Button>
@@ -205,7 +227,7 @@ const StyledMainConfig = styled.form`
    }
    .btn_par {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       padding-top: 25px;
    }
    .tag {

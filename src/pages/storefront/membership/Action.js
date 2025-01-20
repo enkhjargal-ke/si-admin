@@ -69,7 +69,10 @@ const MembershipAction = (props) => {
             navigate(`/webspaces/${storeid}/customers/membership/${resdata?.id}`)
          }
 
-         if (variables.method === 'put') refetch()
+         if (variables.method === 'put') {
+            refetch()
+            navigate(`/webspaces/${storeid}/customers/membership`)
+         }
       },
    })
 
