@@ -22,6 +22,8 @@ import ContentImage from 'components/ImageContent'
 import { RiArrowRightSLine } from 'react-icons/ri'
 import { permissionKey } from 'components/PermissionWrapper'
 import { IoMdCloseCircle } from 'react-icons/io'
+// import Productfilters from './container/utils/Productfilters'
+
 // import {
 //    SelectCategory,
 //    // AdditionalInfo,

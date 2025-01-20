@@ -7,7 +7,6 @@ import { qKey } from 'utils/config/queryKeys'
 import { Dialog, Skeleton, TagActive } from 'components/custom'
 import Action, { StyledSlugify } from './Action'
 import EmptyState from 'components/EmptyState'
-import { Empty } from 'components/svgs/advanced'
 import { initialAction } from 'utils/config/enums'
 import { permissionKey } from 'components/PermissionWrapper'
 import { StyledCardWithBG, StyledCard } from 'pages/storefront/products/category'
@@ -49,8 +48,8 @@ const Brand = (props) => {
    return (
       <StyledCards>
          <Header protectedKey={permissionKey.ecom_brand_create} headerAsset={props?.headerAsset} onClick={() => handle(true, 'add', {})} title={props.name} />
-         {data?.length === 0 ? (
-            <EmptyState icon={<Empty />} action={() => handle(true, 'add', {})} title="Анхны брэнд үүсгэх" actionTitle={`Шинэ брэнд`} />
+         {data?.data?.length === 0 ? (
+            <EmptyState action={() => handle(true, 'add', {})} title="Анхны брэнд үүсгэх" actionTitle={`Шинэ брэнд`} />
          ) : (
             <div className="card_parent">
                {isLoading ? (
