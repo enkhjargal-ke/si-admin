@@ -4,9 +4,8 @@ import Header from 'components/layouts/Header'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import EmptyState from 'components/EmptyState'
 import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
-import { useForm } from 'react-hook-form'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
-import { Table, Dialog, ImageHolder, TooltipComponent, Button, SelectInput, TagActive } from 'components/custom'
+import { Table, Dialog, ImageHolder, TooltipComponent, Button, TagActive } from 'components/custom'
 import request from 'utils/request'
 // import Brands from './container/Brands'
 import { qKey } from 'utils/config/queryKeys'
@@ -22,7 +21,7 @@ import ContentImage from 'components/ImageContent'
 import { RiArrowRightSLine } from 'react-icons/ri'
 import { permissionKey } from 'components/PermissionWrapper'
 import { IoMdCloseCircle } from 'react-icons/io'
-// import Productfilters from './container/utils/Productfilters'
+import Productfilters from './component/ProductFilter'
 
 // import {
 //    SelectCategory,
@@ -52,7 +51,6 @@ const Products = (props) => {
    const [sort, setSort] = useState([initialSort])
    const [filters, setFilters] = useCustomSearchParams()
    const [isOpen, setIsOpen] = useState(false)
-
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch] = useState('')
@@ -89,6 +87,7 @@ const Products = (props) => {
                search: search,
                ...(filters?.category ? { category: filters.category } : {}),
                ...(filters?.brand ? { brand: filters.brand } : {}),
+               ...(filters?.collection ? { collection: filters.collection } : {}),
                ...convertSort(sort),
             },
          }),
@@ -103,6 +102,16 @@ const Products = (props) => {
          request({
             mainUrl: window.urls.product,
             url: 'category/dictionary',
+         }),
+   })
+
+   const { data: collection = [] } = useQuery({
+      queryKey: [`${qKey.collection}/search`],
+      queryFn: () =>
+         request({
+            mainUrl: window.urls.product,
+            url: 'collection/search',
+            method: 'post',
          }),
    })
 
@@ -145,8 +154,9 @@ const Products = (props) => {
    }
 
    const filterAsset = {
-      category: category?.filter((item) => item._source?.path !== '').map((item) => ({ value: item._source?.path, label: item._source?.translations['mn']?.name })) ?? [],
-      brand: brandData?.filter((item) => item._source?.path !== '').map((item) => ({ value: item._source?.slug, label: item._source?.name })) ?? [],
+      category: category?.filter((item) => item._source?.path !== '')?.map((item) => ({ value: item._source?.path, label: item._source?.translations['mn']?.name, ...item?._source })) ?? [],
+      brand: brandData?.map((item) => ({ value: item._source?.slug, label: item._source?.name })) ?? [],
+      collection: collection?.map((item) => ({ value: item._id, label: item._source?.name })) ?? [],
    }
 
    const renderFilters = () => {
@@ -155,7 +165,7 @@ const Products = (props) => {
          .map((item, index) => {
             return (
                <div className="filtered_button" key={index}>
-                  {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
+                  <div className="one_line">{filterAsset[item]?.find((element) => element.value === filters[item])?.label}</div>
                   <IoMdCloseCircle
                      onClick={() => {
                         delete filters[item]
@@ -179,7 +189,7 @@ const Products = (props) => {
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
       <StyledProduct>
-          <CartButton />
+         <CartButton />
          <Header protectedKey={permissionKey.ecom_product_create} headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
          {!search && data?.data?.hits?.hits?.length === 0 && Object.keys(filters)?.length < 3 ? (
             <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
@@ -224,8 +234,8 @@ const Products = (props) => {
                isLoading={updateLoad}
             />
          </Dialog>
-         <Dialog drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
-            <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']} />
+         <Dialog width={300} drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
+            <Productfilters {...{ filters, setFilters, setIsOpen }} collection={filterAsset['collection']} brandData={filterAsset['brand']} category={filterAsset['category']} />
          </Dialog>
       </StyledProduct>
    )
@@ -234,9 +244,8 @@ const Products = (props) => {
 export default Products
 
 const StyledProduct = styled.div`
-   margin-bottom:80px;
+   margin-bottom: 80px;
 `
-
 const StyledAction = styled.div`
    display: flex;
    align-items: center;
@@ -282,44 +291,6 @@ const StyledAction = styled.div`
       svg {
          font-size: 16px;
       }
-   }
-`
-
-const initial = {
-   category: '',
-   brand: '',
-}
-
-const FilterComponent = ({ filters, setFilters, brandData, category }) => {
-   const { watch, control, reset } = useForm({ mode: 'onChange', defaultValues: initial })
-   const filterData = watch()
-
-   useEffect(() => {
-      reset(filters)
-   }, [])
-
-   useEffect(() => {
-      let values = {}
-      Object.keys(filterData ?? {}).forEach((item) => {
-         if (filterData[item] !== '' && filterData[item] !== 'undefined' && !!filterData[item]) {
-            values[item] = filterData[item]
-         }
-      })
-      setFilters(values)
-   }, [filterData?.brand, filterData?.category])
-
-   return (
-      <StyledFilterContent>
-         <SelectInput label="Ангилал" control={control} name="category" options={category} />
-         <SelectInput label="Брэнд" control={control} name="brand" options={brandData} />
-      </StyledFilterContent>
-   )
-}
-
-const StyledFilterContent = styled.div`
-   padding: 34px;
-   .row {
-      margin-bottom: 25px;
    }
 `
 

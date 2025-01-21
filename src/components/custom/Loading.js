@@ -30,7 +30,7 @@ export const rotate = keyframes`
 
 const MainLoadStyle = styled.div`
    position: ${(props) => (props.inside ? `absolute` : `fixed`)};
-   z-index: 10000;
+   z-index: 1000;
    top: 0;
    left: 0;
    width: ${(props) => (props.inside ? `100%` : `100dvw`)};

@@ -135,6 +135,9 @@ const Dashboard = (props) => {
 
    const ListData = ({ data, name, hideMore = false }) => {
       const [search, setSearch] = useState('')
+
+      // console.log(data, '----->hehe')
+
       return (
          <div className="info_wrap">
             {hideMore && (

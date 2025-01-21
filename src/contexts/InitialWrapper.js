@@ -112,7 +112,7 @@ export const useAuthHook = () => {
    return { checkAuth, handleSignOut, handleSignIn, signInWithConfirm, currentSession }
 }
 
-const InitialWrapper = ({ children }) => {
+export const InitialWrapper = ({ children }) => {
    const { checkAuth } = useAuthHook()
 
    useEffect(() => {
@@ -122,4 +122,4 @@ const InitialWrapper = ({ children }) => {
    return children
 }
 
-export default InitialWrapper
+// export default InitialWrapper

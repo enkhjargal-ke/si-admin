@@ -305,7 +305,6 @@ const TableComponent = ({ columns = [], data = [], loading, action, headAction, 
                                                 }}
                                                 {...{
                                                    className: cell.column.id === 'action' ? `` : 'one_line_row',
-                                                   key: cell.id,
                                                    rawStyle: cell?.column?.columnDef?.rawStyle ?? '',
                                                    action: cell.column.id === 'action' && !!isScroll ? 'true' : 'false',
                                                    style: {
