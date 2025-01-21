@@ -13,7 +13,7 @@ import * as icons from './dashboard_icons'
 import VisitChart from './VisitChart'
 import Country from './Country'
 import ReactCountryFlag from 'react-country-flag'
-import { SocialIcon } from 'react-social-icons'
+// import { SocialIcon } from 'react-social-icons'
 import { FaArrowDownLong, FaArrowUpLong, FaArrowRightLong, FaArrowLeftLong } from 'react-icons/fa6'
 import { IoSearchOutline } from 'react-icons/io5'
 import { TextInput } from 'components/custom'
@@ -135,6 +135,9 @@ const Dashboard = (props) => {
 
    const ListData = ({ data, name, hideMore = false }) => {
       const [search, setSearch] = useState('')
+
+      // console.log(data, '----->hehe')
+
       return (
          <div className="info_wrap">
             {hideMore && (
@@ -160,7 +163,7 @@ const Dashboard = (props) => {
                            </div>
                         ) : name === 'referrer' ? (
                            <div className="field">
-                              <SocialIcon style={{ width: 16, height: 16, flexShrink: 0 }} url={item?.key} />
+                              {/* <SocialIcon style={{ width: 16, height: 16, flexShrink: 0 }} url={item?.key} /> */}
                               <span className="label">{item.key}</span>
                            </div>
                         ) : name === 'country' ? (
