@@ -88,6 +88,7 @@ const Products = (props) => {
                ...(filters?.category ? { category: filters.category } : {}),
                ...(filters?.brand ? { brand: filters.brand } : {}),
                ...(filters?.collection ? { collection: filters.collection } : {}),
+               ...JSON.parse(filters?.properties ?? '{}'),
                ...convertSort(sort),
             },
          }),
@@ -155,17 +156,26 @@ const Products = (props) => {
 
    const filterAsset = {
       category: category?.filter((item) => item._source?.path !== '')?.map((item) => ({ value: item._source?.path, label: item._source?.translations['mn']?.name, ...item?._source })) ?? [],
-      brand: brandData?.map((item) => ({ value: item._source?.slug, label: item._source?.name })) ?? [],
+      brand: brandData?.map((item) => ({ value: item._source?.slug, label: item._source?.name, key: item?._id, image: item._source?.image })) ?? [],
       collection: collection?.map((item) => ({ value: item._id, label: item._source?.name })) ?? [],
    }
 
    const renderFilters = () => {
       return Object.keys(filters)
          .filter((key) => !excludedKeys.includes(key)) // Exclude pageIndex and pageSize
-         .map((item, index) => {
+         ?.map((item, index) => {
             return (
                <div className="filtered_button" key={index}>
-                  <div className="one_line">{filterAsset[item]?.find((element) => element.value === filters[item])?.label}</div>
+                  <div className="one_line">
+                     {item === 'properties' ? (
+                        <div className="props">
+                           <LuListFilter />
+                           Үзүүлэлтүүд
+                        </div>
+                     ) : (
+                        filterAsset[item]?.find((element) => element.value === filters[item])?.label
+                     )}
+                  </div>
                   <IoMdCloseCircle
                      onClick={() => {
                         delete filters[item]
@@ -185,6 +195,9 @@ const Products = (props) => {
          setFilters({ ...filters, search: value })
       }
    }
+
+   // console.log(data, '---------->data')
+   // console.log(, "---------->aggregations")
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
@@ -206,7 +219,7 @@ const Products = (props) => {
                            <IoMdCloseCircle /> Цэвэрлэх
                         </div>
                      )}
-                     <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
+                     <Button disabled={isLoading} sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
                         Шүүх
                      </Button>
                   </StyledAction>
@@ -235,7 +248,19 @@ const Products = (props) => {
             />
          </Dialog>
          <Dialog width={300} drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
-            <Productfilters {...{ filters, setFilters, setIsOpen }} collection={filterAsset['collection']} brandData={filterAsset['brand']} category={filterAsset['category']} />
+            <Productfilters
+               prodProperties={
+                  data?.data?.aggregations?.proplist?.proplist?.buckets?.map((item) => {
+                     return { doc_count: item?.doc_count, parent_key: item.key.split('>>')[0], value: item.key.split('>>')[1] }
+                  }) ?? []
+               }
+               {...{ filters, setFilters, setIsOpen }}
+               // collection={filterAsset['collection']}
+               prodLoading={isLoading}
+               brands={data?.data?.aggregations?.brands?.buckets ?? []}
+               category={data?.data?.aggregations?.categories?.children ?? []}
+               filterAsset={filterAsset}
+            />
          </Dialog>
       </StyledProduct>
    )
@@ -251,7 +276,7 @@ const StyledAction = styled.div`
    align-items: center;
    gap: 14px;
    .filtered_button {
-      max-width: 200px;
+      max-width: 120px;
       width: max-content;
       border-radius: 50px;
       padding: 6px 10px;
@@ -262,6 +287,11 @@ const StyledAction = styled.div`
       display: flex;
       align-items: center;
       gap: 6px;
+      .props {
+         display: flex;
+         align-items: center;
+         gap: 6px;
+      }
       .custom_icon {
          position: absolute;
          right: -6px;
