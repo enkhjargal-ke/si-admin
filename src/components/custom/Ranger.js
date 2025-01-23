@@ -1,13 +1,10 @@
-import React from 'react';
-import { useRanger } from '@tanstack/react-ranger';
-import styled from 'styled-components';
+import React from 'react'
+import { useRanger } from '@tanstack/react-ranger'
+import styled from 'styled-components'
+import { CommaPrice } from 'utils/CellRenders'
 
-const Ranger = (props) => {
-   const rangerRef = React.useRef(null);
-   //    const [values, setValues] = React.useState(30);
-   //    React.useMemo(() => {
-   //       props.onAfterChange?.(values);
-   //    }, [values]);
+export const DayRanger = (props) => {
+   const rangerRef = React.useRef(null)
 
    const rangerInstance = useRanger({
       getRangerElement: () => rangerRef.current,
@@ -16,10 +13,9 @@ const Ranger = (props) => {
       max: 365,
       stepSize: 1,
       onChange: (instance) => {
-         props.onAfterChange?.(instance.sortedValues?.at(0) ?? 0);
-         //  setValues(instance.sortedValues?.at(0) ?? 0);
+         props.onAfterChange?.(instance.sortedValues?.at(0) ?? 0)
       },
-   });
+   })
 
    return (
       <StyledRanger>
@@ -29,7 +25,7 @@ const Ranger = (props) => {
                   <Tick key={key} percentage={percentage}>
                      <TickLabel>{marks[value].label}</TickLabel>
                   </Tick>
-               ) : null;
+               ) : null
             })}
             {rangerInstance.getSteps().map(({ left, width }, i) => (
                <Segment key={i} index={i} left={left} width={width} />
@@ -53,12 +49,73 @@ const Ranger = (props) => {
             ))}
          </Track>
       </StyledRanger>
-   );
-};
+   )
+}
 
-export default Ranger;
+export const PriceRanger = (props) => {
+   const rangerRef = React.useRef(null)
 
-const StyledRanger = styled.div``;
+   const rangerInstance = useRanger({
+      getRangerElement: () => rangerRef.current,
+      // values: props.value ? [props.value] : [0],
+      values: props.value,
+      min: props.min ?? 0,
+      max: props.max ?? 0,
+      stepSize: 1,
+      ticks: [props.min, props.max],
+      onChange: (instance) => {
+         props.onAfterChange?.(instance.sortedValues)
+      },
+   })
+
+   return (
+      <StyledRanger>
+         <Track ref={rangerRef}>
+            {/* {rangerInstance.getTicks().map(({ value, key, percentage }) => {
+               return Object.keys(priceMarks).includes(value.toString()) ? (
+                  <Tick key={key} percentage={percentage}>
+                     <TickLabel>{priceMarks[value].label}</TickLabel>
+                  </Tick>
+               ) : null
+            })} */}
+            {rangerInstance.getTicks().map(({ value, key, percentage }) => {
+               return (
+                  <Tick key={key} percentage={percentage}>
+                     <TickLabel>{CommaPrice(value)}₮</TickLabel>
+                  </Tick>
+               )
+            })}
+
+            {rangerInstance.getSteps().map(({ left, width }, i) => (
+               <SegmentPrice key={i} index={i} left={left} width={width} />
+            ))}
+
+            {rangerInstance.handles().map(({ value, onKeyDownHandler, onMouseDownHandler, onTouchStart, isActive, }, i) => {
+               return (
+                  <Handle
+                     key={i}
+                     onKeyDown={onKeyDownHandler}
+                     onMouseDown={onMouseDownHandler}
+                     onTouchStart={onTouchStart}
+                     role="slider"
+                     aria-valuemin={rangerInstance.options.min}
+                     aria-valuemax={rangerInstance.options.max}
+                     aria-valuenow={value}
+                     left={rangerInstance.getPercentageForValue(value)}
+                     active={isActive}
+                  >
+                     <div className="value_pop">
+                        <span className="custom_label">{i === 0 ? `Доод үнэ:` : `Дээд үнэ:`}</span> {CommaPrice(value)}₮
+                     </div>
+                  </Handle>
+               )
+            })}
+         </Track>
+      </StyledRanger>
+   )
+}
+
+const StyledRanger = styled.div``
 
 export const Track = styled('div')`
    width: 100%;
@@ -68,11 +125,11 @@ export const Track = styled('div')`
    background: #ddd;
    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
    border-radius: 20px;
-`;
+`
 
 export const Tick = styled('div')`
    position: absolute;
-   top: 10px;
+   top: 18px;
    left: ${(props) => `${props.percentage}%`};
    transform: translateX(-50%);
    :before {
@@ -80,22 +137,22 @@ export const Tick = styled('div')`
       position: absolute;
       left: 50%;
       top: 0;
-      background: rgba(0, 0, 0, 0.2);
-      height: 7px;
+      background: ${(props) => props.theme.bgHover};
+      height: 10px;
       width: 2px;
       transform: translate(-50%, -100%);
    }
-`;
+`
 
 export const TickLabel = styled('div')`
    position: absolute;
    font-size: ${(props) => props.theme.fs};
    font-weight: ${(props) => props.theme.fontSemiBold};
-   color: rgba(0, 0, 0, 0.5);
+   color: ${(props) => props.theme.lightTextColor};
    top: 100%;
-   transform: translate(-50%, 1.2rem);
+   transform: translate(-50%, 0.1rem);
    white-space: nowrap;
-`;
+`
 
 export const Segment = styled('div')`
    position: absolute;
@@ -103,7 +160,11 @@ export const Segment = styled('div')`
    left: ${(props) => `${props.left}%`};
    height: 100%;
    width: ${(props) => `${props.width}%`};
-`;
+`
+
+export const SegmentPrice = styled(Segment)`
+   background: ${(props) => (props.index === 1 ? props.theme.mainColor : props.theme.sectionBorderColor)};
+`
 
 export const Handle = styled('button')`
     unset:all;
@@ -124,28 +185,34 @@ export const Handle = styled('button')`
   padding:0px;
   transform:translate(-50%, -50%) scale(1);
  
-  
     .value_pop{
         position:absolute;
         top:-100%;
         left:50%;
+        padding:6px 10px;
         transform:translate(-50%, 0%) scale(0);
         background-color: #000624;
         color:#FFF;
-        width:36px;
-        height:36px;
+        width:fit-content;
         border-radius:${(props) => props.theme.halfBorderRadius};
-        display:grid;
-        place-items:center;
         transition:all 0.3s ease;
-        font-size: ${(props) => props.theme.fs2};
+        font-size: ${(props) => props.theme.fs3};
         font-weight: ${(props) => props.theme.fontSemiBold};
+        display:flex;
+        flex-direction:column;
+        .custom_label{
+         font-size: ${(props) => props.theme.fs};
+         border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
+         color:rgba(255,255,255, 0.7);
+         padding-bottom:4px;
+         margin-bottom:4px;
+        }
     }
    
           &:hover{
             border:3px solid ${(props) => props.theme.mainColor};
             .value_pop{
-                transform:translate(-50%, -20px) scale(1);
+                transform:translate(-50%, -37px) scale(1);
             }
           }
           ${(props) =>
@@ -153,26 +220,26 @@ export const Handle = styled('button')`
                 ? `
           border:3px solid ${props.theme.mainColor};
         .value_pop{
-         width:40px;
-         height:40px;
-         transform:translate(-50%, -28px) scale(1) !important;
+         transform:translate(-50%, -40px) scale(1) !important;
         }
+
           `
                 : ``}
-`;
+`
 
-// const SLabel = styled.div`
+// const custom_SLabel = styled.div`
 //    color: ${(props) => (props.active ? `green` : props.theme.lightTextColor)};
 //    font-weight: ${(props) => (props.active ? `${(props) => props.theme.fontBold}` : `normal`)};
 // `;
 
-// const marks = {
-//    14: { label: <SLabel>14</SLabel> },
-//    // 100: { label: <SLabel>100</SLabel> },
-//    200: { label: <SLabel>200</SLabel> },
-//    300: { label: <SLabel>300</SLabel> },
-//    365: { label: <SLabel className="one_line">1-жил</SLabel> },
-// };
+// const priceMarks = {
+//    0: { label: 0 },
+//    200: { label: 2000 },
+//    // 200: { label: <SLabel>200</SLabel> },
+//    // 300: { label: <SLabel>300</SLabel> },
+//    // 365: { label: <SLabel className="one_line">1-жил</SLabel> },
+// }
+
 const marks = {
    0: { label: 0 },
    14: { label: 14 },
@@ -183,4 +250,4 @@ const marks = {
    300: { label: 300 },
    365: { label: `1-жил` },
    // 100: { label: <SLabel>100</SLabel> },
-};
+}

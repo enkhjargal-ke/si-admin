@@ -141,16 +141,19 @@ const mainRoutes = [
          { name: '#', path: 'collections/:collectid', Component: CollectionsAction },
          { name: 'Хөнгөлөлт', path: 'discount', Component: Discount },
          { name: '#', path: 'discount/:discountId', Component: DiscountAction },
+
+         { name: 'Захиалга', path: 'order', Component: Order },
+         { name: '#', path: 'order/:typeid', Component: OrderDetail },
       ],
    },
-   {
-      name: 'Захиалга',
-      path: 'order',
-      icon: Shipping,
-      Component: Order,
-      protectedKey: permissionKey.order_read,
-      depth: { name: '#', path: ':typeid', Component: OrderDetail },
-   },
+   // {
+   //    name: 'Захиалга',
+   //    path: 'order',
+   //    icon: Shipping,
+   //    Component: Order,
+   //    protectedKey: permissionKey.order_read,
+   //    depth: { name: '#', path: ':typeid', Component: OrderDetail },
+   // },
    {
       name: 'Цаг захиалга',
       path: 'timeservice',

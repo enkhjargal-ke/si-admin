@@ -6,7 +6,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { IoIosCheckmarkCircle } from 'react-icons/io';
 import { BiTimeFive } from 'react-icons/bi';
 import useSearchParams from 'utils/hooks/CustomSearchParams';
-import { Skeleton, Button, Dialog, Ranger } from 'components/custom';
+import { Skeleton, Button, Dialog, DayRanger } from 'components/custom';
 // import { getThemeSettings } from 'utils/config/themeSettings';
 import request from 'utils/request';
 import styled from 'styled-components';
@@ -93,7 +93,7 @@ const PlanDetail = ({ data }) => {
                      -
                   </Button>
                   <div className="slider_item">
-                     <Ranger value={day} onChange={onDayChange} onAfterChange={onAfterChange} />
+                     <DayRanger value={day} onChange={onDayChange} onAfterChange={onAfterChange} />
                   </div>
 
                   <Button disabled={day >= 365} onClick={() => onAfterChange(day + 1, true)} variant="default" className="countbtn">

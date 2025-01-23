@@ -54,7 +54,7 @@ const Products = (props) => {
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch] = useState('')
-   const excludedKeys = ['pageIndex', 'pageSize']
+   const excludedKeys = ['pageIndex', 'pageSize', 'max_price', 'min_price']
 
    useEffect(() => {
       setFilters({ ...filters, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
@@ -88,6 +88,8 @@ const Products = (props) => {
                ...(filters?.category ? { category: filters.category } : {}),
                ...(filters?.brand ? { brand: filters.brand } : {}),
                ...(filters?.collection ? { collection: filters.collection } : {}),
+               ...(filters?.min_price ? {  [`price[min]`]: filters.min_price } : {}),
+               ...(filters?.max_price ? { [`price[max]`]: filters.max_price } : {}),
                ...JSON.parse(filters?.properties ?? '{}'),
                ...convertSort(sort),
             },
@@ -260,6 +262,7 @@ const Products = (props) => {
                brands={data?.data?.aggregations?.brands?.buckets ?? []}
                category={data?.data?.aggregations?.categories?.children ?? []}
                filterAsset={filterAsset}
+               aggregations={data?.data?.aggregations}
             />
          </Dialog>
       </StyledProduct>

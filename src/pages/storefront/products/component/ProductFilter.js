@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Button, Checkbox, SelectInput, Skeleton } from 'components/custom'
+import { Button, Checkbox, SelectInput, PriceRanger, Skeleton, Label } from 'components/custom'
 import styled from 'styled-components'
 import { VscFilter } from 'react-icons/vsc'
 import request from 'utils/request'
@@ -11,12 +11,13 @@ const initial = {
    category: '',
    collection: '',
    brand: '',
+   max_price: 1,
+   min_price: 0,
 }
 
-const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodProperties, filterAsset, brands, prodLoading }) => {
+const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodProperties, filterAsset, brands, prodLoading, aggregations }) => {
    const [propFilter, setPropFilter] = useState([])
-   const { control, reset } = useForm({ mode: 'onChange', defaultValues: initial })
-   // const filterData = watch()
+   const { control, reset, watch, setValue } = useForm({ mode: 'onChange', defaultValues: initial })
 
    const { data: properties } = useQuery({
       queryKey: [qKey.property],
@@ -35,23 +36,9 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
          })
          setPropFilter(temp)
       }
+      setValue('max_price', aggregations?.max_price?.max_price?.value)
+      setValue('min_price', aggregations?.min_price?.min_price?.value)
    }, [])
-
-   // const useMainFilters = () => {
-   //    let values = {}
-   //    Object.keys(filterData ?? {}).forEach((item) => {
-   //       if (filterData[item] !== '' && filterData[item] !== 'undefined' && !!filterData[item]) {
-   //          values[item] = filterData[item]
-   //       }
-   //    })
-   //    return values
-   // }
-
-   // useEffect(() => {
-   //    if (Object.keys(filters)?.length > 0) {
-   //       setFilters((prev) => ({ ...prev, ...useMainFilters() }))
-   //    }
-   // }, [filterData.category, filterData.brand])
 
    const filterProducts = () => {
       let propValues = {}
@@ -62,11 +49,9 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
          })
       })
 
-      setFilters((prev) => ({ ...prev, properties: JSON.stringify(propValues) }))
+      setFilters({ ...filters, properties: JSON.stringify(propValues) })
       setIsOpen(false)
    }
-
-   // console.log(filterData, '=->filterData')
 
    const grouped = Object.groupBy(prodProperties, ({ parent_key }) => parent_key)
 
@@ -76,6 +61,12 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
             return { doc_count: item.doc_count, value: item.key, label: filterAsset?.category?.find((el) => el.path === item.key)?.label }
          }) ?? []
       )
+   }
+
+   const onAfterChange = (values) => {
+      setValue('min_price', values?.at(0))
+      setValue('max_price', values?.at(1))
+      setFilters(({ ...filters, min_price: values?.at(0), max_price: values?.at(1) }))
    }
 
    return (
@@ -93,9 +84,10 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
                      setFilters({ ...filters })
                      return
                   }
-                  setFilters((prev) => ({ ...prev, category: props?.value }))
+                  setFilters({ ...filters, category: props?.value })
                }}
             />
+
             {/* {category?.depth1?.children?.buckets?.length > 0 && (
                <SelectInput
                   label="Дэд ангилал"
@@ -137,11 +129,25 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
                      setFilters({ ...filters })
                      return
                   }
-                  setFilters((prev) => ({ ...prev, brand: props?.value }))
+                  setFilters({ ...filters, brand: props?.value })
                }}
             />
 
             {/* <SelectInput label="Коллекц" control={control} name="collection" options={collection} /> */}
+
+            {prodLoading ? (
+               <Skeleton height="50px" width="100%" />
+            ) : (
+               <StyledPriceRange>
+                  <Label label="Үнийн дүнгээр шүүх" />
+                  <PriceRanger
+                     min={aggregations?.min_price?.min_price?.value}
+                     max={aggregations?.max_price?.max_price?.value}
+                     value={[watch('min_price'), watch('max_price')]}
+                     onAfterChange={onAfterChange}
+                  />
+               </StyledPriceRange>
+            )}
 
             <StyledProperties>
                {prodLoading ? (
@@ -206,6 +212,21 @@ const CustomOption = ({ ...props }) => {
    )
 }
 
+const StyledPriceRange = styled.div`
+   padding: 46px 34px;
+   padding-top: 36px;
+   border: 1px solid ${(props) => props.theme.sectionBorderColor};
+   border-radius: 8px;
+   position: relative;
+   .label {
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      background-color: ${(props) => props.theme.boxBackground};
+      padding: 0px 10px;
+   }
+`
+
 const StyledOption = styled.div`
    display: flex;
    align-items: center;
@@ -225,6 +246,7 @@ const StyledOption = styled.div`
 
 const StyledProperties = styled.div`
    padding-bottom: 50px;
+   padding-top: 20px;
    .items {
       margin-bottom: 10px;
       .title {

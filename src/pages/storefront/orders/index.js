@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import request from 'utils/request'
 import EmptyState from 'components/EmptyState'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
 import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
 import { qKey } from 'utils/config/queryKeys'
@@ -26,7 +26,6 @@ const staticKeys = ['payment_pending', 'payment_success', 'canceled', 'out_for_d
 const initialSort = { id: 'dt_created_at', desc: true }
 
 const OrderIndex = (props) => {
-   const { storeid } = useParams()
    const [alert, setAlert] = useState(false)
    const navigate = useNavigate()
    const [sort, setSort] = useState([initialSort])
@@ -114,7 +113,7 @@ const OrderIndex = (props) => {
    })
 
    const tableAction = (_, __, rowData) => {
-      navigate(`/webspaces/${storeid}/order/${rowData.id}`)
+      navigate(`${rowData.id}`)
    }
 
    // const FilteredComp = () => {
