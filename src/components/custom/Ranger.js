@@ -184,12 +184,11 @@ export const Handle = styled('button')`
   border:3px solid ${(props) => props.theme.sectionBorderColor};
   padding:0px;
   transform:translate(-50%, -50%) scale(1);
- 
     .value_pop{
         position:absolute;
         top:-100%;
         left:50%;
-        padding:6px 10px;
+        padding:8px 10px;
         transform:translate(-50%, 0%) scale(0);
         background-color: #000624;
         color:#FFF;
@@ -201,18 +200,18 @@ export const Handle = styled('button')`
         display:flex;
         flex-direction:column;
         .custom_label{
-         font-size: ${(props) => props.theme.fs};
-         border-bottom:1px solid ${(props) => props.theme.sectionBorderColor};
-         color:rgba(255,255,255, 0.7);
-         padding-bottom:4px;
-         margin-bottom:4px;
+         font-size: 11px;
+         border-bottom:1px solid rgba(255,255,255, 0.4);
+         color:rgba(255,255,255, 0.6);
+         padding-bottom:6px;
+         margin-bottom:6px;
         }
     }
    
           &:hover{
             border:3px solid ${(props) => props.theme.mainColor};
             .value_pop{
-                transform:translate(-50%, -37px) scale(1);
+                transform:translate(-50%, -44px) scale(1);
             }
           }
           ${(props) =>
@@ -220,7 +219,7 @@ export const Handle = styled('button')`
                 ? `
           border:3px solid ${props.theme.mainColor};
         .value_pop{
-         transform:translate(-50%, -40px) scale(1) !important;
+         transform:translate(-50%, -50px) scale(1) !important;
         }
 
           `

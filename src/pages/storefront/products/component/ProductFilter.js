@@ -9,6 +9,8 @@ import { qKey } from 'utils/config/queryKeys'
 
 const initial = {
    category: '',
+   category_depth1: '',
+   // category_depth2: '',
    collection: '',
    brand: '',
    max_price: 1,
@@ -23,6 +25,13 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
       queryKey: [qKey.property],
       queryFn: () => request({ mainUrl: window.urls.product, url: 'property' }),
    })
+
+   // useEffect(()=>{
+   //    if(!prodLoading){
+   //       setValue('max_price', aggregations?.max_price?.max_price?.value)
+   //       setValue('min_price', aggregations?.min_price?.min_price?.value)
+   //    }
+   // },[filters.category, prodLoading])
 
    useEffect(() => {
       if (Object.keys(filters)?.length > 2) {
@@ -79,30 +88,42 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
                options={fitSelectIn(category?.depth0)}
                components={{ Option: CustomOption }}
                onChange={(props) => {
+                  setValue('category_depth1', '')
+                  delete filters?.['category_depth1']
+
                   if (!props?.value) {
                      delete filters?.['category']
                      setFilters({ ...filters })
                      return
                   }
+
                   setFilters({ ...filters, category: props?.value })
                }}
             />
 
-            {/* {category?.depth1?.children?.buckets?.length > 0 && (
+            {category?.depth1?.children?.buckets?.length > 0 && (
                <SelectInput
                   label="Дэд ангилал"
                   control={control}
-                  name="category"
+                  name="category_depth1"
                   options={fitSelectIn(category?.depth1)}
                   components={{ Option: CustomOption }}
+                  onChange={(props) => {
+                     if (!props?.value) {
+                        delete filters?.['category_depth1']
+                        setFilters({ ...filters })
+                        return
+                     }
+                     setFilters({ ...filters, category_depth1: props?.value })
+                  }}
                />
             )}
 
-            {category?.depth2?.children?.buckets?.length > 0 && (
+            {/* {category?.depth2?.children?.buckets?.length > 0 && (
                <SelectInput
                   label="Дэд ангилал / Дэд ангилал"
                   control={control}
-                  name="category"
+                  name="category_depth1"
                   options={fitSelectIn(category?.depth2)}
                   components={{ Option: CustomOption }}
                />
@@ -215,6 +236,7 @@ const CustomOption = ({ ...props }) => {
 const StyledPriceRange = styled.div`
    padding: 46px 34px;
    padding-top: 36px;
+   margin-top:30px;
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
    border-radius: 8px;
    position: relative;
@@ -264,7 +286,7 @@ const StyledProperties = styled.div`
 `
 
 const StyledFilterContent = styled.div`
-   padding: 34px;
+   padding:14px 34px;
    display: flex;
    flex-direction: column;
    justify-content: space-between;

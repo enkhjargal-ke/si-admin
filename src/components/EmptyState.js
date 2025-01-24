@@ -1,9 +1,9 @@
-import React from 'react';
-import styled from 'styled-components';
-import { WrapperBox } from 'utils/elements/Styles';
-import { IoAddOutline } from 'react-icons/io5';
-import { Empty } from 'components/svgs/advanced';
-import { Empty as EmptySmSvg } from 'components/custom/assets/svgs';
+import React from 'react'
+import styled from 'styled-components'
+import { WrapperBox } from 'utils/elements/Styles'
+import { IoAddOutline } from 'react-icons/io5'
+import { Empty } from 'components/svgs/advanced'
+import { Empty as EmptySmSvg } from 'components/custom/assets/svgs'
 
 const EmptyState = ({ icon, title, actionTitle, margin, action, className, padding }) => {
    return (
@@ -17,10 +17,10 @@ const EmptyState = ({ icon, title, actionTitle, margin, action, className, paddi
             </div>
          </StyledEmpty>
       </WrapperBox>
-   );
-};
+   )
+}
 
-export default EmptyState;
+export default EmptyState
 
 const StyledEmpty = styled.div`
    padding: ${(props) => (props.padding ? `` : `30px 0px`)};
@@ -48,16 +48,16 @@ const StyledEmpty = styled.div`
          font-size: 20px;
       }
    }
-`;
+`
 
-export const EmptySm = () => {
+export const EmptySm = ({ text, className ='' }) => {
    return (
-      <StyledEmptySm>
+      <StyledEmptySm className={className}>
          <EmptySmSvg />
-         <span className='text'>Мэдээлэл олдсонгүй</span>
+         <span className="text">{text ? text : `Мэдээлэл олдсонгүй`} </span>
       </StyledEmptySm>
-   );
-};
+   )
+}
 
 const StyledEmptySm = styled.div`
    padding: 15px;
@@ -68,10 +68,10 @@ const StyledEmptySm = styled.div`
    gap: 10px;
    color: ${(props) => props.theme.lightTextColor};
    font-weight: ${(props) => props.theme.fontSemiBold};
-   .text{
-      opacity:0.7;
+   .text {
+      opacity: 0.7;
    }
    svg {
-     border-radius: 10px;
+      border-radius: 10px;
    }
-`;
+`
