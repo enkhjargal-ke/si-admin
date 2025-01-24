@@ -4,6 +4,7 @@ import { permissionKey } from 'components/PermissionWrapper'
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
 import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow, Monitoring, Trip as TripIcon } from 'components/svgs/menu' // Monitoring
 const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
+const Analytics = React.lazy(() => import('pages/storefront/dashboard/Analytics'))
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
@@ -102,7 +103,7 @@ const mainRoutes = [
          { name: 'Хянах самбар', path: '', Component: DashboardComp },
          { name: 'Веб сайт', path: 'website', Component: WebMainAction },
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
-       
+         { name: 'Analytics', path: 'analytics', Component: Analytics },
          // { name: 'Коллекц', path: 'hehe', Component: Collections },
       ],
    },

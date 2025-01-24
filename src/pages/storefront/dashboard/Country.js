@@ -15,7 +15,7 @@ const Country = ({ data }) => {
    }
    return (
       <WorldMap
-         richInteraction
+         // richInteraction
          backgroundColor={'#fff'}
          borderColor={'#000'}
          color={'rgb(15, 98, 230)'}
