@@ -8,11 +8,14 @@ import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
 import { Table, Dialog, ImageHolder, TooltipComponent, Button, TagActive } from 'components/custom'
 import request from 'utils/request'
 // import Brands from './container/Brands'
+import { LiaArrowLeftSolid } from 'react-icons/lia'
 import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import CartButton from './purchase/CartButton'
 import { CommaPrice } from 'utils/CellRenders'
+import { BsArrows } from 'react-icons/bs'
 import { ProductAdd } from 'components/svgs/advanced'
+import { AiOutlineShoppingCart } from 'react-icons/ai'
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi'
 import { LuListFilter } from 'react-icons/lu'
 import messageAlert from 'utils/MessageAlert'
@@ -22,6 +25,7 @@ import { RiArrowRightSLine } from 'react-icons/ri'
 import { permissionKey } from 'components/PermissionWrapper'
 import { IoMdCloseCircle } from 'react-icons/io'
 import Productfilters from './component/ProductFilter'
+import POSCheckout from './purchase/POSCheckout'
 
 // import {
 //    SelectCategory,
@@ -54,7 +58,7 @@ const Products = (props) => {
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
    const [pagination, setPagination] = useState(defaultpag)
    const [search, setSearch] = useState('')
-   const excludedKeys = ['pageIndex', 'pageSize', 'max_price', 'min_price']
+   const excludedKeys = ['pageIndex', 'pageSize', 'min_price', 'search', 'pos_checkout'] //'max_price', 'min_price',
 
    useEffect(() => {
       setFilters({ ...filters, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
@@ -76,6 +80,13 @@ const Products = (props) => {
       return {}
    }
 
+   const setCategoryToUrl = () => {
+      if (filters?.category_depth1) {
+         return filters?.category_depth1 ? { category: filters.category_depth1 } : {}
+      }
+      return filters?.category ? { category: filters.category } : {}
+   }
+
    const { data, isLoading, refetch } = useQuery({
       queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex, search, filters, sort])], //JSON.stringify(pagination)
       queryFn: () =>
@@ -85,10 +96,10 @@ const Products = (props) => {
                size: pagination?.pageSize,
                page: pagination?.pageIndex + 1,
                search: search,
-               ...(filters?.category ? { category: filters.category } : {}),
+               ...setCategoryToUrl(),
                ...(filters?.brand ? { brand: filters.brand } : {}),
                ...(filters?.collection ? { collection: filters.collection } : {}),
-               ...(filters?.min_price ? {  [`price[min]`]: filters.min_price } : {}),
+               ...(filters?.min_price ? { [`price[min]`]: filters.min_price } : {}),
                ...(filters?.max_price ? { [`price[max]`]: filters.max_price } : {}),
                ...JSON.parse(filters?.properties ?? '{}'),
                ...convertSort(sort),
@@ -162,32 +173,44 @@ const Products = (props) => {
       collection: collection?.map((item) => ({ value: item._id, label: item._source?.name })) ?? [],
    }
 
+   const paramsForFilter = Object.keys(filters).filter((key) => !excludedKeys.includes(key))
+
    const renderFilters = () => {
-      return Object.keys(filters)
-         .filter((key) => !excludedKeys.includes(key)) // Exclude pageIndex and pageSize
-         ?.map((item, index) => {
-            return (
-               <div className="filtered_button" key={index}>
+      return paramsForFilter?.map((item, index) => {
+         return (
+            <div className={`filtered_button ${item === 'max_price' ? `price_button` : ``}`} key={index}>
+               {item === 'max_price' ? (
+                  <span className="price_inp">
+                     {`${CommaPrice(filters?.['min_price'])}₮`} <BsArrows /> {`${CommaPrice(filters?.[item])}₮`}
+                  </span>
+               ) : (
                   <div className="one_line">
                      {item === 'properties' ? (
                         <div className="props">
                            <LuListFilter />
                            Үзүүлэлтүүд
                         </div>
+                     ) : item === 'category_depth1' ? (
+                        filterAsset[`category`]?.find((element) => element.value === filters[item])?.label
                      ) : (
                         filterAsset[item]?.find((element) => element.value === filters[item])?.label
                      )}
                   </div>
-                  <IoMdCloseCircle
-                     onClick={() => {
-                        delete filters[item]
-                        setFilters({ ...filters }) // Update the filters state
-                     }}
-                     className="custom_icon"
-                  />
-               </div>
-            )
-         })
+               )}
+
+               <IoMdCloseCircle
+                  onClick={() => {
+                     if (item === 'max_price') {
+                        delete filters['min_price']
+                     }
+                     delete filters[item]
+                     setFilters({ ...filters }) // Update the filters state
+                  }}
+                  className="custom_icon"
+               />
+            </div>
+         )
+      })
    }
 
    const searchValue = (value) => {
@@ -199,15 +222,42 @@ const Products = (props) => {
    }
 
    // console.log(data, '---------->data')
-   // console.log(, "---------->aggregations")
+   // console.log(filterAsset, '---------->filterAsset')
 
    //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
+
+   const navCheckout = () => {
+      if (filters?.pos_checkout) {
+         delete filters['pos_checkout']
+         setFilters({ ...defaultpag })
+         return
+      }
+      setFilters({
+         ...defaultpag,
+         pos_checkout: true,
+      })
+   }
+   
    return (
       <StyledProduct>
-         <CartButton />
-         <Header protectedKey={permissionKey.ecom_product_create} headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
-         {!search && data?.data?.hits?.hits?.length === 0 && Object.keys(filters)?.length < 3 ? (
+         {!filters?.pos_checkout && <CartButton navCheckout={navCheckout} />}
+
+         <Header
+            protectedKey={permissionKey.ecom_product_create}
+            headerAsset={filters?.pos_checkout ? `` : props?.headerAsset}
+            title={props.name}
+            onClick={filters?.pos_checkout ? null : () => navigate('new')}
+            btntext="Бүтээгдэхүүн нэмэх"
+            headAction={
+               <Button variant="secondary" icon={filters?.pos_checkout ? <LiaArrowLeftSolid /> : <AiOutlineShoppingCart />} onClick={navCheckout}>
+                  {filters?.pos_checkout ? `Бүтээгдэхүүний жагсаалт` : `Захиалга хийх`}
+               </Button>
+            }
+         />
+         {!search && data?.data?.hits?.hits?.length === 0 && paramsForFilter?.length < 1 ? (
             <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
+         ) : filters?.pos_checkout ? (
+            <POSCheckout data={data} />
          ) : (
             <Table
                // hideHead
@@ -216,7 +266,7 @@ const Products = (props) => {
                headAction={
                   <StyledAction>
                      {renderFilters()}
-                     {Object.keys(filters)?.length > 2 && (
+                     {paramsForFilter?.length > 0 && (
                         <div onClick={() => setFilters({})} className="filtered_button v2">
                            <IoMdCloseCircle /> Цэвэрлэх
                         </div>
@@ -249,7 +299,8 @@ const Products = (props) => {
                isLoading={updateLoad}
             />
          </Dialog>
-         <Dialog width={300} drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
+         {/* hideOverlay */}
+         <Dialog width={260} drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} drawerplace="right">
             <Productfilters
                prodProperties={
                   data?.data?.aggregations?.proplist?.proplist?.buckets?.map((item) => {
@@ -313,6 +364,18 @@ const StyledAction = styled.div`
          .custom_icon {
             opacity: 1;
             scale: 1;
+         }
+      }
+   }
+   .price_button {
+      max-width: 400px;
+      .price_inp {
+         display: flex;
+         gap: 8px;
+         align-items: center;
+         svg {
+            font-size: 16px;
+            color: ${(props) => props.theme.lightTextColor};
          }
       }
    }

@@ -15,7 +15,7 @@ export const useStorageProducts = () => {
    }, [])
 }
 
-const CartButton = () => {
+const CartButton = ({ navCheckout }) => {
    const { storeid } = useParams()
    const navigate = useNavigate()
    const { products } = addToCart()
@@ -27,7 +27,13 @@ const CartButton = () => {
 
    return (
       <StyledButton>
-         <Button onClick={() => navigate(`/webspaces/${storeid}/products/checkout`)} sizes="lg" fullradius variant="secondary" className="float_button">
+         <Button
+            onClick={() => (navCheckout ? navCheckout?.() : navigate(`/webspaces/${storeid}/products?pos_checkout=true`))}
+            sizes="lg"
+            fullradius
+            variant="secondary"
+            className="float_button"
+         >
             <BsCart3 />
             {products?.length > 0 && <div className="notification">{products?.length}</div>}
          </Button>

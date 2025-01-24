@@ -213,11 +213,13 @@ const OrderIndex = (props) => {
             items={[{ label: 'Бүгд', key: '' }, ...(StatusData.map((item) => ({ label: item.status_name, key: item.status_key }))?.filter((item) => staticKeys.includes(item.key)) ?? [])]}
             activeKey={search?.status ?? ''}
             onChange={(e) => {
+               setPagination(defaultpag)
                if (e === '') {
                   delete search?.status
                   setSearch(search)
                   return
                }
+               
                setSearch({ ...search, status: e })
             }}
          />

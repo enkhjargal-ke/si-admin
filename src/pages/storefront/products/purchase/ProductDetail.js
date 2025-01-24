@@ -12,7 +12,7 @@ import { useForm } from 'react-hook-form'
 import { addToCart } from 'utils/hooks/useZustand'
 import messageAlert from 'utils/MessageAlert'
 
-const ProductDetail = ({ product, currentTab, setCurrentTab, isFetching }) => {
+const ProductDetail = ({ product, onSuccess }) => {
    const { storeid } = useParams()
    const navigate = useNavigate()
 
@@ -38,22 +38,22 @@ const ProductDetail = ({ product, currentTab, setCurrentTab, isFetching }) => {
          navigate(`/webspaces/${storeid}/products/checkout`)
       }
       if (product?.hasVariants) {
-         if (!isFetching) {
-            const variants = product?.variants?.map((el) => ({
-               ...el,
-               isOrdered: products?.some((item) => item?.variant_id === el?.id),
-               // selected: index === 0,
-               rowAction: rowAction,
-               vname: Object.keys(el.options ?? {})
-                  ?.map((item) => el.options?.[item])
-                  .join(' | '),
-            }))
-            const selectedVariants = variants?.filter((item) => item.isOrdered) ?? []
-            const nonSelectedVariants = variants?.filter((item) => !item.isOrdered)?.map((el, index) => ({ ...el, selected: index === 0 })) ?? []
-            setValue('variants', [...selectedVariants, ...nonSelectedVariants])
-         }
+         // if (!isFetching) {
+         const variants = product?.variants?.map((el) => ({
+            ...el,
+            isOrdered: products?.some((item) => item?.variant_id === el?.id),
+            // selected: index === 0,
+            rowAction: rowAction,
+            vname: Object.keys(el.options ?? {})
+               ?.map((item) => el.options?.[item])
+               .join(' | '),
+         }))
+         const selectedVariants = variants?.filter((item) => item.isOrdered) ?? []
+         const nonSelectedVariants = variants?.filter((item) => !item.isOrdered)?.map((el, index) => ({ ...el, selected: index === 0 })) ?? []
+         setValue('variants', [...selectedVariants, ...nonSelectedVariants])
       }
-   }, [currentTab, product?.id, isFetching])
+      // }
+   }, [product?.id])
 
    const selectedProd = watch('variants')?.find((item) => item.selected)
    const isWithVariant = product?.variants?.length > 0 && product?.hasVariants
@@ -72,13 +72,12 @@ const ProductDetail = ({ product, currentTab, setCurrentTab, isFetching }) => {
          quantity: quantity,
          discount_id: product?.discount?.id,
       })
-      setCurrentTab('edit')
+      onSuccess?.()
    }
 
    const quantityHandle = (type) => {
       if (type === 'increase') {
          setQuantity((prev) => prev + 1)
-
          return
       }
       setQuantity((prev) => (prev > 1 ? prev - 1 : prev))
@@ -124,21 +123,23 @@ const ProductDetail = ({ product, currentTab, setCurrentTab, isFetching }) => {
                   </div>
                </div>
 
-               <div className="sector flex_sector action_sector">
-                  <QuantityActions {...{ quantityHandle, quantity, mainInfo }} />
-                  <Button
-                     onClick={AddProductAction}
-                     icon={<FiPlus />}
-                     variant="secondary"
-                     disabled={(mainInfo.stock < 1 && !mainInfo?.canSupply) || (!selectedProd && product.hasVariants)}
-                     width="100%"
-                     sizes="lg"
-                  >
-                     Сагсанд нэмэх
-                  </Button>
-               </div>
-
-               {mainInfo.stock < 1 && !mainInfo?.canSupply && <div className="error_mesage">Үлдэгдэл дууссан бүтээгдэхүүн учир худалдах авалт хийх боломжгүй</div>}
+               {mainInfo.stock < 1 && !mainInfo?.canSupply ? (
+                  <div className="error_mesage">Үлдэгдэл дууссан бүтээгдэхүүн учир худалдах авалт хийх боломжгүй</div>
+               ) : (
+                  <div className="sector flex_sector action_sector">
+                     <QuantityActions {...{ quantityHandle, quantity, mainInfo }} />
+                     <Button
+                        onClick={AddProductAction}
+                        icon={<FiPlus />}
+                        variant="secondary"
+                        disabled={(mainInfo.stock < 1 && !mainInfo?.canSupply) || (!selectedProd && product.hasVariants)}
+                        width="100%"
+                        sizes="lg"
+                     >
+                        Сагсанд нэмэх
+                     </Button>
+                  </div>
+               )}
                {mainInfo?.canSupply && (
                   <TagActive className="active_message">
                      <IoCheckmarkCircleOutline /> Үлдэгдэлээс үл хамааран худалдан авалт хийх боломжтой
@@ -152,7 +153,7 @@ const ProductDetail = ({ product, currentTab, setCurrentTab, isFetching }) => {
                   editable
                   hideHead
                   hidePagination
-                  loading={isFetching}
+                  // loading={isFetching}
                   data={watch('variants')}
                   // columns={columnDef?.filter((item) => !skipKeys.includes(item.accessorKey))}
                   columns={columnDef}
@@ -165,13 +166,13 @@ const ProductDetail = ({ product, currentTab, setCurrentTab, isFetching }) => {
 
 export default ProductDetail
 
-export const QuantityActions = ({ quantityHandle, quantity, mainInfo, smSize }) => {
+export const QuantityActions = ({ quantityHandle, quantity, mainInfo, smSize, addition }) => {
    return (
       <StyledQuantity smsize={smSize}>
          <Button disabled={quantity === 1} onClick={() => quantityHandle?.('decrease')} className={`count_btn ${smSize ? `btn_sm` : ``}`} variant="secondary">
             <AiOutlineMinus />
          </Button>
-         <div className="count">{quantity ?? 0}</div>
+         <div className="count">{addition ? addition : quantity ?? 0}</div>
          <Button
             disabled={mainInfo?.stock <= quantity && !mainInfo?.canSupply}
             onClick={() => quantityHandle?.('increase')}
@@ -187,7 +188,7 @@ export const QuantityActions = ({ quantityHandle, quantity, mainInfo, smSize }) 
 const StyledQuantity = styled.div`
    display: flex;
    align-items: center;
-   gap: 2px;
+   gap: 3px;
    background-color: ${(props) => props.theme.boxBackground};
    border-radius: 10px;
    padding: ${(props) => (props.smsize ? `0px` : `2px`)};
@@ -199,11 +200,14 @@ const StyledQuantity = styled.div`
       }
    }
    .btn_sm {
-      width: 26px;
-      height: 26px;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
    }
    .count {
-      width: 30px;
+      display: flex;
+      justify-content: center;
+      width: 38px;
       font-size: ${(props) => props.theme.fs4};
       font-weight: ${(props) => props.theme.fontBold};
       text-align: center;
@@ -242,8 +246,8 @@ const StyledProductDetail = styled.div`
       .info_section {
          .sector {
             border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
-            padding-bottom: 24px;
-            margin-bottom: 24px;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
 
             .price {
                font-weight: ${(props) => props.theme.fontSemiBold};
@@ -322,13 +326,13 @@ const StyledProductDetail = styled.div`
          }
       }
       .title {
-         font-size: ${(props) => props.theme.fs5};
+         font-size: ${(props) => props.theme.fs4};
          font-weight: ${(props) => props.theme.fontBold};
       }
       .vname {
          margin-top: 16px;
-         font-size: ${(props) => props.theme.fs};
-         padding: 2px 14px;
+         // font-size: ${(props) => props.theme.fs};
+         padding: 2px 10px;
       }
    }
    .with_variant {
