@@ -151,6 +151,7 @@ export default Action;
 const StyledContent = styled.form`
    .variant_sector {
       padding: 0px 25px;
+      position:relative;
    }
    .btn_par {
       display: flex;

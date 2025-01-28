@@ -81,7 +81,10 @@ export const PriceRanger = (props) => {
             {rangerInstance.getTicks().map(({ value, key, percentage }) => {
                return (
                   <Tick key={key} percentage={percentage}>
-                     <TickLabel>{CommaPrice(value)}₮</TickLabel>
+                     <TickLabel>
+                        {CommaPrice(value)}
+                        {props.isNotPrice ? `` : `₮`}{' '}
+                     </TickLabel>
                   </Tick>
                )
             })}
@@ -90,7 +93,7 @@ export const PriceRanger = (props) => {
                <SegmentPrice key={i} index={i} left={left} width={width} />
             ))}
 
-            {rangerInstance.handles().map(({ value, onKeyDownHandler, onMouseDownHandler, onTouchStart, isActive, }, i) => {
+            {rangerInstance.handles().map(({ value, onKeyDownHandler, onMouseDownHandler, onTouchStart, isActive }, i) => {
                return (
                   <Handle
                      key={i}
@@ -105,7 +108,9 @@ export const PriceRanger = (props) => {
                      active={isActive}
                   >
                      <div className="value_pop">
-                        <span className="custom_label">{i === 0 ? `Доод үнэ:` : `Дээд үнэ:`}</span> {CommaPrice(value)}₮
+                        <span className="custom_label">{i === 0 ? `Доод ${props?.isNotPrice ? `үлдэгдэл` : `үнэ`} :` : `Дээд ${props?.isNotPrice ? `үлдэгдэл` : `үнэ`}`}</span>{' '}
+                        {CommaPrice(value)}
+                        {props.isNotPrice ? `` : `₮`}
                      </div>
                   </Handle>
                )
