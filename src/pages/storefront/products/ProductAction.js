@@ -12,7 +12,8 @@ import Brands from './container/Brands'
 import { slugify, SlugOnContent, onlySlug } from 'utils/Slugify'
 import Sticky from 'components/custom/utils/Sticky'
 import { TfiCheck } from 'react-icons/tfi'
-import Checkout from './purchase/Checkout'
+import POSCheckout from './purchase/POSCheckout'
+import { LiaArrowLeftSolid } from 'react-icons/lia'
 import {
    SelectCategory,
    AdditionalInfo,
@@ -65,7 +66,7 @@ const initial = {
 }
 
 const ProductAction = () => {
-   const { typeid } = useParams() //storeid
+   const { typeid, storeid } = useParams()
    const isUpdate = typeid !== 'new'
    const isCheckout = typeid === 'checkout'
    const navigate = useNavigate()
@@ -101,18 +102,13 @@ const ProductAction = () => {
          }),
       onError: (err) => SetErrorToInput(err, setError),
       onSuccess: () => {
-         navigate(-1)
+         navigate(`/webspaces/${storeid}/products`)
          messageAlert('Хүсэлт амжилттай')
       },
    })
 
    const onChange = (name, value) => {
       clearErrors()
-      // if (name === 'description') {
-      //    setValue(name, value);
-      //    setValue('metaDescription', value);
-      //    return;
-      // }
       setValue(name, value)
    }
 
@@ -143,7 +139,19 @@ const ProductAction = () => {
    }
 
    if (isCheckout) {
-      return <Checkout />
+      return (
+         <>
+            <Header
+               title="Захиалга хийх"
+               headAction={
+                  <Button variant="secondary" icon={<LiaArrowLeftSolid />} onClick={() => navigate(`/webspaces/${storeid}/products`)}>
+                     Бүтээгдэхүүний жагсаалт
+                  </Button>
+               }
+            />
+            <POSCheckout />
+         </>
+      )
    }
 
    return (

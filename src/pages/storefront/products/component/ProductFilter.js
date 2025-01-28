@@ -10,14 +10,18 @@ import { qKey } from 'utils/config/queryKeys'
 const initial = {
    category: '',
    category_depth1: '',
-   // category_depth2: '',
    collection: '',
    brand: '',
-   max_price: 1,
+   max_price: 0,
    min_price: 0,
+
+   max_stock: 0,
+   min_stock: 0,
+   // category_depth2: '',
+   // stock:''
 }
 
-const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodProperties, filterAsset, brands, prodLoading, aggregations }) => {
+const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodProperties, filterAsset, brands, prodLoading, aggregations, isInventory }) => {
    const [propFilter, setPropFilter] = useState([])
    const { control, reset, watch, setValue } = useForm({ mode: 'onChange', defaultValues: initial })
 
@@ -45,9 +49,32 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
          })
          setPropFilter(temp)
       }
-      setValue('max_price', aggregations?.max_price?.max_price?.value)
-      setValue('min_price', aggregations?.min_price?.min_price?.value)
+
+      if (filters?.max_price) {
+         setValue('max_price', aggregations?.max_price?.max_price?.value)
+         setValue('min_price', aggregations?.min_price?.min_price?.value)
+      }
+
+      if (filters?.max_stock) {
+         setValue('max_stock', filters?.max_stock)
+         setValue('min_stock', filters?.min_stock)
+      }
    }, [])
+
+   const initialMinMax = () => {
+      delete filters?.['max_stock']
+      delete filters?.['min_stock']
+      delete filters?.['max_price']
+      delete filters?.['min_price']
+      setValue('max_stock', 0)
+      setValue('min_stock', 0)
+      setValue('max_price', 0)
+      setValue('min_price', 0)
+   }
+
+   // useEffect(() => {
+
+   // }, [filters?.category, filters?.brand, category?.category_depth1])
 
    const filterProducts = () => {
       let propValues = {}
@@ -72,11 +99,17 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
       )
    }
 
-   const onAfterChange = (values) => {
-      setValue('min_price', values?.at(0))
-      setValue('max_price', values?.at(1))
-      setFilters(({ ...filters, min_price: values?.at(0), max_price: values?.at(1) }))
+   const onAfterChange = (values, type) => {
+      setValue(`min_${type ?? `price`}`, values?.at(0))
+      setValue(`max_${type ?? `price`}`, values?.at(1))
+      setFilters({ ...filters, [`min_${type ?? `price`}`]: values?.at(0), [`max_${type ?? `price`}`]: values?.at(1) })
    }
+
+   // const onAfterChangeSoock = (values) => {
+   //    setValue('min_price', values?.at(0))
+   //    setValue('max_price', values?.at(1))
+   //    setFilters({ ...filters, min_price: values?.at(0), max_price: values?.at(1) })
+   // }
 
    return (
       <StyledFilterContent>
@@ -88,6 +121,7 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
                options={fitSelectIn(category?.depth0)}
                components={{ Option: CustomOption }}
                onChange={(props) => {
+                  initialMinMax()
                   setValue('category_depth1', '')
                   delete filters?.['category_depth1']
 
@@ -109,6 +143,7 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
                   options={fitSelectIn(category?.depth1)}
                   components={{ Option: CustomOption }}
                   onChange={(props) => {
+                     initialMinMax()
                      if (!props?.value) {
                         delete filters?.['category_depth1']
                         setFilters({ ...filters })
@@ -145,6 +180,7 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
                   ?.filter((item) => !!item.label)}
                components={{ Option: CustomOption }}
                onChange={(props) => {
+                  initialMinMax()
                   if (!props?.value) {
                      delete filters?.['brand']
                      setFilters({ ...filters })
@@ -154,21 +190,40 @@ const FilterComponent = ({ filters, setFilters, category, setIsOpen, prodPropert
                }}
             />
 
+            {isInventory && aggregations?.min_stock?.min_stock?.value !== aggregations?.max_stock?.max_stock?.value ? (
+               prodLoading ? (
+                  <Skeleton height="50px" width="100%" />
+               ) : (
+                  <StyledPriceRange>
+                     <Label label="Үлдэгдлээр шүүх" />
+                     <PriceRanger
+                        isNotPrice
+                        min={aggregations?.min_stock?.min_stock?.value}
+                        max={aggregations?.max_stock?.max_stock?.value}
+                        value={[watch('min_stock'), watch('max_stock')]}
+                        onAfterChange={(value) => onAfterChange(value, 'stock')}
+                     />
+                  </StyledPriceRange>
+               )
+            ) : null}
+
             {/* <SelectInput label="Коллекц" control={control} name="collection" options={collection} /> */}
 
-            {prodLoading ? (
-               <Skeleton height="50px" width="100%" />
-            ) : (
-               <StyledPriceRange>
-                  <Label label="Үнийн дүнгээр шүүх" />
-                  <PriceRanger
-                     min={aggregations?.min_price?.min_price?.value}
-                     max={aggregations?.max_price?.max_price?.value}
-                     value={[watch('min_price'), watch('max_price')]}
-                     onAfterChange={onAfterChange}
-                  />
-               </StyledPriceRange>
-            )}
+            {aggregations?.min_stock?.min_stock?.value !== aggregations?.max_stock?.max_stock?.value ? (
+               prodLoading ? (
+                  <Skeleton height="50px" width="100%" />
+               ) : (
+                  <StyledPriceRange>
+                     <Label label="Үнийн дүнгээр шүүх" />
+                     <PriceRanger
+                        min={aggregations?.min_price?.min_price?.value}
+                        max={aggregations?.max_price?.max_price?.value}
+                        value={[watch('min_price'), watch('max_price')]}
+                        onAfterChange={onAfterChange}
+                     />
+                  </StyledPriceRange>
+               )
+            ) : null}
 
             <StyledProperties>
                {prodLoading ? (
@@ -236,7 +291,7 @@ const CustomOption = ({ ...props }) => {
 const StyledPriceRange = styled.div`
    padding: 46px 34px;
    padding-top: 36px;
-   margin-top:30px;
+   margin-top: 30px;
    border: 1px solid ${(props) => props.theme.sectionBorderColor};
    border-radius: 8px;
    position: relative;
@@ -286,7 +341,7 @@ const StyledProperties = styled.div`
 `
 
 const StyledFilterContent = styled.div`
-   padding:14px 34px;
+   padding: 14px 34px;
    display: flex;
    flex-direction: column;
    justify-content: space-between;
