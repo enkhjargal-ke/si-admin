@@ -9,9 +9,8 @@ const defaultWidth = 400
 const UserFlow = () => {
    const { storeid } = useParams()
    const { dates } = useDateForDashboard()
-   //    const [datas, setDatas] = useState([{ nodes: [{ name: 'Visit' }], links: [] }])
    const [datas, setDatas] = useState([])
-   const [clickItem, setClickItem] = useState({ index: -1, path: '' })
+   const [clickItem, setClickItem] = useState({ index: -1, path: '', prev_path: [] })
 
    const getDefaultReq = (qkey) => {
       return {
@@ -25,7 +24,6 @@ const UserFlow = () => {
    }
 
    const getDefaultBody = (url) => {
-      // console.log(clickItem)
       return {
          url: `analytic/${url}`,
          method: 'post',
@@ -34,7 +32,7 @@ const UserFlow = () => {
          body: {
             start: dates.start,
             end: dates.end,
-            ...(clickItem.index !== -1 && { path: clickItem.path }),
+            ...(clickItem.index !== -1 && { path: clickItem.path, prev_path: clickItem.prev_path.join('') }),
             // unit:'monthly',
             // agg_type: agg_type,
          },
@@ -45,7 +43,6 @@ const UserFlow = () => {
       ...getDefaultReq('user-flow-start'),
       queryFn: () => request(getDefaultBody('user-flow-start')),
    })
-
    const { data: addStepData } = useQuery({
       retry: false,
       enabled: !!dates.start && !!dates.end && clickItem.index !== -1,
@@ -54,12 +51,12 @@ const UserFlow = () => {
    })
 
    useEffect(() => {
-      if (!startFlowData) return
+      if (!startFlowData || startFlowData?.path?.length === 0) return
       setDatas([{ ...startFlowData, parentIndex: 0 }])
    }, [startFlowData])
 
    useEffect(() => {
-      if (!addStepData) return
+      if (!addStepData || addStepData?.path?.length === 0) return
       setDatas([...datas.slice(0, clickItem?.depth), { ...addStepData, parentIndex: clickItem.index }])
    }, [addStepData])
 
@@ -75,20 +72,16 @@ const UserFlow = () => {
                count++
                obj.nodes.push({ ...it, name: it.path, value: it?.count, index: count + 1 })
                obj.links.push({ source: item.parentIndex, target: count + 1, value: it.count })
-               if (index !== datas.length - 1 && count + 1 !== clickItem.index) {
-                  // console.log(clickItem.index)
+               if (index !== datas.length - 1) {
                   obj.links.push({ source: count + 1, target: (index + 1) * item.path.length + 1, value: 0 })
                }
             })
          })
-         // Scroll to the bottom of the page
 
-         // window.scrollTo({
-         //    right: document.getElementById("sankey-container").scrollWidth,
-         //    behavior: 'smooth', // Optional: Add smooth scrolling effect
-         // })
          setTimeout(() => {
-            document.getElementById('sankey-container').scrollLeft += defaultWidth
+            if (document.getElementById('sankey-container')) {
+               document.getElementById('sankey-container').scrollLeft += defaultWidth
+            }
          }, '100')
          return obj
       } else {
@@ -98,13 +91,12 @@ const UserFlow = () => {
          }
       }
    }
-   // let renderedData = renderDatas(datas)
 
    return (
       <Container id="sankey-container">
          <Sankey
             width={defaultWidth * (datas.length + 1)}
-            height={500}
+            height={550}
             nodeWidth={10}
             nodePadding={20}
             linkCurvature={0.5}
@@ -112,13 +104,14 @@ const UserFlow = () => {
             link={<Link />}
             data={renderDatas()}
             node={<Node containerWidth={400} />}
-            sourceControlX={100}
-            sourceX={100}
             onClick={(ev) => {
+               const depth = ev?.payload?.target?.depth ?? ev.payload?.depth
+               const path = ev.payload?.path ?? ev.payload?.target?.path
                setClickItem({
                   index: ev?.payload?.target?.index ?? ev?.payload?.index,
-                  path: ev.payload?.path ?? ev.payload?.target?.path,
-                  depth: ev?.payload?.target?.depth ?? ev?.payload?.depth,
+                  path,
+                  depth,
+                  prev_path: [...clickItem.prev_path.slice(0, depth - 1), path],
                })
             }}
             margin={{ right: defaultWidth }}
@@ -129,23 +122,50 @@ const UserFlow = () => {
                   <stop offset="100%" stopColor="rgba(0, 197, 159, 0.3)" />
                </linearGradient>
             </defs>
-            <Tooltip />
+            <Tooltip content={<CustomTooltip />} />
          </Sankey>
       </Container>
    )
 }
 
 export default UserFlow
+
+const CustomTooltip = ({ active, payload }) => {
+   if (active && payload && payload.length) {
+      const data = payload[0].payload
+      return (
+         <TooltipC>
+            <p className="path">{data?.payload?.target?.name ?? data?.payload?.name}</p>
+            <p>
+               Visits :{' '}
+               <span className="visit">
+                  {data?.payload?.target?.count ?? data?.payload?.count} ({data?.payload?.target?.percentage ?? data?.payload?.percentage}%)
+               </span>
+            </p>
+            <p>
+               Exits : <span className="exits">{data?.payload?.target?.exits ?? data?.payload?.exits}</span>
+            </p>
+         </TooltipC>
+      )
+   }
+
+   return null
+}
+
 const Node = ({ x, y, width = 10, height, index, payload, containerWidth }) => {
    x = isNaN(x) ? 10 : x
+   y = isNaN(y) ? 0 : y
+   height = isNaN(height) ? 0 : height
    const isOut = x + width + 6 > containerWidth
+   const exit = payload.exits / payload.count
    return (
       <Layer key={`CustomNode${index}`}>
          <Rectangle x={x} y={y} width={width} height={height} fill="#5192ca" fillOpacity="1" />
+         {!isNaN(exit) && <Rectangle x={x} y={y + height * exit} width={width} height={height - height * exit} fill="rgb(236, 85, 64)" fillOpacity="1" />}
          <text textAnchor={isOut ? 'end' : 'start'} x={isOut ? x - 6 : x + width + 6} y={y + height / 2} fontSize="12">
             {payload.name}
          </text>
-         <text textAnchor={isOut ? 'end' : 'start'} x={isOut ? x - 6 : x + width + 6} y={y + height / 2 + 13} stroke="#000" fontSize="10" strokeOpacity="0.5">
+         <text textAnchor={isOut ? 'end' : 'start'} x={isOut ? x - 6 : x + width + 6} y={y + height / 2 + 14} stroke="#000" fontSize="10" strokeOpacity="0.5">
             {payload.count}
          </text>
       </Layer>
@@ -154,7 +174,6 @@ const Node = ({ x, y, width = 10, height, index, payload, containerWidth }) => {
 
 const Link = ({ sourceX, targetX, sourceY, targetY, sourceControlX, targetControlX, linkWidth, index }) => {
    const [fill, setFill] = useState('url(#linkGradient)')
-   // console.log(targetY)
    return (
       <Layer key={`CustomLink${index}`}>
          <path
@@ -186,4 +205,20 @@ const Container = styled.div`
    width: 100%;
    overflow-x: scroll;
    scroll-behavior: smooth;
+`
+const TooltipC = styled.div`
+   background: rgba(0, 0, 0, 0.8);
+   padding: 10px 15px;
+   border-radius: 6px;
+   color: #fff;
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   font-size: ${(props) => props.theme.fs2};
+   .visit {
+      color: #88e788;
+   }
+   .exits {
+      color: red;
+   }
 `
