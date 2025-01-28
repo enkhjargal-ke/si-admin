@@ -2,7 +2,6 @@
 import { create } from 'zustand'
 import { getThemeSettings } from 'utils/config/themeSettings'
 import { Cookies } from 'react-cookie'
-import { getWebId } from 'utils/request'
 
 // const log = (config) => (set, get, api) =>
 //    config(
@@ -86,7 +85,7 @@ export const addToCart = create((set) => {
          set((prev) => {
             localStorage.setItem('products_order', JSON.stringify([...prev.products, state]))
             // localStorage.setItem('ordered_date', JSON.stringify(new Date()))
-            localStorage.setItem('storid', getWebId())
+            // localStorage.setItem('storid', getWebId())
             return { products: [...prev.products, state] }
          })
       },
@@ -94,11 +93,11 @@ export const addToCart = create((set) => {
          if (state.length === 0) {
             localStorage.removeItem('products_order')
             // localStorage.removeItem('ordered_date')
-            localStorage.removeItem('storid')
+            // localStorage.removeItem('storid')
          } else {
             localStorage.setItem('products_order', JSON.stringify(state))
             // localStorage.setItem('ordered_date', JSON.stringify(new Date()))
-            localStorage.setItem('storid', getWebId())
+            // localStorage.setItem('storid', getWebId())
          }
          set({ products: state })
       },
