@@ -35,6 +35,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
             setParams({})
          }
       }
+      localStorage.removeItem('products_order')
    }, [isSuccess])
 
    if (onlyList) {
@@ -44,6 +45,7 @@ const LandingPage = ({ onlyList, setSearch }) => {
 
    return (
       <Container>
+         <h1>heheheheh</h1>
          {/* <TestDrag /> */}
          <StickyHeader btntext="Шинээр сайт үүсгэх" className="container" onClick={() => setSelect({ open: true, type: 'add' })} title="Сайтууд" />
          {/* <CheckoutHome hideButton /> */}

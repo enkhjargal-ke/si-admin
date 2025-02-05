@@ -34,6 +34,8 @@
     "ckeditor5-custom-build": "file:ckeditor5",
     "d3-fetch": "^3.0.1",
     "date-fns": "^3.0.6",
+    "i": "^0.3.7",
+    "npm": "^10.9.2",
     "prop-types": "^15.8.1",
     "qrcode.react": "^4.2.0",
     "react": "^18.2.0",

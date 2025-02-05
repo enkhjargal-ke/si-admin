@@ -97,20 +97,20 @@ const mainRoutes = [
       // name: 'Хянах самбар',
       name: 'Веб сайт',
       path: 'dashboard',
-      icon: Monitoring,
+      icon: Dashboard,
       Component: DashboardComp,
       subMenu: [
          { name: 'Хянах самбар', path: '', Component: DashboardComp },
          { name: 'Веб сайт', path: 'website', Component: WebMainAction },
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
-         { name: 'Analytics', path: 'analytics', Component: Analytics },
+         // { name: 'Analytics', path: 'analytics', Component: Analytics },
          // { name: 'Коллекц', path: 'hehe', Component: Collections },
       ],
    },
    {
       name: 'Хэрэглэгч, Маркетинг',
       path: 'customers',
-      icon: Dashboard, // webbuilder
+      icon: Monitoring, // webbuilder
       // chainHead: true,
       subMenu: [
          // { name: 'Веб сайт', path: '', Component: WebMainAction },
@@ -121,7 +121,7 @@ const mainRoutes = [
          { name: '#', path: 'segment/:typeid', Component: SegmentAction },
          { name: 'Лояалти хөтөлбөр', path: 'loyalty', Component: Loyalty },
          { name: '#', path: 'loyalty/:typeid', Component: LoyaltyAction },
-        
+
          { name: 'Купон', path: 'coupon', Component: Coupon },
          { name: '#', path: 'coupon/:typeid', Component: CouponAction },
          // { name: 'Мэдэгдэл илгээх', path: 'inapp', Component: InApp },
@@ -142,24 +142,19 @@ const mainRoutes = [
          { name: '#', path: 'collections/:collectid', Component: CollectionsAction },
          { name: 'Хөнгөлөлт', path: 'discount', Component: Discount },
          { name: '#', path: 'discount/:discountId', Component: DiscountAction },
+
+         { name: 'Захиалга', path: 'order', Component: Order },
+         { name: '#', path: 'order/:typeid', Component: OrderDetail },
       ],
    },
-   {
-      name: 'Захиалга',
-      path: 'order',
-      icon: Shipping,
-      Component: Order,
-      protectedKey: permissionKey.order_read,
-      depth: { name: '#', path: ':typeid', Component: OrderDetail },
-      //  subHide:true,
-      // subMenu: [
-      //    { name: 'Захиалгын жагсаалт', path: '', Component: Order },
-      //    { name: '#', path: ':typeid', Component: OrderDetail },
-      //    // { name: 'Төлөвийн жагсаалт', path: 'status', Component: OrderStatus },
-      //    // { name: '#', path: 'status/:statuskey', Component: StatusAction },
-      //    // { name: 'Төлөвийн удирдлага', path: 'statuspath', Component: StatusPath },
-      // ],
-   },
+   // {
+   //    name: 'Захиалга',
+   //    path: 'order',
+   //    icon: Shipping,
+   //    Component: Order,
+   //    protectedKey: permissionKey.order_read,
+   //    depth: { name: '#', path: ':typeid', Component: OrderDetail },
+   // },
    {
       name: 'Цаг захиалга',
       path: 'timeservice',

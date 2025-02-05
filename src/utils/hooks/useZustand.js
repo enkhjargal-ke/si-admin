@@ -84,17 +84,20 @@ export const addToCart = create((set) => {
       setProducts: (state) => {
          set((prev) => {
             localStorage.setItem('products_order', JSON.stringify([...prev.products, state]))
-            localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+            // localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+            // localStorage.setItem('storid', getWebId())
             return { products: [...prev.products, state] }
          })
       },
       setMassProducts: (state) => {
          if (state.length === 0) {
             localStorage.removeItem('products_order')
-            localStorage.removeItem('ordered_date')
+            // localStorage.removeItem('ordered_date')
+            // localStorage.removeItem('storid')
          } else {
             localStorage.setItem('products_order', JSON.stringify(state))
-            localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+            // localStorage.setItem('ordered_date', JSON.stringify(new Date()))
+            // localStorage.setItem('storid', getWebId())
          }
          set({ products: state })
       },

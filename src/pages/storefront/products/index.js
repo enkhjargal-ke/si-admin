@@ -1,34 +1,28 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from 'components/layouts/Header'
-import { useQuery, useMutation } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import EmptyState from 'components/EmptyState'
 import { formatDateToCustomISO } from 'utils/config/CustomTimeZone'
-import { useForm } from 'react-hook-form'
-import useCustomSearchParams from 'utils/hooks/CustomSearchParams'
-import { Table, Dialog, ImageHolder, TooltipComponent, Button, SelectInput, TagActive } from 'components/custom'
+import { Table, Dialog, ImageHolder, TooltipComponent, Button, TagActive } from 'components/custom'
 import request from 'utils/request'
 // import Brands from './container/Brands'
-import { qKey } from 'utils/config/queryKeys'
 import DeleteContent from 'components/DeleteContent'
 import CartButton from './purchase/CartButton'
 import { CommaPrice } from 'utils/CellRenders'
 import { ProductAdd } from 'components/svgs/advanced'
+import { AiOutlineShoppingCart } from 'react-icons/ai'
 import { PiEyeLight, PiEyeSlashLight } from 'react-icons/pi'
-import { LuListFilter } from 'react-icons/lu'
 import messageAlert from 'utils/MessageAlert'
 import styled from 'styled-components'
 import ContentImage from 'components/ImageContent'
 import { RiArrowRightSLine } from 'react-icons/ri'
 import { permissionKey } from 'components/PermissionWrapper'
-import { IoMdCloseCircle } from 'react-icons/io'
-// import Productfilters from './container/utils/Productfilters'
-
+import { useProductsFilterSearch, FilterDialogComponent, defaultpag } from './component/UseProductsFilters'
 // import {
 //    SelectCategory,
 //    // AdditionalInfo,
 //    // SEO,
-//    // // Tags, // delete hii
 //    // TagList,
 //    // VariantOptions,
 //    // Variants,
@@ -38,83 +32,12 @@ import { IoMdCloseCircle } from 'react-icons/io'
 // } from './container'
 // import UseBardAi from 'components/UseBardAi';
 
-const defaultpag = { pageSize: 10, pageIndex: 0 }
-const initialSort = { id: 'updatedAt', desc: true }
-
-export const prodFetchBody = {
-   fullResponse: true,
-   mainUrl: window.urls.product,
-   url: 'product/search',
-}
-
-// const formatter = Intl.DateTimeFormat('mn')
 const Products = (props) => {
-   const [sort, setSort] = useState([initialSort])
-   const [filters, setFilters] = useCustomSearchParams()
+   const { sort, setSort, pagination, setPagination, filterAsset, search, FilterActionComponent, searchValue, paramsForFilter, isLoading, data, refetch, filters, setFilters } =
+      useProductsFilterSearch()
+
    const [isOpen, setIsOpen] = useState(false)
-
    const [confirm, setConfirm] = useState({ isOpen: false, id: '' })
-   const [pagination, setPagination] = useState(defaultpag)
-   const [search, setSearch] = useState('')
-   const excludedKeys = ['pageIndex', 'pageSize']
-
-   useEffect(() => {
-      setFilters({ ...filters, pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })
-   }, [pagination])
-
-   useEffect(() => {
-      if (filters.pageIndex && filters.pageSize) {
-         setPagination({ ...pagination, pageIndex: parseInt(filters.pageIndex), pageSize: parseInt(filters.pageSize) })
-         if (filters.search) {
-            setSearch(filters.search)
-         }
-      }
-   }, [])
-
-   function convertSort(sortData) {
-      if (sortData?.[0]) {
-         return { sort: `${sortData?.[0].id}:${sortData?.[0].desc ? `desc` : `asc`}` }
-      }
-      return {}
-   }
-
-   const { data, isLoading, refetch } = useQuery({
-      queryKey: [qKey.product, JSON.stringify([pagination.pageSize, pagination.pageIndex, search, filters, sort])], //JSON.stringify(pagination)
-      queryFn: () =>
-         request({
-            ...prodFetchBody,
-            searchParams: {
-               size: pagination?.pageSize,
-               page: pagination?.pageIndex + 1,
-               search: search,
-               ...(filters?.category ? { category: filters.category } : {}),
-               ...(filters?.brand ? { brand: filters.brand } : {}),
-               ...convertSort(sort),
-            },
-         }),
-      onSuccess: (resdata) => {
-         setPagination({ pageSize: resdata.meta?.size, pageIndex: resdata.meta?.page - 1, total: resdata.meta?.itemCount })
-      },
-   })
-
-   const { data: category } = useQuery({
-      queryKey: [`category/find`],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: 'category/dictionary',
-         }),
-   })
-
-   const { data: brandData } = useQuery({
-      queryKey: [`brand/find`],
-      queryFn: () =>
-         request({
-            mainUrl: window.urls.product,
-            url: 'brand',
-            searchParams: { size: 50, page: 1 },
-         }),
-   })
 
    const { mutate, isLoading: updateLoad } = useMutation({
       mutationFn: (body) =>
@@ -144,63 +67,29 @@ const Products = (props) => {
       navigate(`${data.id}`)
    }
 
-   const filterAsset = {
-      category: category?.filter((item) => item._source?.path !== '').map((item) => ({ value: item._source?.path, label: item._source?.translations['mn']?.name })) ?? [],
-      brand: brandData?.filter((item) => item._source?.path !== '').map((item) => ({ value: item._source?.slug, label: item._source?.name })) ?? [],
-   }
-
-   const renderFilters = () => {
-      return Object.keys(filters)
-         .filter((key) => !excludedKeys.includes(key)) // Exclude pageIndex and pageSize
-         .map((item, index) => {
-            return (
-               <div className="filtered_button" key={index}>
-                  {filterAsset[item]?.find((element) => element.value === filters[item])?.label}
-                  <IoMdCloseCircle
-                     onClick={() => {
-                        delete filters[item]
-                        setFilters({ ...filters }) // Update the filters state
-                     }}
-                     className="custom_icon"
-                  />
-               </div>
-            )
-         })
-   }
-
-   const searchValue = (value) => {
-      setSearch(value)
-      if (value) {
-         setPagination((prev) => ({ ...prev, pageIndex: 0 }))
-         setFilters({ ...filters, search: value })
-      }
-   }
-
-   //*** PRODUCT DETAIL DEER VARIANT NEMEHDEE DELETE HIIJ CHADAHGUI BN
    return (
       <StyledProduct>
-          <CartButton />
-         <Header protectedKey={permissionKey.ecom_product_create} headerAsset={props?.headerAsset} title={props.name} onClick={() => navigate('new')} btntext="Бүтээгдэхүүн оруулах" />
-         {!search && data?.data?.hits?.hits?.length === 0 && Object.keys(filters)?.length < 3 ? (
+         <CartButton />
+         <Header
+            protectedKey={permissionKey.ecom_product_create}
+            headerAsset={props?.headerAsset}
+            title={props.name}
+            onClick={() => navigate('new')}
+            btntext="Бүтээгдэхүүн нэмэх"
+            headAction={
+               <Button variant="secondary" icon={<AiOutlineShoppingCart />} onClick={() => navigate('checkout')}>
+                  Захиалга хийх
+               </Button>
+            }
+         />
+         {!search && data?.data?.hits?.hits?.length === 0 && paramsForFilter?.length < 1 ? (
             <EmptyState icon={<ProductAdd />} action={() => navigate('new')} title="Анхны бүтээгдэхүүн үүсгэх" actionTitle={`Шинэ бүтээгдэхүүн`} />
          ) : (
             <Table
                // hideHead
                isScroll
                action={handle}
-               headAction={
-                  <StyledAction>
-                     {renderFilters()}
-                     {Object.keys(filters)?.length > 2 && (
-                        <div onClick={() => setFilters({})} className="filtered_button v2">
-                           <IoMdCloseCircle /> Цэвэрлэх
-                        </div>
-                     )}
-                     <Button sizes="sm" variant="default" fullradius onClick={() => setIsOpen(true)} className="action" icon={<LuListFilter />}>
-                        Шүүх
-                     </Button>
-                  </StyledAction>
-               }
+               headAction={<FilterActionComponent setIsOpen={setIsOpen} />}
                columnCacheKey="product"
                loading={isLoading}
                columns={columnDef}
@@ -224,9 +113,7 @@ const Products = (props) => {
                isLoading={updateLoad}
             />
          </Dialog>
-         <Dialog drawer title="Бүтээгдэхүүн шүүх" open={isOpen} onCancel={(e) => setIsOpen(e)} hideOverlay drawerplace="left">
-            <FilterComponent {...{ filters, setFilters }} brandData={filterAsset['brand']} category={filterAsset['category']} />
-         </Dialog>
+         <FilterDialogComponent {...{ isOpen, setIsOpen, data, filterAsset, isLoading, filters, setFilters }} />
       </StyledProduct>
    )
 }
@@ -234,95 +121,8 @@ const Products = (props) => {
 export default Products
 
 const StyledProduct = styled.div`
-   margin-bottom:80px;
+   margin-bottom: 80px;
 `
-
-const StyledAction = styled.div`
-   display: flex;
-   align-items: center;
-   gap: 14px;
-   .filtered_button {
-      max-width: 200px;
-      width: max-content;
-      border-radius: 50px;
-      padding: 6px 10px;
-      border: 1px solid ${(props) => props.theme.borderColor};
-      background-color: ${(props) => props.theme.lightMainColor};
-      color: ${(props) => props.theme.mainColor};
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      .custom_icon {
-         position: absolute;
-         right: -6px;
-         top: -40%;
-         opacity: 0;
-         scale: 0.5;
-         transition: all 0.2s ease;
-         cursor: pointer;
-         font-size: 20px;
-         color: red;
-         &:hover {
-            color: ${(props) => props.theme.dangerColor};
-         }
-      }
-      &:hover {
-         .custom_icon {
-            opacity: 1;
-            scale: 1;
-         }
-      }
-   }
-   .v2 {
-      cursor: pointer;
-      &:hover {
-         background-color: ${(props) => props.theme.bgHover};
-      }
-      svg {
-         font-size: 16px;
-      }
-   }
-`
-
-const initial = {
-   category: '',
-   brand: '',
-}
-
-const FilterComponent = ({ filters, setFilters, brandData, category }) => {
-   const { watch, control, reset } = useForm({ mode: 'onChange', defaultValues: initial })
-   const filterData = watch()
-
-   useEffect(() => {
-      reset(filters)
-   }, [])
-
-   useEffect(() => {
-      let values = {}
-      Object.keys(filterData ?? {}).forEach((item) => {
-         if (filterData[item] !== '' && filterData[item] !== 'undefined' && !!filterData[item]) {
-            values[item] = filterData[item]
-         }
-      })
-      setFilters(values)
-   }, [filterData?.brand, filterData?.category])
-
-   return (
-      <StyledFilterContent>
-         <SelectInput label="Ангилал" control={control} name="category" options={category} />
-         <SelectInput label="Брэнд" control={control} name="brand" options={brandData} />
-      </StyledFilterContent>
-   )
-}
-
-const StyledFilterContent = styled.div`
-   padding: 34px;
-   .row {
-      margin-bottom: 25px;
-   }
-`
-
 const columnDef = [
    {
       header: 'Зураг',

@@ -50,7 +50,7 @@ const Membership = (props) => {
                                     <span className="text one_line">{item?.name} </span>
                                     {/* <span className="count"> {item.children?.data?.length ?? 0} </span> */}
                                  </div>
-                                 <StyledAddition>
+                                 <StyledAddition className="one_line">
                                     <span className="text_value">
                                        {item?.description}
                                        {/* Тайлбар: <span className="text">{item?.description}</span>  */}

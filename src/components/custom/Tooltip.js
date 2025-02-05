@@ -29,9 +29,9 @@ const StyledTrigger = styled.div`
    }
 `
 
-export const TooltipComponent = ({ content, children, rootProps = {}, ...props }) => {
+export const TooltipComponent = ({ delayDuration, content, children, rootProps = {}, ...props }) => {
    return (
-      <Tooltip.Provider delayDuration={80}>
+      <Tooltip.Provider delayDuration={delayDuration??80}>
          <Tooltip.Root {...rootProps}>
             <Tooltip.Trigger asChild>{children ?? <button>!</button>}</Tooltip.Trigger>
             <Tooltip.Portal>
