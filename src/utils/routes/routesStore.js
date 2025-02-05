@@ -103,7 +103,6 @@ const mainRoutes = [
          { name: 'Хянах самбар', path: '', Component: DashboardComp },
          { name: 'Веб сайт', path: 'website', Component: WebMainAction },
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
-         // { name: 'Analytics', path: 'analytics', Component: Analytics },
          // { name: 'Коллекц', path: 'hehe', Component: Collections },
       ],
    },
