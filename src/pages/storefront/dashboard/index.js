@@ -12,11 +12,15 @@ import VisitChart from './VisitChart'
 import Country from './Country'
 import DashboardStats from './DashboardStats'
 import RenderData from './RenderData'
+import * as icons from './dashboard_icons'
+import { SocialIcon } from 'react-social-icons'
+import ReactCountryFlag from 'react-country-flag'
+import { TooltipWithTrigger } from 'components/custom'
 // import { Table } from 'components/custom'
 // const agg_types = 'dashboard' | 'referrer' | 'device' | 'os' | 'browser' | 'country' | 'city' | 'events'
 
 export const getDefault = () => {
-   const startDay = formatISO(subDays(startOfDay(new Date()), 7), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+   const startDay = formatISO(subDays(startOfDay(new Date()), 6), "yyyy-MM-dd'T'HH:mm:ss'Z'")
    const defualtDate = { start: startDay, end: formatISO(endOfDay(new Date()), "yyyy-MM-dd'T'HH:mm:ss'Z'"), preset: 'last7', month: startDay }
    return defualtDate
 }
@@ -86,7 +90,7 @@ const Dashboard = (props) => {
       ...getDefaultReq('referrer'),
       queryFn: () => request(getDefaultBody('referrer')),
    })
-   const { data: paths } = useQuery({
+   const { data: paths, isFetching: isFetchingPages } = useQuery({
       ...getDefaultReq('path'),
       queryFn: () => request(getDefaultBody('path')),
    })
@@ -104,121 +108,104 @@ const Dashboard = (props) => {
          </WrapperBox>
          <div className="section_row section_row2">
             <WrapperBox padding="0" className="wrapbox2">
-               <CardTitle>Хуудсууд</CardTitle>
-               <RenderData name="path" data={paths?.slice([0], [10])} />
+               <CardTitle>
+                  Хуудсууд
+                  <TooltipWithTrigger content="Pages - Хамгийн их үзэлттэй хуудсууд" />
+               </CardTitle>
+               <RenderData
+                  isFetching={isFetchingPages}
+                  data={paths?.map((item) => ({
+                     ...item,
+                     count: item?.uniq_doc_count_by_session,
+                  }))}
+               />
             </WrapperBox>
             <WrapperBox padding="0" className="wrapbox2">
-               <CardTitle>Referrers</CardTitle>
-               <RenderData name="referrer" data={referrers?.result?.slice([0], [10])} />
+               <CardTitle>
+                  Илгээгч
+                  <TooltipWithTrigger content="Referrers - Сайт руу чиглэсэн урсгалын эх үүсвэр" />
+               </CardTitle>
+               <RenderData
+                  data={referrers?.result?.map((item) => ({
+                     ...item,
+                     count: item?.doc_count,
+                     icon: <SocialIcon style={{ width: 16, height: 16, flexShrink: 0 }} url={item?.key} />,
+                  }))}
+               />
             </WrapperBox>
          </div>
          <div className="section_row">
             <WrapperBox padding="0" className="wrapbox2">
-               <CardTitle>Вебсайтын хандалт - Browsers</CardTitle>
-               <RenderData name="browser" data={browserData?.result?.slice([0], [10])} />
+               <CardTitle>
+                  Хөтөч
+                  <TooltipWithTrigger content="Browsers" />
+               </CardTitle>
+               <RenderData
+                  data={browserData?.result?.map((item) => ({
+                     ...item,
+                     icon: (
+                        <img
+                           className="icon"
+                           src={item?.key?.includes('Safari') ? icons['Safari'] : item?.key?.includes('Samsung') ? icons['Samsung'] : icons[item?.key] ?? icons['defaultIcon']}
+                        />
+                     ),
+                     count: item?.uniq?.value,
+                  }))}
+               />
             </WrapperBox>
             <WrapperBox padding="0" className="wrapbox2">
-               <CardTitle>Төхөөрөмжийн төрөл</CardTitle>
-               <RenderData name="device" data={Device?.result?.slice([0], [10])} />
+               <CardTitle>
+                  Төхөөрөмжийн төрөл
+                  <TooltipWithTrigger content="Device Type" />
+               </CardTitle>
+               <RenderData
+                  data={Device?.result?.map((item) => ({
+                     ...item,
+                     icon: <img className="icon" src={icons[item?.key] ?? icons['defaultIcon']} />,
+                     count: item?.uniq?.value,
+                  }))}
+               />
             </WrapperBox>
             <WrapperBox padding="0" className="wrapbox2">
-               <CardTitle>Төхөөрөмж - OS</CardTitle>
-               <RenderData name="os" data={OsData?.result?.slice([0], [10])} />
+               <CardTitle>
+                  Үйлдлийн систем
+                  <TooltipWithTrigger content="OS" />
+               </CardTitle>
+               <RenderData
+                  data={OsData?.result?.map((item) => ({
+                     ...item,
+                     icon: <img className="icon" src={item?.key?.includes('Mac') ? icons['MacOs'] : icons[item?.key] ?? icons['defaultIcon']} />,
+                     count: item?.uniq?.value,
+                  }))}
+               />
             </WrapperBox>
          </div>
          <div className="section_row section_row2_1">
             <Country data={countries?.result} />
             <WrapperBox padding="0" className="wrapbox2">
-               <CardTitle>Улс орон</CardTitle>
-               <RenderData name="country" data={countries?.result?.slice([0], [10])} />
+               <CardTitle>
+                  Улс орон
+                  <TooltipWithTrigger content="Country" />
+               </CardTitle>
+               <RenderData
+                  name="country"
+                  data={countries?.result?.map((item) => ({
+                     ...item,
+                     icon: (
+                        <ReactCountryFlag
+                           countryCode={item.code}
+                           svg
+                           style={{
+                              width: '20px',
+                              height: '13px',
+                           }}
+                        />
+                     ),
+                     count: item?.uniq?.value,
+                  }))}
+               />
             </WrapperBox>
          </div>
-         {/* <WrapperBox padding="0" className="wrapbox">
-            <CardTitle>Вебсайт-аар зочилсон хүний тоо</CardTitle>
-            <ResponsiveContainer width="100%" aspect={4}>
-               <AreaChart data={dataDashboard} margin={{ top: 10, right: 30, left: 0, bottom: 20 }}>
-                  <defs>
-                     <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8} />
-                        <stop offset="95%" stopColor="#8884d8" stopOpacity={0} />
-                     </linearGradient>
-                     <linearGradient id="colorPv" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#82ca9d" stopOpacity={0.8} />
-                        <stop offset="95%" stopColor="#82ca9d" stopOpacity={0} />
-                     </linearGradient>
-                  </defs>
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <Tooltip />
-                  <Area type="monotone" dataKey="pv" stroke="#82ca9d" fillOpacity={1} fill="url(#colorPv)" />
-                  <Legend content={<div style={{ color: '#82ca9d', fontWeight: 500 }}>- Нийт тоо</div>} />
-               </AreaChart>
-            </ResponsiveContainer>
-         </WrapperBox>
-         <WrapperBox padding="0" className="wrapbox">
-            <CardTitle style={{ marginBottom: 0 }}>Вебсайтын хандалт</CardTitle>
-            <Table
-               hideHead
-               hidePagination
-               data={[
-                  { pagename: 'siro.smartcenter.mn', pageviews: '295', avg_time_on_page: '12мин 27сек', users: '4' },
-                  { pagename: 'siro.loccitane.mn', pageviews: '524', avg_time_on_page: '35мин 27сек', users: '2' },
-                  { pagename: 'siro.monbeef.mn', pageviews: '124', avg_time_on_page: '22мин 27сек', users: '10' },
-                  { pagename: 'siro.xerox.mn', pageviews: '50', avg_time_on_page: '5мин 27сек', users: '1' },
-               ]}
-               columns={[
-                  {
-                     header: 'Хуудасны нэр',
-                     accessorKey: 'pagename',
-                     size: 400,
-                  },
-                  {
-                     header: 'Нийт хандсан',
-                     accessorKey: 'pageviews',
-                  },
-                  {
-                     header: 'Дундаж хугацаа',
-                     accessorKey: 'avg_time_on_page',
-                  },
-                  {
-                     header: 'Хэрэглэгчид',
-                     accessorKey: 'users',
-                  },
-               ]}
-            />
-         </WrapperBox>
-         <WrapperBox padding="0" className="wrapbox">
-            <CardTitle style={{ marginBottom: 0 }}>Хандалт - хуудас бүрээр</CardTitle>
-            <Table
-               hideHead
-               hidePagination
-               data={generateRandomData(5)}
-               columns={[
-                  {
-                     header: 'Хуудасны нэр',
-                     accessorKey: 'pagename',
-                     size: 400,
-                  },
-                  {
-                     header: 'Хандсан',
-                     accessorKey: 'pageviews',
-                  },
-                  {
-                     header: 'Давхцаагүй',
-                     accessorKey: 'unique_pageviews',
-                  },
-                  {
-                     header: 'Хугацаа',
-                     accessorKey: 'avg_time_on_page',
-                  },
-                  {
-                     header: 'Гарсан дундаж',
-                     accessorKey: 'exit_rate',
-                  },
-               ]}
-            />
-         </WrapperBox> */}
       </Container>
    )
 }

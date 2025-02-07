@@ -8,6 +8,7 @@ import { CommaPrice } from 'utils/CellRenders'
 import { useParams } from 'react-router-dom'
 import { useDateForDashboard } from 'utils/hooks/useZustand'
 import { qKey } from 'utils/config/queryKeys'
+import { TooltipWithTrigger } from 'components/custom'
 
 const DashboardStats = () => {
    const { storeid } = useParams()
@@ -36,24 +37,44 @@ const DashboardStats = () => {
    return (
       <Container>
          <div className="items">
-            <div className="title">Нийт хандалт</div>
+            <div className="title">
+               Хуудас үзэлт
+               <TooltipWithTrigger content="Page Views - Нийт хуудас үзэлтийн тоо" />
+            </div>
             <div className="count">{CommaPrice(data?.result?.total_views)}</div>
             <MetricCard percentage={data?.result?.total_views_change_percentile} />
          </div>
          <div className="items">
-            <div className="title">Давхцаагүй тоо</div>
+            <div className="title">
+               Зочлолт
+               <TooltipWithTrigger content="Visits - Нийт зочлолт" />
+            </div>
             <div className="count">{CommaPrice(data?.result?.total_unique_visits)}</div>
             <MetricCard percentage={data?.result?.total_unique_visits_change_percentile} />
          </div>
          <div className="items">
-            <div className="title">Хандсан хэрэглэгч</div>
+            <div className="title">
+               Зочид
+               <TooltipWithTrigger content="Visitors - Нийт зочид" />
+            </div>
+            <div className="count">{data?.result?.total_guest_visitors ?? 0}</div>
+            <MetricCard percentage={data?.result?.total_guest_visitors_change_percentile} />
+         </div>
+         <div className="items">
+            <div className="title">
+               Хэрэглэгч
+               <TooltipWithTrigger content="Users - Нийт бүртгэлтэй хэрэглэгчийн тоо" />
+            </div>
             <div className="count">{data?.result?.total_user_visitors ?? 0}</div>
             <MetricCard percentage={data?.result?.total_user_visitors_change_percentile} />
          </div>
          <div className="items">
-            <div className="title">Bounce rate</div>
+            <div className="title">
+               Үсрэлтийн хувь
+               <TooltipWithTrigger content="Bounce rate - Нэг хуудас үзээд гарсан хувь" />
+            </div>
             <div className="count">{data?.result?.bounced_sessions?.toString()?.slice(0, 5) ?? 0}%</div>
-            <MetricCard percentage={data?.result?.bounced_sessions_change_percentile} />
+            <MetricCard percentage={data?.result?.bounced_sessions_change_percentile} reverse />
          </div>
       </Container>
    )
@@ -72,6 +93,8 @@ const Container = styled.div`
    display: flex;
    align-items: center;
    gap: 15px;
+   width: 100%;
+   // justify-content: space-around;
    .items {
       width: 160px;
       color: ${(props) => props.theme.textColor};
@@ -79,6 +102,9 @@ const Container = styled.div`
          font-weight: ${(props) => props.theme.fontSemiBold};
          font-size: ${(props) => props.theme.fs3};
          margin-bottom: 10px;
+         display: flex;
+         gap: 6px;
+         align-items: center;
       }
       .count {
          font-size: ${(props) => props.theme.xl};

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import styled from 'styled-components'
 import { useDateForDashboard } from 'utils/hooks/useZustand'
-import { format, parseISO } from 'date-fns'
+import { format, parseISO, differenceInHours } from 'date-fns'
 const VisitChart = ({ data }) => {
    const { dates } = useDateForDashboard()
    const [activeKeys, setActiveKeys] = useState(['total_unique_visits', 'total_views']) // Initial active data keys
@@ -31,7 +31,7 @@ const VisitChart = ({ data }) => {
                   gap: '5px',
                }}
             >
-               <div style={{ backgroundColor: 'rgb(15, 98, 230, 0.6)', width: '25px', height: '10px', borderRadius: '2px' }}></div> - Нийт хандалт
+               <div style={{ backgroundColor: 'rgb(15, 98, 230, 0.6)', width: '25px', height: '10px', borderRadius: '2px' }}></div> - Хуудас үзэлт
             </div>
             <div
                onClick={() => handleLegendClick('total_unique_visits')}
@@ -45,13 +45,14 @@ const VisitChart = ({ data }) => {
                   gap: '5px',
                }}
             >
-               <div style={{ backgroundColor: 'rgb(15, 98, 230)', width: '25px', height: '10px', borderRadius: '2px' }}></div> - Хандсан хэрэглэгчдийн тоо
+               <div style={{ backgroundColor: 'rgb(15, 98, 230)', width: '25px', height: '10px', borderRadius: '2px' }}></div> - Зочлолт
             </div>
          </div>
       )
    }
    const isStacked = activeKeys.includes('total_unique_visits') && activeKeys.includes('total_views')
    //    const formatDate = checkDate(dates)
+   const diffHours = differenceInHours(dates?.end, dates?.start)
    return (
       <ResponsiveContainer width="100%" aspect={4}>
          <BarChart
@@ -59,7 +60,7 @@ const VisitChart = ({ data }) => {
             height={360}
             data={data?.map((item) => ({
                ...item,
-               date_time: dates.preset === 'today' ? format(parseISO(item.date_time), 'HH:mm') : format(parseISO(item.date_time), 'MMM dd'),
+               date_time: dates.preset === 'today' || diffHours <= 24 ? format(parseISO(item.date_time), 'HH:mm') : format(parseISO(item.date_time), 'MMM dd'),
                totalReduce: item.total_views - item.total_unique_visits,
             }))}
          >
@@ -69,13 +70,13 @@ const VisitChart = ({ data }) => {
             <Tooltip content={<CustomTooltip />} />
             {isStacked ? (
                <>
-                  <Bar name="Хандсан хэрэглэгчдийн тоо" dataKey="total_unique_visits" stackId="a" fill="rgb(15, 98, 230)" />
-                  <Bar name="Нийт хандалт" dataKey="totalReduce" stackId="a" fill="rgb(15, 98, 230, 0.6)" />
+                  <Bar name="Зочлолт" dataKey="total_unique_visits" stackId="a" fill="rgb(15, 98, 230)" />
+                  <Bar name="Хуудас үзэлт" dataKey="totalReduce" stackId="a" fill="rgb(15, 98, 230, 0.6)" />
                </>
             ) : (
                <>
-                  {activeKeys.includes('total_unique_visits') && <Bar name="Хандсан хэрэглэгчдийн тоо" dataKey="total_unique_visits" fill="rgb(15, 98, 230)" />}
-                  {activeKeys.includes('total_views') && <Bar name="Нийт хандалт" dataKey="total_views" fill="rgb(15, 98, 230, 0.6)" />}
+                  {activeKeys.includes('total_unique_visits') && <Bar name="Зочлолт" dataKey="total_unique_visits" fill="rgb(15, 98, 230)" />}
+                  {activeKeys.includes('total_views') && <Bar name="Хуудас үзэлт" dataKey="total_views" fill="rgb(15, 98, 230, 0.6)" />}
                </>
             )}
             <Legend onClick={handleLegendClick} content={renderLegend} />
