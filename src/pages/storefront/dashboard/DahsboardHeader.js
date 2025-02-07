@@ -212,9 +212,10 @@ const StyledHeader = styled.div`
       font-weight: ${(props) => props.theme.fontBold};
    }
    .right_sector {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 18px;
       .date_select {
          width: 240px;

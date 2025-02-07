@@ -4,6 +4,11 @@ import { permissionKey } from 'components/PermissionWrapper'
 import { PiTranslateLight, PiUserSwitchLight, PiUserCirclePlusLight, PiUserCircleGearLight } from 'react-icons/pi'
 import { Media, Settings, Storage, Form, Dashboard, PaymentIcon, Shipping, Storefront, TimeOrder, Notif, EditNotif, MarkChat, Flow, Monitoring, Trip as TripIcon } from 'components/svgs/menu' // Monitoring
 const DashboardComp = React.lazy(() => import('pages/storefront/dashboard'))
+const PageAnalytic = React.lazy(() => import('pages/storefront/analytics/page'))
+const CityAnalytic = React.lazy(() => import('pages/storefront/analytics/city'))
+const VisitTimeAnalytic = React.lazy(() => import('pages/storefront/analytics/visittime'))
+const DevicesAnalytic = React.lazy(() => import('pages/storefront/analytics/devices'))
+// const UserFlowAnaltytic = React.lazy(() => import('pages/storefront/analytics/userflow'))
 const Pages = React.lazy(() => import('pages/storefront/pages/Index'))
 const WebMainAction = React.lazy(() => import('pages/storefront/websettings/MainAction'))
 // const CollectionType = React.lazy(() => import("pages/storefront/content/collectiontype/index")); //ct ustgagdsan
@@ -102,15 +107,26 @@ const mainRoutes = [
          { name: 'Хянах самбар', path: '', Component: DashboardComp },
          { name: 'Веб сайт', path: 'website', Component: WebMainAction },
          { name: 'Хуудас удирдах', path: 'webpages', Component: Pages },
-
          // { name: 'Коллекц', path: 'hehe', Component: Collections },
+      ],
+   },
+   {
+      name: 'Аналитик',
+      path: 'analytics',
+      icon: Monitoring,
+      Component: PageAnalytic,
+      subMenu: [
+         { name: 'Хуудас', path: '', Component: PageAnalytic },
+         { name: 'Төхөөрөмж', path: 'devices', Component: DevicesAnalytic },
+         { name: 'Байршил', path: 'city', Component: CityAnalytic },
+         { name: 'Зочилсон цаг', path: 'visittime', Component: VisitTimeAnalytic },
+         // { name: 'Хэрэглэгчийн урсгал', path: 'userflow', Component: UserFlowAnaltytic },
       ],
    },
    {
       name: 'Хэрэглэгч, Маркетинг',
       path: 'customers',
-      icon: Monitoring, // webbuilder
-      // chainHead: true,
+      icon: Monitoring,
       subMenu: [
          // { name: 'Веб сайт', path: '', Component: WebMainAction },
          { name: 'Нийт хэрэглэгчид', path: '', Component: StoreUser },
